@@ -1,0 +1,9 @@
+/-
+根模块：基础问题证明包，单向依赖核心包 `formalDerivative`。
+-/
+import FormalDerivativeElementary.Factorization
+import FormalDerivativeElementary.FactorialValuation
+import FormalDerivativeElementary.PowerObstruction
+import FormalDerivativeElementary.IntegerDerivationZero
+import FormalDerivativeElementary.CompatibilityCounterexample
+import FormalDerivativeElementary.EulerMultiplicity
