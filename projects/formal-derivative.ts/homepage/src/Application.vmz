@@ -1,0 +1,462 @@
+<template>
+    <div class="fd-shell" :data-locale="locale">
+        <a class="fd-skip" href="#main">
+            {{ copy.skipToContent }}
+        </a>
+
+        <header class="fd-header">
+            <div class="fd-header__inner">
+                <a class="fd-brand" href="/">
+                    <span aria-hidden="true" class="fd-brand__mark">
+                        ∂
+                    </span>
+                    <span class="fd-brand__text">
+                        {{ copy.brand }}
+                        <span class="fd-brand__latin">
+                            {{ copy.brandLatin }}
+                        </span>
+                    </span>
+                </a>
+
+                <nav :aria-label="copy.navLabel" class="fd-nav">
+                    <a href="/#theory">{{ copy.navTheory }}</a>
+                    <a href="/#instances">{{ copy.navInstances }}</a>
+                    <a href="/#projects">{{ copy.navProofs }}</a>
+                    <a href="/d">{{ copy.navDocs }}</a>
+                    <a :href="sourceHref" rel="noopener">
+                        {{ copy.navSource }}
+                        <Icon name="action.external" size="sm" />
+                    </a>
+                </nav>
+
+                <details class="fd-mobile">
+                    <summary :aria-label="copy.navMenu">
+                        {{ copy.navMenu }}
+                    </summary>
+                    <div class="fd-mobile__menu">
+                        <a href="/#theory">{{ copy.navTheory }}</a>
+                        <a href="/#instances">{{ copy.navInstances }}</a>
+                        <a href="/#projects">{{ copy.navProofs }}</a>
+                        <a href="/d">{{ copy.navDocs }}</a>
+                        <a :href="sourceHref" rel="noopener">{{ copy.navSource }}</a>
+                    </div>
+                </details>
+
+                <div :aria-label="copy.langSwitch" role="group" class="fd-lang">
+                    <button type="button" :aria-pressed="locale === 'zh-hans' ? 'true' : 'false'" :class="locale === 'zh-hans' ? 'fd-lang__btn is-active' : 'fd-lang__btn'" @click="() => chooseLocale('zh-hans')">
+                        {{ copy.langZh }}
+                    </button>
+                    <span aria-hidden="true" class="fd-lang__sep">/</span>
+                    <button type="button" :aria-pressed="locale === 'en-us' ? 'true' : 'false'" :class="locale === 'en-us' ? 'fd-lang__btn is-active' : 'fd-lang__btn'" @click="() => chooseLocale('en-us')">
+                        {{ copy.langEn }}
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="main" class="fd-main">
+            <slot />
+        </main>
+
+        <footer class="fd-footer">
+            <div class="fd-footer__inner">
+                <div class="fd-footer__brand">
+                    <a class="fd-brand" href="/">
+                        <span aria-hidden="true" class="fd-brand__mark">
+                            ∂
+                        </span>
+                        <span class="fd-brand__text">
+                            {{ copy.brand }}
+                            <span class="fd-brand__latin">
+                                {{ copy.brandLatin }}
+                            </span>
+                        </span>
+                    </a>
+                    <p class="fd-footer__tagline">{{ copy.footTagline }}</p>
+                </div>
+                <div class="fd-footer__col">
+                    <span class="fd-footer__label">{{ copy.footDocs }}</span>
+                    <a href="/d">{{ copy.navDocs }}</a>
+                    <a href="/d/theory">{{ copy.footTheory }}</a>
+                    <a href="/d/build">{{ copy.docNavBuildLabel }}</a>
+                </div>
+                <div class="fd-footer__col">
+                    <span class="fd-footer__label">{{ copy.footSource }}</span>
+                    <a :href="sourceHref" rel="noopener">{{ copy.navSource }}</a>
+                    <span class="fd-footer__muted">{{ copy.footLicense }}</span>
+                    <span class="fd-footer__muted">{{ copy.footNote }}</span>
+                </div>
+            </div>
+            <div class="fd-footer__base">
+                <span>{{ copy.footCopyright }}</span>
+            </div>
+        </footer>
+    </div>
+</template>
+
+<style>
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--vmz-surface-paper, #ffffff);
+}
+
+.fd-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--vmz-surface-paper);
+    color: var(--vmz-text-ink);
+    font-family: var(--vmz-font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+.fd-skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 50;
+    padding: 10px 16px;
+    background: var(--vmz-surface-paper);
+    border: 1px solid var(--vmz-line-strong);
+    border-radius: 6px;
+    color: var(--vmz-text-ink);
+    font-size: 14px;
+}
+
+.fd-skip:focus {
+    left: 16px;
+    top: 16px;
+}
+
+.fd-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--vmz-surface-paper);
+    border-bottom: 1px solid var(--vmz-line-default);
+}
+
+.fd-header__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.fd-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.fd-brand__mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--vmz-line-strong);
+    border-radius: 7px;
+    background: var(--vmz-surface-mist);
+    color: var(--vmz-brand-primary);
+    font-family: var(--vmz-font-mono);
+    font-size: 17px;
+    line-height: 1;
+}
+
+.fd-brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.fd-brand__latin {
+    font-family: var(--vmz-font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--vmz-text-muted);
+}
+
+.fd-nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.fd-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: var(--vmz-text-steel);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 120ms cubic-bezier(0.2, 0, 0, 1), background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.fd-nav a:hover {
+    color: var(--vmz-text-ink);
+    background: var(--vmz-surface-mist);
+}
+
+.fd-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding-left: 12px;
+    border-left: 1px solid var(--vmz-line-default);
+    flex-shrink: 0;
+}
+
+.fd-lang__btn {
+    border: 0;
+    background: none;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--vmz-text-muted);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.fd-lang__btn:hover {
+    color: var(--vmz-text-ink);
+}
+
+.fd-lang__btn.is-active {
+    color: var(--vmz-brand-primary);
+    font-weight: 500;
+}
+
+.fd-lang__sep {
+    color: var(--vmz-line-strong);
+    font-size: 12px;
+}
+
+.fd-mobile {
+    display: none;
+    position: relative;
+    margin-left: auto;
+}
+
+.fd-mobile summary {
+    cursor: pointer;
+    padding: 8px 10px;
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--vmz-text-steel);
+    list-style: none;
+}
+
+.fd-mobile summary::-webkit-details-marker {
+    display: none;
+}
+
+.fd-mobile__menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 168px;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    background: var(--vmz-surface-paper);
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 8px;
+    box-shadow: var(--vmz-elevation-2);
+}
+
+.fd-mobile__menu a {
+    padding: 9px 10px;
+    border-radius: 6px;
+    color: var(--vmz-text-steel);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.fd-mobile__menu a:hover {
+    color: var(--vmz-text-ink);
+    background: var(--vmz-surface-mist);
+}
+
+.fd-main {
+    flex: 1;
+}
+
+.fd-footer {
+    border-top: 1px solid var(--vmz-line-default);
+    background: var(--vmz-surface-mist);
+}
+
+.fd-footer__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px clamp(20px, 4vw, 40px) 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.fd-footer__brand .fd-brand {
+    margin-bottom: 12px;
+}
+
+.fd-footer__tagline {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--vmz-text-tertiary);
+}
+
+.fd-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.fd-footer__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vmz-text-ink);
+    margin-bottom: 2px;
+}
+
+.fd-footer__col a {
+    color: var(--vmz-text-tertiary);
+    text-decoration: none;
+    line-height: 1.6;
+}
+
+.fd-footer__col a:hover {
+    color: var(--vmz-brand-primary);
+}
+
+.fd-footer__muted {
+    color: var(--vmz-text-muted);
+    line-height: 1.6;
+}
+
+.fd-footer__base {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px clamp(20px, 4vw, 40px) 28px;
+    border-top: 1px solid var(--vmz-line-default);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--vmz-text-muted);
+}
+
+.fd-shell a:focus-visible,
+.fd-shell button:focus-visible,
+.fd-shell summary:focus-visible {
+    outline: 2px solid var(--vmz-brand-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 920px) {
+    .fd-nav {
+        display: none;
+    }
+    .fd-mobile {
+        display: block;
+    }
+    .fd-footer__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .fd-footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .fd-header__inner {
+        gap: 10px;
+    }
+    .fd-brand__latin {
+        display: none;
+    }
+    .fd-footer__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fd-nav a {
+        transition: none;
+    }
+}
+</style>
+
+<script client>
+import * as t from "#locales/site";
+import * as d from "#locales/docs";
+import { SOURCE_HREF, applyLocale, readLocale, watchLocale } from "./locale.ts";
+
+export default class Application {
+    locale = readLocale();
+    sourceHref = SOURCE_HREF;
+    copy = this.snapshot();
+    _unwatch = null;
+
+    snapshot() {
+        return {
+            brand: t.brand(),
+            brandLatin: t.brandLatin(),
+            navLabel: t.navLabel(),
+            skipToContent: t.skipToContent(),
+            navMenu: t.navMenu(),
+            navTheory: t.navTheory(),
+            navInstances: t.navInstances(),
+            navProofs: t.navProofs(),
+            navDocs: t.navDocs(),
+            navSource: t.navSource(),
+            langSwitch: t.langSwitch(),
+            langZh: t.langZh(),
+            langEn: t.langEn(),
+            footTagline: t.footTagline(),
+            footDocs: t.footDocs(),
+            footTheory: t.footTheory(),
+            footSource: t.footSource(),
+            footLicense: t.footLicense(),
+            footCopyright: t.footCopyright(),
+            footNote: t.footNote(),
+            docNavBuildLabel: d.docNavBuild(),
+        };
+    }
+
+    onMount() {
+        applyLocale(this.locale);
+        this._unwatch = watchLocale(() => {
+            this.locale = readLocale();
+            this.copy = this.snapshot();
+        });
+    }
+
+    onDestroy() {
+        if (typeof this._unwatch === "function") this._unwatch();
+        this._unwatch = null;
+    }
+
+    chooseLocale(id) {
+        applyLocale(id);
+        this.locale = id;
+        this.copy = this.snapshot();
+    }
+}
+</script>
