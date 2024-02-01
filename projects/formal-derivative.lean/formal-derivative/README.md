@@ -9,7 +9,7 @@
 | `FormalDerivative.Foundation.LogMap` | 对数形式映射的定义与基本性质 |
 | `FormalDerivative.Foundation.PrimeMonoid` | 正整数定义域与素数索引 |
 | `FormalDerivative.Foundation.UniversalLog` | 整数有限支撑的万有值域 |
-| `FormalDerivative.Foundation.F1` | 一元域的说明性模型 |
+| `FormalDerivative.Foundation.F1` | 一元域乘法对象、待定加法规格与加法完成 |
 | `FormalDerivative.Instances.Valuation` | 素数赋值 `v_p` |
 | `FormalDerivative.Instances.PrimeCount` | 素因子计数 `Ω` |
 | `FormalDerivative.Instances.RealLog` | 正实数上的实对数 |
