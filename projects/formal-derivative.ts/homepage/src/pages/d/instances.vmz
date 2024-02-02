@@ -1,0 +1,15 @@
+<template>
+    <DocsArticle :pageKey="'instances'" />
+</template>
+
+<script client>
+import { pageMeta } from "../../page-meta.ts";
+
+export default class DocsInstancesPage {
+    static meta = pageMeta(
+        "instances",
+        "素数赋值、素因子计数、实对数、乘法导数与 Euler 导子的层次区别。",
+        "Prime valuations, prime-factor counts, the real logarithm, the arithmetic derivative, and how Euler derivations differ.",
+    );
+}
+</script>
