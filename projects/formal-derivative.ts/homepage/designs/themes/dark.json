@@ -2,199 +2,211 @@
     "entries": [
         {
             "key": { "path": ["action", "primary", "background"] },
-            "value": "#3D6489"
+            "value": "#FAFAFA"
         },
         {
             "key": { "path": ["action", "primary", "foreground"] },
-            "value": "#FFFFFF"
+            "value": "#0A0A0A"
         },
         {
             "key": { "path": ["action", "primary", "hover"] },
-            "value": "#4A739B"
-        },
-        {
-            "key": { "path": ["action", "primary", "active"] },
-            "value": "#2A4E72"
-        },
-        {
-            "key": { "path": ["action", "primary", "soft"] },
-            "value": "#16283A"
-        },
-        {
-            "key": { "path": ["focus", "ring"] },
-            "value": "color-mix(in srgb, #5D86AC 35%, transparent)"
-        },
-        {
-            "key": { "path": ["brand", "primary"] },
-            "value": "#87A9C9"
-        },
-        {
-            "key": { "path": ["surface", "paper"] },
-            "value": "#1A1D21"
-        },
-        {
-            "key": { "path": ["surface", "mist"] },
-            "value": "#23272D"
-        },
-        {
-            "key": { "path": ["surface", "page"] },
-            "value": "#121417"
-        },
-        {
-            "key": { "path": ["surface", "fill"] },
-            "value": "#1F2328"
-        },
-        {
-            "key": { "path": ["surface", "ink"] },
-            "value": "#F5F7FA"
-        },
-        {
-            "key": { "path": ["surface", "graphite"] },
-            "value": "#2A2F36"
-        },
-        {
-            "key": { "path": ["surface", "code"] },
-            "value": "#0D0F12"
-        },
-        {
-            "key": { "path": ["surface", "inverse"] },
-            "value": "#F5F7FA"
-        },
-        {
-            "key": { "path": ["text", "ink"] },
-            "value": "#F5F7FA"
-        },
-        {
-            "key": { "path": ["text", "steel"] },
-            "value": "#B6BEC9"
-        },
-        {
-            "key": { "path": ["text", "tertiary"] },
-            "value": "#9AA3AF"
-        },
-        {
-            "key": { "path": ["text", "muted"] },
-            "value": "#8891A0"
-        },
-        {
-            "key": { "path": ["text", "on-brand"] },
             "value": "#FFFFFF"
         },
         {
-            "key": { "path": ["text", "on-ink"] },
-            "value": "#121417"
+            "key": { "path": ["action", "primary", "active"] },
+            "value": "#E5E5E5"
         },
         {
-            "key": { "path": ["text", "on-inverse"] },
-            "value": "#1F2329"
-        },
-        {
-            "key": { "path": ["line", "default"] },
-            "value": "#363B42"
-        },
-        {
-            "key": { "path": ["line", "subtle"] },
-            "value": "#262A30"
-        },
-        {
-            "key": { "path": ["line", "strong"] },
-            "value": "#5A626D"
+            "key": { "path": ["action", "primary", "soft"] },
+            "value": "#171717"
         },
         {
             "key": { "path": ["action", "secondary", "background"] },
-            "value": "#23272D"
+            "value": "#0A0A0A"
         },
         {
             "key": { "path": ["action", "secondary", "foreground"] },
-            "value": "#F5F7FA"
+            "value": "#EDEDED"
         },
         {
             "key": { "path": ["action", "secondary", "border"] },
-            "value": "#363B42"
+            "value": "#2E2E2E"
         },
         {
             "key": { "path": ["action", "secondary", "hover"] },
-            "value": "#2C3138"
+            "value": "#171717"
         },
         {
             "key": { "path": ["action", "secondary", "active"] },
-            "value": "#333941"
+            "value": "#1F1F1F"
         },
         {
             "key": { "path": ["action", "link", "foreground"] },
-            "value": "#9DBBD8"
+            "value": "#EDEDED"
         },
         {
             "key": { "path": ["action", "link", "hover"] },
-            "value": "#B7CDE2"
+            "value": "#FFFFFF"
+        },
+        {
+            "key": { "path": ["focus", "ring"] },
+            "value": "color-mix(in srgb, #FFFFFF 32%, transparent)"
+        },
+        {
+            "key": { "path": ["brand", "primary"] },
+            "value": "#FFFFFF"
+        },
+        {
+            "key": { "path": ["surface", "paper"] },
+            "value": "#0A0A0A"
+        },
+        {
+            "key": { "path": ["surface", "mist"] },
+            "value": "#111111"
+        },
+        {
+            "key": { "path": ["surface", "page"] },
+            "value": "#000000"
+        },
+        {
+            "key": { "path": ["surface", "fill"] },
+            "value": "#171717"
+        },
+        {
+            "key": { "path": ["surface", "ink"] },
+            "value": "#EDEDED"
+        },
+        {
+            "key": { "path": ["surface", "graphite"] },
+            "value": "#262626"
+        },
+        {
+            "key": { "path": ["surface", "code"] },
+            "value": "#0A0A0A"
+        },
+        {
+            "key": { "path": ["surface", "inverse"] },
+            "value": "#FAFAFA"
+        },
+        {
+            "key": { "path": ["text", "ink"] },
+            "value": "#EDEDED"
+        },
+        {
+            "key": { "path": ["text", "steel"] },
+            "value": "#A1A1A1"
+        },
+        {
+            "key": { "path": ["text", "tertiary"] },
+            "value": "#8A8A8A"
+        },
+        {
+            "key": { "path": ["text", "muted"] },
+            "value": "#6F6F6F"
+        },
+        {
+            "key": { "path": ["text", "on-brand"] },
+            "value": "#0A0A0A"
+        },
+        {
+            "key": { "path": ["text", "on-ink"] },
+            "value": "#0A0A0A"
+        },
+        {
+            "key": { "path": ["text", "on-inverse"] },
+            "value": "#0A0A0A"
+        },
+        {
+            "key": { "path": ["line", "default"] },
+            "value": "#262626"
+        },
+        {
+            "key": { "path": ["line", "subtle"] },
+            "value": "#1A1A1A"
+        },
+        {
+            "key": { "path": ["line", "strong"] },
+            "value": "#404040"
         },
         {
             "key": { "path": ["status", "info", "accent"] },
-            "value": "#4096FF"
+            "value": "#EDEDED"
         },
         {
             "key": { "path": ["status", "info", "foreground"] },
-            "value": "#69B1FF"
+            "value": "#D4D4D4"
         },
         {
             "key": { "path": ["status", "info", "background"] },
-            "value": "#102A4C"
+            "value": "#141414"
         },
         {
             "key": { "path": ["status", "info", "border"] },
-            "value": "#1D4C85"
+            "value": "#2E2E2E"
+        },
+        {
+            "key": { "path": ["status", "success", "accent"] },
+            "value": "#3FB950"
         },
         {
             "key": { "path": ["status", "success", "foreground"] },
-            "value": "#73D13D"
+            "value": "#56D364"
         },
         {
             "key": { "path": ["status", "success", "background"] },
-            "value": "#162B12"
+            "value": "#0E1A12"
         },
         {
             "key": { "path": ["status", "success", "border"] },
-            "value": "#2F5A22"
+            "value": "#1F3A28"
+        },
+        {
+            "key": { "path": ["status", "warning", "accent"] },
+            "value": "#D29922"
         },
         {
             "key": { "path": ["status", "warning", "foreground"] },
-            "value": "#FFC53D"
+            "value": "#E3B341"
         },
         {
             "key": { "path": ["status", "warning", "background"] },
-            "value": "#33260A"
+            "value": "#1C1608"
         },
         {
             "key": { "path": ["status", "warning", "border"] },
-            "value": "#66491A"
+            "value": "#3D2F12"
+        },
+        {
+            "key": { "path": ["status", "danger", "accent"] },
+            "value": "#F85149"
         },
         {
             "key": { "path": ["status", "danger", "foreground"] },
-            "value": "#FF7875"
+            "value": "#FF7B72"
         },
         {
             "key": { "path": ["status", "danger", "background"] },
-            "value": "#3A1717"
+            "value": "#1F1011"
         },
         {
             "key": { "path": ["status", "danger", "border"] },
-            "value": "#6B2A2A"
+            "value": "#46201F"
         },
         {
             "key": { "path": ["shadow", "popup"] },
-            "value": "0 12px 32px 0 rgba(0,0,0,.48), 0 2px 8px 0 rgba(0,0,0,.32)"
+            "value": "0 20px 48px 0 rgba(0,0,0,.6), 0 2px 8px 0 rgba(0,0,0,.5)"
         },
         {
             "key": { "path": ["elevation", "1"] },
-            "value": "0 1px 2px 0 rgba(0,0,0,.4), 0 1px 4px -1px rgba(0,0,0,.32)"
+            "value": "0 1px 2px 0 rgba(0,0,0,.6), 0 1px 4px -1px rgba(0,0,0,.5)"
         },
         {
             "key": { "path": ["elevation", "2"] },
-            "value": "0 4px 12px 0 rgba(0,0,0,.4), 0 1px 3px 0 rgba(0,0,0,.32)"
+            "value": "0 8px 24px 0 rgba(0,0,0,.55), 0 1px 3px 0 rgba(0,0,0,.45)"
         },
         {
             "key": { "path": ["elevation", "3"] },
-            "value": "0 12px 32px 0 rgba(0,0,0,.48), 0 2px 8px 0 rgba(0,0,0,.32)"
+            "value": "0 24px 64px 0 rgba(0,0,0,.6), 0 2px 8px 0 rgba(0,0,0,.5)"
         }
     ]
 }
