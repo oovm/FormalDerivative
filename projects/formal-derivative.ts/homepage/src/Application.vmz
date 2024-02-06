@@ -21,9 +21,9 @@
                 <nav :aria-label="copy.navLabel" class="fd-nav">
                     <a href="/#theory">{{ copy.navTheory }}</a>
                     <a href="/#instances">{{ copy.navInstances }}</a>
-                    <a href="/#projects">{{ copy.navProofs }}</a>
-                    <a href="/d">{{ copy.navDocs }}</a>
-                    <a :href="sourceHref" rel="noopener">
+                    <a href="/#boundary">{{ copy.navBoundary }}</a>
+                    <a href="/d" :class="isDocs ? 'fd-nav__link is-active' : 'fd-nav__link'">{{ copy.navDocs }}</a>
+                    <a :href="sourceHref" rel="noopener" class="fd-nav__link">
                         {{ copy.navSource }}
                         <Icon name="action.external" size="sm" />
                     </a>
@@ -36,7 +36,7 @@
                     <div class="fd-mobile__menu">
                         <a href="/#theory">{{ copy.navTheory }}</a>
                         <a href="/#instances">{{ copy.navInstances }}</a>
-                        <a href="/#projects">{{ copy.navProofs }}</a>
+                        <a href="/#boundary">{{ copy.navBoundary }}</a>
                         <a href="/d">{{ copy.navDocs }}</a>
                         <a :href="sourceHref" rel="noopener">{{ copy.navSource }}</a>
                     </div>
@@ -46,7 +46,6 @@
                     <button type="button" :aria-pressed="locale === 'zh-hans' ? 'true' : 'false'" :class="locale === 'zh-hans' ? 'fd-lang__btn is-active' : 'fd-lang__btn'" @click="() => chooseLocale('zh-hans')">
                         {{ copy.langZh }}
                     </button>
-                    <span aria-hidden="true" class="fd-lang__sep">/</span>
                     <button type="button" :aria-pressed="locale === 'en-us' ? 'true' : 'false'" :class="locale === 'en-us' ? 'fd-lang__btn is-active' : 'fd-lang__btn'" @click="() => chooseLocale('en-us')">
                         {{ copy.langEn }}
                     </button>
@@ -78,7 +77,7 @@
                     <span class="fd-footer__label">{{ copy.footDocs }}</span>
                     <a href="/d">{{ copy.navDocs }}</a>
                     <a href="/d/theory">{{ copy.footTheory }}</a>
-                    <a href="/d/build">{{ copy.docNavBuildLabel }}</a>
+                    <a href="/d/status">{{ copy.footFormal }}</a>
                 </div>
                 <div class="fd-footer__col">
                     <span class="fd-footer__label">{{ copy.footSource }}</span>
@@ -89,6 +88,7 @@
             </div>
             <div class="fd-footer__base">
                 <span>{{ copy.footCopyright }}</span>
+                <span aria-hidden="true" class="fd-footer__mark">∂</span>
             </div>
         </footer>
     </div>
@@ -99,17 +99,25 @@ html,
 body {
     margin: 0;
     padding: 0;
-    background: var(--vmz-surface-paper, #ffffff);
+    background: #000000;
+    color-scheme: dark;
 }
 
 .fd-shell {
+    --fd-accent: var(--vmz-brand-primary);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--vmz-surface-paper);
+    background: var(--vmz-surface-page);
     color: var(--vmz-text-ink);
     font-family: var(--vmz-font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.fd-shell ::selection {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
 }
 
 .fd-skip {
@@ -120,7 +128,7 @@ body {
     padding: 10px 16px;
     background: var(--vmz-surface-paper);
     border: 1px solid var(--vmz-line-strong);
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--vmz-text-ink);
     font-size: 14px;
 }
@@ -133,16 +141,29 @@ body {
 .fd-header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: var(--vmz-surface-paper);
-    border-bottom: 1px solid var(--vmz-line-default);
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.68);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--vmz-line-subtle);
+}
+
+.fd-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    opacity: 0.6;
 }
 
 .fd-header__inner {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 clamp(20px, 4vw, 40px);
-    height: 64px;
+    height: 60px;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -158,16 +179,17 @@ body {
 }
 
 .fd-brand__mark {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--vmz-line-strong);
-    border-radius: 7px;
-    background: var(--vmz-surface-mist);
-    color: var(--vmz-brand-primary);
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 8px;
+    background: linear-gradient(180deg, #1c1c1c, #0a0a0a);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: #ffffff;
     font-family: var(--vmz-font-mono);
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1;
 }
 
@@ -175,15 +197,18 @@ body {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1.2;
 }
 
 .fd-brand__latin {
     font-family: var(--vmz-font-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--vmz-text-muted);
 }
 
@@ -198,37 +223,46 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border-radius: 6px;
     color: var(--vmz-text-steel);
-    font-size: 14px;
+    font-size: 13.5px;
     text-decoration: none;
-    transition: color 120ms cubic-bezier(0.2, 0, 0, 1), background 120ms cubic-bezier(0.2, 0, 0, 1);
+    transition: color 140ms cubic-bezier(0.2, 0, 0, 1), background 140ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .fd-nav a:hover {
     color: var(--vmz-text-ink);
-    background: var(--vmz-surface-mist);
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.fd-nav a.is-active {
+    color: var(--vmz-text-ink);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px var(--vmz-line-default);
 }
 
 .fd-lang {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    padding-left: 12px;
-    border-left: 1px solid var(--vmz-line-default);
+    padding: 3px;
+    border: 1px solid var(--vmz-line-subtle);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.025);
     flex-shrink: 0;
 }
 
 .fd-lang__btn {
     border: 0;
     background: none;
-    padding: 6px 4px;
+    padding: 4px 8px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--vmz-text-muted);
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
+    transition: color 140ms cubic-bezier(0.2, 0, 0, 1), background 140ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .fd-lang__btn:hover {
@@ -236,13 +270,9 @@ body {
 }
 
 .fd-lang__btn.is-active {
-    color: var(--vmz-brand-primary);
+    color: var(--vmz-text-ink);
+    background: rgba(255, 255, 255, 0.08);
     font-weight: 500;
-}
-
-.fd-lang__sep {
-    color: var(--vmz-line-strong);
-    font-size: 12px;
 }
 
 .fd-mobile {
@@ -253,10 +283,10 @@ body {
 
 .fd-mobile summary {
     cursor: pointer;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border: 1px solid var(--vmz-line-default);
-    border-radius: 6px;
-    font-size: 14px;
+    border-radius: 7px;
+    font-size: 13.5px;
     color: var(--vmz-text-steel);
     list-style: none;
 }
@@ -269,14 +299,14 @@ body {
     position: absolute;
     right: 0;
     top: calc(100% + 8px);
-    min-width: 168px;
+    min-width: 176px;
     display: flex;
     flex-direction: column;
     padding: 6px;
-    background: var(--vmz-surface-paper);
+    background: #0b0c0e;
     border: 1px solid var(--vmz-line-default);
-    border-radius: 8px;
-    box-shadow: var(--vmz-elevation-2);
+    border-radius: 10px;
+    box-shadow: var(--vmz-elevation-3);
 }
 
 .fd-mobile__menu a {
@@ -289,7 +319,7 @@ body {
 
 .fd-mobile__menu a:hover {
     color: var(--vmz-text-ink);
-    background: var(--vmz-surface-mist);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .fd-main {
@@ -297,53 +327,72 @@ body {
 }
 
 .fd-footer {
-    border-top: 1px solid var(--vmz-line-default);
-    background: var(--vmz-surface-mist);
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--vmz-line-subtle);
+    background: #050506;
+}
+
+.fd-footer::before {
+    content: "∂";
+    position: absolute;
+    right: 2%;
+    bottom: -90px;
+    font-family: var(--vmz-font-mono);
+    font-size: 300px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.035);
+    pointer-events: none;
 }
 
 .fd-footer__inner {
-    max-width: 1120px;
+    position: relative;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 48px clamp(20px, 4vw, 40px) 32px;
+    padding: 56px clamp(20px, 4vw, 40px) 40px;
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
-    gap: 32px;
+    grid-template-columns: minmax(0, 1.7fr) repeat(2, minmax(0, 1fr));
+    gap: 40px;
 }
 
 .fd-footer__brand .fd-brand {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .fd-footer__tagline {
     margin: 0;
-    max-width: 34ch;
+    max-width: 36ch;
     font-size: 13px;
-    line-height: 1.7;
+    line-height: 1.75;
     color: var(--vmz-text-tertiary);
 }
 
 .fd-footer__col {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
     font-size: 13px;
 }
 
 .fd-footer__label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--vmz-text-ink);
-    margin-bottom: 2px;
+    font-family: var(--vmz-font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vmz-text-muted);
+    margin-bottom: 3px;
 }
 
 .fd-footer__col a {
-    color: var(--vmz-text-tertiary);
+    color: var(--vmz-text-steel);
     text-decoration: none;
     line-height: 1.6;
+    width: fit-content;
 }
 
 .fd-footer__col a:hover {
-    color: var(--vmz-brand-primary);
+    color: var(--fd-accent);
 }
 
 .fd-footer__muted {
@@ -352,19 +401,30 @@ body {
 }
 
 .fd-footer__base {
-    max-width: 1120px;
+    position: relative;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 18px clamp(20px, 4vw, 40px) 28px;
-    border-top: 1px solid var(--vmz-line-default);
+    border-top: 1px solid var(--vmz-line-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     font-size: 12px;
     line-height: 1.6;
     color: var(--vmz-text-muted);
 }
 
+.fd-footer__mark {
+    font-family: var(--vmz-font-mono);
+    font-size: 16px;
+    color: var(--vmz-text-tertiary);
+}
+
 .fd-shell a:focus-visible,
 .fd-shell button:focus-visible,
 .fd-shell summary:focus-visible {
-    outline: 2px solid var(--vmz-brand-primary);
+    outline: 2px solid var(--fd-accent);
     outline-offset: 2px;
 }
 
@@ -392,12 +452,18 @@ body {
     }
     .fd-footer__inner {
         grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
+        gap: 28px;
+    }
+    .fd-footer__base {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .fd-nav a {
+    .fd-nav a,
+    .fd-lang__btn {
         transition: none;
     }
 }
@@ -405,12 +471,12 @@ body {
 
 <script client>
 import * as t from "#locales/site";
-import * as d from "#locales/docs";
 import { SOURCE_HREF, applyLocale, readLocale, watchLocale } from "./locale.ts";
 
 export default class Application {
     locale = readLocale();
     sourceHref = SOURCE_HREF;
+    isDocs = false;
     copy = this.snapshot();
     _unwatch = null;
 
@@ -423,7 +489,7 @@ export default class Application {
             navMenu: t.navMenu(),
             navTheory: t.navTheory(),
             navInstances: t.navInstances(),
-            navProofs: t.navProofs(),
+            navBoundary: t.navBoundary(),
             navDocs: t.navDocs(),
             navSource: t.navSource(),
             langSwitch: t.langSwitch(),
@@ -432,16 +498,19 @@ export default class Application {
             footTagline: t.footTagline(),
             footDocs: t.footDocs(),
             footTheory: t.footTheory(),
+            footFormal: t.footFormal(),
             footSource: t.footSource(),
             footLicense: t.footLicense(),
             footCopyright: t.footCopyright(),
             footNote: t.footNote(),
-            docNavBuildLabel: d.docNavBuild(),
         };
     }
 
     onMount() {
         applyLocale(this.locale);
+        if (typeof window !== "undefined") {
+            this.isDocs = window.location.pathname === "/d" || window.location.pathname.indexOf("/d/") === 0;
+        }
         this._unwatch = watchLocale(() => {
             this.locale = readLocale();
             this.copy = this.snapshot();

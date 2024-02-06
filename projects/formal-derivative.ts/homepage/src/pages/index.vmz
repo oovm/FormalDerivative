@@ -1,218 +1,249 @@
 <template>
     <div class="home">
         <section class="hero">
+            <div aria-hidden="true" class="hero__backdrop">
+                <div class="hero__grid"></div>
+                <div class="hero__glow"></div>
+            </div>
             <div class="wrap hero__inner">
-                <div class="hero__copy">
-                    <p class="hero__kicker">{{ copy.heroKicker }}</p>
-                    <h1 class="hero__title">{{ copy.heroTitle }}</h1>
-                    <p class="hero__lead">{{ copy.heroLead }}</p>
-                    <div class="hero__actions">
-                        <a class="btn btn--primary" href="/d">{{ copy.heroCtaDocs }}</a>
-                        <a class="btn btn--ghost" :href="sourceHref" rel="noopener">
-                            {{ copy.heroCtaSource }}
-                            <Icon name="action.external" size="sm" />
-                        </a>
-                    </div>
-                    <p class="hero__note">{{ copy.heroNote }}</p>
+                <p class="hero__badge">
+                    <span aria-hidden="true" class="hero__pulse"></span>
+                    {{ copy.heroKicker }}
+                </p>
+                <h1 class="hero__title">{{ copy.heroTitle }}</h1>
+                <p class="hero__lead">{{ copy.heroLead }}</p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="/d">
+                        {{ copy.heroCtaDocs }}
+                        <Icon name="action.arrow-right" size="sm" />
+                    </a>
+                    <a class="btn btn--ghost" :href="sourceHref" rel="noopener">
+                        {{ copy.heroCtaSource }}
+                        <Icon name="action.external" size="sm" />
+                    </a>
                 </div>
-                <figure class="code-card">
-                    <figcaption class="code-card__cap">{{ copy.codeCaption }}</figcaption>
-                    <pre class="code-card__body"><code>{{ copy.codeBody }}</code></pre>
-                    <p class="code-card__foot">ℓ : M → A</p>
+                <p class="hero__note">{{ copy.heroNote }}</p>
+
+                <figure class="panel">
+                    <div class="panel__bar">
+                        <span class="panel__caption">{{ copy.panelCaption }}</span>
+                        <span class="panel__tag">{{ copy.panelTag }}</span>
+                    </div>
+                    <div class="panel__body">
+                        <div class="panel__code">
+                            <pre><code><span v-for="(line, index) in heroCodeLines" :key="index" class="code-line">{{ line === '' ? ' ' : line }}</span></code></pre>
+                            <p class="panel__foot">{{ copy.panelFoot }}</p>
+                        </div>
+                        <div class="panel__laws">
+                            <div v-for="law in panelLaws" :key="law.label" class="panel__law">
+                                <span class="panel__law-label">{{ law.label }}</span>
+                                <p class="panel__law-formula">{{ law.formula }}</p>
+                            </div>
+                            <div class="panel__example">
+                                <span class="panel__example-label">{{ copy.panelExampleLabel }}</span>
+                                <p class="panel__example-text">{{ copy.panelExampleText }}</p>
+                            </div>
+                        </div>
+                    </div>
                 </figure>
             </div>
         </section>
 
-        <section id="theory" class="law">
+        <section id="theory" class="section">
             <div class="wrap">
-                <div class="section-head section-head--inverse">
+                <header class="section-head">
+                    <p class="eyebrow">
+                        <span class="eyebrow__index">01</span>
+                        <span>{{ copy.eyebrowDefinition }}</span>
+                    </p>
                     <h2>{{ copy.defTitle }}</h2>
                     <p>{{ copy.defLead }}</p>
+                </header>
+                <div class="law-grid">
+                    <article v-for="law in laws" :key="law.label" class="law">
+                        <p class="law__label">{{ law.label }}</p>
+                        <p class="law__formula">{{ law.formula }}</p>
+                        <p class="law__text">{{ law.text }}</p>
+                    </article>
                 </div>
-                <dl class="law-grid">
-                    <div class="law-item">
-                        <dt>{{ copy.defLawLabel }}</dt>
-                        <dd>{{ copy.defLaw }}</dd>
-                    </div>
-                    <div class="law-item">
-                        <dt>{{ copy.defUnitLabel }}</dt>
-                        <dd>{{ copy.defUnit }}</dd>
-                    </div>
-                    <div class="law-item">
-                        <dt>{{ copy.defPowLabel }}</dt>
-                        <dd>{{ copy.defPow }}</dd>
-                    </div>
-                </dl>
-                <p class="law-note">{{ copy.defRemark }}</p>
+                <p class="note">{{ copy.defNote }}</p>
             </div>
         </section>
 
-        <section class="section">
+        <section id="universal" class="section section--soft">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>{{ copy.whyTitle }}</h2>
-                    <p>{{ copy.whyLead }}</p>
-                </div>
-                <div class="col-grid">
-                    <article class="col">
-                        <h3>{{ copy.why1Title }}</h3>
-                        <p>{{ copy.why1Text }}</p>
-                    </article>
-                    <article class="col">
-                        <h3>{{ copy.why2Title }}</h3>
-                        <p>{{ copy.why2Text }}</p>
-                    </article>
-                    <article class="col">
-                        <h3>{{ copy.why3Title }}</h3>
-                        <p>{{ copy.why3Text }}</p>
-                    </article>
+                <header class="section-head">
+                    <p class="eyebrow">
+                        <span class="eyebrow__index">02</span>
+                        <span>{{ copy.eyebrowUniversal }}</span>
+                    </p>
+                    <h2>{{ copy.uniTitle }}</h2>
+                    <p>{{ copy.uniLead }}</p>
+                </header>
+                <div class="uni">
+                    <div class="uni__copy">
+                        <p class="uni__formula">{{ copy.uniFormula }}</p>
+                        <p>{{ copy.uniP1 }}</p>
+                        <p>{{ copy.uniP2 }}</p>
+                        <div class="uni__example">
+                            <p class="uni__example-title">{{ copy.uniExampleTitle }}</p>
+                            <p class="uni__example-line">{{ copy.uniExampleLine }}</p>
+                        </div>
+                    </div>
+                    <div class="uni__panel">
+                        <div class="uni__row">
+                            <span>{{ copy.uniDomainLabel }}</span>
+                            <code>{{ copy.uniDomainValue }}</code>
+                        </div>
+                        <div class="uni__row">
+                            <span>{{ copy.uniCodomainLabel }}</span>
+                            <code>{{ copy.uniCodomainValue }}</code>
+                        </div>
+                        <div class="uni__row">
+                            <span>{{ copy.uniRuleLabel }}</span>
+                            <code>{{ copy.uniRuleValue }}</code>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="instances" class="section section--tint">
+        <section id="f1" class="section">
             <div class="wrap">
-                <div class="section-head">
+                <header class="section-head">
+                    <p class="eyebrow">
+                        <span class="eyebrow__index">03</span>
+                        <span>{{ copy.eyebrowF1 }}</span>
+                    </p>
+                    <h2>{{ copy.f1Title }}</h2>
+                    <p>{{ copy.f1Lead }}</p>
+                </header>
+                <div class="f1">
+                    <div class="f1__aside">
+                        <p class="note">{{ copy.f1Note }}</p>
+                    </div>
+                    <ol class="layers">
+                        <li v-for="(layer, index) in layers" :key="layer.name" class="layer">
+                            <span aria-hidden="true" class="layer__no">{{ index < 9 ? '0' + (index + 1) : index + 1 }}</span>
+                            <div class="layer__body">
+                                <h3>{{ layer.name }}</h3>
+                                <p>{{ layer.text }}</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="derivation" class="section section--soft">
+            <div class="wrap">
+                <header class="section-head">
+                    <p class="eyebrow">
+                        <span class="eyebrow__index">04</span>
+                        <span>{{ copy.eyebrowDerivation }}</span>
+                    </p>
+                    <h2>{{ copy.derTitle }}</h2>
+                    <p>{{ copy.derLead }}</p>
+                </header>
+                <div class="der">
+                    <div class="der__copy">
+                        <p class="der__formula">{{ copy.derFormula }}</p>
+                        <p class="der__leibniz">
+                            <span>{{ copy.derLeibnizLabel }}</span>
+                            {{ copy.derLeibniz }}
+                        </p>
+                        <p>{{ copy.derP1 }}</p>
+                        <p>{{ copy.derP2 }}</p>
+                    </div>
+                    <figure class="code-card">
+                        <div class="code-card__bar">
+                            <span aria-hidden="true" class="code-card__dots"><i></i><i></i><i></i></span>
+                            <span>{{ copy.derCodeCaption }}</span>
+                        </div>
+                        <pre><code><span v-for="(line, index) in derivationCodeLines" :key="index" class="code-line">{{ line === '' ? ' ' : line }}</span></code></pre>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="instances" class="section">
+            <div class="wrap">
+                <header class="section-head">
+                    <p class="eyebrow">
+                        <span class="eyebrow__index">05</span>
+                        <span>{{ copy.eyebrowInstances }}</span>
+                    </p>
                     <h2>{{ copy.instTitle }}</h2>
                     <p>{{ copy.instLead }}</p>
-                </div>
+                </header>
                 <div class="inst-grid">
-                    <article class="inst">
-                        <h3>{{ copy.inst1Name }}</h3>
-                        <p class="formula">{{ copy.inst1Formula }}</p>
-                        <p>{{ copy.inst1Text }}</p>
-                    </article>
-                    <article class="inst">
-                        <h3>{{ copy.inst2Name }}</h3>
-                        <p class="formula">{{ copy.inst2Formula }}</p>
-                        <p>{{ copy.inst2Text }}</p>
-                    </article>
-                    <article class="inst">
-                        <h3>{{ copy.inst3Name }}</h3>
-                        <p class="formula">{{ copy.inst3Formula }}</p>
-                        <p>{{ copy.inst3Text }}</p>
-                    </article>
-                    <article class="inst">
-                        <h3>{{ copy.inst4Name }}</h3>
-                        <p class="formula">{{ copy.inst4Formula }}</p>
-                        <p>{{ copy.inst4Text }}</p>
+                    <article v-for="item in instances" :key="item.name" class="inst">
+                        <p class="inst__formula">{{ item.formula }}</p>
+                        <h3>{{ item.name }}</h3>
+                        <p class="inst__text">{{ item.text }}</p>
                     </article>
                 </div>
-                <p class="footnote">{{ copy.instFootnote }}</p>
+                <p class="note">{{ copy.instNote }}</p>
             </div>
         </section>
 
-        <section class="section">
-            <div class="wrap split">
-                <div class="split__copy">
-                    <div class="section-head">
-                        <h2>{{ copy.f1Title }}</h2>
-                        <p>{{ copy.f1Lead }}</p>
-                    </div>
-                    <p class="note">{{ copy.f1Note }}</p>
-                </div>
-                <ol class="layers">
-                    <li class="layer">
-                        <span class="layer__name">{{ copy.f1Layer1Name }}</span>
-                        <span class="layer__text">{{ copy.f1Layer1Text }}</span>
-                    </li>
-                    <li class="layer">
-                        <span class="layer__name">{{ copy.f1Layer2Name }}</span>
-                        <span class="layer__text">{{ copy.f1Layer2Text }}</span>
-                    </li>
-                    <li class="layer">
-                        <span class="layer__name">{{ copy.f1Layer3Name }}</span>
-                        <span class="layer__text">{{ copy.f1Layer3Text }}</span>
-                    </li>
-                    <li class="layer">
-                        <span class="layer__name">{{ copy.f1Layer4Name }}</span>
-                        <span class="layer__text">{{ copy.f1Layer4Text }}</span>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <section id="projects" class="section section--tint">
+        <section id="boundary" class="section section--soft">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>{{ copy.eviTitle }}</h2>
-                    <p>{{ copy.eviLead }}</p>
-                </div>
-                <div class="evi-list">
-                    <article class="evi">
-                        <h3>{{ copy.evi1Title }}</h3>
-                        <p>{{ copy.evi1Text }}</p>
-                    </article>
-                    <article class="evi">
-                        <h3>{{ copy.evi2Title }}</h3>
-                        <p>{{ copy.evi2Text }}</p>
-                    </article>
-                    <article class="evi">
-                        <h3>{{ copy.evi3Title }}</h3>
-                        <p>{{ copy.evi3Text }}</p>
-                    </article>
-                    <article class="evi">
-                        <h3>{{ copy.evi4Title }}</h3>
-                        <p>{{ copy.evi4Text }}</p>
-                    </article>
-                    <article class="evi evi--wide">
-                        <h3>{{ copy.evi5Title }}</h3>
-                        <p>{{ copy.evi5Text }}</p>
+                <header class="section-head">
+                    <p class="eyebrow">
+                        <span class="eyebrow__index">06</span>
+                        <span>{{ copy.eyebrowBoundary }}</span>
+                    </p>
+                    <h2>{{ copy.bdTitle }}</h2>
+                    <p>{{ copy.bdLead }}</p>
+                </header>
+                <div class="bounds">
+                    <article v-for="(item, index) in boundaries" :key="item.title" class="bound">
+                        <span aria-hidden="true" class="bound__no">{{ index < 9 ? '0' + (index + 1) : index + 1 }}</span>
+                        <div class="bound__body">
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.text }}</p>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section class="section">
+        <section id="formalization" class="section">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>{{ copy.treeTitle }}</h2>
-                    <p>{{ copy.treeLead }}</p>
+                <header class="section-head">
+                    <p class="eyebrow">
+                        <span class="eyebrow__index">07</span>
+                        <span>{{ copy.eyebrowFormalization }}</span>
+                    </p>
+                    <h2>{{ copy.fmTitle }}</h2>
+                    <p>{{ copy.fmLead }}</p>
+                </header>
+                <div class="fm-grid">
+                    <article v-for="item in capabilities" :key="item.title" class="fm-card">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </article>
                 </div>
-                <div class="tree">
-                    <pre class="tree__code"><code>{{ treeCode }}</code></pre>
-                    <div class="tree__rows">
-                        <div class="tree__row">
-                            <span class="tree__name">{{ copy.treeCoreName }}</span>
-                            <span>{{ copy.treeCoreText }}</span>
-                        </div>
-                        <div class="tree__row">
-                            <span class="tree__name">{{ copy.treeElemName }}</span>
-                            <span>{{ copy.treeElemText }}</span>
-                        </div>
-                        <div class="tree__row">
-                            <span class="tree__name">{{ copy.treeFutureName }}</span>
-                            <span>{{ copy.treeFutureText }}</span>
-                        </div>
-                    </div>
+                <div class="fm-note">
+                    <p>{{ copy.fmNote }}</p>
+                    <a class="btn btn--ghost" href="/d/status">
+                        {{ copy.fmCta }}
+                        <Icon name="action.arrow-right" size="sm" />
+                    </a>
                 </div>
-                <p class="footnote">{{ copy.treeNote }}</p>
-            </div>
-        </section>
-
-        <section id="status" class="section section--tint">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2>{{ copy.statusTitle }}</h2>
-                    <p>{{ copy.statusLead }}</p>
-                </div>
-                <ol class="status">
-                    <li v-for="row in statusRows" :key="row.id" class="status__row">
-                        <span class="status__id">{{ row.id }}</span>
-                        <span>{{ row.text }}</span>
-                    </li>
-                </ol>
-                <p class="footnote">{{ copy.statusNote }}</p>
             </div>
         </section>
 
         <section class="cta">
+            <div aria-hidden="true" class="cta__grid"></div>
             <div class="wrap cta__inner">
-                <div>
-                    <h2>{{ copy.docsCtaTitle }}</h2>
-                    <p>{{ copy.docsCtaText }}</p>
-                </div>
-                <a class="btn btn--inverse" href="/d">{{ copy.docsCtaButton }}</a>
+                <h2>{{ copy.ctaTitle }}</h2>
+                <p>{{ copy.ctaText }}</p>
+                <a class="btn btn--primary" href="/d">
+                    {{ copy.ctaButton }}
+                    <Icon name="action.arrow-right" size="sm" />
+                </a>
             </div>
         </section>
     </div>
@@ -221,507 +252,891 @@
 <style>
 .home {
     --wrap: 1120px;
-    --fd-on-dark: #f7f8fa;
-    color: var(--vmz-text-ink);
+    --fg: #ededed;
+    --fg-2: #a1a1a1;
+    --fg-3: #8f8f8f;
+    --fg-4: #6f6f6f;
+    --line: #1f1f1f;
+    --line-2: #262626;
+    --line-3: #2e2e2e;
+    --panel: #0a0a0a;
+    --mono: var(--vmz-font-mono);
+    color: var(--fg);
 }
 
 .wrap {
     max-width: var(--wrap);
     margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 40px);
+    padding: 0 clamp(20px, 4vw, 32px);
 }
 
 .hero {
-    border-bottom: 1px solid var(--vmz-line-default);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero__backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 0%, #000000 16%, transparent 76%);
+    mask-image: radial-gradient(ellipse 78% 62% at 50% 0%, #000000 16%, transparent 76%);
+}
+
+.hero__glow {
+    position: absolute;
+    top: -260px;
+    left: 50%;
+    width: min(920px, 92vw);
+    height: 540px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), transparent 72%);
+    filter: blur(6px);
 }
 
 .hero__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(32px, 5vw, 72px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    padding-top: clamp(56px, 8vw, 96px);
-    padding-bottom: clamp(56px, 8vw, 96px);
+    text-align: center;
+    padding-top: clamp(88px, 11vw, 148px);
+    padding-bottom: clamp(72px, 9vw, 112px);
 }
 
-.hero__kicker {
-    margin: 0 0 18px;
-    font-family: var(--vmz-font-mono);
-    font-size: 13px;
-    color: var(--vmz-text-muted);
+.hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 28px;
+    padding: 6px 13px;
+    border: 1px solid var(--line-3);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: var(--fg-2);
+}
+
+.hero__pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
 }
 
 .hero__title {
-    margin: 0 0 20px;
-    max-width: 18em;
-    font-size: clamp(30px, 4.2vw, 50px);
-    line-height: 1.18;
+    max-width: 14em;
+    margin: 0 0 26px;
+    font-size: clamp(42px, 6.2vw, 78px);
+    line-height: 1.06;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    background: linear-gradient(180deg, #ffffff 26%, #8b8b8b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero__lead {
-    margin: 0 0 28px;
-    max-width: 34em;
-    font-size: 17px;
-    line-height: 1.85;
-    color: var(--vmz-text-steel);
+    max-width: 700px;
+    margin: 0 0 34px;
+    font-size: 16.5px;
+    line-height: 1.9;
+    text-wrap: pretty;
+    color: var(--fg-2);
 }
 
 .hero__actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
 }
 
 .hero__note {
     margin: 22px 0 0;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.7;
-    color: var(--vmz-text-muted);
+    color: var(--fg-4);
 }
 
 .btn {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 0 18px;
-    border-radius: 6px;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
     border: 1px solid transparent;
+    border-radius: 8px;
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
-    transition: background 120ms cubic-bezier(0.2, 0, 0, 1), color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+    transition: background 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1),
+        box-shadow 160ms cubic-bezier(0.2, 0, 0, 1), transform 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn--primary {
-    background: var(--vmz-action-primary-background);
-    color: var(--vmz-action-primary-foreground);
+    background: #fafafa;
+    color: #0a0a0a;
 }
 
 .btn--primary:hover {
-    background: var(--vmz-action-primary-hover);
+    background: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 34px rgba(255, 255, 255, 0.14);
 }
 
 .btn--ghost {
-    background: var(--vmz-surface-paper);
-    border-color: var(--vmz-line-strong);
-    color: var(--vmz-text-ink);
+    border-color: var(--line-3);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--fg);
 }
 
 .btn--ghost:hover {
-    background: var(--vmz-surface-mist);
+    border-color: #404040;
+    background: rgba(255, 255, 255, 0.06);
 }
 
-.btn--inverse {
-    background: var(--vmz-surface-paper);
-    color: var(--vmz-text-ink);
-}
-
-.btn--inverse:hover {
-    background: var(--vmz-surface-mist);
-}
-
-.code-card {
-    margin: 0;
-    border: 1px solid var(--vmz-line-default);
-    border-radius: 10px;
-    background: var(--vmz-surface-mist);
+.panel {
+    width: 100%;
+    margin: clamp(52px, 7vw, 80px) 0 0;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #0c0c0c 0%, #080808 100%);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     overflow: hidden;
+    text-align: left;
 }
 
-.code-card__cap {
+.panel__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     padding: 12px 18px;
-    border-bottom: 1px solid var(--vmz-line-default);
-    font-family: var(--vmz-font-mono);
-    font-size: 12px;
-    color: var(--vmz-text-tertiary);
-    background: var(--vmz-surface-paper);
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
 }
 
-.code-card__body {
+.panel__caption {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--fg-3);
+}
+
+.panel__tag {
+    padding: 2px 9px;
+    border: 1px solid var(--line-3);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--fg);
+}
+
+.panel__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+}
+
+.panel__code {
+    min-width: 0;
+    padding: 24px;
+    border-right: 1px solid var(--line);
+}
+
+.panel__code pre {
     margin: 0;
-    padding: 22px 18px;
-    font-family: var(--vmz-font-mono);
-    font-size: 13.5px;
-    line-height: 1.75;
-    color: var(--vmz-text-ink);
     overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: #b8b8b8;
+}
+
+.code-line {
+    display: block;
+    min-height: 1.9em;
     white-space: pre;
 }
 
-.code-card__foot {
-    margin: 0;
-    padding: 12px 18px;
-    border-top: 1px solid var(--vmz-line-default);
-    font-family: var(--vmz-font-mono);
+.panel__foot {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #1a1a1a;
     font-size: 12.5px;
-    color: var(--vmz-text-muted);
+    line-height: 1.75;
+    color: var(--fg-4);
 }
 
-.law {
-    background: var(--vmz-surface-code);
-    color: var(--fd-on-dark);
-    padding: clamp(48px, 6vw, 76px) 0;
+.panel__laws {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 24px 24px;
+}
+
+.panel__law {
+    padding: 15px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.panel__law-label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.panel__law-formula {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--fg);
+}
+
+.panel__example {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: #0e0e0e;
+}
+
+.panel__example-label {
+    display: block;
+    margin-bottom: 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.panel__example-text {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--fg-2);
+}
+
+.section {
+    padding: clamp(76px, 9vw, 116px) 0;
+    border-top: 1px solid #1a1a1a;
+}
+
+.section--soft {
+    background: #050505;
 }
 
 .section-head {
-    max-width: 46em;
-    margin-bottom: clamp(28px, 4vw, 44px);
+    max-width: 760px;
+    margin-bottom: clamp(40px, 5vw, 56px);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.eyebrow__index {
+    color: var(--fg);
 }
 
 .section-head h2 {
-    margin: 0 0 12px;
-    font-size: clamp(23px, 2.6vw, 30px);
-    line-height: 1.3;
+    margin: 0 0 16px;
+    font-size: clamp(30px, 3.7vw, 46px);
+    line-height: 1.12;
     font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: #f5f5f5;
 }
 
 .section-head p {
     margin: 0;
     font-size: 16px;
     line-height: 1.85;
-    color: var(--vmz-text-steel);
+    text-wrap: pretty;
+    color: var(--fg-2);
 }
 
-.section-head--inverse p {
-    color: var(--vmz-text-on-ink);
-    opacity: 0.72;
+.note {
+    margin: 26px 0 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--fg-4);
 }
 
 .law-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    margin: 0;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--panel);
     overflow: hidden;
 }
 
-.law-item {
-    background: var(--vmz-surface-code);
-    padding: 22px 20px;
+.law {
+    padding: 28px 26px;
+    border-right: 1px solid var(--line);
 }
 
-.law-item dt {
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.62);
+.law:last-child {
+    border-right: 0;
 }
 
-.law-item dd {
+.law__label {
     margin: 0;
-    font-family: var(--vmz-font-mono);
-    font-size: clamp(15px, 1.6vw, 19px);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.law__formula {
+    margin: 16px 0;
+    font-family: var(--mono);
+    font-size: clamp(16px, 1.6vw, 20px);
     line-height: 1.5;
-    color: var(--fd-on-dark);
+    color: #ffffff;
 }
 
-.law-note {
-    margin: 20px 0 0;
-    font-size: 13.5px;
-    line-height: 1.75;
-    color: rgba(255, 255, 255, 0.62);
-}
-
-.section {
-    padding: clamp(56px, 7vw, 88px) 0;
-    border-bottom: 1px solid var(--vmz-line-default);
-}
-
-.section--tint {
-    background: var(--vmz-surface-mist);
-}
-
-.col-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 40px);
-}
-
-.col {
-    padding-top: 20px;
-    border-top: 2px solid var(--vmz-text-ink);
-}
-
-.col h3 {
-    margin: 0 0 10px;
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.col p {
+.law__text {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.85;
-    color: var(--vmz-text-steel);
-}
-
-.inst-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--vmz-line-default);
-    border: 1px solid var(--vmz-line-default);
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.inst {
-    background: var(--vmz-surface-paper);
-    padding: 24px clamp(20px, 3vw, 28px);
-}
-
-.inst h3 {
-    margin: 0 0 12px;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.inst p {
-    margin: 0;
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.8;
-    color: var(--vmz-text-steel);
+    color: var(--fg-3);
 }
 
-.inst .formula {
-    margin: 0 0 12px;
-    font-family: var(--vmz-font-mono);
-    font-size: 15px;
-    color: var(--vmz-brand-primary);
-}
-
-.footnote {
-    margin: 24px 0 0;
-    font-size: 13px;
-    line-height: 1.75;
-    color: var(--vmz-text-muted);
-}
-
-.split {
+.uni {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(32px, 5vw, 72px);
     align-items: start;
 }
 
-.split__copy .section-head {
-    margin-bottom: 20px;
+.uni__copy p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--fg-2);
 }
 
-.note {
+.uni__copy .uni__formula {
+    margin: 0 0 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--line-2);
+    border-left: 2px solid #ffffff;
+    border-radius: 0 10px 10px 0;
+    background: var(--panel);
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--fg);
+}
+
+.uni__example {
+    margin-top: 26px;
+    padding: 18px 20px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.uni__copy .uni__example-title {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--fg-4);
+}
+
+.uni__copy .uni__example-line {
     margin: 0;
-    padding: 16px 18px;
-    border-left: 2px solid var(--vmz-brand-primary);
-    background: var(--vmz-surface-mist);
-    font-size: 13.5px;
-    line-height: 1.8;
-    color: var(--vmz-text-steel);
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--fg);
+}
+
+.uni__panel {
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.uni__row {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.uni__row:last-child {
+    border-bottom: 0;
+}
+
+.uni__row span {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.uni__row code {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.75;
+    color: #d4d4d4;
+}
+
+.f1 {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.f1__aside {
+    position: sticky;
+    top: 92px;
+}
+
+.f1__aside .note {
+    margin: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--line-2);
+    border-left: 2px solid #ffffff;
+    border-radius: 0 10px 10px 0;
+    background: var(--panel);
 }
 
 .layers {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--vmz-line-default);
+    border-top: 1px solid var(--line-2);
 }
 
 .layer {
     display: grid;
-    grid-template-columns: 148px minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--vmz-line-default);
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.layer__name {
-    font-family: var(--vmz-font-mono);
-    font-size: 13.5px;
-    color: var(--vmz-brand-primary);
+.layer__no {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: var(--fg-4);
 }
 
-.layer__text {
+.layer h3 {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg);
+}
+
+.layer p {
+    margin: 0;
     font-size: 14px;
     line-height: 1.8;
-    color: var(--vmz-text-steel);
+    color: var(--fg-3);
 }
 
-.evi-list {
+.der {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--vmz-line-default);
-    border: 1px solid var(--vmz-line-default);
-    border-radius: 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+.der__copy {
+    padding: 28px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+.der__copy .der__formula {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: clamp(18px, 2vw, 24px);
+    color: #ffffff;
+}
+
+.der__copy .der__leibniz {
+    margin: 0 0 22px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--fg-2);
+}
+
+.der__leibniz span {
+    margin-right: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.der__copy p {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--fg-2);
+}
+
+.der__copy p:last-child {
+    margin-bottom: 0;
+}
+
+.code-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: #080808;
     overflow: hidden;
 }
 
-.evi {
-    background: var(--vmz-surface-paper);
-    padding: 22px clamp(20px, 3vw, 26px);
-}
-
-.evi--wide {
-    grid-column: 1 / -1;
-}
-
-.evi h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.evi p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--vmz-text-steel);
-}
-
-.tree {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(24px, 3vw, 40px);
-    align-items: start;
-}
-
-.tree__code {
-    margin: 0;
-    padding: 20px;
-    background: var(--vmz-surface-code);
-    color: var(--fd-on-dark);
-    border-radius: 8px;
-    font-family: var(--vmz-font-mono);
-    font-size: 12.5px;
-    line-height: 1.9;
-    overflow-x: auto;
-    white-space: pre;
-}
-
-.tree__rows {
+.code-card__bar {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #1a1a1a;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--fg-4);
 }
 
-.tree__row {
-    display: grid;
-    grid-template-columns: 196px minmax(0, 1fr);
-    gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--vmz-line-default);
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--vmz-text-steel);
+.code-card__dots {
+    display: inline-flex;
+    gap: 6px;
 }
 
-.tree__row:first-child {
-    border-top: 1px solid var(--vmz-line-default);
+.code-card__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2a2a2a;
 }
 
-.tree__name {
-    font-family: var(--vmz-font-mono);
-    font-size: 13px;
-    color: var(--vmz-text-ink);
-}
-
-.status {
+.code-card pre {
+    flex: 1;
     margin: 0;
-    padding: 0;
-    list-style: none;
+    padding: 22px 20px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.95;
+    color: #b8b8b8;
+}
+
+.inst-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 32px;
-}
-
-.status__row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
     gap: 12px;
+}
+
+.inst {
+    padding: 28px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--panel);
+    transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1), background 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.inst:hover {
+    border-color: #404040;
+    background: #0c0c0c;
+}
+
+.inst__formula {
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.inst h3 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+}
+
+.inst__text {
+    margin: 0;
     font-size: 14px;
-    line-height: 1.8;
-    color: var(--vmz-text-steel);
+    line-height: 1.85;
+    color: var(--fg-3);
 }
 
-.status__id {
-    font-family: var(--vmz-font-mono);
-    font-size: 13px;
-    color: var(--vmz-text-ink);
+.bounds {
+    border-top: 1px solid var(--line-2);
 }
 
-.cta {
-    background: var(--vmz-surface-inverse);
-    color: var(--vmz-text-on-inverse);
-    padding: clamp(44px, 5vw, 64px) 0;
+.bound {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 20px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.cta__inner {
+.bound__no {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: var(--fg-4);
+}
+
+.bound h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+}
+
+.bound p {
+    margin: 0;
+    max-width: 72em;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--fg-3);
+}
+
+.fm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fm-card {
+    padding: 26px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+.fm-card h3 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+}
+
+.fm-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--fg-3);
+}
+
+.fm-note {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     flex-wrap: wrap;
+    margin-top: 22px;
+    padding: 20px 24px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.fm-note p {
+    margin: 0;
+    max-width: 62em;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--fg-3);
+}
+
+.cta {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(88px, 10vw, 140px) 0;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+.cta__grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000000 8%, transparent 76%);
+    mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000000 8%, transparent 76%);
+    pointer-events: none;
+}
+
+.cta::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -280px;
+    width: min(880px, 90vw);
+    height: 520px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.1), transparent 72%);
+    pointer-events: none;
+}
+
+.cta__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .cta h2 {
-    margin: 0 0 8px;
-    font-size: clamp(21px, 2.4vw, 26px);
+    margin: 0 0 16px;
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.1;
     font-weight: 600;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    color: #f5f5f5;
 }
 
 .cta p {
-    margin: 0;
-    max-width: 46em;
-    font-size: 14.5px;
-    line-height: 1.8;
-    color: var(--vmz-text-on-inverse);
-    opacity: 0.72;
+    max-width: 600px;
+    margin: 0 0 30px;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--fg-2);
+}
+
+@media (max-width: 1024px) {
+    .panel__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .panel__code {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .panel__laws {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 20px;
+        padding-top: 20px;
+    }
+    .panel__law {
+        border-bottom: 0;
+        padding-top: 0;
+    }
+    .panel__example {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 960px) {
-    .hero__inner {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 36px;
-    }
-    .col-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-    }
-    .split {
+    .uni,
+    .f1,
+    .der {
         grid-template-columns: minmax(0, 1fr);
     }
-    .tree {
+    .f1__aside {
+        position: static;
+    }
+    .law-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+    .law {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .law:last-child {
+        border-bottom: 0;
     }
 }
 
 @media (max-width: 760px) {
-    .law-grid {
+    .panel__laws {
         grid-template-columns: minmax(0, 1fr);
     }
     .inst-grid,
-    .evi-list {
+    .fm-grid {
         grid-template-columns: minmax(0, 1fr);
     }
-    .evi--wide {
-        grid-column: auto;
-    }
-    .status {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .layer,
-    .tree__row {
+    .uni__row {
         grid-template-columns: minmax(0, 1fr);
         gap: 6px;
+    }
+    .bound {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero__title {
+        font-size: clamp(34px, 10vw, 46px);
+    }
+    .hero__actions .btn {
+        width: 100%;
+    }
+    .layer {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+    }
+    .fm-note {
+        align-items: flex-start;
+    }
+    .fm-note .btn {
+        width: 100%;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .btn {
+    .btn,
+    .inst {
         transition: none;
+    }
+    .btn--primary:hover {
+        transform: none;
     }
 }
 </style>
@@ -734,15 +1149,41 @@ import { pageMeta, pageTitlePair } from "../page-meta.ts";
 export default class IndexPage {
     static meta = pageMeta(
         "home",
-        "以广义对数形式映射 ℓ 为主体的形式导数理论：定义、实例、一元域底座与 Lean 4 证明工程。",
-        "Formal derivative theory built around the generalized logarithmic map ℓ: definition, instances, the F₁ foundation, and Lean 4 proof projects.",
+        "以广义对数形式映射 ℓ 为主体的形式导数理论：定义、万有值域、一元域、权导子与实例。",
+        "Formal derivative theory built around the generalized logarithmic map ℓ: definition, universal codomain, F₁, weighted derivations, and instances.",
     );
 
     locale = readLocale();
     sourceHref = SOURCE_HREF;
     copy = this.snapshot();
-    statusRows = this.buildStatus();
-    treeCode = "FormalDerivative/\n  projects/\n    formal-derivative.lean/\n      formal-derivative/            # core\n      formal-derivative-elementary/ # problems";
+    heroCodeLines = [
+        "abbrev LogMap (M A : Type*) [Monoid M] [AddCommMonoid A] :",
+        "    Type _ :=",
+        "  M →* Multiplicative A",
+        "",
+        "theorem LogMap.map_mul_add (ℓ : LogMap M A) (a b : M) :",
+        "    ℓ (a * b) = ℓ a + ℓ b :=",
+        "  map_mul ℓ a b",
+    ];
+    derivationCodeLines = [
+        "noncomputable def weightedDerivation",
+        "    (w : M → R) : MonoidAlgebra R M →ₗ[R] MonoidAlgebra R M",
+        "",
+        "@[simp] theorem weightedDerivation_single",
+        "    (w : M → R) (m : M) (r : R) :",
+        "    weightedDerivation w (single m r) =",
+        "      single m (r * w m)",
+        "",
+        "theorem weightedDerivation_leibniz",
+        "    (hw : ∀ a b, w (a * b) = w a + w b) :",
+        "    ∂ (f * g) = ∂ f * g + f * ∂ g",
+    ];
+    panelLaws = this.buildPanelLaws();
+    laws = this.buildLaws();
+    layers = this.buildLayers();
+    instances = this.buildInstances();
+    boundaries = this.buildBoundaries();
+    capabilities = this.buildCapabilities();
     _unwatch = null;
 
     snapshot() {
@@ -753,96 +1194,119 @@ export default class IndexPage {
             heroCtaDocs: t.heroCtaDocs(),
             heroCtaSource: t.heroCtaSource(),
             heroNote: t.heroNote(),
-            codeCaption: t.codeCaption(),
-            codeBody: t.codeBody(),
+            panelCaption: t.panelCaption(),
+            panelTag: t.panelTag(),
+            panelExampleLabel: t.panelExampleLabel(),
+            panelExampleText: t.panelExampleText(),
+            panelFoot: t.panelFoot(),
+            eyebrowDefinition: t.eyebrowDefinition(),
+            eyebrowUniversal: t.eyebrowUniversal(),
+            eyebrowF1: t.eyebrowF1(),
+            eyebrowDerivation: t.eyebrowDerivation(),
+            eyebrowInstances: t.eyebrowInstances(),
+            eyebrowBoundary: t.eyebrowBoundary(),
+            eyebrowFormalization: t.eyebrowFormalization(),
             defTitle: t.defTitle(),
             defLead: t.defLead(),
-            defLawLabel: t.defLawLabel(),
-            defLaw: t.defLaw(),
-            defUnitLabel: t.defUnitLabel(),
-            defUnit: t.defUnit(),
-            defPowLabel: t.defPowLabel(),
-            defPow: t.defPow(),
-            defRemark: t.defRemark(),
-            whyTitle: t.whyTitle(),
-            whyLead: t.whyLead(),
-            why1Title: t.why1Title(),
-            why1Text: t.why1Text(),
-            why2Title: t.why2Title(),
-            why2Text: t.why2Text(),
-            why3Title: t.why3Title(),
-            why3Text: t.why3Text(),
-            instTitle: t.instTitle(),
-            instLead: t.instLead(),
-            inst1Name: t.inst1Name(),
-            inst1Formula: t.inst1Formula(),
-            inst1Text: t.inst1Text(),
-            inst2Name: t.inst2Name(),
-            inst2Formula: t.inst2Formula(),
-            inst2Text: t.inst2Text(),
-            inst3Name: t.inst3Name(),
-            inst3Formula: t.inst3Formula(),
-            inst3Text: t.inst3Text(),
-            inst4Name: t.inst4Name(),
-            inst4Formula: t.inst4Formula(),
-            inst4Text: t.inst4Text(),
-            instFootnote: t.instFootnote(),
+            defNote: t.defNote(),
+            uniTitle: t.uniTitle(),
+            uniLead: t.uniLead(),
+            uniFormula: t.uniFormula(),
+            uniP1: t.uniP1(),
+            uniP2: t.uniP2(),
+            uniExampleTitle: t.uniExampleTitle(),
+            uniExampleLine: t.uniExampleLine(),
+            uniDomainLabel: t.uniDomainLabel(),
+            uniDomainValue: t.uniDomainValue(),
+            uniCodomainLabel: t.uniCodomainLabel(),
+            uniCodomainValue: t.uniCodomainValue(),
+            uniRuleLabel: t.uniRuleLabel(),
+            uniRuleValue: t.uniRuleValue(),
             f1Title: t.f1Title(),
             f1Lead: t.f1Lead(),
-            f1Layer1Name: t.f1Layer1Name(),
-            f1Layer1Text: t.f1Layer1Text(),
-            f1Layer2Name: t.f1Layer2Name(),
-            f1Layer2Text: t.f1Layer2Text(),
-            f1Layer3Name: t.f1Layer3Name(),
-            f1Layer3Text: t.f1Layer3Text(),
-            f1Layer4Name: t.f1Layer4Name(),
-            f1Layer4Text: t.f1Layer4Text(),
             f1Note: t.f1Note(),
-            eviTitle: t.eviTitle(),
-            eviLead: t.eviLead(),
-            evi1Title: t.evi1Title(),
-            evi1Text: t.evi1Text(),
-            evi2Title: t.evi2Title(),
-            evi2Text: t.evi2Text(),
-            evi3Title: t.evi3Title(),
-            evi3Text: t.evi3Text(),
-            evi4Title: t.evi4Title(),
-            evi4Text: t.evi4Text(),
-            evi5Title: t.evi5Title(),
-            evi5Text: t.evi5Text(),
-            treeTitle: t.treeTitle(),
-            treeLead: t.treeLead(),
-            treeCoreName: t.treeCoreName(),
-            treeCoreText: t.treeCoreText(),
-            treeElemName: t.treeElemName(),
-            treeElemText: t.treeElemText(),
-            treeFutureName: t.treeFutureName(),
-            treeFutureText: t.treeFutureText(),
-            treeNote: t.treeNote(),
-            statusTitle: t.statusTitle(),
-            statusLead: t.statusLead(),
-            statusNote: t.statusNote(),
-            docsCtaTitle: t.docsCtaTitle(),
-            docsCtaText: t.docsCtaText(),
-            docsCtaButton: t.docsCtaButton(),
+            derTitle: t.derTitle(),
+            derLead: t.derLead(),
+            derFormula: t.derFormula(),
+            derLeibnizLabel: t.derLeibnizLabel(),
+            derLeibniz: t.derLeibniz(),
+            derP1: t.derP1(),
+            derP2: t.derP2(),
+            derCodeCaption: t.derCodeCaption(),
+            instTitle: t.instTitle(),
+            instLead: t.instLead(),
+            instNote: t.instNote(),
+            bdTitle: t.bdTitle(),
+            bdLead: t.bdLead(),
+            fmTitle: t.fmTitle(),
+            fmLead: t.fmLead(),
+            fmNote: t.fmNote(),
+            fmCta: t.fmCta(),
+            ctaTitle: t.ctaTitle(),
+            ctaText: t.ctaText(),
+            ctaButton: t.ctaButton(),
         };
     }
 
-    buildStatus() {
+    buildPanelLaws() {
         return [
-            { id: "P0", text: t.statusP0() },
-            { id: "P1", text: t.statusP1() },
-            { id: "P2", text: t.statusP2() },
-            { id: "P3", text: t.statusP3() },
-            { id: "P4", text: t.statusP4() },
-            { id: "P5", text: t.statusP5() },
+            { label: t.panelLawLabel(), formula: t.panelLaw() },
+            { label: t.panelUnitLabel(), formula: t.panelUnit() },
+            { label: t.panelPowLabel(), formula: t.panelPow() },
+        ];
+    }
+
+    buildLaws() {
+        return [
+            { label: t.def1Label(), formula: t.def1Formula(), text: t.def1Text() },
+            { label: t.def2Label(), formula: t.def2Formula(), text: t.def2Text() },
+            { label: t.def3Label(), formula: t.def3Formula(), text: t.def3Text() },
+        ];
+    }
+
+    buildLayers() {
+        return [
+            { name: t.f1Layer1Name(), text: t.f1Layer1Text() },
+            { name: t.f1Layer2Name(), text: t.f1Layer2Text() },
+            { name: t.f1Layer3Name(), text: t.f1Layer3Text() },
+            { name: t.f1Layer4Name(), text: t.f1Layer4Text() },
+        ];
+    }
+
+    buildInstances() {
+        return [
+            { name: t.inst1Name(), formula: t.inst1Formula(), text: t.inst1Text() },
+            { name: t.inst2Name(), formula: t.inst2Formula(), text: t.inst2Text() },
+            { name: t.inst3Name(), formula: t.inst3Formula(), text: t.inst3Text() },
+            { name: t.inst4Name(), formula: t.inst4Formula(), text: t.inst4Text() },
+        ];
+    }
+
+    buildBoundaries() {
+        return [
+            { title: t.bd1Title(), text: t.bd1Text() },
+            { title: t.bd2Title(), text: t.bd2Text() },
+            { title: t.bd3Title(), text: t.bd3Text() },
+        ];
+    }
+
+    buildCapabilities() {
+        return [
+            { title: t.fm1Title(), text: t.fm1Text() },
+            { title: t.fm2Title(), text: t.fm2Text() },
+            { title: t.fm3Title(), text: t.fm3Text() },
         ];
     }
 
     refresh() {
         this.locale = readLocale();
         this.copy = this.snapshot();
-        this.statusRows = this.buildStatus();
+        this.panelLaws = this.buildPanelLaws();
+        this.laws = this.buildLaws();
+        this.layers = this.buildLayers();
+        this.instances = this.buildInstances();
+        this.boundaries = this.buildBoundaries();
+        this.capabilities = this.buildCapabilities();
     }
 
     onMount() {
