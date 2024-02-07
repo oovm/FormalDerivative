@@ -1,0 +1,15 @@
+<template>
+    <DocsArticle :pageKey="'f1'" />
+</template>
+
+<script client>
+import { pageMeta } from "../../page-meta.ts";
+
+export default class DocsF1Page {
+    static meta = pageMeta(
+        "f1",
+        "一元域的四层结构：乘法对象、态射、域公理规格与域完成，以及自由线性化的泛性质。",
+        "The four layers of the field with one element: multiplicative objects, morphisms, field-axiom specifications, and field completion, plus free linearization.",
+    );
+}
+</script>

@@ -1,0 +1,15 @@
+<template>
+    <DocsArticle :pageKey="'universal'" />
+</template>
+
+<script client>
+import { pageMeta } from "../../page-meta.ts";
+
+export default class DocsUniversalPage {
+    static meta = pageMeta(
+        "universal",
+        "素数索引上的整数有限支撑函数、唯一延拓与展开公式，以及定义域指数与万有系数的类型边界。",
+        "Integer finitely-supported functions on primes, unique extension and expansion, and the type boundary between domain exponents and universal coefficients.",
+    );
+}
+</script>
