@@ -26,7 +26,6 @@
                 <h2>{{ readTitle }}</h2>
                 <p>{{ readText }}</p>
             </div>
-            <aside class="hub__note">{{ note }}</aside>
         </div>
     </section>
 </template>
@@ -196,7 +195,7 @@
 
 .hub__reading {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(32px, 5vw, 72px);
     align-items: start;
     margin-top: clamp(56px, 7vw, 88px);
@@ -215,17 +214,6 @@
     margin: 0;
     font-size: 15px;
     line-height: 1.9;
-    color: var(--vmz-text-steel);
-}
-
-.hub__note {
-    padding: 18px 20px;
-    border: 1px solid var(--vmz-line-default);
-    border-left: 2px solid var(--fd-accent, #ffffff);
-    border-radius: 0 8px 8px 0;
-    background: rgba(255, 255, 255, 0.025);
-    font-size: 13.5px;
-    line-height: 1.85;
     color: var(--vmz-text-steel);
 }
 
@@ -264,7 +252,6 @@ export default class DocsHub {
     cards = this.buildCards();
     readTitle = d.ovReadTitle();
     readText = d.ovReadP1();
-    note = d.ovNote();
     _unwatch = null;
 
     buildCards() {
@@ -297,27 +284,6 @@ export default class DocsHub {
                 title: d.docNavInstances(),
                 text: d.inLede(),
             },
-            {
-                key: "proofs",
-                href: "/d/proofs",
-                group: d.docGroupInstances(),
-                title: d.docNavProofs(),
-                text: d.prLede(),
-            },
-            {
-                key: "build",
-                href: "/d/build",
-                group: d.docGroupFormalization(),
-                title: d.docNavBuild(),
-                text: d.buLede(),
-            },
-            {
-                key: "status",
-                href: "/d/status",
-                group: d.docGroupFormalization(),
-                title: d.docNavStatus(),
-                text: d.stLede(),
-            },
         ];
     }
 
@@ -329,7 +295,6 @@ export default class DocsHub {
         this.cards = this.buildCards();
         this.readTitle = d.ovReadTitle();
         this.readText = d.ovReadP1();
-        this.note = d.ovNote();
     }
 
     onMount() {

@@ -77,7 +77,7 @@
                     <span class="fd-footer__label">{{ copy.footDocs }}</span>
                     <a href="/d">{{ copy.navDocs }}</a>
                     <a href="/d/theory">{{ copy.footTheory }}</a>
-                    <a href="/d/status">{{ copy.footFormal }}</a>
+                    <a href="/d/instances">{{ copy.footInstances }}</a>
                 </div>
                 <div class="fd-footer__col">
                     <span class="fd-footer__label">{{ copy.footSource }}</span>
@@ -498,7 +498,7 @@ export default class Application {
             footTagline: t.footTagline(),
             footDocs: t.footDocs(),
             footTheory: t.footTheory(),
-            footFormal: t.footFormal(),
+            footInstances: t.footInstances(),
             footSource: t.footSource(),
             footLicense: t.footLicense(),
             footCopyright: t.footCopyright(),
