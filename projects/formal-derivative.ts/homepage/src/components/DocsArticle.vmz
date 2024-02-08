@@ -272,16 +272,13 @@ import * as d from "#locales/docs";
 import { bindPageTitle, readLocale, watchLocale } from "../locale.ts";
 import { pageTitlePair } from "../page-meta.ts";
 
-const ORDER = ["overview", "theory", "universal", "f1", "instances", "proofs", "build", "status"];
+const ORDER = ["overview", "theory", "universal", "f1", "instances"];
 const HREF = {
     overview: "/d",
     theory: "/d/theory",
     universal: "/d/universal",
     f1: "/d/f1",
     instances: "/d/instances",
-    proofs: "/d/proofs",
-    build: "/d/build",
-    status: "/d/status",
 };
 const LABEL = {
     overview: d.docNavOverview,
@@ -289,9 +286,6 @@ const LABEL = {
     universal: d.docNavUniversal,
     f1: d.docNavF1,
     instances: d.docNavInstances,
-    proofs: d.docNavProofs,
-    build: d.docNavBuild,
-    status: d.docNavStatus,
 };
 
 function p(fn) {
@@ -447,97 +441,6 @@ export default class DocsArticle {
                 ],
             };
         }
-        if (key === "proofs") {
-            return {
-                title: d.prTitle(),
-                lede: d.prLede(),
-                sections: [
-                    {
-                        heading: d.prE1Title(),
-                        blocks: [p(d.prE1P1), p(d.prE1P2)],
-                    },
-                    {
-                        heading: d.prE2Title(),
-                        blocks: [p(d.prE2P1), p(d.prE2P2)],
-                    },
-                    {
-                        heading: d.prE3Title(),
-                        blocks: [p(d.prE3P1), p(d.prE3P2), f(d.prE3Formula), p(d.prE3P3)],
-                    },
-                    {
-                        heading: d.prC1Title(),
-                        blocks: [p(d.prC1P1), f(d.prC1Formula)],
-                    },
-                    {
-                        heading: d.prPolyTitle(),
-                        blocks: [p(d.prPolyP1)],
-                    },
-                    {
-                        heading: d.prD1Title(),
-                        blocks: [p(d.prD1P1), f(d.prD1Formula), n(d.prNote)],
-                    },
-                    {
-                        heading: d.prA1Title(),
-                        blocks: [p(d.prA1P1)],
-                    },
-                ],
-            };
-        }
-        if (key === "build") {
-            return {
-                title: d.buTitle(),
-                lede: d.buLede(),
-                sections: [
-                    {
-                        heading: d.buLayoutTitle(),
-                        blocks: [p(d.buLayoutP1), p(d.buLayoutP2)],
-                    },
-                    {
-                        heading: d.buBuildTitle(),
-                        blocks: [p(d.buBuildP1), f(d.buBuildFormula), p(d.buBuildP2)],
-                    },
-                    {
-                        heading: d.buAuditTitle(),
-                        blocks: [p(d.buAuditP1), p(d.buAuditP2)],
-                    },
-                    {
-                        heading: d.buRulesTitle(),
-                        blocks: [p(d.buRulesP1), p(d.buRulesP2), n(d.buNote)],
-                    },
-                ],
-            };
-        }
-        if (key === "status") {
-            return {
-                title: d.stTitle(),
-                lede: d.stLede(),
-                sections: [
-                    {
-                        heading: d.stStagesTitle(),
-                        blocks: [
-                            f(d.stP0),
-                            f(d.stP1),
-                            f(d.stP2),
-                            f(d.stP3),
-                            f(d.stP4),
-                            f(d.stP5),
-                        ],
-                    },
-                    {
-                        heading: d.stAcceptTitle(),
-                        blocks: [p(d.stAcceptP1), p(d.stAcceptP2)],
-                    },
-                    {
-                        heading: d.stClaimsTitle(),
-                        blocks: [p(d.stClaimsP1), p(d.stClaimsP2)],
-                    },
-                    {
-                        heading: d.noteHeading(),
-                        blocks: [n(d.stNote)],
-                    },
-                ],
-            };
-        }
         return {
             title: d.ovTitle(),
             lede: d.ovLede(),
@@ -549,10 +452,6 @@ export default class DocsArticle {
                 {
                     heading: d.ovReadTitle(),
                     blocks: [p(d.ovReadP1)],
-                },
-                {
-                    heading: d.ovBoundaryTitle(),
-                    blocks: [p(d.ovBoundaryP1), p(d.ovBoundaryP2), n(d.ovNote)],
                 },
             ],
         };

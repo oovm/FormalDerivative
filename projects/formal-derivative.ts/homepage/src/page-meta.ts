@@ -6,10 +6,7 @@ export type PageTitleKey =
     | "theory"
     | "universal"
     | "f1"
-    | "instances"
-    | "proofs"
-    | "build"
-    | "status";
+    | "instances";
 
 const TITLES: Record<PageTitleKey, { zh: string; en: string }> = {
     home: {
@@ -35,18 +32,6 @@ const TITLES: Record<PageTitleKey, { zh: string; en: string }> = {
     instances: {
         zh: "实例与对照 · 形式导数文档",
         en: "Instances · Formal Derivative docs",
-    },
-    proofs: {
-        zh: "证明工程 · 形式导数文档",
-        en: "Proof projects · Formal Derivative docs",
-    },
-    build: {
-        zh: "构建与验证 · 形式导数文档",
-        en: "Build and verify · Formal Derivative docs",
-    },
-    status: {
-        zh: "验收边界 · 形式导数文档",
-        en: "Acceptance · Formal Derivative docs",
     },
 };
 
