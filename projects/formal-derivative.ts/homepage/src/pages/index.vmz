@@ -1,13 +1,9 @@
 <template>
     <div class="home">
         <section class="hero">
-            <div aria-hidden="true" class="hero__backdrop">
-                <div class="hero__grid"></div>
-                <div class="hero__glow"></div>
-            </div>
             <div class="wrap hero__inner">
                 <p class="hero__badge">
-                    <span aria-hidden="true" class="hero__pulse"></span>
+                    <span aria-hidden="true" class="hero__dot"></span>
                     {{ copy.heroKicker }}
                 </p>
                 <h1 class="hero__title">{{ copy.heroTitle }}</h1>
@@ -26,12 +22,26 @@
 
                 <figure class="panel">
                     <div class="panel__bar">
-                        <span class="panel__caption">{{ copy.panelCaption }}</span>
+                        <a class="panel__caption" :href="leanLogMapHref" rel="noopener">
+                            {{ copy.panelCaption }}
+                            <Icon name="action.external" size="sm" />
+                        </a>
                         <span class="panel__tag">{{ copy.panelTag }}</span>
                     </div>
                     <div class="panel__body">
-                        <div class="panel__code">
-                            <pre><code><span v-for="(line, index) in heroCodeLines" :key="index" class="code-line">{{ line === '' ? ' ' : line }}</span></code></pre>
+                        <div class="panel__definition">
+                            <div class="panel__field">
+                                <span>{{ copy.panelDomainLabel }}</span>
+                                <p>{{ copy.panelDomainValue }}</p>
+                            </div>
+                            <div class="panel__field">
+                                <span>{{ copy.panelCodomainLabel }}</span>
+                                <p>{{ copy.panelCodomainValue }}</p>
+                            </div>
+                            <div class="panel__field">
+                                <span>{{ copy.panelMapLabel }}</span>
+                                <p>{{ copy.panelMapValue }}</p>
+                            </div>
                             <p class="panel__foot">{{ copy.panelFoot }}</p>
                         </div>
                         <div class="panel__laws">
@@ -148,20 +158,30 @@
                 <div class="der">
                     <div class="der__copy">
                         <p class="der__formula">{{ copy.derFormula }}</p>
-                        <p class="der__leibniz">
-                            <span>{{ copy.derLeibnizLabel }}</span>
-                            {{ copy.derLeibniz }}
-                        </p>
                         <p>{{ copy.derP1 }}</p>
                         <p>{{ copy.derP2 }}</p>
                     </div>
-                    <figure class="code-card">
-                        <div class="code-card__bar">
-                            <span aria-hidden="true" class="code-card__dots"><i></i><i></i><i></i></span>
-                            <span>{{ copy.derCodeCaption }}</span>
+                    <div class="der__panel">
+                        <p class="der__panel-title">{{ copy.derPanelTitle }}</p>
+                        <div class="der__row">
+                            <span>{{ copy.derLeibnizLabel }}</span>
+                            <p>{{ copy.derLeibniz }}</p>
                         </div>
-                        <pre><code><span v-for="(line, index) in derivationCodeLines" :key="index" class="code-line">{{ line === '' ? ' ' : line }}</span></code></pre>
-                    </figure>
+                        <div class="der__row">
+                            <span>{{ copy.derIterationLabel }}</span>
+                            <p>{{ copy.derIteration }}</p>
+                        </div>
+                        <div class="der__row">
+                            <span>{{ copy.derLinearLabel }}</span>
+                            <p>{{ copy.derLinear }}</p>
+                        </div>
+                        <p class="der__source">
+                            <a :href="leanDerivationHref" rel="noopener">
+                                {{ copy.derSourceLabel }}
+                                <Icon name="action.external" size="sm" />
+                            </a>
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -210,7 +230,6 @@
         </section>
 
         <section class="cta">
-            <div aria-hidden="true" class="cta__grid"></div>
             <div class="wrap cta__inner">
                 <h2>{{ copy.ctaTitle }}</h2>
                 <p>{{ copy.ctaText }}</p>
@@ -250,33 +269,6 @@
     border-bottom: 1px solid var(--line);
 }
 
-.hero__backdrop {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.hero__grid {
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 0%, #000000 16%, transparent 76%);
-    mask-image: radial-gradient(ellipse 78% 62% at 50% 0%, #000000 16%, transparent 76%);
-}
-
-.hero__glow {
-    position: absolute;
-    top: -260px;
-    left: 50%;
-    width: min(920px, 92vw);
-    height: 540px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), transparent 72%);
-    filter: blur(6px);
-}
-
 .hero__inner {
     position: relative;
     display: flex;
@@ -302,12 +294,11 @@
     color: var(--fg-2);
 }
 
-.hero__pulse {
+.hero__dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
 }
 
 .hero__title {
@@ -318,10 +309,7 @@
     font-weight: 600;
     letter-spacing: -0.04em;
     text-wrap: balance;
-    background: linear-gradient(180deg, #ffffff 26%, #8b8b8b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #f5f5f5;
 }
 
 .hero__lead {
@@ -360,7 +348,7 @@
     font-weight: 500;
     text-decoration: none;
     transition: background 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1),
-        box-shadow 160ms cubic-bezier(0.2, 0, 0, 1), transform 160ms cubic-bezier(0.2, 0, 0, 1);
+        color 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn--primary {
@@ -370,8 +358,6 @@
 
 .btn--primary:hover {
     background: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 10px 34px rgba(255, 255, 255, 0.14);
 }
 
 .btn--ghost {
@@ -390,8 +376,7 @@
     margin: clamp(52px, 7vw, 80px) 0 0;
     border: 1px solid var(--line-2);
     border-radius: 14px;
-    background: linear-gradient(180deg, #0c0c0c 0%, #080808 100%);
-    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    background: #0a0a0a;
     overflow: hidden;
     text-align: left;
 }
@@ -407,10 +392,18 @@
 }
 
 .panel__caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-family: var(--mono);
     font-size: 11.5px;
     letter-spacing: 0.02em;
     color: var(--fg-3);
+    text-decoration: none;
+}
+
+.panel__caption:hover {
+    color: var(--fg);
 }
 
 .panel__tag {
@@ -424,34 +417,44 @@
 
 .panel__body {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.panel__code {
+.panel__definition {
     min-width: 0;
     padding: 24px;
     border-right: 1px solid var(--line);
 }
 
-.panel__code pre {
-    margin: 0;
-    overflow-x: auto;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.9;
-    color: #b8b8b8;
+.panel__field {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a1a;
 }
 
-.code-line {
+.panel__field:first-child {
+    padding-top: 0;
+}
+
+.panel__field span {
     display: block;
-    min-height: 1.9em;
-    white-space: pre;
+    margin-bottom: 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.panel__field p {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--fg);
 }
 
 .panel__foot {
     margin: 18px 0 0;
-    padding-top: 14px;
-    border-top: 1px solid #1a1a1a;
     font-size: 12.5px;
     line-height: 1.75;
     color: var(--fg-4);
@@ -771,22 +774,6 @@
     color: #ffffff;
 }
 
-.der__copy .der__leibniz {
-    margin: 0 0 22px;
-    font-family: var(--mono);
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--fg-2);
-}
-
-.der__leibniz span {
-    margin-right: 8px;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--fg-4);
-}
-
 .der__copy p {
     margin: 0 0 14px;
     font-size: 14.5px;
@@ -798,48 +785,62 @@
     margin-bottom: 0;
 }
 
-.code-card {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
+.der__panel {
+    padding: 8px 24px 24px;
     border: 1px solid var(--line-2);
     border-radius: 14px;
-    background: #080808;
-    overflow: hidden;
+    background: var(--panel);
 }
 
-.code-card__bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 18px;
+.der__panel-title {
+    margin: 0;
+    padding: 16px 0;
     border-bottom: 1px solid #1a1a1a;
     font-family: var(--mono);
-    font-size: 11.5px;
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
     color: var(--fg-4);
 }
 
-.code-card__dots {
-    display: inline-flex;
-    gap: 6px;
+.der__row {
+    padding: 16px 0;
+    border-bottom: 1px solid #1a1a1a;
 }
 
-.code-card__dots i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2a2a2a;
-}
-
-.code-card pre {
-    flex: 1;
-    margin: 0;
-    padding: 22px 20px;
-    overflow-x: auto;
+.der__row span {
+    display: block;
+    margin-bottom: 7px;
     font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.95;
-    color: #b8b8b8;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+}
+
+.der__row p {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--fg);
+}
+
+.der__source {
+    margin: 18px 0 0;
+    font-size: 12.5px;
+}
+
+.der__source a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--fg-2);
+    text-decoration: none;
+}
+
+.der__source a:hover {
+    color: var(--fg);
 }
 
 .inst-grid {
@@ -919,38 +920,12 @@
 }
 
 .cta {
-    position: relative;
-    overflow: hidden;
     padding: clamp(88px, 10vw, 140px) 0;
     border-top: 1px solid var(--line);
     text-align: center;
 }
 
-.cta__grid {
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000000 8%, transparent 76%);
-    mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000000 8%, transparent 76%);
-    pointer-events: none;
-}
-
-.cta::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -280px;
-    width: min(880px, 90vw);
-    height: 520px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.1), transparent 72%);
-    pointer-events: none;
-}
-
 .cta__inner {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -978,7 +953,7 @@
     .panel__body {
         grid-template-columns: minmax(0, 1fr);
     }
-    .panel__code {
+    .panel__definition {
         border-right: 0;
         border-bottom: 1px solid var(--line);
     }
@@ -1073,29 +1048,11 @@ export default class IndexPage {
 
     locale = readLocale();
     sourceHref = SOURCE_HREF;
+    leanLogMapHref =
+        SOURCE_HREF + "/blob/dev/projects/formal-derivative.lean/formal-derivative/FormalDerivative/Foundation/LogMap.lean";
+    leanDerivationHref =
+        SOURCE_HREF + "/blob/dev/projects/formal-derivative.lean/formal-derivative/FormalDerivative/Algebra/MonoidAlgebra.lean";
     copy = this.snapshot();
-    heroCodeLines = [
-        "abbrev LogMap (M A : Type*) [Monoid M] [AddCommMonoid A] :",
-        "    Type _ :=",
-        "  M →* Multiplicative A",
-        "",
-        "theorem LogMap.map_mul_add (ℓ : LogMap M A) (a b : M) :",
-        "    ℓ (a * b) = ℓ a + ℓ b :=",
-        "  map_mul ℓ a b",
-    ];
-    derivationCodeLines = [
-        "noncomputable def weightedDerivation",
-        "    (w : M → R) : MonoidAlgebra R M →ₗ[R] MonoidAlgebra R M",
-        "",
-        "@[simp] theorem weightedDerivation_single",
-        "    (w : M → R) (m : M) (r : R) :",
-        "    weightedDerivation w (single m r) =",
-        "      single m (r * w m)",
-        "",
-        "theorem weightedDerivation_leibniz",
-        "    (hw : ∀ a b, w (a * b) = w a + w b) :",
-        "    ∂ (f * g) = ∂ f * g + f * ∂ g",
-    ];
     panelLaws = this.buildPanelLaws();
     laws = this.buildLaws();
     layers = this.buildLayers();
@@ -1113,6 +1070,12 @@ export default class IndexPage {
             heroNote: t.heroNote(),
             panelCaption: t.panelCaption(),
             panelTag: t.panelTag(),
+            panelDomainLabel: t.panelDomainLabel(),
+            panelDomainValue: t.panelDomainValue(),
+            panelCodomainLabel: t.panelCodomainLabel(),
+            panelCodomainValue: t.panelCodomainValue(),
+            panelMapLabel: t.panelMapLabel(),
+            panelMapValue: t.panelMapValue(),
             panelExampleLabel: t.panelExampleLabel(),
             panelExampleText: t.panelExampleText(),
             panelFoot: t.panelFoot(),
@@ -1148,7 +1111,12 @@ export default class IndexPage {
             derLeibniz: t.derLeibniz(),
             derP1: t.derP1(),
             derP2: t.derP2(),
-            derCodeCaption: t.derCodeCaption(),
+            derPanelTitle: t.derPanelTitle(),
+            derIterationLabel: t.derIterationLabel(),
+            derIteration: t.derIteration(),
+            derLinearLabel: t.derLinearLabel(),
+            derLinear: t.derLinear(),
+            derSourceLabel: t.derSourceLabel(),
             instTitle: t.instTitle(),
             instLead: t.instLead(),
             instNote: t.instNote(),
