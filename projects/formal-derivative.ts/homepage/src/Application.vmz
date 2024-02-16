@@ -148,17 +148,6 @@ body {
     border-bottom: 1px solid var(--vmz-line-subtle);
 }
 
-.fd-header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-    opacity: 0.6;
-}
-
 .fd-header__inner {
     max-width: 1200px;
     margin: 0 auto;
@@ -185,8 +174,7 @@ body {
     place-items: center;
     border: 1px solid var(--vmz-line-default);
     border-radius: 8px;
-    background: linear-gradient(180deg, #1c1c1c, #0a0a0a);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: #0a0a0a;
     color: #ffffff;
     font-family: var(--vmz-font-mono);
     font-size: 16px;
@@ -239,7 +227,8 @@ body {
 .fd-nav a.is-active {
     color: var(--vmz-text-ink);
     background: rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 0 0 1px var(--vmz-line-default);
+    outline: 1px solid var(--vmz-line-default);
+    outline-offset: -1px;
 }
 
 .fd-lang {
@@ -306,7 +295,6 @@ body {
     background: #0b0c0e;
     border: 1px solid var(--vmz-line-default);
     border-radius: 10px;
-    box-shadow: var(--vmz-elevation-3);
 }
 
 .fd-mobile__menu a {
@@ -328,21 +316,8 @@ body {
 
 .fd-footer {
     position: relative;
-    overflow: hidden;
     border-top: 1px solid var(--vmz-line-subtle);
     background: #050506;
-}
-
-.fd-footer::before {
-    content: "∂";
-    position: absolute;
-    right: 2%;
-    bottom: -90px;
-    font-family: var(--vmz-font-mono);
-    font-size: 300px;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.035);
-    pointer-events: none;
 }
 
 .fd-footer__inner {
