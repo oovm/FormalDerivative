@@ -67,7 +67,8 @@
 
 .dnav__link.is-active {
     background: rgba(255, 255, 255, 0.055);
-    box-shadow: inset 0 0 0 1px var(--vmz-line-subtle);
+    outline: 1px solid var(--vmz-line-subtle);
+    outline-offset: -1px;
     color: var(--vmz-text-ink);
     font-weight: 500;
 }
@@ -114,7 +115,8 @@
         white-space: nowrap;
     }
     .dnav__link.is-active {
-        box-shadow: inset 0 0 0 1px var(--vmz-line-strong);
+        outline: 1px solid var(--vmz-line-strong);
+        outline-offset: -1px;
     }
     .dnav__link.is-active::before {
         display: none;
