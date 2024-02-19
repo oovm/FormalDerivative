@@ -1,3 +1,8 @@
+import Mathlib.NumberTheory.ArithmeticFunction.Defs
+import Mathlib.Tactic.Ring
+
+import FormalDerivative.Foundation.PrimeMonoid
+
 /-!
 # 卷积导子
 
@@ -9,5 +14,48 @@
 -/
 
 namespace FormalDerivative
+
+open ArithmeticFunction
+
+/-- 逐点乘子：`(pointwiseMul ℓ f) n = ℓ n * f n`。
+
+算术函数在 `0` 处取值为零，因此该构造不依赖 `ℓ 0` 的取值。 -/
+def pointwiseMul {R : Type*} [MulZeroClass R] (ℓ : ℕ → R)
+    (f : ArithmeticFunction R) : ArithmeticFunction R where
+  toFun n := ℓ n * f n
+  map_zero' := by simp
+
+/-- 逐点乘子在每点的取值。 -/
+@[simp]
+theorem pointwiseMul_apply {R : Type*} [MulZeroClass R] (ℓ : ℕ → R)
+    (f : ArithmeticFunction R) (n : ℕ) :
+    pointwiseMul ℓ f n = ℓ n * f n :=
+  rfl
+
+/-- 卷积导子：`∂_ℓ f = ℓ · f`（逐点乘法）。 -/
+abbrev convolutionDerivation {R : Type*} [MulZeroClass R] (ℓ : ℕ → R)
+    (f : ArithmeticFunction R) : ArithmeticFunction R :=
+  pointwiseMul ℓ f
+
+/-- 卷积导子满足 Dirichlet 卷积的 Leibniz 律。 -/
+theorem convolutionDerivation_mul {R : Type*} [CommSemiring R] (ℓ : ℕ → R)
+    (hℓ : ∀ a b : ℕ, ℓ (a * b) = ℓ a + ℓ b)
+    (f g : ArithmeticFunction R) :
+    convolutionDerivation ℓ (f * g) =
+      convolutionDerivation ℓ f * g + f * convolutionDerivation ℓ g := by
+  ext n
+  by_cases hn : n = 0
+  · subst hn
+    simp [convolutionDerivation]
+  · rw [convolutionDerivation, pointwiseMul_apply, ArithmeticFunction.mul_apply,
+      Finset.mul_sum, add_apply, ArithmeticFunction.mul_apply,
+      ArithmeticFunction.mul_apply, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro x hx
+    obtain ⟨a, b⟩ := x
+    have hx' : a * b = n := (Nat.mem_divisorsAntidiagonal.mp hx).1
+    rw [← hx', hℓ a b]
+    simp only [convolutionDerivation, pointwiseMul_apply]
+    ring
 
 end FormalDerivative
