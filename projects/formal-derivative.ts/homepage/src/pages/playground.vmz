@@ -1,0 +1,386 @@
+<template>
+    <section class="pg">
+        <div class="pg__wrap">
+            <header class="pg__head">
+                <p class="pg__kicker">{{ copy.pgKicker }}</p>
+                <h1>{{ copy.pgTitle }}</h1>
+                <p class="pg__lead">{{ copy.pgLead }}</p>
+                <p class="pg__note">{{ copy.pgNote }}</p>
+            </header>
+
+            <div class="pg__list">
+                <article v-for="(ex, index) in examples" :key="ex.id" class="pg-card">
+                    <div class="pg-card__head">
+                        <span aria-hidden="true" class="pg-card__index">{{ index < 9 ? '0' + (index + 1) : index + 1 }}</span>
+                        <div>
+                            <h2>{{ ex.title }}</h2>
+                            <p>{{ ex.text }}</p>
+                        </div>
+                    </div>
+                    <pre class="pg-card__code"><code><span v-for="(line, lineIndex) in ex.lines" :key="lineIndex" class="pg-line"><span class="pg-line__no">{{ lineIndex + 1 }}</span><span class="pg-line__text">{{ line === '' ? ' ' : line }}</span></span></code></pre>
+                    <div class="pg-card__actions">
+                        <button type="button" class="pg-btn" @click="() => copyCode(ex)">
+                            {{ copiedId === ex.id ? copy.pgCopiedLabel : copy.pgCopyLabel }}
+                        </button>
+                        <a :href="ex.href" target="_blank" rel="noopener">
+                            {{ copy.pgOpenLabel }}
+                            <Icon name="action.external" size="sm" />
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <p class="pg__foot">
+                <a :href="sourceHref" rel="noopener">
+                    {{ copy.pgSourceLabel }}
+                    <Icon name="action.external" size="sm" />
+                </a>
+            </p>
+        </div>
+    </section>
+</template>
+
+<style>
+.pg {
+    padding: clamp(72px, 9vw, 112px) 0 clamp(88px, 10vw, 128px);
+    color: #ededed;
+}
+
+.pg__wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 32px);
+}
+
+.pg__head {
+    max-width: 780px;
+    margin-bottom: clamp(36px, 5vw, 48px);
+}
+
+.pg__kicker {
+    margin: 0 0 18px;
+    font-family: var(--vmz-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6f6f6f;
+}
+
+.pg__head h1 {
+    margin: 0 0 18px;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    color: #f5f5f5;
+}
+
+.pg__lead {
+    margin: 0 0 18px;
+    font-size: 16.5px;
+    line-height: 1.85;
+    text-wrap: pretty;
+    color: #a1a1a1;
+}
+
+.pg__note {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid #262626;
+    border-left: 2px solid #ffffff;
+    border-radius: 0 8px 8px 0;
+    background: #0a0a0a;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #8f8f8f;
+}
+
+.pg__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pg-card {
+    border: 1px solid #262626;
+    border-radius: 14px;
+    background: #0a0a0a;
+    overflow: hidden;
+}
+
+.pg-card__head {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.pg-card__index {
+    font-family: var(--vmz-font-mono);
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #6f6f6f;
+}
+
+.pg-card h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #ededed;
+}
+
+.pg-card__head p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #8f8f8f;
+}
+
+.pg-card__code {
+    margin: 0;
+    padding: 20px 0;
+    overflow-x: auto;
+    background: #050505;
+    font-family: var(--vmz-font-mono);
+    font-size: 12.5px;
+    line-height: 1.9;
+}
+
+.pg-line {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding-right: 20px;
+}
+
+.pg-line__no {
+    text-align: right;
+    color: #3f3f3f;
+    user-select: none;
+}
+
+.pg-line__text {
+    white-space: pre;
+    color: #c9c9c9;
+}
+
+.pg-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 24px;
+    border-top: 1px solid #1a1a1a;
+}
+
+.pg-btn {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #2e2e2e;
+    border-radius: 8px;
+    background: transparent;
+    color: #ededed;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.pg-btn:hover {
+    background: #171717;
+    border-color: #404040;
+}
+
+.pg-card__actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    color: #ededed;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.pg-card__actions a:hover {
+    color: #ffffff;
+}
+
+.pg__foot {
+    margin: 26px 0 0;
+    font-size: 12.5px;
+    color: #6f6f6f;
+}
+
+.pg__foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #a1a1a1;
+    text-decoration: none;
+}
+
+.pg__foot a:hover {
+    color: #ededed;
+}
+
+@media (max-width: 560px) {
+    .pg-card__head {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        padding: 20px;
+    }
+    .pg-card__actions {
+        align-items: flex-start;
+        padding: 14px 20px;
+    }
+    .pg-card__actions a {
+        margin-left: 0;
+    }
+    .pg-card__code {
+        font-size: 11.5px;
+    }
+    .pg-line {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pg-btn {
+        transition: none;
+    }
+}
+</style>
+
+<script client>
+import * as t from "#locales/site";
+import { SOURCE_HREF, bindPageTitle, readLocale, watchLocale } from "../locale.ts";
+import { pageMeta, pageTitlePair } from "../page-meta.ts";
+
+const LEAN_WEB = "https://live.lean-lang.org/";
+
+const EXAMPLES = [
+    {
+        id: "log-map",
+        code: [
+            "import Mathlib",
+            "",
+            "example (M A : Type*) [CommMonoid M] [AddCommMonoid A]",
+            "    (ℓ : M →* Multiplicative A) (a b : M) :",
+            "    ℓ (a * b) = ℓ a * ℓ b :=",
+            "  map_mul ℓ a b",
+        ].join("\n"),
+    },
+    {
+        id: "valuation",
+        code: [
+            "import Mathlib",
+            "",
+            "example (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) (p : ℕ) :",
+            "    (a * b).factorization p = a.factorization p + b.factorization p := by",
+            "  simp [Nat.factorization_mul ha hb]",
+        ].join("\n"),
+    },
+    {
+        id: "real-log",
+        code: [
+            "import Mathlib",
+            "",
+            "example (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :",
+            "    Real.log (x * y) = Real.log x + Real.log y := ",
+            "  Real.log_mul hx.ne' hy.ne'",
+        ].join("\n"),
+    },
+];
+
+export default class PlaygroundPage {
+    static meta = pageMeta(
+        "playground",
+        "在 Lean Web 中验证形式导数的核心定义与实例。",
+        "Check the core definitions and instances of formal derivatives in Lean Web.",
+    );
+
+    locale = readLocale();
+    sourceHref = SOURCE_HREF;
+    copy = this.snapshot();
+    examples = this.buildExamples();
+    copiedId = null;
+    _timer = null;
+    _unwatch = null;
+
+    snapshot() {
+        return {
+            pgKicker: t.pgKicker(),
+            pgTitle: t.pgTitle(),
+            pgLead: t.pgLead(),
+            pgNote: t.pgNote(),
+            pgOpenLabel: t.pgOpenLabel(),
+            pgCopyLabel: t.pgCopyLabel(),
+            pgCopiedLabel: t.pgCopiedLabel(),
+            pgSourceLabel: t.pgSourceLabel(),
+        };
+    }
+
+    buildExamples() {
+        const titles = [t.pgEx1Title, t.pgEx2Title, t.pgEx3Title];
+        const texts = [t.pgEx1Text, t.pgEx2Text, t.pgEx3Text];
+        return EXAMPLES.map((ex, index) => ({
+            id: ex.id,
+            code: ex.code,
+            title: titles[index](),
+            text: texts[index](),
+            lines: ex.code.split("\n"),
+            href: LEAN_WEB + "?theme=dark#code=" + encodeURIComponent(ex.code),
+        }));
+    }
+
+    copyCode(ex) {
+        const write = async () => {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(ex.code);
+                } else {
+                    const area = document.createElement("textarea");
+                    area.value = ex.code;
+                    area.style.position = "fixed";
+                    area.style.opacity = "0";
+                    document.body.appendChild(area);
+                    area.select();
+                    document.execCommand("copy");
+                    area.remove();
+                }
+                this.copiedId = ex.id;
+                if (this._timer) clearTimeout(this._timer);
+                this._timer = setTimeout(() => {
+                    this.copiedId = null;
+                    this._timer = null;
+                }, 1600);
+            } catch {
+                this.copiedId = null;
+            }
+        };
+        write();
+    }
+
+    refresh() {
+        this.locale = readLocale();
+        this.copy = this.snapshot();
+        this.examples = this.buildExamples();
+    }
+
+    onMount() {
+        bindPageTitle(pageTitlePair("playground"));
+        this._unwatch = watchLocale(() => this.refresh());
+    }
+
+    onDestroy() {
+        if (this._timer) clearTimeout(this._timer);
+        this._timer = null;
+        if (typeof this._unwatch === "function") this._unwatch();
+        this._unwatch = null;
+    }
+}
+</script>

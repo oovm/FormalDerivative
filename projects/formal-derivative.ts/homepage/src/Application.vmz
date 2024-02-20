@@ -22,6 +22,7 @@
                     <a href="/#theory">{{ copy.navTheory }}</a>
                     <a href="/#instances">{{ copy.navInstances }}</a>
                     <a href="/#boundary">{{ copy.navBoundary }}</a>
+                    <a href="/playground" :class="isPlayground ? 'fd-nav__link is-active' : 'fd-nav__link'">{{ copy.navPlayground }}</a>
                     <a href="/d" :class="isDocs ? 'fd-nav__link is-active' : 'fd-nav__link'">{{ copy.navDocs }}</a>
                     <a :href="sourceHref" rel="noopener" class="fd-nav__link">
                         {{ copy.navSource }}
@@ -37,6 +38,7 @@
                         <a href="/#theory">{{ copy.navTheory }}</a>
                         <a href="/#instances">{{ copy.navInstances }}</a>
                         <a href="/#boundary">{{ copy.navBoundary }}</a>
+                        <a href="/playground">{{ copy.navPlayground }}</a>
                         <a href="/d">{{ copy.navDocs }}</a>
                         <a :href="sourceHref" rel="noopener">{{ copy.navSource }}</a>
                     </div>
@@ -452,6 +454,7 @@ export default class Application {
     locale = readLocale();
     sourceHref = SOURCE_HREF;
     isDocs = false;
+    isPlayground = false;
     copy = this.snapshot();
     _unwatch = null;
 
@@ -465,6 +468,7 @@ export default class Application {
             navTheory: t.navTheory(),
             navInstances: t.navInstances(),
             navBoundary: t.navBoundary(),
+            navPlayground: t.navPlayground(),
             navDocs: t.navDocs(),
             navSource: t.navSource(),
             langSwitch: t.langSwitch(),
@@ -485,6 +489,8 @@ export default class Application {
         applyLocale(this.locale);
         if (typeof window !== "undefined") {
             this.isDocs = window.location.pathname === "/d" || window.location.pathname.indexOf("/d/") === 0;
+            this.isPlayground =
+                window.location.pathname === "/playground" || window.location.pathname.indexOf("/playground/") === 0;
         }
         this._unwatch = watchLocale(() => {
             this.locale = readLocale();
