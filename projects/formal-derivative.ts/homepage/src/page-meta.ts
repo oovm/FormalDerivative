@@ -6,7 +6,8 @@ export type PageTitleKey =
     | "theory"
     | "universal"
     | "f1"
-    | "instances";
+    | "instances"
+    | "playground";
 
 const TITLES: Record<PageTitleKey, { zh: string; en: string }> = {
     home: {
@@ -32,6 +33,10 @@ const TITLES: Record<PageTitleKey, { zh: string; en: string }> = {
     instances: {
         zh: "实例与对照 · 形式导数文档",
         en: "Instances · Formal Derivative docs",
+    },
+    playground: {
+        zh: "演练场 · 形式导数",
+        en: "Playground · Formal Derivative",
     },
 };
 
