@@ -14,4 +14,6 @@ open FormalDerivativeElementary
 #print axioms ten_pow_25_not_dvd_factorial_100
 #print axioms int_additive_derivation_zero
 #print axioms derivation_relation_not_mem_span
+#print axioms stableDerivation_relation
+#print axioms stableRelation_idealStable
 #print axioms euler_iter_single
