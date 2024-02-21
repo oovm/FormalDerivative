@@ -16,6 +16,7 @@ import FormalDerivative.Algebra.HasseSchmidt
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.StableIdeal
 import FormalDerivative.Relations.QuotientDerivation
+import FormalDerivative.Relations.FreeLogExample
 import FormalDerivative.ArithmeticFunction.ConvolutionDerivation
 import FormalDerivative.ArithmeticFunction.LogDerivative
 import FormalDerivative.ArithmeticFunction.Mangoldt
