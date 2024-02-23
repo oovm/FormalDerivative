@@ -46,4 +46,10 @@ theorem eulerDerivation_single {R : Type*} [CommSemiring R] (p : ℕ)
       MonoidAlgebra.single n (r * (valuation p n.1 : R)) := by
   simp [eulerDerivation, weightedDerivation_single, eulerWeight]
 
+/-- 不同素数上的 Euler 导子可交换。 -/
+theorem eulerDerivation_commute {R : Type*} [CommSemiring R] (p q : ℕ) :
+    (eulerDerivation R p).comp (eulerDerivation R q) =
+      (eulerDerivation R q).comp (eulerDerivation R p) :=
+  weightedDerivation_comp_commute (eulerWeight R p) (eulerWeight R q)
+
 end FormalDerivative
