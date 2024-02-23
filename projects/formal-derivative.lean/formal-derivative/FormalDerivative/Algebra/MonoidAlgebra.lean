@@ -59,4 +59,31 @@ theorem weightedDerivation_leibniz {R M : Type*} [CommSemiring R] [Monoid M]
   | smul r f ih =>
       simp [smul_mul_assoc, map_smul, ih, smul_add, add_comm, add_left_comm, add_assoc]
 
+/-- 权导子对权重加法线性：两个权重之和的导子是导子之和。 -/
+theorem weightedDerivation_add {R M : Type*} [CommSemiring R] [Monoid M]
+    (w₁ w₂ : M → R) :
+    weightedDerivation (fun m => w₁ m + w₂ m) =
+      weightedDerivation w₁ + weightedDerivation w₂ := by
+  apply LinearMap.ext
+  intro f
+  induction f using MonoidAlgebra.induction_on with
+  | of m => simp [weightedDerivation_single, add_mul]
+  | add f g ihf ihg => simp [map_add, ihf, ihg]
+  | smul r f ih => simp [map_smul, ih]
+
+/-- 不同权重的导子可交换：它们在幺半群基上都是对角算子。 -/
+theorem weightedDerivation_comp_commute {R M : Type*} [CommSemiring R] [Monoid M]
+    (w₁ w₂ : M → R) :
+    (weightedDerivation w₁).comp (weightedDerivation w₂) =
+      (weightedDerivation w₂).comp (weightedDerivation w₁) := by
+  apply LinearMap.ext
+  intro f
+  induction f using MonoidAlgebra.induction_on with
+  | of m =>
+      simp only [LinearMap.comp_apply, MonoidAlgebra.of_apply, weightedDerivation_single]
+      congr 1
+      ac_rfl
+  | add f g ihf ihg => simp [map_add, ihf, ihg]
+  | smul r f ih => simp [map_smul, ih]
+
 end FormalDerivative
