@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 
 import FormalDerivative.Foundation.LogMap
 import FormalDerivative.Foundation.PrimeMonoid
+import FormalDerivative.Foundation.UniversalLog
 
 /-!
 # 素因子计数
@@ -33,5 +34,14 @@ def primeCountLog : LogMap NatPos ℕ where
   map_mul' := by
     intro a b
     simp [primeCount_mul a b]
+
+/-- 素因子计数就是“每个素数权重都为 1”的唯一延拓。 -/
+theorem primeCountLog_eq_primeExtension :
+    primeCountLog = primeExtension (fun _ : PrimeIndex => (1 : ℕ)) := by
+  apply primeExtension_unique (fun _ : PrimeIndex => (1 : ℕ)) primeCountLog
+  intro q
+  change primeCount q.1 = 1
+  rw [primeCount, Nat.Prime.factorization q.2]
+  simp
 
 end FormalDerivative
