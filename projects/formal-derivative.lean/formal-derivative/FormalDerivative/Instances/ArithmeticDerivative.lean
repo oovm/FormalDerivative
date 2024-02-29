@@ -118,6 +118,45 @@ theorem arithmeticDerivative_prime (p : ℕ) (hp : p.Prime) :
   field_simp
   norm_num
 
+/-- 单位处取零：`D 1 = 0`。 -/
+@[simp]
+theorem arithmeticDerivative_one : arithmeticDerivative (1 : NatPos) = 0 := by
+  unfold arithmeticDerivative reciprocalLog
+  rw [show ((1 : NatPos) : ℕ) = 1 from rfl, Nat.factorization_one]
+  simp
+
+/-- 素数幂处的取值：`D (p ^ (k + 1)) = (k + 1) * p ^ k`。 -/
+theorem arithmeticDerivative_prime_pow_succ (p k : ℕ) (hp : p.Prime) :
+    arithmeticDerivative ⟨p ^ (k + 1), pow_ne_zero _ hp.ne_zero⟩ =
+      (k + 1 : ℚ) * (p : ℚ) ^ k := by
+  induction k with
+  | zero =>
+      simpa using arithmeticDerivative_prime p hp
+  | succ k ih =>
+      have hmul :
+          (⟨p ^ (k + 1), pow_ne_zero _ hp.ne_zero⟩ : NatPos) * ⟨p, hp.ne_zero⟩ =
+            ⟨p ^ (k + 1 + 1), pow_ne_zero _ hp.ne_zero⟩ := by
+        apply Subtype.ext
+        change p ^ (k + 1) * p = p ^ (k + 1 + 1)
+        conv_rhs => rw [pow_succ]
+      have h := arithmeticDerivative_mul
+        (a := (⟨p ^ (k + 1), pow_ne_zero _ hp.ne_zero⟩ : NatPos))
+        (b := (⟨p, hp.ne_zero⟩ : NatPos))
+      rw [hmul, ih, arithmeticDerivative_prime p hp] at h
+      rw [h]
+      push_cast
+      rw [pow_succ]
+      ring
+
+/-- 素数幂处的取值：对 `k > 0`，`D (p ^ k) = k * p ^ (k - 1)`。 -/
+theorem arithmeticDerivative_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 0 < k) :
+    arithmeticDerivative ⟨p ^ k, pow_ne_zero _ hp.ne_zero⟩ =
+      (k : ℚ) * (p : ℚ) ^ (k - 1) := by
+  cases k with
+  | zero => omega
+  | succ k =>
+      simpa [Nat.succ_eq_add_one] using arithmeticDerivative_prime_pow_succ p k hp
+
 /-- 传统算术导数的整数值形式：按素因子逐项写成 `(n / p) * v_p(n)`。 -/
 noncomputable def arithmeticDerivativeNat (n : NatPos) : ℕ :=
   n.1.factorization.sum fun p e => (n.1 / p) * e
