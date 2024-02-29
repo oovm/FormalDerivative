@@ -76,18 +76,19 @@ theorem generalizedMangoldt_eq_zero_of_not_prime_pow {R : Type*} [AddCommMonoid 
 
 /-- 完全加性权在素数幂上的取值：`ℓ (p ^ k) = k • ℓ p`。 -/
 theorem prime_pow_log {R : Type*} [AddMonoid R] (ℓ : ℕ → R)
-    (hℓ1 : ℓ 1 = 0) (hℓmul : ∀ a b : ℕ, ℓ (a * b) = ℓ a + ℓ b)
-    {p : ℕ} (k : ℕ) : ℓ (p ^ k) = k • ℓ p := by
+    (hℓ1 : ℓ 1 = 0)
+    (hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b)
+    {p : ℕ} (hp0 : p ≠ 0) (k : ℕ) : ℓ (p ^ k) = k • ℓ p := by
   induction k with
   | zero =>
       simpa using hℓ1
   | succ k ih =>
-      rw [pow_succ, hℓmul, ih, succ_nsmul]
+      rw [pow_succ, hℓmul (p ^ k) p (pow_ne_zero k hp0) hp0, ih, succ_nsmul]
 
 /-- 广义 Mangoldt 与 `ζ` 的卷积在素数幂处还原 `ℓ`。 -/
 theorem mangoldt_convolution_zeta_prime_pow {R : Type*} [CommSemiring R]
     (ℓ : ℕ → R) (hℓ1 : ℓ 1 = 0)
-    (hℓmul : ∀ a b : ℕ, ℓ (a * b) = ℓ a + ℓ b)
+    (hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b)
     {p k : ℕ} (hp : p.Prime) :
     (generalizedMangoldt ℓ * ArithmeticFunction.zeta) (p ^ k) = ℓ (p ^ k) := by
   classical
@@ -97,6 +98,14 @@ theorem mangoldt_convolution_zeta_prime_pow {R : Type*} [CommSemiring R]
     intro j _
     exact generalizedMangoldt_prime_pow ℓ hp (Nat.succ_ne_zero j)
   rw [Finset.sum_congr rfl hterm, Finset.sum_const, Finset.card_range]
-  rw [prime_pow_log ℓ hℓ1 hℓmul k]
+  rw [prime_pow_log ℓ hℓ1 hℓmul hp.ne_zero k]
+
+/-- 广义 Mangoldt 与 `ζ` 的卷积在 `1` 处还原 `ℓ`。 -/
+theorem mangoldt_convolution_zeta_one {R : Type*} [CommSemiring R]
+    (ℓ : ℕ → R) (hℓ1 : ℓ 1 = 0)
+    (hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b) :
+    (generalizedMangoldt ℓ * ArithmeticFunction.zeta) 1 = ℓ 1 := by
+  rw [ArithmeticFunction.coe_mul_zeta_apply, Nat.divisors_one, Finset.sum_singleton,
+    generalizedMangoldt_one, hℓ1]
 
 end FormalDerivative
