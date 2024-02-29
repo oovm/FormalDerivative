@@ -39,7 +39,7 @@ abbrev convolutionDerivation {R : Type*} [MulZeroClass R] (ℓ : ℕ → R)
 
 /-- 卷积导子满足 Dirichlet 卷积的 Leibniz 律。 -/
 theorem convolutionDerivation_mul {R : Type*} [CommSemiring R] (ℓ : ℕ → R)
-    (hℓ : ∀ a b : ℕ, ℓ (a * b) = ℓ a + ℓ b)
+    (hℓ : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b)
     (f g : ArithmeticFunction R) :
     convolutionDerivation ℓ (f * g) =
       convolutionDerivation ℓ f * g + f * convolutionDerivation ℓ g := by
@@ -54,7 +54,13 @@ theorem convolutionDerivation_mul {R : Type*} [CommSemiring R] (ℓ : ℕ → R)
     intro x hx
     obtain ⟨a, b⟩ := x
     have hx' : a * b = n := (Nat.mem_divisorsAntidiagonal.mp hx).1
-    rw [← hx', hℓ a b]
+    have ha : a ≠ 0 := by
+      intro ha
+      exact hn (by rw [← hx', ha, zero_mul])
+    have hb : b ≠ 0 := by
+      intro hb
+      exact hn (by rw [← hx', hb, mul_zero])
+    rw [← hx', hℓ a b ha hb]
     simp only [convolutionDerivation, pointwiseMul_apply]
     ring
 
