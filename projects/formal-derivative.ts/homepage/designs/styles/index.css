@@ -1,5 +1,21 @@
 @import url("/katex/katex.min.css");
 
+@font-face {
+    font-family: "Geist";
+    src: url("/fonts/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 .katex {
     color: inherit;
 }
@@ -16,4 +32,18 @@
 .math-text .katex {
     font-size: 1.08em;
     white-space: nowrap;
+}
+
+.fd-shell {
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures;
+}
+
+:lang(zh) .hero__title,
+:lang(zh) .section-head h2,
+:lang(zh) .cta h2,
+:lang(zh) .pg__head h1,
+:lang(zh) .doc__title,
+:lang(zh) .hub__title {
+    letter-spacing: -0.015em;
 }
