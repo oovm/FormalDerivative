@@ -7,7 +7,7 @@
                     {{ copy.heroKicker }}
                 </p>
                 <h1 class="hero__title">{{ copy.heroTitle }}</h1>
-                <p class="hero__lead">{{ copy.heroLead }}</p>
+                <p class="hero__lead"><MathText :text="copy.heroLead" /></p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="/d">
                         {{ copy.heroCtaDocs }}
@@ -32,26 +32,26 @@
                         <div class="panel__definition">
                             <div class="panel__field">
                                 <span>{{ copy.panelDomainLabel }}</span>
-                                <p>{{ copy.panelDomainValue }}</p>
+                                <p><MathText :text="copy.panelDomainValue" /></p>
                             </div>
                             <div class="panel__field">
                                 <span>{{ copy.panelCodomainLabel }}</span>
-                                <p>{{ copy.panelCodomainValue }}</p>
+                                <p><MathText :text="copy.panelCodomainValue" /></p>
                             </div>
                             <div class="panel__field">
                                 <span>{{ copy.panelMapLabel }}</span>
-                                <p>{{ copy.panelMapValue }}</p>
+                                <p><MathText :text="copy.panelMapValue" /></p>
                             </div>
                             <p class="panel__foot">{{ copy.panelFoot }}</p>
                         </div>
                         <div class="panel__laws">
                             <div v-for="law in panelLaws" :key="law.label" class="panel__law">
                                 <span class="panel__law-label">{{ law.label }}</span>
-                                <p class="panel__law-formula">{{ law.formula }}</p>
+                                <div class="panel__law-formula"><Katex :tex="law.formula" display /></div>
                             </div>
                             <div class="panel__example">
                                 <span class="panel__example-label">{{ copy.panelExampleLabel }}</span>
-                                <p class="panel__example-text">{{ copy.panelExampleText }}</p>
+                                <div class="panel__example-text"><Katex :tex="copy.panelExampleText" display /></div>
                             </div>
                         </div>
                     </div>
@@ -66,14 +66,14 @@
                         <span class="eyebrow__index">01</span>
                         <span>{{ copy.eyebrowDefinition }}</span>
                     </p>
-                    <h2>{{ copy.defTitle }}</h2>
+                    <h2><MathText :text="copy.defTitle" /></h2>
                     <p>{{ copy.defLead }}</p>
                 </header>
                 <div class="law-grid">
                     <article v-for="law in laws" :key="law.label" class="law">
                         <p class="law__label">{{ law.label }}</p>
-                        <p class="law__formula">{{ law.formula }}</p>
-                        <p class="law__text">{{ law.text }}</p>
+                        <div class="law__formula"><Katex :tex="law.formula" display /></div>
+                        <p class="law__text"><MathText :text="law.text" /></p>
                     </article>
                 </div>
                 <p class="note">{{ copy.defNote }}</p>
@@ -88,22 +88,22 @@
                         <span>{{ copy.eyebrowUniversal }}</span>
                     </p>
                     <h2>{{ copy.uniTitle }}</h2>
-                    <p>{{ copy.uniLead }}</p>
+                    <p><MathText :text="copy.uniLead" /></p>
                 </header>
                 <div class="uni">
                     <div class="uni__copy">
-                        <p class="uni__formula">{{ copy.uniFormula }}</p>
-                        <p>{{ copy.uniP1 }}</p>
-                        <p>{{ copy.uniP2 }}</p>
+                        <div class="uni__formula"><Katex :tex="copy.uniFormula" display /></div>
+                        <p><MathText :text="copy.uniP1" /></p>
+                        <p><MathText :text="copy.uniP2" /></p>
                         <div class="uni__example">
-                            <p class="uni__example-title">{{ copy.uniExampleTitle }}</p>
-                            <p class="uni__example-line">{{ copy.uniExampleLine }}</p>
+                            <p class="uni__example-title"><MathText :text="copy.uniExampleTitle" /></p>
+                            <div class="uni__example-line"><Katex :tex="copy.uniExampleLine" display /></div>
                         </div>
                     </div>
                     <div class="uni__panel">
                         <div class="uni__row">
                             <span>{{ copy.uniDomainLabel }}</span>
-                            <code>{{ copy.uniDomainValue }}</code>
+                            <code><MathText :text="copy.uniDomainValue" /></code>
                         </div>
                         <div class="uni__row">
                             <span>{{ copy.uniCodomainLabel }}</span>
@@ -111,7 +111,7 @@
                         </div>
                         <div class="uni__row">
                             <span>{{ copy.uniRuleLabel }}</span>
-                            <code>{{ copy.uniRuleValue }}</code>
+                            <code><MathText :text="copy.uniRuleValue" /></code>
                         </div>
                     </div>
                 </div>
@@ -126,11 +126,11 @@
                         <span>{{ copy.eyebrowF1 }}</span>
                     </p>
                     <h2>{{ copy.f1Title }}</h2>
-                    <p>{{ copy.f1Lead }}</p>
+                    <p><MathText :text="copy.f1Lead" /></p>
                 </header>
                 <div class="f1">
                     <div class="f1__aside">
-                        <p class="note">{{ copy.f1Note }}</p>
+                        <p class="note"><MathText :text="copy.f1Note" /></p>
                     </div>
                     <ol class="layers">
                         <li v-for="(layer, index) in layers" :key="layer.name" class="layer">
@@ -152,28 +152,28 @@
                         <span class="eyebrow__index">04</span>
                         <span>{{ copy.eyebrowDerivation }}</span>
                     </p>
-                    <h2>{{ copy.derTitle }}</h2>
-                    <p>{{ copy.derLead }}</p>
+                    <h2><MathText :text="copy.derTitle" /></h2>
+                    <p><MathText :text="copy.derLead" /></p>
                 </header>
                 <div class="der">
                     <div class="der__copy">
-                        <p class="der__formula">{{ copy.derFormula }}</p>
-                        <p>{{ copy.derP1 }}</p>
-                        <p>{{ copy.derP2 }}</p>
+                        <div class="der__formula"><Katex :tex="copy.derFormula" display /></div>
+                        <p><MathText :text="copy.derP1" /></p>
+                        <p><MathText :text="copy.derP2" /></p>
                     </div>
                     <div class="der__panel">
                         <p class="der__panel-title">{{ copy.derPanelTitle }}</p>
                         <div class="der__row">
                             <span>{{ copy.derLeibnizLabel }}</span>
-                            <p>{{ copy.derLeibniz }}</p>
+                            <div class="der__value"><Katex :tex="copy.derLeibniz" display /></div>
                         </div>
                         <div class="der__row">
                             <span>{{ copy.derIterationLabel }}</span>
-                            <p>{{ copy.derIteration }}</p>
+                            <div class="der__value"><Katex :tex="copy.derIteration" display /></div>
                         </div>
                         <div class="der__row">
                             <span>{{ copy.derLinearLabel }}</span>
-                            <p>{{ copy.derLinear }}</p>
+                            <div class="der__value"><Katex :tex="copy.derLinear" display /></div>
                         </div>
                         <p class="der__source">
                             <a :href="leanDerivationHref" rel="noopener">
@@ -198,12 +198,12 @@
                 </header>
                 <div class="inst-grid">
                     <article v-for="item in instances" :key="item.name" class="inst">
-                        <p class="inst__formula">{{ item.formula }}</p>
+                        <div class="inst__formula"><Katex :tex="item.formula" display /></div>
                         <h3>{{ item.name }}</h3>
-                        <p class="inst__text">{{ item.text }}</p>
+                        <p class="inst__text"><MathText :text="item.text" /></p>
                     </article>
                 </div>
-                <p class="note">{{ copy.instNote }}</p>
+                <p class="note"><MathText :text="copy.instNote" /></p>
             </div>
         </section>
 
@@ -221,8 +221,8 @@
                     <article v-for="(item, index) in boundaries" :key="item.title" class="bound">
                         <span aria-hidden="true" class="bound__no">{{ index < 9 ? '0' + (index + 1) : index + 1 }}</span>
                         <div class="bound__body">
-                            <h3>{{ item.title }}</h3>
-                            <p>{{ item.text }}</p>
+                            <h3><MathText :text="item.title" /></h3>
+                            <p><MathText :text="item.text" /></p>
                         </div>
                     </article>
                 </div>
@@ -818,7 +818,8 @@
     color: var(--fg-4);
 }
 
-.der__row p {
+.der__row p,
+.der__row .der__value {
     margin: 0;
     font-family: var(--mono);
     font-size: 13.5px;
