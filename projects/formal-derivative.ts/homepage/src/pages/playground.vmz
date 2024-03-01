@@ -14,7 +14,7 @@
                         <span aria-hidden="true" class="pg-card__index">{{ index < 9 ? '0' + (index + 1) : index + 1 }}</span>
                         <div>
                             <h2>{{ ex.title }}</h2>
-                            <p>{{ ex.text }}</p>
+                            <p><MathText :text="ex.text" /></p>
                         </div>
                     </div>
                     <pre class="pg-card__code"><code><span v-for="(line, lineIndex) in ex.lines" :key="lineIndex" class="pg-line"><span class="pg-line__no">{{ lineIndex + 1 }}</span><span class="pg-line__text">{{ line === '' ? ' ' : line }}</span></span></code></pre>
