@@ -1,0 +1,10 @@
+<template>
+    <Katex v-if="(engine || 'katex') === 'katex'" :tex="tex" :display="display" />
+</template>
+<script client>
+export default class Math {
+  public tex: string = '';
+  public display: boolean = false;
+  public engine: string | null = null;
+}
+</script>
