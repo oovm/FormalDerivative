@@ -21,6 +21,8 @@ open FormalDerivative
 #print axioms convolutionDerivation_mul
 #print axioms mangoldt_convolution_zeta_prime_pow
 #print axioms mangoldt_convolution_zeta_one
+#print axioms mangoldt_convolution_zeta
+#print axioms generalizedMangoldt_convolution_zeta_mul_coprime
 #print axioms isPrimePow_of_generalizedMangoldt_ne_zero
 #print axioms weightedDerivation_comp_commute
 #print axioms eulerDerivation_commute
