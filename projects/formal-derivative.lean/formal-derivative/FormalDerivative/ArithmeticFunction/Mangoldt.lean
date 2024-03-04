@@ -74,6 +74,28 @@ theorem generalizedMangoldt_eq_zero_of_not_prime_pow {R : Type*} [AddCommMonoid 
     exact hn ⟨p, k, hpp, hk, hpk⟩
   simp [mangoldtTerm, hno]
 
+/-- 用 mathlib 的 `IsPrimePow` 表述的非素数幂消失。 -/
+theorem generalizedMangoldt_eq_zero_of_not_isPrimePow {R : Type*} [AddCommMonoid R]
+    (ℓ : ℕ → R) {n : ℕ} (hn : ¬ IsPrimePow n) :
+    generalizedMangoldt ℓ n = 0 := by
+  apply generalizedMangoldt_eq_zero_of_not_prime_pow ℓ
+  rintro ⟨p, k, hp, hk, hpk⟩
+  exact hn ⟨p, k, Nat.prime_iff.mp hp, hk, hpk.symm⟩
+
+/-- 广义 Mangoldt 函数的支撑只含素数幂。 -/
+theorem isPrimePow_of_generalizedMangoldt_ne_zero {R : Type*} [AddCommMonoid R]
+    (ℓ : ℕ → R) {n : ℕ} (h : generalizedMangoldt ℓ n ≠ 0) :
+    IsPrimePow n := by
+  by_contra hn
+  exact h (generalizedMangoldt_eq_zero_of_not_isPrimePow ℓ hn)
+
+/-- 广义 Mangoldt 与 `ζ` 的卷积展开为除数和。 -/
+theorem mangoldt_convolution_zeta_apply {R : Type*} [CommSemiring R]
+    (ℓ : ℕ → R) (n : ℕ) :
+    (generalizedMangoldt ℓ * ArithmeticFunction.zeta) n =
+      ∑ d ∈ n.divisors, generalizedMangoldt ℓ d :=
+  ArithmeticFunction.coe_mul_zeta_apply
+
 /-- 完全加性权在素数幂上的取值：`ℓ (p ^ k) = k • ℓ p`。 -/
 theorem prime_pow_log {R : Type*} [AddMonoid R] (ℓ : ℕ → R)
     (hℓ1 : ℓ 1 = 0)
@@ -103,7 +125,7 @@ theorem mangoldt_convolution_zeta_prime_pow {R : Type*} [CommSemiring R]
 /-- 广义 Mangoldt 与 `ζ` 的卷积在 `1` 处还原 `ℓ`。 -/
 theorem mangoldt_convolution_zeta_one {R : Type*} [CommSemiring R]
     (ℓ : ℕ → R) (hℓ1 : ℓ 1 = 0)
-    (hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b) :
+    (_hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b) :
     (generalizedMangoldt ℓ * ArithmeticFunction.zeta) 1 = ℓ 1 := by
   rw [ArithmeticFunction.coe_mul_zeta_apply, Nat.divisors_one, Finset.sum_singleton,
     generalizedMangoldt_one, hℓ1]
