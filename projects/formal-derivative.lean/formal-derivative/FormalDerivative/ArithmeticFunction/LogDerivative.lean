@@ -1,6 +1,8 @@
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 
 import FormalDerivative.ArithmeticFunction.ConvolutionDerivation
+import FormalDerivative.ArithmeticFunction.Mangoldt
 
 /-!
 # 算术函数的对数导数
@@ -38,5 +40,45 @@ theorem IsConvolutionInverse.one_mul {R : Type*} [Semiring R]
     f 1 * g 1 = 1 := by
   have h1 := congrFun (congrArg (fun x : ArithmeticFunction R => (x : ℕ → R)) h.1) 1
   simpa [ArithmeticFunction.mul_apply] using h1
+
+/-- 把函数及其在 `0` 处的零值包装成算术函数。 -/
+def ofLog {R : Type*} [Zero R] (ℓ : ℕ → R) (h0 : ℓ 0 = 0) : ArithmeticFunction R :=
+  ⟨ℓ, h0⟩
+
+/-- 逐点乘子 `ℓ · ζ` 就是 `ℓ` 本身（在 `0` 处补零）。 -/
+theorem convolutionDerivation_zeta_eq_ofLog {R : Type*} [CommRing R]
+    (ℓ : ℕ → R) (h0 : ℓ 0 = 0) :
+    convolutionDerivation ℓ (ArithmeticFunction.zeta : ArithmeticFunction R) =
+      ofLog ℓ h0 := by
+  ext n
+  by_cases hn : n = 0
+  · subst hn
+    simp [convolutionDerivation, ofLog, h0]
+  · simp [convolutionDerivation, ofLog, ArithmeticFunction.zeta_apply_ne hn]
+
+/-- `ζ` 的卷积逆是 `μ`；`ζ` 的形式对数导数就是广义 Mangoldt 函数。
+
+这是“乘性函数的对数导数只支撑于素数幂”在 `f = ζ` 上的完整实例。 -/
+theorem logDerivative_zeta_moebius {R : Type*} [CommRing R]
+    (ℓ : ℕ → R) (hℓ0 : ℓ 0 = 0) (hℓ1 : ℓ 1 = 0)
+    (hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b) :
+    logDerivative ℓ (ArithmeticFunction.zeta : ArithmeticFunction R)
+      (ArithmeticFunction.moebius : ArithmeticFunction R) = generalizedMangoldt ℓ := by
+  rw [logDerivative, convolutionDerivation_zeta_eq_ofLog ℓ hℓ0]
+  have hℓ : ofLog ℓ hℓ0 = generalizedMangoldt ℓ *
+      (ArithmeticFunction.zeta : ArithmeticFunction R) := by
+    ext n
+    exact (mangoldt_convolution_zeta ℓ hℓ0 hℓ1 hℓmul n).symm
+  rw [hℓ, mul_assoc, ArithmeticFunction.coe_zeta_mul_coe_moebius, mul_one]
+
+/-- `ζ` 的形式对数导数在非素数幂处为零。 -/
+theorem logDerivative_zeta_moebius_apply_eq_zero {R : Type*} [CommRing R]
+    (ℓ : ℕ → R) (hℓ0 : ℓ 0 = 0) (hℓ1 : ℓ 1 = 0)
+    (hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b)
+    {n : ℕ} (hn : ¬ IsPrimePow n) :
+    logDerivative ℓ (ArithmeticFunction.zeta : ArithmeticFunction R)
+      (ArithmeticFunction.moebius : ArithmeticFunction R) n = 0 := by
+  rw [logDerivative_zeta_moebius ℓ hℓ0 hℓ1 hℓmul]
+  exact generalizedMangoldt_eq_zero_of_not_isPrimePow ℓ hn
 
 end FormalDerivative
