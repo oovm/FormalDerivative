@@ -26,6 +26,8 @@ open FormalDerivative
 #print axioms isPrimePow_of_generalizedMangoldt_ne_zero
 #print axioms logDerivative_zeta_moebius
 #print axioms logDerivative_zeta_moebius_apply_eq_zero
+#print axioms sum_divisors_generalizedMangoldt
+#print axioms arithmeticDerivative_eq_mul_sum_mangoldt
 #print axioms weightedDerivation_comp_commute
 #print axioms eulerDerivation_commute
 #print axioms arithmeticDerivative_prime_pow
