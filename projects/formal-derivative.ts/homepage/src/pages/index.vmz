@@ -313,11 +313,12 @@
 }
 
 .hero__lead {
-    max-width: 700px;
+    max-width: 900px;
     margin: 0 0 34px;
-    font-size: 16.5px;
-    line-height: 1.9;
+    font-size: 18px;
+    line-height: 1.85;
     text-wrap: pretty;
+    white-space: pre-line;
     color: var(--fg-2);
 }
 
@@ -330,7 +331,7 @@
 
 .hero__note {
     margin: 22px 0 0;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.7;
     color: var(--fg-4);
 }
@@ -435,7 +436,7 @@
     padding-top: 0;
 }
 
-.panel__field span {
+.panel__field > span {
     display: block;
     margin-bottom: 7px;
     font-family: var(--mono);
@@ -447,15 +448,15 @@
 
 .panel__field p {
     margin: 0;
-    font-family: var(--mono);
-    font-size: 14px;
-    line-height: 1.7;
+    font-family: var(--vmz-font-sans);
+    font-size: 14.5px;
+    line-height: 1.75;
     color: var(--fg);
 }
 
 .panel__foot {
     margin: 18px 0 0;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.75;
     color: var(--fg-4);
 }
@@ -557,7 +558,7 @@
 
 .section-head p {
     margin: 0;
-    font-size: 16px;
+    font-size: 16.5px;
     line-height: 1.85;
     text-wrap: pretty;
     color: var(--fg-2);
@@ -565,7 +566,7 @@
 
 .note {
     margin: 26px 0 0;
-    font-size: 13px;
+    font-size: 13.5px;
     line-height: 1.8;
     color: var(--fg-4);
 }
@@ -607,7 +608,7 @@
 
 .law__text {
     margin: 0;
-    font-size: 14px;
+    font-size: 14.5px;
     line-height: 1.8;
     color: var(--fg-3);
 }
@@ -680,7 +681,7 @@
     border-bottom: 0;
 }
 
-.uni__row span {
+.uni__row > span {
     font-family: var(--mono);
     font-size: 10.5px;
     letter-spacing: 0.08em;
@@ -689,8 +690,8 @@
 }
 
 .uni__row code {
-    font-family: var(--mono);
-    font-size: 13px;
+    font-family: var(--vmz-font-sans);
+    font-size: 13.5px;
     line-height: 1.75;
     color: #d4d4d4;
 }
@@ -808,7 +809,7 @@
     border-bottom: 1px solid #1a1a1a;
 }
 
-.der__row span {
+.der__row > span {
     display: block;
     margin-bottom: 7px;
     font-family: var(--mono);
@@ -821,7 +822,7 @@
 .der__row p,
 .der__row .der__value {
     margin: 0;
-    font-family: var(--mono);
+    font-family: var(--vmz-font-sans);
     font-size: 13.5px;
     line-height: 1.75;
     color: var(--fg);
@@ -880,7 +881,7 @@
 
 .inst__text {
     margin: 0;
-    font-size: 14px;
+    font-size: 14.5px;
     line-height: 1.85;
     color: var(--fg-3);
 }
@@ -915,7 +916,7 @@
 .bound p {
     margin: 0;
     max-width: 72em;
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.85;
     color: var(--fg-3);
 }
