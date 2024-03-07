@@ -224,4 +224,12 @@ theorem mangoldt_convolution_zeta {R : Type*} [CommSemiring R]
     exact mangoldt_convolution_zeta_prime_pow ℓ hℓ1 hℓmul
       (Nat.prime_of_mem_primeFactors hp)
 
+/-- 广义 Mangoldt 函数的除数和还原 `ℓ`。 -/
+theorem sum_divisors_generalizedMangoldt {R : Type*} [CommSemiring R]
+    (ℓ : ℕ → R) (hℓ0 : ℓ 0 = 0) (hℓ1 : ℓ 1 = 0)
+    (hℓmul : ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → ℓ (a * b) = ℓ a + ℓ b)
+    (n : ℕ) :
+    ∑ d ∈ n.divisors, generalizedMangoldt ℓ d = ℓ n := by
+  rw [← mangoldt_convolution_zeta_apply ℓ n, mangoldt_convolution_zeta ℓ hℓ0 hℓ1 hℓmul n]
+
 end FormalDerivative
