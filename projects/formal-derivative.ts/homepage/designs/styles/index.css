@@ -22,6 +22,9 @@
 
 .katex-display {
     margin: 0;
+}
+
+.katex-display>.katex {
     text-align: left;
 }
 
@@ -30,8 +33,16 @@
 }
 
 .math-text .katex {
-    font-size: 1.08em;
+    font-size: 1.15em;
     white-space: nowrap;
+}
+
+.hero__title .math-text .katex,
+.section-head h2 .math-text .katex,
+.cta h2 .math-text .katex,
+.doc__title .math-text .katex,
+.doc__h2 .math-text .katex {
+    font-size: 0.9em;
 }
 
 .fd-shell {
