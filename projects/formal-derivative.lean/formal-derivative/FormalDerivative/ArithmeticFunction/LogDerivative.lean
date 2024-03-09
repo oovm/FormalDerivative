@@ -45,6 +45,12 @@ theorem IsConvolutionInverse.one_mul {R : Type*} [Semiring R]
 def ofLog {R : Type*} [Zero R] (ℓ : ℕ → R) (h0 : ℓ 0 = 0) : ArithmeticFunction R :=
   ⟨ℓ, h0⟩
 
+/-- `ofLog` 在每点的取值。 -/
+@[simp]
+theorem ofLog_apply {R : Type*} [Zero R] (ℓ : ℕ → R) (h0 : ℓ 0 = 0) (n : ℕ) :
+    ofLog ℓ h0 n = ℓ n :=
+  rfl
+
 /-- 逐点乘子 `ℓ · ζ` 就是 `ℓ` 本身（在 `0` 处补零）。 -/
 theorem convolutionDerivation_zeta_eq_ofLog {R : Type*} [CommRing R]
     (ℓ : ℕ → R) (h0 : ℓ 0 = 0) :

@@ -20,3 +20,4 @@ import FormalDerivative.Relations.FreeLogExample
 import FormalDerivative.ArithmeticFunction.ConvolutionDerivation
 import FormalDerivative.ArithmeticFunction.LogDerivative
 import FormalDerivative.ArithmeticFunction.Mangoldt
+import FormalDerivative.ArithmeticFunction.Selberg
