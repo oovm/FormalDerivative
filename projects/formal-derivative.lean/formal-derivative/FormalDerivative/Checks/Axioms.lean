@@ -27,6 +27,11 @@ open FormalDerivative
 #print axioms logDerivative_zeta_moebius
 #print axioms logDerivative_zeta_moebius_apply_eq_zero
 #print axioms selberg_identity
+#print axioms sum_divisorsAntidiagonal_mul_coprime
+#print axioms convolutionDerivation_mul_apply_mul_coprime
+#print axioms logDerivative_eq_zero_of_not_isPrimePow
+#print axioms isPrimePow_of_logDerivative_ne_zero
+#print axioms logDerivative_zeta_moebius_isPrimePow
 #print axioms sum_divisors_generalizedMangoldt
 #print axioms arithmeticDerivative_eq_mul_sum_mangoldt
 #print axioms weightedDerivation_comp_commute
