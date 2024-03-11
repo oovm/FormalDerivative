@@ -19,7 +19,7 @@ noncomputable def weightedDerivationIter {R M : Type*} [CommSemiring R] [Monoid 
 
 /-- 权导子迭代在基向量上的闭式：系数乘以 `w n ^ k`，基向量不变。 -/
 theorem weightedDerivationIter_single {R M : Type*} [CommSemiring R] [Monoid M]
-    (w : M → R) (hw : ∀ a b : M, w (a * b) = w a + w b) (k : ℕ) (m : M) (r : R) :
+    (w : M → R) (k : ℕ) (m : M) (r : R) :
     weightedDerivationIter w k (MonoidAlgebra.single m r) =
       MonoidAlgebra.single m (r * (w m) ^ k) := by
   induction k generalizing r with
@@ -38,6 +38,6 @@ theorem eulerDerivation_iter_single {R : Type*} [CommSemiring R] (p : ℕ)
     (k : ℕ) (n : NatPos) (r : R) :
     weightedDerivationIter (eulerWeight R p) k (MonoidAlgebra.single n r) =
       MonoidAlgebra.single n (r * ((valuation p n.1 : R) ^ k)) :=
-  weightedDerivationIter_single (eulerWeight R p) (eulerWeight_mul p) k n r
+  weightedDerivationIter_single (eulerWeight R p) k n r
 
 end FormalDerivative
