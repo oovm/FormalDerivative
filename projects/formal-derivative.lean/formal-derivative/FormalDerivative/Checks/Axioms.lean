@@ -47,3 +47,9 @@ open FormalDerivative
 #print axioms FreeLogExample.derivation_relation
 #print axioms FreeLogExample.relationIdeal_stable
 #print axioms FreeLogExample.genX_mul_genY_eq_one_in_quotient
+#print axioms FreeLogExample.freeToLaurent_relation
+#print axioms FreeLogExample.quotient_one_ne_zero
+#print axioms FreeLogExample.quotientToLaurent_quotientDeriv
+#print axioms FreeLogExample.quotientDeriv_genX_ne_zero
+#print axioms FreeLogExample.relation_identifies_distinct
+#print axioms FreeLogExample.comparisonMap_not_injective
