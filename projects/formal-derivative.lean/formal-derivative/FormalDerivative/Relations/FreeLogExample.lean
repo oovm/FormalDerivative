@@ -1,4 +1,6 @@
+import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.RingTheory.Ideal.Quotient.Basic
+import Mathlib.Tactic.Ring
 
 import FormalDerivative.Algebra.MonoidAlgebra
 import FormalDerivative.Foundation.F1
@@ -172,6 +174,225 @@ theorem genX_mul_genY_eq_one_in_quotient :
       have h : MonoidAlgebra.single (1 : FreeMonoid2) (1 : ℚ) = 1 :=
         MonoidAlgebra.one_def.symm
       rw [h, map_one]
+
+/-! ## 显式比较实现与非退化性
+
+把商实现到 Laurent 多项式环 `ℚ[t,t⁻¹]`：`x ↦ t`、`y ↦ t⁻¹`。由此证明
+
+* 商不是零环；
+* 商导子在 `x` 上非零；
+* 商导子与 `t · d/dt` 对应。
+
+同时记录信息损失：`x * y` 与 `1` 在商中被识别，但它们在自由代数中不相等，
+因此原对象到商的映射不是单射。
+-/
+
+/-- 到 Laurent 多项式环的乘法映射：`x ↦ t`、`y ↦ t⁻¹`。 -/
+noncomputable def laurentPoint : FreeMonoid2 →* LaurentPolynomial ℚ where
+  toFun g :=
+    LaurentPolynomial.T (((Multiplicative.toAdd g).1 : ℤ) - ((Multiplicative.toAdd g).2 : ℤ))
+  map_one' := by
+    change LaurentPolynomial.T ((0 : ℤ) - 0) = 1
+    simp [LaurentPolynomial.T_zero]
+  map_mul' g h := by
+    change LaurentPolynomial.T
+        (((Multiplicative.toAdd g + Multiplicative.toAdd h).1 : ℤ) -
+          ((Multiplicative.toAdd g + Multiplicative.toAdd h).2 : ℤ)) =
+      LaurentPolynomial.T
+          (((Multiplicative.toAdd g).1 : ℤ) - ((Multiplicative.toAdd g).2 : ℤ)) *
+        LaurentPolynomial.T
+          (((Multiplicative.toAdd h).1 : ℤ) - ((Multiplicative.toAdd h).2 : ℤ))
+    rw [← LaurentPolynomial.T_add]
+    congr 1
+    simp only [Prod.fst_add, Prod.snd_add, Nat.cast_add]
+    ring
+
+/-- `laurentPoint` 在单个元素上的取值。 -/
+@[simp]
+theorem laurentPoint_apply (g : FreeMonoid2) :
+    laurentPoint g =
+      LaurentPolynomial.T (((Multiplicative.toAdd g).1 : ℤ) - ((Multiplicative.toAdd g).2 : ℤ)) :=
+  rfl
+
+/-- 自由线性化到 Laurent 多项式的比较代数同态。 -/
+noncomputable def freeToLaurent :
+    MonoidAlgebra ℚ FreeMonoid2 →ₐ[ℚ] LaurentPolynomial ℚ :=
+  (MonoidAlgebra.lift ℚ (LaurentPolynomial ℚ) FreeMonoid2) laurentPoint
+
+@[simp]
+theorem freeToLaurent_of (m : FreeMonoid2) :
+    freeToLaurent (MonoidAlgebra.of ℚ FreeMonoid2 m) = laurentPoint m := by
+  simp [freeToLaurent]
+
+@[simp]
+theorem freeToLaurent_single (m : FreeMonoid2) (r : ℚ) :
+    freeToLaurent (MonoidAlgebra.single m r) = r • laurentPoint m := by
+  simp [freeToLaurent]
+
+@[simp]
+theorem laurentPoint_genX : laurentPoint genX = LaurentPolynomial.T (1 : ℤ) := by
+  simp [laurentPoint, genX]
+
+@[simp]
+theorem laurentPoint_genY : laurentPoint genY = LaurentPolynomial.T (-1 : ℤ) := by
+  simp [laurentPoint, genY]
+
+theorem laurentPoint_genX_mul_genY : laurentPoint (genX * genY) = 1 := by
+  rw [map_mul, laurentPoint_genX, laurentPoint_genY, ← LaurentPolynomial.T_add]
+  norm_num [LaurentPolynomial.T_zero]
+
+/-- 关系在比较映射下取零。 -/
+theorem freeToLaurent_relation : freeToLaurent relation = 0 := by
+  rw [relation, map_sub, freeToLaurent_single, freeToLaurent_single,
+    laurentPoint_genX_mul_genY, map_one]
+  simp
+
+/-- 关系商到 Laurent 多项式的比较同态。 -/
+noncomputable def quotientToLaurent :
+    (MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) →+* LaurentPolynomial ℚ :=
+  Ideal.Quotient.lift relationIdeal freeToLaurent.toRingHom (by
+    intro a ha
+    have hle : relationIdeal ≤ RingHom.ker freeToLaurent.toRingHom := by
+      rw [relationIdeal, Ideal.span_le]
+      intro x hx
+      rw [Set.mem_singleton_iff] at hx
+      subst hx
+      simpa [RingHom.mem_ker] using freeToLaurent_relation
+    exact hle ha)
+
+@[simp]
+theorem quotientToLaurent_mk (a : MonoidAlgebra ℚ FreeMonoid2) :
+    quotientToLaurent (Ideal.Quotient.mk relationIdeal a) = freeToLaurent a :=
+  rfl
+
+/-- 比较映射把商中的 `x` 送到 `t`。 -/
+@[simp]
+theorem quotientToLaurent_genX :
+    quotientToLaurent (Ideal.Quotient.mk relationIdeal
+      (MonoidAlgebra.of ℚ FreeMonoid2 genX)) = LaurentPolynomial.T (1 : ℤ) := by
+  rw [quotientToLaurent_mk, freeToLaurent_of, laurentPoint_genX]
+
+/-- 比较映射把商中的 `y` 送到 `t⁻¹`。 -/
+@[simp]
+theorem quotientToLaurent_genY :
+    quotientToLaurent (Ideal.Quotient.mk relationIdeal
+      (MonoidAlgebra.of ℚ FreeMonoid2 genY)) = LaurentPolynomial.T (-1 : ℤ) := by
+  rw [quotientToLaurent_mk, freeToLaurent_of, laurentPoint_genY]
+
+/-- 商环非平凡：比较映射把 `1` 送到 Laurent 多项式中的 `1`。 -/
+theorem quotient_one_ne_zero : (1 : MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) ≠ 0 := by
+  intro h
+  have h' := congrArg quotientToLaurent h
+  rw [map_one, map_zero] at h'
+  exact one_ne_zero h'
+
+instance : Nontrivial (MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) :=
+  ⟨0, 1, fun h => quotient_one_ne_zero h.symm⟩
+
+/-- `T 1` 在 Laurent 多项式环中非零。 -/
+theorem laurent_T_one_ne_zero : (LaurentPolynomial.T (1 : ℤ) : LaurentPolynomial ℚ) ≠ 0 := by
+  intro h
+  have h1 : (LaurentPolynomial.T (1 : ℤ) : LaurentPolynomial ℚ) *
+      LaurentPolynomial.T (-1) = 1 := by
+    rw [← LaurentPolynomial.T_add]
+    norm_num [LaurentPolynomial.T_zero]
+  rw [h] at h1
+  simpa using h1.symm
+
+/-- Laurent 多项式上的 `t · d/dt`：在 `T k` 上取 `k • T k`。 -/
+noncomputable def laurentDerivation : LaurentPolynomial ℚ →ₗ[ℚ] LaurentPolynomial ℚ :=
+  (Finsupp.linearCombination ℚ (fun k : ℤ => (k : ℚ) • LaurentPolynomial.T k)).comp
+    (AddMonoidAlgebra.coeffLinearEquiv ℚ (S := ℚ) (M := ℤ)).toLinearMap
+
+/-- `laurentDerivation` 在单项式上的取值。 -/
+theorem laurentDerivation_T (k : ℤ) :
+    laurentDerivation (LaurentPolynomial.T k) = (k : ℚ) • LaurentPolynomial.T k := by
+  have hcoeff : (AddMonoidAlgebra.coeffLinearEquiv ℚ (S := ℚ) (M := ℤ))
+      (LaurentPolynomial.T k) = Finsupp.single k (1 : ℚ) := by
+    change (LaurentPolynomial.T k).coeff = Finsupp.single k (1 : ℚ)
+    rw [show LaurentPolynomial.T k = AddMonoidAlgebra.single k (1 : ℚ) from rfl]
+    exact AddMonoidAlgebra.coeff_single k 1
+  rw [laurentDerivation, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hcoeff,
+    Finsupp.linearCombination_single]
+  simp
+
+/-- 自由代数上的比较：权导子对应 `t · d/dt`。 -/
+theorem freeToLaurent_derivation (a : MonoidAlgebra ℚ FreeMonoid2) :
+    freeToLaurent (derivation a) = laurentDerivation (freeToLaurent a) := by
+  induction a using MonoidAlgebra.induction_on with
+  | of m =>
+      simp only [derivation, MonoidAlgebra.of_apply, weightedDerivation_single, one_mul]
+      rw [freeToLaurent_single, freeToLaurent_single]
+      have hw : freeWeight m =
+          (((Multiplicative.toAdd m).1 : ℤ) - ((Multiplicative.toAdd m).2 : ℤ) : ℚ) := by
+        simp [freeWeight, freeLog]
+      simp only [one_smul, laurentPoint_apply]
+      rw [laurentDerivation_T, hw]
+      push_cast
+      ring
+  | add a b ih1 ih2 =>
+      rw [show derivation (a + b) = derivation a + derivation b from map_add derivation a b,
+        map_add, ih1, ih2, map_add]
+      exact (map_add laurentDerivation (freeToLaurent a) (freeToLaurent b)).symm
+  | smul r a ih =>
+      rw [show derivation (r • a) = r • derivation a from map_smul derivation r a,
+        map_smul, ih, map_smul]
+      exact (map_smul laurentDerivation r (freeToLaurent a)).symm
+
+/-- 商导子在代表元上的取值。 -/
+@[simp]
+theorem quotientDeriv_mk (a : MonoidAlgebra ℚ FreeMonoid2) :
+    quotientDeriv (Ideal.Quotient.mk relationIdeal a) =
+      Ideal.Quotient.mk relationIdeal (derivation a) := by
+  have h := quotientDerivation_mk derivation relationIdeal isDerivation relationIdeal_stable
+    (a := a)
+  simpa [quotientDeriv] using h
+
+/-- 商导子在比较映射下对应 `t · d/dt`。 -/
+theorem quotientToLaurent_quotientDeriv (a : MonoidAlgebra ℚ FreeMonoid2) :
+    quotientToLaurent (quotientDeriv (Ideal.Quotient.mk relationIdeal a)) =
+      laurentDerivation (quotientToLaurent (Ideal.Quotient.mk relationIdeal a)) := by
+  rw [quotientDeriv_mk, quotientToLaurent_mk, quotientToLaurent_mk, freeToLaurent_derivation]
+
+/-- 商导子在 `x` 上的像就是 `t`。 -/
+theorem quotientToLaurent_quotientDeriv_genX :
+    quotientToLaurent (quotientDeriv (Ideal.Quotient.mk relationIdeal
+      (MonoidAlgebra.of ℚ FreeMonoid2 genX))) = LaurentPolynomial.T (1 : ℤ) := by
+  rw [quotientToLaurent_quotientDeriv, quotientToLaurent_genX, laurentDerivation_T]
+  norm_num
+
+/-- 商导子在 `x` 上非零。 -/
+theorem quotientDeriv_genX_ne_zero :
+    quotientDeriv (Ideal.Quotient.mk relationIdeal
+      (MonoidAlgebra.of ℚ FreeMonoid2 genX)) ≠ 0 := by
+  intro h
+  have h0 : (LaurentPolynomial.T (1 : ℤ) : LaurentPolynomial ℚ) = 0 := by
+    have := congrArg quotientToLaurent h
+    rwa [quotientToLaurent_quotientDeriv_genX, map_zero] at this
+  exact laurent_T_one_ne_zero h0
+
+/-- 信息损失：`x * y` 与 `1` 在商中被识别，但在自由代数中并不相等。 -/
+theorem relation_identifies_distinct :
+    Ideal.Quotient.mk relationIdeal (MonoidAlgebra.of ℚ FreeMonoid2 (genX * genY)) =
+      Ideal.Quotient.mk relationIdeal (1 : MonoidAlgebra ℚ FreeMonoid2) ∧
+    MonoidAlgebra.of ℚ FreeMonoid2 (genX * genY) ≠ 1 := by
+  constructor
+  · have hmem : MonoidAlgebra.of ℚ FreeMonoid2 (genX * genY) - 1 ∈ relationIdeal := by
+      have h' : MonoidAlgebra.of ℚ FreeMonoid2 (genX * genY) - 1 = relation := by
+        simp [relation, MonoidAlgebra.of_apply, MonoidAlgebra.one_def]
+      rw [h']
+      exact Ideal.subset_span (Set.mem_singleton relation)
+    exact (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mpr hmem
+  · intro h
+    have h' : MonoidAlgebra.of ℚ FreeMonoid2 (genX * genY) =
+        MonoidAlgebra.of ℚ FreeMonoid2 (1 : FreeMonoid2) := by
+      simpa [MonoidAlgebra.of_apply, MonoidAlgebra.one_def] using h
+    have hxy : genX * genY ≠ (1 : FreeMonoid2) := by decide
+    exact hxy (MonoidAlgebra.of_injective h')
+
+/-- 原乘法对象到关系商的映射不是单射。 -/
+theorem comparisonMap_not_injective : ¬ Function.Injective comparisonMap :=
+  fun hinj => relation_identifies_distinct.2 (hinj relation_identifies_distinct.1)
 
 end FreeLogExample
 end FormalDerivative
