@@ -53,3 +53,8 @@ open FormalDerivative
 #print axioms FreeLogExample.quotientDeriv_genX_ne_zero
 #print axioms FreeLogExample.relation_identifies_distinct
 #print axioms FreeLogExample.comparisonMap_not_injective
+#print axioms weightedDerivationIter_apply_eq_iterate
+#print axioms FreeLogExample.relationIdeal_stable_iterate
+#print axioms FreeLogExample.quotientDividedDeriv_mul
+#print axioms FreeLogExample.quotientHasseSchmidt_one_apply
+#print axioms FreeLogExample.quotientDividedDeriv_genX_ne_zero
