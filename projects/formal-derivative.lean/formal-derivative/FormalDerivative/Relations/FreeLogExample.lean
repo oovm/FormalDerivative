@@ -2,6 +2,7 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.Tactic.Ring
 
+import FormalDerivative.Algebra.HasseSchmidt
 import FormalDerivative.Algebra.MonoidAlgebra
 import FormalDerivative.Foundation.F1
 import FormalDerivative.Relations.QuotientDerivation
@@ -393,6 +394,145 @@ theorem relation_identifies_distinct :
 /-- 原乘法对象到关系商的映射不是单射。 -/
 theorem comparisonMap_not_injective : ¬ Function.Injective comparisonMap :=
   fun hinj => relation_identifies_distinct.2 (hinj relation_identifies_distinct.1)
+
+/-! ## 高阶结构在关系商上的下降
+
+关系理想对权导子的所有迭代稳定，因此除以阶乘的高阶算子 `(1/n!) ∂^n` 也下降到商，
+并在商上满足乘积公式。商结构的一阶部分就是已有的商导子；在 `x` 上的取值
+`(1/n!) [x]` 非零，说明高阶层保留了非平凡的微分信息。
+-/
+
+/-- 关系理想对权导子的任意迭代稳定。 -/
+theorem relationIdeal_stable_iterate (n : ℕ) :
+    IdealStable (weightedDerivationIter freeWeight n) relationIdeal := by
+  intro x hx
+  rw [weightedDerivationIter_apply_eq_iterate]
+  exact relationIdeal_stable.iterate n x hx
+
+/-- 除以阶乘的高阶算子在关系商上的下降（函数层面）。 -/
+noncomputable def quotientDividedDeriv (n : ℕ) :
+    (MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) →
+      (MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) :=
+  Quotient.lift
+    (fun a => Ideal.Quotient.mk relationIdeal (dividedWeightedDerivation freeWeight n a))
+    (by
+      intro a b hab
+      have hmem : a - b ∈ relationIdeal := by
+        simpa [Submodule.quotientRel_def] using hab
+      have hstable : dividedWeightedDerivation freeWeight n (a - b) ∈ relationIdeal := by
+        show ((n.factorial : ℚ)⁻¹) • weightedDerivationIter freeWeight n (a - b) ∈ relationIdeal
+        rw [Algebra.smul_def]
+        exact Submodule.smul_mem relationIdeal
+          (algebraMap ℚ (MonoidAlgebra ℚ FreeMonoid2) ((n.factorial : ℚ)⁻¹))
+          (relationIdeal_stable_iterate n (a - b) hmem)
+      rw [Ideal.Quotient.mk_eq_mk_iff_sub_mem]
+      rwa [← (dividedWeightedDerivation freeWeight n).map_sub])
+
+@[simp]
+theorem quotientDividedDeriv_mk (n : ℕ) (a : MonoidAlgebra ℚ FreeMonoid2) :
+    quotientDividedDeriv n (Ideal.Quotient.mk relationIdeal a) =
+      Ideal.Quotient.mk relationIdeal (dividedWeightedDerivation freeWeight n a) :=
+  rfl
+
+@[simp]
+theorem quotientDividedDeriv_mk' (n : ℕ) (a : MonoidAlgebra ℚ FreeMonoid2) :
+    quotientDividedDeriv n (Submodule.Quotient.mk a) =
+      Submodule.Quotient.mk (p := relationIdeal) (dividedWeightedDerivation freeWeight n a) :=
+  rfl
+
+/-- 下降后的算子在商上可加。 -/
+theorem quotientDividedDeriv_add (n : ℕ)
+    (x y : MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) :
+    quotientDividedDeriv n (x + y) =
+      quotientDividedDeriv n x + quotientDividedDeriv n y := by
+  induction x using Submodule.Quotient.induction_on with
+  | _ a =>
+    induction y using Submodule.Quotient.induction_on with
+    | _ b =>
+      rw [← Submodule.Quotient.mk_add, quotientDividedDeriv_mk', quotientDividedDeriv_mk',
+        quotientDividedDeriv_mk']
+      rw [map_add, ← Submodule.Quotient.mk_add]
+
+/-- 下降后的算子对有理数系数线性。 -/
+theorem quotientDividedDeriv_smul (n : ℕ) (c : ℚ)
+    (x : MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) :
+    quotientDividedDeriv n (c • x) = c • quotientDividedDeriv n x := by
+  induction x using Submodule.Quotient.induction_on with
+  | _ a =>
+    rw [← Submodule.Quotient.mk_smul, quotientDividedDeriv_mk', quotientDividedDeriv_mk']
+    rw [map_smul, Submodule.Quotient.mk_smul]
+
+/-- 下降后的高阶算子作为线性映射。 -/
+noncomputable def quotientDividedDerivLinear (n : ℕ) :
+    (MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) →ₗ[ℚ]
+      (MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) where
+  toFun := quotientDividedDeriv n
+  map_add' := quotientDividedDeriv_add n
+  map_smul' := quotientDividedDeriv_smul n
+
+/-- 商上的高阶乘积公式。 -/
+theorem quotientDividedDeriv_mul (n : ℕ)
+    (a b : MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) :
+    quotientDividedDeriv n (a * b) =
+      ∑ i ∈ Finset.range (n + 1),
+        quotientDividedDeriv i a * quotientDividedDeriv (n - i) b := by
+  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective (I := relationIdeal) a
+  obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective (I := relationIdeal) b
+  rw [← map_mul, quotientDividedDeriv_mk,
+    dividedWeightedDerivation_mul freeWeight freeWeight_mul]
+  simp only [map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [quotientDividedDeriv_mk, quotientDividedDeriv_mk, ← map_mul]
+
+/-- 关系商上的除以阶乘 Hasse–Schmidt 结构。 -/
+noncomputable def quotientHasseSchmidt :
+    HasseSchmidt (MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) where
+  toFun n a := quotientDividedDeriv n a
+  zero_apply a := by
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective (I := relationIdeal) a
+    rw [quotientDividedDeriv_mk]
+    simp [dividedWeightedDerivation, weightedDerivationIter]
+  add_apply n a b := quotientDividedDeriv_add n a b
+  mul_apply n a b := quotientDividedDeriv_mul n a b
+
+/-- 商结构的一阶部分就是商导子。 -/
+theorem quotientHasseSchmidt_one_apply
+    (a : MonoidAlgebra ℚ FreeMonoid2 ⧸ relationIdeal) :
+    quotientHasseSchmidt.toFun 1 a = quotientDeriv a := by
+  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective (I := relationIdeal) a
+  change quotientDividedDeriv 1 (Ideal.Quotient.mk relationIdeal x) =
+    quotientDeriv (Ideal.Quotient.mk relationIdeal x)
+  rw [quotientDividedDeriv_mk, quotientDeriv_mk]
+  simp [dividedWeightedDerivation, weightedDerivationIter, derivation]
+
+/-- 高阶算子在 `x` 上的显式取值。 -/
+theorem quotientDividedDeriv_genX (n : ℕ) :
+    quotientDividedDeriv n (Ideal.Quotient.mk relationIdeal
+      (MonoidAlgebra.of ℚ FreeMonoid2 genX)) =
+      ((n.factorial : ℚ)⁻¹) • Ideal.Quotient.mk relationIdeal
+        (MonoidAlgebra.of ℚ FreeMonoid2 genX) := by
+  rw [quotientDividedDeriv_mk, MonoidAlgebra.of_apply, dividedWeightedDerivation,
+    LinearMap.smul_apply, weightedDerivationIter_single]
+  simp only [freeWeight_genX, one_pow, mul_one]
+  exact Submodule.Quotient.mk_smul relationIdeal ((n.factorial : ℚ)⁻¹)
+    (MonoidAlgebra.single genX (1 : ℚ))
+
+/-- 高阶算子在 `x` 上非零。 -/
+theorem quotientDividedDeriv_genX_ne_zero (n : ℕ) :
+    quotientDividedDeriv n (Ideal.Quotient.mk relationIdeal
+      (MonoidAlgebra.of ℚ FreeMonoid2 genX)) ≠ 0 := by
+  rw [quotientDividedDeriv_genX]
+  intro h
+  have hcoef : ((n.factorial : ℚ)⁻¹) ≠ 0 :=
+    inv_ne_zero (by exact_mod_cast Nat.factorial_ne_zero n)
+  have hx : Ideal.Quotient.mk relationIdeal
+      (MonoidAlgebra.of ℚ FreeMonoid2 genX) = 0 := by
+    by_contra hx
+    exact (smul_ne_zero hcoef hx) h
+  have hφ := congrArg quotientToLaurent hx
+  rw [quotientToLaurent_genX, map_zero] at hφ
+  exact laurent_T_one_ne_zero hφ
 
 end FreeLogExample
 end FormalDerivative
