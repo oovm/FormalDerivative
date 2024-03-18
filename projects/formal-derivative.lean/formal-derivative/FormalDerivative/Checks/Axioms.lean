@@ -38,6 +38,8 @@ open FormalDerivative
 #print axioms factorial_inv_mul_add_pow
 #print axioms dividedWeightedDerivation_mul
 #print axioms dividedHasseSchmidt_one
+#print axioms no_integral_divided_power
+#print axioms exists_integral_divided_power_iff
 #print axioms sum_divisors_generalizedMangoldt
 #print axioms arithmeticDerivative_eq_mul_sum_mangoldt
 #print axioms weightedDerivation_comp_commute
