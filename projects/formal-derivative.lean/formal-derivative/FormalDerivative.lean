@@ -5,6 +5,7 @@ import FormalDerivative.Foundation.LogMap
 import FormalDerivative.Foundation.PrimeMonoid
 import FormalDerivative.Foundation.UniversalLog
 import FormalDerivative.Foundation.F1
+import FormalDerivative.Foundation.Factorization
 import FormalDerivative.Instances.Valuation
 import FormalDerivative.Instances.PrimeCount
 import FormalDerivative.Instances.RealLog
