@@ -1,0 +1,141 @@
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+import FormalDerivative.Foundation.Factorization
+import FormalDerivative.Instances.ArithmeticDerivative
+import FormalDerivative.Relations.AdditiveDefect
+
+/-!
+# 共同微分接口：整数算术导数与函数域普通导数
+
+两类算术共用同一个乘法微分框架：
+
+* 任何加法导子 `D` 在单位上给出对数导数 `ℓ_D(u) = D u / u`，满足乘法加性与
+  `D u = u · ℓ_D(u)`；
+* 函数域侧：普通多项式求导是加法导子，缺陷为零；非零多项式的对数导数
+  `∂P / P` 取值于分式域，并满足乘法加性；
+* 整数侧：算术导数按定义就是 `D n = n · ℓ n`，但它在 `(1, 1)` 处有非零加法缺陷。
+
+因此“都来自适当的 `ℓ`”是统一的，而加法相容性正是两边的实质差别。
+-/
+
+namespace FormalDerivative
+
+open Polynomial
+
+/-! ## 由导子构造对数导数 -/
+
+/-- 单位上的对数导数 `D u / u`。 -/
+noncomputable def derivationLog {A : Type*} [CommRing A] (D : A → A) (u : Aˣ) : A :=
+  D (u : A) * ↑u⁻¹
+
+/-- 单位对数导数满足乘法加性。 -/
+theorem derivationLog_mul {A : Type*} [CommRing A] {D : A → A} (hD : IsDerivation D)
+    (u v : Aˣ) :
+    derivationLog D (u * v) = derivationLog D u + derivationLog D v := by
+  unfold derivationLog
+  rw [Units.val_mul, hD.map_mul]
+  have hu : (↑u : A) * ↑(u⁻¹) = 1 := Units.mul_inv u
+  have hv : (↑v : A) * ↑(v⁻¹) = 1 := Units.mul_inv v
+  have huv : (↑((u * v)⁻¹) : A) = ↑(u⁻¹) * ↑(v⁻¹) := by
+    rw [show (u * v)⁻¹ = u⁻¹ * v⁻¹ from mul_inv u v, Units.val_mul]
+  rw [huv]
+  calc (D (↑u) * ↑v + ↑u * D (↑v)) * (↑(u⁻¹) * ↑(v⁻¹))
+      = D (↑u) * (↑v * ↑(v⁻¹)) * ↑(u⁻¹) +
+          D (↑v) * (↑u * ↑(u⁻¹)) * ↑(v⁻¹) := by ring
+    _ = D (↑u) * ↑(u⁻¹) + D (↑v) * ↑(v⁻¹) := by rw [hu, hv]; ring
+
+/-- 对数导数重构原导数。 -/
+theorem derivationLog_spec {A : Type*} [CommRing A] (D : A → A) (u : Aˣ) :
+    (u : A) * derivationLog D u = D (u : A) := by
+  unfold derivationLog
+  calc (↑u : A) * (D (↑u) * ↑(u⁻¹)) = D (↑u) * ((↑u : A) * ↑(u⁻¹)) := by ring
+    _ = D (↑u) := by rw [Units.mul_inv, mul_one]
+
+/-! ## 多项式普通求导 -/
+
+/-- 普通多项式求导是加法导子。 -/
+theorem polynomialDerivative_isDerivation {K : Type*} [CommRing K] :
+    IsDerivation (fun p : Polynomial K => p.derivative) where
+  map_add := fun _ _ => Polynomial.derivative_add
+  map_mul := fun _ _ => Polynomial.derivative_mul
+
+/-- 普通多项式求导的加法缺陷恒为零。 -/
+theorem polynomialDerivative_additiveDefect {K : Type*} [CommRing K]
+    (p q : Polynomial K) :
+    additiveDefect (fun r : Polynomial K => r.derivative) p q = 0 := by
+  unfold additiveDefect
+  change (p + q).derivative - p.derivative - q.derivative = 0
+  rw [Polynomial.derivative_add]
+  abel
+
+/-! ## 多项式对数导数与分式域 -/
+
+/-- 多项式对数导数 `∂P / P`，取值于分式域。 -/
+noncomputable def polynomialLogDeriv {K : Type*} [Field K] (P : Polynomial K) :
+    FractionRing (Polynomial K) :=
+  (algebraMap (Polynomial K) (FractionRing (Polynomial K)) P)⁻¹ *
+    algebraMap (Polynomial K) (FractionRing (Polynomial K)) P.derivative
+
+/-- 非零多项式的对数导数在分式域中可乘。 -/
+theorem polynomialLogDeriv_mul {K : Type*} [Field K] {P Q : Polynomial K}
+    (hP : P ≠ 0) (hQ : Q ≠ 0) :
+    polynomialLogDeriv (P * Q) = polynomialLogDeriv P + polynomialLogDeriv Q := by
+  have hP' : algebraMap (Polynomial K) (FractionRing (Polynomial K)) P ≠ 0 := by
+    intro h
+    exact hP (IsFractionRing.injective (Polynomial K) (FractionRing (Polynomial K))
+      (by simpa using h))
+  have hQ' : algebraMap (Polynomial K) (FractionRing (Polynomial K)) Q ≠ 0 := by
+    intro h
+    exact hQ (IsFractionRing.injective (Polynomial K) (FractionRing (Polynomial K))
+      (by simpa using h))
+  unfold polynomialLogDeriv
+  rw [map_mul, Polynomial.derivative_mul]
+  field_simp
+  rw [map_add, map_mul, map_mul]
+  ring
+
+/-- 对数导数重构普通导数：`∂P = P · (∂P / P)`。 -/
+theorem polynomialLogDeriv_spec {K : Type*} [Field K] {P : Polynomial K} (hP : P ≠ 0) :
+    algebraMap (Polynomial K) (FractionRing (Polynomial K)) P * polynomialLogDeriv P =
+      algebraMap (Polynomial K) (FractionRing (Polynomial K)) P.derivative := by
+  have hP' : algebraMap (Polynomial K) (FractionRing (Polynomial K)) P ≠ 0 := by
+    intro h
+    exact hP (IsFractionRing.injective (Polynomial K) (FractionRing (Polynomial K))
+      (by simpa using h))
+  unfold polynomialLogDeriv
+  rw [← mul_assoc, mul_inv_cancel₀ hP', one_mul]
+
+/-- 首一不可约多项式的对数导数权重 `w_P = ∂P / P`。 -/
+noncomputable def monicIrreducibleWeight {K : Type*} [Field K] (P : MonicIrreducible K) :
+    FractionRing (Polynomial K) :=
+  polynomialLogDeriv P.1
+
+/-! ## 整数侧：对数导数与加法缺陷 -/
+
+/-- 整数侧的乘法导数 `D n = n * ℓ n`，取值于 `ℚ`。 -/
+noncomputable def arithmeticDerivativeRat (n : ℕ) : ℚ :=
+  (n : ℚ) * reciprocalLogNat n
+
+@[simp]
+theorem arithmeticDerivativeRat_one : arithmeticDerivativeRat 1 = 0 := by
+  simp [arithmeticDerivativeRat]
+
+theorem arithmeticDerivativeRat_two : arithmeticDerivativeRat 2 = 1 := by
+  have h : arithmeticDerivative (⟨2, by norm_num⟩ : NatPos) = 1 :=
+    arithmeticDerivative_prime 2 Nat.prime_two
+  unfold arithmeticDerivativeRat
+  rw [show reciprocalLogNat 2 = reciprocalLog (⟨2, by norm_num⟩ : NatPos) from by
+    simpa using reciprocalLogNat_apply (⟨2, by norm_num⟩ : NatPos)]
+  simpa [arithmeticDerivative] using h
+
+/-- 整数侧算术导数在 `(1, 1)` 处有非零加法缺陷。 -/
+theorem arithmeticDerivativeRat_defect_one_one :
+    arithmeticDerivativeRat 2 - arithmeticDerivativeRat 1 - arithmeticDerivativeRat 1 = 1 := by
+  rw [arithmeticDerivativeRat_two, arithmeticDerivativeRat_one]
+  norm_num
+
+end FormalDerivative
