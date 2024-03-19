@@ -15,6 +15,9 @@ open FormalDerivative
 #print axioms polynomialLogDeriv_mul
 #print axioms polynomialLogDeriv_spec
 #print axioms arithmeticDerivativeRat_defect_one_one
+#print axioms factorization_pow_dvd
+#print axioms natPos_pow_factorization_dvd
+#print axioms monicPolynomial_pow_factorization_dvd
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion

@@ -135,4 +135,32 @@ theorem monicFactorizationLog_apply_irreducible (K : Type*) [Field K] [Decidable
   classical
   simp [extendMonicWeight, P.2]
 
+/-! ## 幂判定的共同乘法部分
+
+若 `a = b ^ k`，则在任何有限支撑指数分解下，`a` 的每个指数都被 `k` 整除。
+这条推理只用乘法结构，不需要加法、特征或大小信息；反向命题需要单位与实现性，
+按对象单独处理。
+-/
+
+/-- 幂的指数整除性：只依赖共同乘法结构。 -/
+theorem factorization_pow_dvd {M σ : Type*} [CommMonoid M]
+    (e : M →* Multiplicative (σ →₀ ℕ)) {a b : M} {k : ℕ}
+    (h : a = b ^ k) (i : σ) :
+    k ∣ (Multiplicative.toAdd (e a)) i := by
+  rw [h, map_pow, toAdd_pow, Finsupp.smul_apply]
+  exact dvd_mul_right k _
+
+/-- 整数侧：幂的素因子指数被幂次整除。 -/
+theorem natPos_pow_factorization_dvd {a b : NatPos} {k : ℕ} (h : a = b ^ k) (p : ℕ) :
+    k ∣ a.1.factorization p := by
+  have hpow := factorization_pow_dvd natPosFactorization (a := a) (b := b) (k := k) h p
+  simpa [natPosFactorization] using hpow
+
+/-- 多项式侧：首一多项式幂的不可约因子重数被幂次整除。 -/
+theorem monicPolynomial_pow_factorization_dvd {K : Type*} [Field K] [DecidableEq K]
+    {P Q : MonicPolynomial K} {k : ℕ} (h : P = Q ^ k) (R : Polynomial K) :
+    k ∣ factorization P.1 R := by
+  have hpow := factorization_pow_dvd (monicFactorization K) (a := P) (b := Q) (k := k) h R
+  simpa [monicFactorization] using hpow
+
 end FormalDerivative
