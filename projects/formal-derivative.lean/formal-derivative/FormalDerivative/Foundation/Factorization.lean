@@ -163,4 +163,40 @@ theorem monicPolynomial_pow_factorization_dvd {K : Type*} [Field K] [DecidableEq
   have hpow := factorization_pow_dvd (monicFactorization K) (a := P) (b := Q) (k := k) h R
   simpa [monicFactorization] using hpow
 
+/-! ## 支撑与根基
+
+分解的支撑就是指数非零的位置。整数侧它恰为素因子，多项式侧恰为首一不可约因子，
+这正是根基（radical）所需的局部支撑数据。
+-/
+
+/-- 共同接口：支撑就是指数非零的位置。 -/
+theorem factorization_mem_support_iff {M σ : Type*} [CommMonoid M]
+    (e : M →* Multiplicative (σ →₀ ℕ)) (a : M) (i : σ) :
+    i ∈ (Multiplicative.toAdd (e a)).support ↔ Multiplicative.toAdd (e a) i ≠ 0 :=
+  Finsupp.mem_support_iff
+
+/-- 整数侧：分解支撑恰为素因子。 -/
+theorem natPos_mem_support_factorization {a : NatPos} {p : ℕ} :
+    p ∈ a.1.factorization.support ↔ p.Prime ∧ p ∣ a.1 := by
+  rw [Nat.support_factorization, Nat.mem_primeFactors]
+  exact ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, a.2⟩⟩
+
+/-- 多项式侧：分解支撑恰为首一不可约因子。 -/
+theorem monicPolynomial_mem_support_factorization {K : Type*} [Field K] [DecidableEq K]
+    {P : MonicPolynomial K} {R : Polynomial K} :
+    R ∈ (factorization P.1).support ↔ R.Monic ∧ Irreducible R ∧ R ∣ P.1 := by
+  rw [support_factorization, Multiset.mem_toFinset,
+    UniqueFactorizationMonoid.mem_normalizedFactors_iff' P.2.ne_zero]
+  constructor
+  · rintro ⟨hirr, hnorm, hdvd⟩
+    have hR0 : R ≠ 0 := by
+      rintro rfl
+      exact P.2.ne_zero (zero_dvd_iff.mp hdvd)
+    have hmonic : R.Monic := by
+      have h := Polynomial.monic_normalize (R := K) hR0
+      rwa [hnorm] at h
+    exact ⟨hmonic, hirr, hdvd⟩
+  · rintro ⟨hmonic, hirr, hdvd⟩
+    exact ⟨hirr, Monic.normalize_eq_self hmonic, hdvd⟩
+
 end FormalDerivative

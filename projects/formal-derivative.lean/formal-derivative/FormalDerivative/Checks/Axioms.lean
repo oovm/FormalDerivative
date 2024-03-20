@@ -22,6 +22,9 @@ open FormalDerivative
 #print axioms wronskian_add_identity_of_derivation
 #print axioms wronskian_add_identity'
 #print axioms wronskian_add_identity_of_derivation'
+#print axioms factorization_mem_support_iff
+#print axioms natPos_mem_support_factorization
+#print axioms monicPolynomial_mem_support_factorization
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
