@@ -138,4 +138,39 @@ theorem arithmeticDerivativeRat_defect_one_one :
   rw [arithmeticDerivativeRat_two, arithmeticDerivativeRat_one]
   norm_num
 
+/-! ## 加法关系 `a + b = c` 下的 Wronskian 消去
+
+这是第二组跨对象问题（`A + B = C` 与微分消去）的代数核。对任意加法导子，
+`W = a · D b - b · D a` 可以由 `c = a + b` 与 `D c` 重新表达；对一般映射，
+恒等式额外带出加法缺陷项，正好记录整数侧与函数域侧的差别。
+-/
+
+/-- 含加法缺陷项的 Wronskian 消去恒等式。 -/
+theorem wronskian_add_identity {A : Type*} [CommRing A] (D : A → A) (a b : A) :
+    a * D b - b * D a =
+      (a + b) * D b - b * D (a + b) + b * additiveDefect D a b := by
+  unfold additiveDefect
+  ring
+
+/-- 导子情形：加法缺陷为零，Wronskian 由 `c = a + b` 消去。 -/
+theorem wronskian_add_identity_of_derivation {A : Type*} [CommRing A] {D : A → A}
+    (hD : IsDerivation D) (a b : A) :
+    a * D b - b * D a = (a + b) * D b - b * D (a + b) := by
+  rw [hD.map_add]
+  ring
+
+/-- 对称形式：Wronskian 也可写成 `a · D (a+b) - (a+b) · D a`。 -/
+theorem wronskian_add_identity_of_derivation' {A : Type*} [CommRing A] {D : A → A}
+    (hD : IsDerivation D) (a b : A) :
+    a * D b - b * D a = a * D (a + b) - (a + b) * D a := by
+  rw [hD.map_add]
+  ring
+
+/-- 含缺陷的对称形式。 -/
+theorem wronskian_add_identity' {A : Type*} [CommRing A] (D : A → A) (a b : A) :
+    a * D b - b * D a =
+      a * D (a + b) - (a + b) * D a - a * additiveDefect D a b := by
+  unfold additiveDefect
+  ring
+
 end FormalDerivative

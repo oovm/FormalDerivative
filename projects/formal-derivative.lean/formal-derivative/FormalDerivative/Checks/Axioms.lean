@@ -18,6 +18,10 @@ open FormalDerivative
 #print axioms factorization_pow_dvd
 #print axioms natPos_pow_factorization_dvd
 #print axioms monicPolynomial_pow_factorization_dvd
+#print axioms wronskian_add_identity
+#print axioms wronskian_add_identity_of_derivation
+#print axioms wronskian_add_identity'
+#print axioms wronskian_add_identity_of_derivation'
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
