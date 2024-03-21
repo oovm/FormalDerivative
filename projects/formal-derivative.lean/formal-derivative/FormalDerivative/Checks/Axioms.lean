@@ -25,6 +25,9 @@ open FormalDerivative
 #print axioms factorization_mem_support_iff
 #print axioms natPos_mem_support_factorization
 #print axioms monicPolynomial_mem_support_factorization
+#print axioms IsDerivation.map_pow_succ
+#print axioms pow_pred_dvd_derivation
+#print axioms polynomial_pow_pred_dvd_derivative
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
