@@ -173,4 +173,41 @@ theorem wronskian_add_identity' {A : Type*} [CommRing A] (D : A → A) (a b : A)
   unfold additiveDefect
   ring
 
+/-! ## 局部重数：导子降低重数至多一层
+
+这是“局部重数到整体大小”层的第一条共同定理。对任意交换环上的导子，
+若 `P ^ e` 整除 `f`，则 `P ^ (e - 1)` 整除 `D f`。证明只用 Leibniz 律与
+幂法则，不需要特征、大小或赋值位置信息；多项式普通导数与权导子都可实例化。
+-/
+
+/-- 导子的幂法则：`D (a ^ (n + 1)) = (n + 1) * a ^ n * D a`。 -/
+theorem IsDerivation.map_pow_succ {A : Type*} [CommRing A] {D : A → A}
+    (hD : IsDerivation D) (a : A) (n : ℕ) :
+    D (a ^ (n + 1)) = ((n + 1 : ℕ) : A) * a ^ n * D a := by
+  induction n with
+  | zero => simp [hD.map_one]
+  | succ n ih =>
+      rw [pow_succ, hD.map_mul, ih]
+      rw [show a ^ (n + 1) = a ^ n * a by rw [pow_succ]]
+      push_cast
+      ring
+
+/-- 局部重数上界：`P ^ e ∣ f → P ^ (e - 1) ∣ D f`。 -/
+theorem pow_pred_dvd_derivation {A : Type*} [CommRing A] {D : A → A} (hD : IsDerivation D)
+    {P : A} {e : ℕ} (he : 1 ≤ e) {f : A} (h : P ^ e ∣ f) :
+    P ^ (e - 1) ∣ D f := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : e ≠ 0)
+  obtain ⟨g, rfl⟩ := h
+  rw [Nat.succ_sub_one, hD.map_mul, hD.map_pow_succ]
+  exact dvd_add
+    (dvd_mul_of_dvd_left
+      (dvd_mul_of_dvd_left (dvd_mul_left (P ^ k) ((k + 1 : ℕ) : A)) (D P)) g)
+    (dvd_mul_of_dvd_left (pow_dvd_pow P (Nat.le_succ k)) (D g))
+
+/-- 多项式普通导数的局部重数上界。 -/
+theorem polynomial_pow_pred_dvd_derivative {K : Type*} [CommRing K]
+    (P : Polynomial K) {e : ℕ} (he : 1 ≤ e) {f : Polynomial K} (h : P ^ e ∣ f) :
+    P ^ (e - 1) ∣ f.derivative :=
+  pow_pred_dvd_derivation polynomialDerivative_isDerivation he h
+
 end FormalDerivative
