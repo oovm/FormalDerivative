@@ -210,4 +210,30 @@ theorem polynomial_pow_pred_dvd_derivative {K : Type*} [CommRing K]
     P ^ (e - 1) ∣ f.derivative :=
   pow_pred_dvd_derivation polynomialDerivative_isDerivation he h
 
+/-- 迭代局部重数上界：`P ^ e ∣ f → P ^ (e - m) ∣ D^[m] f`。 -/
+theorem pow_sub_dvd_iterate_derivation {A : Type*} [CommRing A] {D : A → A}
+    (hD : IsDerivation D) {P : A} {e m : ℕ} {f : A} (h : P ^ e ∣ f) :
+    P ^ (e - m) ∣ Nat.iterate D m f := by
+  induction m generalizing f e with
+  | zero => simpa using h
+  | succ m ih =>
+      rw [Function.iterate_succ_apply']
+      by_cases hm : m < e
+      · have he : 1 ≤ e - m := Nat.sub_pos_of_lt hm
+        have hstep : P ^ (e - m - 1) ∣ D (Nat.iterate D m f) :=
+          pow_pred_dvd_derivation hD he (ih h)
+        rw [Nat.sub_succ]
+        exact hstep
+      · have hzero : e - (m + 1) = 0 := by
+          apply Nat.sub_eq_zero_of_le
+          exact Nat.le_trans (Nat.le_of_not_lt hm) (Nat.le_succ m)
+        rw [hzero, pow_zero]
+        exact one_dvd _
+
+/-- 多项式普通导数的迭代局部重数上界。 -/
+theorem polynomial_pow_sub_dvd_iterate_derivative {K : Type*} [CommRing K]
+    (P : Polynomial K) {e m : ℕ} {f : Polynomial K} (h : P ^ e ∣ f) :
+    P ^ (e - m) ∣ Nat.iterate (fun q : Polynomial K => q.derivative) m f :=
+  pow_sub_dvd_iterate_derivation polynomialDerivative_isDerivation h
+
 end FormalDerivative
