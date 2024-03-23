@@ -15,6 +15,7 @@ import FormalDerivative.Algebra.EulerDerivation
 import FormalDerivative.Algebra.Iteration
 import FormalDerivative.Algebra.HasseSchmidt
 import FormalDerivative.Algebra.Differentiation
+import FormalDerivative.Algebra.FunctionField
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.StableIdeal
 import FormalDerivative.Relations.QuotientDerivation
