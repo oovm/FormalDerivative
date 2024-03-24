@@ -32,6 +32,9 @@ open FormalDerivative
 #print axioms polynomial_pow_sub_dvd_iterate_derivative
 #print axioms polynomial_wronskian_eq
 #print axioms polynomial_abc
+#print axioms weightedArithmeticDerivative_prime
+#print axioms weightedArithmeticDerivative_prime_pow
+#print axioms weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
