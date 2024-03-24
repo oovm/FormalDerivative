@@ -278,4 +278,38 @@ theorem weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat (n : NatPos)
   intro p _
   ring
 
+/-- 局部整除：若 `p ^ e ∣ n`，则 `p ^ (e - 1) ∣ D(n)`。 -/
+theorem prime_pow_pred_dvd_weightedArithmeticDerivative (w : ℕ → ℤ) {p : ℕ} (hp : p.Prime)
+    {n e : ℕ} (hn : n ≠ 0) (he : 1 ≤ e) (h : p ^ e ∣ n) :
+    (p : ℤ) ^ (e - 1) ∣ weightedArithmeticDerivative w ⟨n, hn⟩ := by
+  unfold weightedArithmeticDerivative
+  apply Finset.dvd_sum
+  intro q hq
+  have hqprime : q.Prime :=
+    Nat.prime_of_mem_primeFactors (by simpa [Nat.support_factorization] using hq)
+  have hq_dvd : q ∣ n :=
+    Nat.dvd_of_mem_primeFactors (by simpa [Nat.support_factorization] using hq)
+  have hmain : ((p : ℤ) ^ (e - 1)) ∣ (n / q : ℤ) := by
+    by_cases hqp : q = p
+    · subst q
+      obtain ⟨m, rfl⟩ := h
+      have hpow : p ^ e = p * p ^ (e - 1) := by
+        conv_lhs => rw [← Nat.sub_add_cancel he]
+        rw [pow_succ']
+      rw [hpow, mul_assoc, Nat.cast_mul,
+        Int.mul_ediv_cancel_left _ (Nat.cast_ne_zero.mpr hp.ne_zero)]
+      push_cast
+      exact dvd_mul_right _ _
+    · have hpq_cop : p.Coprime q :=
+        (Nat.coprime_primes hp hqprime).mpr (Ne.symm hqp)
+      have hcop : (p ^ e).Coprime q := hpq_cop.pow_left e
+      have hdiv : p ^ e ∣ n / q := by
+        apply hcop.dvd_of_dvd_mul_left
+        rwa [Nat.mul_div_cancel' hq_dvd]
+      have hdiv' : p ^ (e - 1) ∣ n / q :=
+        dvd_trans (pow_dvd_pow p (Nat.pred_le e)) hdiv
+      rw [← Nat.cast_pow]
+      exact_mod_cast hdiv'
+  exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hmain _) _
+
 end FormalDerivative
