@@ -361,4 +361,56 @@ theorem prime_pow_pred_dvd_wronskian_add (w : ℕ → ℤ) {a b c : NatPos}
   rw [hW]
   exact dvd_sub (dvd_mul_of_dvd_left hpc' _) (dvd_mul_of_dvd_right hDc _)
 
+/-- 对 `c = a + b` 的每个素因子合并后的局部整除：指数取三者重数之和减一。 -/
+theorem prime_pow_pred_dvd_wronskian_abc (w : ℕ → ℤ) {a b c : NatPos}
+    (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1) (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b) (p : ℕ) :
+    (p : ℤ) ^ (a.1.factorization p + b.1.factorization p + c.1.factorization p - 1) ∣
+      (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a := by
+  by_cases hpp : p.Prime
+  · have hac : a.1.Coprime c.1 := by
+      rw [hc, Nat.add_comm a.1 b.1]
+      exact (Nat.coprime_add_self_right (m := a.1) (n := b.1)).mpr hab
+    have hpa : p ^ a.1.factorization p ∣ a.1 :=
+      (hpp.pow_dvd_iff_le_factorization a.2).mpr le_rfl
+    have hpb : p ^ b.1.factorization p ∣ b.1 :=
+      (hpp.pow_dvd_iff_le_factorization b.2).mpr le_rfl
+    have hpc : p ^ c.1.factorization p ∣ c.1 :=
+      (hpp.pow_dvd_iff_le_factorization c.2).mpr le_rfl
+    rcases Nat.eq_zero_or_pos (a.1.factorization p) with hea | hea
+    · rcases Nat.eq_zero_or_pos (b.1.factorization p) with heb | heb
+      · rcases Nat.eq_zero_or_pos (c.1.factorization p) with hec | hec
+        · simp [hea, heb, hec]
+        · rw [hea, heb]
+          have h := prime_pow_pred_dvd_wronskian_add w hc hbal hpp hec hpc
+          simpa using h
+      · rw [hea]
+        have hec0 : c.1.factorization p = 0 := by
+          apply Nat.factorization_eq_zero_of_not_dvd
+          intro hpc_dvd
+          have hpb_dvd : p ∣ b.1 := Nat.dvd_of_factorization_pos (by omega)
+          exact hpp.ne_one (Nat.eq_one_of_dvd_coprimes hbc hpb_dvd hpc_dvd)
+        rw [hec0]
+        have h := prime_pow_pred_dvd_wronskian_right (a := a) (b := b) w hpp heb hpb
+        simpa using h
+    · have heb0 : b.1.factorization p = 0 := by
+        apply Nat.factorization_eq_zero_of_not_dvd
+        intro hpb_dvd
+        have hpa_dvd : p ∣ a.1 := Nat.dvd_of_factorization_pos (by omega)
+        exact hpp.ne_one (Nat.eq_one_of_dvd_coprimes hab hpa_dvd hpb_dvd)
+      have hec0 : c.1.factorization p = 0 := by
+        apply Nat.factorization_eq_zero_of_not_dvd
+        intro hpc_dvd
+        have hpa_dvd : p ∣ a.1 := Nat.dvd_of_factorization_pos (by omega)
+        exact hpp.ne_one (Nat.eq_one_of_dvd_coprimes hac hpa_dvd hpc_dvd)
+      rw [heb0, hec0]
+      have h := prime_pow_pred_dvd_wronskian_left (a := a) (b := b) w hpp hea hpa
+      simpa using h
+  · have ha0 : a.1.factorization p = 0 := Nat.factorization_eq_zero_of_not_prime a.1 hpp
+    have hb0 : b.1.factorization p = 0 := Nat.factorization_eq_zero_of_not_prime b.1 hpp
+    have hc0 : c.1.factorization p = 0 := Nat.factorization_eq_zero_of_not_prime c.1 hpp
+    simp [ha0, hb0, hc0]
+
 end FormalDerivative
