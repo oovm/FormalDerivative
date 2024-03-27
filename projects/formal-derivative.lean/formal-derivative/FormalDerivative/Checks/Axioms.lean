@@ -39,6 +39,7 @@ open FormalDerivative
 #print axioms prime_pow_pred_dvd_wronskian_left
 #print axioms prime_pow_pred_dvd_wronskian_right
 #print axioms prime_pow_pred_dvd_wronskian_add
+#print axioms prime_pow_pred_dvd_wronskian_abc
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
