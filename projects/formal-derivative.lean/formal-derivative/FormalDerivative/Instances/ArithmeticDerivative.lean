@@ -413,4 +413,36 @@ theorem prime_pow_pred_dvd_wronskian_abc (w : ℕ → ℤ) {a b c : NatPos}
     have hc0 : c.1.factorization p = 0 := Nat.factorization_eq_zero_of_not_prime c.1 hpp
     simp [ha0, hb0, hc0]
 
+/-! ### Wronskian 的非零下界与权重上界
+
+局部整除给出的是“整除”，要转成定量不等式，还需要两件独立事实：
+非零整数被正整数整除时，商至少为一；以及 Wronskian 的绝对值不超过
+两项权重项的绝对值之和。
+-/
+
+/-- 若正整数 `m` 整除非零整数 `z`，则 `m ≤ |z|`。 -/
+theorem natCast_dvd_le_natAbs {m : ℕ} {z : ℤ} (h : (m : ℤ) ∣ z) (hz : z ≠ 0) :
+    m ≤ z.natAbs := by
+  rcases h with ⟨k, hk⟩
+  have hk0 : k ≠ 0 := by
+    intro hkz
+    exact hz (by rw [hk, hkz, mul_zero])
+  calc m = m * 1 := (mul_one m).symm
+    _ ≤ m * k.natAbs := Nat.mul_le_mul_left m (Int.natAbs_pos.mpr hk0)
+    _ = z.natAbs := by rw [hk, Int.natAbs_mul, Int.natAbs_natCast]
+
+/-- Wronskian 的绝对值被两项“数 × 权重导数绝对值”之和控制。 -/
+theorem wronskian_natAbs_le (w : ℕ → ℤ) (a b : NatPos) :
+    ((a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a).natAbs ≤
+      a.1 * (weightedArithmeticDerivative w b).natAbs +
+        b.1 * (weightedArithmeticDerivative w a).natAbs := by
+  calc ((a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a).natAbs
+      ≤ ((a.1 : ℤ) * weightedArithmeticDerivative w b).natAbs +
+          ((b.1 : ℤ) * weightedArithmeticDerivative w a).natAbs := Int.natAbs_sub_le _ _
+    _ = a.1 * (weightedArithmeticDerivative w b).natAbs +
+          b.1 * (weightedArithmeticDerivative w a).natAbs := by
+        rw [Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_natCast, Int.natAbs_natCast]
+
 end FormalDerivative
