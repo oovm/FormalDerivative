@@ -515,4 +515,35 @@ theorem abc_div_radical_dvd_wronskian (w : ℕ → ℤ) {a b c : NatPos}
   · intro p hp
     exact prime_pow_pred_dvd_wronskian_abc w hab hbc hc hbal p
 
+open UniqueFactorizationMonoid in
+/-- `W ≠ 0` 时，`abc / rad(abc)` 被 Wronskian 的绝对值控制。
+
+这是把乘积形式整除与非零下界 `natCast_dvd_le_natAbs` 直接相接。 -/
+theorem abc_div_radical_le_wronskian_natAbs (w : ℕ → ℤ) {a b c : NatPos}
+    (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1) (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b)
+    (hW : (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a ≠ 0) :
+    (a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1) ≤
+      ((a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a).natAbs :=
+  natCast_dvd_le_natAbs (abc_div_radical_dvd_wronskian w hab hbc hc hbal) hW
+
+open UniqueFactorizationMonoid in
+/-- `W ≠ 0` 时的条件性定量链：`abc / rad(abc) ≤ a·|D(b)| + b·|D(a)|`。
+
+上界侧完全由权重项给出，不含未说明的常数；下一步只需把 `|D(n)|` 压到权重规模。 -/
+theorem abc_div_radical_le_weighted_bound (w : ℕ → ℤ) {a b c : NatPos}
+    (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1) (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b)
+    (hW : (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a ≠ 0) :
+    (a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1) ≤
+      a.1 * (weightedArithmeticDerivative w b).natAbs +
+        b.1 * (weightedArithmeticDerivative w a).natAbs :=
+  le_trans (abc_div_radical_le_wronskian_natAbs w hab hbc hc hbal hW)
+    (wronskian_natAbs_le w a b)
+
 end FormalDerivative

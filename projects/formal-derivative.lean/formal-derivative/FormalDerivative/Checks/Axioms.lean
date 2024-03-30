@@ -45,6 +45,8 @@ open FormalDerivative
 #print axioms nat_radical_mul_prod_factorization
 #print axioms nat_div_radical_eq_prod_factorization
 #print axioms abc_div_radical_dvd_wronskian
+#print axioms abc_div_radical_le_wronskian_natAbs
+#print axioms abc_div_radical_le_weighted_bound
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
