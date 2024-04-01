@@ -279,6 +279,38 @@ theorem weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat (n : NatPos)
   intro p _
   ring
 
+/-- 素因子加权重数：`M(n) = Σ_{p | n} v_p(n) · |w p|`。
+
+它只依赖 `n` 的素因子分解与权重绝对值，是把 `|D(n)|` 压到权重规模的规模量。 -/
+noncomputable def weightedLogSize (w : ℕ → ℤ) (n : ℕ) : ℕ :=
+  ∑ p ∈ n.primeFactors, n.factorization p * (w p).natAbs
+
+/-- 乘法导数的绝对值被 `n · M(n)` 控制。 -/
+theorem natAbs_weightedArithmeticDerivative_le (w : ℕ → ℤ) (n : NatPos) :
+    (weightedArithmeticDerivative w n).natAbs ≤ n.1 * weightedLogSize w n.1 := by
+  unfold weightedArithmeticDerivative weightedLogSize
+  rw [Nat.support_factorization]
+  calc (∑ p ∈ n.1.primeFactors,
+        (n.1 / p : ℤ) * (n.1.factorization p : ℤ) * w p).natAbs
+      ≤ ∑ p ∈ n.1.primeFactors,
+          ((n.1 / p : ℤ) * (n.1.factorization p : ℤ) * w p).natAbs :=
+        Int.natAbs_sum_le _ _
+    _ = ∑ p ∈ n.1.primeFactors,
+          (n.1 / p) * n.1.factorization p * (w p).natAbs := by
+        exact Finset.sum_congr rfl (fun p _ => by
+          rw [Int.natAbs_mul, Int.natAbs_mul, ← Int.natCast_div,
+            Int.natAbs_natCast, Int.natAbs_natCast])
+    _ ≤ ∑ p ∈ n.1.primeFactors,
+          n.1 * (n.1.factorization p * (w p).natAbs) := by
+        exact Finset.sum_le_sum (fun p _ => by
+          calc (n.1 / p) * n.1.factorization p * (w p).natAbs
+              = (n.1 / p) * (n.1.factorization p * (w p).natAbs) := by ring
+            _ ≤ n.1 * (n.1.factorization p * (w p).natAbs) :=
+                Nat.mul_le_mul_right _ (Nat.div_le_self _ _))
+    _ = n.1 * ∑ p ∈ n.1.primeFactors,
+          n.1.factorization p * (w p).natAbs := by
+        rw [Finset.mul_sum]
+
 /-- 局部整除：若 `p ^ e ∣ n`，则 `p ^ (e - 1) ∣ D(n)`。 -/
 theorem prime_pow_pred_dvd_weightedArithmeticDerivative (w : ℕ → ℤ) {p : ℕ} (hp : p.Prime)
     {n e : ℕ} (hn : n ≠ 0) (he : 1 ≤ e) (h : p ^ e ∣ n) :
@@ -545,5 +577,60 @@ theorem abc_div_radical_le_weighted_bound (w : ℕ → ℤ) {a b c : NatPos}
         b.1 * (weightedArithmeticDerivative w a).natAbs :=
   le_trans (abc_div_radical_le_wronskian_natAbs w hab hbc hc hbal hW)
     (wronskian_natAbs_le w a b)
+
+open UniqueFactorizationMonoid in
+/-- 条件性 Mason–Stothers 型不等式：`c ≤ rad(abc) · (M(a) + M(b))`。
+
+前提是两两互素、`c = a + b`、一阶配平以及 `W ≠ 0`。结论不含未说明常数，
+不等式右端只由根基与两个权重规模量构成；`M` 为 `weightedLogSize`。 -/
+theorem abc_le_radical_mul_weightedLogSize (w : ℕ → ℤ) {a b c : NatPos}
+    (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1) (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b)
+    (hW : (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a ≠ 0) :
+    c.1 ≤ radical (a.1 * b.1 * c.1) *
+      (weightedLogSize w a.1 + weightedLogSize w b.1) := by
+  have hchain := abc_div_radical_le_weighted_bound w hab hbc hc hbal hW
+  have hb := natAbs_weightedArithmeticDerivative_le w b
+  have ha := natAbs_weightedArithmeticDerivative_le w a
+  have h2 : (a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1) ≤
+      a.1 * (b.1 * weightedLogSize w b.1) +
+        b.1 * (a.1 * weightedLogSize w a.1) :=
+    calc (a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1)
+        ≤ a.1 * (weightedArithmeticDerivative w b).natAbs +
+            b.1 * (weightedArithmeticDerivative w a).natAbs := hchain
+      _ ≤ a.1 * (b.1 * weightedLogSize w b.1) +
+            b.1 * (a.1 * weightedLogSize w a.1) :=
+          add_le_add (Nat.mul_le_mul_left _ hb) (Nat.mul_le_mul_left _ ha)
+  have h3 : (a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1) ≤
+      a.1 * b.1 * (weightedLogSize w a.1 + weightedLogSize w b.1) := by
+    calc (a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1)
+        ≤ a.1 * (b.1 * weightedLogSize w b.1) +
+            b.1 * (a.1 * weightedLogSize w a.1) := h2
+      _ = a.1 * b.1 * (weightedLogSize w a.1 + weightedLogSize w b.1) := by
+          ring
+  have hrad_dvd : radical (a.1 * b.1 * c.1) ∣ a.1 * b.1 * c.1 := radical_dvd_self
+  have hmul : a.1 * b.1 * c.1 =
+      radical (a.1 * b.1 * c.1) *
+        ((a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1)) :=
+    (Nat.mul_div_cancel' hrad_dvd).symm
+  have h4 : a.1 * b.1 * c.1 ≤
+      radical (a.1 * b.1 * c.1) *
+        (a.1 * b.1 * (weightedLogSize w a.1 + weightedLogSize w b.1)) := by
+    nth_rw 1 [hmul]
+    exact Nat.mul_le_mul_left _ h3
+  have h5 : a.1 * b.1 * c.1 ≤
+      a.1 * b.1 *
+        (radical (a.1 * b.1 * c.1) *
+          (weightedLogSize w a.1 + weightedLogSize w b.1)) := by
+    calc a.1 * b.1 * c.1
+        ≤ radical (a.1 * b.1 * c.1) *
+            (a.1 * b.1 * (weightedLogSize w a.1 + weightedLogSize w b.1)) := h4
+      _ = a.1 * b.1 *
+            (radical (a.1 * b.1 * c.1) *
+              (weightedLogSize w a.1 + weightedLogSize w b.1)) := by
+          ring
+  exact Nat.le_of_mul_le_mul_left h5 (Nat.mul_pos a.2.bot_lt b.2.bot_lt)
 
 end FormalDerivative
