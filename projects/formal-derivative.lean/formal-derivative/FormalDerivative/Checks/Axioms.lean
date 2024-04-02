@@ -32,6 +32,9 @@ open FormalDerivative
 #print axioms polynomial_pow_sub_dvd_iterate_derivative
 #print axioms polynomial_wronskian_eq
 #print axioms polynomial_divRadical_dvd_wronskian
+#print axioms polynomial_natDegree_divRadical
+#print axioms polynomial_divRadical_natDegree_le_wronskian
+#print axioms polynomial_abc_degree_of_wronskian_ne_zero
 #print axioms polynomial_abc
 #print axioms weightedArithmeticDerivative_prime
 #print axioms weightedArithmeticDerivative_prime_pow
