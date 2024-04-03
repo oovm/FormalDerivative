@@ -285,6 +285,48 @@ theorem weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat (n : NatPos)
 noncomputable def weightedLogSize (w : ℕ → ℤ) (n : ℕ) : ℕ :=
   ∑ p ∈ n.primeFactors, n.factorization p * (w p).natAbs
 
+/-- `M(1) = 0`。 -/
+@[simp]
+theorem weightedLogSize_one (w : ℕ → ℤ) : weightedLogSize w 1 = 0 := by
+  simp [weightedLogSize]
+
+/-- 素数处 `M(p) = |w p|`。 -/
+theorem weightedLogSize_prime (w : ℕ → ℤ) {p : ℕ} (hp : p.Prime) :
+    weightedLogSize w p = (w p).natAbs := by
+  rw [weightedLogSize, hp.primeFactors]
+  simp [hp.factorization_self]
+
+/-- 互素时权重规模量可加：`M(ab) = M(a) + M(b)`。 -/
+theorem weightedLogSize_mul (w : ℕ → ℤ) {a b : ℕ} (hab : a.Coprime b) :
+    weightedLogSize w (a * b) = weightedLogSize w a + weightedLogSize w b := by
+  rcases eq_or_ne a 0 with rfl | ha
+  · have hb : b = 1 := by simpa using hab
+    simp [hb]
+  rcases eq_or_ne b 0 with rfl | hb
+  · have ha1 : a = 1 := by simpa using hab
+    simp [ha1]
+  unfold weightedLogSize
+  rw [hab.primeFactors_mul, Finset.sum_union hab.disjoint_primeFactors]
+  congr 1
+  · apply Finset.sum_congr rfl
+    intro p hp
+    rw [Nat.factorization_mul_apply_of_coprime hab]
+    have hb0 : b.factorization p = 0 := by
+      apply Nat.factorization_eq_zero_of_not_dvd
+      intro hpb
+      have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+      exact hpp.ne_one (Nat.eq_one_of_dvd_coprimes hab (Nat.dvd_of_mem_primeFactors hp) hpb)
+    rw [hb0, add_zero]
+  · apply Finset.sum_congr rfl
+    intro p hp
+    rw [Nat.factorization_mul_apply_of_coprime hab]
+    have ha0 : a.factorization p = 0 := by
+      apply Nat.factorization_eq_zero_of_not_dvd
+      intro hpa
+      have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+      exact hpp.ne_one (Nat.eq_one_of_dvd_coprimes hab hpa (Nat.dvd_of_mem_primeFactors hp))
+    rw [ha0, zero_add]
+
 /-- 乘法导数的绝对值被 `n · M(n)` 控制。 -/
 theorem natAbs_weightedArithmeticDerivative_le (w : ℕ → ℤ) (n : NatPos) :
     (weightedArithmeticDerivative w n).natAbs ≤ n.1 * weightedLogSize w n.1 := by
@@ -632,5 +674,20 @@ theorem abc_le_radical_mul_weightedLogSize (w : ℕ → ℤ) {a b c : NatPos}
               (weightedLogSize w a.1 + weightedLogSize w b.1)) := by
           ring
   exact Nat.le_of_mul_le_mul_left h5 (Nat.mul_pos a.2.bot_lt b.2.bot_lt)
+
+open UniqueFactorizationMonoid in
+/-- 最终不等式的乘积形式：`c ≤ rad(abc) · M(ab)`。
+
+由互素时 `M(ab) = M(a) + M(b)` 把 §11.15 的结论重写成只看 `a` 与 `b`
+的乘积规模，形状更接近 Mason–Stothers 的“`rad` 与 `c` 比较”。 -/
+theorem abc_le_radical_mul_weightedLogSize_mul (w : ℕ → ℤ) {a b c : NatPos}
+    (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1) (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b)
+    (hW : (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a ≠ 0) :
+    c.1 ≤ radical (a.1 * b.1 * c.1) * weightedLogSize w (a.1 * b.1) := by
+  rw [weightedLogSize_mul w hab]
+  exact abc_le_radical_mul_weightedLogSize w hab hbc hc hbal hW
 
 end FormalDerivative

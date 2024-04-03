@@ -53,6 +53,10 @@ open FormalDerivative
 #print axioms abc_div_radical_le_weighted_bound
 #print axioms natAbs_weightedArithmeticDerivative_le
 #print axioms abc_le_radical_mul_weightedLogSize
+#print axioms weightedLogSize_one
+#print axioms weightedLogSize_prime
+#print axioms weightedLogSize_mul
+#print axioms abc_le_radical_mul_weightedLogSize_mul
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
