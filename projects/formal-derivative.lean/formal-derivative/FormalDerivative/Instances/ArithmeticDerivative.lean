@@ -296,6 +296,11 @@ theorem weightedLogSize_prime (w : ℕ → ℤ) {p : ℕ} (hp : p.Prime) :
   rw [weightedLogSize, hp.primeFactors]
   simp [hp.factorization_self]
 
+/-- 权重恒为 `1` 时，`M(n)` 就是各素因子重数之和（`Ω(n)` 的可计算形式）。 -/
+theorem weightedLogSize_const_one (n : ℕ) :
+    weightedLogSize (fun _ => 1) n = ∑ p ∈ n.primeFactors, n.factorization p := by
+  simp [weightedLogSize]
+
 /-- 互素时权重规模量可加：`M(ab) = M(a) + M(b)`。 -/
 theorem weightedLogSize_mul (w : ℕ → ℤ) {a b : ℕ} (hab : a.Coprime b) :
     weightedLogSize w (a * b) = weightedLogSize w a + weightedLogSize w b := by
@@ -352,6 +357,14 @@ theorem natAbs_weightedArithmeticDerivative_le (w : ℕ → ℤ) (n : NatPos) :
     _ = n.1 * ∑ p ∈ n.1.primeFactors,
           n.1.factorization p * (w p).natAbs := by
         rw [Finset.mul_sum]
+
+/-- 标准算术导数的规模上界：`d(n) ≤ n · Σ v_p(n)`。 -/
+theorem arithmeticDerivativeNat_le_mul_sum_factorization (n : NatPos) :
+    arithmeticDerivativeNat n ≤ n.1 * ∑ p ∈ n.1.primeFactors, n.1.factorization p := by
+  have h := natAbs_weightedArithmeticDerivative_le (fun _ => 1) n
+  rw [weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat, Int.natAbs_natCast,
+    weightedLogSize_const_one] at h
+  exact h
 
 /-- 局部整除：若 `p ^ e ∣ n`，则 `p ^ (e - 1) ∣ D(n)`。 -/
 theorem prime_pow_pred_dvd_weightedArithmeticDerivative (w : ℕ → ℤ) {p : ℕ} (hp : p.Prime)
