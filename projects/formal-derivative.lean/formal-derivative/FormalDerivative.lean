@@ -16,6 +16,7 @@ import FormalDerivative.Algebra.Iteration
 import FormalDerivative.Algebra.HasseSchmidt
 import FormalDerivative.Algebra.Differentiation
 import FormalDerivative.Algebra.FunctionField
+import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate
 import FormalDerivative.Relations.StableIdeal
