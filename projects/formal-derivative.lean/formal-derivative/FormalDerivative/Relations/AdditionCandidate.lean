@@ -148,4 +148,24 @@ theorem polynomial_derivative_compatibleRelation_classical {R : Type*} [CommRing
   change (a + b).derivative = a.derivative + b.derivative
   exact Polynomial.derivative_add
 
+open AdditionCandidate in
+/-- 算术导数诱导的候选还接受非经典三元组 `(1, 1, 1)`。
+
+与拒绝 `(1, 1, 2)` 合并可见：诱导关系既不是经典加法，也不是它的简单子关系，
+而是“微分相容核”。 -/
+theorem arithmeticDerivative_compatibleRelation_one_one_one :
+    (compatibleRelation arithmeticDerivativeRat (· + ·)
+        (fun x y => add_comm x y)).SumRel 1 1 1 := by
+  change arithmeticDerivativeRat 1 =
+    arithmeticDerivativeRat 1 + arithmeticDerivativeRat 1
+  rw [arithmeticDerivativeRat_one]
+  norm_num
+
+open AdditionCandidate in
+/-- 多项式求导诱导的候选是完全的：每个有序对都有相容的和。 -/
+theorem polynomial_derivative_compatibleRelation_total {R : Type*} [CommRing R] :
+    (compatibleRelation (fun p : Polynomial R => p.derivative) (· + ·)
+      (fun x y => add_comm x y)).Total :=
+  fun a b => ⟨a + b, polynomial_derivative_compatibleRelation_classical a b⟩
+
 end FormalDerivative
