@@ -37,6 +37,7 @@ open FormalDerivative
 #print axioms polynomial_abc_degree_of_wronskian_ne_zero
 #print axioms polynomial_derivative_X_pow_char
 #print axioms polynomial_exists_nonconstant_derivative_zero
+#print axioms polynomial_derivative_eq_zero_iff_expand
 #print axioms polynomial_wronskian_X_pow_one_char
 #print axioms polynomial_abc
 #print axioms weightedArithmeticDerivative_prime
