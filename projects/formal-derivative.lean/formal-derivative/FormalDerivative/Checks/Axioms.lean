@@ -14,7 +14,10 @@ open FormalDerivative
 #print axioms derivationLog_mul
 #print axioms polynomialLogDeriv_mul
 #print axioms polynomialLogDeriv_spec
+#print axioms arithmeticDerivativeRat_prime
 #print axioms arithmeticDerivativeRat_defect_one_one
+#print axioms polynomial_compatibleRelation_iff_add_C
+#print axioms arithmeticDerivative_compatibleRelation_not_functional
 #print axioms factorization_pow_dvd
 #print axioms natPos_pow_factorization_dvd
 #print axioms monicPolynomial_pow_factorization_dvd
