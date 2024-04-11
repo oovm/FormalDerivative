@@ -74,6 +74,7 @@ open FormalDerivative
 #print axioms weightedLogSize_prime
 #print axioms weightedLogSize_mul
 #print axioms abc_le_radical_mul_weightedLogSize_mul
+#print axioms abc_le_radical_mul_sum_factorization
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
