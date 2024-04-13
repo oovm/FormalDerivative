@@ -69,6 +69,8 @@ open FormalDerivative
 #print axioms polynomial_derivative_compatible
 #print axioms nat_arithmeticDerivativeRat_not_compatible
 #print axioms AdditionCandidate.compatibleRelation_isCompatible
+#print axioms AdditionCandidate.compatibleRelation_eq_ofAdd_of_injective
+#print axioms int_compatibleRelation_id_eq_ofAdd
 #print axioms arithmeticDerivative_compatibleRelation_not_classical
 #print axioms polynomial_derivative_compatibleRelation_classical
 #print axioms arithmeticDerivative_compatibleRelation_one_one_one
