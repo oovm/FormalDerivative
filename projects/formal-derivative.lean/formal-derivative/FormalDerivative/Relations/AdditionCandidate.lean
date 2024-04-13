@@ -1,5 +1,6 @@
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Algebra.Differentiation
+import FormalDerivative.Algebra.PositiveCharacteristic
 
 /-!
 # 加法候选关系
@@ -14,7 +15,9 @@ import FormalDerivative.Algebra.Differentiation
 * `IsCompatible S D addB` 记录“关系中的和经 `D` 后成为目标加法的和”，
   即形式导数参与刻画加法候选的相容性；
 * `compatibleRelation D addB` 是由 `D` 诱导的候选，只接受使 `D` 可加的三元组，
-  使“形式导数参与刻画加法”成为可检查的对象。
+  使“形式导数参与刻画加法”成为可检查的对象；
+* `polynomial_compatibleRelation_iff_add_kernel` 给出特征无关的恢复形状：
+  候选和与经典和相差一个导数核；特征零与正特征分别把该核刻画为常数与 `p` 次展开。
 
 本文件不主张真加法的存在性、唯一性或统一构造；经典加法只作为满足函数性与
 完全性的实例出现，算术导数与经典自然数加法的不相容性作为反面证据记录。
@@ -169,28 +172,65 @@ theorem polynomial_derivative_compatibleRelation_total {R : Type*} [CommRing R] 
   fun a b => ⟨a + b, polynomial_derivative_compatibleRelation_classical a b⟩
 
 open AdditionCandidate in
+/-- 特征无关的恢复形式：候选和与经典和相差一个导数核元素。
+
+这是“关系恢复”的最一般形状：不假设核的具体形式，只要求差值被导数杀掉。
+特征零与正特征的差别随后体现为核对核的不同刻画。 -/
+theorem polynomial_compatibleRelation_iff_add_kernel {R : Type*} [CommRing R]
+    (a b c : Polynomial R) :
+    (compatibleRelation (fun f : Polynomial R => f.derivative) (· + ·)
+        (fun x y => add_comm x y)).SumRel a b c ↔
+      ∃ d : Polynomial R, d.derivative = 0 ∧ c = a + b + d := by
+  constructor
+  · intro h
+    change c.derivative = a.derivative + b.derivative at h
+    refine ⟨c - (a + b), ?_, ?_⟩
+    · rw [Polynomial.derivative_sub, Polynomial.derivative_add, h, sub_self]
+    · abel
+  · rintro ⟨d, hd, rfl⟩
+    change (a + b + d).derivative = a.derivative + b.derivative
+    rw [Polynomial.derivative_add, Polynomial.derivative_add, hd, add_zero]
+
+open AdditionCandidate in
 /-- 特征零下，多项式求导诱导的候选恰好恢复通常加法，允许相差一个常数项。
 
 这是第一条“关系恢复”定理：候选的和与经典和之间的差别被精确刻画为
 导数核（常数多项式），而不是被隐式忽略。 -/
 theorem polynomial_compatibleRelation_iff_add_C {K : Type*} [Field K] [CharZero K]
     (a b c : Polynomial K) :
-    (compatibleRelation (fun p : Polynomial K => p.derivative) (· + ·)
+    (compatibleRelation (fun f : Polynomial K => f.derivative) (· + ·)
         (fun x y => add_comm x y)).SumRel a b c ↔
       ∃ r : K, c = a + b + Polynomial.C r := by
+  rw [polynomial_compatibleRelation_iff_add_kernel]
   constructor
-  · intro h
-    change c.derivative = a.derivative + b.derivative at h
-    have h0 : (c - (a + b)).derivative = 0 := by
-      rw [Polynomial.derivative_sub, Polynomial.derivative_add, h, sub_self]
-    have h1 := Polynomial.eq_C_of_derivative_eq_zero h0
-    refine ⟨(c - (a + b)).coeff 0, ?_⟩
-    rw [← h1]
-    abel
+  · rintro ⟨d, hd, rfl⟩
+    refine ⟨d.coeff 0, ?_⟩
+    rw [Polynomial.eq_C_of_derivative_eq_zero hd]
+    simp
   · rintro ⟨r, rfl⟩
-    change (a + b + Polynomial.C r).derivative = a.derivative + b.derivative
-    rw [Polynomial.derivative_add, Polynomial.derivative_add, Polynomial.derivative_C,
-      add_zero]
+    exact ⟨Polynomial.C r, Polynomial.derivative_C, rfl⟩
+
+open AdditionCandidate in
+/-- 正特征下，同一候选恢复通常加法时允许相差一个 `p` 次展开。
+
+与 `polynomial_compatibleRelation_iff_add_C` 对照：恢复损失从常数多项式
+变成不可分的 `p` 次幂结构，正是 §11.24 的零导数刻画。 -/
+theorem polynomial_compatibleRelation_iff_expand_charP {K : Type*} [Field K] (p : ℕ)
+    [CharP K p] [Fact p.Prime] (a b c : Polynomial K) :
+    (compatibleRelation (fun f : Polynomial K => f.derivative) (· + ·)
+        (fun x y => add_comm x y)).SumRel a b c ↔
+      ∃ g : Polynomial K, c - (a + b) = Polynomial.expand K p g := by
+  rw [polynomial_compatibleRelation_iff_add_kernel]
+  constructor
+  · rintro ⟨d, hd, rfl⟩
+    have hsub : a + b + d - (a + b) = d := by abel
+    rw [hsub]
+    exact (polynomial_derivative_eq_zero_iff_expand p d).mp hd
+  · rintro ⟨g, hg⟩
+    refine ⟨Polynomial.expand K p g, ?_, ?_⟩
+    · exact (polynomial_derivative_eq_zero_iff_expand p _).mpr ⟨g, rfl⟩
+    · rw [← hg]
+      abel
 
 open AdditionCandidate in
 /-- 整数侧诱导候选不是函数性的：`(2, 1)` 同时有和 `2` 与 `3`。
