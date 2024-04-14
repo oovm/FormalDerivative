@@ -68,6 +68,12 @@ open FormalDerivative
 #print axioms AdditionCandidate.ofAdd_total
 #print axioms AdditionCandidate.ofAdd_isCompatible_iff
 #print axioms AdditionCandidate.ofAdd_isCompatible_iff_balancedAt
+#print axioms AdditionCandidate.ofAdd_isExactZero
+#print axioms AdditionCandidate.ofAdd_preservesRightMul
+#print axioms polynomial_ofAdd_satisfies_contract
+#print axioms polynomial_compatibleRelation_not_functional
+#print axioms polynomial_compatibleRelation_not_preservesRightMul
+#print axioms polynomial_compatibleRelation_isZero_not_exact
 #print axioms polynomial_derivative_compatible
 #print axioms nat_arithmeticDerivativeRat_not_compatible
 #print axioms AdditionCandidate.compatibleRelation_isCompatible

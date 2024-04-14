@@ -19,6 +19,7 @@ import FormalDerivative.Algebra.FunctionField
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate
+import FormalDerivative.Relations.AdditionCandidateInstances
 import FormalDerivative.Relations.StableIdeal
 import FormalDerivative.Relations.QuotientDerivation
 import FormalDerivative.Relations.FreeLogExample
