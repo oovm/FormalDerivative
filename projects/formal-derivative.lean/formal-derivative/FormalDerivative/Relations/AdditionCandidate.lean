@@ -19,7 +19,9 @@ import FormalDerivative.Algebra.PositiveCharacteristic
 * `polynomial_compatibleRelation_iff_add_kernel` 给出特征无关的恢复形状：
   候选和与经典和相差一个导数核；特征零与正特征分别把该核刻画为常数与 `p` 次展开；
 * `compatibleRelation_eq_ofAdd_of_injective` 记录无损失端：单射加法映射下
-  诱导候选与经典加法逐点等价。
+  诱导候选与经典加法逐点等价；
+* `polynomial_compatibleRelation_and_const_iff_eq` 记录特征零多项式侧的精确恢复：
+  导数条件补上常数项条件后与经典加法完全等价。
 
 本文件不主张真加法的存在性、唯一性或统一构造；经典加法只作为满足函数性与
 完全性的实例出现，算术导数与经典自然数加法的不相容性作为反面证据记录。
@@ -250,6 +252,40 @@ theorem polynomial_compatibleRelation_iff_expand_charP {K : Type*} [Field K] (p 
     · exact (polynomial_derivative_eq_zero_iff_expand p _).mpr ⟨g, rfl⟩
     · rw [← hg]
       abel
+
+/-- 精确恢复：特征零下，导数相同且常数项相同当且仅当多项式相等。 -/
+theorem polynomial_derivative_eval_zero_iff {K : Type*} [Field K] [CharZero K]
+    (a b c : Polynomial K) :
+    c.derivative = a.derivative + b.derivative ∧
+        c.eval 0 = a.eval 0 + b.eval 0 ↔ c = a + b := by
+  constructor
+  · rintro ⟨hd, h0⟩
+    have h0' : c.coeff 0 = a.coeff 0 + b.coeff 0 := by
+      simpa [Polynomial.eval, Polynomial.eval₂_at_zero] using h0
+    have hder : (c - (a + b)).derivative = 0 := by
+      rw [Polynomial.derivative_sub, Polynomial.derivative_add, hd, sub_self]
+    have hC := Polynomial.eq_C_of_derivative_eq_zero hder
+    have hcoeff : (c - (a + b)).coeff 0 = 0 := by
+      rw [Polynomial.coeff_sub, Polynomial.coeff_add, h0', sub_self]
+    have hzero : c - (a + b) = 0 := by
+      rw [hC, hcoeff, Polynomial.C_0]
+    exact sub_eq_zero.mp hzero
+  · rintro rfl
+    exact ⟨by simp, by simp⟩
+
+open AdditionCandidate in
+/-- 候选语言下的精确恢复：相容关系加上常数项条件恰好刻画经典加法。
+
+这是验收报告“精确加法恢复”目标的形式版本：候选取值条件补上丢失的常数信息后，
+与目标域的通常加法完全等价。 -/
+theorem polynomial_compatibleRelation_and_const_iff_eq {K : Type*} [Field K] [CharZero K]
+    (a b c : Polynomial K) :
+    (compatibleRelation (fun f : Polynomial K => f.derivative) (· + ·)
+          (fun x y => add_comm x y)).SumRel a b c ∧
+        c.eval 0 = a.eval 0 + b.eval 0 ↔ c = a + b := by
+  change c.derivative = a.derivative + b.derivative ∧
+      c.eval 0 = a.eval 0 + b.eval 0 ↔ c = a + b
+  exact polynomial_derivative_eval_zero_iff a b c
 
 open AdditionCandidate in
 /-- 整数侧诱导候选不是函数性的：`(2, 1)` 同时有和 `2` 与 `3`。

@@ -19,6 +19,8 @@ open FormalDerivative
 #print axioms polynomial_compatibleRelation_iff_add_kernel
 #print axioms polynomial_compatibleRelation_iff_add_C
 #print axioms polynomial_compatibleRelation_iff_expand_charP
+#print axioms polynomial_derivative_eval_zero_iff
+#print axioms polynomial_compatibleRelation_and_const_iff_eq
 #print axioms arithmeticDerivative_compatibleRelation_not_functional
 #print axioms factorization_pow_dvd
 #print axioms natPos_pow_factorization_dvd
