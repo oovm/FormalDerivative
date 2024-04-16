@@ -90,6 +90,9 @@ open FormalDerivative
 #print axioms weightedLogSize_mul
 #print axioms abc_le_radical_mul_weightedLogSize_mul
 #print axioms abc_le_radical_mul_sum_factorization
+#print axioms witness_balanced
+#print axioms witness_wronskian
+#print axioms witness_abc_bound
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
