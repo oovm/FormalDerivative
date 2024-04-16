@@ -1,10 +1,10 @@
 /-
-公理审计入口：多项式费马排除定理及其关键依赖。
+公理审计入口：F₁ 基座上的费马关系与形式导数。
 -/
 import FormalDerivativeFermat
 
 open FormalDerivative
 
-#print axioms polynomial_fermat_no_nonconstant
-#print axioms polynomial_abc
-#print axioms polynomial_divRadical_dvd_wronskian
+#print axioms FermatF1.delta_fermat
+#print axioms FermatF1.fermatRelation_stable
+#print axioms FermatF1.fermatQuotientDerivation_isDerivation
