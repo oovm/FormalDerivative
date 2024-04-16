@@ -10,6 +10,7 @@ import FormalDerivative.Instances.Valuation
 import FormalDerivative.Instances.PrimeCount
 import FormalDerivative.Instances.RealLog
 import FormalDerivative.Instances.ArithmeticDerivative
+import FormalDerivative.Instances.WeightedWitness
 import FormalDerivative.Algebra.MonoidAlgebra
 import FormalDerivative.Algebra.EulerDerivation
 import FormalDerivative.Algebra.Iteration
