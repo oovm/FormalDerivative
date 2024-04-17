@@ -17,8 +17,9 @@ projects/
     formal-derivative-fermat-theorem/ # 费马型方程实验包，单向依赖核心
 ```
 
-实验包 `formal-derivative-fermat-theorem` 用 Mason–Stothers 排除特征零多项式的非常数费马解；
-它不构成整数费马大定理的证明，也不主张统一的真加法已经建立。
+实验包 `formal-derivative-fermat-theorem` 在 F₁ 基座（三变量自由交换幺半群代数）上
+用项目自己的加权形式导数分析费马关系：等权重时关系理想对任意参数稳定、商导子存在，
+但导后只是原关系的倍数。它不构成整数费马大定理的证明，也不重复 mathlib 的 Mason–Stothers。
 
 核心包分层：
 
