@@ -9,3 +9,6 @@ open FormalDerivative
 #print axioms FermatF1.delta_fermat
 #print axioms FermatF1.fermatRelation_stable
 #print axioms FermatF1.fermatQuotientDerivation_isDerivation
+#print axioms FermatF1.fermatRelation_stable_iff_equal_weights
+#print axioms FermatF1.fermatRelation_stable_iff_equal_weights_of_charZero
+#print axioms FermatF1.fermatRelation_stable_zero
