@@ -18,6 +18,18 @@
 - `FermatF1.fermatRelation_stable`：关系理想对任意 `λ` 稳定；
 - `FermatF1.fermatQuotientDerivation_isDerivation`：商导子存在且仍是导子。
 
+## 多项式费马排除（本项目 Wronskian 链）
+
+`FormalDerivative.polynomial_fermat_no_nonconstant`：
+
+> 特征零域上，若非零、互素的多项式 `A, B, C` 满足 `A^n + B^n = C^n` 且 `n ≥ 3`，
+> 则三者全是常数。
+
+证明不使用 mathlib 的 `Polynomial.abc`，而是使用本项目的
+`polynomial_divRadical_dvd_wronskian` 与 `polynomial_abc_degree_of_wronskian_ne_zero`，
+对三个循环排列分别取得度数不等式；`W = 0` 分支用互素 Wronskian 判据化为零导数。
+仍使用 mathlib 的 Wronskian 次数上界与互素 Wronskian 判据。
+
 ## 这个实验说明什么
 
 “找到与关系相容的导子”不能排除任何解：等权重族对任意 `λ` 都稳定，
