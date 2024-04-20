@@ -5,3 +5,5 @@ import FormalDerivativeFermat.EulerRelation
 import FormalDerivativeFermat.StabilityCharacterization
 import FormalDerivativeFermat.PolynomialFermat
 import FormalDerivativeFermat.CharPCounterexample
+import FormalDerivativeFermat.OtherFields
+import FormalDerivativeFermat.RationalFunction

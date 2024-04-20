@@ -40,6 +40,30 @@
 因此 `polynomial_fermat_no_nonconstant` 的 `CharZero` 前提不可去掉：
 在特征 `p` 下，加法关系确实允许非平凡解。
 
+## 其他域上的反例
+
+`FormalDerivativeFermat.OtherFields`：
+
+- `fermat_solvable_of_two_pow`：域中含非零的 `2` 的 `n` 次根时，
+  `1^n + 1^n = z^n` 给出非平凡解。它覆盖 `ℚ(2^{1/n})`、`ℂ`、`ℝ`
+  以及 `2` 恰好是 `n` 次幂的有限域。
+- `fermat_solvable_of_surjective_pow`：若 `n` 次幂映射满射，且存在
+  `x^n ≠ z^n`，则可解出非零的 `y`。
+- `fermat_solvable_char_p`：特征 `p`（`p` 为奇素数）的域上，
+  Frobenius 给出 `1^p + 1^p = 2^p` 的非平凡解。
+- `complex_fermat_solvable`、`real_fermat_solvable`：`ℂ`、`ℝ` 上的特化。
+
+`FormalDerivativeFermat.RationalFunction`：
+
+- `ratFunc_X_not_const`、`ratFunc_C_mul_X_not_const`：`X` 与非零常数倍的 `X`
+  不是常数。
+- `ratFunc_fermat_solvable_scaled`：任意常数解整体乘以 `X`，得到 `K(t)` 上的解。
+- `complexRatFunc_fermat_solvable`、`realRatFunc_fermat_solvable`：
+  `ℂ(t)`、`ℝ(t)` 上费马方程有解，因此域版本不成立。
+
+这说明 `polynomial_fermat_no_nonconstant` 的“互素”假设不可去掉：
+Mason–Stothers 排除的是互素多项式解，而不是域中的全部解。
+
 ## 稳定的权重只能是等权重
 
 `FormalDerivativeFermat.fermatRelation_stable_iff_equal_weights`：
