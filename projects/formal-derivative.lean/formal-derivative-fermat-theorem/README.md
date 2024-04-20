@@ -30,6 +30,16 @@
 对三个循环排列分别取得度数不等式；`W = 0` 分支用互素 Wronskian 判据化为零导数。
 仍使用 mathlib 的 Wronskian 次数上界与互素 Wronskian 判据。
 
+## 特征 `p` 下存在非平凡解
+
+`FormalDerivative.polynomial_fermat_char_p_counterexample`：
+
+> 在特征 `p`（`p ≥ 3`）的域上，`X^p + 1^p = (X + 1)^p`，且 `X` 与 `1` 互素，
+> 但 `X` 非常数。
+
+因此 `polynomial_fermat_no_nonconstant` 的 `CharZero` 前提不可去掉：
+在特征 `p` 下，加法关系确实允许非平凡解。
+
 ## 稳定的权重只能是等权重
 
 `FormalDerivativeFermat.fermatRelation_stable_iff_equal_weights`：
