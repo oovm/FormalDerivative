@@ -12,3 +12,4 @@ open FormalDerivative
 #print axioms FermatF1.fermatRelation_stable_iff_equal_weights
 #print axioms FermatF1.fermatRelation_stable_iff_equal_weights_of_charZero
 #print axioms FermatF1.fermatRelation_stable_zero
+#print axioms polynomial_fermat_char_p_counterexample

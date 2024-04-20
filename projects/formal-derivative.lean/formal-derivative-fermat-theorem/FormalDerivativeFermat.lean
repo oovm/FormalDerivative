@@ -4,3 +4,4 @@
 import FormalDerivativeFermat.EulerRelation
 import FormalDerivativeFermat.StabilityCharacterization
 import FormalDerivativeFermat.PolynomialFermat
+import FormalDerivativeFermat.CharPCounterexample
