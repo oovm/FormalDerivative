@@ -7,3 +7,4 @@ import FormalDerivativeFermat.PolynomialFermat
 import FormalDerivativeFermat.CharPCounterexample
 import FormalDerivativeFermat.OtherFields
 import FormalDerivativeFermat.RationalFunction
+import FormalDerivativeFermat.Problem.Statements
