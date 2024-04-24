@@ -28,3 +28,9 @@ open FormalDerivative
 #print axioms fermatTriple_smul_iff
 #print axioms ratFunc_scaled_projective_constant
 #print axioms projectively_nonconstant_false_of_scaled
+#print axioms FermatF1.deltaX_fermatRelation
+#print axioms FermatF1.deltaX_fermatRelation_not_mem
+#print axioms FermatF1.PointEval.pointEval_var
+#print axioms FermatF1.PointEval.pointEval_fermatRelation
+#print axioms FermatF1.PointEval.pointEval_deltaX
+#print axioms FermatF1.escape_point_witness
