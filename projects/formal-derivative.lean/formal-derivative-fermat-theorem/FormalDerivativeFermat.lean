@@ -8,4 +8,5 @@ import FormalDerivativeFermat.CharPCounterexample
 import FormalDerivativeFermat.OtherFields
 import FormalDerivativeFermat.RationalFunction
 import FormalDerivativeFermat.Problem.Statements
+import FormalDerivativeFermat.Problem.Normalization
 import FormalDerivativeFermat.Diagnostics.RelationImage

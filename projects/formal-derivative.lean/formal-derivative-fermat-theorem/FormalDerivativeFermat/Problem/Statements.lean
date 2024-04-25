@@ -1,4 +1,5 @@
-import FormalDerivativeFermat.RationalFunction
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Field.Basic
 
 /-!
 # 费马问题的统一陈述
@@ -11,16 +12,18 @@ import FormalDerivativeFermat.RationalFunction
 
 分量非常数不等于射影非常数。`K⟮X⟯` 中把常数解整体乘以 `X`，
 三个分量都非常数，但归一化后的 `(a / c, b / c)` 仍是常数。
-`projectively_nonconstant_false_of_scaled` 记录这一点。
+该对照记录在 `Problem.Normalization`。
 -/
 
 namespace FormalDerivative
 
-open scoped RatFunc
-
 /-- 固定指数 `n` 的非零费马解。 -/
 def FermatTriple {K : Type*} [Field K] (n : ℕ) (a b c : K) : Prop :=
   a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ a ^ n + b ^ n = c ^ n
+
+/-- 固定指数 `n` 上是否存在非零费马解。 -/
+def FermatSolvable (n : ℕ) (K : Type*) [Field K] : Prop :=
+  ∃ a b c : K, FermatTriple n a b c
 
 /-- 归一化 `c = 1` 后的射影费马点。 -/
 def ProjectiveFermatPoint {K : Type*} [Field K] (n : ℕ) (u v : K) : Prop :=
@@ -67,24 +70,5 @@ theorem fermatTriple_smul_iff {K : Type*} [Field K] {n : ℕ} {a b c t : K}
     refine ⟨mul_ne_zero ht ha, mul_ne_zero ht hb, mul_ne_zero ht hc, ?_⟩
     have h' : t ^ n * (a ^ n + b ^ n) = t ^ n * c ^ n := by rw [h]
     simpa [mul_pow, mul_add] using h'
-
-/-- 常数解乘 `X` 后，归一化坐标仍是常数：分量非常数不等于射影非常数。 -/
-theorem ratFunc_scaled_projective_constant {K : Type*} [Field K] {a b c : K} :
-    ∃ u v : K,
-      (RatFunc.C a * RatFunc.X : K⟮X⟯) / (RatFunc.C c * RatFunc.X) = RatFunc.C u ∧
-      (RatFunc.C b * RatFunc.X : K⟮X⟯) / (RatFunc.C c * RatFunc.X) = RatFunc.C v := by
-  refine ⟨a / c, b / c, ?_, ?_⟩
-  · rw [mul_div_mul_right _ _ RatFunc.X_ne_zero, map_div₀]
-  · rw [mul_div_mul_right _ _ RatFunc.X_ne_zero, map_div₀]
-
-/-- 缩放后的解不是射影非常数。 -/
-theorem projectively_nonconstant_false_of_scaled {K : Type*} [Field K] {a b c : K} :
-    ¬ ProjectiveNonconstant (k := K) (K := K⟮X⟯)
-      ((RatFunc.C a * RatFunc.X) / (RatFunc.C c * RatFunc.X))
-      ((RatFunc.C b * RatFunc.X) / (RatFunc.C c * RatFunc.X)) := by
-  obtain ⟨u, v, hu, hv⟩ := ratFunc_scaled_projective_constant (K := K) (a := a) (b := b) (c := c)
-  rintro (hbad | hbad)
-  · exact hbad ⟨u, hu⟩
-  · exact hbad ⟨v, hv⟩
 
 end FormalDerivative
