@@ -34,3 +34,9 @@ open FormalDerivative
 #print axioms FermatF1.PointEval.pointEval_fermatRelation
 #print axioms FermatF1.PointEval.pointEval_deltaX
 #print axioms FermatF1.escape_point_witness
+#print axioms fermatSolvable_of_two_pow
+#print axioms fermatSolvable_of_surjective_pow
+#print axioms fermatSolvable_char_p
+#print axioms zmod7_fermat_three_not_solvable
+#print axioms zmod7_pow_five_surjective
+#print axioms zmod7_fermat_five_solvable
