@@ -10,3 +10,5 @@ import FormalDerivativeFermat.RationalFunction
 import FormalDerivativeFermat.Problem.Statements
 import FormalDerivativeFermat.Problem.Normalization
 import FormalDerivativeFermat.Diagnostics.RelationImage
+import FormalDerivativeFermat.Experiments.Unified
+import FormalDerivativeFermat.Experiments.FiniteField
