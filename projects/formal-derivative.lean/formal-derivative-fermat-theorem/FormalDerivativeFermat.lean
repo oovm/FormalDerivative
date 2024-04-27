@@ -12,3 +12,4 @@ import FormalDerivativeFermat.Problem.Normalization
 import FormalDerivativeFermat.Diagnostics.RelationImage
 import FormalDerivativeFermat.Experiments.Unified
 import FormalDerivativeFermat.Experiments.FiniteField
+import FormalDerivativeFermat.Comparison.ConstantDescent

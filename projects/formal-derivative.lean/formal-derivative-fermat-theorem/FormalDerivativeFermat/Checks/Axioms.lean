@@ -40,3 +40,5 @@ open FormalDerivative
 #print axioms zmod7_fermat_three_not_solvable
 #print axioms zmod7_pow_five_surjective
 #print axioms zmod7_fermat_five_solvable
+#print axioms polynomial_fermat_primitive
+#print axioms polynomial_projective_constant
