@@ -42,3 +42,6 @@ open FormalDerivative
 #print axioms zmod7_fermat_five_solvable
 #print axioms polynomial_fermat_primitive
 #print axioms polynomial_projective_constant
+#print axioms ratFunc_projective_constant
+#print axioms ratFunc_fermatTriple_projective_constant
+#print axioms ratFunc_fermatTriple_not_projectively_nonconstant
