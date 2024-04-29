@@ -1,4 +1,6 @@
 import FormalDerivativeFermat.PolynomialFermat
+import FormalDerivativeFermat.RationalFunction
+import FormalDerivativeFermat.Problem.Statements
 import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
@@ -16,6 +18,8 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 -/
 
 namespace FormalDerivative
+
+open scoped RatFunc
 
 /-- 约去 `gcd A B` 后，费马方程仍成立，且前两项互素。 -/
 theorem polynomial_fermat_primitive {K : Type*} [Field K] [DecidableEq K]
@@ -114,5 +118,115 @@ theorem polynomial_projective_constant {K : Type*} [Field K] [DecidableEq K]
           conv_lhs => rw [← hC'C]
       _ = Polynomial.C (B'.coeff 0 / C'.coeff 0) * C := by
           conv_lhs => rw [hCeq]
+
+/-- 有理函数域上的常数下降：`u^n + v^n = 1` 的射影坐标必为常数。 -/
+theorem ratFunc_projective_constant {K : Type*} [Field K] [DecidableEq K] [CharZero K]
+    {n : ℕ} {u v : K⟮X⟯} (hu : u ≠ 0) (hv : v ≠ 0)
+    (h : u ^ n + v ^ n = 1) (hn3 : 3 ≤ n) :
+    (∃ q : K, u = algebraMap K K⟮X⟯ q) ∧
+      ∃ q : K, v = algebraMap K K⟮X⟯ q := by
+  let a : Polynomial K := RatFunc.num u
+  let b : Polynomial K := RatFunc.denom u
+  let c : Polynomial K := RatFunc.num v
+  let d : Polynomial K := RatFunc.denom v
+  have hb0 : b ≠ 0 := RatFunc.denom_ne_zero u
+  have hd0 : d ≠ 0 := RatFunc.denom_ne_zero v
+  have ha0 : a ≠ 0 := RatFunc.num_ne_zero hu
+  have hc0 : c ≠ 0 := RatFunc.num_ne_zero hv
+  let A : Polynomial K := a * d
+  let B : Polynomial K := c * b
+  let C : Polynomial K := b * d
+  have hA0 : A ≠ 0 := mul_ne_zero ha0 hd0
+  have hB0 : B ≠ 0 := mul_ne_zero hc0 hb0
+  have hC0 : C ≠ 0 := mul_ne_zero hb0 hd0
+  have hb' : algebraMap (Polynomial K) K⟮X⟯ b ≠ 0 := RatFunc.algebraMap_ne_zero hb0
+  have hd' : algebraMap (Polynomial K) K⟮X⟯ d ≠ 0 := RatFunc.algebraMap_ne_zero hd0
+  have hEq : A ^ n + B ^ n = C ^ n := by
+    apply RatFunc.algebraMap_injective (K := K)
+    simp only [map_add, map_pow, A, B, C, map_mul]
+    have h' : (algebraMap (Polynomial K) K⟮X⟯ a / algebraMap (Polynomial K) K⟮X⟯ b) ^ n +
+        (algebraMap (Polynomial K) K⟮X⟯ c / algebraMap (Polynomial K) K⟮X⟯ d) ^ n = 1 := by
+      rw [← RatFunc.num_div_denom u, ← RatFunc.num_div_denom v] at h
+      exact h
+    have hmul := congrArg
+      (fun t => t * (algebraMap (Polynomial K) K⟮X⟯ b *
+        algebraMap (Polynomial K) K⟮X⟯ d) ^ n) h'
+    rw [add_mul, one_mul] at hmul
+    have h1 : (algebraMap (Polynomial K) K⟮X⟯ a /
+          algebraMap (Polynomial K) K⟮X⟯ b) ^ n *
+          (algebraMap (Polynomial K) K⟮X⟯ b *
+            algebraMap (Polynomial K) K⟮X⟯ d) ^ n =
+        (algebraMap (Polynomial K) K⟮X⟯ a *
+          algebraMap (Polynomial K) K⟮X⟯ d) ^ n := by
+      rw [← mul_pow]
+      congr 1
+      field_simp [hb']
+    have h2 : (algebraMap (Polynomial K) K⟮X⟯ c /
+          algebraMap (Polynomial K) K⟮X⟯ d) ^ n *
+          (algebraMap (Polynomial K) K⟮X⟯ b *
+            algebraMap (Polynomial K) K⟮X⟯ d) ^ n =
+        (algebraMap (Polynomial K) K⟮X⟯ c *
+          algebraMap (Polynomial K) K⟮X⟯ b) ^ n := by
+      rw [← mul_pow]
+      congr 1
+      field_simp [hd']
+    rw [h1, h2] at hmul
+    exact hmul
+  obtain ⟨⟨q, hq⟩, ⟨r, hr⟩⟩ :=
+    polynomial_projective_constant hA0 hB0 hC0 hEq hn3
+  have huAC : u = algebraMap (Polynomial K) K⟮X⟯ A /
+      algebraMap (Polynomial K) K⟮X⟯ C := by
+    rw [← RatFunc.num_div_denom u]
+    simp only [A, C, map_mul]
+    rw [mul_div_mul_right _ _ hd']
+  have hvAC : v = algebraMap (Polynomial K) K⟮X⟯ B /
+      algebraMap (Polynomial K) K⟮X⟯ C := by
+    rw [← RatFunc.num_div_denom v]
+    simp only [B, C, map_mul]
+    rw [mul_comm (algebraMap (Polynomial K) K⟮X⟯ b)
+      (algebraMap (Polynomial K) K⟮X⟯ d)]
+    rw [mul_div_mul_right _ _ hb']
+  constructor
+  · refine ⟨q, ?_⟩
+    calc u = algebraMap (Polynomial K) K⟮X⟯ A /
+          algebraMap (Polynomial K) K⟮X⟯ C := huAC
+      _ = algebraMap (Polynomial K) K⟮X⟯ (Polynomial.C q * C) /
+          algebraMap (Polynomial K) K⟮X⟯ C := by rw [hq]
+      _ = algebraMap (Polynomial K) K⟮X⟯ (Polynomial.C q) := by
+          rw [map_mul, mul_div_cancel_right₀ _ (RatFunc.algebraMap_ne_zero hC0)]
+      _ = algebraMap K K⟮X⟯ q := by simp
+  · refine ⟨r, ?_⟩
+    calc v = algebraMap (Polynomial K) K⟮X⟯ B /
+          algebraMap (Polynomial K) K⟮X⟯ C := hvAC
+      _ = algebraMap (Polynomial K) K⟮X⟯ (Polynomial.C r * C) /
+          algebraMap (Polynomial K) K⟮X⟯ C := by rw [hr]
+      _ = algebraMap (Polynomial K) K⟮X⟯ (Polynomial.C r) := by
+          rw [map_mul, mul_div_cancel_right₀ _ (RatFunc.algebraMap_ne_zero hC0)]
+      _ = algebraMap K K⟮X⟯ r := by simp
+
+/-- 有理函数域上的非零解，其射影坐标必为常数。 -/
+theorem ratFunc_fermatTriple_projective_constant {K : Type*} [Field K] [DecidableEq K]
+    [CharZero K] {n : ℕ} {x y z : K⟮X⟯}
+    (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)
+    (h : x ^ n + y ^ n = z ^ n) (hn3 : 3 ≤ n) :
+    (∃ q : K, x / z = algebraMap K K⟮X⟯ q) ∧
+      ∃ q : K, y / z = algebraMap K K⟮X⟯ q := by
+  have hu : x / z ≠ 0 := div_ne_zero hx hz
+  have hv : y / z ≠ 0 := div_ne_zero hy hz
+  have h' : (x / z) ^ n + (y / z) ^ n = 1 := by
+    rw [div_pow, div_pow, ← add_div, h, div_self (pow_ne_zero n hz)]
+  exact ratFunc_projective_constant hu hv h' hn3
+
+/-- `K(t)` 上不存在射影非常数的费马解（特征零，`n ≥ 3`）。 -/
+theorem ratFunc_fermatTriple_not_projectively_nonconstant {K : Type*} [Field K]
+    [DecidableEq K] [CharZero K] {n : ℕ} {x y z : K⟮X⟯}
+    (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)
+    (h : x ^ n + y ^ n = z ^ n) (hn3 : 3 ≤ n) :
+    ¬ ProjectiveNonconstant (k := K) (K := K⟮X⟯) (x / z) (y / z) := by
+  obtain ⟨⟨q, hq⟩, ⟨r, hr⟩⟩ :=
+    ratFunc_fermatTriple_projective_constant hx hy hz h hn3
+  rintro (hbad | hbad)
+  · exact hbad ⟨q, hq⟩
+  · exact hbad ⟨r, hr⟩
 
 end FormalDerivative
