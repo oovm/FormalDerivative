@@ -45,3 +45,8 @@ open FormalDerivative
 #print axioms ratFunc_projective_constant
 #print axioms ratFunc_fermatTriple_projective_constant
 #print axioms ratFunc_fermatTriple_not_projectively_nonconstant
+#print axioms curveDerivation_relation
+#print axioms curveWronskian_eq
+#print axioms curveWronskian_add_one
+#print axioms curveRelation_stable
+#print axioms curveQuotientDerivation_isDerivation
