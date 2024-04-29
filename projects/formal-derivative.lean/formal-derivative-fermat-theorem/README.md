@@ -81,6 +81,20 @@ Mason–Stothers 排除的是互素多项式解，而不是域中的全部解。
 射影非常数解。`ℚ(t)` 上因 `ℚ` 本身无非平凡解，故连非零解也没有；后者依赖经典
 FLT 基线，本包不重证。
 
+## 费马曲线坐标环与切向导子
+
+`FormalDerivativeFermat.Experiments.FermatCurveField` 先完成 F4 的坐标环部分：
+
+- `curveRelation`：`u^n + v^n - 1`；
+- `curveDerivation`：`D(u) = v^(n-1)`，`D(v) = -u^(n-1)`；
+- `curveDerivation_relation`：`D(u^n + v^n - 1) = 0`；
+- `curveWronskian_eq`：`W = -(u^n + v^n)`，从而 `curveWronskian_add_one` 给出
+  `W + 1 = -(u^n + v^n - 1)`，即在坐标环商中 `W = -1`；
+- `curveRelation_stable` 与 `curveQuotientDerivation_isDerivation`：关系理想稳定，
+  导子下降到商环。
+
+尚未证明坐标环是整域、`u, v` 非常数，也未取分式域；这些是 F4 的下一步。
+
 ## 稳定的权重只能是等权重
 
 `FormalDerivativeFermat.fermatRelation_stable_iff_equal_weights`：
