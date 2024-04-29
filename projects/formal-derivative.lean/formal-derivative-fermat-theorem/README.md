@@ -64,6 +64,23 @@
 这说明 `polynomial_fermat_no_nonconstant` 的“互素”假设不可去掉：
 Mason–Stothers 排除的是互素多项式解，而不是域中的全部解。
 
+## 有理函数域的常数下降
+
+`FormalDerivativeFermat.Comparison.ConstantDescent`：
+
+- `polynomial_fermat_primitive`：约去 `gcd A B` 后仍满足费马方程，且前两项互素。
+- `polynomial_projective_constant`：特征零、`n ≥ 3` 时，多项式解的 `A / C` 与
+  `B / C` 都是常数。证明消费本项目的 `polynomial_fermat_no_nonconstant`，
+  不调用 mathlib 的 Mason–Stothers 总定理。
+- `ratFunc_projective_constant`：`K(t)` 上 `u^n + v^n = 1` 的 `u, v` 必为常数
+  （清分母后套用上一条）。
+- `ratFunc_fermatTriple_projective_constant`、`ratFunc_fermatTriple_not_projectively_nonconstant`：
+  `K(t)` 上的非零解射影坐标必为常数，因此不存在射影非常数解。
+
+这解释了 `ℂ(t)`、`ℝ(t)` 上的乘 `X` 解：它们是常数射影点的整体缩放，不是新的
+射影非常数解。`ℚ(t)` 上因 `ℚ` 本身无非平凡解，故连非零解也没有；后者依赖经典
+FLT 基线，本包不重证。
+
 ## 稳定的权重只能是等权重
 
 `FormalDerivativeFermat.fermatRelation_stable_iff_equal_weights`：
