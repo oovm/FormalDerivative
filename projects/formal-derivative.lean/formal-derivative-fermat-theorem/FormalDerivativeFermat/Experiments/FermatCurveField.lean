@@ -1,6 +1,8 @@
 import FormalDerivative.Relations.QuotientDerivation
 import FormalDerivative.Relations.StableIdeal
 import Mathlib.Algebra.MvPolynomial.Derivation
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.RingTheory.Ideal.Maps
 
 /-!
 # 费马曲线的坐标环与切向导子
@@ -111,5 +113,85 @@ noncomputable def curveQuotientDerivation (n : ℕ) :
 theorem curveQuotientDerivation_isDerivation (n : ℕ) :
     IsDerivation (curveQuotientDerivation K n) :=
   quotientDerivation_isDerivation _ _ _ _
+
+/-- 在 `(u,v) = (1,0)` 处的求值同态；该点在费马曲线上。 -/
+noncomputable def curveEval : MvPolynomial (Fin 2) K →+* K :=
+  MvPolynomial.eval fun i => if i = 0 then 1 else 0
+
+/-- 求值在 `u` 上为 `1`。 -/
+@[simp]
+theorem curveEval_X0 : curveEval K (X 0) = 1 := by
+  simp [curveEval]
+
+/-- 求值在 `v` 上为 `0`。 -/
+@[simp]
+theorem curveEval_X1 : curveEval K (X 1) = 0 := by
+  have h : (1 : Fin 2) ≠ 0 := by decide
+  simp [curveEval, h]
+
+/-- 关系多项式在 `(1,0)` 处取值为零。 -/
+theorem curveEval_relation (n : ℕ) (hn : 1 ≤ n) :
+    curveEval K (curveRelation K n) = 0 := by
+  unfold curveRelation
+  rw [map_sub, map_add, map_pow, map_pow, curveEval_X0, curveEval_X1, map_one]
+  rw [one_pow, zero_pow (by omega)]
+  norm_num
+
+/-- 费马关系真理想不是全集：坐标环商非平凡。 -/
+theorem curveRelation_span_ne_top (n : ℕ) (hn : 1 ≤ n) :
+    Ideal.span {curveRelation K n} ≠ ⊤ := by
+  intro htop
+  let kerEval : Ideal (MvPolynomial (Fin 2) K) := Ideal.comap (curveEval K) ⊥
+  have hR : curveRelation K n ∈ kerEval := by
+    dsimp [kerEval]
+    change curveEval K (curveRelation K n) ∈ (⊥ : Ideal K)
+    rw [curveEval_relation K n hn]
+    exact Ideal.zero_mem _
+  have hle : Ideal.span {curveRelation K n} ≤ kerEval := by
+    rw [Ideal.span_le]
+    intro x hx
+    rw [Set.mem_singleton_iff] at hx
+    subst hx
+    exact hR
+  have h1span : (1 : MvPolynomial (Fin 2) K) ∈ Ideal.span {curveRelation K n} := by
+    rw [htop]
+    exact Submodule.mem_top
+  have h1ker : (1 : MvPolynomial (Fin 2) K) ∈ kerEval := hle h1span
+  have hv : curveEval K (1 : MvPolynomial (Fin 2) K) = 0 := by
+    have hmem : curveEval K (1 : MvPolynomial (Fin 2) K) ∈ (⊥ : Ideal K) := by
+      simpa [kerEval] using h1ker
+    simpa using hmem
+  rw [map_one] at hv
+  exact one_ne_zero hv
+
+/-- 费马曲线坐标环商非平凡。 -/
+theorem curveQuotient_nontrivial (n : ℕ) (hn : 1 ≤ n) :
+    Nontrivial (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K n}) :=
+  Ideal.Quotient.nontrivial_iff.mpr (curveRelation_span_ne_top K n hn)
+
+/-- `W` 在坐标环商中的像为 `-1`。 -/
+theorem curveWronskian_quotient_eq_neg_one (n : ℕ) (hn : 1 ≤ n) :
+    Ideal.Quotient.mk (Ideal.span {curveRelation K n}) (curveWronskian K n) = -1 := by
+  have h : curveWronskian K n = -1 + (-curveRelation K n) := by
+    rw [← curveWronskian_add_one K n hn]
+    ring
+  rw [h, map_add, map_neg, map_neg, map_one]
+  have hzero : Ideal.Quotient.mk (Ideal.span {curveRelation K n}) (curveRelation K n) = 0 :=
+    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))
+  simp [hzero]
+
+/-- `W` 在坐标环商中非零。 -/
+theorem curveWronskian_quotient_ne_zero (n : ℕ) (hn : 1 ≤ n) :
+    Ideal.Quotient.mk (Ideal.span {curveRelation K n}) (curveWronskian K n) ≠ 0 := by
+  haveI := curveQuotient_nontrivial K n hn
+  rw [curveWronskian_quotient_eq_neg_one K n hn]
+  exact neg_ne_zero.mpr one_ne_zero
+
+/-- `W` 在坐标环商中可逆。 -/
+theorem curveWronskian_quotient_isUnit (n : ℕ) (hn : 1 ≤ n) :
+    IsUnit (Ideal.Quotient.mk (Ideal.span {curveRelation K n}) (curveWronskian K n)) := by
+  rw [curveWronskian_quotient_eq_neg_one K n hn]
+  rw [isUnit_iff_exists_inv]
+  exact ⟨-1, by ring⟩
 
 end FormalDerivative
