@@ -93,6 +93,12 @@ FLT 基线，本包不重证。
 - `curveRelation_stable` 与 `curveQuotientDerivation_isDerivation`：关系理想稳定，
   导子下降到商环。
 
+进一步地：
+
+- `curveEval` 在 `(1,0)` 处求值，证明关系真理想不是全集，因此坐标环商非平凡；
+- `curveWronskian_quotient_eq_neg_one`：`W` 在商中的像为 `-1`；
+- `curveWronskian_quotient_ne_zero`、`curveWronskian_quotient_isUnit`：`W` 在商中非零且可逆。
+
 尚未证明坐标环是整域、`u, v` 非常数，也未取分式域；这些是 F4 的下一步。
 
 ## 稳定的权重只能是等权重
