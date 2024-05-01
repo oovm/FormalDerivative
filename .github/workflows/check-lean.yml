@@ -23,3 +23,7 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: projects/formal-derivative.lean/formal-derivative-elementary
+      - name: Build Schanuel
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: projects/formal-derivative.lean/formal-derivative-schanuel-theorem
