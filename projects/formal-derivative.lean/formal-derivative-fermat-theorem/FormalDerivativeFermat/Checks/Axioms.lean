@@ -56,3 +56,5 @@ open FormalDerivative
 #print axioms curveWronskian_quotient_eq_neg_one
 #print axioms curveWronskian_quotient_ne_zero
 #print axioms curveWronskian_quotient_isUnit
+#print axioms fermatCubicOverRatFunc_no_root
+#print axioms fermatCubicOverRatFunc_irreducible
