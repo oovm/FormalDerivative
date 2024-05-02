@@ -99,7 +99,15 @@ FLT 基线，本包不重证。
 - `curveWronskian_quotient_eq_neg_one`：`W` 在商中的像为 `-1`；
 - `curveWronskian_quotient_ne_zero`、`curveWronskian_quotient_isUnit`：`W` 在商中非零且可逆。
 
-尚未证明坐标环是整域、`u, v` 非常数，也未取分式域；这些是 F4 的下一步。
+`Experiments.FermatCurveIrreducible` 进一步证明：
+
+- `fermatCubicOverRatFunc_no_root`：`v^3 + (u^3 - 1)` 在 `K(u)` 中没有根。
+  若有根，F3 的常数下降迫使 `u = RatFunc.X` 为常数，矛盾；`v = 0` 分支由
+  `X^3 = 1` 的次数矛盾排除。
+- `fermatCubicOverRatFunc_irreducible`：该三次多项式在 `K(u)` 上不可约。
+
+这是坐标环整性的关键算术输入。尚未证明坐标环是整域、`u, v` 非常数，也未取分式域；
+这些仍是 F4 的下一步。
 
 ## 稳定的权重只能是等权重
 
