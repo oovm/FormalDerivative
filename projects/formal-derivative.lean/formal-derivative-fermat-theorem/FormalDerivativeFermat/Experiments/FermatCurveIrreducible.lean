@@ -1,6 +1,8 @@
 import FormalDerivativeFermat.Comparison.ConstantDescent
 import FormalDerivativeFermat.Experiments.FermatCurveField
+import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Algebra.Polynomial.SpecificDegree
+import Mathlib.RingTheory.Ideal.Maximal
 
 /-!
 # 费马三次曲线在 `K(u)` 上不可约
@@ -61,5 +63,33 @@ theorem fermatCubicOverRatFunc_irreducible (K : Type*) [Field K] [DecidableEq K]
   · rw [Finset.mem_Icc, hdeg]
     norm_num
   · exact fermatCubicOverRatFunc_no_root K
+
+/-- `K[u][v]` 中的费马三次多项式 `v^3 + (u^3 - 1)`。 -/
+noncomputable def fermatCubicOverPolynomial (K : Type*) [Field K] :
+    Polynomial (Polynomial K) :=
+  Polynomial.X ^ 3 + Polynomial.C ((Polynomial.X : Polynomial K) ^ 3 - 1)
+
+/-- 费马三次多项式在 `K[u][v]` 中是首一的。 -/
+theorem fermatCubicOverPolynomial_monic (K : Type*) [Field K] :
+    (fermatCubicOverPolynomial K).Monic := by
+  unfold fermatCubicOverPolynomial
+  exact Polynomial.monic_X_pow_add_C (n := 3)
+    (a := (Polynomial.X : Polynomial K) ^ 3 - 1) (by norm_num)
+
+/-- 映射到 `K(u)` 后得到 `fermatCubicOverRatFunc`。 -/
+theorem fermatCubicOverPolynomial_map (K : Type*) [Field K] :
+    (fermatCubicOverPolynomial K).map (algebraMap (Polynomial K) (RatFunc K)) =
+      fermatCubicOverRatFunc K := by
+  simp [fermatCubicOverPolynomial, fermatCubicOverRatFunc, RatFunc.algebraMap_X]
+
+/-- 费马三次多项式在 `K[u][v]` 中不可约（Gauss 提升）。 -/
+theorem fermatCubicOverPolynomial_irreducible (K : Type*) [Field K]
+    [DecidableEq K] [CharZero K] :
+    Irreducible (fermatCubicOverPolynomial K) := by
+  have hmon := fermatCubicOverPolynomial_monic K
+  refine Polynomial.Monic.irreducible_of_irreducible_map
+    (algebraMap (Polynomial K) (RatFunc K)) (fermatCubicOverPolynomial K) hmon ?_
+  rw [fermatCubicOverPolynomial_map]
+  exact fermatCubicOverRatFunc_irreducible K
 
 end FormalDerivative

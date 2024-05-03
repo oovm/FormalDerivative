@@ -58,3 +58,6 @@ open FormalDerivative
 #print axioms curveWronskian_quotient_isUnit
 #print axioms fermatCubicOverRatFunc_no_root
 #print axioms fermatCubicOverRatFunc_irreducible
+#print axioms fermatCubicOverPolynomial_monic
+#print axioms fermatCubicOverPolynomial_map
+#print axioms fermatCubicOverPolynomial_irreducible
