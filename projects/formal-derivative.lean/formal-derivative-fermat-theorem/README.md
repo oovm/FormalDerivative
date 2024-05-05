@@ -106,8 +106,16 @@ FLT 基线，本包不重证。
   `X^3 = 1` 的次数矛盾排除。
 - `fermatCubicOverRatFunc_irreducible`：该三次多项式在 `K(u)` 上不可约。
 
-这是坐标环整性的关键算术输入。尚未证明坐标环是整域、`u, v` 非常数，也未取分式域；
-这些仍是 F4 的下一步。
+进一步地，`fermatCubicOverPolynomial` 把同一多项式放在 `K[u][v]` 中：
+
+- `fermatCubicOverPolynomial_monic`：它是首一的；
+- `fermatCubicOverPolynomial_map`：映射到 `K(u)` 后正是 `fermatCubicOverRatFunc`；
+- `fermatCubicOverPolynomial_irreducible`：由 `Monic.irreducible_of_irreducible_map`
+  （Gauss 提升）得到它在 `K[u][v]` 中不可约。
+
+这是坐标环整性的关键算术输入。经变量等价把 `MvPolynomial (Fin 2) K` 识别为
+`Polynomial (Polynomial K)`、再把素理想转移到坐标环商，仍待下一步；`u, v` 非常数与
+分式域也待补。
 
 ## 稳定的权重只能是等权重
 
