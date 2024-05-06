@@ -6,7 +6,7 @@ import FormalDerivative.Foundation.LogMap
 /-!
 # Ax 配对：可实现乘法类上的模常数加法
 
-给定域 `K` 上的导子 `D`，本文件构造 Ax–Schanuel 定理所需的“按题原初加法”：
+给定交换环 `K` 上的导子 `D`（Ax 语境取特征零域），本文件构造 Ax–Schanuel 定理所需的“按题原初加法”：
 
 * 常数加法子群 `constantSubgroup D hD = ker D`；
 * 单位对数导数 `unitLogDeriv D u = D u / u`，把 `Kˣ` 的乘法送到 `K` 的加法；
@@ -23,7 +23,7 @@ namespace FormalDerivativeSchanuel
 
 open FormalDerivative
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ## 常数子群与单位对数导数 -/
 
@@ -243,9 +243,16 @@ def constantUnits (D : K → K) (hD : IsDerivation D) : Subgroup Kˣ where
     rw [hD.map_mul, hu, hv, zero_mul, zero_add, mul_zero]
   inv_mem' := by
     intro u hu
-    have h := hD.map_mul (u : K) ((u⁻¹ : Kˣ) : K)
-    rw [Units.mul_inv, hD.map_one, hu, zero_mul, zero_add] at h
-    exact (mul_eq_zero.mp h.symm).resolve_left (Units.ne_zero u)
+    have hℓ : unitLogDeriv D u = 0 := by
+      unfold unitLogDeriv derivationLog
+      rw [hu, zero_mul]
+    have hℓinv : unitLogDeriv D u⁻¹ = 0 := by
+      rw [unitLogDeriv_inv hD, hℓ, neg_zero]
+    change D (((u⁻¹ : Kˣ) : K)) = 0
+    calc
+      D ((u⁻¹ : Kˣ) : K) = ((u⁻¹ : Kˣ) : K) * unitLogDeriv D u⁻¹ := by
+        rw [unitLogDeriv, derivationLog_spec]
+      _ = 0 := by rw [hℓinv, mul_zero]
 
 /-- 常数单位的对数导数为零。 -/
 theorem unitLogDeriv_of_constantUnit {D : K → K} (hD : IsDerivation D) {u : Kˣ}
