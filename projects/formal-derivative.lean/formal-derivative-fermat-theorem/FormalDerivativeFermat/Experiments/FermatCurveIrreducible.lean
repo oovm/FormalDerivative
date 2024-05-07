@@ -2,6 +2,7 @@ import FormalDerivativeFermat.Comparison.ConstantDescent
 import FormalDerivativeFermat.Experiments.FermatCurveField
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Algebra.Polynomial.SpecificDegree
+import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.RingTheory.Ideal.Maximal
 
 /-!
@@ -91,5 +92,72 @@ theorem fermatCubicOverPolynomial_irreducible (K : Type*) [Field K]
     (algebraMap (Polynomial K) (RatFunc K)) (fermatCubicOverPolynomial K) hmon ?_
   rw [fermatCubicOverPolynomial_map]
   exact fermatCubicOverRatFunc_irreducible K
+
+open MvPolynomial
+
+/-- 把 `K[u,v]` 识别为 `K[u][v]`，再把 `K[u]` 识别为 `K[X]`。 -/
+noncomputable def curveEquiv (K : Type*) [Field K] :
+    MvPolynomial (Fin 2) K ≃ₐ[K] Polynomial (Polynomial K) :=
+  (MvPolynomial.finSuccEquiv K 1).trans
+    (Polynomial.mapAlgEquiv (MvPolynomial.uniqueAlgEquiv K (Fin 1)))
+
+/-- 等价把 `n = 3` 的费马关系送到 `fermatCubicOverPolynomial`。 -/
+theorem curveEquiv_curveRelation_three (K : Type*) [Field K] :
+    curveEquiv K (curveRelation K 3) = fermatCubicOverPolynomial (K := K) := by
+  have hX1 : (MvPolynomial.X 1 : MvPolynomial (Fin 2) K) =
+      MvPolynomial.X (Fin.succ 0) := rfl
+  unfold curveEquiv curveRelation fermatCubicOverPolynomial
+  simp only [AlgEquiv.trans_apply, Polynomial.coe_mapAlgEquiv]
+  simp [hX1, MvPolynomial.finSuccEquiv_X_zero, MvPolynomial.finSuccEquiv_X_succ]
+  ring
+
+/-- 费马三次在 `K[u][v]` 中是素元（唯一分解域中不可约即素）。 -/
+theorem fermatCubicOverPolynomial_prime (K : Type*) [Field K] [DecidableEq K]
+    [CharZero K] : Prime (fermatCubicOverPolynomial (K := K)) :=
+  UniqueFactorizationMonoid.irreducible_iff_prime.mp
+    (fermatCubicOverPolynomial_irreducible K)
+
+/-- `n = 3` 时，费马关系生成的理想是素理想。 -/
+theorem curveRelation_span_isPrime_three (K : Type*) [Field K] [DecidableEq K]
+    [CharZero K] :
+    (Ideal.span {curveRelation (K := K) 3}).IsPrime := by
+  let I : Ideal (MvPolynomial (Fin 2) K) := Ideal.span {curveRelation (K := K) 3}
+  let J : Ideal (Polynomial (Polynomial K)) :=
+    Ideal.span {fermatCubicOverPolynomial (K := K)}
+  let e := curveEquiv K
+  have hJ : J = I.map (e : MvPolynomial (Fin 2) K →+* Polynomial (Polynomial K)) := by
+    dsimp [I, J, e]
+    rw [Ideal.map_span, Set.image_singleton]
+    change Ideal.span {fermatCubicOverPolynomial (K := K)} =
+      Ideal.span {curveEquiv K (curveRelation (K := K) 3)}
+    rw [curveEquiv_curveRelation_three]
+  have hJprime : J.IsPrime := by
+    dsimp [J]
+    exact Ideal.isPrime_span_singleton_of_prime (fermatCubicOverPolynomial_prime K)
+  haveI : J.IsPrime := hJprime
+  have hcomap : I = J.comap (e : MvPolynomial (Fin 2) K →+* Polynomial (Polynomial K)) := by
+    rw [hJ]
+    ext x
+    constructor
+    · intro hx
+      exact Ideal.mem_map_of_mem _ hx
+    · intro hx
+      rw [Ideal.mem_comap] at hx
+      obtain ⟨y, hyI, hyx⟩ :=
+        (Ideal.mem_map_iff_of_surjective _ e.surjective).mp hx
+      have hyx' : y = x := e.injective hyx
+      rwa [hyx'] at hyI
+  change I.IsPrime
+  rw [hcomap]
+  exact Ideal.comap_isPrime
+    (f := (e : MvPolynomial (Fin 2) K →+* Polynomial (Polynomial K))) (K := J)
+
+/-- `n = 3` 的费马坐标环是整域。 -/
+theorem curveQuotient_isDomain_three (K : Type*) [Field K] [DecidableEq K]
+    [CharZero K] :
+    IsDomain (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation (K := K) 3}) := by
+  haveI := curveRelation_span_isPrime_three K
+  exact Ideal.Quotient.isDomain
+    (I := Ideal.span {curveRelation (K := K) 3})
 
 end FormalDerivative
