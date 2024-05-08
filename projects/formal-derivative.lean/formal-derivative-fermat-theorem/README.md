@@ -113,9 +113,14 @@ FLT 基线，本包不重证。
 - `fermatCubicOverPolynomial_irreducible`：由 `Monic.irreducible_of_irreducible_map`
   （Gauss 提升）得到它在 `K[u][v]` 中不可约。
 
-这是坐标环整性的关键算术输入。经变量等价把 `MvPolynomial (Fin 2) K` 识别为
-`Polynomial (Polynomial K)`、再把素理想转移到坐标环商，仍待下一步；`u, v` 非常数与
-分式域也待补。
+进一步地，`curveEquiv` 把 `MvPolynomial (Fin 2) K` 识别为 `Polynomial (Polynomial K)`，
+`curveEquiv_curveRelation_three` 把 `u^3 + v^3 - 1` 送到 `fermatCubicOverPolynomial`。
+由此把素理想转移到坐标环商，得到：
+
+- `curveRelation_span_isPrime_three`：`n = 3` 时费马关系生成的理想是素理想；
+- `curveQuotient_isDomain_three`：`K[u,v]/(u^3+v^3-1)` 是整域。
+
+`u, v` 在坐标环及其分式域中非常数、分式域与导子/`W` 的下降仍待补。
 
 ## 稳定的权重只能是等权重
 
