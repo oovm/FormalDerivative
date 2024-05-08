@@ -64,3 +64,10 @@ open FormalDerivative
 #print axioms curveEquiv_curveRelation_three
 #print axioms curveRelation_span_isPrime_three
 #print axioms curveQuotient_isDomain_three
+#print axioms curveX0_not_const_quotient
+#print axioms curveX1_not_const_quotient
+#print axioms curveU_not_const
+#print axioms curveV_not_const
+#print axioms curveU_pow_add_curveV_pow
+#print axioms curveU_curveV_projectivelyNonconstant
+#print axioms curveWronskian_functionField_ne_zero
