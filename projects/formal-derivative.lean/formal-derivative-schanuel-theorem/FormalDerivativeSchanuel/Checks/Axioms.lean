@@ -1,6 +1,8 @@
 import FormalDerivativeSchanuel.Pairing
+import FormalDerivativeSchanuel.RelationLattice
 import FormalDerivativeSchanuel.Residue
 import FormalDerivativeSchanuel.Examples
+import FormalDerivativeSchanuel.ConstantKernel
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -16,3 +18,8 @@ import FormalDerivativeSchanuel.Examples
 #print axioms FormalDerivativeSchanuel.no_laurent_antiderivative_invX
 #print axioms FormalDerivativeSchanuel.logDeriv_X_not_realizable
 #print axioms FormalDerivativeSchanuel.PowerSeriesExample.class_y_ne_zero
+#print axioms FormalDerivativeSchanuel.mem_relationLattice_iff
+#print axioms FormalDerivativeSchanuel.relationLattice_eq_top_iff
+#print axioms FormalDerivativeSchanuel.eq_C_constantCoeff_of_derivative_eq_zero
+#print axioms FormalDerivativeSchanuel.constantUnits_ne_bot
+#print axioms FormalDerivativeSchanuel.y_class_zero
