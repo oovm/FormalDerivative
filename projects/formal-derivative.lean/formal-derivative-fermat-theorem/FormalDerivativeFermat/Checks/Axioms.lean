@@ -71,3 +71,7 @@ open FormalDerivative
 #print axioms curveU_pow_add_curveV_pow
 #print axioms curveU_curveV_projectivelyNonconstant
 #print axioms curveWronskian_functionField_ne_zero
+#print axioms curveU_ne_zero
+#print axioms curveV_ne_zero
+#print axioms curveDerivation_u_functionField_ne_zero
+#print axioms curveDerivation_v_functionField_ne_zero
