@@ -182,6 +182,68 @@ theorem curveU_curveV_projectivelyNonconstant :
     CurveProjectivelyNonconstant K (curveU K) (curveV K) :=
   Or.inl (curveU_not_const K)
 
+/-- `u` 在分式域中非零。 -/
+theorem curveU_ne_zero : curveU K ≠ 0 := by
+  intro h
+  have hq : Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) = 0 := by
+    apply IsFractionRing.injective
+      (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
+      (CurveFunctionField K)
+    simpa [curveU] using h
+  have hmem : MvPolynomial.X 0 ∈ Ideal.span {curveRelation K 3} :=
+    Ideal.Quotient.eq_zero_iff_mem.mp hq
+  have h10 := curveEvalAt_eq_zero_of_mem_span K (a := (1 : K)) (b := 0)
+    (curveEvalAt_relation_three K 1 0 (by norm_num)) hmem
+  rw [curveEvalAt_X0] at h10
+  exact one_ne_zero h10
+
+/-- `v` 在分式域中非零。 -/
+theorem curveV_ne_zero : curveV K ≠ 0 := by
+  intro h
+  have hq : Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) = 0 := by
+    apply IsFractionRing.injective
+      (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
+      (CurveFunctionField K)
+    simpa [curveV] using h
+  have hmem : MvPolynomial.X 1 ∈ Ideal.span {curveRelation K 3} :=
+    Ideal.Quotient.eq_zero_iff_mem.mp hq
+  have h01 := curveEvalAt_eq_zero_of_mem_span K (a := (0 : K)) (b := 1)
+    (curveEvalAt_relation_three K 0 1 (by norm_num)) hmem
+  rw [curveEvalAt_X1] at h01
+  exact one_ne_zero h01
+
+/-- 切向导子在 `u` 上的取值在分式域中非零。 -/
+theorem curveDerivation_u_functionField_ne_zero :
+    algebraMap (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
+      (CurveFunctionField K)
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+        (curveDerivation K 3 (MvPolynomial.X 0))) ≠ 0 := by
+  rw [curveDerivation_X0]
+  have h : algebraMap (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
+      (CurveFunctionField K)
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+        (MvPolynomial.X 1 ^ (3 - 1))) = (curveV K) ^ (3 - 1) := by
+    rw [map_pow (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})) (MvPolynomial.X 1)]
+    simp [curveV]
+  rw [h]
+  exact pow_ne_zero _ (curveV_ne_zero K)
+
+/-- 切向导子在 `v` 上的取值在分式域中非零。 -/
+theorem curveDerivation_v_functionField_ne_zero :
+    algebraMap (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
+      (CurveFunctionField K)
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+        (curveDerivation K 3 (MvPolynomial.X 1))) ≠ 0 := by
+  rw [curveDerivation_X1]
+  have h : algebraMap (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
+      (CurveFunctionField K)
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+        (-(MvPolynomial.X 0 ^ (3 - 1)))) = -(curveU K) ^ (3 - 1) := by
+    rw [map_neg, map_pow (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})) (MvPolynomial.X 0)]
+    simp [curveU]
+  rw [h]
+  exact neg_ne_zero.mpr (pow_ne_zero _ (curveU_ne_zero K))
+
 /-- `W` 在分式域中的像非零（它在坐标环中是单位）。 -/
 theorem curveWronskian_functionField_ne_zero :
     algebraMap (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
