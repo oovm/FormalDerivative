@@ -253,4 +253,34 @@ theorem curveWronskian_functionField_ne_zero :
   exact (hunit.map (algebraMap (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
     (CurveFunctionField K))).ne_zero
 
+/-- F4 反例包：非常数解 + 非零 Wronskian。 -/
+structure FermatCurveWitness (K : Type*) [Field K] [DecidableEq K] [CharZero K] where
+  /-- 第一个坐标。 -/
+  u : CurveFunctionField K
+  /-- 第二个坐标。 -/
+  v : CurveFunctionField K
+  /-- 费马关系。 -/
+  relation : u ^ 3 + v ^ 3 = 1
+  /-- 射影非常数。 -/
+  projectivelyNonconstant : CurveProjectivelyNonconstant K u v
+  /-- 切向 Wronskian。 -/
+  wronskian : CurveFunctionField K
+  /-- `W` 非零。 -/
+  wronskian_ne_zero : wronskian ≠ 0
+
+/-- 费马曲线函数域给出的 F4 反例。 -/
+noncomputable def fermatCurveWitness : FermatCurveWitness K where
+  u := curveU K
+  v := curveV K
+  relation := curveU_pow_add_curveV_pow K
+  projectivelyNonconstant := curveU_curveV_projectivelyNonconstant K
+  wronskian := algebraMap (MvPolynomial (Fin 2) K ⧸ Ideal.span {curveRelation K 3})
+    (CurveFunctionField K)
+    (Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (curveWronskian K 3))
+  wronskian_ne_zero := curveWronskian_functionField_ne_zero K
+
+/-- F4 反例存在。 -/
+theorem fermatCurveWitness_exists : Nonempty (FermatCurveWitness K) :=
+  ⟨fermatCurveWitness K⟩
+
 end FormalDerivative
