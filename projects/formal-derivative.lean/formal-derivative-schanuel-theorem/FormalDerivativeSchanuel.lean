@@ -3,6 +3,7 @@
 -/
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.RelationLattice
+import FormalDerivativeSchanuel.RelationRank
 import FormalDerivativeSchanuel.Residue
 import FormalDerivativeSchanuel.Examples
 import FormalDerivativeSchanuel.ConstantKernel
