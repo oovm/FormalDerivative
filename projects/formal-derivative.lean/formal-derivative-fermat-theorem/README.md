@@ -134,7 +134,15 @@ FLT 基线，本包不重证。
   `curveDerivation_v_functionField_ne_zero`：`D(u)=v^2`、`D(v)=-u^2` 的像
   在分式域中非零。
 
-导子本身仍在坐标环上定义；显式延拓到分式域仍待下一步。
+最后，`FermatCurveWitness` 把上述反例打包：
+
+- `u`、`v`：函数域中的坐标；
+- `relation`：`u^3 + v^3 = 1`；
+- `projectivelyNonconstant`：射影非常数；
+- `wronskian` 与 `wronskian_ne_zero`：非零 Wronskian。
+
+`fermatCurveWitness_exists` 证明这样的反例存在。导子本身仍在坐标环上定义；
+显式延拓到分式域仍待下一步。
 
 ## 稳定的权重只能是等权重
 
