@@ -1,0 +1,19 @@
+name = "formalDerivativeRiemann"
+version = "0.1.0"
+packagesDir = "../formal-derivative/.lake/packages"
+defaultTargets = ["FormalDerivativeRiemann", "FormalDerivativeRiemann.Checks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "formalDerivative"
+path = "../formal-derivative"
+
+[[lean_lib]]
+name = "FormalDerivativeRiemann"
+
+[[lean_lib]]
+name = "FormalDerivativeRiemann.Checks"
