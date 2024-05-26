@@ -19,6 +19,10 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: projects/formal-derivative.lean/formal-derivative
+      - name: Build parity
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: projects/formal-derivative.lean/formal-derivative-goldbach-theorem
       - name: Build elementary
         uses: leanprover/lean-action@v1
         with:
