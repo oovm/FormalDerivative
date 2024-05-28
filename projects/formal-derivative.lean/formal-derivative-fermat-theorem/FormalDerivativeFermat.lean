@@ -16,3 +16,5 @@ import FormalDerivativeFermat.Comparison.ConstantDescent
 import FormalDerivativeFermat.Experiments.FermatCurveField
 import FormalDerivativeFermat.Experiments.FermatCurveIrreducible
 import FormalDerivativeFermat.Experiments.FermatCurveFunctionField
+import FormalDerivativeFermat.Experiments.FractionDerivation
+import FormalDerivativeFermat.Experiments.FermatCurveDerivation

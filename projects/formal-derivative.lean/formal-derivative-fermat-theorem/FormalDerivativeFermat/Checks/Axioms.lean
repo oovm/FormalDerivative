@@ -76,3 +76,7 @@ open FormalDerivative
 #print axioms curveDerivation_u_functionField_ne_zero
 #print axioms curveDerivation_v_functionField_ne_zero
 #print axioms fermatCurveWitness_exists
+#print axioms curveQuotientDerivation'_mk
+#print axioms curveFunctionFieldDerivation_u
+#print axioms curveFunctionFieldDerivation_v
+#print axioms curveFunctionFieldDerivation_wronskian
