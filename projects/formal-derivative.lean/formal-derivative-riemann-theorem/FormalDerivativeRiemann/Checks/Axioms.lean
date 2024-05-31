@@ -15,3 +15,10 @@ open FormalDerivativeRiemann
 #print axioms primeCount_three
 #print axioms primeCount_four
 #print axioms no_constant_scale_omega_log
+#print axioms eulerOp_C_mul_X_pow
+#print axioms eulerOp_iter_C_mul_X_pow
+#print axioms derivative_iter_C_mul_X_pow
+#print axioms hasVanishingOrder_eulerOp_iter
+#print axioms eulerOp_iter_not_lower_order
+#print axioms hasVanishingOrder_derivative_iter
+#print axioms hasVanishingOrder_derivative_iter_self
