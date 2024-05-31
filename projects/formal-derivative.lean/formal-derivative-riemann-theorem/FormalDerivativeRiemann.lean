@@ -7,3 +7,4 @@
 import FormalDerivativeRiemann.FiniteDirichlet
 import FormalDerivativeRiemann.OmegaWeight
 import FormalDerivativeRiemann.LocalJets
+import FormalDerivativeRiemann.ThetaComparison
