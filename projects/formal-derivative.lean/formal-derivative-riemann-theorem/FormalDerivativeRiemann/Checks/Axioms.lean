@@ -22,3 +22,10 @@ open FormalDerivativeRiemann
 #print axioms eulerOp_iter_not_lower_order
 #print axioms hasVanishingOrder_derivative_iter
 #print axioms hasVanishingOrder_derivative_iter_self
+#print axioms hasDerivAt_thetaTerm
+#print axioms hasDerivAt_thetaLift
+#print axioms thetaDefect_single
+#print axioms thetaLift_two_ne_zero
+#print axioms thetaDefect_two_ne_zero
+#print axioms thetaWeight_not_additive
+#print axioms no_constant_scale_log_theta
