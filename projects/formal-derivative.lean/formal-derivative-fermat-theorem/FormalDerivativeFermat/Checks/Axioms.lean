@@ -80,3 +80,8 @@ open FormalDerivative
 #print axioms curveFunctionFieldDerivation_u
 #print axioms curveFunctionFieldDerivation_v
 #print axioms curveFunctionFieldDerivation_wronskian
+#print axioms fermat_polynomial_identity
+#print axioms natDegree_eq_of_ratFunc_fermat
+#print axioms ratFuncMapDegree_eq_of_fermat
+#print axioms ratFunc_fermat_fiber_card_le
+#print axioms ratFunc_fermat_fiber_card_mul_le
