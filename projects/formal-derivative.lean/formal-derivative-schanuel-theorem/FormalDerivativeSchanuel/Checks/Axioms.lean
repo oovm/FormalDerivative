@@ -1,4 +1,5 @@
 import FormalDerivativeSchanuel.Pairing
+import FormalDerivativeSchanuel.ConstantField
 import FormalDerivativeSchanuel.RelationLattice
 import FormalDerivativeSchanuel.RelationRank
 import FormalDerivativeSchanuel.Residue
@@ -16,6 +17,10 @@ import FormalDerivativeSchanuel.ConstantKernel
 #print axioms FormalDerivativeSchanuel.pairingLog_ker
 #print axioms FormalDerivativeSchanuel.quotientConstantEquivRange
 #print axioms FormalDerivativeSchanuel.pair_shift_scale
+#print axioms FormalDerivativeSchanuel.derivation_eq_zero_of_isAlgebraic
+#print axioms FormalDerivativeSchanuel.transcendental_of_derivation_ne_zero
+#print axioms FormalDerivativeSchanuel.transcendental_of_pair
+#print axioms FormalDerivativeSchanuel.all_constant_of_pairingClass_eq_zero
 #print axioms FormalDerivativeSchanuel.intRelation_mem_relationSpace_iff
 #print axioms FormalDerivativeSchanuel.pairingRank_add_finrank_relation
 #print axioms FormalDerivativeSchanuel.no_laurent_antiderivative_invX
