@@ -85,3 +85,10 @@ open FormalDerivative
 #print axioms ratFuncMapDegree_eq_of_fermat
 #print axioms ratFunc_fermat_fiber_card_le
 #print axioms ratFunc_fermat_fiber_card_mul_le
+#print axioms ratFunc_fermat_fiber_card_with_infinity_le
+#print axioms ratFunc_fermat_fiber_card_with_infinity_mul_le
+#print axioms derivative_X_pow_char
+#print axioms hasseDeriv_X_pow_self
+#print axioms fermat_char_p_polynomial_solution
+#print axioms fermat_char_p_ratFunc_solution
+#print axioms char_p_inseparable_summary
