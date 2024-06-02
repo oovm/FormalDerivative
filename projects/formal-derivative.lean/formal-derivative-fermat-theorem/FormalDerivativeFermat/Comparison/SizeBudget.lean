@@ -177,7 +177,8 @@ variable [DecidableEq K]
 
 /-- 局部幂重数界：三个相关纤维的不同点数不超过 `3 * d`，
 其中 `d` 是 `u` 的映射次数。 -/
-theorem ratFunc_fermat_fiber_card_le    {p q r s : K[X]} {n : ℕ}
+theorem ratFunc_fermat_fiber_card_le
+    {p q r s : K[X]} {n : ℕ}
     (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) (hs : s ≠ 0)
     (hcop_pq : IsCoprime p q) (hcop_rs : IsCoprime r s)
     (hn : 0 < n)
@@ -203,6 +204,63 @@ theorem ratFunc_fermat_fiber_card_le    {p q r s : K[X]} {n : ℕ}
     rwa [← hdeg] at h'
   omega
 
+/-- 局部幂重数界（含无穷远点）：三个相关纤维的不同点数，
+包括可能的无穷远点，不超过 `3 * d`。 -/
+theorem ratFunc_fermat_fiber_card_with_infinity_le
+    {p q r s : K[X]} {n : ℕ}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) (hs : s ≠ 0)
+    (hcop_pq : IsCoprime p q) (hcop_rs : IsCoprime r s)
+    (hn : 0 < n)
+    (h : (algebraMap K[X] (RatFunc K) p / algebraMap K[X] (RatFunc K) q) ^ n +
+        (algebraMap K[X] (RatFunc K) r / algebraMap K[X] (RatFunc K) s) ^ n = 1) :
+    (p.roots.toFinset ∪ q.roots.toFinset ∪ r.roots.toFinset).card +
+      (if p.natDegree ≠ q.natDegree ∨ r.natDegree < s.natDegree then 1 else 0) ≤
+      3 * ratFuncMapDegree p q := by
+  have hdeg := ratFuncMapDegree_eq_of_fermat hp hq hr hs hcop_pq hcop_rs hn h
+  have hfin := ratFunc_fermat_fiber_card_le hp hq hr hs hcop_pq hcop_rs hn h
+  by_cases hinf : p.natDegree ≠ q.natDegree ∨ r.natDegree < s.natDegree
+  · simp only [hinf, ite_true]
+    have hcard : (p.roots.toFinset ∪ q.roots.toFinset ∪ r.roots.toFinset).card ≤
+        p.natDegree + q.natDegree + r.natDegree := by
+      refine (Finset.card_union_le _ _).trans ?_
+      refine (Nat.add_le_add_right (Finset.card_union_le _ _) _).trans ?_
+      exact Nat.add_le_add
+        (Nat.add_le_add
+          ((Multiset.toFinset_card_le p.roots).trans (Polynomial.card_roots' p))
+          ((Multiset.toFinset_card_le q.roots).trans (Polynomial.card_roots' q)))
+        ((Multiset.toFinset_card_le r.roots).trans (Polynomial.card_roots' r))
+    have hp_le : p.natDegree ≤ ratFuncMapDegree p q := le_max_left _ _
+    have hq_le : q.natDegree ≤ ratFuncMapDegree p q := le_max_right _ _
+    have hr_le : r.natDegree ≤ ratFuncMapDegree p q := by
+      have h' : r.natDegree ≤ ratFuncMapDegree r s := le_max_left _ _
+      rwa [← hdeg] at h'
+    have hs_le : s.natDegree ≤ ratFuncMapDegree p q := by
+      have h' : s.natDegree ≤ ratFuncMapDegree r s := le_max_right _ _
+      rwa [← hdeg] at h'
+    have hsum : p.natDegree + q.natDegree + r.natDegree + 1 ≤
+        3 * ratFuncMapDegree p q := by
+      rcases hinf with hpq | hrs
+      · -- 分子分母次数不同，两者之和至少少 `1`
+        have hpqsum : p.natDegree + q.natDegree ≤ 2 * ratFuncMapDegree p q - 1 := by
+          rcases Nat.lt_or_ge p.natDegree (ratFuncMapDegree p q) with hlt | hge
+          · have : p.natDegree ≤ ratFuncMapDegree p q - 1 := by omega
+            omega
+          · have hpeq : p.natDegree = ratFuncMapDegree p q := le_antisymm hp_le hge
+            have hqlt : q.natDegree < ratFuncMapDegree p q := by
+              rcases Nat.lt_or_ge q.natDegree (ratFuncMapDegree p q) with h | h
+              · exact h
+              · have hqeq : q.natDegree = ratFuncMapDegree p q := le_antisymm hq_le h
+                exact absurd (hpeq.trans hqeq.symm) hpq
+            have : q.natDegree ≤ ratFuncMapDegree p q - 1 := by omega
+            omega
+        omega
+      · -- `r` 的次数严格更小，同样至少少 `1`
+        have : r.natDegree ≤ ratFuncMapDegree p q - 1 := by omega
+        omega
+    omega
+  · simp only [hinf, ite_false]
+    exact hfin
+
 /-- 以极点总次数 `H = n * d` 表示：`|S_fin| * n ≤ 3H`，
 即 `|S_fin| ≤ 3H/n`。 -/
 theorem ratFunc_fermat_fiber_card_mul_le
@@ -216,6 +274,23 @@ theorem ratFunc_fermat_fiber_card_mul_le
       3 * (n * ratFuncMapDegree p q) := by
   have hcard := ratFunc_fermat_fiber_card_le hp hq hr hs hcop_pq hcop_rs hn h
   calc (p.roots.toFinset ∪ q.roots.toFinset ∪ r.roots.toFinset).card * n
+      ≤ (3 * ratFuncMapDegree p q) * n := Nat.mul_le_mul_right n hcard
+    _ = 3 * (n * ratFuncMapDegree p q) := by ring
+
+/-- 含无穷远点的预算形式：`|S| * n ≤ 3H`，其中 `H = n * d`。 -/
+theorem ratFunc_fermat_fiber_card_with_infinity_mul_le
+    {p q r s : K[X]} {n : ℕ}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) (hs : s ≠ 0)
+    (hcop_pq : IsCoprime p q) (hcop_rs : IsCoprime r s)
+    (hn : 0 < n)
+    (h : (algebraMap K[X] (RatFunc K) p / algebraMap K[X] (RatFunc K) q) ^ n +
+        (algebraMap K[X] (RatFunc K) r / algebraMap K[X] (RatFunc K) s) ^ n = 1) :
+    ((p.roots.toFinset ∪ q.roots.toFinset ∪ r.roots.toFinset).card +
+        (if p.natDegree ≠ q.natDegree ∨ r.natDegree < s.natDegree then 1 else 0)) * n ≤
+      3 * (n * ratFuncMapDegree p q) := by
+  have hcard := ratFunc_fermat_fiber_card_with_infinity_le hp hq hr hs hcop_pq hcop_rs hn h
+  calc ((p.roots.toFinset ∪ q.roots.toFinset ∪ r.roots.toFinset).card +
+        (if p.natDegree ≠ q.natDegree ∨ r.natDegree < s.natDegree then 1 else 0)) * n
       ≤ (3 * ratFuncMapDegree p q) * n := Nat.mul_le_mul_right n hcard
     _ = 3 * (n * ratFuncMapDegree p q) := by ring
 
