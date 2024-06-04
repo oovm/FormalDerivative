@@ -19,10 +19,27 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: projects/formal-derivative.lean/formal-derivative
+      # Reuse the Mathlib checkout built by the core step. A second
+      # `lake exe cache get` fails on the Windows runner.
+      - name: Link parity dependencies on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: projects/formal-derivative.lean/formal-derivative-goldbach-theorem
+        run: |
+          New-Item -ItemType Directory -Force .lake | Out-Null
+          $target = (Resolve-Path ../formal-derivative/.lake/packages).Path
+          New-Item -ItemType Junction -Path .lake/packages -Target $target | Out-Null
+      - name: Link parity dependencies on Unix
+        if: runner.os != 'Windows'
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative-goldbach-theorem
+        run: |
+          mkdir -p .lake
+          ln -s ../formal-derivative/.lake/packages .lake/packages
       - name: Build parity
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: projects/formal-derivative.lean/formal-derivative-goldbach-theorem
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative-goldbach-theorem
+        run: lake build
       - name: Build elementary
         uses: leanprover/lean-action@v1
         with:
