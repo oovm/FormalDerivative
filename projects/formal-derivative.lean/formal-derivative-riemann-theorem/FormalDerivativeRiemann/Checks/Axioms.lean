@@ -29,3 +29,14 @@ open FormalDerivativeRiemann
 #print axioms thetaDefect_two_ne_zero
 #print axioms thetaWeight_not_additive
 #print axioms no_constant_scale_log_theta
+#print axioms abs_det_le_factorial_mul_pow
+#print axioms linearIndependent_of_gram_det_ne_zero
+#print axioms zero_family_not_linearIndependent
+#print axioms repeated_pair_not_linearIndependent
+#print axioms one_le_intNormSq_of_ne_zero
+#print axioms intNormSq_le
+#print axioms one_le_abs_det_of_ne_zero
+#print axioms rat_denominator_lower_bound
+#print axioms one_le_factorial_mul_pow_of_det_ne_zero
+#print axioms bound_ne_zero_of_det_ne_zero
+#print axioms one_le_rank_mul_bound_sq
