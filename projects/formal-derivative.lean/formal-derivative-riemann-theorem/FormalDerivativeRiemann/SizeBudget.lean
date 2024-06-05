@@ -105,6 +105,19 @@ theorem rat_denominator_lower_bound {a : ℤ} {q : ℕ} (ha : a ≠ 0) (hq : 0 <
   rw [abs_div, abs_of_pos hqR]
   exact div_le_div_of_nonneg_right h1 (le_of_lt hqR)
 
+/-- 失败对照：不存在对所有非零有理数一致的正下界；分母增大时 `1/q` 趋于零。 -/
+theorem no_uniform_rat_lower_bound :
+    ¬ ∃ ε : ℝ, 0 < ε ∧ ∀ (a : ℤ), a ≠ 0 → ∀ q : ℕ, 0 < q → ε ≤ |(a : ℝ) / q| := by
+  rintro ⟨ε, hε, h⟩
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt (K := ℝ) hε
+  have hq : 0 < n + 1 := Nat.succ_pos n
+  have hle := h 1 (by norm_num) (n + 1) hq
+  push_cast at hle
+  have heq : |(1 : ℝ) / ((n : ℝ) + 1)| = 1 / ((n : ℝ) + 1) := by
+    rw [abs_div, abs_one, abs_of_pos (by positivity)]
+  rw [heq] at hle
+  linarith
+
 /-! ## 粗合并：A + C -/
 
 /-- 短整数矩阵与非零行列式合并：`1 ≤ r! B^r`。 -/
