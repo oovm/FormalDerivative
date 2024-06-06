@@ -92,3 +92,4 @@ open FormalDerivative
 #print axioms fermat_char_p_polynomial_solution
 #print axioms fermat_char_p_ratFunc_solution
 #print axioms char_p_inseparable_summary
+#print axioms no_fermat_of_weighted_size_budget
