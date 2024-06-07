@@ -1,5 +1,6 @@
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
+import FormalDerivativeSchanuel.DifferentialForms
 import FormalDerivativeSchanuel.RelationLattice
 import FormalDerivativeSchanuel.RelationRank
 import FormalDerivativeSchanuel.Residue
@@ -17,6 +18,9 @@ import FormalDerivativeSchanuel.ConstantKernel
 #print axioms FormalDerivativeSchanuel.pairingLog_ker
 #print axioms FormalDerivativeSchanuel.quotientConstantEquivRange
 #print axioms FormalDerivativeSchanuel.pair_shift_scale
+#print axioms FormalDerivativeSchanuel.evalForm_pairingForm
+#print axioms FormalDerivativeSchanuel.pairingForm_mem_ker
+#print axioms FormalDerivativeSchanuel.finrank_kaehler_ge_card_add_one_of_independent
 #print axioms FormalDerivativeSchanuel.derivation_eq_zero_of_isAlgebraic
 #print axioms FormalDerivativeSchanuel.transcendental_of_derivation_ne_zero
 #print axioms FormalDerivativeSchanuel.transcendental_of_pair
