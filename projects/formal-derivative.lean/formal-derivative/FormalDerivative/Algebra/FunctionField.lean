@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.FLT.MasonStothers
 import Mathlib.RingTheory.Polynomial.Wronskian
 
 import FormalDerivative.Algebra.Differentiation
+import FormalDerivative.Algebra.WronskianChain
 
 /-!
 # 函数域对照接口：Wronskian 与 Mason–Stothers
@@ -70,12 +71,12 @@ theorem polynomial_divRadical_dvd_wronskian {K : Type*} [Field K] [DecidableEq K
   have wbc : Polynomial.wronskian a b = Polynomial.wronskian b c :=
     Polynomial.wronskian_eq_of_sum_zero hsum
   have adr : EuclideanDomain.divRadical a ∣ Polynomial.wronskian a b :=
-    _root_.divRadical_dvd_wronskian_left a b
+    polynomial_divRadical_dvd_wronskian_left a b
   have bdr : EuclideanDomain.divRadical b ∣ Polynomial.wronskian a b :=
-    _root_.divRadical_dvd_wronskian_right a b
+    polynomial_divRadical_dvd_wronskian_right a b
   have cdr : EuclideanDomain.divRadical c ∣ Polynomial.wronskian a b := by
     rw [wbc]
-    exact _root_.divRadical_dvd_wronskian_right b c
+    exact polynomial_divRadical_dvd_wronskian_right b c
   rw [EuclideanDomain.divRadical_mul (hca.symm.mul_left hbc),
     EuclideanDomain.divRadical_mul hab]
   exact (hca.divRadical.symm.mul_left hbc.divRadical).mul_dvd
@@ -129,7 +130,7 @@ theorem polynomial_abc_degree_of_wronskian_ne_zero {K : Type*} [Field K] [Decida
       a.natDegree + b.natDegree :=
     lt_of_le_of_lt
       (Polynomial.natDegree_le_of_dvd hdiv hw)
-      (Polynomial.natDegree_wronskian_lt_add hw)
+      (polynomial_natDegree_wronskian_lt_add hw)
   have hdeg : (a * b * c).natDegree =
       (radical (a * b * c)).natDegree +
         (EuclideanDomain.divRadical (a * b * c)).natDegree := by
