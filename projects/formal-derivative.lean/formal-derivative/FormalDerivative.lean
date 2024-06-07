@@ -16,6 +16,7 @@ import FormalDerivative.Algebra.EulerDerivation
 import FormalDerivative.Algebra.Iteration
 import FormalDerivative.Algebra.HasseSchmidt
 import FormalDerivative.Algebra.Differentiation
+import FormalDerivative.Algebra.WronskianChain
 import FormalDerivative.Algebra.FunctionField
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
