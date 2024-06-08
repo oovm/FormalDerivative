@@ -51,14 +51,27 @@ def targetMass (S : Sample k ι) : ℕ :=
 def primeMass (S : Sample k ι) : ℕ :=
   (S.support.filter fun i => ∀ j, Nat.Prime (S.coord i j)).sum S.weight
 
-/-- 目标质量就是全坐标素数质量：`(1, …, 1)` 次精确辨认素数目标。 -/
-theorem targetMass_eq_primeMass (S : Sample k ι) :
-    S.targetMass = S.primeMass := by
-  unfold targetMass primeMass
+/-- 在同一个加法样本上，用 Euler 导数在各坐标的实际系数筛选目标。 -/
+noncomputable def eulerMass (S : Sample k ι) : ℕ := by
+  classical
+  exact (S.support.filter fun i => ∀ j, eulerGrade (S.coord i j) = 1).sum S.weight
+
+theorem targetMass_eq_eulerMass (S : Sample k ι) : S.targetMass = S.eulerMass := by
+  classical
+  simp only [eulerMass, eulerGrade_eq_omega, targetMass]
+
+theorem eulerMass_eq_primeMass (S : Sample k ι) : S.eulerMass = S.primeMass := by
+  classical
+  unfold eulerMass primeMass
   congr 1
   apply Finset.filter_congr
   intro i _
-  simp only [omega_eq_one_iff]
+  simp only [eulerGrade_one_iff_prime]
+
+/-- 目标质量就是全坐标素数质量：`(1, …, 1)` 次精确辨认素数目标。 -/
+theorem targetMass_eq_primeMass (S : Sample k ι) :
+    S.targetMass = S.primeMass := by
+  exact S.targetMass_eq_eulerMass.trans S.eulerMass_eq_primeMass
 
 /-- 单位权重时，素数质量等于素数指标的个数。 -/
 theorem primeMass_eq_card (S : Sample k ι) (hunit : ∀ i, S.weight i = 1) :

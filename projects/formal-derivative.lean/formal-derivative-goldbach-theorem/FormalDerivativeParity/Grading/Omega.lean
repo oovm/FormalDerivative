@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 
 import FormalDerivative.Algebra.MonoidAlgebra
 import FormalDerivative.Instances.PrimeCount
+import FormalDerivativeParity.Grading.Graded
 
 /-!
 # 因子次数分级
@@ -36,9 +37,7 @@ theorem omega_one : omega 1 = 0 := by
 /-- `Ω` 在正整数乘法上是加性的。 -/
 theorem omega_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
     omega (a * b) = omega a + omega b := by
-  unfold omega FormalDerivative.primeCount
-  rw [Nat.factorization_mul ha hb,
-    Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl)]
+  exact FormalDerivative.primeCount_mul ⟨a, ha⟩ ⟨b, hb⟩
 
 /-- 幂的 `Ω` 等于指数乘以底数的 `Ω`。 -/
 theorem omega_pow {a : ℕ} (ha : a ≠ 0) (k : ℕ) : omega (a ^ k) = k * omega a := by
@@ -133,6 +132,16 @@ theorem omega_not_additive : ¬ ∀ a b : ℕ, omega (a + b) = omega a + omega b
     omega_prime (by decide : Nat.Prime 5)] at h35
   norm_num at h35
 
+/-- 正整数非零乘法幺半群上的因子分级。 -/
+def natGrading : FactorGrading NatPos where
+  grade n := omega n.1
+  grade_one := by
+    change omega 1 = 0
+    simp
+  grade_mul a b := by
+    change omega (a.1 * b.1) = omega a.1 + omega b.1
+    exact omega_mul a.2 b.2
+
 section Euler
 
 variable (R : Type*) [CommSemiring R]
@@ -163,5 +172,21 @@ theorem eulerOmega_single (n : NatPos) (r : R) :
   weightedDerivation_single (fun n : NatPos => (omega n.1 : R)) n r
 
 end Euler
+
+/-- 自然数系数忠实保留次数。正坐标读出 `E[n]` 的系数；零没有乘法基向量，
+在样本中作为非目标记为零。 -/
+noncomputable def eulerGrade (n : ℕ) : ℕ :=
+  if h : n = 0 then 0 else
+    let a : NatPos := ⟨n, h⟩
+    (eulerOmega ℕ (MonoidAlgebra.single a 1)).coeff a
+
+theorem eulerGrade_eq_omega (n : ℕ) : eulerGrade n = omega n := by
+  classical
+  by_cases h : n = 0
+  · simp [h, eulerGrade]
+  · simp [eulerGrade, h, eulerOmega_single, MonoidAlgebra.coeff_single]
+
+theorem eulerGrade_one_iff_prime (n : ℕ) : eulerGrade n = 1 ↔ n.Prime := by
+  rw [eulerGrade_eq_omega, omega_eq_one_iff]
 
 end FormalDerivativeParity
