@@ -17,3 +17,5 @@ import FormalDerivativeParity.Estimates.PrimeAlmostPrime
 import FormalDerivativeParity.Problems.Goldbach
 import FormalDerivativeParity.Problems.TwinPrimes
 import FormalDerivativeParity.Problems.AdmissibleTuples
+import FormalDerivativeParity.Problems.PolynomialQuadratic
+import FormalDerivativeParity.Problems.PolynomialExample
