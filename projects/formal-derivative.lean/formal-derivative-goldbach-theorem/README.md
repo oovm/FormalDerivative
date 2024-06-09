@@ -9,7 +9,10 @@
 | 模块 | 内容 |
 |------|------|
 | `FormalDerivativeParity.Grading.Omega` | `Ω` 的乘法加性、素数辨认与 Euler 导子 |
+| `FormalDerivativeParity.Grading.Graded` | 抽象因子分级、`lambda` 投影与加权 Euler 导子 |
+| `FormalDerivativeParity.Grading.PolynomialOmega` | 首一多项式的 `Ω`、`lambda` 与分级实例 |
 | `FormalDerivativeParity.Families.Finite` | 有限样本、权重、目标质量与素数质量 |
+| `FormalDerivativeParity.Families.GradedPair` | 加法配对的共享计数接口 |
 | `FormalDerivativeParity.Grading.Profile` | 次数直方图、`(1, …, 1)` 系数与 Liouville 投影 |
 | `FormalDerivativeParity.Sieve.LocalData` | 有限素数集上的局部整除观测 |
 | `FormalDerivativeParity.Sieve.Indistinguishable` | `(47, 49)` / `(59, 61)` 与符号投影反例 |
@@ -17,6 +20,8 @@
 | `FormalDerivativeParity.Problems.Goldbach` | 固定和、逐 `N` 目标质量正性 |
 | `FormalDerivativeParity.Problems.TwinPrimes` | 固定差、目标质量增长与无界性等价 |
 | `FormalDerivativeParity.Problems.AdmissibleTuples` | `{0, 2, 4}` 局部障碍与 `{0, 2, 6}` 可容许 |
+| `FormalDerivativeParity.Problems.PolynomialQuadratic` | 首一二次多项式的判别式判据 |
+| `FormalDerivativeParity.Problems.PolynomialExample` | `𝔽₅[T]` 正反例、判别式分离与重因子对照 |
 
 ## 构建
 
@@ -30,6 +35,11 @@ lake build
 
 本包只记录有限恒等式、有限计算、观测反例与条件性传递。它不证明强哥德巴赫猜想、
 孪生素数猜想或一般筛法不可能性；有限碰撞也不冒充经典渐近筛法的奇偶屏障定理。
+
+正整数与首一多项式共享 `Ω`、`lambda` 与 Euler 导子接口，这只说明分级投影的
+代数事实；它不说明两边有同样强的筛法屏障。二次判别式判据已经形式化，
+一般次数的 Frobenius 符号与判别式特征关系尚未形式化。整数侧不假设存在
+判别式捷径；固定次数增大 `q` 与固定 `q` 增大次数也不互相替代。
 
 ## 许可
 

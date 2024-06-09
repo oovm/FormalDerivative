@@ -33,3 +33,11 @@ open FormalDerivativeParity
 
 -- 偏移组 {0, 2, 4} 在 X = 10 时只剩 (3, 5, 7)
 #eval (tupleSample 3 offset024 10).targetMass
+
+-- 多项式侧：判别式观测分开 `T ^ 2 + 2` 与 `T ^ 2 + 1`
+example : omegaPoly fIrr = 1 := omega_fIrr
+example : omegaPoly fRed = 2 := omega_fRed
+example : Polynomial.discr fIrr = 2 := discr_fIrr
+example : Polynomial.discr fRed = 1 := discr_fRed
+example : lambdaPoly fIrr = lambdaPoly fTriple := by
+  rw [lambda_fIrr, lambda_fTriple]

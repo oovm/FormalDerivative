@@ -10,6 +10,9 @@ open FormalDerivativeParity
 #print axioms omega_pow
 #print axioms omega_prime
 #print axioms omega_eq_one_iff
+#print axioms eulerGrade_one_iff_prime
+#print axioms Sample.targetMass_eq_eulerMass
+#print axioms Sample.eulerMass_eq_primeMass
 #print axioms Sample.targetMass_eq_primeMass
 #print axioms Sample.profile_one
 #print axioms liouville_mul
@@ -26,3 +29,14 @@ open FormalDerivativeParity
 #print axioms offset024_not_admissible
 #print axioms offset026_admissible
 #print axioms tupleTarget_024
+#print axioms FactorGrading.lambda_mul
+#print axioms FactorGrading.primeLike_not_determined_by_lambda
+#print axioms FactorGrading.euler_leibniz
+#print axioms omegaPoly_mul
+#print axioms omegaPoly_eq_one_iff
+#print axioms monicGrade_mul
+#print axioms quadPoly_exists_root_iff_isSquare
+#print axioms quadPoly_irreducible_iff_not_isSquare
+#print axioms discriminant_separates
+#print axioms lambda_does_not_determine_factor_count
+#print axioms repeated_factor_lambda_blind
