@@ -19,3 +19,4 @@ import FormalDerivativeParity.Problems.TwinPrimes
 import FormalDerivativeParity.Problems.AdmissibleTuples
 import FormalDerivativeParity.Problems.PolynomialQuadratic
 import FormalDerivativeParity.Problems.PolynomialExample
+import FormalDerivativeParity.Problems.PolynomialFrobenius
