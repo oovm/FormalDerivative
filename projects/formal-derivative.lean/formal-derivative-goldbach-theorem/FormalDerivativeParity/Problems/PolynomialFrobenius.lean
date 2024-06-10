@@ -1,0 +1,163 @@
+import Mathlib.Algebra.Ring.Commute
+import Mathlib.GroupTheory.Perm.Cycle.Type
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+
+import FormalDerivativeParity.Grading.PolynomialOmega
+
+/-!
+# 一般次数的 Frobenius 符号链
+
+本模块给出不依赖具体多项式分解的代数骨架。
+
+1. 置换的符号等于 `(-1) ^ (d + 循环数)`；因此只要 `ω` 是 Frobenius 在根上的
+   循环数，就有 `lambda = (-1) ^ d * sign(Frobenius)`。
+2. Vandermonde 行列式在根的置换下按置换符号变换：`V (r ∘ σ) = sign σ * V r`。
+3. 若 `V² = Δ`、`Δ` 基域中、且基域恰为 `σ` 的不动点域，则
+   `sign σ = 1 ↔ Δ` 是基域中的平方。
+
+把“不可约因子数 = Frobenius 循环数”和“判别式 = Vandermonde 平方”接入后，
+即得到 `lambda(f) = (-1) ^ d * χ(disc f)`。这两项几何识别在本包中另行接入。
+-/
+
+namespace FormalDerivativeParity
+
+open Polynomial
+
+/-- 置换的循环数，包含不动点。 -/
+noncomputable def numCycles {d : ℕ} (σ : Equiv.Perm (Fin d)) : ℕ :=
+  σ.cycleType.card + Fintype.card (Function.fixedPoints σ)
+
+/-- 置换符号等于 `(-1) ^ (d + 循环数)`。 -/
+theorem sign_eq_neg_one_pow_numCycles {d : ℕ} (σ : Equiv.Perm (Fin d)) :
+    (σ.sign : ℤ) = (-1 : ℤ) ^ (d + numCycles σ) := by
+  rw [Equiv.Perm.sign_of_cycleType]
+  rw [Units.val_pow_eq_pow_val]
+  rw [show ((-1 : ℤˣ) : ℤ) = -1 by rfl]
+  have he : d + numCycles σ =
+      (σ.cycleType.sum + σ.cycleType.card) +
+        2 * Fintype.card (Function.fixedPoints σ) := by
+    unfold numCycles
+    have hcard := Equiv.Perm.card_fixedPoints σ
+    have hle := Equiv.Perm.sum_cycleType_le σ
+    simp only [Fintype.card_fin] at hcard hle
+    omega
+  conv_rhs => rw [he, pow_add, pow_mul, neg_one_sq, one_pow, mul_one]
+
+/-- 若 `ω` 是 Frobenius 在根上的循环数，则
+`lambda = (-1) ^ d * sign(Frobenius)`。 -/
+theorem lambda_eq_neg_one_pow_mul_sign {d : ℕ} (σ : Equiv.Perm (Fin d)) (ω : ℕ)
+    (hω : ω = numCycles σ) :
+    ((-1 : ℤ) ^ ω) = (-1) ^ d * (σ.sign : ℤ) := by
+  subst hω
+  rw [sign_eq_neg_one_pow_numCycles σ, ← pow_add]
+  conv_rhs =>
+    rw [show d + (d + numCycles σ) = numCycles σ + 2 * d by omega, pow_add, pow_mul,
+      neg_one_sq, one_pow, mul_one]
+
+/-- 根的 Vandermonde 行列式。 -/
+noncomputable def vandermonde {L : Type*} [CommRing L] {d : ℕ} (r : Fin d → L) : L :=
+  (Matrix.vandermonde r).det
+
+/-- 置换根的顺序，Vandermonde 行列式乘以置换符号。 -/
+theorem vandermonde_comp_perm {L : Type*} [CommRing L] {d : ℕ}
+    (r : Fin d → L) (σ : Equiv.Perm (Fin d)) :
+    vandermonde (r ∘ σ) = (σ.sign : L) * vandermonde r := by
+  unfold vandermonde
+  rw [show Matrix.vandermonde (r ∘ σ) = (Matrix.vandermonde r).submatrix σ id by
+    ext i j
+    rfl]
+  rw [Matrix.det_permute]
+
+section SquareClass
+
+variable {K L : Type*} [Field K] [Field L] [Algebra K L]
+
+/-- 若 `V` 是 Vandermonde、`V ^ 2` 是基域中的 `Δ`，且基域恰为 `σ` 的不动点域，
+则 `σ` 固定 `V` 当且仅当 `Δ` 是基域中的平方。 -/
+theorem fixed_vandermonde_iff_isSquare
+    (σ : L ≃ₐ[K] L) {V : L} (hV : V ≠ 0)
+    (hfix : ∀ x : L, σ x = x ↔ ∃ y : K, algebraMap K L y = x)
+    (Δ : K) (hΔ : algebraMap K L Δ = V ^ 2) :
+    σ V = V ↔ IsSquare Δ := by
+  constructor
+  · intro hσV
+    obtain ⟨c, hc⟩ := (hfix V).mp hσV
+    refine ⟨c, ?_⟩
+    apply (algebraMap K L).injective
+    rw [map_mul, hc, hΔ]
+    ring
+  · rintro ⟨c, hc⟩
+    have hV2 : V ^ 2 = (algebraMap K L c) ^ 2 := by
+      rw [← hΔ, hc, map_mul, pow_two]
+    have hVeq : V = algebraMap K L c ∨ V = -algebraMap K L c :=
+      sq_eq_sq_iff_eq_or_eq_neg.mp hV2
+    rcases hVeq with h | h
+    · rw [h]
+      exact σ.commutes c
+    · rw [h, map_neg]
+      exact congrArg Neg.neg (σ.commutes c)
+
+/-- 若 `σ V = s V` 且 `s = ±1`，则 `s = 1` 当且仅当 `V` 被 `σ` 固定。 -/
+theorem sign_eq_one_iff_fixed
+    (σ : L ≃ₐ[K] L) {V : L} (hV : V ≠ 0) {s : ℤˣ}
+    (h2 : (2 : L) ≠ 0) (hs : s = 1 ∨ s = -1)
+    (hσV : σ V = (s : L) * V) :
+    s = 1 ↔ σ V = V := by
+  constructor
+  · intro hs1
+    rw [hσV, hs1]
+    simp
+  · intro hfixV
+    have hmul : (s : L) * V = V := hσV ▸ hfixV
+    have hsL : (s : L) = 1 := by
+      have hmul' : (s : L) * V = 1 * V := by simpa [one_mul] using hmul
+      exact mul_right_cancel₀ hV hmul'
+    rcases hs with rfl | rfl
+    · rfl
+    · exfalso
+      have hneg : (-1 : L) = 1 := by simpa using hsL
+      have hzero : (2 : L) = 0 := by
+        calc
+          (2 : L) = 1 - (-1) := by ring
+          _ = 0 := by rw [hneg]; ring
+      exact h2 hzero
+
+/-- Frobenius 符号为 `1` 当且仅当判别式是基域中的平方。 -/
+theorem sign_eq_one_iff_isSquare_discriminant
+    (σ : L ≃ₐ[K] L) {V : L} (hV : V ≠ 0) {s : ℤˣ}
+    (h2 : (2 : L) ≠ 0) (hs : s = 1 ∨ s = -1)
+    (hσV : σ V = (s : L) * V)
+    (hfix : ∀ x : L, σ x = x ↔ ∃ y : K, algebraMap K L y = x)
+    (Δ : K) (hΔ : algebraMap K L Δ = V ^ 2) :
+    s = 1 ↔ IsSquare Δ := by
+  rw [sign_eq_one_iff_fixed σ hV h2 hs hσV]
+  exact fixed_vandermonde_iff_isSquare σ hV hfix Δ hΔ
+
+end SquareClass
+
+section DiscrResultant
+
+variable {K : Type*} [Field K]
+
+/-- 首一多项式的判别式等于符号乘 `f` 与普通导数 `f′` 的结式：
+`disc f = (-1) ^ (d (d - 1) / 2) Res(f, f′)`，其中 `d = f.natDegree`。
+这是把判别式接入形式导数链条的算术入口。 -/
+theorem discr_eq_neg_one_pow_mul_resultant {f : K[X]} (hmonic : f.Monic)
+    (hf : 0 < f.degree) :
+    Polynomial.discr f =
+      (-1 : K) ^ (f.natDegree * (f.natDegree - 1) / 2) *
+        Polynomial.resultant f f.derivative f.natDegree (f.natDegree - 1) := by
+  have h := Polynomial.resultant_deriv (f := f) hf
+  rw [hmonic.leadingCoeff, mul_one] at h
+  have hs : (-1 : K) ^ (f.natDegree * (f.natDegree - 1) / 2) *
+      (-1 : K) ^ (f.natDegree * (f.natDegree - 1) / 2) = 1 := by
+    rw [← pow_add, show f.natDegree * (f.natDegree - 1) / 2 +
+        f.natDegree * (f.natDegree - 1) / 2 =
+        2 * (f.natDegree * (f.natDegree - 1) / 2) by ring, pow_mul, neg_one_sq,
+      one_pow]
+  rw [h, ← mul_assoc, hs, one_mul]
+
+end DiscrResultant
+
+end FormalDerivativeParity
