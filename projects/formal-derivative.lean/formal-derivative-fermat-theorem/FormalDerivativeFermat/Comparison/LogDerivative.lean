@@ -1,0 +1,327 @@
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.RingTheory.Multiplicity
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# 根重数比较引理
+
+对数微分局部阶的第一步是一个纯代数事实：若 `p` 在 `a` 处的根重数严格小于
+`q` 的重数，则 `p + q` 的重数等于 `p` 的重数。
+
+证明不展开 `rootMultiplicity` 的多项式定义，而是把它化为
+`(X - C a)` 的 `multiplicity`，再用乘法重数在严格比较下的加法公式。
+-/
+
+namespace FormalDerivative
+
+open Polynomial
+
+variable {K : Type*} [Field K] [DecidableEq K]
+
+/-- 取负不改变根重数（通过乘法重数）。 -/
+theorem rootMultiplicity_neg_poly (p : K[X]) (a : K) :
+    (-p).rootMultiplicity a = p.rootMultiplicity a := by
+  rw [Polynomial.rootMultiplicity_eq_multiplicity,
+    Polynomial.rootMultiplicity_eq_multiplicity]
+  by_cases hp : p = 0
+  · simp [hp]
+  · have hneg : -p ≠ 0 := neg_ne_zero.mpr hp
+    rw [ite_eq_right hp, ite_eq_right hneg, multiplicity_neg]
+
+/-- 根重数比较：若 `p` 在 `a` 的重数严格小于 `q`，则 `p + q` 的重数等于 `p` 的重数。 -/
+theorem rootMultiplicity_add_eq_left_of_lt {p q : K[X]} {a : K}
+    (hp : p ≠ 0) (hlt : p.rootMultiplicity a < q.rootMultiplicity a) :
+    (p + q).rootMultiplicity a = p.rootMultiplicity a := by
+  have hq : q ≠ 0 := by
+    rintro rfl
+    simp at hlt
+  have hpq : p + q ≠ 0 := by
+    intro h0
+    have hqeq : q = -p := by linear_combination h0
+    have hsame : q.rootMultiplicity a = p.rootMultiplicity a := by
+      rw [hqeq, rootMultiplicity_neg_poly]
+    rw [hsame] at hlt
+    exact (Nat.lt_irrefl _) hlt
+  have hp_mult : multiplicity (X - C a) p = p.rootMultiplicity a := by
+    rw [Polynomial.rootMultiplicity_eq_multiplicity, ite_eq_right hp]
+  have hq_mult : multiplicity (X - C a) q = q.rootMultiplicity a := by
+    rw [Polynomial.rootMultiplicity_eq_multiplicity, ite_eq_right hq]
+  have hsum : multiplicity (X - C a) (p + q) = multiplicity (X - C a) p := by
+    rw [add_comm]
+    exact (finiteMultiplicity_X_sub_C a hp).multiplicity_add_of_gt
+      (by rw [hp_mult, hq_mult]; exact hlt)
+  rw [Polynomial.rootMultiplicity_eq_multiplicity, Polynomial.rootMultiplicity_eq_multiplicity,
+    ite_eq_right hpq, ite_eq_right hp, hsum]
+
+/-- `p` 在 `a` 有根且 `p ≠ 0` 时其导数非零：否则 `p` 为常数，与它有根矛盾。 -/
+theorem derivative_ne_zero_of_isRoot [CharZero K] {p : K[X]} {a : K}
+    (hp : p ≠ 0) (ha : p.IsRoot a) : p.derivative ≠ 0 := by
+  intro hder
+  have hdeg : p.natDegree = 0 := Polynomial.derivative_eq_zero.mp hder
+  have hpC : p = Polynomial.C (p.coeff 0) := Polynomial.eq_C_of_natDegree_eq_zero hdeg
+  have hc : p.coeff 0 = 0 := by
+    have h := Polynomial.IsRoot.def.mp ha
+    rw [hpC, Polynomial.eval_C] at h
+    exact h
+  apply hp
+  rw [hpC, hc, Polynomial.C_0]
+
+/-- 互素多项式不会有公共根。 -/
+theorem not_isRoot_right_of_isCoprime {p q : K[X]} {a : K}
+    (hcop : IsCoprime p q) (ha : p.IsRoot a) : ¬ q.IsRoot a := by
+  intro hqroot
+  obtain ⟨u, v, huv⟩ := hcop
+  have h1 : p.eval a = 0 := Polynomial.IsRoot.def.mp ha
+  have h2 : q.eval a = 0 := Polynomial.IsRoot.def.mp hqroot
+  have h := congrArg (Polynomial.eval a) huv
+  rw [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_mul, Polynomial.eval_one,
+    h1, h2, mul_zero, mul_zero, add_zero] at h
+  exact zero_ne_one h
+
+/-- 对数微分在 `f = 0` 纤维处的分子重数。
+
+若 `a` 是 `p` 的根、`p, q` 互素，则 Wronskian 分子 `p' * q - p * q'` 在 `a` 的重数
+比 `p` 少一：`p' * q` 贡献 `e - 1`，而 `p * q'` 的重数至少为 `e`，差取较小者。 -/
+theorem rootMultiplicity_wronskian_of_root [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) {a : K} (ha : p.IsRoot a) :
+    rootMultiplicity a (p.derivative * q - p * q.derivative) =
+      rootMultiplicity a p - 1 := by
+  have hqa : ¬ q.IsRoot a := not_isRoot_right_of_isCoprime hcop ha
+  have hp' : p.derivative ≠ 0 := derivative_ne_zero_of_isRoot hp ha
+  have h1 : rootMultiplicity a (p.derivative * q) = rootMultiplicity a p - 1 := by
+    rw [rootMultiplicity_mul (mul_ne_zero hp' hq),
+      Polynomial.derivative_rootMultiplicity_of_root ha, rootMultiplicity_eq_zero hqa]
+    omega
+  by_cases hqder : q.derivative = 0
+  · rw [hqder, mul_zero, sub_zero]
+    exact h1
+  · have h2 : rootMultiplicity a (p * q.derivative) =
+        rootMultiplicity a p + rootMultiplicity a q.derivative :=
+      rootMultiplicity_mul (mul_ne_zero hp hqder)
+    have h2' : rootMultiplicity a (-(p * q.derivative)) =
+        rootMultiplicity a p + rootMultiplicity a q.derivative := by
+      rw [rootMultiplicity_neg_poly, h2]
+    have hN : p.derivative * q - p * q.derivative =
+        p.derivative * q + -(p * q.derivative) := by ring
+    rw [hN]
+    have hlt : rootMultiplicity a (p.derivative * q) <
+        rootMultiplicity a (-(p * q.derivative)) := by
+      rw [h1, h2']
+      have := (rootMultiplicity_pos hp).2 ha
+      omega
+    rw [rootMultiplicity_add_eq_left_of_lt (mul_ne_zero hp' hq) hlt, h1]
+
+/-- 对数微分的分子：`f = p/q` 时 `η = df / (f (1 - f)) = N / D` 的 `N`。 -/
+noncomputable def wronskianNum (p q : K[X]) : K[X] :=
+  p.derivative * q - p * q.derivative
+
+/-- 对数微分的分母：`D = p (q - p)`，对应 `f (1 - f)` 清分母后的形式。 -/
+noncomputable def logDerivDenom (p q : K[X]) : K[X] :=
+  p * (q - p)
+
+/-- `η` 在点 `a` 的形式阶：分子重数减分母重数。 -/
+noncomputable def logDerivOrder (p q : K[X]) (a : K) : ℤ :=
+  (rootMultiplicity a (wronskianNum p q) : ℤ) -
+    (rootMultiplicity a (logDerivDenom p q) : ℤ)
+
+/-- `f = 0` 纤维处分母重数等于 `p` 的重数（`q - p` 在该点非零）。 -/
+theorem rootMultiplicity_denom_of_root_left [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hcop : IsCoprime p q) {a : K} (ha : p.IsRoot a) :
+    rootMultiplicity a (p * (q - p)) = rootMultiplicity a p := by
+  have hqa : ¬ q.IsRoot a := not_isRoot_right_of_isCoprime hcop ha
+  rw [Polynomial.IsRoot.def] at hqa
+  have hqp : q - p ≠ 0 := by
+    intro h
+    have hqp_eq : q = p := sub_eq_zero.mp h
+    exact hqa (by rw [hqp_eq, Polynomial.IsRoot.def.mp ha])
+  have hnot : ¬ (q - p).IsRoot a := by
+    rw [Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.IsRoot.def.mp ha, sub_zero]
+    exact hqa
+  rw [rootMultiplicity_mul (mul_ne_zero hp hqp),
+    rootMultiplicity_eq_zero hnot, add_zero]
+
+/-- `f = 0` 纤维处的形式阶为 `-1`：单极点，与重数无关。 -/
+theorem logDerivOrder_of_root_left [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) {a : K} (ha : p.IsRoot a) :
+    logDerivOrder p q a = -1 := by
+  unfold logDerivOrder
+  simp only [wronskianNum, logDerivDenom]
+  rw [rootMultiplicity_wronskian_of_root hp hq hcop ha,
+    rootMultiplicity_denom_of_root_left hp hcop ha]
+  have he : 0 < rootMultiplicity a p := (rootMultiplicity_pos hp).2 ha
+  omega
+
+/-- 若 `a` 是 `q - p` 的根，则它不是 `p` 的根（否则与互素矛盾）。 -/
+theorem not_isRoot_left_of_isCoprime_of_sub {p q : K[X]} {a : K}
+    (hcop : IsCoprime p q) (ha : (q - p).IsRoot a) : ¬ p.IsRoot a := by
+  intro hpr
+  apply not_isRoot_right_of_isCoprime hcop hpr
+  rw [Polynomial.IsRoot.def]
+  have h := Polynomial.IsRoot.def.mp ha
+  rw [Polynomial.eval_sub] at h
+  rw [Polynomial.IsRoot.def.mp hpr, sub_zero] at h
+  exact h
+
+/-- 对数微分在 `f = 1` 纤维处的分子重数。
+
+把 `N = p' q - p q'` 改写成 `p (p' - q') + p' (q - p)`。第二项重数为
+`e' - 1`（`e'` 是 `q - p` 在 `a` 的重数，来自导数的重数下降），第一项重数至少
+为 `e'`，故差取较小者。 -/
+theorem rootMultiplicity_wronskian_of_one [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hcop : IsCoprime p q) {a : K}
+    (hqp : q - p ≠ 0) (ha : (q - p).IsRoot a) :
+    rootMultiplicity a (p.derivative * q - p * q.derivative) =
+      rootMultiplicity a (q - p) - 1 := by
+  have hpa : ¬ p.IsRoot a := not_isRoot_left_of_isCoprime_of_sub hcop ha
+  have hpa_val : p.eval a ≠ 0 := by
+    have h := hpa
+    rwa [Polynomial.IsRoot.def] at h
+  have hpq_ne : p - q ≠ 0 := by
+    rw [show p - q = -(q - p) by ring]
+    exact neg_ne_zero.mpr hqp
+  have hpq_root : (p - q).IsRoot a := by
+    rw [Polynomial.IsRoot.def, Polynomial.eval_sub]
+    have h : (q - p).eval a = 0 := Polynomial.IsRoot.def.mp ha
+    rw [Polynomial.eval_sub] at h
+    rw [show p.eval a - q.eval a = -(q.eval a - p.eval a) by ring, h, neg_zero]
+  have hder : rootMultiplicity a (p.derivative - q.derivative) =
+      rootMultiplicity a (q - p) - 1 := by
+    have h := Polynomial.derivative_rootMultiplicity_of_root (p := p - q) hpq_root
+    rw [Polynomial.derivative_sub] at h
+    have hneg : rootMultiplicity a (p - q) = rootMultiplicity a (q - p) := by
+      rw [show p - q = -(q - p) by ring]
+      exact rootMultiplicity_neg_poly (q - p) a
+    rwa [hneg] at h
+  by_cases hpder : p.derivative = 0
+  · have hpC : p = Polynomial.C (p.coeff 0) :=
+      Polynomial.eq_C_of_natDegree_eq_zero (Polynomial.derivative_eq_zero.mp hpder)
+    have hc : p.coeff 0 ≠ 0 := by
+      intro hc0
+      apply hpa_val
+      rw [hpC, hc0, Polynomial.C_0]
+      exact Polynomial.eval_zero
+    have hN : p.derivative * q - p * q.derivative = -(p * q.derivative) := by
+      rw [hpder]; ring
+    have hqeq : q.derivative = -(p.derivative - q.derivative) := by
+      rw [hpder]; ring
+    have hmul : rootMultiplicity a (p * q.derivative) = rootMultiplicity a q.derivative := by
+      rw [hpC, rootMultiplicity_C_mul hc]
+    rw [hN, rootMultiplicity_neg_poly, hmul, hqeq, rootMultiplicity_neg_poly]
+    exact hder
+  · have hp1 : p.derivative * (q - p) ≠ 0 := mul_ne_zero hpder hqp
+    have hder_ne : p.derivative - q.derivative ≠ 0 := by
+      have h := derivative_ne_zero_of_isRoot hpq_ne hpq_root
+      rwa [Polynomial.derivative_sub] at h
+    have hp2 : p * (p.derivative - q.derivative) ≠ 0 := mul_ne_zero hp hder_ne
+    have h1 : rootMultiplicity a (p.derivative * (q - p)) =
+        rootMultiplicity a p.derivative + rootMultiplicity a (q - p) :=
+      rootMultiplicity_mul hp1
+    have h2 : rootMultiplicity a (p * (p.derivative - q.derivative)) =
+        rootMultiplicity a (p.derivative - q.derivative) := by
+      rw [rootMultiplicity_mul hp2, rootMultiplicity_eq_zero hpa, zero_add]
+    have hN : p.derivative * q - p * q.derivative =
+        p * (p.derivative - q.derivative) + p.derivative * (q - p) := by ring
+    rw [hN]
+    have hlt : rootMultiplicity a (p * (p.derivative - q.derivative)) <
+        rootMultiplicity a (p.derivative * (q - p)) := by
+      rw [h2, h1, hder]
+      have := (rootMultiplicity_pos hqp).2 ha
+      omega
+    rw [rootMultiplicity_add_eq_left_of_lt hp2 hlt, h2, hder]
+
+/-- `f = 1` 纤维处分母重数等于 `q - p` 的重数（`p` 在该点非零）。 -/
+theorem rootMultiplicity_denom_of_one [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hcop : IsCoprime p q) {a : K}
+    (hqp : q - p ≠ 0) (ha : (q - p).IsRoot a) :
+    rootMultiplicity a (p * (q - p)) = rootMultiplicity a (q - p) := by
+  have hpa : ¬ p.IsRoot a := not_isRoot_left_of_isCoprime_of_sub hcop ha
+  rw [rootMultiplicity_mul (mul_ne_zero hp hqp), rootMultiplicity_eq_zero hpa, zero_add]
+
+/-- `f = 1` 纤维处的形式阶为 `-1`：单极点，与重数无关。 -/
+theorem logDerivOrder_of_one [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hcop : IsCoprime p q) {a : K}
+    (hqp : q - p ≠ 0) (ha : (q - p).IsRoot a) :
+    logDerivOrder p q a = -1 := by
+  unfold logDerivOrder
+  simp only [wronskianNum, logDerivDenom]
+  rw [rootMultiplicity_wronskian_of_one hp hcop hqp ha,
+    rootMultiplicity_denom_of_one hp hcop hqp ha]
+  have he : 0 < rootMultiplicity a (q - p) := (rootMultiplicity_pos hqp).2 ha
+  omega
+
+/-- 对数微分在 `f = ∞` 纤维（极点）处的分子重数。
+
+`a` 是 `q` 的根，`p` 在 `a` 非零。`p' q` 贡献 `e`，`p q'` 贡献 `e - 1`，
+故差取较小者为 `e - 1`。 -/
+theorem rootMultiplicity_wronskian_of_pole [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) {a : K} (ha : q.IsRoot a) :
+    rootMultiplicity a (p.derivative * q - p * q.derivative) =
+      rootMultiplicity a q - 1 := by
+  have hpa : ¬ p.IsRoot a := not_isRoot_right_of_isCoprime hcop.symm ha
+  have hpa_val : p.eval a ≠ 0 := by
+    have h := hpa
+    rwa [Polynomial.IsRoot.def] at h
+  have hq' : q.derivative ≠ 0 := derivative_ne_zero_of_isRoot hq ha
+  have hder : rootMultiplicity a q.derivative = rootMultiplicity a q - 1 :=
+    Polynomial.derivative_rootMultiplicity_of_root ha
+  by_cases hpder : p.derivative = 0
+  · have hpC : p = Polynomial.C (p.coeff 0) :=
+      Polynomial.eq_C_of_natDegree_eq_zero (Polynomial.derivative_eq_zero.mp hpder)
+    have hc : p.coeff 0 ≠ 0 := by
+      intro hc0
+      apply hpa_val
+      rw [hpC, hc0, Polynomial.C_0]
+      exact Polynomial.eval_zero
+    have hN : p.derivative * q - p * q.derivative = -(p * q.derivative) := by
+      rw [hpder]; ring
+    have hmul : rootMultiplicity a (p * q.derivative) = rootMultiplicity a q.derivative := by
+      rw [hpC, rootMultiplicity_C_mul hc]
+    rw [hN, rootMultiplicity_neg_poly, hmul, hder]
+  · have hp1 : p.derivative * q ≠ 0 := mul_ne_zero hpder hq
+    have hp2 : p * q.derivative ≠ 0 := mul_ne_zero hp hq'
+    have h1 : rootMultiplicity a (p.derivative * q) =
+        rootMultiplicity a p.derivative + rootMultiplicity a q := rootMultiplicity_mul hp1
+    have h2 : rootMultiplicity a (p * q.derivative) = rootMultiplicity a q.derivative := by
+      rw [rootMultiplicity_mul hp2, rootMultiplicity_eq_zero hpa, zero_add]
+    have h2' : rootMultiplicity a (-(p * q.derivative)) = rootMultiplicity a q.derivative := by
+      rw [rootMultiplicity_neg_poly, h2]
+    have hN : p.derivative * q - p * q.derivative =
+        -(p * q.derivative) + p.derivative * q := by ring
+    rw [hN]
+    have hlt : rootMultiplicity a (-(p * q.derivative)) <
+        rootMultiplicity a (p.derivative * q) := by
+      rw [h2', h1, hder]
+      have := (rootMultiplicity_pos hq).2 ha
+      omega
+    rw [rootMultiplicity_add_eq_left_of_lt (neg_ne_zero.mpr hp2) hlt, h2', hder]
+
+/-- `f = ∞` 纤维处分母重数为 `0`：极点处 `p` 与 `q - p` 都非零。 -/
+theorem rootMultiplicity_denom_of_pole [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) {a : K} (ha : q.IsRoot a) :
+    rootMultiplicity a (p * (q - p)) = 0 := by
+  have hpa : ¬ p.IsRoot a := not_isRoot_right_of_isCoprime hcop.symm ha
+  have hpa_val : p.eval a ≠ 0 := by
+    have h := hpa
+    rwa [Polynomial.IsRoot.def] at h
+  have hqmv : (q - p).eval a ≠ 0 := by
+    rw [Polynomial.eval_sub, Polynomial.IsRoot.def.mp ha, zero_sub]
+    exact neg_ne_zero.mpr hpa_val
+  have hDroot : ¬ (p * (q - p)).IsRoot a := by
+    rw [Polynomial.IsRoot.def, Polynomial.eval_mul]
+    exact mul_ne_zero hpa_val hqmv
+  exact rootMultiplicity_eq_zero hDroot
+
+/-- `f = ∞` 纤维（`e` 重极点）处的形式阶为 `e - 1`：零点，不是极点。 -/
+theorem logDerivOrder_of_pole [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) {a : K} (ha : q.IsRoot a) :
+    logDerivOrder p q a = (rootMultiplicity a q : ℤ) - 1 := by
+  unfold logDerivOrder
+  simp only [wronskianNum, logDerivDenom]
+  rw [rootMultiplicity_wronskian_of_pole hp hq hcop ha,
+    rootMultiplicity_denom_of_pole hp hq hcop ha]
+  have he : 0 < rootMultiplicity a q := (rootMultiplicity_pos hq).2 ha
+  simp only [Nat.cast_zero, sub_zero]
+  omega
+
+end FormalDerivative
