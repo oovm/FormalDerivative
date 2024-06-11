@@ -126,6 +126,10 @@ theorem lambda_fIrr : lambdaPoly fIrr = -1 := by
   rw [lambdaPoly, omega_fIrr]
   norm_num
 
+theorem lambda_fRed : lambdaPoly fRed = 1 := by
+  rw [lambdaPoly, omega_fRed]
+  norm_num
+
 theorem lambda_fDouble : lambdaPoly fDouble = 1 := by
   rw [lambdaPoly, omega_fDouble]
   norm_num
@@ -147,5 +151,21 @@ theorem repeated_factor_lambda_blind :
     lambdaPoly fDouble = 1 ∧ lambdaPoly fTriple = -1 ∧
       omegaPoly fDouble = 2 ∧ omegaPoly fTriple = 3 :=
   ⟨lambda_fDouble, lambda_fTriple, omega_fDouble, omega_fTriple⟩
+
+/-- `d = 2` 的 Pellet 公式：不可约的 `T ^ 2 + 2` 取 `λ = (-1) ^ 2 χ(disc)`。 -/
+theorem pellet_fIrr :
+    lambdaPoly fIrr = (-1 : ℤ) ^ 2 * discrChar (Polynomial.discr fIrr) := by
+  rw [discr_fIrr]
+  unfold discrChar
+  rw [if_neg not_isSquare_two]
+  norm_num [lambda_fIrr]
+
+/-- `d = 2` 的 Pellet 公式：可约的 `T ^ 2 + 1` 取 `λ = (-1) ^ 2 χ(disc)`。 -/
+theorem pellet_fRed :
+    lambdaPoly fRed = (-1 : ℤ) ^ 2 * discrChar (Polynomial.discr fRed) := by
+  rw [discr_fRed]
+  unfold discrChar
+  rw [if_pos isSquare_one]
+  norm_num [lambda_fRed]
 
 end FormalDerivativeParity
