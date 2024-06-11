@@ -40,3 +40,8 @@ open FormalDerivativeParity
 #print axioms discriminant_separates
 #print axioms lambda_does_not_determine_factor_count
 #print axioms repeated_factor_lambda_blind
+#print axioms pellet_fIrr
+#print axioms pellet_fRed
+#print axioms sign_eq_neg_one_pow_numCycles
+#print axioms lambda_eq_neg_one_pow_mul_sign
+#print axioms discr_eq_neg_one_pow_mul_resultant
