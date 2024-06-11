@@ -56,6 +56,12 @@ theorem quadPoly_discr (b c : K) :
   rw [Polynomial.discr_of_degree_eq_two (quadPoly_degree b c)]
   simp [quadPoly]
 
+/-- 判别式的二次特征：平方取 `1`，非平方取 `-1`。
+这是 `λ(f) = (-1) ^ d χ(disc f)` 中的 `χ`。 -/
+noncomputable def discrChar (a : K) : ℤ := by
+  classical
+  exact if IsSquare a then 1 else -1
+
 /-- `quadPoly b c` 在 `x` 取零当且仅当 `x ^ 2 + b x + c = 0`。 -/
 theorem quadPoly_isRoot_iff (b c x : K) :
     (quadPoly b c).IsRoot x ↔ x ^ 2 + b * x + c = 0 := by
