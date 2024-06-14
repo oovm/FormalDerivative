@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 import FormalDerivativeParity.Grading.PolynomialOmega
+import FormalDerivativeParity.Problems.PolynomialQuadratic
 
 /-!
 # 一般次数的 Frobenius 符号链
@@ -135,6 +136,69 @@ theorem sign_eq_one_iff_isSquare_discriminant
   exact fixed_vandermonde_iff_isSquare σ hV hfix Δ hΔ
 
 end SquareClass
+
+section RootAction
+
+variable {K L : Type*} [Field K] [Field L] [Algebra K L] [DecidableEq K]
+variable {d : ℕ}
+
+/-- 自同构作用在 Vandermonde 行列式上，等于按它诱导的根置换重排。
+这是“判别式＝Vandermonde 平方”接入 Frobenius 的几何一步。 -/
+theorem sigma_apply_vandermonde (σ : L ≃ₐ[K] L) (r : Fin d → L)
+    (τ : Equiv.Perm (Fin d)) (hστ : ∀ i, σ (r i) = r (τ i)) :
+    σ (vandermonde r) = vandermonde (r ∘ τ) := by
+  unfold vandermonde
+  rw [AlgEquiv.map_det]
+  congr 1
+  ext i j
+  simp [Matrix.vandermonde, Function.comp, hστ]
+
+/-- 自同构在 Vandermonde 行列式上的比例，恰好是它在根上的置换符号。 -/
+theorem sigma_apply_vandermonde_eq_sign (σ : L ≃ₐ[K] L) (r : Fin d → L)
+    (τ : Equiv.Perm (Fin d)) (hστ : ∀ i, σ (r i) = r (τ i)) :
+    σ (vandermonde r) = (τ.sign : L) * vandermonde r := by
+  rw [sigma_apply_vandermonde σ r τ hστ, vandermonde_comp_perm]
+
+/-- 一般次数的判别式–Frobenius 符号识别：若 `Δ` 是 Vandermonde 的平方，
+则根置换为偶当且仅当 `Δ` 在基域中是平方。 -/
+theorem frobenius_sign_iff_isSquare_discriminant
+    (σ : L ≃ₐ[K] L) (r : Fin d → L) (τ : Equiv.Perm (Fin d))
+    (hστ : ∀ i, σ (r i) = r (τ i))
+    (hV : vandermonde r ≠ 0) (h2 : (2 : L) ≠ 0)
+    (hfix : ∀ x : L, σ x = x ↔ ∃ y : K, algebraMap K L y = x)
+    (Δ : K) (hΔ : algebraMap K L Δ = vandermonde r ^ 2) :
+    τ.sign = 1 ↔ IsSquare Δ :=
+  sign_eq_one_iff_isSquare_discriminant σ hV h2 (Int.units_eq_one_or τ.sign)
+    (sigma_apply_vandermonde_eq_sign σ r τ hστ) hfix Δ hΔ
+
+/-- 把一般次数的链合成：若因子数等于 Frobenius 循环数，且 `Δ` 是 Vandermonde 的平方，
+则 `λ(f) = (-1)^d χ(Δ)`。这里显式分离出“因子数＝循环数”这一待证输入。 -/
+theorem lambda_eq_sign_mul_discrChar
+    (σ : L ≃ₐ[K] L) (r : Fin d → L) (τ : Equiv.Perm (Fin d))
+    (hστ : ∀ i, σ (r i) = r (τ i))
+    (f : K[X]) (hΩ : omegaPoly f = numCycles τ)
+    (hV : vandermonde r ≠ 0) (h2 : (2 : L) ≠ 0)
+    (hfix : ∀ x : L, σ x = x ↔ ∃ y : K, algebraMap K L y = x)
+    (Δ : K) (hΔ : algebraMap K L Δ = vandermonde r ^ 2) :
+    lambdaPoly f = (-1 : ℤ) ^ d * discrChar Δ := by
+  have hsign : τ.sign = 1 ↔ IsSquare Δ :=
+    frobenius_sign_iff_isSquare_discriminant σ r τ hστ hV h2 hfix Δ hΔ
+  have hlam : lambdaPoly f = (-1 : ℤ) ^ d * (τ.sign : ℤ) := by
+    rw [lambdaPoly, hΩ]
+    exact lambda_eq_neg_one_pow_mul_sign τ (numCycles τ) rfl
+  rw [hlam]
+  congr 1
+  unfold discrChar
+  by_cases hsq : IsSquare Δ
+  · rw [if_pos hsq, hsign.mpr hsq]
+    norm_num
+  · have hne : τ.sign ≠ 1 := fun h => hsq (hsign.mp h)
+    rcases Int.units_eq_one_or τ.sign with h | h
+    · exact absurd h hne
+    · rw [if_neg hsq, h]
+      norm_num
+
+end RootAction
 
 section DiscrResultant
 
