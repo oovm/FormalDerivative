@@ -168,4 +168,43 @@ theorem pellet_fRed :
   rw [if_pos isSquare_one]
   norm_num [lambda_fRed]
 
+/-- `d = 3` 的可约实例：`T ^ 3 + 2 T = T (T ^ 2 + 2)`，因子数 `Ω = 2`。 -/
+noncomputable def cubicRed : F5[X] := X ^ 3 + C 2 * X
+
+theorem cubicRed_factor : cubicRed = X * fIrr := by
+  unfold cubicRed fIrr quadPoly
+  ring_nf
+  simp
+
+theorem omega_cubicRed : omegaPoly cubicRed = 2 := by
+  rw [cubicRed_factor]
+  rw [omegaPoly_mul (a := X) (b := fIrr) X_ne_zero
+    (quadPoly_monic (K := F5) 0 2).ne_zero]
+  rw [omegaPoly_irreducible irreducible_X, omega_fIrr]
+
+theorem lambda_cubicRed : lambdaPoly cubicRed = 1 := by
+  rw [lambdaPoly, omega_cubicRed]
+  norm_num
+
+theorem cubicRed_degree : cubicRed.degree = 3 := by
+  unfold cubicRed
+  compute_degree!
+
+theorem discr_cubicRed : Polynomial.discr cubicRed = 3 := by
+  rw [Polynomial.discr_of_degree_eq_three cubicRed_degree]
+  simp [cubicRed]
+  decide
+
+theorem not_isSquare_three : ¬ IsSquare (3 : F5) := by
+  decide
+
+/-- `d = 3` 的 Pellet 公式：可约的 `T ^ 3 + 2 T` 取 `λ = (-1) ^ 3 χ(disc)`，
+判别式 `3` 非平方，故右边为 `+1`，与 `Ω = 2` 一致。 -/
+theorem pellet_cubicRed :
+    lambdaPoly cubicRed = (-1 : ℤ) ^ 3 * discrChar (Polynomial.discr cubicRed) := by
+  rw [discr_cubicRed]
+  unfold discrChar
+  rw [if_neg not_isSquare_three]
+  norm_num [lambda_cubicRed]
+
 end FormalDerivativeParity
