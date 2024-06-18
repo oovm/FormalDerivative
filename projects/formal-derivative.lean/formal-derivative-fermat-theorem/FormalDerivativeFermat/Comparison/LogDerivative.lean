@@ -1,5 +1,8 @@
 import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.Algebra.Polynomial.Splits
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Multiplicity
 import Mathlib.Tactic.LinearCombination
 
@@ -16,6 +19,7 @@ import Mathlib.Tactic.LinearCombination
 namespace FormalDerivative
 
 open Polynomial
+open scoped BigOperators
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
@@ -323,5 +327,121 @@ theorem logDerivOrder_of_pole [CharZero K] {p q : K[X]}
   have he : 0 < rootMultiplicity a q := (rootMultiplicity_pos hq).2 ha
   simp only [Nat.cast_zero, sub_zero]
   omega
+
+/-! ## 有限纤维重数求和
+
+在代数闭常数域上，分母 `q` 分裂，故 `∑_a mult_a q = deg q`。
+这是把三个局部阶合并为 `H - |S|` 的第一步。
+-/
+
+/-- 代数闭域上分裂多项式：`∑_{a ∈ roots} mult_a p = natDegree p`。 -/
+theorem sum_rootMultiplicity_eq_natDegree [IsAlgClosed K] {p : K[X]} :
+    p.roots.toFinset.sum (fun a => rootMultiplicity a p) = p.natDegree := by
+  rw [(IsAlgClosed.splits p).natDegree_eq_card_roots]
+  have h : p.roots.toFinset.sum (fun a => rootMultiplicity a p) =
+      p.roots.toFinset.sum (fun a => p.roots.count a) := by
+    refine Finset.sum_congr rfl (fun a _ => ?_)
+    exact (Polynomial.count_roots p).symm
+  rw [h]
+  exact Multiset.toFinset_sum_count_eq p.roots
+
+/-- 互素的 `p, q` 根集不交。 -/
+theorem roots_disjoint_of_isCoprime {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) :
+    Disjoint p.roots.toFinset q.roots.toFinset := by
+  rw [Finset.disjoint_left]
+  intro a ha hb
+  rw [Multiset.mem_toFinset, Polynomial.mem_roots hp] at ha
+  rw [Multiset.mem_toFinset, Polynomial.mem_roots hq] at hb
+  exact not_isRoot_right_of_isCoprime hcop ha hb
+
+/-- `p` 与 `q - p` 的根集不交（`p, q` 互素）。 -/
+theorem roots_disjoint_sub_left {p q : K[X]}
+    (hp : p ≠ 0) (hqp : q - p ≠ 0) (hcop : IsCoprime p q) :
+    Disjoint p.roots.toFinset (q - p).roots.toFinset := by
+  rw [Finset.disjoint_left]
+  intro a ha hb
+  rw [Multiset.mem_toFinset, Polynomial.mem_roots hp] at ha
+  rw [Multiset.mem_toFinset, Polynomial.mem_roots hqp] at hb
+  refine not_isRoot_right_of_isCoprime hcop ha ?_
+  rw [Polynomial.IsRoot.def]
+  rw [Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.IsRoot.def.mp ha,
+    sub_zero] at hb
+  exact hb
+
+/-- `q` 与 `q - p` 的根集不交（`p, q` 互素）。 -/
+theorem roots_disjoint_sub_right {p q : K[X]}
+    (hq : q ≠ 0) (hqp : q - p ≠ 0) (hcop : IsCoprime p q) :
+    Disjoint q.roots.toFinset (q - p).roots.toFinset := by
+  rw [Finset.disjoint_left]
+  intro a ha hb
+  rw [Multiset.mem_toFinset, Polynomial.mem_roots hq] at ha
+  rw [Multiset.mem_toFinset, Polynomial.mem_roots hqp] at hb
+  refine not_isRoot_right_of_isCoprime hcop ?_ ha
+  rw [Polynomial.IsRoot.def]
+  rw [Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.IsRoot.def.mp ha,
+    zero_sub, neg_eq_zero] at hb
+  exact hb
+
+/-- 三个有限纤维（`f = 0`、`f = 1`、`f = ∞` 的有限部分）的并。 -/
+noncomputable def finiteFiberSet (p q : K[X]) : Finset K :=
+  p.roots.toFinset ∪ q.roots.toFinset ∪ (q - p).roots.toFinset
+
+/-- `f = 0` 纤维上的阶和：每点 `-1`。 -/
+theorem sum_order_roots_p [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) :
+    p.roots.toFinset.sum (fun a => logDerivOrder p q a) =
+      -((p.roots.toFinset.card : ℤ)) := by
+  have key : ∀ a ∈ p.roots.toFinset, logDerivOrder p q a = (-1 : ℤ) := by
+    intro a ha
+    exact logDerivOrder_of_root_left hp hq hcop
+      ((Polynomial.mem_roots hp).mp (Multiset.mem_toFinset.mp ha))
+  rw [Finset.sum_congr rfl key, Finset.sum_const]
+  simp
+
+/-- `f = 1` 纤维上的阶和：每点 `-1`。 -/
+theorem sum_order_roots_sub [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hcop : IsCoprime p q) (hqp : q - p ≠ 0) :
+    (q - p).roots.toFinset.sum (fun a => logDerivOrder p q a) =
+      -(((q - p).roots.toFinset.card : ℤ)) := by
+  have key : ∀ a ∈ (q - p).roots.toFinset, logDerivOrder p q a = (-1 : ℤ) := by
+    intro a ha
+    exact logDerivOrder_of_one hp hcop hqp
+      ((Polynomial.mem_roots hqp).mp (Multiset.mem_toFinset.mp ha))
+  rw [Finset.sum_congr rfl key, Finset.sum_const]
+  simp
+
+/-- `f = ∞` 纤维（有限极点）上的阶和：`deg q - 极点数`。 -/
+theorem sum_order_roots_q [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) :
+    q.roots.toFinset.sum (fun a => logDerivOrder p q a) =
+      (q.natDegree : ℤ) - ((q.roots.toFinset.card : ℤ)) := by
+  have key : ∀ a ∈ q.roots.toFinset, logDerivOrder p q a =
+      ((rootMultiplicity a q : ℤ) - 1) := by
+    intro a ha
+    exact logDerivOrder_of_pole hp hq hcop
+      ((Polynomial.mem_roots hq).mp (Multiset.mem_toFinset.mp ha))
+  rw [Finset.sum_congr rfl key, Finset.sum_sub_distrib, ← Nat.cast_sum,
+    sum_rootMultiplicity_eq_natDegree, Finset.sum_const, nsmul_one]
+
+/-- 三个有限纤维的阶和合并：`∑ ord = deg q - |S|`（`S` 为有限纤维点集）。 -/
+theorem sum_logDerivOrder_finite [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) (hqp : q - p ≠ 0) :
+    (finiteFiberSet p q).sum (fun a => logDerivOrder p q a) =
+      (q.natDegree : ℤ) - ((finiteFiberSet p q).card : ℤ) := by
+  have hd1 : Disjoint p.roots.toFinset q.roots.toFinset := roots_disjoint_of_isCoprime hp hq hcop
+  have hd2 : Disjoint p.roots.toFinset (q - p).roots.toFinset :=
+    roots_disjoint_sub_left hp hqp hcop
+  have hd3 : Disjoint q.roots.toFinset (q - p).roots.toFinset :=
+    roots_disjoint_sub_right hq hqp hcop
+  have hd12 : Disjoint (p.roots.toFinset ∪ q.roots.toFinset) (q - p).roots.toFinset :=
+    Finset.disjoint_union_left.mpr ⟨hd2, hd3⟩
+  unfold finiteFiberSet
+  rw [Finset.sum_union hd12, Finset.sum_union hd1,
+    sum_order_roots_p hp hq hcop, sum_order_roots_q hp hq hcop,
+    sum_order_roots_sub hp hcop hqp,
+    Finset.card_union_of_disjoint hd12, Finset.card_union_of_disjoint hd1]
+  push_cast
+  ring
 
 end FormalDerivative
