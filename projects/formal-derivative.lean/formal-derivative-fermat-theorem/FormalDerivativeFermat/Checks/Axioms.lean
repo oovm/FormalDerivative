@@ -107,3 +107,8 @@ open FormalDerivative
 #print axioms rootMultiplicity_wronskian_of_pole
 #print axioms rootMultiplicity_denom_of_pole
 #print axioms logDerivOrder_of_pole
+#print axioms sum_rootMultiplicity_eq_natDegree
+#print axioms sum_order_roots_p
+#print axioms sum_order_roots_sub
+#print axioms sum_order_roots_q
+#print axioms sum_logDerivOrder_finite
