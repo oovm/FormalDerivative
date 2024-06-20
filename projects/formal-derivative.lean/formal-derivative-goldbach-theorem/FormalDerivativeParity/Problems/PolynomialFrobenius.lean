@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Ring.Commute
+import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
@@ -24,6 +25,7 @@ import FormalDerivativeParity.Problems.PolynomialQuadratic
 namespace FormalDerivativeParity
 
 open Polynomial
+open scoped BigOperators
 
 /-- 置换的循环数，包含不动点。 -/
 noncomputable def numCycles {d : ℕ} (σ : Equiv.Perm (Fin d)) : ℕ :=
@@ -199,6 +201,78 @@ theorem lambda_eq_sign_mul_discrChar
       norm_num
 
 end RootAction
+
+section DerivativeProduct
+
+variable {K : Type*} [Field K] [DecidableEq K]
+
+/-- 因子数等于乘积的因子个数：`∏ (X - C (r i))` 的 `Ω` 就是因子个数。
+这与根是否互异无关，因为 `Ω` 按重数计数。 -/
+theorem omegaPoly_prod_X_sub_C_finset {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (r : ι → K) :
+    omegaPoly (∏ i ∈ s, (X - C (r i))) = s.card := by
+  classical
+  induction s using Finset.induction with
+  | empty => simp
+  | insert a s ha ih =>
+      have h1 : (X - C (r a)) ≠ 0 := (linearPoly_monic (r a)).ne_zero
+      have h2 : (∏ i ∈ s, (X - C (r i))) ≠ 0 := by
+        rw [Finset.prod_ne_zero_iff]
+        intro i _
+        exact (linearPoly_monic (r i)).ne_zero
+      rw [Finset.prod_insert ha,
+        omegaPoly_mul (a := X - C (r a)) (b := ∏ i ∈ s, (X - C (r i))) h1 h2, ih]
+      rw [show (X - C (r a)) = linearPoly (r a) from rfl,
+        omegaPoly_irreducible (linearPoly_irreducible (r a))]
+      rw [Finset.card_insert_of_notMem ha]
+      omega
+
+/-- 全集的乘积版本。 -/
+theorem omegaPoly_prod_X_sub_C {ι : Type*} [Fintype ι] [DecidableEq ι] (r : ι → K) :
+    omegaPoly (∏ i, (X - C (r i))) = Fintype.card ι := by
+  classical
+  simpa using omegaPoly_prod_X_sub_C_finset (Finset.univ) r
+
+/-- 每个根处，首一乘积的导数等于其余根差之积。 -/
+theorem eval_derivative_prod_X_sub_C {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (r : ι → K) (j : ι) :
+    (derivative (∏ i, (X - C (r i)))).eval (r j)
+      = ∏ i ∈ Finset.univ.erase j, (r j - r i) := by
+  classical
+  rw [derivative_prod_finset, eval_finsetSum]
+  simp only [derivative_X_sub_C, mul_one, eval_prod, eval_sub, eval_X, eval_C]
+  refine Finset.sum_eq_single j ?_ ?_
+  · intro b _ hb
+    refine Finset.prod_eq_zero (f := fun x => r j - r x) (i := j) ?_ ?_
+    · simp [Ne.symm hb]
+    · simp
+  · intro hj
+    simp at hj
+
+/-- 恒等置换的循环数等于点数。 -/
+theorem numCycles_one (d : ℕ) : numCycles (1 : Equiv.Perm (Fin d)) = d := by
+  unfold numCycles
+  simp
+
+/-- 分裂情形下的“因子数＝循环数”：若所有根都已落在基域内，则 `σ` 固定每个根，
+诱导置换是恒等，因而 `Ω` 等于循环数。这给出缺口一在一个可证族上的精确闭合。 -/
+theorem omegaPoly_eq_numCycles_of_split
+    {K L : Type*} [Field K] [Field L] [Algebra K L] [DecidableEq K]
+    {d : ℕ} (σ : L ≃ₐ[K] L) (r : Fin d → L) (τ : Equiv.Perm (Fin d))
+    (s : Fin d → K) (hs : ∀ i, algebraMap K L (s i) = r i)
+    (hστ : ∀ i, σ (r i) = r (τ i)) (hinj : Function.Injective r) :
+    omegaPoly (∏ i, (X - C (s i))) = numCycles τ := by
+  rw [omegaPoly_prod_X_sub_C, Fintype.card_fin]
+  have hτ : τ = 1 := by
+    refine Equiv.ext (fun i => ?_)
+    show τ i = i
+    have h : r (τ i) = r i := by
+      rw [← hστ i, ← hs i]
+      exact σ.commutes (s i)
+    exact hinj h
+  rw [hτ, numCycles_one]
+
+end DerivativeProduct
 
 section DiscrResultant
 
