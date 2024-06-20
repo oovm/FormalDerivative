@@ -296,6 +296,24 @@ theorem discr_eq_neg_one_pow_mul_resultant {f : K[X]} (hmonic : f.Monic)
       one_pow]
   rw [h, ← mul_assoc, hs, one_mul]
 
+/-- 首一多项式分裂时，`f` 与 `f′` 的结式等于 `f′(α)` 在根上的乘积。 -/
+theorem resultant_deriv_eq_prod_roots {f : K[X]} (hmonic : f.Monic) (hsplit : f.Splits) :
+    Polynomial.resultant f f.derivative f.natDegree (f.natDegree - 1) =
+      (f.roots.map f.derivative.eval).prod := by
+  have h := Polynomial.resultant_eq_prod_eval f f.derivative (f.natDegree - 1)
+    (Polynomial.natDegree_derivative_le f) hsplit
+  rwa [hmonic.leadingCoeff, one_pow, one_mul] at h
+
+/-- 首一分裂多项式的判别式等于 `(-1) ^ (d (d - 1) / 2)` 乘根处导数之积。
+剩下的几何识别就是把该乘积写成 Vandermonde 的平方。 -/
+theorem discr_eq_sign_mul_prod_derivative_roots {f : K[X]} (hmonic : f.Monic)
+    (hdeg : 0 < f.degree) (hsplit : f.Splits) :
+    Polynomial.discr f =
+      (-1 : K) ^ (f.natDegree * (f.natDegree - 1) / 2) *
+        (f.roots.map f.derivative.eval).prod := by
+  rw [discr_eq_neg_one_pow_mul_resultant hmonic hdeg,
+    resultant_deriv_eq_prod_roots hmonic hsplit]
+
 end DiscrResultant
 
 end FormalDerivativeParity
