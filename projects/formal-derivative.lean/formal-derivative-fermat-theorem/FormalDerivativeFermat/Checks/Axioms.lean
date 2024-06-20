@@ -112,3 +112,5 @@ open FormalDerivative
 #print axioms sum_order_roots_sub
 #print axioms sum_order_roots_q
 #print axioms sum_logDerivOrder_finite
+#print axioms sum_rootMultiplicity_of_subset
+#print axioms sum_logDerivOrder_allFiber
