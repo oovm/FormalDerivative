@@ -53,3 +53,5 @@ open FormalDerivativeParity
 #print axioms numCycles_one
 #print axioms omegaPoly_eq_numCycles_of_split
 #print axioms discr_eq_neg_one_pow_mul_resultant
+#print axioms resultant_deriv_eq_prod_roots
+#print axioms discr_eq_sign_mul_prod_derivative_roots
