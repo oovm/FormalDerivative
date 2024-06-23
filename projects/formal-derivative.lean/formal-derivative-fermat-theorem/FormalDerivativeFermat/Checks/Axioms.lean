@@ -114,3 +114,7 @@ open FormalDerivative
 #print axioms sum_logDerivOrder_finite
 #print axioms sum_rootMultiplicity_of_subset
 #print axioms sum_logDerivOrder_allFiber
+#print axioms wronskianNum_natDegree_sub_denom_le_neg_one
+#print axioms logDerivOrder_eq_zero_of_not_mem_allFiber
+#print axioms logDerivOrder_nonneg_of_mem_allFiber
+#print axioms fiber_card_ge_natDegree_add_one

@@ -5,6 +5,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Multiplicity
 import Mathlib.Tactic.LinearCombination
+import FormalDerivative.Algebra.WronskianChain
 
 /-!
 # 根重数比较引理
@@ -482,5 +483,127 @@ theorem sum_logDerivOrder_allFiber [IsAlgClosed K] {p q : K[X]} :
   congr 1
   · rw [← Nat.cast_sum, eN]
   · rw [← Nat.cast_sum, eD]
+
+/-! ## `deg N - deg D <= -1`
+
+关键恒等式 `N(p,q) = N(p,q-p)`（Wronskian 只看 `q` 常数项方向的差），
+使 `deg N` 的上界与 `deg D = deg p + deg(q-p)` 精确抵消。
+-/
+
+/-- `wronskianNum` 是 mathlib Wronskian 的相反数。 -/
+theorem wronskianNum_eq_neg_wronskian (p q : K[X]) :
+    wronskianNum p q = - Polynomial.wronskian p q := by
+  unfold wronskianNum Polynomial.wronskian
+  ring
+
+/-- `wronskianNum` 的次数严格小于两多项式次数之和。 -/
+theorem wronskianNum_natDegree_lt {p q : K[X]} (hw : wronskianNum p q ≠ 0) :
+    (wronskianNum p q).natDegree < p.natDegree + q.natDegree := by
+  have hw' : Polynomial.wronskian p q ≠ 0 := by
+    rw [wronskianNum_eq_neg_wronskian] at hw
+    exact neg_ne_zero.mp hw
+  rw [wronskianNum_eq_neg_wronskian, Polynomial.natDegree_neg]
+  exact polynomial_natDegree_wronskian_lt_add hw'
+
+/-- `deg N + 1 <= deg D`：把 `q` 换成 `q - p` 后 Wronskian 次数与分母次数对齐。 -/
+theorem wronskianNum_natDegree_add_one_le_denom {p q : K[X]}
+    (hp : p ≠ 0) (hqp : q - p ≠ 0) (hN : wronskianNum p q ≠ 0) :
+    (wronskianNum p q).natDegree + 1 ≤ (logDerivDenom p q).natDegree := by
+  have heq : wronskianNum p q = wronskianNum p (q - p) := by
+    unfold wronskianNum
+    rw [Polynomial.derivative_sub]
+    ring
+  have hN' : wronskianNum p (q - p) ≠ 0 := by rw [← heq]; exact hN
+  have hW : (wronskianNum p q).natDegree < p.natDegree + (q - p).natDegree := by
+    rw [heq]; exact wronskianNum_natDegree_lt hN'
+  rw [logDerivDenom, Polynomial.natDegree_mul hp hqp]
+  omega
+
+/-- 整数形式：`deg N - deg D <= -1`。 -/
+theorem wronskianNum_natDegree_sub_denom_le_neg_one {p q : K[X]}
+    (hp : p ≠ 0) (hqp : q - p ≠ 0) (hN : wronskianNum p q ≠ 0) :
+    ((wronskianNum p q).natDegree : ℤ) - ((logDerivDenom p q).natDegree : ℤ) ≤ -1 := by
+  have h := wronskianNum_natDegree_add_one_le_denom hp hqp hN
+  omega
+
+/-! ## 点态非负/归零与最终下界 -/
+
+/-- 若 `a` 不属于全根集，则 `η` 在 `a` 的阶为 `0`（分子分母都非零）。 -/
+theorem logDerivOrder_eq_zero_of_not_mem_allFiber {p q : K[X]}
+    (hp : p ≠ 0) (hqp : q - p ≠ 0) (hN : wronskianNum p q ≠ 0)
+    {a : K} (ha : a ∉ allFiberSet p q) : logDerivOrder p q a = 0 := by
+  have hD : logDerivDenom p q ≠ 0 := mul_ne_zero hp hqp
+  have hNa : ¬ (wronskianNum p q).IsRoot a := fun hr => ha (by
+    rw [allFiberSet]
+    exact Finset.mem_union.mpr
+      (Or.inl ((Multiset.mem_toFinset).mpr ((Polynomial.mem_roots hN).mpr hr))))
+  have hDa : ¬ (logDerivDenom p q).IsRoot a := fun hr => ha (by
+    rw [allFiberSet]
+    exact Finset.mem_union.mpr
+      (Or.inr ((Multiset.mem_toFinset).mpr ((Polynomial.mem_roots hD).mpr hr))))
+  unfold logDerivOrder
+  rw [rootMultiplicity_eq_zero hNa, rootMultiplicity_eq_zero hDa]
+  simp
+
+/-- 若 `a` 在全根集但不在 `S_fin`，则它不在 `D` 的根上，故阶非负。 -/
+theorem logDerivOrder_nonneg_of_mem_allFiber [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hqp : q - p ≠ 0)
+    {a : K} (ha : a ∈ allFiberSet p q) (haS : a ∉ finiteFiberSet p q) :
+    0 ≤ logDerivOrder p q a := by
+  have hsubP : p.roots.toFinset ⊆ finiteFiberSet p q := by
+    rw [finiteFiberSet]
+    exact Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left
+  have hsubQ : (q - p).roots.toFinset ⊆ finiteFiberSet p q := by
+    rw [finiteFiberSet]
+    exact Finset.subset_union_right
+  have hpa : ¬ p.IsRoot a := fun hr =>
+    haS (hsubP ((Multiset.mem_toFinset).mpr ((Polynomial.mem_roots hp).mpr hr)))
+  have hqpa : ¬ (q - p).IsRoot a := fun hr =>
+    haS (hsubQ ((Multiset.mem_toFinset).mpr ((Polynomial.mem_roots hqp).mpr hr)))
+  have hDa : ¬ (logDerivDenom p q).IsRoot a := by
+    rw [logDerivDenom, Polynomial.IsRoot.def, Polynomial.eval_mul]
+    rw [Polynomial.IsRoot.def] at hpa hqpa
+    exact mul_ne_zero hpa hqpa
+  unfold logDerivOrder
+  rw [rootMultiplicity_eq_zero hDa, Nat.cast_zero, sub_zero]
+  exact_mod_cast Nat.zero_le _
+
+/-- 有限纤维点数下界：`deg q + 1 ≤ |S_fin|`（`W ≠ 0` 时）。 -/
+theorem fiber_card_ge_natDegree_add_one [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) (hqp : q - p ≠ 0)
+    (hN : wronskianNum p q ≠ 0) :
+    q.natDegree + 1 ≤ (finiteFiberSet p q).card := by
+  have hfin := sum_logDerivOrder_finite (p := p) (q := q) hp hq hcop hqp
+  have hall := sum_logDerivOrder_allFiber (p := p) (q := q)
+  have hdeg := wronskianNum_natDegree_sub_denom_le_neg_one hp hqp hN
+  set U := finiteFiberSet p q ∪ allFiberSet p q with hU
+  have hsubS : finiteFiberSet p q ⊆ U := Finset.subset_union_left
+  have hsubA : allFiberSet p q ⊆ U := Finset.subset_union_right
+  have hB' : 0 ≤ (U \ finiteFiberSet p q).sum (fun a => logDerivOrder p q a) := by
+    apply Finset.sum_nonneg
+    intro a ha
+    rw [Finset.mem_sdiff, hU, Finset.mem_union] at ha
+    rcases ha.1 with hS | hA
+    · exact absurd hS ha.2
+    · exact logDerivOrder_nonneg_of_mem_allFiber hp hqp hA ha.2
+  have hA' : (U \ allFiberSet p q).sum (fun a => logDerivOrder p q a) = 0 := by
+    apply Finset.sum_eq_zero
+    intro a ha
+    rw [Finset.mem_sdiff, hU, Finset.mem_union] at ha
+    exact logDerivOrder_eq_zero_of_not_mem_allFiber hp hqp hN ha.2
+  have key1 := Finset.sum_sdiff hsubS (f := fun a => logDerivOrder p q a)
+  have key2 := Finset.sum_sdiff hsubA (f := fun a => logDerivOrder p q a)
+  have hleU : (finiteFiberSet p q).sum (fun a => logDerivOrder p q a) ≤
+      U.sum (fun a => logDerivOrder p q a) := by
+    rw [← key1]
+    exact le_add_of_nonneg_left hB'
+  have hUeq : U.sum (fun a => logDerivOrder p q a) =
+      (allFiberSet p q).sum (fun a => logDerivOrder p q a) := by
+    rw [← key2, hA', zero_add]
+  have hcmp := hleU.trans (le_of_eq hUeq)
+  rw [hfin, hall] at hcmp
+  have hbound : (q.natDegree : ℤ) - ((finiteFiberSet p q).card : ℤ) ≤ -1 :=
+    le_trans hcmp hdeg
+  omega
 
 end FormalDerivative
