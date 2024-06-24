@@ -55,3 +55,8 @@ open FormalDerivativeParity
 #print axioms discr_eq_neg_one_pow_mul_resultant
 #print axioms resultant_deriv_eq_prod_roots
 #print axioms discr_eq_sign_mul_prod_derivative_roots
+#print axioms sum_card_Ioi_fin
+#print axioms prod_erase_eq_sign_mul_vandermonde_sq
+#print axioms prod_eval_derivative_eq_sign_mul_vandermonde_sq
+#print axioms discr_prod_X_sub_C_eq_vandermonde_sq
+#print axioms pellet_split
