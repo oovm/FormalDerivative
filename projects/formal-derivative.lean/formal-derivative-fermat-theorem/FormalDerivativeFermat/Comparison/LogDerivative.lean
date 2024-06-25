@@ -606,4 +606,67 @@ theorem fiber_card_ge_natDegree_add_one [IsAlgClosed K] [CharZero K] {p q : K[X]
     le_trans hcmp hdeg
   omega
 
+/-! ## 无穷远点与 `max` 下界
+
+`f` 与 `1/f` 两个方向各给一个下界 `deg + 1`，取 `max` 即得
+`max(deg p, deg q) + 1 ≤ |S_fin|`；再把「`∞` 是极点」的指示量补上。
+-/
+
+/-- 取负不改变根集。 -/
+theorem roots_toFinset_neg (r : K[X]) :
+    (-r).roots.toFinset = r.roots.toFinset := by
+  apply Finset.ext
+  intro a
+  simp only [Multiset.mem_toFinset, Polynomial.mem_roots']
+  constructor
+  · rintro ⟨h, hr⟩
+    refine ⟨neg_ne_zero.mp h, ?_⟩
+    rw [Polynomial.IsRoot.def, Polynomial.eval_neg, neg_eq_zero] at hr
+    exact hr
+  · rintro ⟨h, hr⟩
+    refine ⟨neg_ne_zero.mpr h, ?_⟩
+    rw [Polynomial.IsRoot.def, Polynomial.eval_neg, Polynomial.IsRoot.def.mp hr, neg_zero]
+
+/-- `f` 与 `1/f` 的有限纤维点集相同。 -/
+theorem finiteFiberSet_comm (p q : K[X]) : finiteFiberSet p q = finiteFiberSet q p := by
+  have hneg : p - q = -(q - p) := by ring
+  unfold finiteFiberSet
+  rw [hneg, roots_toFinset_neg]
+  ac_rfl
+
+/-- `max(deg p, deg q) + 1 ≤ |S_fin|`。 -/
+theorem fiber_card_ge_max_add_one [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q)
+    (hqp : q - p ≠ 0) (hN : wronskianNum p q ≠ 0) (hN' : wronskianNum q p ≠ 0) :
+    max p.natDegree q.natDegree + 1 ≤ (finiteFiberSet p q).card := by
+  have hpq : p - q ≠ 0 := by
+    rw [show p - q = -(q - p) by ring]
+    exact neg_ne_zero.mpr hqp
+  by_cases hle : q.natDegree ≤ p.natDegree
+  · have hmax : max p.natDegree q.natDegree = p.natDegree :=
+      le_antisymm (Nat.max_le.mpr ⟨le_rfl, hle⟩) (le_max_left _ _)
+    have h := fiber_card_ge_natDegree_add_one (p := q) (q := p) hq hp hcop.symm hpq hN'
+    rw [← finiteFiberSet_comm] at h
+    rwa [hmax]
+  · push Not at hle
+    have hmax : max p.natDegree q.natDegree = q.natDegree :=
+      le_antisymm (Nat.max_le.mpr ⟨le_of_lt hle, le_rfl⟩) (le_max_right _ _)
+    have h := fiber_card_ge_natDegree_add_one hp hq hcop hqp hN
+    rwa [hmax]
+
+/-- 含无穷远点的纤维点数：`∞` 是极点（`deg p > deg q`）时多一个点。 -/
+noncomputable def fiberCardWithInfinity (p q : K[X]) : ℕ :=
+  (finiteFiberSet p q).card + if p.natDegree > q.natDegree then 1 else 0
+
+/-- 含无穷远点的下界：`max(deg p, deg q) + 1 + [∞ 是极点] ≤ |S|`。 -/
+theorem fiber_card_with_infinity_ge [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q)
+    (hqp : q - p ≠ 0) (hN : wronskianNum p q ≠ 0) (hN' : wronskianNum q p ≠ 0) :
+    max p.natDegree q.natDegree + 1 + (if p.natDegree > q.natDegree then 1 else 0) ≤
+      fiberCardWithInfinity p q := by
+  unfold fiberCardWithInfinity
+  have h := fiber_card_ge_max_add_one hp hq hcop hqp hN hN'
+  by_cases hc : p.natDegree > q.natDegree <;>
+    simp only [hc, if_true, if_false] <;> omega
+
 end FormalDerivative
