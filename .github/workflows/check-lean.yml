@@ -15,10 +15,64 @@ jobs:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
     steps:
       - uses: actions/checkout@v6
+      # Install Elan ourselves instead of relying on leanprover/lean-action.
+      # lean-action's bundled installer downloads the Elan release asset with a
+      # single `curl` and no retry; GitHub's release CDN intermittently returns
+      # non-standard status codes (e.g. HTTP 618) and fails the Windows runner
+      # before Lean is even compiled. We retry the asset download explicitly and
+      # keep the rest of the pipeline identical across platforms.
+      - name: Install Elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -s)" in
+            MINGW*|MSYS*|CYGWIN*)
+              asset="elan-x86_64-pc-windows-msvc.zip"; ext="zip" ;;
+            Darwin)
+              if [ "$(uname -m)" = "arm64" ]; then
+                asset="elan-aarch64-apple-darwin.tar.gz"
+              else
+                asset="elan-x86_64-apple-darwin.tar.gz"
+              fi
+              ext="tar.gz" ;;
+            *)
+              asset="elan-x86_64-unknown-linux-gnu.tar.gz"; ext="tar.gz" ;;
+          esac
+          url="https://github.com/leanprover/elan/releases/latest/download/${asset}"
+          ok=0
+          for i in $(seq 1 10); do
+            if curl -sSfL --retry 5 --retry-delay 5 --retry-all-errors \
+                "$url" -o "/tmp/elan.${ext}"; then
+              ok=1
+              break
+            fi
+            echo "elan download attempt ${i} failed, retrying"
+            sleep $((i * 5))
+          done
+          if [ "${ok}" != "1" ]; then
+            echo "failed to download the Elan release asset" >&2
+            exit 1
+          fi
+          mkdir -p /tmp/elan
+          if [ "${ext}" = "zip" ]; then
+            powershell.exe -NoProfile -Command \
+              "Expand-Archive -Force -Path '$(cygpath -w /tmp/elan.zip)' -DestinationPath '$(cygpath -w /tmp/elan)'"
+            /tmp/elan/elan-init.exe -y --default-toolchain none --no-modify-path || true
+            echo "$(cygpath -w "$HOME/.elan/bin")" >> "$GITHUB_PATH"
+          else
+            tar -xzf "/tmp/elan.${ext}" -C /tmp/elan
+            /tmp/elan/elan-init -y --default-toolchain none --no-modify-path || true
+            echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          fi
+          "$HOME/.elan/bin/elan" --version
+      - name: Fetch Mathlib cache
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative
+        run: lake exe cache get
       - name: Build core
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: projects/formal-derivative.lean/formal-derivative
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative
+        run: lake build
       # Reuse the Mathlib checkout built by the core step. Re-running
       # `lake exe cache get` for every package fails on the Windows runner.
       - name: Link downstream dependencies on Windows
