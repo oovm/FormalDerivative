@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 
 import FormalDerivativeParity.Grading.Profile
+import FormalDerivativeParity.Sieve.Indistinguishable
 
 /-!
 # 素数与半素数切片的有限传递
@@ -96,5 +97,58 @@ theorem total_bound_alone_insufficient :
       (Sample.pairSingleton 2 9).chenMass = 1 ∧
       (Sample.pairSingleton 2 9).signedDiff = -1 :=
   ⟨primeCountMass_two_nine, chenMass_two_nine, signedDiff_two_nine⟩
+
+/-- `Ω 49 = 2`，用于把 `(47, 49)` 定位到 `(1, 2)` 切片。 -/
+theorem omega_fortyNine : omega 49 = 2 := by
+  have hpow : (49 : ℕ) = 7 ^ 2 := by norm_num
+  rw [hpow]
+  exact omega_prime_pow (by decide : Nat.Prime 7) (by norm_num)
+
+theorem primeCountMass_fortySeven_fortyNine :
+    (Sample.pairSingleton 47 49).primeCountMass = 0 := by
+  unfold Sample.primeCountMass
+  rw [Sample.profile_pairSingleton]
+  simp [omega_prime (by decide : Nat.Prime 47), omega_fortyNine]
+
+theorem almostPrimeMass_fortySeven_fortyNine :
+    (Sample.pairSingleton 47 49).almostPrimeMass = 1 := by
+  unfold Sample.almostPrimeMass
+  rw [Sample.profile_pairSingleton]
+  simp [omega_prime (by decide : Nat.Prime 47), omega_fortyNine]
+
+theorem primeCountMass_fiftyNine_sixtyOne :
+    (Sample.pairSingleton 59 61).primeCountMass = 1 := by
+  unfold Sample.primeCountMass
+  rw [Sample.profile_pairSingleton]
+  simp [omega_prime (by decide : Nat.Prime 59), omega_prime (by decide : Nat.Prime 61)]
+
+theorem almostPrimeMass_fiftyNine_sixtyOne :
+    (Sample.pairSingleton 59 61).almostPrimeMass = 0 := by
+  unfold Sample.almostPrimeMass
+  rw [Sample.profile_pairSingleton]
+  simp [omega_prime (by decide : Nat.Prime 59), omega_prime (by decide : Nat.Prime 61)]
+
+theorem signedDiff_fortySeven_fortyNine :
+    (Sample.pairSingleton 47 49).signedDiff = -1 := by
+  unfold Sample.signedDiff
+  rw [primeCountMass_fortySeven_fortyNine, almostPrimeMass_fortySeven_fortyNine]
+  norm_num
+
+theorem signedDiff_fiftyNine_sixtyOne :
+    (Sample.pairSingleton 59 61).signedDiff = 1 := by
+  unfold Sample.signedDiff
+  rw [primeCountMass_fiftyNine_sixtyOne, almostPrimeMass_fiftyNine_sixtyOne]
+  norm_num
+
+/-- **带符号差的观测反例**：只看 `2`、`3`、`5` 是否整除时，`(47, 49)` 与
+`(59, 61)` 不可区分，但它们的 `A - B` 分别取 `-1` 与 `+1`。
+因此任何只依赖这组局部整除标志、且不预先知道素数对个数的估计，都无法给出
+`A - B` 的符号下界；要推动独立差值估计，必须引入这组观测之外的额外观测。 -/
+theorem signed_collision_undetermined :
+    Indistinguishable {2, 3, 5} (47, 49) (59, 61) ∧
+      (Sample.pairSingleton 47 49).signedDiff = -1 ∧
+      (Sample.pairSingleton 59 61).signedDiff = 1 :=
+  ⟨indistinguishable_fortySeven_fortyNine, signedDiff_fortySeven_fortyNine,
+    signedDiff_fiftyNine_sixtyOne⟩
 
 end FormalDerivativeParity
