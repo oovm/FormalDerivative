@@ -61,3 +61,8 @@ open FormalDerivativeParity
 #print axioms discr_prod_X_sub_C_eq_vandermonde_sq
 #print axioms pellet_split
 #print axioms signed_collision_undetermined
+#print axioms omegaOn_primeFactors
+#print axioms omegaOn_mul
+#print axioms omegaOn_union
+#print axioms omega_le_two_of_lt_cube
+#print axioms semiprime_small_factor_unique
