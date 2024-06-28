@@ -9,3 +9,4 @@ import FormalDerivativeRiemann.OmegaWeight
 import FormalDerivativeRiemann.LocalJets
 import FormalDerivativeRiemann.ThetaComparison
 import FormalDerivativeRiemann.SizeBudget
+import FormalDerivativeRiemann.ZeroExit
