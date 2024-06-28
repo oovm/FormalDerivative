@@ -41,3 +41,14 @@ open FormalDerivativeRiemann
 #print axioms one_le_factorial_mul_pow_of_det_ne_zero
 #print axioms bound_ne_zero_of_det_ne_zero
 #print axioms one_le_rank_mul_bound_sq
+#print axioms geomTrunc_eq_sum_pow
+#print axioms localFactor_mul_geomTrunc
+#print axioms mul_geomTrunc_eq_sum
+#print axioms coeff_logDeriv_trunc
+#print axioms powerSum_norm_le
+#print axioms powerSum_norm_le_sqrt
+#print axioms norm_pairedRoots
+#print axioms powerSum_paired_one
+#print axioms exists_paired_roots_large_first_moment_zero
+#print axioms no_uniform_power_sum_bound
+#print axioms weil_bound_not_automatic
