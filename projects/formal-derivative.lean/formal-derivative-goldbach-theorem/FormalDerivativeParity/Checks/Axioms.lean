@@ -66,3 +66,5 @@ open FormalDerivativeParity
 #print axioms omegaOn_union
 #print axioms omega_le_two_of_lt_cube
 #print axioms semiprime_small_factor_unique
+#print axioms poly_pair_grade_one_iff
+#print axioms polyGoldbach_instance_F5
