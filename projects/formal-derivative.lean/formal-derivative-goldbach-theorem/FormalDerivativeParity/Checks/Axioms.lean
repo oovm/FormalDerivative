@@ -68,3 +68,5 @@ open FormalDerivativeParity
 #print axioms semiprime_small_factor_unique
 #print axioms poly_pair_grade_one_iff
 #print axioms polyGoldbach_instance_F5
+#print axioms polyGoldbachBinary_quadratic_reduction
+#print axioms exists_nonsquare_disc_F5
