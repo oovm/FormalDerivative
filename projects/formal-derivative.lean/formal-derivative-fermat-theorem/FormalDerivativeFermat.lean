@@ -24,3 +24,4 @@ import FormalDerivativeFermat.Experiments.FractionDerivation
 import FormalDerivativeFermat.Experiments.FermatCurveDerivation
 import FormalDerivativeFermat.Experiments.Inseparable
 import FormalDerivativeFermat.Experiments.FermatCubicPoints
+import FormalDerivativeFermat.Experiments.FermatCubicDivisor
