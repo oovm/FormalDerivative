@@ -128,3 +128,5 @@ open FormalDerivative
 #print axioms onCurve_zero
 #print axioms onCurve_one
 #print axioms onCurve_infinity
+#print axioms curve_one_sub_cube
+#print axioms curveU_mul_curveV_ne_zero
