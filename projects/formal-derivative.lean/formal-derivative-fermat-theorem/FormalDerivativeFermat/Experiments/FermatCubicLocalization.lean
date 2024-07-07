@@ -1,5 +1,7 @@
 import FormalDerivativeFermat.Experiments.FermatCubicDivisor
 import Mathlib.RingTheory.Ideal.Maximal
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 
 /-!
 # 费马三次曲线的点理想与求值
@@ -55,5 +57,9 @@ theorem curvePointIdeal_isMaximal (a b : K) (h : a ^ 3 + b ^ 3 = 1) :
 theorem mem_curvePointIdeal_iff (a b : K) (h : a ^ 3 + b ^ 3 = 1) (x : CurveRing K) :
     x ∈ curvePointIdeal K a b h ↔ curveEvalQuotient K a b h x = 0 :=
   RingHom.mem_ker
+
+theorem curvePointIdeal_isPrime (a b : K) (h : a ^ 3 + b ^ 3 = 1) :
+    (curvePointIdeal K a b h).IsPrime :=
+  (curvePointIdeal_isMaximal K a b h).isPrime
 
 end FormalDerivative
