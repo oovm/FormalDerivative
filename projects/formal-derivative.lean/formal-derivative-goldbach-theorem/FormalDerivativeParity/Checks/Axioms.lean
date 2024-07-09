@@ -73,5 +73,9 @@ open FormalDerivativeParity
 #print axioms semiprime_of_omega_eq_two
 #print axioms balanced_q_sq_le
 #print axioms balanced_r_dvd_imp_eq
+#print axioms quadraticChar_twisted_sum
+#print axioms isSquare_four_mul
+#print axioms irreducible_X_sq_sub_iff
+#print axioms four_mul_indicator_eq
 #print axioms polyGoldbachBinary_quadratic_reduction
 #print axioms exists_nonsquare_disc_F5
