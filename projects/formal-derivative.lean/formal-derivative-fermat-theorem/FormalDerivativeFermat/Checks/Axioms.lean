@@ -130,3 +130,5 @@ open FormalDerivative
 #print axioms onCurve_infinity
 #print axioms curve_one_sub_cube
 #print axioms curveU_mul_curveV_ne_zero
+#print axioms dsW_identity
+#print axioms ds_deg_lower_of_W_ne_zero
