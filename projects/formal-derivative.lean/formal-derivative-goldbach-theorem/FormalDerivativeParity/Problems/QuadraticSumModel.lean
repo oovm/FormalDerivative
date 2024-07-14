@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.JacobiSum.Basic
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import FormalDerivativeParity.Problems.PolynomialQuadratic
+import FormalDerivativeParity.Problems.PolynomialExample
 
 /-!
 # 二次固定和模型：不可约对的精确计数
@@ -17,7 +18,8 @@ import FormalDerivativeParity.Problems.PolynomialQuadratic
 
 本模块形式化这条链的全部代数核心：特征移位和（Jacobi 和）、`T ^ 2 - a`
 的不可约判据、逐点投影恒等式，以及求和收尾得到的精确个数
-`pairIndicator_sum_boxed`。
+`pairIndicator_sum_boxed`。末尾的三次负例 `old_projection_fails_on_cubics`
+说明“有理根数”读数在无重三次式上不再是不可约指示量。
 -/
 
 namespace FormalDerivativeParity
@@ -236,5 +238,77 @@ theorem pairIndicator_sum_boxed (h2 : (2 : F) ≠ 0) (hF : ringChar F ≠ 2)
     _ = (Fintype.card F : ℤ) - 2 + 2 * quadraticChar F h - quadraticChar F (-1) := by
         rw [hsum1, hsum2, hsum3, hsum4]
         ring
+
+section CubicCounterexample
+
+/-- `𝔽₅` 上的无重三次式 `(T - 1)(T ^ 2 + 2)`：可约、`Ω = 2`、恰有一个有理根。 -/
+noncomputable def cubicMixed : F5[X] := linearPoly (1 : F5) * fIrr
+
+theorem cubicMixed_reducible : ¬ Irreducible cubicMixed := by
+  intro hI
+  rcases hI.isUnit_or_isUnit (show cubicMixed = linearPoly (1 : F5) * fIrr from rfl)
+    with hu | hu
+  · rw [Polynomial.isUnit_iff_degree_eq_zero] at hu
+    have hd : (linearPoly (1 : F5)).degree = 1 := by
+      simpa [linearPoly] using degree_X_sub_C (1 : F5)
+    rw [hd] at hu
+    exact absurd hu (by decide)
+  · rw [fIrr, Polynomial.isUnit_iff_degree_eq_zero] at hu
+    rw [quadPoly_degree (K := F5) 0 2] at hu
+    exact absurd hu (by decide)
+
+theorem omega_cubicMixed : omegaPoly cubicMixed = 2 := by
+  rw [cubicMixed,
+    omegaPoly_mul (a := linearPoly (1 : F5)) (b := fIrr)
+      (linearPoly_monic 1).ne_zero (quadPoly_monic (K := F5) 0 2).ne_zero,
+    omegaPoly_irreducible (linearPoly_irreducible 1),
+    omegaPoly_irreducible fIrr_irreducible]
+
+theorem cubicMixed_eval_eq (x : F5) : cubicMixed.eval x = (x - 1) * (x ^ 2 + 2) := by
+  unfold cubicMixed linearPoly
+  rw [fIrr, quadPoly, eval_mul]
+  simp only [eval_sub, eval_pow, eval_X, eval_C, eval_add, eval_mul, zero_mul, mul_zero,
+    sub_zero]
+  ring
+
+/-- `cubicMixed` 恰有一个有理根：`T = 1`。 -/
+theorem cubicMixed_root_count :
+    (Finset.univ.filter fun x : F5 => cubicMixed.eval x = 0).card = 1 := by
+  have hno : ∀ y : F5, y ^ 2 + 2 ≠ 0 := by decide
+  apply Finset.card_eq_one.mpr
+  refine ⟨1, Finset.ext fun x => ?_⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+  rw [cubicMixed_eval_eq]
+  constructor
+  · intro hx
+    rcases eq_zero_or_eq_zero_of_mul_eq_zero hx with h1 | h2
+    · exact sub_eq_zero.mp h1
+    · exact absurd h2 (hno x)
+  · intro hx
+    rw [hx]
+    simp
+
+/-- 旧投影 `1 - r / 2`：在 `cubicMixed` 上取 `1 / 2`。 -/
+noncomputable def oldProjection (f : F5[X]) : ℚ :=
+  1 - (Finset.univ.filter (fun x : F5 => f.eval x = 0)).card / 2
+
+theorem oldProjection_cubicMixed : oldProjection cubicMixed = 1 / 2 := by
+  unfold oldProjection
+  rw [cubicMixed_root_count]
+  norm_num
+
+/-- **三次负例**：`cubicMixed` 可约（指示量应为 `0`）且 `Ω = 2`，
+但旧投影 `1 - r / 2` 取 `1 / 2`，既非 `0` 也非 `1`。
+二次式上“有理根数除以 `2`”的投影在三次式上不再是不可约指示量；
+要区分 `Ω = 1, 2, 3`，需要按因子次数分级的新读数。 -/
+theorem old_projection_fails_on_cubics :
+    ¬ Irreducible cubicMixed ∧ omegaPoly cubicMixed = 2 ∧
+      oldProjection cubicMixed = 1 / 2 ∧
+      oldProjection cubicMixed ≠ 0 ∧ oldProjection cubicMixed ≠ 1 :=
+  ⟨cubicMixed_reducible, omega_cubicMixed, oldProjection_cubicMixed,
+    by rw [oldProjection_cubicMixed]; norm_num,
+    by rw [oldProjection_cubicMixed]; norm_num⟩
+
+end CubicCounterexample
 
 end FormalDerivativeParity
