@@ -15,8 +15,9 @@ import FormalDerivativeParity.Problems.PolynomialQuadratic
 
     #{(F_a, G_a) 两端都不可约} = (q - 2 + 2 χ h - χ (-1)) / 4.
 
-本模块形式化这条链的代数核心：特征移位和、`T ^ 2 - a` 的不可约判据，以及
-上面的投影恒等式。
+本模块形式化这条链的全部代数核心：特征移位和（Jacobi 和）、`T ^ 2 - a`
+的不可约判据、逐点投影恒等式，以及求和收尾得到的精确个数
+`pairIndicator_sum_boxed`。
 -/
 
 namespace FormalDerivativeParity
@@ -125,5 +126,115 @@ theorem four_mul_indicator_eq (h2 : (2 : F) ≠ 0) {h a : F} (ha : a ≠ 0) (hah
         (quadraticChar_one_iff_isSquare hha).mpr hsb
       rw [hχb]
       ring
+
+/-- `X ^ 2` 可约：两个因子都是 `X`，均非单位。 -/
+theorem not_irreducible_X_sq : ¬ Irreducible ((X : F[X]) ^ 2) := by
+  intro hI
+  rcases hI.isUnit_or_isUnit (pow_two X) with hu | hu
+  · exact not_isUnit_X hu
+  · exact not_isUnit_X hu
+
+/-- 端点 `a = 0` 处指示量为 `0`：`T ^ 2 - 0 = T ^ 2` 可约。 -/
+theorem pairIndicator_zero (h : F) : pairIndicator h 0 = 0 := by
+  classical
+  unfold pairIndicator
+  rw [if_neg]
+  intro hP
+  have h1 : (X : F[X]) ^ 2 - C (0 : F) = X ^ 2 := by simp
+  exact not_irreducible_X_sq (h1 ▸ hP.1)
+
+/-- 端点 `a = h` 处指示量为 `0`：`T ^ 2 - (h - h) = T ^ 2` 可约。 -/
+theorem pairIndicator_self (h : F) : pairIndicator h h = 0 := by
+  classical
+  unfold pairIndicator
+  rw [if_neg]
+  intro hP
+  have h2 : (X : F[X]) ^ 2 - C (h - h) = X ^ 2 := by simp
+  exact not_irreducible_X_sq (h2 ▸ hP.2)
+
+/-- **盒式公式**：沿固定和求和，两端都不可约的 `a` 的个数为
+`#{a ∈ F | F_a 与 G_a 都不可约}`，满足
+`4 * # = q - 2 + 2 χ h - χ (-1)`。
+端点 `a = 0, h` 的指示量为 `0`，故全和即 `F ∖ {0, h}` 上的计数。 -/
+theorem pairIndicator_sum_boxed (h2 : (2 : F) ≠ 0) (hF : ringChar F ≠ 2)
+    {h : F} (hh : h ≠ 0) :
+    (4 : ℤ) * ∑ a : F, pairIndicator h a
+      = (Fintype.card F : ℤ) - 2 + 2 * quadraticChar F h - quadraticChar F (-1) := by
+  classical
+  set s := Finset.univ \ ({0, h} : Finset F) with hs
+  have hmem : ∀ a : F, a ∈ s ↔ a ≠ 0 ∧ a ≠ h := by
+    intro a
+    simp [s]
+  have hpoint : ∀ a ∈ s, (4 : ℤ) * pairIndicator h a
+      = (1 - quadraticChar F a) * (1 - quadraticChar F (h - a)) := by
+    intro a ha
+    rw [hmem] at ha
+    exact four_mul_indicator_eq h2 ha.1 ha.2
+  have hsum1 : ∑ a ∈ s, (1 : ℤ) = (Fintype.card F : ℤ) - 2 := by
+    have h2le : 2 ≤ Fintype.card F := by
+      have : 1 < Fintype.card F := Fintype.one_lt_card
+      omega
+    rw [Finset.sum_const, nsmul_eq_mul, mul_one, hs,
+      Finset.card_sdiff_of_subset (Finset.subset_univ _),
+      Finset.card_pair (Ne.symm hh), Finset.card_univ, Nat.cast_sub h2le]
+    norm_num
+  have hsum2 : ∑ a ∈ s, quadraticChar F a = -quadraticChar F h := by
+    have h1 := Finset.sum_sdiff (Finset.subset_univ ({0, h} : Finset F))
+      (f := fun a => quadraticChar F a)
+    rw [← hs, quadraticChar_sum_zero hF, Finset.sum_pair (Ne.symm hh)] at h1
+    simp only [quadraticChar_zero, zero_add] at h1
+    linarith
+  have hsum3 : ∑ a ∈ s, quadraticChar F (h - a) = -quadraticChar F h := by
+    have hbij : ∑ a ∈ s, quadraticChar F (h - a) = ∑ a ∈ s, quadraticChar F a := by
+      refine Finset.sum_bij' (fun a _ => h - a) (fun a _ => h - a) ?_ ?_ ?_ ?_ ?_
+      · intro a ha
+        rw [hmem] at ha ⊢
+        exact ⟨sub_ne_zero.mpr (Ne.symm ha.2),
+          fun hc => ha.1 (sub_right_inj.mp (by rw [sub_zero]; exact hc))⟩
+      · intro b hb
+        rw [hmem] at hb ⊢
+        exact ⟨sub_ne_zero.mpr (Ne.symm hb.2),
+          fun hc => hb.1 (sub_right_inj.mp (by rw [sub_zero]; exact hc))⟩
+      · intro a _
+        exact sub_sub_cancel h a
+      · intro b _
+        exact sub_sub_cancel h b
+      · intro a _
+        rfl
+    rw [hbij, hsum2]
+  have hsum4 : ∑ a ∈ s, quadraticChar F a * quadraticChar F (h - a)
+      = -quadraticChar F (-1) := by
+    have h1 := Finset.sum_sdiff (Finset.subset_univ ({0, h} : Finset F))
+      (f := fun a => quadraticChar F a * quadraticChar F (h - a))
+    rw [← hs, quadraticChar_twisted_sum hF hh, Finset.sum_pair (Ne.symm hh)] at h1
+    simp only [quadraticChar_zero, mul_zero, zero_mul, sub_self, add_zero] at h1
+    linarith
+  calc (4 : ℤ) * ∑ a : F, pairIndicator h a
+      = ∑ a : F, (4 : ℤ) * pairIndicator h a := Finset.mul_sum _ _ _
+    _ = ∑ a ∈ s, (4 : ℤ) * pairIndicator h a
+        + ∑ a ∈ ({0, h} : Finset F), (4 : ℤ) * pairIndicator h a := by
+        have hsd := Finset.sum_sdiff (Finset.subset_univ ({0, h} : Finset F))
+          (f := fun a => (4 : ℤ) * pairIndicator h a)
+        rw [← hs] at hsd
+        exact hsd.symm
+    _ = ∑ a ∈ s, (1 - quadraticChar F a) * (1 - quadraticChar F (h - a))
+        + ((4 : ℤ) * pairIndicator h 0 + (4 : ℤ) * pairIndicator h h) := by
+        rw [Finset.sum_congr rfl hpoint,
+          Finset.sum_pair (Ne.symm hh) (f := fun a => (4 : ℤ) * pairIndicator h a)]
+    _ = ∑ a ∈ s, (1 - quadraticChar F a) * (1 - quadraticChar F (h - a)) := by
+        rw [pairIndicator_zero h, pairIndicator_self h]
+        simp
+    _ = ∑ a ∈ s, ((1 : ℤ) - quadraticChar F a - quadraticChar F (h - a)
+        + quadraticChar F a * quadraticChar F (h - a)) := by
+        apply Finset.sum_congr rfl
+        intro a _
+        ring
+    _ = ∑ a ∈ s, (1 : ℤ) - ∑ a ∈ s, quadraticChar F a
+        - ∑ a ∈ s, quadraticChar F (h - a)
+        + ∑ a ∈ s, quadraticChar F a * quadraticChar F (h - a) := by
+        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib]
+    _ = (Fintype.card F : ℤ) - 2 + 2 * quadraticChar F h - quadraticChar F (-1) := by
+        rw [hsum1, hsum2, hsum3, hsum4]
+        ring
 
 end FormalDerivativeParity
