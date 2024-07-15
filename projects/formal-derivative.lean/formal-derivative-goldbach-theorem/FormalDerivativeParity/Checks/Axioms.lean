@@ -77,5 +77,9 @@ open FormalDerivativeParity
 #print axioms isSquare_four_mul
 #print axioms irreducible_X_sq_sub_iff
 #print axioms four_mul_indicator_eq
+#print axioms pairIndicator_sum_boxed
+#print axioms cubicMixed_root_count
+#print axioms omega_cubicMixed
+#print axioms old_projection_fails_on_cubics
 #print axioms polyGoldbachBinary_quadratic_reduction
 #print axioms exists_nonsquare_disc_F5
