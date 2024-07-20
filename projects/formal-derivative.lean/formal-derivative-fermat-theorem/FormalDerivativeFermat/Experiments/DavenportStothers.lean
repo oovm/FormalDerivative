@@ -79,4 +79,62 @@ theorem ds_deg_lower_of_W_ne_zero {X Y : K[X]} {m : ℕ}
   rw [hL] at heq
   omega
 
+/-- `W(A, B) = 0` 且 `A ≠ B` 时，差 `A - B` 的次数等于 `B` 的次数。
+
+证明只用首项系数比较：`W(A,B) = 0` 双线性给出 `W(R,B) = 0`（`R = A - B`），
+即 `R · B' = R' · B`。`R` 为常数时右零左非零矛盾；`deg R ≥ 1` 时比较首项系数
+得 `deg B = deg R`。全程不碰 `gcd`，避免 `whnf` 展开超时。 -/
+theorem natDegree_sub_eq_of_wronskian_eq_zero {A B : K[X]}
+    (hR0 : A - B ≠ 0) (hB1 : 1 ≤ B.natDegree)
+    (hw : Polynomial.wronskian A B = 0) :
+    (A - B).natDegree = B.natDegree := by
+  set R : K[X] := A - B with hRdef
+  have hRB : Polynomial.wronskian R B = 0 := by
+    have hAeq : A = R + B := by rw [hRdef]; ring
+    rw [hAeq, Polynomial.wronskian_add_left,
+      Polynomial.wronskian_self_eq_zero, add_zero] at hw
+    exact hw
+  rw [Polynomial.wronskian] at hRB
+  have hB0 : B ≠ 0 := by
+    intro h; rw [h, Polynomial.natDegree_zero] at hB1; omega
+  have hB' : B.derivative ≠ 0 := by
+    rw [Polynomial.derivative_ne_zero]; omega
+  by_cases hRc : R.natDegree = 0
+  · rw [Polynomial.derivative_eq_zero.mpr hRc, zero_mul, sub_zero] at hRB
+    exact absurd hRB (mul_ne_zero hR0 hB')
+  · have hR' : R.derivative ≠ 0 := by
+      rw [Polynomial.derivative_ne_zero]; omega
+    have heq : R * B.derivative = R.derivative * B := eq_of_sub_eq_zero hRB
+    have hlc := congrArg leadingCoeff heq
+    simp [hR0, hB', hR', hB0, Polynomial.leadingCoeff_derivative] at hlc
+    have hlcR : leadingCoeff R ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hR0
+    have hlcB : leadingCoeff B ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hB0
+    rw [mul_assoc (leadingCoeff R) (R.natDegree : K) (leadingCoeff B),
+      mul_comm (R.natDegree : K) (leadingCoeff B)] at hlc
+    have h2 : leadingCoeff B * (B.natDegree : K) =
+        leadingCoeff B * (R.natDegree : K) := mul_left_cancel₀ hlcR hlc
+    have h3 : (B.natDegree : K) = (R.natDegree : K) := mul_left_cancel₀ hlcB h2
+    rw [Nat.cast_inj (R := K)] at h3
+    exact h3.symm
+
+/-- 退化分支（`W = 0`）：非零余项的次数恰为 `6m`。 -/
+theorem ds_deg_of_W_eq_zero {X Y : K[X]} {m : ℕ}
+    (hm : 0 < m) (hY : Y.natDegree = 3 * m)
+    (hW : dsW X Y = 0) (hF : X ^ 3 - Y ^ 2 ≠ 0) :
+    (X ^ 3 - Y ^ 2).natDegree = 6 * m := by
+  have hY0 : Y ≠ 0 := by
+    intro h; rw [h, Polynomial.natDegree_zero] at hY; omega
+  have hrel : Polynomial.wronskian (X ^ 3) (Y ^ 2) = -(X ^ 2 * Y) * dsW X Y := by
+    unfold dsW Polynomial.wronskian
+    rw [Polynomial.derivative_pow, Polynomial.derivative_pow]
+    ring_nf
+  have hwr : Polynomial.wronskian (X ^ 3) (Y ^ 2) = 0 := by
+    rw [hrel, hW, mul_zero]
+  have hB1 : 1 ≤ (Y ^ 2).natDegree := by
+    rw [Polynomial.natDegree_pow, hY]
+    omega
+  have h := natDegree_sub_eq_of_wronskian_eq_zero hF hB1 hwr
+  rw [Polynomial.natDegree_pow, hY] at h
+  omega
+
 end FormalDerivative
