@@ -62,4 +62,14 @@ theorem curvePointIdeal_isPrime (a b : K) (h : a ^ 3 + b ^ 3 = 1) :
     (curvePointIdeal K a b h).IsPrime :=
   (curvePointIdeal_isMaximal K a b h).isPrime
 
+/-- 点处局部环的单位判定：坐标环元素在局部化中可逆，当且仅当它在点处求值非零。 -/
+theorem isUnit_algebraMap_iff (a b : K) (h : a ^ 3 + b ^ 3 = 1)
+    [hP : (curvePointIdeal K a b h).IsPrime] (x : CurveRing K) :
+    IsUnit (algebraMap (CurveRing K)
+      (Localization (curvePointIdeal K a b h).primeCompl) x) ↔
+      curveEvalQuotient K a b h x ≠ 0 := by
+  rw [IsLocalization.AtPrime.isUnit_to_map_iff
+      (Localization (curvePointIdeal K a b h).primeCompl) (curvePointIdeal K a b h) x,
+    Ideal.mem_primeCompl_iff, mem_curvePointIdeal_iff]
+
 end FormalDerivative
