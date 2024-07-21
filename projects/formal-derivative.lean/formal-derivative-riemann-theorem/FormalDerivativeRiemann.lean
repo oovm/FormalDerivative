@@ -11,3 +11,4 @@ import FormalDerivativeRiemann.ThetaComparison
 import FormalDerivativeRiemann.SizeBudget
 import FormalDerivativeRiemann.ZeroExit
 import FormalDerivativeRiemann.F3Quadratic
+import FormalDerivativeRiemann.F3LFunction
