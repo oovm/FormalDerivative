@@ -6,6 +6,7 @@ import FormalDerivativeSchanuel.RelationRank
 import FormalDerivativeSchanuel.Residue
 import FormalDerivativeSchanuel.Examples
 import FormalDerivativeSchanuel.ConstantKernel
+import FormalDerivativeSchanuel.RatFuncDerivation
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -35,3 +36,6 @@ import FormalDerivativeSchanuel.ConstantKernel
 #print axioms FormalDerivativeSchanuel.eq_C_constantCoeff_of_derivative_eq_zero
 #print axioms FormalDerivativeSchanuel.constantUnits_ne_bot
 #print axioms FormalDerivativeSchanuel.y_class_zero
+#print axioms FormalDerivativeSchanuel.RatFuncDeriv.ratFuncDerivation_X
+#print axioms FormalDerivativeSchanuel.RatFuncDeriv.ratFuncDerivation_C
+#print axioms FormalDerivativeSchanuel.RatFuncDeriv.ratFuncDerivation_algebraMap
