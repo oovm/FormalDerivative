@@ -98,3 +98,8 @@ open FormalDerivativeRiemann
 #print axioms coeff_X_deriv_one
 #print axioms coeff_X_deriv_two
 #print axioms L_coeff_from_readings
+#print axioms sq_i_div_sqrt3
+#print axioms roots_one_add_three
+#print axioms norm_root
+#print axioms norm_neg_root
+#print axioms critical_line

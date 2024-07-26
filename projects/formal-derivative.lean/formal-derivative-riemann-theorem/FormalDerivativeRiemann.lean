@@ -13,3 +13,4 @@ import FormalDerivativeRiemann.ZeroExit
 import FormalDerivativeRiemann.F3Quadratic
 import FormalDerivativeRiemann.F3LFunction
 import FormalDerivativeRiemann.F3Readings
+import FormalDerivativeRiemann.F3CriticalLine
