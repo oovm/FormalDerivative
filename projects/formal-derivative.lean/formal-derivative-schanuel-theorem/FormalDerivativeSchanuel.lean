@@ -11,3 +11,4 @@ import FormalDerivativeSchanuel.Examples
 import FormalDerivativeSchanuel.ConstantKernel
 import FormalDerivativeSchanuel.RatFuncDerivation
 import FormalDerivativeSchanuel.RatFuncResidue
+import FormalDerivativeSchanuel.AxN1Bridge
