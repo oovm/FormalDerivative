@@ -27,7 +27,7 @@ namespace FormalDerivativeRiemann
 open Finset Polynomial
 
 /-- `𝔽₃` 上的二次特征：`0 ↦ 0`、`1 ↦ 1`、`2 ↦ -1`。 -/
-noncomputable def eta3 (x : ZMod 3) : ℂ :=
+def eta3 (x : ZMod 3) : ℂ :=
   if x = 0 then 0 else if x = 1 then 1 else -1
 
 /-- `η(0) = 0`。 -/
