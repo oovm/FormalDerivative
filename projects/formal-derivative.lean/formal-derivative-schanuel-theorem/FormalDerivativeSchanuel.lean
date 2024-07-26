@@ -13,3 +13,4 @@ import FormalDerivativeSchanuel.RatFuncDerivation
 import FormalDerivativeSchanuel.RatFuncResidue
 import FormalDerivativeSchanuel.AxN1Bridge
 import FormalDerivativeSchanuel.AxN1Rational
+import FormalDerivativeSchanuel.AxN1Algebraic
