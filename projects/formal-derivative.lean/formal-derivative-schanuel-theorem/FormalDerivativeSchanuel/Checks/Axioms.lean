@@ -8,6 +8,7 @@ import FormalDerivativeSchanuel.Examples
 import FormalDerivativeSchanuel.ConstantKernel
 import FormalDerivativeSchanuel.RatFuncDerivation
 import FormalDerivativeSchanuel.RatFuncResidue
+import FormalDerivativeSchanuel.AxN1Bridge
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -42,3 +43,4 @@ import FormalDerivativeSchanuel.RatFuncResidue
 #print axioms FormalDerivativeSchanuel.RatFuncDeriv.ratFuncDerivation_algebraMap
 #print axioms FormalDerivativeSchanuel.RatFuncResidue.polynomial_obstruction
 #print axioms FormalDerivativeSchanuel.RatFuncResidue.no_ratFunc_antiderivative_recip
+#print axioms FormalDerivativeSchanuel.AxN1.polynomial_bridge
