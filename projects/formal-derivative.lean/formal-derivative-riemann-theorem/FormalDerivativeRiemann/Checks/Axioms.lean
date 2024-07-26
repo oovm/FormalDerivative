@@ -87,3 +87,14 @@ open FormalDerivativeRiemann
 #print axioms modByMonic_monicDeg
 #print axioms monicDeg_injective
 #print axioms monicDeg_surjective
+#print axioms quadChar_linear
+#print axioms firstReading
+#print axioms irreducible_monicQuad
+#print axioms quadReading_eq_three
+#print axioms secondReading_eq_six
+#print axioms coeff_one_mul
+#print axioms coeff_two_mul
+#print axioms deriv_Lpoly
+#print axioms coeff_X_deriv_one
+#print axioms coeff_X_deriv_two
+#print axioms L_coeff_from_readings
