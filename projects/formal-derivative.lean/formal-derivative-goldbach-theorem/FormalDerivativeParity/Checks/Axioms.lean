@@ -83,3 +83,9 @@ open FormalDerivativeParity
 #print axioms old_projection_fails_on_cubics
 #print axioms polyGoldbachBinary_quadratic_reduction
 #print axioms exists_nonsquare_disc_F5
+#print axioms logDeriv_inj
+#print axioms eulerHasse_eq_zero_iff
+#print axioms no_integral_logDeriv_X
+#print axioms eulerHasse_eq_zero_iff_pow_char
+#print axioms logDeriv_mul_one_add_X_pow_char
+#print axioms logDeriv_eq_iff_ratio
