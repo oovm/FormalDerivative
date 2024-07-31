@@ -25,3 +25,4 @@ import FormalDerivativeParity.Problems.PolynomialFrobenius
 import FormalDerivativeParity.Problems.PolynomialGoldbach
 import FormalDerivativeParity.Problems.QuadraticSumModel
 import FormalDerivativeParity.Problems.LogDerivRecovery
+import FormalDerivativeParity.Problems.PowerRecovery
