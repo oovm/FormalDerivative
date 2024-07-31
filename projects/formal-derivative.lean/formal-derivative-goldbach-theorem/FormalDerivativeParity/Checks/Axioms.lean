@@ -89,3 +89,5 @@ open FormalDerivativeParity
 #print axioms eulerHasse_eq_zero_iff_pow_char
 #print axioms logDeriv_mul_one_add_X_pow_char
 #print axioms logDeriv_eq_iff_ratio
+#print axioms isPow_iff_dvd_valuations
+#print axioms no_norm_two
