@@ -26,3 +26,4 @@ import FormalDerivativeParity.Problems.PolynomialGoldbach
 import FormalDerivativeParity.Problems.QuadraticSumModel
 import FormalDerivativeParity.Problems.LogDerivRecovery
 import FormalDerivativeParity.Problems.PowerRecovery
+import FormalDerivativeParity.Problems.DivisibilityIndependence
