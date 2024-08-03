@@ -17,11 +17,19 @@
 | `FormalDerivativeParity.Sieve.LocalData` | 有限素数集上的局部整除观测 |
 | `FormalDerivativeParity.Sieve.Indistinguishable` | `(47, 49)` / `(59, 61)` 与符号投影反例 |
 | `FormalDerivativeParity.Estimates.PrimeAlmostPrime` | `A + B`、`A - B` 的有限恒等式与条件性传递 |
+| `FormalDerivativeParity.Estimates.PrimeIntervalGrading` | 素数区间分级与陈氏截断 |
+| `FormalDerivativeParity.Estimates.BalancedSemiprime` | 平衡半素数的导数辨认与范围记账 |
 | `FormalDerivativeParity.Problems.Goldbach` | 固定和、逐 `N` 目标质量正性 |
 | `FormalDerivativeParity.Problems.TwinPrimes` | 固定差、目标质量增长与无界性等价 |
 | `FormalDerivativeParity.Problems.AdmissibleTuples` | `{0, 2, 4}` 局部障碍与 `{0, 2, 6}` 可容许 |
 | `FormalDerivativeParity.Problems.PolynomialQuadratic` | 首一二次多项式的判别式判据 |
 | `FormalDerivativeParity.Problems.PolynomialExample` | `𝔽₅[T]` 正反例、判别式分离与重因子对照 |
+| `FormalDerivativeParity.Problems.PolynomialFrobenius` | Frobenius 符号、判别式特征与 Vandermonde 恒等式 |
+| `FormalDerivativeParity.Problems.PolynomialGoldbach` | 多项式情形的次数记账与二元归约 |
+| `FormalDerivativeParity.Problems.QuadraticSumModel` | 二次固定和的不可约对精确计数与三次负例 |
+| `FormalDerivativeParity.Problems.LogDerivRecovery` | 对数导数恢复 Euler 因子、整性障碍与特征 `p` 歧义 |
+| `FormalDerivativeParity.Problems.PowerRecovery` | 局部重数整除与幂恢复、范数障碍 |
+| `FormalDerivativeParity.Problems.DivisibilityIndependence` | 整除事件的相关性、固定和相容性与 CRT 陪集 |
 
 ## 构建
 
