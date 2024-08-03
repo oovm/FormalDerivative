@@ -91,3 +91,9 @@ open FormalDerivativeParity
 #print axioms logDeriv_eq_iff_ratio
 #print axioms isPow_iff_dvd_valuations
 #print axioms no_norm_two
+#print axioms and_dvd_mul
+#print axioms degree_sum_le_of_dvd_mul
+#print axioms no_common_multiple
+#print axioms fixed_sum_compat_iff
+#print axioms crt_particular_solution
+#print axioms fixed_sum_coset
