@@ -1,6 +1,7 @@
 import FormalDerivative.Algebra.FunctionField
 import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.NormNum
 
 /-!
 # 广义费马方程（函数域）：`X^p + Y^q = Z^r`
@@ -207,5 +208,23 @@ theorem generalized_fermat_no_nonconstant
         rw [mul_one]
       have : (H : ℚ) + 1 ≤ (H : ℚ) := le_trans hcontra hle
       linarith
+
+/-! ## 验收样例
+
+`(2,3,6)` 恰在等号处仍被 `+1` 排除；`(2,2,2)` 不满足指数预算，
+其勾股型本原解说明“指数相同”本身不是障碍。 -/
+
+/-- `(2,3,6)`：`1/2 + 1/3 + 1/6 = 1`，仍满足定理的非正预算假设。 -/
+example : ¬ ((1 : ℚ) / 2 + 1 / 3 + 1 / 6 > 1) := by
+  norm_num
+
+/-- `(2,2,2)`：`1/2 + 1/2 + 1/2 > 1`，不满足定理假设。 -/
+example : ¬ ((1 : ℚ) / 2 + 1 / 2 + 1 / 2 ≤ 1) := by
+  norm_num
+
+/-- `(2,2,2)` 的勾股型本原解：`(t^2 - 1)^2 + (2t)^2 = (t^2 + 1)^2`。 -/
+example : ((Polynomial.X ^ 2 - 1 : ℚ[X]) ^ 2 + ((2 : ℚ[X]) * Polynomial.X) ^ 2) =
+    (Polynomial.X ^ 2 + 1) ^ 2 := by
+  ring
 
 end FormalDerivative
