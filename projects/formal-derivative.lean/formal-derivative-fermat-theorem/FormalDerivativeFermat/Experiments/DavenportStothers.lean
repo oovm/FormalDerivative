@@ -1,5 +1,8 @@
 import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Rat.Denumerable
 import Mathlib.RingTheory.Polynomial.Wronskian
+import Mathlib.Tactic.ComputeDegree
 
 /-!
 # Davenport–Stothers 平方立方差（函数域）
@@ -10,6 +13,8 @@ import Mathlib.RingTheory.Polynomial.Wronskian
 `Y * W = X * F' - 3 X' * F`。
 
 由次数估计得 `deg F ≥ m + 1`（`W ≠ 0` 分支）。`W = 0` 的退化分支给出 `deg F = 6m`。
+两条分支合起来给出不假设 `W ≠ 0` 的统一闭命题 `ds_deg_lower`；
+文末两个验收样例分别在 `m = 1` 处检验取等与退化端点。
 -/
 
 namespace FormalDerivative
@@ -136,5 +141,86 @@ theorem ds_deg_of_W_eq_zero {X Y : K[X]} {m : ℕ}
   have h := natDegree_sub_eq_of_wronskian_eq_zero hF hB1 hwr
   rw [Polynomial.natDegree_pow, hY] at h
   omega
+
+/-- 闭合形式：余项非零即给出统一下界 `deg(X^3 - Y^2) ≥ m + 1`，
+两条分支（`W ≠ 0` 的定量下界、`W = 0` 的 `6m` 次数）合起来覆盖全部情形，
+不需要把 `W ≠ 0` 作为假设。 -/
+theorem ds_deg_lower {X Y : K[X]} {m : ℕ}
+    (hm : 0 < m) (hX : X.natDegree = 2 * m) (hY : Y.natDegree = 3 * m)
+    (hF : X ^ 3 - Y ^ 2 ≠ 0) :
+    m + 1 ≤ (X ^ 3 - Y ^ 2).natDegree := by
+  by_cases hW : dsW X Y = 0
+  · rw [ds_deg_of_W_eq_zero hm hY hW hF]
+    omega
+  · exact ds_deg_lower_of_W_ne_zero hm hX hY hW
+
+/-! ## 验收样例
+
+两个样例分别检验下界的两个端点：
+`m = 1` 的取等情形，以及 `W = 0` 时余项仍非零的退化情形。
+有理系数的多项式恒等式通过在无穷域 `ℚ` 上逐点求值（`Polynomial.funext`）证明，
+避免 `C (3/2)` 这类系数在环规范化中被当作原子。 -/
+
+/-- 验收样例 1（取等）：`X = t^2 + 1`、`Y = t^3 + (3/2) t`，余项为 `1 + (3/4) t^2`。 -/
+example :
+    (Polynomial.X ^ 2 + 1 : ℚ[X]) ^ 3 -
+        (Polynomial.X ^ 3 + Polynomial.C (3 / 2) * Polynomial.X) ^ 2 =
+      Polynomial.C (3 / 4) * Polynomial.X ^ 2 + 1 := by
+  apply Polynomial.funext
+  intro x
+  simp
+  ring
+
+/-- 验收样例 1：同一对多项式的 `W = -3 ≠ 0`。 -/
+example : dsW (Polynomial.X ^ 2 + 1 : ℚ[X])
+    (Polynomial.X ^ 3 + Polynomial.C (3 / 2) * Polynomial.X) = Polynomial.C (-3) := by
+  unfold dsW
+  simp
+  apply Polynomial.funext
+  intro x
+  simp
+  ring
+
+/-- 验收样例 1：`deg(X^3 - Y^2) = 2 = m + 1`，即 `m = 1` 处下界取等。 -/
+example : ((Polynomial.X ^ 2 + 1 : ℚ[X]) ^ 3 -
+    (Polynomial.X ^ 3 + Polynomial.C (3 / 2) * Polynomial.X) ^ 2).natDegree = 2 := by
+  have h : (Polynomial.X ^ 2 + 1 : ℚ[X]) ^ 3 -
+      (Polynomial.X ^ 3 + Polynomial.C (3 / 2) * Polynomial.X) ^ 2 =
+      Polynomial.C (3 / 4) * Polynomial.X ^ 2 + 1 := by
+    apply Polynomial.funext
+    intro x
+    simp
+    ring
+  rw [h]
+  compute_degree!
+
+/-- 验收样例 2（退化）：`X = t^2`、`Y = 2 t^3`，`W = 0` 但余项 `-3 t^6` 非零，
+说明“余项非零”本身不是微分非退化证书。 -/
+example : dsW (Polynomial.X ^ 2 : ℚ[X]) ((2 : ℚ[X]) * Polynomial.X ^ 3) = 0 := by
+  unfold dsW
+  simp
+  apply Polynomial.funext
+  intro x
+  simp
+  ring
+
+example : (Polynomial.X ^ 2 : ℚ[X]) ^ 3 - ((2 : ℚ[X]) * Polynomial.X ^ 3) ^ 2 =
+    (-3 : ℚ[X]) * Polynomial.X ^ 6 := by
+  apply Polynomial.funext
+  intro x
+  simp
+  ring
+
+/-- 验收样例 2：`deg(X^3 - Y^2) = 6 = 6 m`（`m = 1`），落在 `W = 0` 分支。 -/
+example : ((Polynomial.X ^ 2 : ℚ[X]) ^ 3 -
+    ((2 : ℚ[X]) * Polynomial.X ^ 3) ^ 2).natDegree = 6 := by
+  have h : (Polynomial.X ^ 2 : ℚ[X]) ^ 3 - ((2 : ℚ[X]) * Polynomial.X ^ 3) ^ 2 =
+      (-3 : ℚ[X]) * Polynomial.X ^ 6 := by
+    apply Polynomial.funext
+    intro x
+    simp
+    ring
+  rw [h]
+  compute_degree!
 
 end FormalDerivative
