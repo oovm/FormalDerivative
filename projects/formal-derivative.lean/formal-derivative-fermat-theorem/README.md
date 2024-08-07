@@ -158,6 +158,51 @@ FLT 基线，本包不重证。
 `n = 0` 时关系退化为 `1`，任意权重都稳定（`fermatRelation_stable_zero`），
 所以 `n ≠ 0` 不能去掉。
 
+## 三个对照实验（函数域）
+
+三项实验分别只改动费马条件的一处：把指数拆开、把一项固定为常数、允许等式留下小余项。
+
+### Davenport–Stothers 平方立方差
+
+`FormalDerivativeFermat.Experiments.DavenportStothers`：
+
+- `dsW`：清分母量 `W = 3 X' Y - 2 X Y'`；
+- `dsW_identity`：`Y * W = X * F' - 3 X' * F`，其中 `F = X^3 - Y^2`；
+- `ds_deg_lower_of_W_ne_zero`：`deg X = 2m`、`deg Y = 3m`、`m > 0`、`W ≠ 0` 时，
+  `deg(X^3 - Y^2) ≥ m + 1`；
+- `ds_deg_of_W_eq_zero`：`W = 0` 且余项非零时，`deg(X^3 - Y^2) = 6m`；
+- `ds_deg_lower`：合两分支，不假设 `W ≠ 0`，直接得到 `deg(X^3 - Y^2) ≥ m + 1`。
+
+验收样例（`ℚ[t]`）：`X = t^2 + 1`、`Y = t^3 + (3/2)t` 的余项为 `1 + (3/4)t^2`、
+`W = -3 ≠ 0`，在 `m = 1` 处下界取等；`X = t^2`、`Y = 2t^3` 的 `W = 0` 而余项 `-3t^6` 非零，
+说明“余项非零”本身不能充当微分非退化证书。两项均由 `Polynomial.funext`
+在 `ℚ` 上逐点求值验证。
+
+### 广义费马方程
+
+`FormalDerivativeFermat.Experiments.GeneralizedFermat`：
+
+- `generalized_fermat_no_nonconstant`：`X^p + Y^q = Z^r`，`p, q, r ≥ 2`，
+  `X, Y` 互素，且 `1/p + 1/q + 1/r ≤ 1` 时，`X, Y, Z` 全是常数。
+
+证明走本项目的 Wronskian–根基链：取 `A = X^p`、`B = Y^q`、`C = -Z^r`，
+三个循环排列各给出 `deg + 1 ≤ deg rad(ABC)`，于是
+`H + 1 ≤ deg X + deg Y + deg Z ≤ H(1/p + 1/q + 1/r)`，其中 `H` 是 `A, B, C` 的最大次数。
+`(2,3,6)` 恰在等号处仍被 `+1` 排除；`(2,2,2)` 不满足预算，确有勾股型解
+`(t^2 - 1)^2 + (2t)^2 = (t^2 + 1)^2`。全部工作在特征零函数域 `K[t]`，
+不是整数广义费马或 Beal 猜想的证明。
+
+### 函数域 Catalan
+
+`FormalDerivativeFermat.Experiments.CatalanFunctionField`：
+
+- `catalan_no_nonconstant`：`X^p - Y^q = 1`，`p, q ≥ 2` 时 `X, Y` 全是常数。
+
+常数项不贡献任何素因子，Mason 链收紧为
+`H + 1 ≤ deg rad(XY) ≤ deg X + deg Y ≤ H/p + H/q ≤ H`，对一切 `p, q ≥ 2` 矛盾。
+整数对照 `3^2 - 2^3 = 1` 说明迁移断在“求导降低次数”这一独立上界：
+整数上的乘法权重没有自动对应的大小界。
+
 ## 这个实验说明什么
 
 “找到与关系相容的导子”不能排除任何解：等权重族对任意 `λ` 都稳定，
@@ -168,6 +213,7 @@ FLT 基线，本包不重证。
 ## 未主张
 
 - 不构成整数费马大定理的证明；
+- 不构成整数 Catalan、整数广义费马或 Beal 猜想的证明；三个对照实验的全部结论在特征零函数域 `K[t]` 内；
 - 不主张统一真加法已经建立；
 - 不重复 mathlib 已实现的 Mason–Stothers 多项式费马结论。
 
