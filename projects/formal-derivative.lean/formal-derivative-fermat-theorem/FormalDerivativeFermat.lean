@@ -27,3 +27,5 @@ import FormalDerivativeFermat.Experiments.FermatCubicPoints
 import FormalDerivativeFermat.Experiments.FermatCubicDivisor
 import FormalDerivativeFermat.Experiments.FermatCubicLocalization
 import FormalDerivativeFermat.Experiments.DavenportStothers
+import FormalDerivativeFermat.Experiments.GeneralizedFermat
+import FormalDerivativeFermat.Experiments.CatalanFunctionField
