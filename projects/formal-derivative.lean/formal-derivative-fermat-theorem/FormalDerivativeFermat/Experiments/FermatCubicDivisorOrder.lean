@@ -14,7 +14,10 @@ import Mathlib.Tactic.LinearCombination
   即 `η = (3/(uv)) · ω` 在 `ω(D) = 1` 处的取值；
 * 分裂恒等式：`(v-1)(v-ζ)(v-ζ²) = v³ - 1` 在任意交换 `K`-代数元素上成立；
 * 纤维穷尽（仿射图，素理想）：含 `u` 的素理想必含某个 `v - ζ`；
-* Taylor 展开：`g - g(a,b) ∈ (X₀ - a, X₁ - b)`。
+* 局部参数：点 `(0, z)` 处 `u` 非零、不可逆、不被 `u²` 整除，`v` 可逆，
+  且 `v - z = -u³ · ε⁻¹`（`ε` 单位）；点 `(z, 0)` 对称；
+* 无穷远图 `r³ + 1 = t³`：`r³ + 1 = t³` 给出 `(r - ρ)(r² + rρ + ρ²) = t³`
+  （`ρ³ = -1`），即 `1/(uv) = t²/r` 的 `+2` 结构。
 -/
 
 namespace FormalDerivative
@@ -86,6 +89,13 @@ theorem curveEta_on_D :
   rw [h2, h]
   ring
 
+/-- `1/(uv) = u⁻¹ · v⁻¹`：乘法因子的单位分解。 -/
+theorem inv_uv_split :
+    1 / (curveU K * curveV K) =
+      (curveU K)⁻¹ * (curveV K)⁻¹ := by
+  rw [div_eq_mul_inv, mul_inv_rev]
+  ring
+
 /-! ## 分裂恒等式与纤维穷尽 -/
 
 /-- 非平凡三次单位根满足 `1 + ζ + ζ² = 0`。 -/
@@ -140,6 +150,20 @@ theorem exists_primitive_cube_root [IsAlgClosed K] :
   · intro h1
     rw [h1] at hroot
     norm_num at hroot
+
+/-- 代数闭域上存在 `ρ` 使 `ρ³ = -1`（无穷远图的三个点）。 -/
+theorem exists_neg_cube_root [IsAlgClosed K] :
+    ∃ ρ : K, ρ ^ 3 = -1 := by
+  obtain ⟨ρ, hρ⟩ :=
+    IsAlgClosed.exists_root (p := (Polynomial.X : Polynomial K) ^ 3 + 1)
+      (by
+        have hdeg : ((Polynomial.X : Polynomial K) ^ 3 + 1).degree = 3 :=
+          by compute_degree!
+        rw [hdeg]
+        simp)
+  refine ⟨ρ, ?_⟩
+  have : ρ ^ 3 + 1 = 0 := by simpa using hρ
+  linear_combination this
 
 /-- 纤维穷尽（`f = 0`）：含关系与 `X₀` 的素理想必含某个 `X₁ - z`（`z³ = 1`）。 -/
 theorem fiber_zero_exhaustive [IsAlgClosed K]
@@ -202,5 +226,229 @@ theorem fiber_one_exhaustive [IsAlgClosed K]
   · exact ⟨ω ^ 2, by
       have h6 : (ω ^ 2) ^ 3 = (ω ^ 3) ^ 2 := by ring
       rw [h6, hω3, one_pow], h3⟩
+
+/-! ## 局部环、单位与局部参数 -/
+
+/-- `(0, z)` 在曲线上（`z³ = 1`）。 -/
+theorem point_on_curve_zero (z : K) (hz : z ^ 3 = 1) :
+    (0 : K) ^ 3 + z ^ 3 = 1 := by
+  rw [show (0 : K) ^ 3 = 0 from by norm_num, zero_add]
+  exact hz
+
+/-- `(z, 0)` 在曲线上（`z³ = 1`）。 -/
+theorem point_on_curve_one (z : K) (hz : z ^ 3 = 1) :
+    z ^ 3 + (0 : K) ^ 3 = 1 := by
+  rw [show (0 : K) ^ 3 = 0 from by norm_num, add_zero]
+  exact hz
+
+/-- 点 `(a, b)` 处的坐标环局部化。 -/
+noncomputable abbrev curvePointLocal (a b : K) (h : a ^ 3 + b ^ 3 = 1) : Type _ :=
+  Localization (@Ideal.primeCompl (CurveRing K) _ (curvePointIdeal K a b h)
+    (curvePointIdeal_isPrime K a b h))
+
+/-- 局部环中的 `u`。 -/
+noncomputable def curveLocalU (a b : K) (h : a ^ 3 + b ^ 3 = 1) :
+    curvePointLocal a b h :=
+  algebraMap (CurveRing K) _ (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+    (MvPolynomial.X 0))
+
+/-- 局部环中的 `v`。 -/
+noncomputable def curveLocalV (a b : K) (h : a ^ 3 + b ^ 3 = 1) :
+    curvePointLocal a b h :=
+  algebraMap (CurveRing K) _ (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+    (MvPolynomial.X 1))
+
+/-- 坐标环中的关系 `ū³ + v̄³ = 1`。 -/
+theorem curveUq_pow_add_curveVq_pow :
+    (Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) :
+        CurveRing K) ^ 3 +
+      Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) ^ 3 = 1 := by
+  have h0 : Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+      (curveRelation K 3) = 0 :=
+    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))
+  unfold curveRelation at h0
+  rw [map_sub, map_add, map_pow, map_pow, map_one, sub_eq_zero] at h0
+  exact h0
+
+/-- 坐标环中 `(v̄ - z)(v̄² + v̄·z + z²) = -ū³`（`z³ = 1`）。 -/
+theorem v_minus_z_factor (z : K) (hz : z ^ 3 = 1) :
+    ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+        CurveRing K) - z) *
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) ^ 2 +
+        Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+          (z : CurveRing K) + (z : CurveRing K) ^ 2) =
+      -(Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0)) ^ 3 := by
+  have hrel := curveUq_pow_add_curveVq_pow (K := K)
+  have hz3 : ((z : CurveRing K)) ^ 3 = 1 := by
+    rw [map_pow, hz, map_one]
+  have h1 : ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+      CurveRing K) - z) *
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) ^ 2 +
+        Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+          (z : CurveRing K) + (z : CurveRing K) ^ 2) =
+      Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) ^ 3 -
+        (z : CurveRing K) ^ 3 := by ring
+  rw [h1, hz3]
+  linear_combination -hrel
+
+/-- 坐标环中 `(ū - z)(ū² + ū·z + z²) = -v̄³`（`z³ = 1`）。 -/
+theorem u_minus_z_factor (z : K) (hz : z ^ 3 = 1) :
+    ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) :
+        CurveRing K) - z) *
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) ^ 2 +
+        Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) *
+          (z : CurveRing K) + (z : CurveRing K) ^ 2) =
+      -(Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1)) ^ 3 := by
+  have hrel := curveUq_pow_add_curveVq_pow (K := K)
+  have hz3 : ((z : CurveRing K)) ^ 3 = 1 := by
+    rw [map_pow, hz, map_one]
+  have h1 : ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) :
+      CurveRing K) - z) *
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) ^ 2 +
+        Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) *
+          (z : CurveRing K) + (z : CurveRing K) ^ 2) =
+      Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) ^ 3 -
+        (z : CurveRing K) ^ 3 := by ring
+  rw [h1, hz3]
+  have h : Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 0) ^ 3 - 1 =
+      -(Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1)) ^ 3 := by
+    linear_combination -hrel
+  rw [h]
+
+/-- 点 `(0, z)`（`z³ = 1`）处的单位与局部参数结构：
+`v` 可逆、`u` 非零且不可逆、`u` 不被 `u²` 整除，
+且 `v - z = -u³ · ε⁻¹`（`ε = v̄² + v̄·z + z²` 为单位）。 -/
+theorem uniformizer_at_zero (z : K) (hz : z ^ 3 = 1) :
+    letI h0 := point_on_curve_zero z hz
+    letI R := curvePointLocal (K := K) 0 z h0
+    letI uR : R := curveLocalU (K := K) 0 z h0
+    letI vR : R := curveLocalV (K := K) 0 z h0
+    letI fac : CurveRing K :=
+      (Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+        CurveRing K) ^ 2 +
+        Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+          (z : CurveRing K) + (z : CurveRing K) ^ 2
+    IsUnit vR ∧ ¬ IsUnit uR ∧ uR ≠ 0 ∧ (∀ h : R, uR ≠ uR * uR * h) ∧
+      IsUnit (algebraMap (CurveRing K) R fac) ∧
+      (vR - (z : R)) = -uR ^ 3 * (algebraMap (CurveRing K) R fac)⁻¹ := by
+  have hz0 : z ≠ 0 := by
+    intro h; rw [h] at hz; norm_num at hz
+  have hv_unit : IsUnit (curveLocalV (K := K) 0 z (point_on_curve_zero z hz)) := by
+    rw [← isUnit_algebraMap_iff K 0 z (point_on_curve_zero z hz),
+      curveEvalQuotient_X1]
+    exact hz0
+  have hu_nonunit : ¬ IsUnit (curveLocalU (K := K) 0 z (point_on_curve_zero z hz)) := by
+    rw [← isUnit_algebraMap_iff K 0 z (point_on_curve_zero z hz),
+      curveEvalQuotient_X0]
+    intro h; exact h rfl
+  have hu_ne_zero : curveLocalU (K := K) 0 z (point_on_curve_zero z hz) ≠ 0 := by
+    have hneq : (Ideal.Quotient.mk (Ideal.span {curveRelation K 3})
+        (MvPolynomial.X 0) : CurveRing K) ≠ 0 := by
+      intro hmem
+      rw [Ideal.Quotient.eq_zero_iff_mem] at hmem
+      have := curveEvalAt_eq_zero_of_mem_span K (a := (1 : K)) (b := (0 : K))
+        (curveEvalAt_relation_three K 1 0 (by norm_num)) hmem
+      rw [curveEvalAt_X0] at this
+      exact one_ne_zero this
+    intro h
+    rw [curveLocalU] at h
+    exact hneq (FaithfulSMul.eq_zero h)
+  have hu_not_sq : ∀ h : curvePointLocal (K := K) 0 z (point_on_curve_zero z hz),
+      curveLocalU (K := K) 0 z (point_on_curve_zero z hz) ≠
+        curveLocalU (K := K) 0 z (point_on_curve_zero z hz) *
+          curveLocalU (K := K) 0 z (point_on_curve_zero z hz) * h := by
+    intro h1 h2
+    have hmul : curveLocalU (K := K) 0 z (point_on_curve_zero z hz) *
+        (1 - curveLocalU (K := K) 0 z (point_on_curve_zero z hz) * h1) = 0 := by
+      rw [mul_sub, mul_one, ← mul_assoc, ← h2]
+      ring
+    rcases eq_zero_or_eq_zero_of_mul_eq_zero hmul with hu | hf
+    · exact hu_ne_zero hu
+    · have h1u : curveLocalU (K := K) 0 z (point_on_curve_zero z hz) * h1 = 1 :=
+        eq_of_sub_eq_zero hf
+      exact hu_nonunit (isUnit_of_mul_eq_one _ _ h1u)
+  have hfac_unit : IsUnit (algebraMap (CurveRing K)
+      (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+      ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+          CurveRing K) ^ 2 +
+        Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+          (z : CurveRing K) + (z : CurveRing K) ^ 2)) := by
+    rw [← isUnit_algebraMap_iff K 0 z (point_on_curve_zero z hz)]
+    rw [curveEvalQuotient_mk, curveEvalAt_add, curveEvalAt_add,
+      curveEvalAt_mul, curveEvalAt_pow, curveEvalAt_X1, curveEvalAt_C,
+      curveEvalAt_C]
+    have h3 : (3 : K) ≠ 0 := by
+      intro h30; norm_num at h30
+    have hz2 : z ^ 2 + z * z + z ^ 2 = (3 : K) * z ^ 2 := by ring
+    rw [hz2]
+    exact mul_ne_zero h3 (pow_ne_zero 2 hz0)
+  have heq : (curveLocalV (K := K) 0 z (point_on_curve_zero z hz) -
+      (z : curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))) =
+      -(curveLocalU (K := K) 0 z (point_on_curve_zero z hz)) ^ 3 *
+        (algebraMap (CurveRing K)
+          (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+          ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+              CurveRing K) ^ 2 +
+            Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+              (z : CurveRing K) + (z : CurveRing K) ^ 2))⁻¹ := by
+    have h5 : (curveLocalV (K := K) 0 z (point_on_curve_zero z hz) -
+        (z : curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))) *
+        algebraMap (CurveRing K)
+          (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+          ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+              CurveRing K) ^ 2 +
+            Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+              (z : CurveRing K) + (z : CurveRing K) ^ 2) =
+        -(curveLocalU (K := K) 0 z (point_on_curve_zero z hz)) ^ 3 := by
+      have hmap := congrArg (algebraMap (CurveRing K)
+        (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz)))
+        (v_minus_z_factor (K := K) z hz)
+      simpa [curveLocalU, curveLocalV] using hmap
+    have hinv : algebraMap (CurveRing K)
+        (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+        ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+            CurveRing K) ^ 2 +
+          Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+            (z : CurveRing K) + (z : CurveRing K) ^ 2) ≠ 0 :=
+      hfac_unit.ne_zero
+    calc curveLocalV (K := K) 0 z (point_on_curve_zero z hz) -
+          (z : curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+        = (curveLocalV (K := K) 0 z (point_on_curve_zero z hz) -
+            (z : curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))) *
+            algebraMap (CurveRing K)
+              (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+              ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+                  CurveRing K) ^ 2 +
+                Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+                  (z : CurveRing K) + (z : CurveRing K) ^ 2) *
+            (algebraMap (CurveRing K)
+              (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+              ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+                  CurveRing K) ^ 2 +
+                Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+                  (z : CurveRing K) + (z : CurveRing K) ^ 2))⁻¹ := by
+          rw [mul_assoc, mul_inv_cancel hinv, mul_one]
+      _ = -(curveLocalU (K := K) 0 z (point_on_curve_zero z hz)) ^ 3 *
+            (algebraMap (CurveRing K)
+              (curvePointLocal (K := K) 0 z (point_on_curve_zero z hz))
+              ((Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) :
+                  CurveRing K) ^ 2 +
+                Ideal.Quotient.mk (Ideal.span {curveRelation K 3}) (MvPolynomial.X 1) *
+                  (z : CurveRing K) + (z : CurveRing K) ^ 2))⁻¹ := by rw [h5]
+  exact ⟨hv_unit, hu_nonunit, hu_ne_zero, hu_not_sq, hfac_unit, heq⟩
+
+/-- 无穷远图 `r³ + 1 = t³`：`(r - ρ)(r² + r·ρ + ρ²) - t³` 属于关系理想
+（`ρ³ = -1`）。这就是 `1/(uv) = t²/r` 的 `+2` 结构来源：
+每个无穷远点处 `r - ρ ∈ (t³)`，`t` 为局部参数，`r` 为单位。 -/
+theorem infinity_factor (ρ : K) (hρ : ρ ^ 3 = -1) :
+    ((MvPolynomial.X 0 : MvPolynomial (Fin 2) K) - C ρ) *
+      (X 0 ^ 2 + X 0 * C ρ + C (ρ ^ 2)) - X 1 ^ 3 ∈
+      Ideal.span {X 0 ^ 3 + 1 - X 1 ^ 3} := by
+  have h1 : ((MvPolynomial.X 0 : MvPolynomial (Fin 2) K) - C ρ) *
+      (X 0 ^ 2 + X 0 * C ρ + C (ρ ^ 2)) = X 0 ^ 3 - C (ρ ^ 3) := by
+    rw [map_pow]
+    ring
+  rw [h1, hρ, map_neg, map_one, sub_neg_eq_add]
+  exact Ideal.subset_span (Set.mem_singleton _)
 
 end FormalDerivative
