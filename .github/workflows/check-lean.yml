@@ -106,3 +106,7 @@ jobs:
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-schanuel-theorem
         run: lake build
+      - name: Build Collatz
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative-collatz-theorem
+        run: lake build
