@@ -1,4 +1,28 @@
 /-
-检查模块入口。
+公理审计入口：考拉兹实验的形式导数读数、实现类、下降判据与两族结果。
 -/
 import FormalDerivativeCollatz
+
+#print axioms FormalDerivativeCollatz.markedForm_c
+#print axioms FormalDerivativeCollatz.markedForm_d
+#print axioms FormalDerivativeCollatz.weight_eq_sum_readings
+#print axioms FormalDerivativeCollatz.iterate_mul_pow_sum
+#print axioms FormalDerivativeCollatz.singleStep_class
+#print axioms FormalDerivativeCollatz.realizes_cons_class
+#print axioms FormalDerivativeCollatz.realizes_class
+#print axioms FormalDerivativeCollatz.realizes_pos_of_odd
+#print axioms FormalDerivativeCollatz.iterate_lt_iff_affine
+#print axioms FormalDerivativeCollatz.iterate_lt_iff_weight
+#print axioms FormalDerivativeCollatz.iterate_lt_of_pow_gt
+#print axioms FormalDerivativeCollatz.class_descent_threshold
+#print axioms FormalDerivativeCollatz.weight_replicate_two
+#print axioms FormalDerivativeCollatz.markedForm_c_replicate_two
+#print axioms FormalDerivativeCollatz.markedForm_c_replicate_one
+#print axioms FormalDerivativeCollatz.two_step_readings
+#print axioms FormalDerivativeCollatz.geometric_family_descends
+#print axioms FormalDerivativeCollatz.collatz_one_step_of_shift
+#print axioms FormalDerivativeCollatz.realizes_replicate_one_aux
+#print axioms FormalDerivativeCollatz.long_ascent_family
+#print axioms FormalDerivativeCollatz.pow_div_odd_unique
+#print axioms FormalDerivativeCollatz.realizes_word_unique_of_odd
+#print axioms FormalDerivativeCollatz.no_uniform_descent_bound
