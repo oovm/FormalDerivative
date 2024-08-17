@@ -11,6 +11,8 @@ import FormalDerivativeSchanuel.RatFuncResidue
 import FormalDerivativeSchanuel.AxN1Bridge
 import FormalDerivativeSchanuel.AxN1Rational
 import FormalDerivativeSchanuel.AxN1Algebraic
+import FormalDerivativeSchanuel.AxN2Forms
+import FormalDerivativeSchanuel.AxN2Rank
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -52,3 +54,10 @@ import FormalDerivativeSchanuel.AxN1Algebraic
 #print axioms FormalDerivativeSchanuel.AxN1Algebraic.deriv_eval₂
 #print axioms FormalDerivativeSchanuel.AxN1Algebraic.x_transcendental_over_Cy
 #print axioms FormalDerivativeSchanuel.AxN1Algebraic.algebraicIndependent_pair
+#print axioms FormalDerivativeSchanuel.AxN2Forms.deriv_evalAt_pairingForm
+#print axioms FormalDerivativeSchanuel.AxN2Forms.kaehler_eq_zero_of_eval_eq_zero
+#print axioms FormalDerivativeSchanuel.AxN2Forms.deriv_eq_zero_of_smul_eq
+#print axioms FormalDerivativeSchanuel.AxN2Rank.sum_smul_pairingForm_eq_zero_of_prod_mem_constant
+#print axioms FormalDerivativeSchanuel.AxN2Rank.exists_int_orthogonal_of_constant_orthogonal
+#print axioms FormalDerivativeSchanuel.AxN2Rank.constant_relation_free_of_valuation_rows
+#print axioms FormalDerivativeSchanuel.AxN2Rank.pairingForm_pair_linearIndependent_of_constant_relation_free
