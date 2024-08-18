@@ -13,6 +13,7 @@ import FormalDerivativeSchanuel.AxN1Rational
 import FormalDerivativeSchanuel.AxN1Algebraic
 import FormalDerivativeSchanuel.AxN2Forms
 import FormalDerivativeSchanuel.AxN2Rank
+import FormalDerivativeSchanuel.AxN2CharP
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -61,3 +62,6 @@ import FormalDerivativeSchanuel.AxN2Rank
 #print axioms FormalDerivativeSchanuel.AxN2Rank.exists_int_orthogonal_of_constant_orthogonal
 #print axioms FormalDerivativeSchanuel.AxN2Rank.constant_relation_free_of_valuation_rows
 #print axioms FormalDerivativeSchanuel.AxN2Rank.pairingForm_pair_linearIndependent_of_constant_relation_free
+#print axioms FormalDerivativeSchanuel.AxN2CharP.natCast_prime_eq_zero
+#print axioms FormalDerivativeSchanuel.AxN2CharP.exists_antiderivative_prime_over_X
+#print axioms FormalDerivativeSchanuel.AxN2CharP.ratFuncDerivation_X_pow_eq_zero

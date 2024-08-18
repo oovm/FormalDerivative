@@ -16,3 +16,4 @@ import FormalDerivativeSchanuel.AxN1Rational
 import FormalDerivativeSchanuel.AxN1Algebraic
 import FormalDerivativeSchanuel.AxN2Forms
 import FormalDerivativeSchanuel.AxN2Rank
+import FormalDerivativeSchanuel.AxN2CharP
