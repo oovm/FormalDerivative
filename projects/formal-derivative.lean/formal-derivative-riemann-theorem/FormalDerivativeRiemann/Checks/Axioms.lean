@@ -103,3 +103,12 @@ open FormalDerivativeRiemann
 #print axioms norm_root
 #print axioms norm_neg_root
 #print axioms critical_line
+#print axioms familyL_root_normSq
+#print axioms frobeniusDegreeForm_nonneg_iff
+#print axioms hasse_of_degree_nonneg
+#print axioms degree_nonneg_of_hasse
+#print axioms abs_le_two_sqrt
+#print axioms familyL_root_conj
+#print axioms familyL_functional
+#print axioms familyL_root_reciprocal
+#print axioms familyL_critical_line
