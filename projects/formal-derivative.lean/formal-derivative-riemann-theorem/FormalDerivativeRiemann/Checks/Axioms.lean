@@ -112,3 +112,7 @@ open FormalDerivativeRiemann
 #print axioms familyL_functional
 #print axioms familyL_root_reciprocal
 #print axioms familyL_critical_line
+#print axioms coeff_lowPart
+#print axioms monicDegM_injective
+#print axioms monicDegM_surjective
+#print axioms sum_chi_monicDegM
