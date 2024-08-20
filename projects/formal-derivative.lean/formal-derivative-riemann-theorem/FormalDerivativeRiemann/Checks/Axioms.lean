@@ -116,3 +116,15 @@ open FormalDerivativeRiemann
 #print axioms monicDegM_injective
 #print axioms monicDegM_surjective
 #print axioms sum_chi_monicDegM
+#print axioms chiBZ_mul
+#print axioms chiCZ_mul
+#print axioms sum_chiBZ
+#print axioms sum_chiCZ
+#print axioms chiMB_one
+#print axioms chiMC_one
+#print axioms sum_chiMB_monic
+#print axioms sum_chiMC_monic
+#print axioms readingsB
+#print axioms readingsC
+#print axioms critical_line_B
+#print axioms critical_line_C
