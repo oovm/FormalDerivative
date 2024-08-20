@@ -16,3 +16,4 @@ import FormalDerivativeRiemann.F3Readings
 import FormalDerivativeRiemann.F3CriticalLine
 import FormalDerivativeRiemann.QuadraticFamily
 import FormalDerivativeRiemann.CubicModulus
+import FormalDerivativeRiemann.F3Family
