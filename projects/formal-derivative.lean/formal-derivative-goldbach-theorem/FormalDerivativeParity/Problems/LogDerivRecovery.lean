@@ -299,6 +299,25 @@ theorem logDeriv_eq_iff_ratio {A B : F⟦X⟧} (hA : coeff 0 A = 1) (hB : coeff 
       exact one_ne_zero
     rw [hB, logDeriv_mul A φ ha0 hφ0', logDeriv_eq_zero hEφ, add_zero]
 
+/-- **反向定理（系数形式）**：两个归一化因子的读数相同，当且仅当它们的比
+`φ` 常数项为 `1`，且所有非 `p` 倍数的系数为零，即 `φ ∈ 1 + T^p·F[[T^p]]`。 -/
+theorem logDeriv_eq_iff_coeff {A B : F⟦X⟧} (hA : coeff 0 A = 1)
+    (hB : coeff 0 B = 1) :
+    logDeriv A = logDeriv B ↔
+      ∃ φ : F⟦X⟧, B = A * φ ∧ coeff 0 φ = 1 ∧
+        ∀ n, ¬ p ∣ n → coeff n φ = 0 := by
+  rw [logDeriv_eq_iff_ratio hA hB]
+  constructor
+  · rintro ⟨φ, hB, hE, h0⟩
+    refine ⟨φ, hB, h0, fun n hn => ?_⟩
+    rcases (eulerHasse_eq_zero_iff_pow_char (p := p) (φ := φ)).mp hE n with hd | hc
+    · exact absurd hd hn
+    · exact hc
+  · rintro ⟨φ, hB, h0, hcoeff⟩
+    refine ⟨φ, hB, ?_, h0⟩
+    exact (eulerHasse_eq_zero_iff_pow_char (p := p) (φ := φ)).mpr fun n =>
+      (em (p ∣ n)).elim (fun hd => Or.inl hd) (fun hn => Or.inr (hcoeff n hn))
+
 end CharPAmbiguity
 
 end FormalDerivativeParity
