@@ -98,3 +98,11 @@ open FormalDerivativeParity
 #print axioms fixed_sum_compat_iff
 #print axioms crt_particular_solution
 #print axioms fixed_sum_coset
+#print axioms rootIdeal_pow
+#print axioms rootIdeal_unique
+#print axioms isKthPower_iff_rootIdeal_principal
+#print axioms not_isKthPower_of_rootIdeal_not_principal
+#print axioms int_unit_obstruction
+#print axioms classObstructionIdeal_sq
+#print axioms classObstructionIdeal_not_principal
+#print axioms two_not_square_in_ZsqrtNegFive
