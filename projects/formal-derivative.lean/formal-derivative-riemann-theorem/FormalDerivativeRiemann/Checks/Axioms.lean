@@ -128,3 +128,8 @@ open FormalDerivativeRiemann
 #print axioms readingsC
 #print axioms critical_line_B
 #print axioms critical_line_C
+#print axioms dedekindLocal_eq_splittingLocalFactor
+#print axioms localSeries_one
+#print axioms localSeries_neg_one
+#print axioms localSeries_zero
+#print axioms localSeries_matches_idealCount
