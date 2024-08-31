@@ -30,6 +30,8 @@
 | `FormalDerivativeParity.Problems.LogDerivRecovery` | 对数导数恢复 Euler 因子、整性障碍与特征 `p` 歧义 |
 | `FormalDerivativeParity.Problems.PowerRecovery` | 局部重数整除与幂恢复、范数障碍 |
 | `FormalDerivativeParity.Problems.DivisibilityIndependence` | 整除事件的相关性、固定和相容性与 CRT 陪集 |
+| `FormalDerivativeParity.Problems.PowerRecoveryCriterion` | 候选根理想、主性与单位的精确幂恢复判据及两个障碍 |
+| `FormalDerivativeParity.Problems.DivisibilityCounts` | 首一样本的精确整除计数、独立性与固定和 CRT 计数 |
 
 ## 构建
 
