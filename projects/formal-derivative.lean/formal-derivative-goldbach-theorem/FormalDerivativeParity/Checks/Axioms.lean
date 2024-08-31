@@ -106,3 +106,11 @@ open FormalDerivativeParity
 #print axioms classObstructionIdeal_sq
 #print axioms classObstructionIdeal_not_principal
 #print axioms two_not_square_in_ZsqrtNegFive
+#print axioms card_monicDeg
+#print axioms card_dvd
+#print axioms card_dvd_mul
+#print axioms card_dvd_both
+#print axioms independent_card
+#print axioms card_dvd_both_eq_zero
+#print axioms card_fixed_sum
+#print axioms card_fixed_sum_self
