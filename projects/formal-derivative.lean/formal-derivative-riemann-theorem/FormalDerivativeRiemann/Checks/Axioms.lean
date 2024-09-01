@@ -133,3 +133,5 @@ open FormalDerivativeRiemann
 #print axioms localSeries_neg_one
 #print axioms localSeries_zero
 #print axioms localSeries_matches_idealCount
+#print axioms dedekindEulerProduct
+#print axioms dedekindEulerProduct_eq
