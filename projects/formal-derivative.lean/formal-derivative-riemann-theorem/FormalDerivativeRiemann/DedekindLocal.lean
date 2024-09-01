@@ -27,6 +27,8 @@ import Mathlib.Tactic
 
 namespace FormalDerivativeRiemann
 
+open scoped BigOperators
+
 /-- 二次域中有理素数的分裂类型。 -/
 inductive SplittingType where
   | split
@@ -145,5 +147,25 @@ theorem localSeries_matches_idealCount (e : SplittingType) (m : ℕ) :
   | ramified =>
       show localSeries 0 m = (1 : ℂ)
       rw [localSeries_zero]
+
+/-! ## 有限 Euler 乘积拼装 -/
+
+/-- 有限素集上的局部因子拼装：每个素数的 `ζ` 因子与 `L` 因子相乘。 -/
+theorem dedekindEulerProduct {ι : Type*} (s : Finset ι) (u : ι → ℂ)
+    (e : ι → SplittingType) :
+    ∏ p ∈ s, dedekindLocal (u p) (splittingChi (e p)) =
+      (∏ p ∈ s, zetaLocal (u p)) *
+        ∏ p ∈ s, lLocal (u p) (splittingChi (e p)) := by
+  simp only [dedekindLocal]
+  exact Finset.prod_mul_distrib
+
+/-- 有限 Euler 乘积等于按分裂类型写出的局部因子之积。 -/
+theorem dedekindEulerProduct_eq {ι : Type*} (s : Finset ι) (u : ι → ℂ)
+    (e : ι → SplittingType) :
+    ∏ p ∈ s, dedekindLocal (u p) (splittingChi (e p)) =
+      ∏ p ∈ s, splittingLocalFactor (e p) (u p) := by
+  apply Finset.prod_congr rfl
+  intro p _
+  exact dedekindLocal_eq_splittingLocalFactor (e p) (u p)
 
 end FormalDerivativeRiemann
