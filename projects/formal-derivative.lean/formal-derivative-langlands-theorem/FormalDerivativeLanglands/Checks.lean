@@ -1,0 +1,33 @@
+/-
+公理审计入口：列出关键导出定理实际依赖的公理。
+-/
+import FormalDerivativeLanglands
+
+#print axioms FormalDerivativeLanglands.localFactor_spec
+#print axioms FormalDerivativeLanglands.logDeriv_spec
+#print axioms FormalDerivativeLanglands.reading_coeff
+#print axioms FormalDerivativeLanglands.RankTwo.cayley_hamilton_two
+#print axioms FormalDerivativeLanglands.RankTwo.two_mul_det_eq
+#print axioms FormalDerivativeLanglands.RankTwo.trace_pow_recurrence
+#print axioms FormalDerivativeLanglands.RankTwo.unipotent_pow
+#print axioms FormalDerivativeLanglands.RankTwo.one_trace_pow
+#print axioms FormalDerivativeLanglands.RankTwo.unipotent_trace_pow
+#print axioms FormalDerivativeLanglands.RankTwo.unipotent_ne_one
+#print axioms FormalDerivativeLanglands.RankTwo.second_reading_separates
+#print axioms FormalDerivativeLanglands.RankTwo.char_two_readings
+#print axioms FormalDerivativeLanglands.ResidueFields.root_sq_two
+#print axioms FormalDerivativeLanglands.ResidueFields.root_sq_neg_two
+#print axioms FormalDerivativeLanglands.ResidueFields.root_cubic
+#print axioms FormalDerivativeLanglands.ResidueFields.cubic_no_root
+#print axioms FormalDerivativeLanglands.ResidueFields.quadratic_two_no_root
+#print axioms FormalDerivativeLanglands.ResidueFields.quadratic_neg_two_no_root
+#print axioms FormalDerivativeLanglands.ResidueFields.to25_mul
+#print axioms FormalDerivativeLanglands.ResidueFields.to25_pow
+#print axioms FormalDerivativeLanglands.ResidueFields.pow25_twelve
+#print axioms FormalDerivativeLanglands.ResidueFields.F25_two_pow12
+#print axioms FormalDerivativeLanglands.ResidueFields.to25b_mul
+#print axioms FormalDerivativeLanglands.ResidueFields.to25b_pow
+#print axioms FormalDerivativeLanglands.ResidueFields.pow25b_twelve
+#print axioms FormalDerivativeLanglands.ResidueFields.F25_neg_two_pow12
+#print axioms FormalDerivativeLanglands.ResidueFields.pow125_sixty_two
+#print axioms FormalDerivativeLanglands.ResidueFields.pow125_sixty_two_add
