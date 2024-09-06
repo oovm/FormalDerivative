@@ -186,13 +186,19 @@ def pow125 : ℕ → ZMod 5 × ZMod 5 × ZMod 5 → ZMod 5 × ZMod 5 × ZMod 5
   | 0, _ => (1, 0, 0)
   | n + 1, x => mul125 x (pow125 n x)
 
+section HighRecDepth
+
+set_option maxRecDepth 100000
+
 /-- `(s-1)^62 = -1` 的模型计算。 -/
 theorem pow125_sixty_two : pow125 62 (4, 1, 0) = (4, 0, 0) := by
-  native_decide
+  decide
 
 /-- `(s+1)^62 = -1` 的模型计算。 -/
 theorem pow125_sixty_two_add : pow125 62 (1, 1, 0) = (4, 0, 0) := by
-  native_decide
+  decide
+
+end HighRecDepth
 
 end ResidueFields
 
