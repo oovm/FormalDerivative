@@ -134,5 +134,14 @@ open FormalDerivative
 #print axioms ds_deg_lower_of_W_ne_zero
 #print axioms ds_deg_of_W_eq_zero
 #print axioms ds_deg_lower
+#print axioms weighted_relation_identity
+#print axioms log_pow_of_mul
+#print axioms logWeight_defect_zero
+#print axioms logWeight_cleared
+#print axioms degWeight_mul
+#print axioms example_deg_gap
+#print axioms example_deg_defect
+#print axioms example_deg_defect_ne_zero
+#print axioms example_dsW_ne_zero
 #print axioms generalized_fermat_no_nonconstant
 #print axioms catalan_no_nonconstant
