@@ -158,9 +158,37 @@ FLT 基线，本包不重证。
 `n = 0` 时关系退化为 `1`，任意权重都稳定（`fermatRelation_stable_zero`），
 所以 `n ≠ 0` 不能去掉。
 
-## 三个对照实验（函数域）
+## 对照实验（函数域）
 
 三项实验分别只改动费马条件的一处：把指数拆开、把一项固定为常数、允许等式留下小余项。
+它们说明这些题适合作对照；其中平方立方差另给出可搬运的加权恒等式（见下），
+而广义费马与 Catalan 的排除目前仍走多项式根基链，不等于已在纯形式乘法底座上完成证明。
+
+### 一个关系、两个权重（形式乘法底座）
+
+`FormalDerivativeFermat.Experiments.WeightedLog` 把“证明是否落在形式乘法底座上”写成可检验的恒等式。
+取关系 `F = X^3 - Y^2`，任取在非零元素上满足 `ℓ(ab) = ℓ(a) + ℓ(b)` 的权重，定义
+
+- `weightGap ℓ X Y = 3 ℓ(X) - 2 ℓ(Y)`（`Ξ_ℓ`，只用乘法与幂）；
+- `weightedMul ℓ a = a * ℓ(a)`（`D_ℓ`）；
+- `relationDefect ℓ X Y F = D_ℓ(X^3) - D_ℓ(Y^2) - D_ℓ(F)`（`Δ_ℓ`）。
+
+`weighted_relation_identity` 给出 `Y^2 Ξ_ℓ = F(ℓ(F) - 3ℓ(X)) + Δ_ℓ`：
+只用乘法律与关系本身，不对减号求导，也不预设实际算术 `F₁` 存在。
+`log_pow_of_mul` 说明任何乘法权重都满足正幂律，从而进入该恒等式。
+
+在同一组 `X = t^2 + 1`、`Y = t^3 + (3/2)t`、`F = 1 + (3/4)t^2` 上：
+
+- `degWeight`（`ℓ = deg`）：`example_deg_gap : Ξ_ℓ = 0`，
+  `example_deg_defect : Δ_ℓ = 4F`，`example_deg_defect_ne_zero : Δ_ℓ ≠ 0`。
+  乘法权重完全合法，却看不见相减后留下的二次项。
+- `logWeight D`（`ℓ = Dg/g`，`D` 为特征零域上的任意导子）：
+  `logWeight_defect_zero : Δ_ℓ = 0`，`logWeight_cleared` 给出
+  `Y(3X'Y - 2XY') = XF' - 3X'F`；`example_dsW_ne_zero` 表明同一对多项式在此权重下 `Ξ_ℓ ≠ 0`。
+
+`Δ_ℓ` 可以算错也可以算对：`deg` 与 `g'/g` 分别给出反例与正例。
+注意 `deg F ≥ m + 1` 的数量界还要用普通导子降低次数（见下一小节），
+它不是形式乘积律赠送的信息。
 
 ### Davenport–Stothers 平方立方差
 
@@ -172,6 +200,10 @@ FLT 基线，本包不重证。
   `deg(X^3 - Y^2) ≥ m + 1`；
 - `ds_deg_of_W_eq_zero`：`W = 0` 且余项非零时，`deg(X^3 - Y^2) = 6m`；
 - `ds_deg_lower`：合两分支，不假设 `W ≠ 0`，直接得到 `deg(X^3 - Y^2) ≥ m + 1`。
+
+这一节是上一小节对数导数权重的多项式模型：`dsW` 是 `Ξ_{g'/g}` 的清分母形式，
+`dsW_identity` 就是 `logWeight_cleared` 的特化；最后的次数下界额外使用
+`natDegree_derivative_le`。
 
 验收样例（`ℚ[t]`）：`X = t^2 + 1`、`Y = t^3 + (3/2)t` 的余项为 `1 + (3/4)t^2`、
 `W = -3 ≠ 0`，在 `m = 1` 处下界取等；`X = t^2`、`Y = 2t^3` 的 `W = 0` 而余项 `-3t^6` 非零，
