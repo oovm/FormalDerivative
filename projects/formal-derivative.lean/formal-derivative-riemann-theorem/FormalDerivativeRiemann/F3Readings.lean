@@ -14,7 +14,8 @@ import FormalDerivativeRiemann.F3LFunction
 
 * 第一读数：`[u]δL/L = Σ_{deg P = 1} χ(P)`。三个一次首一素元 `T - j` 都整除模
   `T³ - T`，在 `j` 处取零，特征全为零，故第一读数为 `0`（`firstReading`）。
-* 第二读数：`[u²]δL/L = 2·Σ_{二次素元}χ(P) + 2·Σ_{一次素元}χ(P)²`。
+* 第二读数：`[u²]δL/L = 2·Σ_{二次素元}χ(P) + Σ_{一次素元}χ(P)²`。
+  一次素元的平方项来自局部因子的 `k = 2` 项，权重为 `deg(P) = 1`，不带因子 2。
   九个首一二次式中恰三个无根（不可约，`irreducible_monicQuad`）：
   `T² + 1`、`T² + T + 2`、`T² + 2T + 2`，特征值都是 `+1`（`quadReading_eq_three`）；
   一次项的平方特征和为零。故第二读数为 `6`（`secondReading_eq_six`）。
@@ -230,9 +231,12 @@ theorem quadReading_eq_three : quadReading = 3 := by
         Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, mul_one]
       norm_cast
 
-/-- 第二读数：`2·Σ_{二次素元}χ + 2·Σ_{一次素元}χ² = 6`。 -/
+/-- 第二读数：`2·Σ_{二次素元}χ + Σ_{一次素元}χ² = 6`。
+
+一次素元的平方项来自 `k = 2` 的局部项，权重是 `deg(P) = 1`，不再乘 2。
+本例中该项为零，所以错误的 `2·Σχ²` 写法也碰巧同值；`F5Quadratic` 用 `𝔽₅` 否决它。 -/
 theorem secondReading_eq_six :
-    2 * quadReading + 2 * ∑ j : ZMod 3, quadChar (X - C j) ^ 2 = 6 := by
+    2 * quadReading + ∑ j : ZMod 3, quadChar (X - C j) ^ 2 = 6 := by
   have h : ∑ j : ZMod 3, quadChar (X - C j) ^ 2 = 0 := by
     refine Finset.sum_eq_zero (fun j _ => ?_)
     rw [quadChar_linear, zero_pow]
