@@ -150,3 +150,14 @@ open FormalDerivativeRiemann
 #print axioms logDeriv_coeff_of_readings
 #print axioms Lchi_eq_poly
 #print axioms Lchi_zero_critical
+#print axioms linSum5_eq
+#print axioms linSqSum5_eq
+#print axioms irrSum5_eq
+#print axioms quadSum5_eq
+#print axioms r2_correct
+#print axioms r2_wrong
+#print axioms readings_agree
+#print axioms wrong_formula_contradicts
+#print axioms chi5_linear
+#print axioms chi5_monicQuad
+#print axioms critical_line_F5
