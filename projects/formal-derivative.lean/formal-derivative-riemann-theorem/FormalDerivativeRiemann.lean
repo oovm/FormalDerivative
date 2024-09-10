@@ -18,3 +18,4 @@ import FormalDerivativeRiemann.QuadraticFamily
 import FormalDerivativeRiemann.CubicModulus
 import FormalDerivativeRiemann.F3Family
 import FormalDerivativeRiemann.DedekindLocal
+import FormalDerivativeRiemann.F3Closed
