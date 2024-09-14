@@ -29,3 +29,4 @@ import FormalDerivativeParity.Problems.PowerRecovery
 import FormalDerivativeParity.Problems.DivisibilityIndependence
 import FormalDerivativeParity.Problems.PowerRecoveryCriterion
 import FormalDerivativeParity.Problems.DivisibilityCounts
+import FormalDerivativeParity.Problems.FractionalPowerCriterion
