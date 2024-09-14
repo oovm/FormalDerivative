@@ -114,3 +114,7 @@ open FormalDerivativeParity
 #print axioms card_dvd_both_eq_zero
 #print axioms card_fixed_sum
 #print axioms card_fixed_sum_self
+#print axioms rootFracIdeal_pow
+#print axioms rootFracIdeal_unique
+#print axioms isKthPower_iff_rootFracIdeal_principal_and_unit
+#print axioms numberField_isKthPower_iff_rootFracIdeal_principal_and_unit
