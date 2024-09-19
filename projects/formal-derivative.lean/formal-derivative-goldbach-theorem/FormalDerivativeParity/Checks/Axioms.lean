@@ -118,3 +118,7 @@ open FormalDerivativeParity
 #print axioms rootFracIdeal_unique
 #print axioms isKthPower_iff_rootFracIdeal_principal_and_unit
 #print axioms numberField_isKthPower_iff_rootFracIdeal_principal_and_unit
+#print axioms ramification_mul_emultiplicity_span
+#print axioms gaussian_two_eq
+#print axioms gaussian_five_eq
+#print axioms gaussian_three_prime
