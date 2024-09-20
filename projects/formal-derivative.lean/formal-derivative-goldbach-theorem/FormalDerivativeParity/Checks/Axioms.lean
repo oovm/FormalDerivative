@@ -122,3 +122,7 @@ open FormalDerivativeParity
 #print axioms gaussian_two_eq
 #print axioms gaussian_five_eq
 #print axioms gaussian_three_prime
+#print axioms golden_add
+#print axioms golden_mul
+#print axioms golden_log_abs
+#print axioms golden_log_pos
