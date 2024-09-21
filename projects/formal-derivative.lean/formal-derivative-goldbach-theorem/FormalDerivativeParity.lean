@@ -32,3 +32,4 @@ import FormalDerivativeParity.Problems.DivisibilityCounts
 import FormalDerivativeParity.Problems.FractionalPowerCriterion
 import FormalDerivativeParity.Problems.ExtensionNormReadings
 import FormalDerivativeParity.Problems.SUnitLogReading
+import FormalDerivativeParity.Problems.DedekindZetaReadings
