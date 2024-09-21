@@ -126,3 +126,7 @@ open FormalDerivativeParity
 #print axioms golden_mul
 #print axioms golden_log_abs
 #print axioms golden_log_pos
+#print axioms idealLogNorm_pow
+#print axioms idealLogNorm_prime_pow
+#print axioms normAggregate_eq_card_mul_log
+#print axioms gaussian_split_same_norm
