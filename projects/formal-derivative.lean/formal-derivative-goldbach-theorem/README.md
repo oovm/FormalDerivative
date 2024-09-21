@@ -32,6 +32,10 @@
 | `FormalDerivativeParity.Problems.DivisibilityIndependence` | 整除事件的相关性、固定和相容性与 CRT 陪集 |
 | `FormalDerivativeParity.Problems.PowerRecoveryCriterion` | 候选根理想、主性与单位的精确幂恢复判据及两个障碍 |
 | `FormalDerivativeParity.Problems.DivisibilityCounts` | 首一样本的精确整除计数、独立性与固定和 CRT 计数 |
+| `FormalDerivativeParity.Problems.FractionalPowerCriterion` | 分式理想上的候选根、主性与单位幂判据（任意数域） |
+| `FormalDerivativeParity.Problems.ExtensionNormReadings` | 扩域的分歧指数比较、范数接口与 `ℚ(i)` 对照 |
+| `FormalDerivativeParity.Problems.SUnitLogReading` | `ℚ(√5)` 的 `S`-单位实嵌入对数读数 |
+| `FormalDerivativeParity.Problems.DedekindZetaReadings` | 理想 `log N` 读数、幂贡献与范数聚合信息损失 |
 
 ## 构建
 
