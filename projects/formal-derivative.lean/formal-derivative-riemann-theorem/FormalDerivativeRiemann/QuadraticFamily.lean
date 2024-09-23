@@ -140,6 +140,41 @@ theorem degree_nonneg_of_hasse {q a : ℝ} (hq : 0 < q) (h : a ^ 2 ≤ 4 * q) :
     ∀ x y : ℝ, 0 ≤ frobeniusDegreeForm q a x y :=
   (frobeniusDegreeForm_nonneg_iff hq).mpr h
 
+/-- 几何事实中的次数形式：`deg([m] - [n]π) = m² - a m n + q n²`。 -/
+def frobeniusDegreeFormMN (q a m n : ℝ) : ℝ :=
+  m ^ 2 - a * m * n + q * n ^ 2
+
+/-- 两种写法只差交换变量。 -/
+theorem frobeniusDegreeFormMN_eq (q a m n : ℝ) :
+    frobeniusDegreeFormMN q a m n = frobeniusDegreeForm q a n m := by
+  unfold frobeniusDegreeFormMN frobeniusDegreeForm
+  ring
+
+/-- `m² - a m n + q n²` 全平面非负，当且仅当 `a² ≤ 4q`。 -/
+theorem frobeniusDegreeFormMN_nonneg_iff {q a : ℝ} (hq : 0 < q) :
+    (∀ m n : ℝ, 0 ≤ frobeniusDegreeFormMN q a m n) ↔ a ^ 2 ≤ 4 * q := by
+  rw [← frobeniusDegreeForm_nonneg_iff hq]
+  constructor
+  · intro h x y
+    have := h y x
+    rwa [frobeniusDegreeFormMN_eq] at this
+  · intro h m n
+    rw [frobeniusDegreeFormMN_eq]
+    exact h n m
+
+/-- 由几何事实 `deg([m] - [n]π) = m² - a m n + q n² ≥ 0` 推出 Hasse 界。
+几何输入只剩“`a` 是 Frobenius 迹”这一识别。 -/
+theorem hasse_of_frobenius_degree {q a : ℝ} (hq : 0 < q)
+    (h : ∀ m n : ℝ, 0 ≤ frobeniusDegreeFormMN q a m n) : a ^ 2 ≤ 4 * q :=
+  (frobeniusDegreeFormMN_nonneg_iff hq).mp h
+
+/-- 符号对齐：`L = 1 - a u + q u²` 的一次项系数是 `-a`。 -/
+theorem familyL_reading (q a : ℝ) (u : ℂ) :
+    familyL q a u = 1 + ((-a : ℝ) : ℂ) * u + (q : ℂ) * u ^ 2 := by
+  unfold familyL
+  push_cast
+  ring
+
 /-- Hasse 界写成通常的 `|a| ≤ 2√q`。 -/
 theorem abs_le_two_sqrt {q a : ℝ} (hq : 0 ≤ q) (h : a ^ 2 ≤ 4 * q) :
     |a| ≤ 2 * Real.sqrt q := by
