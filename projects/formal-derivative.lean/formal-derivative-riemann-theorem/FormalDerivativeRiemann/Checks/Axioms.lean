@@ -112,6 +112,9 @@ open FormalDerivativeRiemann
 #print axioms familyL_functional
 #print axioms familyL_root_reciprocal
 #print axioms familyL_critical_line
+#print axioms frobeniusDegreeFormMN_nonneg_iff
+#print axioms hasse_of_frobenius_degree
+#print axioms familyL_reading
 #print axioms coeff_lowPart
 #print axioms monicDegM_injective
 #print axioms monicDegM_surjective
