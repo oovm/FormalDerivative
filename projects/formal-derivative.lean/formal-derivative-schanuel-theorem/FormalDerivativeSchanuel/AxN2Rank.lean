@@ -28,7 +28,7 @@ c₁ • ω₁ + c₂ • ω₂ = 0,     c₁, c₂ ∈ C,
 `(a, b)` 与所有行正交。这是“常系数关系 ⇒ 整数关系”的纯线性代数部分。
 
 **剩余接口**（`constant_relation_free_of_valuation_rows`）：
-把几何部分（留数公式：形式关系给出所有赋值行的正交；
+把几何部分（留数公式：常系数形式关系给出所有赋值行的正交；
 除子原理：与所有赋值行正交迫使 `y₁^a y₂^b ∈ C`）显式列为假设，
 再由乘法独立性排除常系数关系。这正是 mathlib 目前缺少的
 “正规射影模型 + 素除子留数”层；本文件不把它伪装成已证内容。
@@ -223,16 +223,19 @@ theorem constant_relation_free_of_valuation_rows
     (_hpair₁ : D x₁ = D (y₁ : K) / (y₁ : K))
     (_hpair₂ : D x₂ = D (y₂ : K) / (y₂ : K))
     {ι : Type*} (r : ι → ℤ × ℤ)
-    (hres : ∀ c₁ c₂ : K,
-      c₁ • pairingForm D hD x₁ y₁ + c₂ • pairingForm D hD x₂ y₂ = 0 →
-        ∀ i, c₁ * ((r i).1 : K) + c₂ * ((r i).2 : K) = 0)
+    (hres : ∀ c₁ c₂ : Ck,
+      (c₁ : K) • pairingForm D hD x₁ y₁ + (c₂ : K) • pairingForm D hD x₂ y₂ = 0 →
+        ∀ i, c₁ * ((r i).1 : Ck) + c₂ * ((r i).2 : Ck) = 0)
     (hdiv : ∀ a b : ℤ, (∀ i, a * (r i).1 + b * (r i).2 = 0) →
       ((y₁ : K) ^ a * (y₂ : K) ^ b) ∈ Ck)
     (hind : ∀ a b : ℤ, ((y₁ : K) ^ a * (y₂ : K) ^ b) ∈ Ck →
       a = 0 ∧ b = 0)
-    (c₁ c₂ : K)
-    (hrel : c₁ • pairingForm D hD x₁ y₁ + c₂ • pairingForm D hD x₂ y₂ = 0) :
+    (c₁ c₂ : Ck)
+    (hrel : (c₁ : K) • pairingForm D hD x₁ y₁ +
+      (c₂ : K) • pairingForm D hD x₂ y₂ = 0) :
     c₁ = 0 ∧ c₂ = 0 := by
+  haveI : CharZero Ck :=
+    ⟨fun a b h => Nat.cast_injective (congrArg Subtype.val h)⟩
   by_contra hne
   obtain ⟨a, b, hab, hrow⟩ :=
     exists_int_orthogonal_of_constant_orthogonal r c₁ c₂ (not_and_or.mp hne)
@@ -249,11 +252,14 @@ theorem pairingForm_pair_linearIndependent_of_constant_relation_free
     {x₁ x₂ : K} {y₁ y₂ : Kˣ}
     (hpair₁ : D x₁ = D (y₁ : K) / (y₁ : K))
     (hpair₂ : D x₂ = D (y₂ : K) / (y₂ : K))
-    (hω₁ : pairingForm D hD x₁ y₁ ≠ 0)
     (hconst : ∀ c₁ c₂ : Ck,
       (c₁ : K) • pairingForm D hD x₁ y₁ + (c₂ : K) • pairingForm D hD x₂ y₂ = 0 →
         c₁ = 0 ∧ c₂ = 0) :
     LinearIndependent K ![pairingForm D hD x₁ y₁, pairingForm D hD x₂ y₂] := by
+  have hω₁ : pairingForm D hD x₁ y₁ ≠ 0 := by
+    intro hzero
+    have hc := hconst 1 0 (by rw [hzero]; simp)
+    exact one_ne_zero hc.1
   rw [Fintype.linearIndependent_iff]
   intro g hg i
   have hrel : g 0 • pairingForm D hD x₁ y₁ +
