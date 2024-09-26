@@ -13,6 +13,7 @@ import FormalDerivativeSchanuel.AxN1Rational
 import FormalDerivativeSchanuel.AxN1Algebraic
 import FormalDerivativeSchanuel.AxN2Forms
 import FormalDerivativeSchanuel.AxN2Rank
+import FormalDerivativeSchanuel.AxN2Norm
 import FormalDerivativeSchanuel.AxN2CharP
 
 /-!
@@ -62,6 +63,12 @@ import FormalDerivativeSchanuel.AxN2CharP
 #print axioms FormalDerivativeSchanuel.AxN2Rank.exists_int_orthogonal_of_constant_orthogonal
 #print axioms FormalDerivativeSchanuel.AxN2Rank.constant_relation_free_of_valuation_rows
 #print axioms FormalDerivativeSchanuel.AxN2Rank.pairingForm_pair_linearIndependent_of_constant_relation_free
+#print axioms FormalDerivativeSchanuel.AxN2Norm.ordZero_mul
+#print axioms FormalDerivativeSchanuel.AxN2Norm.ordZero_X_pow
+#print axioms FormalDerivativeSchanuel.AxN2Norm.normOrder_mul
+#print axioms FormalDerivativeSchanuel.AxN2Norm.normOrder_zpow
+#print axioms FormalDerivativeSchanuel.AxN2Norm.normOrder_algebraMap_X
+#print axioms FormalDerivativeSchanuel.AxN2Norm.row_detects_product
 #print axioms FormalDerivativeSchanuel.AxN2CharP.natCast_prime_eq_zero
 #print axioms FormalDerivativeSchanuel.AxN2CharP.exists_antiderivative_prime_over_X
 #print axioms FormalDerivativeSchanuel.AxN2CharP.ratFuncDerivation_X_pow_eq_zero
