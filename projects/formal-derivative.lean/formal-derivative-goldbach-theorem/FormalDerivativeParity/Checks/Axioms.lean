@@ -130,3 +130,6 @@ open FormalDerivativeParity
 #print axioms idealLogNorm_prime_pow
 #print axioms normAggregate_eq_card_mul_log
 #print axioms gaussian_split_same_norm
+#print axioms gaussian_two_add_i_not_associated
+#print axioms gaussian_span_two_add_i_ne_span_two_sub_i
+#print axioms idealLogNorm_prime_pow_succ_sub
