@@ -16,14 +16,19 @@ import FormalDerivativeCollatz.Descent
 
 两者的形式导数都在 `Marked` 中算出：第一族（`replicate r 2`）
 `(markedForm w).c = (3/4)^r`，第二族（`replicate r 1`）`(markedForm w).c = (3/2)^r`。
-但导数只给出收缩/扩张率，真正判断整类下降还需要 `B` 与独立的整除信息：
+给定分支词，形式数据足以写出合法起点应满足的同余式（模 `2^{S_r+1}` 的某个奇剩余类）；
+判断某个具体起点是否满足它，是独立的算术步骤。导数只给出收缩/扩张率与 `B`，
+真正判断整类下降还需要这一步整除信息：
 
 * 下降族用 `realizes_class`（同余算术）确定实现类，再用 `B` 给出阈值；
 * 不降族不用整类同余定理，而是对每个 `n_i = 3^i 2^{r+1-i} - 1` 直接验证
   `v₂(3n_i + 1) = 1`，整除信息逐步骤进入。
 
-最后 `no_uniform_descent_bound` 说明不存在统一的固定步数：若存在，
-取上述 `n` 即与 `r` 步步步上升矛盾（实现词的唯一性保证没有别的分支可走）。
+`no_uniform_descent_bound` 只排除「恰好 `r` 步」的统一长度；更强的前缀形式由
+`no_descending_prefix_same_witness` 给出：同一个 `n = 2^{r+1} - 1`
+对每个 `1 ≤ k ≤ r` 都严格上升，没有任何下降前缀。
+这些见证在 `ℤ₂` 中趋于 `-1`，而 `-1` 在加速奇数映射下固定；
+2-adic 极限存在但不是正整数，普通紧致性因此不足以回答原问题。
 -/
 
 namespace FormalDerivativeCollatz
@@ -219,6 +224,13 @@ theorem realizes_replicate_one_aux (j i k : ℕ) (hjk : j < k) :
         rw [show i + 1 + j = i + (j + 1) by omega,
           show k - 1 - j = k - (j + 1) by omega]
 
+/-- `2^m - 1` 在 `m ≥ 2` 时严格大于 `1`。 -/
+theorem one_lt_two_pow_sub_one {m : ℕ} (hm : 2 ≤ m) : 1 < 2 ^ m - 1 := by
+  have h4 : 4 ≤ 2 ^ m := by
+    have h := Nat.pow_le_pow_right (by norm_num : 0 < 2) hm
+    simpa using h
+  omega
+
 /-- 不降族：对每个 `r ≥ 1`，`n = 2^{r+1} - 1` 的前 `r` 个指数全为 `1`，
 且经过这 `r` 步后仍严格大于自身。
 
@@ -230,11 +242,7 @@ theorem long_ascent_family (r : ℕ) (hr : 1 ≤ r) :
       2 ^ (r + 1) - 1 < iterate (List.replicate r 1) (2 ^ (r + 1) - 1) := by
   have haux := realizes_replicate_one_aux r 0 (r + 1) (by omega)
   have hodd : Odd (2 ^ (r + 1) - 1) := odd_two_pow_sub_one (by omega)
-  have hgt1 : 1 < 2 ^ (r + 1) - 1 := by
-    have h4 : 4 ≤ 2 ^ (r + 1) := by
-      have h := Nat.pow_le_pow_right (by norm_num : 0 < 2) (show 2 ≤ r + 1 by omega)
-      simpa using h
-    omega
+  have hgt1 : 1 < 2 ^ (r + 1) - 1 := one_lt_two_pow_sub_one (by omega)
   have hreal : Realizes (List.replicate r 1) (2 ^ (r + 1) - 1) := by
     simpa using haux.1
   have hiter : iterate (List.replicate r 1) (2 ^ (r + 1) - 1) = 2 * 3 ^ r - 1 := by
@@ -253,6 +261,53 @@ theorem long_ascent_family (r : ℕ) (hr : 1 ≤ r) :
     omega
   exact ⟨hodd, hgt1, hreal, hasc⟩
 
+/-- 同一个见证 `n₀ = 2^{r+1} - 1` 对所有前缀都严格上升。
+
+对每个 `1 ≤ k ≤ r`，第 `k` 步的值是 `n_k = 3^k 2^{r+1-k} - 1`，
+且该词确实被 `n₀` 实现。因此不仅第 `r` 步高于初值，
+前 `r` 步中没有任何一步构成下降前缀。 -/
+theorem same_witness_all_prefixes_ascend (r : ℕ) (hr : 1 ≤ r) :
+    Odd (2 ^ (r + 1) - 1) ∧ 1 < 2 ^ (r + 1) - 1 ∧
+      ∀ k : ℕ, 1 ≤ k → k ≤ r →
+        Realizes (List.replicate k 1) (2 ^ (r + 1) - 1) ∧
+          iterate (List.replicate k 1) (2 ^ (r + 1) - 1) =
+            3 ^ k * 2 ^ (r + 1 - k) - 1 ∧
+          2 ^ (r + 1) - 1 < iterate (List.replicate k 1) (2 ^ (r + 1) - 1) := by
+  refine ⟨odd_two_pow_sub_one (by omega), one_lt_two_pow_sub_one (by omega), ?_⟩
+  intro k hk1 hkr
+  have haux := realizes_replicate_one_aux k 0 (r + 1) (by omega)
+  have hreal : Realizes (List.replicate k 1) (2 ^ (r + 1) - 1) := by
+    simpa using haux.1
+  have hiter : iterate (List.replicate k 1) (2 ^ (r + 1) - 1) =
+      3 ^ k * 2 ^ (r + 1 - k) - 1 := by
+    simpa using haux.2
+  refine ⟨hreal, hiter, ?_⟩
+  rw [hiter]
+  have hltpow : 2 ^ k < 3 ^ k :=
+    Nat.pow_lt_pow_left (by norm_num : 2 < 3) (by omega : k ≠ 0)
+  have hmul : 2 ^ k * 2 ^ (r + 1 - k) < 3 ^ k * 2 ^ (r + 1 - k) :=
+    Nat.mul_lt_mul_of_pos_right hltpow (Nat.two_pow_pos (r + 1 - k))
+  have hpow : 2 ^ (r + 1) = 2 ^ k * 2 ^ (r + 1 - k) := by
+    rw [← pow_add]
+    congr 1
+    omega
+  have hlt : 2 ^ (r + 1) < 3 ^ k * 2 ^ (r + 1 - k) := by
+    rw [hpow]
+    exact hmul
+  have hle : 1 ≤ 2 ^ (r + 1) := by
+    have hpos : 0 < 2 ^ (r + 1) := Nat.two_pow_pos _
+    omega
+  exact Nat.sub_lt_sub_right hle hlt
+
+/-- 同一个见证没有任何下降前缀：对每个 `1 ≤ k ≤ r`，第 `k` 步都高于初值。
+
+这是比「固定步数 `r` 不存在」更强的量词形式：见证不随前缀长度改变。 -/
+theorem no_descending_prefix_same_witness (r : ℕ) (hr : 1 ≤ r) :
+    ∃ n : ℕ, Odd n ∧ 1 < n ∧
+      ∀ k : ℕ, 1 ≤ k → k ≤ r → n < iterate (List.replicate k 1) n := by
+  obtain ⟨hodd, hgt1, hall⟩ := same_witness_all_prefixes_ascend r hr
+  exact ⟨2 ^ (r + 1) - 1, hodd, hgt1, fun k hk1 hkr => (hall k hk1 hkr).2.2⟩
+
 /-! ## 固定步数不存在 -/
 
 /-- 在固定步数 `r` 内存在某个实现词使轨道下降。 -/
@@ -263,7 +318,7 @@ def DescendsWithin (r n : ℕ) : Prop :=
 
 若两个指数都使同一个 `X = 3n + 1` 可除且商为奇数，则指数相等：
 较大的指数会让商多带一个因子 2，与奇数性矛盾。 -/
-theorem pow_div_odd_unique {X a b : ℕ} (ha : 0 < a) (hb : 0 < b)
+theorem pow_div_odd_unique {X a b : ℕ}
     (hda : 2 ^ a ∣ X) (hdb : 2 ^ b ∣ X)
     (hoa : Odd (X / 2 ^ a)) (hob : Odd (X / 2 ^ b)) : a = b := by
   by_contra hab
@@ -317,19 +372,19 @@ theorem realizes_word_unique_of_odd :
   | a :: w, b :: w', n, hn, hw, hw', hlen => by
       obtain ⟨hda, hoa, hta⟩ := (realizes_cons a w n).mp hw
       obtain ⟨hdb, hob, htb⟩ := (realizes_cons b w' n).mp hw'
-      have ha : 0 < a := realizes_pos_of_odd (a :: w) n hn hw a (by simp)
-      have hb : 0 < b := realizes_pos_of_odd (b :: w') n hn hw' b (by simp)
-      have hab : a = b := pow_div_odd_unique ha hb hda hdb hoa hob
+      have hab : a = b := pow_div_odd_unique hda hdb hoa hob
       subst hab
       have hlen' : w.length = w'.length := by simpa using hlen
       have htail : w = w' :=
         realizes_word_unique_of_odd w w' ((3 * n + 1) / 2 ^ a) hoa hta htb hlen'
       rw [htail]
 
-/-- 不存在统一的固定步数：若每个奇数 `n > 1` 都能在某 `r` 步内下降，
+/-- 不存在统一的固定步数：若每个奇数 `n > 1` 都能在**恰好** `r` 步内下降，
 取 `n = 2^{r+1} - 1`，其唯一实现的长度 `r` 词是全 1 词，而它严格上升。
-这划出了研究边界：有限分支分析能证明整类下降，但下降法需要
-「每个奇数都有某个（长度依赖 `n` 的）下降前缀」，而不是统一长度。 -/
+
+`DescendsWithin r n` 要求词长恰好等于 `r`，所以本条的字面结论是
+「没有统一的第 `r` 步使所有起点都低于初值」。更强的「同一起点对所有前缀都不下降」
+见 `no_descending_prefix_same_witness`。 -/
 theorem no_uniform_descent_bound (r : ℕ) (hr : 1 ≤ r) :
     ¬ ∀ n : ℕ, Odd n → 1 < n → DescendsWithin r n := by
   intro hall

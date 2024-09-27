@@ -23,6 +23,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.collatz_one_step_of_shift
 #print axioms FormalDerivativeCollatz.realizes_replicate_one_aux
 #print axioms FormalDerivativeCollatz.long_ascent_family
+#print axioms FormalDerivativeCollatz.one_lt_two_pow_sub_one
+#print axioms FormalDerivativeCollatz.same_witness_all_prefixes_ascend
+#print axioms FormalDerivativeCollatz.no_descending_prefix_same_witness
 #print axioms FormalDerivativeCollatz.pow_div_odd_unique
 #print axioms FormalDerivativeCollatz.realizes_word_unique_of_odd
 #print axioms FormalDerivativeCollatz.no_uniform_descent_bound
