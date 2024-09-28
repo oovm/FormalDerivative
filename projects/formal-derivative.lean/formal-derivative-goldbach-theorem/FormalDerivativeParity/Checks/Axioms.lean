@@ -133,3 +133,7 @@ open FormalDerivativeParity
 #print axioms gaussian_two_add_i_not_associated
 #print axioms gaussian_span_two_add_i_ne_span_two_sub_i
 #print axioms idealLogNorm_prime_pow_succ_sub
+#print axioms minFac_mul_eq_left
+#print axioms semiprime_minFac_structure
+#print axioms balanced_remainder_ne_one
+#print axioms balancedWeight_eq_groupedWeight
