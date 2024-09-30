@@ -36,6 +36,7 @@
 | `FormalDerivativeParity.Problems.ExtensionNormReadings` | 扩域的分歧指数比较、范数接口与 `ℚ(i)` 对照 |
 | `FormalDerivativeParity.Problems.SUnitLogReading` | `ℚ(√5)` 的 `S`-单位实嵌入对数读数 |
 | `FormalDerivativeParity.Problems.DedekindZetaReadings` | 理想 `log N` 读数、幂贡献与范数聚合信息损失 |
+| `FormalDerivativeParity.Estimates.FixedSumFibering` | 固定和半素数余项按较小素因子的无重复分组恒等式 |
 
 ## 构建
 
