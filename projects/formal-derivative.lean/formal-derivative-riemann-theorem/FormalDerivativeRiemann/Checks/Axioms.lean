@@ -164,3 +164,11 @@ open FormalDerivativeRiemann
 #print axioms chi5_linear
 #print axioms chi5_monicQuad
 #print axioms critical_line_F5
+#print axioms euler_second_from_split
+#print axioms c2_3_eq_irr
+#print axioms pairSum3_eq
+#print axioms diagSum3_eq
+#print axioms c2_3_from_readings
+#print axioms class5
+#print axioms pair5
+#print axioms c2_5_from_readings
