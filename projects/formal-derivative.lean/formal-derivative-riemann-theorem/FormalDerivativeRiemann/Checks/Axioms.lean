@@ -172,3 +172,7 @@ open FormalDerivativeRiemann
 #print axioms class5
 #print axioms pair5
 #print axioms c2_5_from_readings
+#print axioms monicDegMG_injective
+#print axioms monicDegMG_surjective
+#print axioms sum_monicOfG_eq_sum_monicDegG
+#print axioms sum_chi_monicDegMG

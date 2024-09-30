@@ -21,3 +21,4 @@ import FormalDerivativeRiemann.DedekindLocal
 import FormalDerivativeRiemann.F3Closed
 import FormalDerivativeRiemann.F5Quadratic
 import FormalDerivativeRiemann.TruncatedEuler
+import FormalDerivativeRiemann.CubicModulusGeneral
