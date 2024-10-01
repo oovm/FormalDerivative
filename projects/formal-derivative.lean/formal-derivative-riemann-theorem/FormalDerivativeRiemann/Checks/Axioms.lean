@@ -176,3 +176,13 @@ open FormalDerivativeRiemann
 #print axioms monicDegMG_surjective
 #print axioms sum_monicOfG_eq_sum_monicDegG
 #print axioms sum_chi_monicDegMG
+#print axioms sum_chi5Res
+#print axioms sum_chi5M_monic
+#print axioms chi5M_linear
+#print axioms chi5M_quad
+#print axioms charCoeff5_zero
+#print axioms charCoeff5_one
+#print axioms charCoeff5_two
+#print axioms charCoeff5_ge_three
+#print axioms Lchi5_eq_poly
+#print axioms Lchi5_zero_critical
