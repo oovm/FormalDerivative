@@ -186,3 +186,10 @@ open FormalDerivativeRiemann
 #print axioms charCoeff5_ge_three
 #print axioms Lchi5_eq_poly
 #print axioms Lchi5_zero_critical
+#print axioms sumEtaM3
+#print axioms affine_M3
+#print axioms point_M3
+#print axioms trace_M3
+#print axioms trace_negM3
+#print axioms reading_trace
+#print axioms sign_discriminated
