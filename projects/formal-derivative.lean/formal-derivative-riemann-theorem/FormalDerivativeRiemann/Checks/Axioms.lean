@@ -193,3 +193,16 @@ open FormalDerivativeRiemann
 #print axioms trace_negM3
 #print axioms reading_trace
 #print axioms sign_discriminated
+#print axioms hasse_derivative_five
+#print axioms P1_on_curve
+#print axioms P1_tangent
+#print axioms P2_on_curve
+#print axioms P2_tangent
+#print axioms P2_second
+#print axioms F_P1_value
+#print axioms F_P1_deriv
+#print axioms F_P2_value
+#print axioms F_P2_deriv
+#print axioms F_P2_second
+#print axioms normF_natDegree_le
+#print axioms stepanov_page
