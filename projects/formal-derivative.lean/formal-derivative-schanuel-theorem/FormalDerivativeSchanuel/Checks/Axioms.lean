@@ -15,6 +15,7 @@ import FormalDerivativeSchanuel.AxN2Forms
 import FormalDerivativeSchanuel.AxN2Rank
 import FormalDerivativeSchanuel.AxN2Norm
 import FormalDerivativeSchanuel.AxN2CharP
+import FormalDerivativeSchanuel.AxNormGeneral
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -72,3 +73,10 @@ import FormalDerivativeSchanuel.AxN2CharP
 #print axioms FormalDerivativeSchanuel.AxN2CharP.natCast_prime_eq_zero
 #print axioms FormalDerivativeSchanuel.AxN2CharP.exists_antiderivative_prime_over_X
 #print axioms FormalDerivativeSchanuel.AxN2CharP.ratFuncDerivation_X_pow_eq_zero
+#print axioms FormalDerivativeSchanuel.AxNormGeneral.normOrder_prod_finset
+#print axioms FormalDerivativeSchanuel.AxNormGeneral.sum_mul_normOrder_eq_finrank
+#print axioms FormalDerivativeSchanuel.AxNormGeneral.row_detects_product_family
+#print axioms FormalDerivativeSchanuel.AxNormGeneral.rowOf_mul
+#print axioms FormalDerivativeSchanuel.AxNormGeneral.rowOf_algebraMap
+#print axioms FormalDerivativeSchanuel.AxNormGeneral.exists_detecting_row
+#print axioms FormalDerivativeSchanuel.AxNormGeneral.transcendental_prod_zpow_of_independent
