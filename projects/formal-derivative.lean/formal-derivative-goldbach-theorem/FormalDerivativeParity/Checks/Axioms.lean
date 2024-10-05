@@ -137,3 +137,15 @@ open FormalDerivativeParity
 #print axioms semiprime_minFac_structure
 #print axioms balanced_remainder_ne_one
 #print axioms balancedWeight_eq_groupedWeight
+#print axioms sieveGood_lt
+#print axioms exists_bad_residue
+#print axioms allowedResidues_card_le
+#print axioms sieveGood_mem_allowed
+#print axioms block_good_card_le
+#print axioms interval_good_card_le
+#print axioms sieveRange_eq_Ico
+#print axioms sievePrime_not_dvd_of_prime
+#print axioms validPairs_card_le
+#print axioms sieveVolume_eq_fifteen
+#print axioms groupedWeight_one_eq_sum_validPairs
+#print axioms fixedSieve_bound
