@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.ZMod
 
 import FormalDerivativeRiemann.CubicModulusGeneral
 import FormalDerivativeRiemann.F5Quadratic
+import FormalDerivativeRiemann.TruncatedEuler
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 1000000
@@ -200,8 +201,7 @@ theorem charCoeff5_two : charCoeff5 2 = 5 := by
     push_cast
     rfl
   rw [h2]
-  have hq := congrArg (fun z : ℤ => (z : ℂ)) quadSum5_eq
-  simpa using hq
+  exact c2_5_from_readings
 
 /-- `n ≥ 3` 时特征和为零。 -/
 theorem charCoeff5_ge_three (n : ℕ) (hn : 3 ≤ n) : charCoeff5 n = 0 := by
