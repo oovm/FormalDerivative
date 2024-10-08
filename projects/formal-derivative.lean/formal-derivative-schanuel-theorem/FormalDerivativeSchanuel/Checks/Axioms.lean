@@ -16,6 +16,8 @@ import FormalDerivativeSchanuel.AxN2Rank
 import FormalDerivativeSchanuel.AxN2Norm
 import FormalDerivativeSchanuel.AxN2CharP
 import FormalDerivativeSchanuel.AxNormGeneral
+import FormalDerivativeSchanuel.AxDerivCompatibility
+import FormalDerivativeSchanuel.AxTraceNorm
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -80,3 +82,12 @@ import FormalDerivativeSchanuel.AxNormGeneral
 #print axioms FormalDerivativeSchanuel.AxNormGeneral.rowOf_algebraMap
 #print axioms FormalDerivativeSchanuel.AxNormGeneral.exists_detecting_row
 #print axioms FormalDerivativeSchanuel.AxNormGeneral.transcendental_prod_zpow_of_independent
+#print axioms FormalDerivativeSchanuel.AxDerivCompatibility.deriv_algHom_apply_eq
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.deriv_galois_apply
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.trace_deriv_top
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.trace_top_eq_smul_trace
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.norm_top_eq_pow
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.logDeriv_norm_top
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.trace_deriv
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.logDeriv_norm
+#print axioms FormalDerivativeSchanuel.AxTraceNorm.deriv_norm
