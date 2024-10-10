@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
@@ -23,6 +24,8 @@ import Mathlib.Tactic
 namespace FormalDerivativeRiemann
 
 open Polynomial
+
+instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 
 /-! ## 普通导数与 Hasse 系数 -/
 
@@ -72,10 +75,6 @@ noncomputable def FB : (ZMod 5)[X] :=
 noncomputable def evalF (a b : ZMod 5) : ZMod 5 :=
   FA.eval a + b * FB.eval a
 
-/-- `F` 的范数 `A² - M B²`。 -/
-noncomputable def normF : (ZMod 5)[X] :=
-  FA ^ 2 - M5 * FB ^ 2
-
 /-- `F` 在 `(0,1)` 取零。 -/
 theorem evalF_P1 : evalF 0 1 = 0 := by
   simp [evalF, FA, FB]
@@ -96,11 +95,87 @@ theorem FA_FB_nonzero : FA ≠ 0 ∧ FB ≠ 0 := by
   · intro h
     have h0 := congrArg (fun p : (ZMod 5)[X] => p.eval 0) h
     simp [FA] at h0
-    exact (by decide : (1 : ZMod 5) ≠ 0) h0
   · intro h
     have h0 := congrArg (fun p : (ZMod 5)[X] => p.eval 0) h
     simp [FB] at h0
-    exact (by decide : (1 : ZMod 5) ≠ 0) h0
+
+/-- `F` 的范数 `A² - M B²`。 -/
+noncomputable def normF : (ZMod 5)[X] :=
+  FA ^ 2 - M5 * FB ^ 2
+
+/-- 范数分解：`normF = -X (X-3)²`。 -/
+theorem normF_factor : normF = -(X * (X - C 3) ^ 2) := by
+  have hdeg : (normF - (-(X * (X - C 3) ^ 2))).natDegree < 5 := by
+    unfold normF FA FB M5
+    compute_degree
+    norm_num
+  have heval : ∀ x : ZMod 5,
+      (normF - (-(X * (X - C 3) ^ 2))).eval x = 0 := by
+    intro x
+    simp [normF, FA, FB, M5]
+    ring_nf
+    have h10 : (10 : ZMod 5) = 0 := by decide
+    have h5 : (5 : ZMod 5) = 0 := by decide
+    rw [h10, h5]
+    ring
+  have hzero := Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero
+    (normF - (-(X * (X - C 3) ^ 2))) Function.injective_id heval
+    (by simpa using hdeg)
+  exact sub_eq_zero.mp hzero
+
+/-- 范数分解的 `C(-1)` 形式，便于读零点重数。 -/
+theorem normF_factor' : normF = C (-1) * (X * (X - C 3) ^ 2) := by
+  rw [normF_factor, ← neg_one_mul]
+  simp
+
+/-- 范数在 `x = 0` 的零点重数为 `1`。 -/
+theorem normF_root_zero : normF.rootMultiplicity 0 = 1 := by
+  rw [normF_factor']
+  rw [rootMultiplicity_C_mul (by decide : (-1 : ZMod 5) ≠ 0)]
+  rw [rootMultiplicity_mul (by
+    exact mul_ne_zero X_ne_zero (pow_ne_zero 2 (X_sub_C_ne_zero 3)))]
+  have hX0 : (X : (ZMod 5)[X]).rootMultiplicity 0 = 1 := by
+    simpa using (rootMultiplicity_X_sub_C_self (x := (0 : ZMod 5)))
+  have h3 : ((X - C 3 : (ZMod 5)[X]) ^ 2).rootMultiplicity 0 = 0 := by
+    apply rootMultiplicity_eq_zero
+    simp [IsRoot, eval_pow]
+    decide
+  rw [hX0, h3]
+
+/-- 范数在 `x = 3` 的零点重数为 `2`。 -/
+theorem normF_root_three : normF.rootMultiplicity 3 = 2 := by
+  rw [normF_factor']
+  rw [rootMultiplicity_C_mul (by decide : (-1 : ZMod 5) ≠ 0)]
+  rw [rootMultiplicity_mul (by
+    exact mul_ne_zero X_ne_zero (pow_ne_zero 2 (X_sub_C_ne_zero 3)))]
+  have hX : (X : (ZMod 5)[X]).rootMultiplicity 3 = 0 := by
+    rw [show (X : (ZMod 5)[X]) = X - C 0 by simp, rootMultiplicity_X_sub_C]
+    decide
+  rw [hX, rootMultiplicity_X_sub_C_pow]
+
+/-- `P₁` 的共轭点 `(0,4)` 处 `F` 非零。 -/
+theorem evalF_conj_P1 : evalF 0 4 ≠ 0 := by
+  rw [show evalF 0 4 = 3 by simp [evalF, FA, FB]; decide]
+  decide
+
+/-- `P₂` 的共轭点 `(3,1)` 处 `F` 非零。 -/
+theorem evalF_conj_P2 : evalF 3 1 ≠ 0 := by
+  rw [show evalF 3 1 = 2 by simp [evalF, FA, FB]; decide]
+  decide
+
+/-- 由范数读出的消失阶：共轭点非零时，它等于 `F` 在该点的阶。 -/
+noncomputable def orderAtF (a : ZMod 5) : ℕ :=
+  normF.rootMultiplicity a
+
+/-- `F` 在 `P₁ = (0,1)` 的消失阶为 `1`。 -/
+theorem F_order_P1 :
+    evalF 0 1 = 0 ∧ evalF 0 4 ≠ 0 ∧ orderAtF 0 = 1 :=
+  ⟨evalF_P1, evalF_conj_P1, normF_root_zero⟩
+
+/-- `F` 在 `P₂ = (3,4)` 的消失阶为 `2`。 -/
+theorem F_order_P2 :
+    evalF 3 4 = 0 ∧ evalF 3 1 ≠ 0 ∧ orderAtF 3 = 2 :=
+  ⟨evalF_P2, evalF_conj_P2, normF_root_three⟩
 
 /-! ## 局部 Taylor/Hasse 数据 -/
 
