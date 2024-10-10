@@ -213,3 +213,8 @@ open FormalDerivativeRiemann
 #print axioms evalF_conj_P2
 #print axioms F_order_P1
 #print axioms F_order_P2
+#print axioms fiber2_card_le_two
+#print axioms fiber2_card_one_of_root
+#print axioms roots2_card
+#print axioms affine_card_eq_sum
+#print axioms affine_point_bound
