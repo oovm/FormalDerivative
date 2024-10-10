@@ -206,3 +206,10 @@ open FormalDerivativeRiemann
 #print axioms F_P2_second
 #print axioms normF_natDegree_le
 #print axioms stepanov_page
+#print axioms normF_factor
+#print axioms normF_root_zero
+#print axioms normF_root_three
+#print axioms evalF_conj_P1
+#print axioms evalF_conj_P2
+#print axioms F_order_P1
+#print axioms F_order_P2
