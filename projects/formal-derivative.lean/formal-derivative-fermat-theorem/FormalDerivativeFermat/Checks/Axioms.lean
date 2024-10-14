@@ -143,5 +143,9 @@ open FormalDerivative
 #print axioms example_deg_defect
 #print axioms example_deg_defect_ne_zero
 #print axioms example_dsW_ne_zero
+#print axioms choose_pred_eq_neg_one
+#print axioms choose_congruence
+#print axioms fermat_poly_identity
+#print axioms fermat_eval_identity
 #print axioms generalized_fermat_no_nonconstant
 #print axioms catalan_no_nonconstant
