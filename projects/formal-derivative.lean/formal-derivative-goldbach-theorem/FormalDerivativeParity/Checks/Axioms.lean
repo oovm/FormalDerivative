@@ -149,3 +149,11 @@ open FormalDerivativeParity
 #print axioms sieveVolume_eq_fifteen
 #print axioms groupedWeight_one_eq_sum_validPairs
 #print axioms fixedSieve_bound
+#print axioms local_root_card_coprime
+#print axioms local_root_card_general
+#print axioms card_roots_pi
+#print axioms root_card_prod_of_local
+#print axioms root_card_prod_coprime
+#print axioms root_card_prod_general
+#print axioms allowedResidues_card_le_general
+#print axioms validPairs_card_le_one_of_dvd
