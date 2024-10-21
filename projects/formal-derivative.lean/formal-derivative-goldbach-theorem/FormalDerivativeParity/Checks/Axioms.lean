@@ -157,3 +157,8 @@ open FormalDerivativeParity
 #print axioms root_card_prod_general
 #print axioms allowedResidues_card_le_general
 #print axioms validPairs_card_le_one_of_dvd
+#print axioms dvd_iff_modEq
+#print axioms filtered_validPairs_card_le_apPrimeCount
+#print axioms validPairs_card_le_apPrimeCount
+#print axioms groupedWeight_le_of_apError
+#print axioms groupedWeight_le_of_dirichletGRH
