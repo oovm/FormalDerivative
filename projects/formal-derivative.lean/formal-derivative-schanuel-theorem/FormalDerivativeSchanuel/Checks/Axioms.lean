@@ -18,6 +18,7 @@ import FormalDerivativeSchanuel.AxN2CharP
 import FormalDerivativeSchanuel.AxNormGeneral
 import FormalDerivativeSchanuel.AxDerivCompatibility
 import FormalDerivativeSchanuel.AxTraceNorm
+import FormalDerivativeSchanuel.AxModel
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -91,3 +92,10 @@ import FormalDerivativeSchanuel.AxTraceNorm
 #print axioms FormalDerivativeSchanuel.AxTraceNorm.trace_deriv
 #print axioms FormalDerivativeSchanuel.AxTraceNorm.logDeriv_norm
 #print axioms FormalDerivativeSchanuel.AxTraceNorm.deriv_norm
+#print axioms FormalDerivativeSchanuel.AxModel.prod_mem_coordField
+#print axioms FormalDerivativeSchanuel.AxModel.prod_val_eq
+#print axioms FormalDerivativeSchanuel.AxModel.transcendental_coordField
+#print axioms FormalDerivativeSchanuel.AxModel.exists_transcendenceBasis_containing
+#print axioms FormalDerivativeSchanuel.AxModel.transcendental_over_baseField
+#print axioms FormalDerivativeSchanuel.AxModel.modelEquiv
+#print axioms FormalDerivativeSchanuel.AxModel.modelEquiv_X
