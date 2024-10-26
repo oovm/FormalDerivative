@@ -218,3 +218,10 @@ open FormalDerivativeRiemann
 #print axioms roots2_card
 #print axioms affine_card_eq_sum
 #print axioms affine_point_bound
+#print axioms monic_M2P
+#print axioms natDegree_M2P
+#print axioms CurveFun.norm_natDegree_le_poleBudget
+#print axioms CurveFun.norm_eval_eq_mul
+#print axioms CurveFun.norm_eval_zero_of_evalAt_zero
+#print axioms sum_rootMultiplicity_le_natDegree
+#print axioms zero_budget
