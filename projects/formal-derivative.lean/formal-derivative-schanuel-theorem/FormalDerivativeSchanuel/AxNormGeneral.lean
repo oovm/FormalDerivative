@@ -167,6 +167,17 @@ theorem rowOf_algebraMap (e : RatFunc k ≃ₐ[k] F) {T : F}
   rw [Algebra.norm_algebraMap, map_pow, hX]
   exact ordZero_X_pow k (Module.finrank F E)
 
+/-- **检测行的显式形式**：行 `rᵢ = rowOf e (yᵢ)` 满足 `r · a = [E : F] ≠ 0`。 -/
+theorem sum_mul_rowOf_eq_finrank (e : RatFunc k ≃ₐ[k] F) {T : F}
+    (he : e (RatFunc.X (K := k)) = T)
+    {ι : Type*} [Fintype ι] {y : ι → E} (hy : ∀ i, y i ≠ 0) (a : ι → ℤ)
+    (hprod : algebraMap F E T = ∏ i, y i ^ a i) :
+    (∑ i, a i * rowOf e (y i) = (Module.finrank F E : ℤ)) ∧
+      (Module.finrank F E : ℤ) ≠ 0 := by
+  refine ⟨?_, by exact_mod_cast (Module.finrank_pos (R := F) (M := E)).ne'⟩
+  rw [← rowOf_prod_finset e Finset.univ y (fun i _ => hy i) a, ← hprod]
+  exact rowOf_algebraMap e he
+
 /-- **每个整数向量都产生检测行**：给定超越生成元 `T` 的模型 `e`
 （`e X = T`）与非零 `yᵢ`，若 `T = ∏ yᵢ ^ aᵢ`，则存在整数行 `r`
 使 `r · a = [E : k(T)] ≠ 0`。与模型层的区别是 `hT` 不再是输入：
@@ -176,11 +187,8 @@ theorem exists_detecting_row (e : RatFunc k ≃ₐ[k] F) {T : F}
     {ι : Type*} [Fintype ι] {y : ι → E} (hy : ∀ i, y i ≠ 0) (a : ι → ℤ)
     (hprod : algebraMap F E T = ∏ i, y i ^ a i) :
     ∃ r : ι → ℤ, (∑ i, a i * r i = (Module.finrank F E : ℤ)) ∧
-      (Module.finrank F E : ℤ) ≠ 0 := by
-  refine ⟨fun i => rowOf e (y i), ?_, ?_⟩
-  · rw [← rowOf_prod_finset e Finset.univ y (fun i _ => hy i) a, ← hprod]
-    exact rowOf_algebraMap e he
-  · exact_mod_cast (Module.finrank_pos (R := F) (M := E)).ne'
+      (Module.finrank F E : ℤ) ≠ 0 :=
+  ⟨fun i => rowOf e (y i), sum_mul_rowOf_eq_finrank e he hy a hprod⟩
 
 end Bridge
 

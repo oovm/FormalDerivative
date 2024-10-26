@@ -38,7 +38,7 @@ local notation "Ck" => constantSubfield D hD
 variable {ι : Type*} [Fintype ι]
 
 /-- 坐标生成域 `E = C(xᵢ, yᵢ)`。 -/
-noncomputable def coordField (x : ι → K) (y : ι → Kˣ) : IntermediateField ↥Ck K :=
+noncomputable abbrev coordField (x : ι → K) (y : ι → Kˣ) : IntermediateField ↥Ck K :=
   IntermediateField.adjoin ↥Ck ((Set.range x) ∪ (Set.range fun i => (y i : K)))
 
 /-- 每个 `xᵢ` 属于坐标域。 -/
@@ -142,7 +142,7 @@ theorem transcendental_over_baseField (x : ι → K) (y : ι → Kˣ)
   exact h.extendScalars ↥(baseField D hD x y B w)
 
 /-- 模型上层域 `F = k(w)`。 -/
-noncomputable def topField (x : ι → K) (y : ι → Kˣ)
+noncomputable abbrev topField (x : ι → K) (y : ι → Kˣ)
     (B : Set ↥(coordField D hD x y)) (w : ↥(coordField D hD x y)) :
     IntermediateField ↥(baseField D hD x y B w) ↥(coordField D hD x y) :=
   IntermediateField.adjoin ↥(baseField D hD x y B w) ({w} : Set ↥(coordField D hD x y))
