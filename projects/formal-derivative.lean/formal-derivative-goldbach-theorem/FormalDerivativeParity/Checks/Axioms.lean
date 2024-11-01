@@ -162,3 +162,12 @@ open FormalDerivativeParity
 #print axioms validPairs_card_le_apPrimeCount
 #print axioms groupedWeight_le_of_apError
 #print axioms groupedWeight_le_of_dirichletGRH
+#print axioms oneTwoWeight_eq
+#print axioms semiprime_eq_balanced_add_outside
+#print axioms primeWeight_ge_of_bounds
+#print axioms sieveVolume_le_48
+#print axioms fixedTerm_le_sub_six
+#print axioms candidateLength_ge_105
+#print axioms fixedSieve_saves_explicit
+#print axioms primeWeight_ge_of_fixedSieve
+#print axioms primeWeight_pos_of_gap
