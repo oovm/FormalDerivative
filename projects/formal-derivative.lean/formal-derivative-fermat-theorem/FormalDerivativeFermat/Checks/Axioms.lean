@@ -147,5 +147,11 @@ open FormalDerivative
 #print axioms choose_congruence
 #print axioms fermat_poly_identity
 #print axioms fermat_eval_identity
+#print axioms cast_sum_Lp
+#print axioms p_mul_eq_zero_iff_cast_eq_zero
+#print axioms pow_eq_of_modEq
+#print axioms fermat_unit_iff_exists_Lp_root
+#print axioms prime_dvd_prod_of_fermat_int
+#print axioms exists_unit_solution_of_mod_six_eq_one
 #print axioms generalized_fermat_no_nonconstant
 #print axioms catalan_no_nonconstant
