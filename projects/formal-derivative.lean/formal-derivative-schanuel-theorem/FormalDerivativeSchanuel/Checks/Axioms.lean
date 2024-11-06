@@ -104,3 +104,8 @@ import FormalDerivativeSchanuel.AxModelRow
 #print axioms FormalDerivativeSchanuel.AxModelRow.finite_coordSet
 #print axioms FormalDerivativeSchanuel.AxModelRow.essFiniteType_coordField
 #print axioms FormalDerivativeSchanuel.AxModelRow.basis_subset_topField
+#print axioms FormalDerivativeSchanuel.AxModelRow.topField_restrictScalars_eq_adjoin_basis
+#print axioms FormalDerivativeSchanuel.AxModelRow.algebraic_topField
+#print axioms FormalDerivativeSchanuel.AxModelRow.finiteDimensional_topField
+#print axioms FormalDerivativeSchanuel.AxModelRow.sum_mul_modelRow
+#print axioms FormalDerivativeSchanuel.AxModelRow.exists_modelRow_detects

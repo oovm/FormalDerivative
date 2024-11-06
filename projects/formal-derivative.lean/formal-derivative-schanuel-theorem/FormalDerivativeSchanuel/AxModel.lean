@@ -65,6 +65,11 @@ theorem prod_val_eq (y : ι → Kˣ) (a : ι → ℤ) :
   classical
   simp [Units.val_zpow_eq_zpow_val]
 
+/-- 坐标域中的乘积元 `w = ∏ yᵢ ^ aᵢ`。 -/
+noncomputable abbrev prodW (x : ι → K) (y : ι → Kˣ) (a : ι → ℤ) :
+    ↥(coordField D hD x y) :=
+  ⟨∏ i, (y i : K) ^ a i, prod_mem_coordField D hD x y a⟩
+
 /-- **乘法独立给出乘积超越**：若 `∏ yᵢ ^ bᵢ ∈ C` 只在 `b = 0` 时成立，则对每个
 `a ≠ 0`，乘积 `w = ∏ yᵢ ^ aᵢ`（作为坐标域的元素）在 `↥C` 上超越。 -/
 theorem transcendental_coordField (x : ι → K) (y : ι → Kˣ) {a : ι → ℤ} (ha : a ≠ 0)
