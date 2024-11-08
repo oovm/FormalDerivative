@@ -27,3 +27,5 @@ import FormalDerivativeRiemann.F3Sign
 import FormalDerivativeRiemann.StepanovF5
 import FormalDerivativeRiemann.FiberBound
 import FormalDerivativeRiemann.StepanovInfra
+import FormalDerivativeRiemann.FiberBridge
+import FormalDerivativeRiemann.StepanovBaseline
