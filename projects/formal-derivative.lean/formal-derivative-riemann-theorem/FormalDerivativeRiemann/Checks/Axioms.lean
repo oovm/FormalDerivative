@@ -225,3 +225,10 @@ open FormalDerivativeRiemann
 #print axioms CurveFun.norm_eval_zero_of_evalAt_zero
 #print axioms sum_rootMultiplicity_le_natDegree
 #print axioms zero_budget
+#print axioms fiberZ_card_le_two
+#print axioms fiberZ_card_le_rootMultiplicity
+#print axioms natDegree_Bpoly
+#print axioms Fbase_norm_ne_zero
+#print axioms poleBudget_Fbase
+#print axioms affine_card_eq_sum_fiberZ
+#print axioms baseline_point_bound
