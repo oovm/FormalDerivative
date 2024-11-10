@@ -21,6 +21,7 @@ import FormalDerivativeParity.Estimates.FixedSieveBound
 import FormalDerivativeParity.Estimates.SquarefreeRootClasses
 import FormalDerivativeParity.Estimates.GRHInterface
 import FormalDerivativeParity.Estimates.RemainderWeights
+import FormalDerivativeParity.Estimates.CRTDecomposition
 import FormalDerivativeParity.Problems.Goldbach
 import FormalDerivativeParity.Problems.TwinPrimes
 import FormalDerivativeParity.Problems.AdmissibleTuples

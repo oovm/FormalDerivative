@@ -313,6 +313,58 @@ theorem sievePrime_not_dvd_of_prime {r : ℕ} (hr : r.Prime) (hr11 : 11 ≤ r) :
   have heq : ℓ = r := (Nat.prime_dvd_prime_iff_eq hℓprime hr).mp hdvd
   omega
 
+/-- 被 `3·5·7` 筛排除的有效项至多三个：真解只能有
+`N - r q ∈ {3, 5, 7}`，而 `q ↦ N - r q` 在有效项上单射。 -/
+theorem badValidPairs_card_le (N r : ℕ) (hr : r.Prime) (hr11 : 11 ≤ r) :
+    ((validPairs N r).filter (fun q => ¬ sieveGood N r q)).card ≤ 3 := by
+  classical
+  have hmaps : ∀ q ∈ (validPairs N r).filter (fun q => ¬ sieveGood N r q),
+      N - r * q ∈ ({3, 5, 7} : Finset ℕ) := by
+    intro q hq
+    rw [Finset.mem_filter] at hq
+    obtain ⟨hqv, hqbad⟩ := hq
+    rw [validPairs, Finset.mem_filter, sieveRange, Finset.mem_Ioc] at hqv
+    obtain ⟨⟨hrq, -⟩, hqprime, hpqprime⟩ := hqv
+    have hrq2 : 2 ≤ N - r * q := hpqprime.two_le
+    by_contra hnotmem
+    apply hqbad
+    intro ℓ hℓ
+    have hspec : ℓ = 3 ∨ ℓ = 5 ∨ ℓ = 7 := by simpa [sievePrimes] using hℓ
+    have hℓprime : ℓ.Prime := by rcases hspec with rfl | rfl | rfl <;> norm_num
+    have hℓle : ℓ ≤ 7 := by rcases hspec with rfl | rfl | rfl <;> norm_num
+    have hℓltq : ℓ < q := by omega
+    constructor
+    · intro hdvd
+      have hdvd' : ℓ ∣ q := Nat.dvd_of_mod_eq_zero hdvd
+      have := (Nat.prime_dvd_prime_iff_eq hℓprime hqprime).mp hdvd'
+      omega
+    · intro hdvd
+      have hdvd' : ℓ ∣ N - r * q := Nat.dvd_of_mod_eq_zero hdvd
+      have hEq : ℓ = N - r * q := (Nat.prime_dvd_prime_iff_eq hℓprime hpqprime).mp hdvd'
+      exact hnotmem (hEq ▸ hℓ)
+  have hinj : Set.InjOn (fun q => N - r * q)
+      ((validPairs N r).filter (fun q => ¬ sieveGood N r q) : Set ℕ) := by
+    intro q1 hq1 q2 hq2 heq
+    rw [Finset.mem_coe] at hq1 hq2
+    rw [Finset.mem_filter] at hq1 hq2
+    obtain ⟨hq1v, -⟩ := hq1
+    obtain ⟨hq2v, -⟩ := hq2
+    rw [validPairs, Finset.mem_filter] at hq1v hq2v
+    obtain ⟨-, -, hpq1⟩ := hq1v
+    obtain ⟨-, -, hpq2⟩ := hq2v
+    have h1 : 2 ≤ N - r * q1 := hpq1.two_le
+    have h2 : 2 ≤ N - r * q2 := hpq2.two_le
+    have hle1 : r * q1 ≤ N := by omega
+    have hle2 : r * q2 ≤ N := by omega
+    have heq'' : N - r * q1 = N - r * q2 := heq
+    have heq' : r * q1 = r * q2 := by
+      calc r * q1 = N - (N - r * q1) := (Nat.sub_sub_self hle1).symm
+        _ = N - (N - r * q2) := by rw [heq'']
+        _ = r * q2 := Nat.sub_sub_self hle2
+    exact Nat.eq_of_mul_eq_mul_left hr.pos heq'
+  have hcard := Finset.card_le_card_of_injOn (fun q => N - r * q) hmaps hinj
+  simpa using hcard
+
 /-- 固定 `r` 的有效项上界：候选长度与筛后块计数加三个例外取较小者。 -/
 theorem validPairs_card_le (N r : ℕ) (hr : r.Prime) (hr11 : 11 ≤ r) :
     (validPairs N r).card ≤
@@ -341,53 +393,7 @@ theorem validPairs_card_le (N r : ℕ) (hr : r.Prime) (hr11 : 11 ≤ r) :
     have hbound := interval_good_card_le N r (r + 1) (candidateLength N r) hnotdvd
     rw [sieveRange_eq_Ico] at hmono
     exact hmono.trans hbound
-  have hbadcard : ((validPairs N r).filter (fun q => ¬ sieveGood N r q)).card ≤ 3 := by
-    have hmaps : ∀ q ∈ (validPairs N r).filter (fun q => ¬ sieveGood N r q),
-        N - r * q ∈ ({3, 5, 7} : Finset ℕ) := by
-      intro q hq
-      rw [Finset.mem_filter] at hq
-      obtain ⟨hqv, hqbad⟩ := hq
-      rw [validPairs, Finset.mem_filter, sieveRange, Finset.mem_Ioc] at hqv
-      obtain ⟨⟨hrq, -⟩, hqprime, hpqprime⟩ := hqv
-      have hrq2 : 2 ≤ N - r * q := hpqprime.two_le
-      by_contra hnotmem
-      apply hqbad
-      intro ℓ hℓ
-      have hspec : ℓ = 3 ∨ ℓ = 5 ∨ ℓ = 7 := by simpa [sievePrimes] using hℓ
-      have hℓprime : ℓ.Prime := by rcases hspec with rfl | rfl | rfl <;> norm_num
-      have hℓle : ℓ ≤ 7 := by rcases hspec with rfl | rfl | rfl <;> norm_num
-      have hℓltq : ℓ < q := by omega
-      constructor
-      · intro hdvd
-        have hdvd' : ℓ ∣ q := Nat.dvd_of_mod_eq_zero hdvd
-        have := (Nat.prime_dvd_prime_iff_eq hℓprime hqprime).mp hdvd'
-        omega
-      · intro hdvd
-        have hdvd' : ℓ ∣ N - r * q := Nat.dvd_of_mod_eq_zero hdvd
-        have hEq : ℓ = N - r * q := (Nat.prime_dvd_prime_iff_eq hℓprime hpqprime).mp hdvd'
-        exact hnotmem (hEq ▸ hℓ)
-    have hinj : Set.InjOn (fun q => N - r * q)
-        ((validPairs N r).filter (fun q => ¬ sieveGood N r q) : Set ℕ) := by
-      intro q1 hq1 q2 hq2 heq
-      rw [Finset.mem_coe] at hq1 hq2
-      rw [Finset.mem_filter] at hq1 hq2
-      obtain ⟨hq1v, -⟩ := hq1
-      obtain ⟨hq2v, -⟩ := hq2
-      rw [validPairs, Finset.mem_filter] at hq1v hq2v
-      obtain ⟨-, -, hpq1⟩ := hq1v
-      obtain ⟨-, -, hpq2⟩ := hq2v
-      have h1 : 2 ≤ N - r * q1 := hpq1.two_le
-      have h2 : 2 ≤ N - r * q2 := hpq2.two_le
-      have hle1 : r * q1 ≤ N := by omega
-      have hle2 : r * q2 ≤ N := by omega
-      have heq'' : N - r * q1 = N - r * q2 := heq
-      have heq' : r * q1 = r * q2 := by
-        calc r * q1 = N - (N - r * q1) := (Nat.sub_sub_self hle1).symm
-          _ = N - (N - r * q2) := by rw [heq'']
-          _ = r * q2 := Nat.sub_sub_self hle2
-      exact Nat.eq_of_mul_eq_mul_left hr.pos heq'
-    have hcard := Finset.card_le_card_of_injOn (fun q => N - r * q) hmaps hinj
-    simpa using hcard
+  have hbadcard := badValidPairs_card_le N r hr hr11
   have hbound2 : (validPairs N r).card ≤
       candidateLength N r / 105 * sieveVolume N +
         min (sieveVolume N) (candidateLength N r % 105) + 3 := by
