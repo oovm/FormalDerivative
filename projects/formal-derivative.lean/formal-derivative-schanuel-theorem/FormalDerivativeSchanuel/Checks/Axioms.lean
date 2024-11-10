@@ -20,6 +20,7 @@ import FormalDerivativeSchanuel.AxDerivCompatibility
 import FormalDerivativeSchanuel.AxTraceNorm
 import FormalDerivativeSchanuel.AxModel
 import FormalDerivativeSchanuel.AxModelRow
+import FormalDerivativeSchanuel.AxResidueOrder
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -109,3 +110,7 @@ import FormalDerivativeSchanuel.AxModelRow
 #print axioms FormalDerivativeSchanuel.AxModelRow.finiteDimensional_topField
 #print axioms FormalDerivativeSchanuel.AxModelRow.sum_mul_modelRow
 #print axioms FormalDerivativeSchanuel.AxModelRow.exists_modelRow_detects
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_inv
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_X_zpow
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.exists_unit_factor
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_inv_eq_zero
