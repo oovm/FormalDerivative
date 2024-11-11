@@ -41,6 +41,7 @@
 | `FormalDerivativeParity.Estimates.SquarefreeRootClasses` | 平方自由模数 `x(N-rx)≡0` 的局部与 CRT 根类计数 |
 | `FormalDerivativeParity.Estimates.GRHInterface` | Dirichlet GRH 与等差数列误差界的显式接口（条件性对照） |
 | `FormalDerivativeParity.Estimates.RemainderWeights` | 素数/半素数余项权重分解、105 筛节省量与正性判据 |
+| `FormalDerivativeParity.Estimates.CRTDecomposition` | 按剩余类分解的 CRT 记账：主项、带符号误差与例外项接线 |
 
 ## 构建
 
