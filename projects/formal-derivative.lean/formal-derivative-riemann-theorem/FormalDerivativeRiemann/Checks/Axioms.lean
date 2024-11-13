@@ -232,3 +232,8 @@ open FormalDerivativeRiemann
 #print axioms poleBudget_Fbase
 #print axioms affine_card_eq_sum_fiberZ
 #print axioms baseline_point_bound
+#print axioms projective_point_bound
+#print axioms y1_spec
+#print axioms y2_spec
+#print axioms order_one_of_Floc0_Floc1
+#print axioms order_two_of_Floc0_Floc1_Floc2

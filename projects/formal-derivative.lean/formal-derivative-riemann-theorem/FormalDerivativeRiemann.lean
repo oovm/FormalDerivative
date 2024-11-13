@@ -29,3 +29,4 @@ import FormalDerivativeRiemann.FiberBound
 import FormalDerivativeRiemann.StepanovInfra
 import FormalDerivativeRiemann.FiberBridge
 import FormalDerivativeRiemann.StepanovBaseline
+import FormalDerivativeRiemann.HasseLocalNonbranch
