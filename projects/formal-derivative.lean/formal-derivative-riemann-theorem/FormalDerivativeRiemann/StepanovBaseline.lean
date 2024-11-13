@@ -5,13 +5,14 @@ import FormalDerivativeRiemann.FiberBridge
 
 对 `M(X)=X(X-1)(X-2)`、`B(X)=∏_{a∉{0,1,2}}(X-a)`，取 `F = y B(x)`。
 
-本文件用有限纤维桥证明 `#C(K) ≤ 2|K|-3`：
+本文件用有限纤维桥证明**仿射点界** `#C_aff(K) ≤ 2|K|-3`：
 
-* 每个 `C(K)` 点都是 `F` 的零点（根纤维由 `y=0`，其余由 `B(a)=0`）；
+* 每个仿射 `C(K)` 点都是 `F` 的零点（根纤维由 `y=0`，其余由 `B(a)=0`）；
 * 逐 `a` 用 `#Z_F(a) ≤ mult_a(N_F)`；
 * 求和后用 `zero_budget` 与 `poleBudget(F)=2|K|-3`。
 
-这条界与逐纤维计数相同，不声称 `Q+O(√Q)`。
+这条界与逐纤维计数相同，不声称 `Q+O(√Q)`。射影模型若只有一个无穷远点，
+则射影点界为 `#C(K) ≤ 2|K|-2`（见 `projective_point_bound`）。
 -/
 
 namespace FormalDerivativeRiemann
@@ -128,7 +129,7 @@ theorem affine_card_eq_sum_fiberZ :
   rw [fiberZ_Fbase]
   rw [Fintype.card_subtype]
 
-/-- **基准 Stepanov 点数界**：`#C(K) ≤ 2|K|-3`。 -/
+/-- **基准 Stepanov 仿射点数界**：`#C_aff(K) ≤ 2|K|-3`。 -/
 theorem baseline_point_bound :
     Fintype.card (AffinePointP (F := F)) ≤ 2 * Fintype.card F - 3 := by
   rw [affine_card_eq_sum_fiberZ]
@@ -141,5 +142,21 @@ theorem baseline_point_bound :
     _ ≤ (Fbase (F := F)).poleBudget := by
         simpa using zero_budget (F := F) (Fbase (F := F)) Finset.univ
     _ = 2 * Fintype.card F - 3 := poleBudget_Fbase
+
+/-- 仿射点加唯一无穷远点的射影计数模型。 -/
+abbrev ProjectivePointP := Option (AffinePointP (F := F))
+
+/-- **射影点界**（仿射点 + 唯一无穷远点）：`#C(K) ≤ 2|K|-2`。 -/
+theorem projective_point_bound :
+    Fintype.card (ProjectivePointP (F := F)) ≤ 2 * Fintype.card F - 2 := by
+  have hQ : 3 ≤ Fintype.card F := by
+    calc 3 = (roots2 (F := F)).card := roots2_card.symm
+      _ ≤ Fintype.card F := Finset.card_le_univ _
+  have hcard : Fintype.card (ProjectivePointP (F := F)) =
+      Fintype.card (AffinePointP (F := F)) + 1 := by
+    simp [ProjectivePointP]
+  rw [hcard]
+  have h := baseline_point_bound (F := F)
+  omega
 
 end FormalDerivativeRiemann
