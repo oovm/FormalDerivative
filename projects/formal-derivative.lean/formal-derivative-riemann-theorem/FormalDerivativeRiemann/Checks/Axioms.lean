@@ -237,3 +237,13 @@ open FormalDerivativeRiemann
 #print axioms y2_spec
 #print axioms order_one_of_Floc0_Floc1
 #print axioms order_two_of_Floc0_Floc1_Floc2
+#print axioms M_eval_zero_of_mem_roots
+#print axioms M_hasse_one_ne_zero_of_mem_roots
+#print axioms branch_b_eq_zero
+#print axioms c2_spec
+#print axioms branch_order_one
+#print axioms branch_order_two
+#print axioms family_count_bound
+#print axioms baseline_poleBudget
+#print axioms baseline_no_strict_improvement
+#print axioms baseline_dimSpace
