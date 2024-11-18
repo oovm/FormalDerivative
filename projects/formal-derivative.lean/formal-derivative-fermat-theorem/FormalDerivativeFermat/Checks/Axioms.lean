@@ -153,5 +153,12 @@ open FormalDerivative
 #print axioms fermat_unit_iff_exists_Lp_root
 #print axioms prime_dvd_prod_of_fermat_int
 #print axioms exists_unit_solution_of_mod_six_eq_one
+#print axioms exists_small_congruence
+#print axioms wDegen_le_max
+#print axioms exists_small_balanced_weight
+#print axioms family_hdeg
+#print axioms family_two_add_prime_pow
+#print axioms example_two_seven_nine
+#print axioms example_new_cost_lt_old
 #print axioms generalized_fermat_no_nonconstant
 #print axioms catalan_no_nonconstant
