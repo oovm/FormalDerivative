@@ -39,9 +39,10 @@
 | `FormalDerivativeParity.Estimates.FixedSumFibering` | 固定和半素数余项按较小素因子的无重复分组恒等式 |
 | `FormalDerivativeParity.Estimates.FixedSieveBound` | 固定模数 `3·5·7` 筛的逐偶数上界（常数比例节省） |
 | `FormalDerivativeParity.Estimates.SquarefreeRootClasses` | 平方自由模数 `x(N-rx)≡0` 的局部与 CRT 根类计数 |
-| `FormalDerivativeParity.Estimates.GRHInterface` | Dirichlet GRH 与等差数列误差界的显式接口（条件性对照） |
+| `FormalDerivativeParity.Estimates.GRHInterface` | Dirichlet GRH、AP 误差界与带符号类读数接口（条件性对照） |
 | `FormalDerivativeParity.Estimates.RemainderWeights` | 素数/半素数余项权重分解、105 筛节省量与正性判据 |
 | `FormalDerivativeParity.Estimates.CRTDecomposition` | 按剩余类分解的 CRT 记账：主项、带符号误差与例外项接线 |
+| `FormalDerivativeParity.Estimates.ParityGenerating` | 截断生成函数 `G_N(1)`、`G_N(-1)` 读数与奇偶正性判据 |
 
 ## 构建
 
