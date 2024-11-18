@@ -1,3 +1,4 @@
+import FormalDerivativeParity.Estimates.CRTDecomposition
 import FormalDerivativeParity.Estimates.SquarefreeRootClasses
 import Mathlib.NumberTheory.DirichletCharacter.Basic
 import Mathlib.Data.Nat.Totient
@@ -176,5 +177,52 @@ theorem groupedWeight_le_of_dirichletGRH
          else ((N - r * (r + 1) : ℕ) : ℝ) / (Nat.totient r : ℝ) +
            E (N - r * (r + 1)) r) :=
   groupedWeight_le_of_apError N R E (hbridge hGRH) hR
+
+/-! ### 带符号的类读数（Liouville / Möbius 接口）
+
+普通 AP 误差界控制的是无符号素数计数。要读出 `G_N(-1)`，黎曼组需要的是
+带乘法符号的类读数。下面把目标对象固定为
+
+    Σ_{r∈I} Σ_{a∈A_r} Σ_{q ∈ J_r, q ≡ a (mod 105)} w(q) λ(N - r q).
+
+`SignedAPErrorBound` 只是**前提**（模型主项与聚合误差），不是已证估计。
+若改用 `μ`：`μ(q²) = 0` 而 `λ(q²) = 1`，平方项必须单列；平衡组 `r < q`
+已经排除 `q = r`，但把类读数扩展到全部候选时不能省略这项修正。
+-/
+
+/-- 带符号的类读数：`q` 素、`q ≡ a (mod 105)`，权重 `w q`，符号 `λ(N - r q)`。 -/
+noncomputable def liouvilleClassSum (N r a : ℕ) (w : ℕ → ℝ) : ℝ :=
+  ∑ q ∈ (sieveRange N r).filter (fun q => q.Prime ∧ q % 105 = a),
+    w q * (-1 : ℝ) ^ omega (N - r * q)
+
+/-- 聚合的带符号类读数：先对剩余类求和，再对 `r ∈ I` 求和。 -/
+noncomputable def signedAPSum (N R : ℕ) (w : ℕ → ℝ) : ℝ :=
+  ∑ r ∈ primeInterval R, ∑ a ∈ allowedClasses N r, liouvilleClassSum N r a w
+
+/-- **带符号 AP 误差接口**：聚合读数与模型主项之差不超过 `E`。
+黎曼组可用两种方式实例化：逐模数绝对误差，或先对 `(r, a)` 聚合再估计
+总误差；后者才可能利用不同剩余类之间的抵消。 -/
+def SignedAPErrorBound (N R : ℕ) (w : ℕ → ℝ) (M : ℕ → ℕ → ℝ) (E : ℝ) : Prop :=
+  |signedAPSum N R w -
+      ∑ r ∈ primeInterval R, ∑ a ∈ allowedClasses N r, M r a| ≤ E
+
+/-- 在有效项上 `N - r q` 是素数，故 `λ(N - r q) = -1`：带符号类读数退化为
+负的类计数，不携带额外的符号信息。这解释了为什么“只用整除条件与非负权重”
+不能从 `G_N(1)` 读出 `G_N(-1)`；符号输入必须来自未被 `validPairs` 截断的
+候选，或其他乘法奇偶结构。 -/
+theorem liouvilleClassSum_validPairs (N r a : ℕ) (w : ℕ → ℝ) :
+    (∑ q ∈ (validPairs N r).filter (fun q => q % 105 = a),
+        w q * (-1 : ℝ) ^ omega (N - r * q)) =
+      -(∑ q ∈ (validPairs N r).filter (fun q => q % 105 = a), w q) := by
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro q hq
+  rw [Finset.mem_filter] at hq
+  obtain ⟨hqv, -⟩ := hq
+  rw [validPairs, Finset.mem_filter] at hqv
+  obtain ⟨-, -, hpqprime⟩ := hqv
+  have h1 : omega (N - r * q) = 1 := omega_eq_one_iff.mpr hpqprime
+  rw [h1]
+  ring
 
 end FormalDerivativeParity
