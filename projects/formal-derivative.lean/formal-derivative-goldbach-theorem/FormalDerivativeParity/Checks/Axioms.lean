@@ -189,3 +189,16 @@ open FormalDerivativeParity
 #print axioms primeWeight_pos_of_crt_gap
 #print axioms primeWeight_pos_of_main_gap
 #print axioms crt_needs_negative_error
+#print axioms polynomial_eval_finset_sum
+#print axioms polynomial_coeff_finset_sum
+#print axioms oneTwoGenerating_eval_one
+#print axioms oneTwoGenerating_eval_neg_one_eq_truncated
+#print axioms truncatedLiouvilleWeight_eq
+#print axioms oneTwoGenerating_eval_neg_one
+#print axioms oneTwoGenerating_coeff_one
+#print axioms oneTwoGenerating_derivative_zero
+#print axioms two_mul_primeRemainderWeight
+#print axioms primeWeight_ge_of_parity_bounds
+#print axioms primeWeight_ge_of_liouville_bounds
+#print axioms primeWeight_pos_of_parity_gap
+#print axioms liouvilleClassSum_validPairs
