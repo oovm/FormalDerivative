@@ -115,6 +115,9 @@ import FormalDerivativeSchanuel.AxResidue
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_X_zpow
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.exists_unit_factor
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_inv_eq_zero
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_nonneg_of_valuation_le_one
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_mk_nonneg
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_deriv_mk_nonneg
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_add
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_sub

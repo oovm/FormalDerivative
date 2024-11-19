@@ -27,6 +27,7 @@ namespace AxResidueOrder
 
 open Polynomial
 open AxN2Norm
+open RatFuncDeriv
 
 variable {k : Type*} [Field k]
 
@@ -65,6 +66,47 @@ theorem exists_unit_factor {R : RatFunc k} (hR : R ≠ 0) :
 theorem ordZero_inv_eq_zero {u : RatFunc k} (hu : u ≠ 0) (h : ordZero k u = 0) :
     ordZero k u⁻¹ = 0 := by
   rw [ordZero_inv hu, h, neg_zero]
+
+/-! ## 正则性：`X` 进赋值 `≤ 1` -/
+
+/-- 赋值不超过 `1` 时有非负零点阶。 -/
+theorem ordZero_nonneg_of_valuation_le_one {f : RatFunc k}
+    (h : (Polynomial.idealX k).valuation (RatFunc k) f ≤ 1) : 0 ≤ ordZero k f := by
+  unfold ordZero
+  rw [neg_nonneg]
+  by_cases hv : (Polynomial.idealX k).valuation (RatFunc k) f = 0
+  · rw [hv, WithZero.log_zero]
+  · have h1 : WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) f) ≤
+        WithZero.log (1 : WithZero (Multiplicative ℤ)) := by
+      rw [WithZero.log_le_log hv one_ne_zero]
+      exact h
+    simpa using h1
+
+/-- **分母在 `0` 非零 ⇒ 正则**：若 `B(0) ≠ 0`，则 `A/B` 的零点阶非负。 -/
+theorem ordZero_mk_nonneg {A B : k[X]} (hB : B.eval 0 ≠ 0) :
+    0 ≤ ordZero k (RatFunc.mk A B) := by
+  have hB0 : B ≠ 0 := fun h => hB (by rw [h]; simp)
+  refine ordZero_nonneg_of_valuation_le_one ?_
+  rw [Polynomial.valuation_of_mk k A B]
+  have hBval : (Polynomial.idealX k).intValuation B = 1 := by
+    rw [IsDedekindDomain.HeightOneSpectrum.intValuation_eq_one_iff (v := Polynomial.idealX k)]
+    rw [Polynomial.idealX_span, Ideal.mem_span_singleton]
+    intro hdvd
+    rw [Polynomial.X_dvd_iff] at hdvd
+    rw [Polynomial.coeff_zero_eq_eval_zero] at hdvd
+    exact hB hdvd
+  rw [hBval, div_one]
+  exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one (Polynomial.idealX k) A
+
+/-- **单位分母非零时导数正则**：`B(0) ≠ 0` ⇒ `ord₀((A/B)′) ≥ 0`。 -/
+theorem ordZero_deriv_mk_nonneg {A B : k[X]} (hB : B.eval 0 ≠ 0) :
+    0 ≤ ordZero k (ratFuncDerivation (RatFunc.mk A B)) := by
+  have hB0 : B ≠ 0 := fun h => hB (by rw [h]; simp)
+  have hB2 : (B ^ 2).eval 0 ≠ 0 := by
+    simp [Polynomial.eval_pow, hB]
+  change 0 ≤ ordZero k (ratFuncDerivFun (RatFunc.mk A B))
+  rw [ratFuncDerivFun_mk A B hB0]
+  exact ordZero_mk_nonneg hB2
 
 end AxResidueOrder
 
