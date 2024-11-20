@@ -247,3 +247,13 @@ open FormalDerivativeRiemann
 #print axioms baseline_poleBudget
 #print axioms baseline_no_strict_improvement
 #print axioms baseline_dimSpace
+#print axioms two_mul_hHalf
+#print axioms Ptangent_natDegree
+#print axioms Ptangent_ne_zero
+#print axioms Ptangent_eval_eq_zero_of_square
+#print axioms Ptangent_derivative_eval_eq_zero_of_square
+#print axioms Ptangent_eval_eq_zero_of_root
+#print axioms Ptangent_derivative_eval_ne_zero_of_root
+#print axioms fiberAll_card_le_mult
+#print axioms fixed_ratio_bound
+#print axioms fixed_ratio_bound_quarter
