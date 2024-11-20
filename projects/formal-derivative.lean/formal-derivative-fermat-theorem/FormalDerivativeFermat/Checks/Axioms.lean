@@ -160,5 +160,12 @@ open FormalDerivative
 #print axioms family_two_add_prime_pow
 #print axioms example_two_seven_nine
 #print axioms example_new_cost_lt_old
+#print axioms weightedLogSize_prime_pow
+#print axioms balanced_dvd_linear_form
+#print axioms wronskian_eq_small_factor
+#print axioms wronskian_ne_zero_iff_linear_form
+#print axioms small_radical_cost_lower_bound
+#print axioms example_3_125_128_bound
+#print axioms example_3_125_128
 #print axioms generalized_fermat_no_nonconstant
 #print axioms catalan_no_nonconstant
