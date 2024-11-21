@@ -118,6 +118,8 @@ import FormalDerivativeSchanuel.AxResidue
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_nonneg_of_valuation_le_one
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_mk_nonneg
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_deriv_mk_nonneg
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.valuation_le_one_of_ordZero_nonneg
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.exists_mk_denom_eval_ne_zero
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_add
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_sub

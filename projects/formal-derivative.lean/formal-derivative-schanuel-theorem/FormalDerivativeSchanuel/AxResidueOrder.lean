@@ -82,6 +82,19 @@ theorem ordZero_nonneg_of_valuation_le_one {f : RatFunc k}
       exact h
     simpa using h1
 
+/-- 非负零点阶给出赋值不超过 `1`。 -/
+theorem valuation_le_one_of_ordZero_nonneg {f : RatFunc k} (h : 0 ≤ ordZero k f) :
+    (Polynomial.idealX k).valuation (RatFunc k) f ≤ 1 := by
+  by_cases hf : f = 0
+  · rw [hf, map_zero]
+    exact zero_le_one' _
+  · have hv : (Polynomial.idealX k).valuation (RatFunc k) f ≠ 0 :=
+      (Valuation.ne_zero_iff _).mpr hf
+    have hlog : WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) f) ≤ 0 := by
+      simpa [ordZero] using h
+    have h2 := WithZero.exp_le_exp.mpr hlog
+    rwa [WithZero.exp_log hv, WithZero.exp_zero] at h2
+
 /-- **分母在 `0` 非零 ⇒ 正则**：若 `B(0) ≠ 0`，则 `A/B` 的零点阶非负。 -/
 theorem ordZero_mk_nonneg {A B : k[X]} (hB : B.eval 0 ≠ 0) :
     0 ≤ ordZero k (RatFunc.mk A B) := by
@@ -107,6 +120,49 @@ theorem ordZero_deriv_mk_nonneg {A B : k[X]} (hB : B.eval 0 ≠ 0) :
   change 0 ≤ ordZero k (ratFuncDerivFun (RatFunc.mk A B))
   rw [ratFuncDerivFun_mk A B hB0]
   exact ordZero_mk_nonneg hB2
+
+/-- **正则表示**：零点阶非负的有理函数可写成 `A/B`，且 `B(0) ≠ 0`。 -/
+theorem exists_mk_denom_eval_ne_zero {u : RatFunc k} (_hu : u ≠ 0)
+    (h0 : 0 ≤ ordZero k u) :
+    ∃ A B : k[X], B.eval 0 ≠ 0 ∧ u = RatFunc.mk A B := by
+  refine ⟨u.num, u.denom, ?_, ?_⟩
+  · intro hB0
+    have hX : Polynomial.X ∣ u.denom := by
+      rw [Polynomial.X_dvd_iff, Polynomial.coeff_zero_eq_eval_zero]
+      exact hB0
+    have hBmem : u.denom ∈ (Polynomial.idealX k).asIdeal := by
+      rw [Polynomial.idealX_span, Ideal.mem_span_singleton]
+      exact hX
+    have hBlt : (Polynomial.idealX k).intValuation u.denom < 1 :=
+      (IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_mem
+        (Polynomial.idealX k) u.denom).mpr hBmem
+    have hu_eq : u = RatFunc.mk u.num u.denom := by
+      rw [RatFunc.mk_eq_mk' u.num (RatFunc.denom_ne_zero u), IsFractionRing.mk'_eq_div]
+      exact (RatFunc.num_div_denom u).symm
+    have hv : (Polynomial.idealX k).valuation (RatFunc k) u ≤ 1 :=
+      valuation_le_one_of_ordZero_nonneg h0
+    rw [hu_eq, Polynomial.valuation_of_mk k] at hv
+    have hden_pos : 0 < (Polynomial.idealX k).intValuation u.denom := by
+      rw [IsDedekindDomain.HeightOneSpectrum.intValuation_if_neg
+        (Polynomial.idealX k) (RatFunc.denom_ne_zero u)]
+      exact WithZero.zero_lt_coe _
+    have hnum : (Polynomial.idealX k).intValuation u.num ≤
+        (Polynomial.idealX k).intValuation u.denom :=
+      (div_le_one₀ hden_pos).mp hv
+    have hnum_lt : (Polynomial.idealX k).intValuation u.num < 1 := lt_of_le_of_lt hnum hBlt
+    have hnum_mem : u.num ∈ (Polynomial.idealX k).asIdeal :=
+      (IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_mem
+        (Polynomial.idealX k) u.num).mp hnum_lt
+    have hXnum : Polynomial.X ∣ u.num := by
+      rw [Polynomial.idealX_span, Ideal.mem_span_singleton] at hnum_mem
+      exact hnum_mem
+    obtain ⟨r, s, hrs⟩ := RatFunc.isCoprime_num_denom u
+    have hX1 : Polynomial.X ∣ (1 : k[X]) := by
+      rw [← hrs]
+      exact dvd_add (hXnum.mul_left r) (hX.mul_left s)
+    exact Polynomial.not_isUnit_X (isUnit_of_dvd_one hX1)
+  · rw [RatFunc.mk_eq_mk' u.num (RatFunc.denom_ne_zero u), IsFractionRing.mk'_eq_div]
+    exact (RatFunc.num_div_denom u).symm
 
 end AxResidueOrder
 
