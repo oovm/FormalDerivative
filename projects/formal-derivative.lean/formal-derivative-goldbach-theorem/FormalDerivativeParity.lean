@@ -31,6 +31,7 @@ import FormalDerivativeParity.Problems.PolynomialExample
 import FormalDerivativeParity.Problems.PolynomialFrobenius
 import FormalDerivativeParity.Problems.PolynomialGoldbach
 import FormalDerivativeParity.Problems.QuadraticSumModel
+import FormalDerivativeParity.Problems.CubicSumModel
 import FormalDerivativeParity.Problems.LogDerivRecovery
 import FormalDerivativeParity.Problems.PowerRecovery
 import FormalDerivativeParity.Problems.DivisibilityIndependence
