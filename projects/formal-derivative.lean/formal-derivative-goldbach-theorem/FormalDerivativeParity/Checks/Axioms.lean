@@ -202,3 +202,13 @@ open FormalDerivativeParity
 #print axioms primeWeight_ge_of_liouville_bounds
 #print axioms primeWeight_pos_of_parity_gap
 #print axioms liouvilleClassSum_validPairs
+#print axioms irreducible_X_cube_sub_C_iff
+#print axioms mem_range_pow_iff_isCube
+#print axioms noncubeUnits_card
+#print axioms noncubeSet_card
+#print axioms noncubeSet_card_eq
+#print axioms card_inter_ge
+#print axioms cubicPair_set_eq
+#print axioms cubicPairIndicator_eq
+#print axioms sum_cubicPairIndicator
+#print axioms cubic_pair_count_lower
