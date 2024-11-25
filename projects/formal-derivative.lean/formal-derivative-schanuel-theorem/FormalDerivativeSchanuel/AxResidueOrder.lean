@@ -164,6 +164,88 @@ theorem exists_mk_denom_eval_ne_zero {u : RatFunc k} (_hu : u ≠ 0)
   · rw [RatFunc.mk_eq_mk' u.num (RatFunc.denom_ne_zero u), IsFractionRing.mk'_eq_div]
     exact (RatFunc.num_div_denom u).symm
 
+/-- 加法不会把零点阶降到两项最小值以下。 -/
+theorem ordZero_add_ge_min {f g : RatFunc k} (hfg : f + g ≠ 0) :
+    min (ordZero k f) (ordZero k g) ≤ ordZero k (f + g) := by
+  by_cases hf : f = 0
+  · rw [hf, zero_add]
+    exact min_le_right _ _
+  by_cases hg : g = 0
+  · rw [hg, add_zero]
+    exact min_le_left _ _
+  have hvf : (Polynomial.idealX k).valuation (RatFunc k) f ≠ 0 :=
+    (Valuation.ne_zero_iff _).mpr hf
+  have hvg : (Polynomial.idealX k).valuation (RatFunc k) g ≠ 0 :=
+    (Valuation.ne_zero_iff _).mpr hg
+  have hvs : (Polynomial.idealX k).valuation (RatFunc k) (f + g) ≠ 0 :=
+    (Valuation.ne_zero_iff _).mpr hfg
+  have hmax : max ((Polynomial.idealX k).valuation (RatFunc k) f)
+      ((Polynomial.idealX k).valuation (RatFunc k) g) ≠ 0 := by
+    have hpos : (0 : WithZero (Multiplicative ℤ)) <
+        max ((Polynomial.idealX k).valuation (RatFunc k) f)
+          ((Polynomial.idealX k).valuation (RatFunc k) g) :=
+      lt_of_lt_of_le (lt_of_le_of_ne (zero_le) (Ne.symm hvf)) (le_max_left _ _)
+    exact ne_of_gt hpos
+  have hle : (Polynomial.idealX k).valuation (RatFunc k) (f + g) ≤
+      max ((Polynomial.idealX k).valuation (RatFunc k) f)
+        ((Polynomial.idealX k).valuation (RatFunc k) g) :=
+    Valuation.map_add_le_max' _ f g
+  have hlog : WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) (f + g)) ≤
+      max (WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) f))
+        (WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) g)) := by
+    have h1 : WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) (f + g)) ≤
+        WithZero.log (max ((Polynomial.idealX k).valuation (RatFunc k) f)
+          ((Polynomial.idealX k).valuation (RatFunc k) g)) := by
+      rw [WithZero.log_le_log hvs hmax]
+      exact hle
+    rcases le_total ((Polynomial.idealX k).valuation (RatFunc k) f)
+        ((Polynomial.idealX k).valuation (RatFunc k) g) with h | h
+    · have h' : WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) f) ≤
+          WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) g) :=
+        (WithZero.log_le_log hvf hvg).mpr h
+      rw [max_eq_right h] at h1
+      rw [max_eq_right h']
+      exact h1
+    · have h' : WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) g) ≤
+          WithZero.log ((Polynomial.idealX k).valuation (RatFunc k) f) :=
+        (WithZero.log_le_log hvg hvf).mpr h
+      rw [max_eq_left h] at h1
+      rw [max_eq_left h']
+      exact h1
+  unfold ordZero
+  rcases le_total (((Polynomial.idealX k).valuation (RatFunc k) f).log)
+      (((Polynomial.idealX k).valuation (RatFunc k) g).log) with h | h
+  · have hlog' : ((Polynomial.idealX k).valuation (RatFunc k) (f + g)).log ≤
+        ((Polynomial.idealX k).valuation (RatFunc k) g).log := by
+      rw [← max_eq_right h]
+      exact hlog
+    rw [min_eq_right (neg_le_neg h)]
+    exact neg_le_neg hlog'
+  · have hlog' : ((Polynomial.idealX k).valuation (RatFunc k) (f + g)).log ≤
+        ((Polynomial.idealX k).valuation (RatFunc k) f).log := by
+      rw [← max_eq_left h]
+      exact hlog
+    rw [min_eq_left (neg_le_neg h)]
+    exact neg_le_neg hlog'
+
+/-- 非零常数倍不改变零点阶。 -/
+theorem ordZero_smul_const {c : k} (hc : c ≠ 0) (u : RatFunc k) :
+    ordZero k (c • u) = ordZero k u := by
+  by_cases hu : u = 0
+  · simp [hu]
+  · have hC : RatFunc.C c ≠ 0 :=
+      RatFunc.algebraMap_ne_zero (Polynomial.C_ne_zero.mpr hc)
+    rw [Algebra.smul_def, RatFunc.algebraMap_eq_C,
+      ordZero_mul k hC hu, ordZero_C k hc, zero_add]
+
+/-- **单位导数正则**：`ord₀ u = 0` ⇒ `ord₀(u′) ≥ 0`。 -/
+theorem ordZero_deriv_nonneg_of_unit {u : RatFunc k} (hu : u ≠ 0)
+    (h0 : ordZero k u = 0) :
+    0 ≤ ordZero k (ratFuncDerivation u) := by
+  obtain ⟨A, B, hB, hAB⟩ := exists_mk_denom_eval_ne_zero hu (le_of_eq h0.symm)
+  rw [hAB]
+  exact ordZero_deriv_mk_nonneg hB
+
 end AxResidueOrder
 
 end FormalDerivativeSchanuel
