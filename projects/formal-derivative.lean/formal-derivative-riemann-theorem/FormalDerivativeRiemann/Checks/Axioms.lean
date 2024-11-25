@@ -257,3 +257,6 @@ open FormalDerivativeRiemann
 #print axioms fiberAll_card_le_mult
 #print axioms fixed_ratio_bound
 #print axioms fixed_ratio_bound_quarter
+#print axioms eta5Z_mul
+#print axioms chi5M_eq_eval
+#print axioms chi5M_mul
