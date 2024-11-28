@@ -31,5 +31,6 @@ import FormalDerivativeFermat.Experiments.WeightedLog
 import FormalDerivativeFermat.Experiments.FermatQuotient
 import FormalDerivativeFermat.Experiments.SmallWeight
 import FormalDerivativeFermat.Experiments.SmallRadicalCost
+import FormalDerivativeFermat.Experiments.DeltaObstruction
 import FormalDerivativeFermat.Experiments.GeneralizedFermat
 import FormalDerivativeFermat.Experiments.CatalanFunctionField
