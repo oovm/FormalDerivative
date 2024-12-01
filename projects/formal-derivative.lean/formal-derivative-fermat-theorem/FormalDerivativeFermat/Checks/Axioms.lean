@@ -169,5 +169,6 @@ open FormalDerivative
 #print axioms example_3_125_128
 #print axioms no_small_wronskian_of_large_height
 #print axioms height_of_wronskian_upper
+#print axioms no_small_cost_of_large_height
 #print axioms generalized_fermat_no_nonconstant
 #print axioms catalan_no_nonconstant

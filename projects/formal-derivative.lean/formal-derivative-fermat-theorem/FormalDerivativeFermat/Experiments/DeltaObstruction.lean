@@ -95,4 +95,28 @@ theorem height_of_wronskian_upper
   rw [h2] at h1
   exact Nat.le_of_mul_le_mul_left h1 habpos
 
+/-- 更强的障碍：不仅 Wronskian，整个权重成本 `M_w(a)+M_w(b)` 都被 `c/R` 顶住。
+若 `K·R^2 < c`，则任何配平非退化权重的成本都严格大于 `K·R`。 -/
+theorem no_small_cost_of_large_height
+    {a b c : NatPos} (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1)
+    (hc : c.1 = a.1 + b.1) (w : ℕ → ℤ)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b)
+    (hW : (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a ≠ 0)
+    {K : ℕ} (hK : K * radical (a.1 * b.1 * c.1) ^ 2 < c.1) :
+    K * radical (a.1 * b.1 * c.1) <
+      weightedLogSize w a.1 + weightedLogSize w b.1 := by
+  by_contra hle
+  push_neg at hle
+  have h := abc_le_radical_mul_weightedLogSize w hab hbc hc hbal hW
+  have hcK : c.1 ≤ K * radical (a.1 * b.1 * c.1) ^ 2 := by
+    calc c.1 ≤ radical (a.1 * b.1 * c.1) *
+          (weightedLogSize w a.1 + weightedLogSize w b.1) := h
+      _ ≤ radical (a.1 * b.1 * c.1) *
+            (K * radical (a.1 * b.1 * c.1)) :=
+          Nat.mul_le_mul_left _ hle
+      _ = K * radical (a.1 * b.1 * c.1) ^ 2 := by ring
+  omega
+
 end FormalDerivative
