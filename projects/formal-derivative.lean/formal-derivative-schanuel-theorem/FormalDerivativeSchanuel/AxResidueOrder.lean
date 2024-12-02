@@ -246,6 +246,40 @@ theorem ordZero_deriv_nonneg_of_unit {u : RatFunc k} (hu : u ≠ 0)
   rw [hAB]
   exact ordZero_deriv_mk_nonneg hB
 
+/-- 逆的求导：`D(x⁻¹) = -x⁻² · D x`。 -/
+theorem ratFuncDerivation_inv {x : RatFunc k} (hx : x ≠ 0) :
+    ratFuncDerivation x⁻¹ = -(x⁻¹ * x⁻¹ * ratFuncDerivation x) := by
+  have h1 : x * ratFuncDerivation x⁻¹ = -(x⁻¹ * ratFuncDerivation x) := by
+    have h := Derivation.leibniz (ratFuncDerivation (K := k)) x x⁻¹
+    have h0 : ratFuncDerivation (1 : RatFunc k) = 0 := by
+      simpa using Derivation.map_algebraMap (ratFuncDerivation (K := k)) (1 : k)
+    rw [mul_inv_cancel₀ hx] at h
+    rw [h0, smul_eq_mul, smul_eq_mul] at h
+    exact eq_neg_iff_add_eq_zero.mpr h.symm
+  rw [show ratFuncDerivation x⁻¹ = x⁻¹ * (x * ratFuncDerivation x⁻¹) by
+    rw [← mul_assoc, inv_mul_cancel₀ hx, one_mul]]
+  rw [h1]
+  ring
+
+/-- `D(Xⁿ) = n · Xⁿ⁻¹`，自然数幂。 -/
+theorem ratFuncDerivation_X_pow (n : ℕ) :
+    ratFuncDerivation (RatFunc.X (K := k) ^ n) =
+      (n : ℕ) • RatFunc.X (K := k) ^ (n - 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      cases n with
+      | zero => simpa using ratFuncDerivation_X (K := k)
+      | succ m =>
+          rw [pow_succ, Derivation.leibniz, ih, ratFuncDerivation_X (K := k)]
+          simp only [smul_eq_mul]
+          have e1 : m + 1 - 1 = m := by omega
+          have e2 : m + 1 + 1 - 1 = m + 1 := by omega
+          rw [e1, e2, nsmul_eq_mul, nsmul_eq_mul]
+          rw [pow_succ (RatFunc.X (K := k)) m]
+          push_cast
+          ring
+
 end AxResidueOrder
 
 end FormalDerivativeSchanuel
