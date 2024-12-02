@@ -280,6 +280,131 @@ theorem ratFuncDerivation_X_pow (n : ℕ) :
           push_cast
           ring
 
+/-- Euler 导子作用于 `Xˢ`：`X · D(Xˢ) = s · Xˢ`（`s : ℤ`）。 -/
+theorem ratFuncDerivation_X_zpow_mul (s : ℤ) :
+    RatFunc.X (K := k) * ratFuncDerivation (RatFunc.X (K := k) ^ s) =
+      s • RatFunc.X (K := k) ^ s := by
+  have hX : (RatFunc.X (K := k)) ≠ 0 := RatFunc.X_ne_zero
+  induction s using Int.induction_on with
+  | zero => simp
+  | succ n ih =>
+      rw [zpow_add_one₀ hX (n : ℤ), Derivation.leibniz, ratFuncDerivation_X (K := k)]
+      simp only [smul_eq_mul, mul_one]
+      rw [zsmul_eq_mul]
+      have ih' : RatFunc.X (K := k) *
+          ratFuncDerivation ((RatFunc.X (K := k)) ^ (n : ℤ)) =
+          ((n : ℤ) : RatFunc k) * (RatFunc.X (K := k)) ^ (n : ℤ) := by
+        rw [ih, zsmul_eq_mul]
+      calc RatFunc.X (K := k) * (RatFunc.X (K := k) ^ (n : ℤ) +
+            RatFunc.X (K := k) * ratFuncDerivation ((RatFunc.X (K := k)) ^ (n : ℤ)))
+          = RatFunc.X (K := k) * RatFunc.X (K := k) ^ (n : ℤ) +
+            RatFunc.X (K := k) * (RatFunc.X (K := k) *
+              ratFuncDerivation ((RatFunc.X (K := k)) ^ (n : ℤ))) := by ring
+        _ = RatFunc.X (K := k) * RatFunc.X (K := k) ^ (n : ℤ) +
+            RatFunc.X (K := k) * (((n : ℤ) : RatFunc k) *
+              RatFunc.X (K := k) ^ (n : ℤ)) := by rw [ih']
+        _ = (((n : ℤ) + 1 : ℤ) : RatFunc k) *
+            (RatFunc.X (K := k) ^ (n : ℤ) * RatFunc.X (K := k)) := by
+          push_cast
+          ring
+  | pred n ih =>
+      rw [zpow_sub_one₀ hX (-(n : ℤ)), Derivation.leibniz,
+        ratFuncDerivation_inv hX, ratFuncDerivation_X (K := k)]
+      simp only [smul_eq_mul, mul_one]
+      rw [zsmul_eq_mul]
+      have ih' : RatFunc.X (K := k) *
+          ratFuncDerivation ((RatFunc.X (K := k)) ^ (-(n : ℤ))) =
+          ((-(n : ℤ)) : RatFunc k) * (RatFunc.X (K := k)) ^ (-(n : ℤ)) := by
+        rw [ih, zsmul_eq_mul]
+        push_cast
+        ring
+      have hD : ratFuncDerivation ((RatFunc.X (K := k)) ^ (-(n : ℤ))) =
+          ((-(n : ℤ)) : RatFunc k) * (RatFunc.X (K := k)) ^ (-(n : ℤ) - 1) := by
+        have h2 : (RatFunc.X (K := k)) ^ (-(n : ℤ)) * (RatFunc.X (K := k))⁻¹ =
+            (RatFunc.X (K := k)) ^ (-(n : ℤ) - 1) :=
+          (zpow_sub_one₀ hX (-(n : ℤ))).symm
+        calc ratFuncDerivation ((RatFunc.X (K := k)) ^ (-(n : ℤ)))
+            = (RatFunc.X (K := k) *
+                ratFuncDerivation ((RatFunc.X (K := k)) ^ (-(n : ℤ)))) *
+                (RatFunc.X (K := k))⁻¹ := by
+              field_simp
+          _ = (((-(n : ℤ)) : RatFunc k) * (RatFunc.X (K := k)) ^ (-(n : ℤ))) *
+                (RatFunc.X (K := k))⁻¹ := by rw [ih']
+          _ = ((-(n : ℤ)) : RatFunc k) *
+                ((RatFunc.X (K := k)) ^ (-(n : ℤ)) *
+                  (RatFunc.X (K := k))⁻¹) := by ring
+          _ = ((-(n : ℤ)) : RatFunc k) *
+                (RatFunc.X (K := k)) ^ (-(n : ℤ) - 1) := by rw [h2]
+      rw [hD, zpow_sub_one₀ hX (-(n : ℤ))]
+      push_cast
+      field_simp
+      ring
+
+/-- 单位的对数导数正则。 -/
+theorem ordZero_deriv_div_unit {u : RatFunc k} (hu : u ≠ 0) (h0 : ordZero k u = 0) :
+    0 ≤ ordZero k (ratFuncDerivation u / u) := by
+  by_cases hDu : ratFuncDerivation u = 0
+  · simp [hDu, ordZero]
+  · rw [div_eq_mul_inv, ordZero_mul k hDu (inv_ne_zero hu), ordZero_inv hu, h0,
+      neg_zero, add_zero]
+    exact ordZero_deriv_nonneg_of_unit hu h0
+
+/-- **单位分解的 Euler 读数**：`X · H′/H = ord₀ H + r`，其中 `ord₀ r ≥ 1`。 -/
+theorem euler_decomp (H : RatFunc k) (hH : H ≠ 0) :
+    ∃ r : RatFunc k, (r = 0 ∨ 1 ≤ ordZero k r) ∧
+      RatFunc.X (K := k) * (ratFuncDerivation H / H) =
+        ((ordZero k H : ℤ) : RatFunc k) + r := by
+  obtain ⟨u, hHm, hu0⟩ := exists_unit_factor hH
+  have hu : u ≠ 0 := by
+    intro h
+    rw [h, mul_zero] at hHm
+    exact hH hHm
+  have hX : (RatFunc.X (K := k)) ≠ 0 := RatFunc.X_ne_zero
+  refine ⟨RatFunc.X (K := k) * (ratFuncDerivation u / u), ?_, ?_⟩
+  · by_cases hz : ratFuncDerivation u / u = 0
+    · left; rw [hz, mul_zero]
+    · right
+      rw [ordZero_mul k hX hz, ordZero_X]
+      have hreg := ordZero_deriv_div_unit hu hu0
+      omega
+  · rw [hHm]
+    have hDm : ratFuncDerivation ((RatFunc.X (K := k)) ^ ordZero k H) =
+        ((ordZero k H : ℤ) : RatFunc k) * (RatFunc.X (K := k)) ^ (ordZero k H - 1) := by
+      have h := ratFuncDerivation_X_zpow_mul (k := k) (ordZero k H)
+      rw [zsmul_eq_mul] at h
+      calc ratFuncDerivation ((RatFunc.X (K := k)) ^ ordZero k H)
+          = (RatFunc.X (K := k) * ratFuncDerivation ((RatFunc.X (K := k)) ^ ordZero k H)) *
+              (RatFunc.X (K := k))⁻¹ := by field_simp
+        _ = (((ordZero k H : ℤ) : RatFunc k) * (RatFunc.X (K := k)) ^ ordZero k H) *
+              (RatFunc.X (K := k))⁻¹ := by rw [h]
+        _ = ((ordZero k H : ℤ) : RatFunc k) *
+              ((RatFunc.X (K := k)) ^ ordZero k H * (RatFunc.X (K := k))⁻¹) := by ring
+        _ = ((ordZero k H : ℤ) : RatFunc k) *
+              (RatFunc.X (K := k)) ^ (ordZero k H - 1) := by
+            rw [(zpow_sub_one₀ hX (ordZero k H)).symm]
+    rw [Derivation.leibniz, hDm]
+    simp only [smul_eq_mul]
+    have hord : ordZero k ((RatFunc.X (K := k)) ^ ordZero k H * u) = ordZero k H := by
+      rw [ordZero_mul k (zpow_ne_zero _ hX) hu, ordZero_X_zpow, hu0, add_zero]
+    rw [hord]
+    field_simp
+    have hpow : (RatFunc.X (K := k)) * (RatFunc.X (K := k)) ^ (ordZero k H - 1) =
+        (RatFunc.X (K := k)) ^ ordZero k H := by
+      rw [zpow_sub_one₀ hX (ordZero k H)]
+      field_simp
+    rw [mul_add]
+    have hstep : (RatFunc.X (K := k)) *
+        (u * ((ordZero k H : ℤ) : RatFunc k) * (RatFunc.X (K := k)) ^ (ordZero k H - 1)) =
+        (RatFunc.X (K := k)) ^ ordZero k H * (u * ((ordZero k H : ℤ) : RatFunc k)) := by
+      calc (RatFunc.X (K := k)) *
+            (u * ((ordZero k H : ℤ) : RatFunc k) * (RatFunc.X (K := k)) ^ (ordZero k H - 1))
+          = ((RatFunc.X (K := k)) * (RatFunc.X (K := k)) ^ (ordZero k H - 1)) *
+            (u * ((ordZero k H : ℤ) : RatFunc k)) := by ring
+        _ = (RatFunc.X (K := k)) ^ ordZero k H *
+            (u * ((ordZero k H : ℤ) : RatFunc k)) := by rw [hpow]
+    rw [hstep]
+    ring
+
 end AxResidueOrder
 
 end FormalDerivativeSchanuel
