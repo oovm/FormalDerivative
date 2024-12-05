@@ -212,3 +212,12 @@ open FormalDerivativeParity
 #print axioms cubicPairIndicator_eq
 #print axioms sum_cubicPairIndicator
 #print axioms cubic_pair_count_lower
+#print axioms sum_sq_card_filter
+#print axioms swapMiddle_injective
+#print axioms card_sumQuad_eq_card_diffQuad
+#print axioms dyadicPrimeWindow_sum_mem
+#print axioms dyadicPrimeWindow_diff_mem
+#print axioms sum_repCount_eq
+#print axioms repCount_moment_eq
+#print axioms card_rich_ge_of_moments
+#print axioms positive_proportion_of_moments
