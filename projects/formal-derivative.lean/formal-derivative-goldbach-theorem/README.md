@@ -28,6 +28,7 @@
 | `FormalDerivativeParity.Problems.PolynomialGoldbach` | 多项式情形的次数记账与二元归约 |
 | `FormalDerivativeParity.Problems.QuadraticSumModel` | 二次固定和的不可约对精确计数与三次负例 |
 | `FormalDerivativeParity.Problems.CubicSumModel` | 三次固定和：非立方密度与不可约对的正下界 |
+| `FormalDerivativeParity.Problems.AlmostAllEven` | 整数表示的第二节矩恒等式与条件性正比例判据 |
 | `FormalDerivativeParity.Problems.LogDerivRecovery` | 对数导数恢复 Euler 因子、整性障碍与特征 `p` 歧义 |
 | `FormalDerivativeParity.Problems.PowerRecovery` | 局部重数整除与幂恢复、范数障碍 |
 | `FormalDerivativeParity.Problems.DivisibilityIndependence` | 整除事件的相关性、固定和相容性与 CRT 陪集 |
