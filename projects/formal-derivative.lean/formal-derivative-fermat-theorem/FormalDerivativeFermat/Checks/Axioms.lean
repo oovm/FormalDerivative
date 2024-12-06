@@ -172,3 +172,6 @@ open FormalDerivative
 #print axioms no_small_cost_of_large_height
 #print axioms generalized_fermat_no_nonconstant
 #print axioms catalan_no_nonconstant
+#print axioms exists_prime_dvd_y_of_fifth_power
+#print axioms factorization_fifthCyclotomic_of_fifth_power
+#print axioms not_fifth_power_of_no_prime_one_mod_five
