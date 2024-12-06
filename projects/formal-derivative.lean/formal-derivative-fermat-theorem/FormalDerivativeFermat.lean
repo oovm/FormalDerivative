@@ -34,3 +34,4 @@ import FormalDerivativeFermat.Experiments.SmallRadicalCost
 import FormalDerivativeFermat.Experiments.DeltaObstruction
 import FormalDerivativeFermat.Experiments.GeneralizedFermat
 import FormalDerivativeFermat.Experiments.CatalanFunctionField
+import FormalDerivativeFermat.Experiments.FifthPowerDescent
