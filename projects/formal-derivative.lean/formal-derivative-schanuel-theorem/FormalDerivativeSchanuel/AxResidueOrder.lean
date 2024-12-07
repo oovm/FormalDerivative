@@ -405,6 +405,35 @@ theorem euler_decomp (H : RatFunc k) (hH : H ≠ 0) :
     rw [hstep]
     ring
 
+/-- `0` 的零点阶为 `0`。 -/
+theorem ordZero_zero : ordZero k (0 : RatFunc k) = 0 := by
+  simp [ordZero]
+
+/-- 两项之和：若两项均为零或阶不小于 `1`，则和也为零或阶不小于 `1`。 -/
+theorem ordZero_add_ge_one {x y : RatFunc k}
+    (hx : x = 0 ∨ 1 ≤ ordZero k x) (hy : y = 0 ∨ 1 ≤ ordZero k y) :
+    x + y = 0 ∨ 1 ≤ ordZero k (x + y) := by
+  rcases hx with h | h <;> rcases hy with h2 | h2
+  · left; rw [h, h2, add_zero]
+  · right; rw [h, zero_add]; exact h2
+  · right; rw [h2, add_zero]; exact h
+  · by_cases hz : x + y = 0
+    · exact Or.inl hz
+    · exact Or.inr (by
+        have hmin := ordZero_add_ge_min (f := x) (g := y) hz
+        omega)
+
+/-- 有限和：若各加项为零或阶不小于 `1`，则和也为零或阶不小于 `1`。 -/
+theorem ordZero_finset_sum_ge_one {α : Type*} (s : Finset α) (f : α → RatFunc k)
+    (hf : ∀ i ∈ s, f i = 0 ∨ 1 ≤ ordZero k (f i)) :
+    s.sum f = 0 ∨ 1 ≤ ordZero k (s.sum f) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => left; simp
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha]
+      exact ordZero_add_ge_one (hf a (Finset.mem_insert_self a s))
+        (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 end AxResidueOrder
 
 end FormalDerivativeSchanuel

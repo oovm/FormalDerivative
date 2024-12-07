@@ -128,6 +128,8 @@ import FormalDerivativeSchanuel.AxResidue
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ratFuncDerivation_X_zpow_mul
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_deriv_div_unit
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.euler_decomp
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_add_ge_one
+#print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_finset_sum_ge_one
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_add
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_sub
