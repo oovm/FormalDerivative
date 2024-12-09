@@ -434,6 +434,215 @@ theorem ordZero_finset_sum_ge_one {α : Type*} (s : Finset α) (f : α → RatFu
       rw [Finset.sum_insert ha]
       exact ordZero_add_ge_one (hf a (Finset.mem_insert_self a s))
         (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
+/-- 取负不改变零点阶。 -/
+theorem ordZero_neg (z : RatFunc k) : ordZero k (-z) = ordZero k z := by
+  have h : (-z : RatFunc k) = (-1 : k) • z := by
+    rw [Algebra.smul_def]
+    simp
+  rw [h, ordZero_smul_const (by norm_num : (-1 : k) ≠ 0) z]
+
+/-- 非零整常数在 `k(T)` 中的零点阶为零。 -/
+theorem ordZero_intCast [CharZero k] (m : ℤ) (hm : m ≠ 0) :
+    ordZero k ((m : ℤ) : RatFunc k) = 0 := by
+  have hmk : ((m : ℤ) : k) ≠ 0 := Int.cast_ne_zero.mpr hm
+  have h : ((m : ℤ) : RatFunc k) = RatFunc.C ((m : ℤ) : k) := by
+    rw [← map_intCast (algebraMap k (RatFunc k)) m, RatFunc.algebraMap_eq_C]
+  rw [h]
+  exact ordZero_C k hmk
+
+/-- 非零整数在 `k(T)` 中非零。 -/
+theorem intCast_ne_zero_ratFunc [CharZero k] (m : ℤ) (hm : m ≠ 0) :
+    ((m : ℤ) : RatFunc k) ≠ 0 := by
+  have hmk : ((m : ℤ) : k) ≠ 0 := Int.cast_ne_zero.mpr hm
+  have h : ((m : ℤ) : RatFunc k) = RatFunc.C ((m : ℤ) : k) := by
+    rw [← map_intCast (algebraMap k (RatFunc k)) m, RatFunc.algebraMap_eq_C]
+  rw [h]
+  intro h0
+  have h1 : RatFunc.C ((m : ℤ) : k)⁻¹ * RatFunc.C ((m : ℤ) : k) = 1 := by
+    rw [← map_mul, inv_mul_cancel₀ hmk, map_one]
+  rw [h0, mul_zero] at h1
+  exact one_ne_zero h1.symm
+
+/-- `G ≠ 0` 时 Euler 导数的阶：有极点则阶相同；否则为零或阶至少 `1`。 -/
+theorem euler_deriv_order [CharZero k] {G : RatFunc k} (hG : G ≠ 0) :
+    (ordZero k G < 0 ∧ ordZero k (RatFunc.X (K := k) * ratFuncDerivation G) < 0) ∨
+    (0 ≤ ordZero k G ∧ (RatFunc.X (K := k) * ratFuncDerivation G = 0 ∨
+      1 ≤ ordZero k (RatFunc.X (K := k) * ratFuncDerivation G))) := by
+  obtain ⟨r, hr, hdec⟩ := euler_decomp (k := k) G hG
+  set m := ordZero k G with hmdef
+  have hmul : RatFunc.X (K := k) * ratFuncDerivation G =
+      ((m : ℤ) : RatFunc k) * G + r * G := by
+    have h := congrArg (fun z => z * G) hdec
+    rw [mul_assoc, div_mul_cancel₀ _ hG] at h
+    rw [h]; ring
+  by_cases hm : m < 0
+  · left
+    refine ⟨hm, ?_⟩
+    have hmne : m ≠ 0 := by omega
+    have hcne : ((m : ℤ) : RatFunc k) ≠ 0 := intCast_ne_zero_ratFunc m hmne
+    have hc0 := ordZero_intCast (k := k) m hmne
+    have h1 : ordZero k (((m : ℤ) : RatFunc k) * G) = m := by
+      rw [ordZero_mul k hcne hG, hc0, zero_add]
+    rcases hr with hz | hz
+    · rw [hmul, hz, zero_mul, add_zero]
+      exact lt_of_eq_of_lt h1 hm
+    · have hrne : r ≠ 0 := by rintro rfl; rw [ordZero_zero] at hz; omega
+      have h2 : m + 1 ≤ ordZero k (r * G) := by
+        rw [ordZero_mul k hrne hG]; omega
+      have hne : ((m : ℤ) : RatFunc k) * G + r * G ≠ 0 := by
+        intro h0
+        have hzero : (((m : ℤ) : RatFunc k) + r) * G = 0 := by
+          rw [add_mul]; exact h0
+        rcases mul_eq_zero.mp hzero with h' | h'
+        · have hrm : r = -((m : ℤ) : RatFunc k) := by
+            rw [eq_neg_iff_add_eq_zero, add_comm]; exact h'
+          have : ordZero k r = 0 := by rw [hrm, ordZero_neg, hc0]
+          omega
+        · exact hG h'
+      have hge : m ≤ ordZero k (((m : ℤ) : RatFunc k) * G + r * G) := by
+        have hmin := ordZero_add_ge_min
+          (f := ((m : ℤ) : RatFunc k) * G) (g := r * G) hne
+        rw [h1] at hmin
+        omega
+      have hle : ordZero k (((m : ℤ) : RatFunc k) * G + r * G) ≤ m := by
+        by_contra h
+        push Not at h
+        have hne' : ((m : ℤ) : RatFunc k) * G + r * G + -(r * G) ≠ 0 := by
+          rw [add_assoc, add_neg_cancel, add_zero]
+          exact mul_ne_zero hcne hG
+        have hmin := ordZero_add_ge_min
+          (f := ((m : ℤ) : RatFunc k) * G + r * G) (g := -(r * G)) hne'
+        rw [ordZero_neg] at hmin
+        have heq : ((m : ℤ) : RatFunc k) * G + r * G + -(r * G) =
+            ((m : ℤ) : RatFunc k) * G := by ring
+        rw [heq, h1] at hmin
+        omega
+      rw [hmul, le_antisymm hle hge]
+      exact hm
+  · right
+    refine ⟨by omega, ?_⟩
+    rcases hr with hz | hz
+    · rw [hmul, hz, zero_mul, add_zero]
+      by_cases hm0 : m = 0
+      · exact Or.inl (by
+          rw [show ((m : ℤ) : RatFunc k) = 0 by rw [hm0]; norm_num, zero_mul])
+      · right
+        have hcne : ((m : ℤ) : RatFunc k) ≠ 0 := intCast_ne_zero_ratFunc m hm0
+        rw [ordZero_mul k hcne hG, ordZero_intCast (k := k) m hm0]
+        omega
+    · have hrne : r ≠ 0 := by rintro rfl; rw [ordZero_zero] at hz; omega
+      by_cases hm0 : m = 0
+      · rw [hmul, show ((m : ℤ) : RatFunc k) = 0 by rw [hm0]; norm_num, zero_mul, zero_add]
+        right
+        rw [ordZero_mul k hrne hG]
+        omega
+      · rw [hmul]
+        have hcne : ((m : ℤ) : RatFunc k) ≠ 0 := intCast_ne_zero_ratFunc m hm0
+        have h1 : ordZero k (((m : ℤ) : RatFunc k) * G) = m := by
+          rw [ordZero_mul k hcne hG, ordZero_intCast (k := k) m hm0, zero_add]
+        have h2 : 1 ≤ ordZero k (r * G) := by
+          rw [ordZero_mul k hrne hG]; omega
+        by_cases hsum0 : ((m : ℤ) : RatFunc k) * G + r * G = 0
+        · exact Or.inl hsum0
+        · exact Or.inr (by
+            have hmin := ordZero_add_ge_min
+              (f := ((m : ℤ) : RatFunc k) * G) (g := r * G) hsum0
+            rw [h1] at hmin
+            omega)
+
+/-- **Euler 局部引理**：`∑ cᵢ Hᵢ′/Hᵢ = G′` ⇒ `∑ cᵢ ord₀(Hᵢ) = 0`。 -/
+theorem euler_local_lemma [CharZero k] {ι : Type*} [Fintype ι]
+    (H : ι → RatFunc k) (hH : ∀ i, H i ≠ 0) (c : ι → k) (G : RatFunc k)
+    (h : ∑ i, c i • (ratFuncDerivation (H i) / H i) = ratFuncDerivation G) :
+    ∑ i, c i * (ordZero k (H i) : k) = 0 := by
+  classical
+  by_contra hS
+  choose r hr hEq using fun i => euler_decomp (k := k) (H i) (hH i)
+  set M : RatFunc k := ∑ i, c i • ((ordZero k (H i) : ℤ) : RatFunc k) with hMdef
+  set R : RatFunc k := ∑ i, c i • r i with hRdef
+  have hsum : ∑ i, c i • (RatFunc.X (K := k) * (ratFuncDerivation (H i) / H i)) = M + R := by
+    rw [hMdef, hRdef, Finset.sum_congr rfl fun i _ => congrArg (fun z => c i • z) (hEq i)]
+    simp only [smul_add, Finset.sum_add_distrib]
+  have hXsum : ∑ i, c i • (RatFunc.X (K := k) * (ratFuncDerivation (H i) / H i)) =
+      RatFunc.X (K := k) * ratFuncDerivation G := by
+    rw [← h, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Algebra.smul_def, Algebra.smul_def]
+    ring
+  have hMR : M + R = RatFunc.X (K := k) * ratFuncDerivation G := by rw [← hsum, hXsum]
+  have hMconst : M = algebraMap k (RatFunc k) (∑ i, c i * (ordZero k (H i) : k)) := by
+    rw [hMdef, map_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Algebra.smul_def, map_mul, map_intCast]
+  have hMne : M ≠ 0 := by
+    rw [hMconst]
+    intro h0
+    apply hS
+    by_contra hx
+    have h1 := congrArg
+      (fun z => algebraMap k (RatFunc k) ((∑ i, c i * (ordZero k (H i) : k))⁻¹) * z) h0
+    rw [← map_mul, inv_mul_cancel₀ hx, map_one, mul_zero] at h1
+    exact one_ne_zero h1
+  have hMord : ordZero k M = 0 := by
+    rw [hMconst, RatFunc.algebraMap_eq_C]
+    exact ordZero_C k (by intro h0; exact hS h0)
+  have hR0 : R = 0 ∨ 1 ≤ ordZero k R := by
+    rw [hRdef]
+    apply ordZero_finset_sum_ge_one
+    intro i _
+    rcases hr i with hz | hz
+    · exact Or.inl (by rw [hz, smul_zero])
+    · by_cases hc : c i = 0
+      · exact Or.inl (by rw [hc, zero_smul])
+      · exact Or.inr (by rw [ordZero_smul_const hc (r i)]; exact hz)
+  by_cases hG : G = 0
+  · rw [hG, map_zero, mul_zero] at hMR
+    rcases hR0 with hz | hR1
+    · rw [hz, add_zero] at hMR
+      exact hMne hMR
+    · have hmeq : M = -R := eq_neg_iff_add_eq_zero.mpr hMR
+      rw [hmeq, ordZero_neg] at hMord
+      omega
+  · rcases euler_deriv_order (k := k) hG with ⟨_, hnegX⟩ | ⟨_, hposX⟩
+    · rcases hR0 with hz | hR1
+      · rw [hz, add_zero] at hMR
+        rw [← hMR] at hnegX
+        omega
+      · have hne : M + R ≠ 0 := by
+          intro h0
+          rw [← hMR] at hnegX
+          rw [h0, ordZero_zero] at hnegX
+          omega
+        have hmin := ordZero_add_ge_min (f := M) (g := R) hne
+        rw [hMord] at hmin
+        rw [hMR] at hmin
+        omega
+    · rcases hposX with hzero | hX1
+      · rw [hzero] at hMR
+        rcases hR0 with hz | hR1
+        · rw [hz, add_zero] at hMR
+          exact hMne hMR
+        · have hmeq : M = -R := eq_neg_iff_add_eq_zero.mpr hMR
+          rw [hmeq, ordZero_neg] at hMord
+          omega
+      · rcases hR0 with hz | hR2
+        · rw [hz, add_zero] at hMR
+          have h1 : 1 ≤ ordZero k M := by rw [hMR]; exact hX1
+          omega
+        · have hMexp : M = RatFunc.X (K := k) * ratFuncDerivation G + (-R) := by
+            rw [← hMR]; ring
+          have hne : RatFunc.X (K := k) * ratFuncDerivation G + (-R) ≠ 0 := by
+            rw [← hMexp]; exact hMne
+          have hmin := ordZero_add_ge_min
+            (f := RatFunc.X (K := k) * ratFuncDerivation G) (g := -R) hne
+          rw [ordZero_neg] at hmin
+          have h1 : 1 ≤ ordZero k M := by
+            rw [hMexp]
+            omega
+          omega
+
 end AxResidueOrder
 
 end FormalDerivativeSchanuel
