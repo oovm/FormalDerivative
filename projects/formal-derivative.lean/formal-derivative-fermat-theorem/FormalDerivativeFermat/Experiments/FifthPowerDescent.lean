@@ -36,8 +36,18 @@ set_option linter.style.haveILetI false
 
 在 `F_43` 中枚举第七幂值，可把该分支归约到三个剩余类
 `U = V`、`U = 2V`、`V = 2U (mod 43)`，再由 `gcd(U, V) = 1` 推出
-`43 ∤ x·z`。后续使用的属三曲线入口恒等式为
-`4H = 5(U^2 + V^2)^2 - (U - V)^4`，本轮未形式化该曲线部分。
+`43 ∤ x·z`。
+
+属三曲线层：恒等式 `4H = 5(U^2 + V^2)^2 - (U - V)^4` 把分解数据送到曲线
+
+`A = b/(125 a^4)`，`B = 5(U^2 + V^2)/(U - V)^2`，`5B^2 = 4A^7 + 25`，
+
+并附带平方条件 `2B - 5 = 5C^2`（`C = (U + V)/(U - V)`）与重构公式
+`U = 5^6 a^7 (C+1)/2`、`V = 5^6 a^7 (C-1)/2`。文件证明提升判据：曲线点连同
+`A` 的分解形式与平方条件，重构出的整数 `U, V` 自动满足 `Φ_5(U, V) = 5b^7`，
+所以"能否提升"的唯一剩余障碍是 `U = t^11` 必须是 `11` 次幂（外加 `gcd(U,V)=1`
+与正性）。同一层还排除一整类有理点：`A` 不能是 `5`-adic 整数，因为
+`A = b/(125 a^4)`、`5 ∤ b` 迫使 `v_5(A) ≤ -3`。
 -/
 
 namespace FormalDerivative
@@ -707,5 +717,188 @@ theorem not_dvd_43_of_five_dvd_y_and_fifth_power {x y z t : ℕ} (hx : 0 < x) (h
   rcases h43prime.dvd_mul.mp h43xz with h | h
   · exact hnotUV.2 h
   · exact hnotz h
+
+/-! ## 属三曲线层：提升判据与 `5`-adic 排除 -/
+
+/-- 属三曲线入口恒等式：`4Φ_5(U,V) = 5(U^2 + V^2)^2 - (U - V)^4`。 -/
+lemma four_mul_fifthCyclotomic_cast (U V : ℕ) :
+    (4 : ℚ) * (fifthCyclotomic U V : ℚ) =
+      5 * ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) ^ 2 - ((U : ℚ) - (V : ℚ)) ^ 4 := by
+  unfold fifthCyclotomic
+  push_cast
+  ring
+
+/-- 曲线 `5B^2 = 4A^7 + 25` 的横坐标 `A = b/(125 a^4)`。 -/
+def genusThreeA (a b : ℕ) : ℚ := (b : ℚ) / (5 ^ 3 * (a : ℚ) ^ 4)
+
+/-- 曲线纵坐标 `B = 5(U^2 + V^2)/(U - V)^2`。 -/
+def genusThreeB (U V : ℕ) : ℚ :=
+  5 * ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) / ((U : ℚ) - (V : ℚ)) ^ 2
+
+/-- 提升坐标 `C = (U + V)/(U - V)`；平方条件写作 `2B - 5 = 5C^2`。 -/
+def genusThreeC (U V : ℕ) : ℚ :=
+  ((U : ℚ) + (V : ℚ)) / ((U : ℚ) - (V : ℚ))
+
+/-- **属三曲线点**：`5 ∣ y` 分支的分解 `U - V = 5^6 a^7`、`Φ_5(U,V) = 5b^7`
+给出曲线点 `(A, B)`：`A > 0`、`B > 5`、`5B^2 = 4A^7 + 25`，并附带平方条件
+`2B - 5 = 5C^2` 与重构公式 `U = 5^6 a^7 (C+1)/2`、`V = 5^6 a^7 (C-1)/2`。 -/
+theorem genusThree_curve {U V a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hV : 0 < V)
+    (hUV : V < U) (hS : U - V = 5 ^ 6 * a ^ 7)
+    (hH : fifthCyclotomic U V = 5 * b ^ 7) :
+    0 < genusThreeA a b ∧ 5 < genusThreeB U V ∧
+      5 * genusThreeB U V ^ 2 = 4 * genusThreeA a b ^ 7 + 25 ∧
+      2 * genusThreeB U V - 5 = 5 * genusThreeC U V ^ 2 ∧
+      (U : ℚ) = 5 ^ 6 * (a : ℚ) ^ 7 * (genusThreeC U V + 1) / 2 ∧
+      (V : ℚ) = 5 ^ 6 * (a : ℚ) ^ 7 * (genusThreeC U V - 1) / 2 := by
+  have haQ : (0 : ℚ) < (a : ℚ) := by exact_mod_cast ha
+  have hqval : ((U : ℚ) - (V : ℚ)) = 5 ^ 6 * (a : ℚ) ^ 7 := by
+    rw [← Nat.cast_sub hUV.le, hS]
+    push_cast
+    ring
+  have hqpos : 0 < (U : ℚ) - (V : ℚ) := by
+    rw [hqval]
+    positivity
+  have hqne : (U : ℚ) - (V : ℚ) ≠ 0 := hqpos.ne'
+  have hq4 : ((U : ℚ) - (V : ℚ)) ^ 4 = (5 : ℚ) ^ 24 * (a : ℚ) ^ 28 := by
+    rw [hqval]
+    ring
+  have hHc : (fifthCyclotomic U V : ℚ) = 5 * (b : ℚ) ^ 7 := by
+    rw [hH]
+    push_cast
+    ring
+  have hA7 : genusThreeA a b ^ 7 =
+      25 * (fifthCyclotomic U V : ℚ) / ((U : ℚ) - (V : ℚ)) ^ 4 := by
+    have hXne : (5 : ℚ) ^ 3 * (a : ℚ) ^ 4 ≠ 0 := by positivity
+    have hYne : (5 : ℚ) ^ 24 * (a : ℚ) ^ 28 ≠ 0 := by positivity
+    simp only [genusThreeA]
+    rw [hHc, hq4]
+    field_simp
+    ring
+  have hident : (4 : ℚ) * (fifthCyclotomic U V : ℚ) =
+      5 * ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) ^ 2 - ((U : ℚ) - (V : ℚ)) ^ 4 :=
+    four_mul_fifthCyclotomic_cast U V
+  have hcurve : 5 * genusThreeB U V ^ 2 = 4 * genusThreeA a b ^ 7 + 25 := by
+    simp only [genusThreeB]
+    rw [hA7]
+    field_simp
+    nlinarith [hident]
+  refine ⟨?_, ?_, hcurve, ?_, ?_, ?_⟩
+  · simp only [genusThreeA]
+    positivity
+  · have hposU : (0 : ℚ) < (U : ℚ) := by exact_mod_cast (lt_trans hV hUV)
+    have hposV : (0 : ℚ) < (V : ℚ) := by exact_mod_cast hV
+    have hq2 : (0 : ℚ) < ((U : ℚ) - (V : ℚ)) ^ 2 := pow_pos hqpos 2
+    have hnum : 0 < ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) - ((U : ℚ) - (V : ℚ)) ^ 2 := by
+      nlinarith [hposU, hposV]
+    simp only [genusThreeB]
+    have hsplit : 5 * ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) / ((U : ℚ) - (V : ℚ)) ^ 2 - 5 =
+        5 * (((U : ℚ) ^ 2 + (V : ℚ) ^ 2) - ((U : ℚ) - (V : ℚ)) ^ 2) /
+          ((U : ℚ) - (V : ℚ)) ^ 2 := by
+      field_simp
+    have hpos : 0 < 5 * (((U : ℚ) ^ 2 + (V : ℚ) ^ 2) - ((U : ℚ) - (V : ℚ)) ^ 2) /
+        ((U : ℚ) - (V : ℚ)) ^ 2 := div_pos (by linarith) hq2
+    linarith
+  · simp only [genusThreeB, genusThreeC]
+    field_simp
+    ring
+  · have hC1 : genusThreeC U V + 1 = 2 * (U : ℚ) / ((U : ℚ) - (V : ℚ)) := by
+      simp only [genusThreeC]
+      field_simp
+      ring
+    rw [hC1, hqval]
+    field_simp
+  · have hC1 : genusThreeC U V - 1 = 2 * (V : ℚ) / ((U : ℚ) - (V : ℚ)) := by
+      simp only [genusThreeC]
+      field_simp
+      ring
+    rw [hC1, hqval]
+    field_simp
+
+/-- **提升判据**：曲线点 `(A, B)`、`A` 的分解形式与平方条件一旦由整数
+`U = 5^6 a^7 (C+1)/2`、`V = 5^6 a^7 (C-1)/2` 重构，则 `Φ_5(U,V) = 5b^7`
+自动成立。于是提升的唯一额外内容是 `U` 必须是 `11` 次幂（`U = t^11`）。 -/
+theorem lift_criterion {a b U V : ℕ} (ha : 0 < a) {A B C : ℚ}
+    (hA : A = (b : ℚ) / (5 ^ 3 * (a : ℚ) ^ 4))
+    (hcurve : 5 * B ^ 2 = 4 * A ^ 7 + 25)
+    (hsq : 2 * B - 5 = 5 * C ^ 2)
+    (hU : (U : ℚ) = 5 ^ 6 * (a : ℚ) ^ 7 * (C + 1) / 2)
+    (hV : (V : ℚ) = 5 ^ 6 * (a : ℚ) ^ 7 * (C - 1) / 2) :
+    fifthCyclotomic U V = 5 * b ^ 7 := by
+  have haQ : (0 : ℚ) < (a : ℚ) := by exact_mod_cast ha
+  have hdiff : (U : ℚ) - (V : ℚ) = 5 ^ 6 * (a : ℚ) ^ 7 := by
+    rw [hU, hV]
+    ring
+  have hsum : (U : ℚ) + (V : ℚ) = 5 ^ 6 * (a : ℚ) ^ 7 * C := by
+    rw [hU, hV]
+    ring
+  have hW : (U : ℚ) ^ 2 + (V : ℚ) ^ 2 = (5 ^ 6 * (a : ℚ) ^ 7) ^ 2 * (C ^ 2 + 1) / 2 := by
+    nlinarith [hdiff, hsum]
+  have hBval : B = 5 * (C ^ 2 + 1) / 2 := by linarith
+  have hA7 : A ^ 7 = (b : ℚ) ^ 7 / (5 ^ 21 * (a : ℚ) ^ 28) := by
+    rw [hA]
+    field_simp
+  have hC2 : (C ^ 2 + 1) ^ 2 = (16 * A ^ 7 + 100) / 125 := by
+    have h1 : 5 * (5 * (C ^ 2 + 1) / 2) ^ 2 = 4 * A ^ 7 + 25 := by
+      rw [← hBval]
+      exact hcurve
+    nlinarith [h1]
+  have hW3 : ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) ^ 2 = (5 ^ 6 * (a : ℚ) ^ 7) ^ 4 * (C ^ 2 + 1) ^ 2 / 4 := by
+    rw [hW]
+    ring
+  have hE : 5 * ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) ^ 2 - ((U : ℚ) - (V : ℚ)) ^ 4 =
+      4 * (5 ^ 6 * (a : ℚ) ^ 7) ^ 4 * A ^ 7 / 25 := by
+    rw [hW3, hdiff, hC2]
+    field_simp
+    ring
+  have hkey : 5 * ((U : ℚ) ^ 2 + (V : ℚ) ^ 2) ^ 2 - ((U : ℚ) - (V : ℚ)) ^ 4 =
+      20 * (b : ℚ) ^ 7 := by
+    rw [hE, hA7]
+    field_simp
+    ring
+  have h4 : (4 : ℚ) * (fifthCyclotomic U V : ℚ) = 20 * (b : ℚ) ^ 7 := by
+    rw [four_mul_fifthCyclotomic_cast]
+    exact hkey
+  have h5 : (fifthCyclotomic U V : ℚ) = 5 * (b : ℚ) ^ 7 := by linarith
+  exact_mod_cast h5
+
+/-- **`5`-adic 排除**：`A = b/(125 a^4)`、`5 ∤ b` 时 `A` 不是 `5`-adic 整数：
+任何 `A = m/n` 的表示都迫使 `5 ∣ n`。因此属三曲线上 `A` 为 `5`-adic 整数的
+有理点不能提升回 `5 ∣ y` 分支的本原解。 -/
+theorem genusThreeA_not_five_adic_integral {a b : ℕ} (ha : 0 < a) (h5b : ¬ 5 ∣ b) :
+    ¬ ∃ m n : ℕ, n ≠ 0 ∧ ¬ 5 ∣ n ∧ (m : ℚ) / (n : ℚ) = genusThreeA a b := by
+  rintro ⟨m, n, hn0, h5n, heq⟩
+  have haQ : (0 : ℚ) < (a : ℚ) := by exact_mod_cast ha
+  have hnQ : (n : ℚ) ≠ 0 := by exact_mod_cast hn0
+  have hXQ : (5 : ℚ) ^ 3 * (a : ℚ) ^ 4 ≠ 0 := by positivity
+  have heq' : (m : ℚ) / (n : ℚ) = (b : ℚ) / (5 ^ 3 * (a : ℚ) ^ 4) := by
+    simpa [genusThreeA] using heq
+  have hcross : (m : ℚ) * (5 ^ 3 * (a : ℚ) ^ 4) = (b : ℚ) * (n : ℚ) := by
+    field_simp at heq'
+    linarith
+  have hmain : m * (5 ^ 3 * a ^ 4) = b * n := by
+    exact_mod_cast hcross
+  have hdvd : 5 ∣ b * n := ⟨m * (25 * a ^ 4), by rw [← hmain]; ring⟩
+  rcases (show Nat.Prime 5 by norm_num).dvd_mul.mp hdvd with h | h
+  · exact h5b h
+  · exact h5n h
+
+/-- **`5 ∣ y` 分支的属三曲线出口**：原方程 `x^5 + y^7 = z^11`、`z = t^5` 的
+本原解在 `5 ∣ y` 时给出分解 `x = t^11 - 5^6 a^7`、`Φ_5 = 5b^7`，从而给出曲线点
+`(A, B)` 与 `11` 次幂提升数据 `t^11 = 5^6 a^7 (C+1)/2`。 -/
+theorem genus_three_of_fifth_power {x y z t : ℕ} (hx : 0 < x) (hy : 0 < y)
+    (hxz : x.Coprime z) (heq : x ^ 5 + y ^ 7 = z ^ 11) (hz : z = t ^ 5) (h5y : 5 ∣ y) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ¬ 5 ∣ b ∧
+      0 < genusThreeA a b ∧ 5 < genusThreeB (t ^ 11) x ∧
+      5 * genusThreeB (t ^ 11) x ^ 2 = 4 * genusThreeA a b ^ 7 + 25 ∧
+      2 * genusThreeB (t ^ 11) x - 5 = 5 * genusThreeC (t ^ 11) x ^ 2 ∧
+      (t : ℚ) ^ 11 = 5 ^ 6 * (a : ℚ) ^ 7 * (genusThreeC (t ^ 11) x + 1) / 2 := by
+  obtain ⟨hxU, hcop, hfac⟩ := fifth_power_data hx hy hxz heq hz
+  obtain ⟨a, b, ha, hb, h5b, hS, hH, _hy⟩ :=
+    five_dvd_y_decomposition hx hxU hcop hfac h5y
+  obtain ⟨hApos, hBgt, hcurve, hsq, hU, _hV⟩ := genusThree_curve ha hb hx hxU hS hH
+  refine ⟨a, b, ha, hb, h5b, hApos, hBgt, hcurve, hsq, ?_⟩
+  have hcast : ((t ^ 11 : ℕ) : ℚ) = (t : ℚ) ^ 11 := by push_cast; ring
+  rw [← hcast]
+  exact hU
 
 end FormalDerivative
