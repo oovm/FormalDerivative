@@ -175,3 +175,7 @@ open FormalDerivative
 #print axioms exists_prime_dvd_y_of_fifth_power
 #print axioms factorization_fifthCyclotomic_of_fifth_power
 #print axioms not_fifth_power_of_no_prime_one_mod_five
+#print axioms five_dvd_y_decomposition
+#print axioms zmod43_seventh_power_test
+#print axioms fortythree_residue_cases
+#print axioms not_dvd_43_of_five_dvd_y_and_fifth_power
