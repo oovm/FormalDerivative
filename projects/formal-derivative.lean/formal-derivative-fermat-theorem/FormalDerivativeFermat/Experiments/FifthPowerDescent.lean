@@ -1,3 +1,4 @@
+import Mathlib.Algebra.GCDMonoid.Basic
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Finite.Basic
@@ -28,6 +29,15 @@ set_option linter.style.haveILetI false
 
 信息来自与 Wronskian 成本预算无关的独立算术结构：`H` 是五次圆分多项式的
 齐次值，`p ∣ H` 迫使 `U/V` 在 `F_p^×` 中的阶恰为 `5`，于是 `5 ∣ p - 1`。
+
+进一步，若 `5 ∣ y`，则完整分解为
+
+`U - V = 5^6 a^7`，`H = 5 b^7`，`y = 5ab`，`5 ∤ b`。
+
+在 `F_43` 中枚举第七幂值，可把该分支归约到三个剩余类
+`U = V`、`U = 2V`、`V = 2U (mod 43)`，再由 `gcd(U, V) = 1` 推出
+`43 ∤ x·z`。后续使用的属三曲线入口恒等式为
+`4H = 5(U^2 + V^2)^2 - (U - V)^4`，本轮未形式化该曲线部分。
 -/
 
 namespace FormalDerivative
@@ -387,5 +397,315 @@ theorem not_fifth_power_of_no_prime_one_mod_five {x y z : ℕ} (hx : 0 < x) (hy 
   obtain ⟨p, hp, hpy, hpmod⟩ :=
     exists_prime_dvd_y_of_fifth_power hx hy hxy hxz hyz heq rfl
   exact hno p hp hpy hpmod
+
+/-- `gcd(U - V, Φ_5(U, V))` 只能来自 `5`。 -/
+lemma gcd_sub_fifthCyclotomic_dvd_five {U V : ℕ} (hUV : V ≤ U) (hcop : U.Coprime V) :
+    (U - V).gcd (fifthCyclotomic U V) ∣ 5 := by
+  set S := U - V with hSdef
+  set H := fifthCyclotomic U V with hHdef
+  set g := S.gcd H with hgdef
+  have hgS : g ∣ S := Nat.gcd_dvd_left _ _
+  have hgH : g ∣ H := Nat.gcd_dvd_right _ _
+  have hsplit : H = 5 * V ^ 4 +
+      S * (U ^ 3 + 2 * U ^ 2 * V + 3 * U * V ^ 2 + 4 * V ^ 3) := by
+    rw [hHdef, hSdef]
+    exact fifthCyclotomic_eq_sub_mul hUV
+  have hK : g ∣ S * (U ^ 3 + 2 * U ^ 2 * V + 3 * U * V ^ 2 + 4 * V ^ 3) :=
+    dvd_mul_of_dvd_left hgS _
+  have h1 : g ∣ 5 * V ^ 4 +
+      S * (U ^ 3 + 2 * U ^ 2 * V + 3 * U * V ^ 2 + 4 * V ^ 3) := by
+    rw [← hsplit]
+    exact hgH
+  have hg5v4 : g ∣ 5 * V ^ 4 := (Nat.dvd_add_iff_left hK).mpr h1
+  have hgV : g.Coprime V := by
+    rw [Nat.coprime_iff_gcd_eq_one]
+    have hdU : g.gcd V ∣ U := by
+      have h1 : g.gcd V ∣ S := dvd_trans (Nat.gcd_dvd_left g V) hgS
+      have h2 : g.gcd V ∣ V := Nat.gcd_dvd_right g V
+      have h3 : g.gcd V ∣ S + V := Nat.dvd_add h1 h2
+      rwa [Nat.sub_add_cancel hUV] at h3
+    have hd1 : g.gcd V ∣ 1 := by
+      have h := Nat.dvd_gcd hdU (Nat.gcd_dvd_right g V)
+      rwa [Nat.coprime_iff_gcd_eq_one.mp hcop] at h
+    exact Nat.dvd_one.mp hd1
+  exact (hgV.pow_right 4).dvd_of_dvd_mul_right hg5v4
+
+/-- 算术核心：若 `S·H = y^7`、`gcd(S,H) ∣ 5`、`5 ∣ H`、`25 ∤ H`、`5 ∣ y`，
+则 `S = 5^6 a^7`、`H = 5 b^7`、`y = 5ab`，且 `5 ∤ b`。 -/
+lemma five_dvd_y_decomposition_core {S H y : ℕ} (hS : 0 < S) (hH : 0 < H)
+    (hgcd : S.gcd H ∣ 5) (hfac : S * H = y ^ 7)
+    (h5H : 5 ∣ H) (h25H : ¬ 25 ∣ H) (h5y : 5 ∣ y) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ¬ 5 ∣ b ∧
+      S = 5 ^ 6 * a ^ 7 ∧ H = 5 * b ^ 7 ∧ y = 5 * a * b := by
+  have hH5 : H = 5 * (H / 5) := (Nat.mul_div_cancel' h5H).symm
+  have h5H' : ¬ 5 ∣ H / 5 := by
+    intro h
+    apply h25H
+    rw [hH5]
+    simpa using mul_dvd_mul_left 5 h
+  have hy5 : y = 5 * (y / 5) := (Nat.mul_div_cancel' h5y).symm
+  have h1 : 5 * (S * (H / 5)) = 5 ^ 7 * (y / 5) ^ 7 := by
+    calc 5 * (S * (H / 5)) = S * (5 * (H / 5)) := by ring
+      _ = S * H := by conv_rhs => rw [hH5]
+      _ = y ^ 7 := hfac
+      _ = (5 * (y / 5)) ^ 7 := by conv_lhs => rw [hy5]
+      _ = 5 ^ 7 * (y / 5) ^ 7 := by ring
+  have hcancel : S * (H / 5) = 5 ^ 6 * (y / 5) ^ 7 := by
+    apply Nat.mul_left_cancel (by norm_num : 0 < 5)
+    calc 5 * (S * (H / 5)) = 5 ^ 7 * (y / 5) ^ 7 := h1
+      _ = 5 * (5 ^ 6 * (y / 5) ^ 7) := by ring
+  have h5sixS : 5 ^ 6 ∣ S := by
+    have hcop5 : Nat.Coprime (5 ^ 6) (H / 5) := by
+      have h5cop : Nat.Coprime 5 (H / 5) :=
+        (show Nat.Prime 5 by norm_num).coprime_iff_not_dvd.mpr h5H'
+      exact h5cop.pow_left 6
+    exact hcop5.dvd_of_dvd_mul_right ⟨(y / 5) ^ 7, hcancel⟩
+  have hSdiv : S = 5 ^ 6 * (S / 5 ^ 6) := (Nat.mul_div_cancel' h5sixS).symm
+  have hprod : (S / 5 ^ 6) * (H / 5) = (y / 5) ^ 7 := by
+    have h0 : 5 ^ 6 * ((S / 5 ^ 6) * (H / 5)) = 5 ^ 6 * (y / 5) ^ 7 := by
+      calc 5 ^ 6 * ((S / 5 ^ 6) * (H / 5)) = (5 ^ 6 * (S / 5 ^ 6)) * (H / 5) := by ring
+        _ = S * (H / 5) := by rw [← hSdiv]
+        _ = 5 ^ 6 * (y / 5) ^ 7 := hcancel
+    exact Nat.mul_left_cancel (by norm_num : 0 < 5 ^ 6) h0
+  have hgcd' : (S / 5 ^ 6).gcd (H / 5) = 1 := by
+    have hdvd_g : (S / 5 ^ 6).gcd (H / 5) ∣ S.gcd H := by
+      apply Nat.dvd_gcd
+      · exact dvd_trans (Nat.gcd_dvd_left _ _) (Nat.div_dvd_of_dvd h5sixS)
+      · exact dvd_trans (Nat.gcd_dvd_right _ _) (Nat.div_dvd_of_dvd h5H)
+    have hdvd5 : (S / 5 ^ 6).gcd (H / 5) ∣ 5 := dvd_trans hdvd_g hgcd
+    have hnot5 : ¬ 5 ∣ (S / 5 ^ 6).gcd (H / 5) := fun h =>
+      h5H' (dvd_trans h (Nat.gcd_dvd_right _ _))
+    rcases (Nat.dvd_prime (by norm_num : Nat.Prime 5)).mp hdvd5 with h1 | h5
+    · exact h1
+    · exfalso
+      rw [h5] at hnot5
+      exact hnot5 (dvd_refl 5)
+  have hunit : IsUnit ((S / 5 ^ 6).gcd (H / 5)) := by
+    rw [hgcd']
+    exact isUnit_one
+  have hunit' : IsUnit ((H / 5).gcd (S / 5 ^ 6)) := by
+    rw [Nat.gcd_comm (H / 5) (S / 5 ^ 6), hgcd']
+    exact isUnit_one
+  obtain ⟨a, ha⟩ := exists_eq_pow_of_mul_eq_pow (α := ℕ) hunit hprod
+  obtain ⟨b, hb⟩ := exists_eq_pow_of_mul_eq_pow (α := ℕ) hunit'
+    (by rw [mul_comm]; exact hprod)
+  have hSdivpos : 0 < S / 5 ^ 6 := by
+    rcases Nat.eq_zero_or_pos (S / 5 ^ 6) with h | h
+    · rw [hSdiv, h, mul_zero] at hS
+      exact absurd hS (lt_irrefl 0)
+    · exact h
+  have hHdivpos : 0 < H / 5 := by
+    rcases Nat.eq_zero_or_pos (H / 5) with h | h
+    · rw [hH5, h, mul_zero] at hH
+      exact absurd hH (lt_irrefl 0)
+    · exact h
+  have ha_pos : 0 < a := by
+    apply Nat.pos_of_ne_zero
+    intro ha0
+    have : S / 5 ^ 6 = 0 := by rw [ha, ha0]; simp
+    exact hSdivpos.ne' this
+  have hb_pos : 0 < b := by
+    apply Nat.pos_of_ne_zero
+    intro hb0
+    have : H / 5 = 0 := by rw [hb, hb0]; simp
+    exact hHdivpos.ne' this
+  have h5b : ¬ 5 ∣ b := by
+    intro h
+    apply h5H'
+    rw [hb]
+    exact dvd_pow h (by norm_num : 7 ≠ 0)
+  refine ⟨a, b, ha_pos, hb_pos, h5b, ?_, ?_, ?_⟩
+  · rw [hSdiv, ha]
+  · rw [hH5, hb]
+  · have h7 : y ^ 7 = (5 * a * b) ^ 7 := by
+      rw [← hfac, hSdiv, hH5, ha, hb]
+      ring
+    exact Nat.pow_left_injective (by norm_num : 7 ≠ 0) h7
+
+/-- 当 `5 ∣ y` 时，七次幂分解打包：`S = 5^6 a^7`、`H = 5 b^7`、`y = 5ab`、`5 ∤ b`。 -/
+theorem five_dvd_y_decomposition {U V y : ℕ} (hV : 0 < V) (hUV : V < U)
+    (hcop : U.Coprime V) (hfac : (U - V) * fifthCyclotomic U V = y ^ 7)
+    (h5y : 5 ∣ y) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ¬ 5 ∣ b ∧
+      U - V = 5 ^ 6 * a ^ 7 ∧ fifthCyclotomic U V = 5 * b ^ 7 ∧ y = 5 * a * b := by
+  have hSpos : 0 < U - V := Nat.sub_pos_of_lt hUV
+  have hHpos : 0 < fifthCyclotomic U V := fifthCyclotomic_pos hV
+  have h5H : 5 ∣ fifthCyclotomic U V := by
+    have h5prod : 5 ∣ (U - V) * fifthCyclotomic U V := by
+      rw [hfac]
+      exact dvd_pow h5y (by norm_num : 7 ≠ 0)
+    rcases (show Nat.Prime 5 by norm_num).dvd_mul.mp h5prod with h5S | h5H
+    · have hmod := fifthCyclotomic_cast_five hUV.le
+      have hS0 : ((U - V : ℕ) : ZMod 5) = 0 :=
+        (ZMod.natCast_eq_zero_iff _ 5).mpr h5S
+      have h0 : ((fifthCyclotomic U V : ℕ) : ZMod 5) = 0 := by
+        rw [hmod, hS0]
+        ring
+      exact (ZMod.natCast_eq_zero_iff _ 5).mp h0
+    · exact h5H
+  have h5S : 5 ∣ U - V := five_dvd_sub_of_five_dvd_fifthCyclotomic hUV.le h5H
+  have h5V : ¬ 5 ∣ V := not_five_dvd_right_of_coprime hUV.le hcop h5S
+  have h25H : ¬ 25 ∣ fifthCyclotomic U V :=
+    not_twentyfive_dvd_of_five_dvd_fifthCyclotomic hUV.le h5S h5V
+  have hgcd : (U - V).gcd (fifthCyclotomic U V) ∣ 5 :=
+    gcd_sub_fifthCyclotomic_dvd_five hUV.le hcop
+  exact five_dvd_y_decomposition_core hSpos hHpos hgcd hfac h5H h25H h5y
+
+/-- 模 `43` 的第七幂测试：只有 `w = 1` 与 `w = -2` 通过。 -/
+lemma zmod43_seventh_power_test :
+    ∀ w : ZMod 43,
+      (∃ z : ZMod 43, z ^ 7 = 25 * (5 * w ^ 4 + 10 * w ^ 3 + 10 * w ^ 2 + 5 * w + 1)) →
+      w = 1 ∨ w = -2 := by
+  decide
+
+/-- 三个剩余类结论：在 `5 ∣ y` 的分支上，模 `43` 必有
+`U = V`、`U = 2V` 或 `V = 2U`。 -/
+theorem fortythree_residue_cases {U V y : ℕ} (hV : 0 < V) (hUV : V < U)
+    (hcop : U.Coprime V) (hfac : (U - V) * fifthCyclotomic U V = y ^ 7)
+    (h5y : 5 ∣ y) :
+    (U : ZMod 43) = (V : ZMod 43) ∨
+      (U : ZMod 43) = 2 * (V : ZMod 43) ∨
+      (V : ZMod 43) = 2 * (U : ZMod 43) := by
+  haveI : Fact (Nat.Prime 43) := ⟨by norm_num⟩
+  obtain ⟨a, b, ha, hb, h5b, hS, hH, hy⟩ :=
+    five_dvd_y_decomposition hV hUV hcop hfac h5y
+  have hu : (U : ZMod 43) = (V : ZMod 43) + ((U - V : ℕ) : ZMod 43) := by
+    have hsubcast : ((U - V : ℕ) : ZMod 43) = (U : ZMod 43) - (V : ZMod 43) := by
+      rw [Nat.cast_sub hUV.le]
+    rw [hsubcast]
+    ring
+  by_cases h43S : 43 ∣ U - V
+  · left
+    have h0 : ((U - V : ℕ) : ZMod 43) = 0 :=
+      (ZMod.natCast_eq_zero_iff _ 43).mpr h43S
+    rw [hu, h0, add_zero]
+  · right
+    have hs : ((U - V : ℕ) : ZMod 43) ≠ 0 := fun h =>
+      h43S ((ZMod.natCast_eq_zero_iff (U - V) 43).mp h)
+    have ha43 : ¬ 43 ∣ a := by
+      intro h43a
+      apply h43S
+      rw [hS]
+      exact dvd_mul_of_dvd_right (dvd_pow h43a (by norm_num : 7 ≠ 0)) _
+    have ha0 : (a : ZMod 43) ≠ 0 := fun h =>
+      ha43 ((ZMod.natCast_eq_zero_iff a 43).mp h)
+    let w : ZMod 43 := (V : ZMod 43) * ((U - V : ℕ) : ZMod 43)⁻¹
+    let z : ZMod 43 := (b : ZMod 43) * ((125 : ZMod 43) * (a : ZMod 43) ^ 4)⁻¹
+    have hH_s : (fifthCyclotomic U V : ZMod 43) =
+        ((U - V : ℕ) : ZMod 43) ^ 4 *
+          (5 * w ^ 4 + 10 * w ^ 3 + 10 * w ^ 2 + 5 * w + 1) := by
+      simp only [fifthCyclotomic, w]
+      push_cast
+      rw [hu]
+      field_simp [hs]
+      ring
+    have hScast : ((U - V : ℕ) : ZMod 43) = 5 ^ 6 * (a : ZMod 43) ^ 7 := by
+      rw [hS]
+      push_cast
+      ring
+    have hHcast : (fifthCyclotomic U V : ZMod 43) = 5 * (b : ZMod 43) ^ 7 := by
+      rw [hH]
+      push_cast
+      ring
+    have hclear : z ^ 7 * (((U - V : ℕ) : ZMod 43) ^ 4) =
+        25 * (fifthCyclotomic U V : ZMod 43) := by
+      simp only [z]
+      rw [hHcast, hScast]
+      field_simp [ha0]
+      rw [show (125 : ZMod 43) = 5 ^ 3 by norm_num]
+      field_simp [show (5 : ZMod 43) ≠ 0 by
+        intro h
+        have := (ZMod.natCast_eq_zero_iff 5 43).mp h
+        norm_num at this]
+      ring
+    have hz_eq : z ^ 7 = 25 * (fifthCyclotomic U V : ZMod 43) *
+        (((U - V : ℕ) : ZMod 43) ^ 4)⁻¹ := by
+      have hS4ne : (((U - V : ℕ) : ZMod 43) ^ 4) ≠ 0 := pow_ne_zero 4 hs
+      have h := congrArg (fun w => w * (((U - V : ℕ) : ZMod 43) ^ 4)⁻¹) hclear
+      rw [mul_assoc, mul_inv_cancel₀ hS4ne, mul_one] at h
+      exact h
+    have hz7 : z ^ 7 = 25 * (5 * w ^ 4 + 10 * w ^ 3 + 10 * w ^ 2 + 5 * w + 1) := by
+      rw [hz_eq, hH_s]
+      field_simp [hs]
+    have hw : w = 1 ∨ w = -2 := zmod43_seventh_power_test w ⟨z, hz7⟩
+    rcases hw with hw1 | hw2
+    · left
+      have hVs : (V : ZMod 43) = ((U - V : ℕ) : ZMod 43) := by
+        have h := congrArg (fun t => t * ((U - V : ℕ) : ZMod 43)) hw1
+        simpa [w, mul_assoc, inv_mul_cancel₀ hs] using h
+      have hU : (U : ZMod 43) = 2 * ((U - V : ℕ) : ZMod 43) := by
+        rw [hu, hVs]
+        ring
+      rw [hU, hVs]
+    · right
+      have hVs : (V : ZMod 43) = -2 * ((U - V : ℕ) : ZMod 43) := by
+        have h := congrArg (fun t => t * ((U - V : ℕ) : ZMod 43)) hw2
+        simpa [w, mul_assoc, inv_mul_cancel₀ hs] using h
+      have hU : (U : ZMod 43) = -((U - V : ℕ) : ZMod 43) := by
+        rw [hu, hVs]
+        ring
+      rw [hVs, hU]
+      ring
+
+/-- 三个剩余类结合互素性，排除 `43 ∣ U` 与 `43 ∣ V`。 -/
+private lemma zmod43_not_dvd_of_cases {U V : ℕ} (hcop : U.Coprime V)
+    (h : (U : ZMod 43) = (V : ZMod 43) ∨
+      (U : ZMod 43) = 2 * (V : ZMod 43) ∨
+      (V : ZMod 43) = 2 * (U : ZMod 43)) :
+    ¬ 43 ∣ U ∧ ¬ 43 ∣ V := by
+  haveI : Fact (Nat.Prime 43) := ⟨by norm_num⟩
+  have hzero : ∀ n : ℕ, (n : ZMod 43) = 0 ↔ 43 ∣ n := fun n =>
+    ZMod.natCast_eq_zero_iff n 43
+  have h2ne : (2 : ZMod 43) ≠ 0 := by
+    intro h
+    have := (ZMod.natCast_eq_zero_iff 2 43).mp h
+    norm_num at this
+  have hU0_of_V0 : (V : ZMod 43) = 0 → (U : ZMod 43) = 0 := by
+    intro hV0
+    rcases h with h | h | h
+    · rw [h, hV0]
+    · rw [h, hV0, mul_zero]
+    · have h2 : (2 : ZMod 43) * (U : ZMod 43) = 0 := by rw [← h, hV0]
+      exact (mul_eq_zero.mp h2).resolve_left h2ne
+  have hV0_of_U0 : (U : ZMod 43) = 0 → (V : ZMod 43) = 0 := by
+    intro hU0
+    rcases h with h | h | h
+    · rw [← h, hU0]
+    · have h2 : (2 : ZMod 43) * (V : ZMod 43) = 0 := by rw [← h, hU0]
+      exact (mul_eq_zero.mp h2).resolve_left h2ne
+    · rw [h, hU0, mul_zero]
+  constructor
+  · intro hU
+    have hU0 : (U : ZMod 43) = 0 := (hzero U).mpr hU
+    have hV : 43 ∣ V := (hzero V).mp (hV0_of_U0 hU0)
+    have hg : 43 ∣ U.gcd V := Nat.dvd_gcd hU hV
+    rw [Nat.coprime_iff_gcd_eq_one.mp hcop] at hg
+    norm_num at hg
+  · intro hV
+    have hV0 : (V : ZMod 43) = 0 := (hzero V).mpr hV
+    have hU : 43 ∣ U := (hzero U).mp (hU0_of_V0 hV0)
+    have hg : 43 ∣ U.gcd V := Nat.dvd_gcd hU hV
+    rw [Nat.coprime_iff_gcd_eq_one.mp hcop] at hg
+    norm_num at hg
+
+/-- **模 `43` 排除定理**：在 `5 ∣ y`、`z = t^5` 的分支上，`43 ∤ x·z`。 -/
+theorem not_dvd_43_of_five_dvd_y_and_fifth_power {x y z t : ℕ} (hx : 0 < x) (hy : 0 < y)
+    (_hxy : x.Coprime y) (hxz : x.Coprime z) (_hyz : y.Coprime z)
+    (heq : x ^ 5 + y ^ 7 = z ^ 11) (hz : z = t ^ 5) (h5y : 5 ∣ y) :
+    ¬ 43 ∣ x * z := by
+  obtain ⟨hxU, hcop, hfac⟩ := fifth_power_data hx hy hxz heq hz
+  have hcases := fortythree_residue_cases hx hxU hcop hfac h5y
+  have hnotUV := zmod43_not_dvd_of_cases hcop hcases
+  have h43prime : Nat.Prime 43 := by norm_num
+  have hnott : ¬ 43 ∣ t := fun h =>
+    hnotUV.1 (dvd_trans h (dvd_pow_self t (by norm_num : 11 ≠ 0)))
+  have hnotz : ¬ 43 ∣ z := by
+    intro h43z
+    rw [hz] at h43z
+    exact hnott (h43prime.dvd_of_dvd_pow h43z)
+  intro h43xz
+  rcases h43prime.dvd_mul.mp h43xz with h | h
+  · exact hnotUV.2 h
+  · exact hnotz h
 
 end FormalDerivative
