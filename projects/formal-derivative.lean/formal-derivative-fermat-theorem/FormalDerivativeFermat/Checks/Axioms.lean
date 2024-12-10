@@ -179,3 +179,8 @@ open FormalDerivative
 #print axioms zmod43_seventh_power_test
 #print axioms fortythree_residue_cases
 #print axioms not_dvd_43_of_five_dvd_y_and_fifth_power
+#print axioms four_mul_fifthCyclotomic_cast
+#print axioms genusThree_curve
+#print axioms lift_criterion
+#print axioms genusThreeA_not_five_adic_integral
+#print axioms genus_three_of_fifth_power
