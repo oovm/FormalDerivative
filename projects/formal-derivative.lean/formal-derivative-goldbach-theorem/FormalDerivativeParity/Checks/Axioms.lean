@@ -221,3 +221,14 @@ open FormalDerivativeParity
 #print axioms repCount_moment_eq
 #print axioms card_rich_ge_of_moments
 #print axioms positive_proportion_of_moments
+#print axioms card_filter_mod_block
+#print axioms card_filter_mod_sub_le
+#print axioms dvd_mul_add_iff_mod_mem
+#print axioms card_pairRoots_eq_prod
+#print axioms card_dvd_mul_add_sub_le
+#print axioms diffSieve_rem_le
+#print axioms selbergW_one
+#print axioms selbergW_inversion
+#print axioms mainSum_selbergW
+#print axioms errSum_selbergW_le
+#print axioms siftedSum_le

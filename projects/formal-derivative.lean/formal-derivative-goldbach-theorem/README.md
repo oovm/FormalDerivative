@@ -45,6 +45,11 @@
 | `FormalDerivativeParity.Estimates.RemainderWeights` | 素数/半素数余项权重分解、105 筛节省量与正性判据 |
 | `FormalDerivativeParity.Estimates.CRTDecomposition` | 按剩余类分解的 CRT 记账：主项、带符号误差与例外项接线 |
 | `FormalDerivativeParity.Estimates.ParityGenerating` | 截断生成函数 `G_N(1)`、`G_N(-1)` 读数与奇偶正性判据 |
+| `FormalDerivativeParity.Sieve.ResidueCounting` | 区间剩余类计数：整块与尾部，误差不超过根类个数 |
+| `FormalDerivativeParity.Sieve.DifferenceRoots` | `n(n+h)` 的局部根数、CRT 乘积与余项 `|R_d| ≤ ρ_h(d)` |
+| `FormalDerivativeParity.Sieve.DifferencePairSieve` | 差对样本 `{n(n+h)}` 上的 `BoundingSieve` 实例与局部密度 |
+| `FormalDerivativeParity.Sieve.SelbergMainTerm` | 显式截断 Selberg 权、格上 Möbius 反演与主项 `= 1/G` |
+| `FormalDerivativeParity.Sieve.DifferencePairBound` | 误差项估计与筛后上界 `siftedSum ≤ L/G + 2z^12` |
 
 ## 构建
 
@@ -63,6 +68,21 @@ lake build
 代数事实；它不说明两边有同样强的筛法屏障。二次判别式判据已经形式化，
 一般次数的 Frobenius 符号与判别式特征关系尚未形式化。整数侧不假设存在
 判别式捷径；固定次数增大 `q` 与固定 `q` 增大次数也不互相替代。
+
+## 差对筛：主项与余项
+
+`Sieve/` 下的五个模块给出序列 `n (n + h)` 上的 Selberg 筛：
+
+* 余项 `|R_d| ≤ ρ_h(d)` 是纯整数计数（`card_dvd_mul_add_sub_le`），
+  不需要素数分布，也不需要对模数作平均；
+* 主项是**恒等式** `mainSum (Λ² w) = 1/G`（`mainSum_selbergW`），
+  其中 `G = Σ_{d | P(z), d ≤ z} g(d)` 为显式有限和；
+* 误差项 `errSum ≤ 2 z^12`（`errSum_selbergW_le`），故
+  `siftedSum ≤ (B - A + 1)/G + 2 z^12`（`siftedSum_le`）。
+
+模块**不**包含：`G ≫ (log z)² / S(h)` 的 Mertens 型下界（Mathlib 无此内容）、
+把 `siftedSum` 与真实差对计数 `D_X(h)` 接起来的最后一步，以及二阶矩与
+正比例偶数的装配。因此本包仍不声称整数哥德巴赫进展。
 
 ## 许可
 
