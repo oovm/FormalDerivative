@@ -18,6 +18,7 @@ import FormalDerivativeParity.Sieve.DifferenceRoots
 import FormalDerivativeParity.Sieve.DifferencePairSieve
 import FormalDerivativeParity.Sieve.SelbergMainTerm
 import FormalDerivativeParity.Sieve.DifferencePairBound
+import FormalDerivativeParity.Sieve.DifferencePairCount
 import FormalDerivativeParity.Estimates.PrimeAlmostPrime
 import FormalDerivativeParity.Estimates.PrimeIntervalGrading
 import FormalDerivativeParity.Estimates.BalancedSemiprime
