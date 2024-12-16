@@ -184,3 +184,8 @@ open FormalDerivative
 #print axioms lift_criterion
 #print axioms genusThreeA_not_five_adic_integral
 #print axioms genus_three_of_fifth_power
+#print axioms zmod5_eq_one_of_seventh_pow
+#print axioms zmod5_pow_four_eq_one
+#print axioms b_mod_five
+#print axioms branch_equation
+#print axioms solution_of_branch_data
