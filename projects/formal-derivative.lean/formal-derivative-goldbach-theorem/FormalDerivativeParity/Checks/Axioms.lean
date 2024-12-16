@@ -232,3 +232,6 @@ open FormalDerivativeParity
 #print axioms mainSum_selbergW
 #print axioms errSum_selbergW_le
 #print axioms siftedSum_le
+#print axioms siftedSum_eq_card_coprime
+#print axioms diffCount_le_card_coprime
+#print axioms diffCount_le_of_sieve

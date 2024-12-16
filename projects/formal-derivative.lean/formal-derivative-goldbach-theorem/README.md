@@ -50,6 +50,7 @@
 | `FormalDerivativeParity.Sieve.DifferencePairSieve` | 差对样本 `{n(n+h)}` 上的 `BoundingSieve` 实例与局部密度 |
 | `FormalDerivativeParity.Sieve.SelbergMainTerm` | 显式截断 Selberg 权、格上 Möbius 反演与主项 `= 1/G` |
 | `FormalDerivativeParity.Sieve.DifferencePairBound` | 误差项估计与筛后上界 `siftedSum ≤ L/G + 2z^12` |
+| `FormalDerivativeParity.Sieve.DifferencePairCount` | 筛后样本与真实差对计数对接，得 `D_X(h) ≤ L/G + 2z^12` |
 
 ## 构建
 
@@ -78,11 +79,13 @@ lake build
 * 主项是**恒等式** `mainSum (Λ² w) = 1/G`（`mainSum_selbergW`），
   其中 `G = Σ_{d | P(z), d ≤ z} g(d)` 为显式有限和；
 * 误差项 `errSum ≤ 2 z^12`（`errSum_selbergW_le`），故
-  `siftedSum ≤ (B - A + 1)/G + 2 z^12`（`siftedSum_le`）。
+  `siftedSum ≤ (B - A + 1)/G + 2 z^12`（`siftedSum_le`）；
+* 与真实窗口差对计数对接（`diffCount_le_of_sieve`）：
+  `D_X(h) ≤ (X - h - (X+1)/2 + 1)/G + 2 z^12`。
 
 模块**不**包含：`G ≫ (log z)² / S(h)` 的 Mertens 型下界（Mathlib 无此内容）、
-把 `siftedSum` 与真实差对计数 `D_X(h)` 接起来的最后一步，以及二阶矩与
-正比例偶数的装配。因此本包仍不声称整数哥德巴赫进展。
+以及把 `diffCount_le_of_sieve` 对 `h` 求和取二阶矩、再接正比例偶数的装配。
+因此本包仍不声称整数哥德巴赫进展。
 
 ## 许可
 
