@@ -48,6 +48,16 @@ set_option linter.style.haveILetI false
 所以"能否提升"的唯一剩余障碍是 `U = t^11` 必须是 `11` 次幂（外加 `gcd(U,V)=1`
 与正性）。同一层还排除一整类有理点：`A` 不能是 `5`-adic 整数，因为
 `A = b/(125 a^4)`、`5 ∤ b` 迫使 `v_5(A) ≤ -3`。
+
+全局出口：把 `U = t^11`、`V = U - 5^6 a^7` 代入 `Φ_5` 得到**分支方程**
+
+`b^7 = t^44 - 2·5^6 a^7 t^33 + 2·5^12 a^14 t^22 - 5^18 a^21 t^11 + 5^23 a^28`，
+
+并证明其逆：任意满足该方程（且 `x = t^11 - 5^6 a^7 ≥ 0`）的 `(a, b, t)` 自动给出
+原方程的解 `x^5 + (5ab)^7 = (t^5)^11`。因此该分支的可解性等价于这一个显式方程；
+曲线点、模 `43` 与 `5`-adic 结论都是它的推论。另有一个新的整数结论：
+`5 ∣ y` 分支上恒有 `b ≡ 1 (mod 5)`（由 `Φ_5(U,V) = 5V^4 + (U-V)(...)` 得
+`b^7 ≡ V^4 ≡ 1`，再用 `F_5^×` 中七次幂是双射）。
 -/
 
 namespace FormalDerivative
@@ -882,12 +892,124 @@ theorem genusThreeA_not_five_adic_integral {a b : ℕ} (ha : 0 < a) (h5b : ¬ 5 
   · exact h5b h
   · exact h5n h
 
-/-- **`5 ∣ y` 分支的属三曲线出口**：原方程 `x^5 + y^7 = z^11`、`z = t^5` 的
-本原解在 `5 ∣ y` 时给出分解 `x = t^11 - 5^6 a^7`、`Φ_5 = 5b^7`，从而给出曲线点
-`(A, B)` 与 `11` 次幂提升数据 `t^11 = 5^6 a^7 (C+1)/2`。 -/
+/-- 模 `5`：`z^7 = 1` 在 `F_5` 中只有 `z = 1`（七次幂映射是 `F_5^×` 的双射）。 -/
+lemma zmod5_eq_one_of_seventh_pow {z : ZMod 5} (h : z ^ 7 = 1) : z = 1 := by
+  revert h
+  revert z
+  decide
+
+/-- 模 `5`：`5 ∤ z` 时 `z^4 = 1`（`F_5^×` 的阶为 `4`）。 -/
+lemma zmod5_pow_four_eq_one {z : ZMod 5} (h : z ≠ 0) : z ^ 4 = 1 := by
+  revert z
+  decide
+
+/-- **`b ≡ 1 (mod 5)`**：`5 ∣ y` 分支上分解式 `Φ_5(U,V) = 5b^7` 的 `b` 满足
+`b ≡ 1 (mod 5)`。由恒等式 `Φ_5(U,V) = 5V^4 + (U-V)(...)` 得 `b^7 ≡ V^4`，
+再用 `5 ∤ V` 时 `V^4 ≡ 1` 与 `F_5^×` 中七次幂是双射得到。 -/
+theorem b_mod_five {U V a b : ℕ} (hUV : V ≤ U) (hcop : U.Coprime V)
+    (hS : U - V = 5 ^ 6 * a ^ 7) (hH : fifthCyclotomic U V = 5 * b ^ 7) :
+    b % 5 = 1 := by
+  have h5S : 5 ∣ U - V := by
+    rw [hS]
+    exact ⟨5 ^ 5 * a ^ 7, by ring⟩
+  have h5V : ¬ 5 ∣ V := not_five_dvd_right_of_coprime hUV hcop h5S
+  set K : ℤ := (U : ℤ) ^ 3 + 2 * (U : ℤ) ^ 2 * (V : ℤ) +
+    3 * (U : ℤ) * (V : ℤ) ^ 2 + 4 * (V : ℤ) ^ 3 with hKdef
+  have hK : (fifthCyclotomic U V : ℤ) = 5 * (V : ℤ) ^ 4 + ((U - V : ℕ) : ℤ) * K := by
+    have h := fifthCyclotomic_eq_sub_mul hUV
+    have hc := congrArg (fun n : ℕ => (n : ℤ)) h
+    push_cast at hc
+    exact hc
+  have hHZ : (fifthCyclotomic U V : ℤ) = 5 * (b : ℤ) ^ 7 := by
+    rw [hH]
+    push_cast
+    ring
+  have hSZ : ((U - V : ℕ) : ℤ) = (5 : ℤ) ^ 6 * (a : ℤ) ^ 7 := by
+    rw [hS]
+    push_cast
+    ring
+  have hid : (b : ℤ) ^ 7 = (V : ℤ) ^ 4 + (5 : ℤ) ^ 5 * (a : ℤ) ^ 7 * K := by
+    rw [hHZ, hSZ] at hK
+    have h5 : (5 : ℤ) * (b : ℤ) ^ 7 = (5 : ℤ) * ((V : ℤ) ^ 4 + (5 : ℤ) ^ 5 * (a : ℤ) ^ 7 * K) := by
+      rw [hK]
+      ring
+    exact mul_left_cancel₀ (by norm_num : (5 : ℤ) ≠ 0) h5
+  have hb7 : ((b : ZMod 5)) ^ 7 = ((V : ZMod 5)) ^ 4 := by
+    have hc := congrArg (fun z : ℤ => (z : ZMod 5)) hid
+    push_cast at hc
+    rw [show (3125 : ZMod 5) = 0 from by decide] at hc
+    simpa using hc
+  have hV4 : ((V : ZMod 5)) ^ 4 = 1 := by
+    refine zmod5_pow_four_eq_one ?_
+    intro h
+    exact h5V ((ZMod.natCast_eq_zero_iff V 5).mp h)
+  have hb1 : ((b : ZMod 5)) = 1 := zmod5_eq_one_of_seventh_pow (by rw [hb7, hV4])
+  have hval := congrArg ZMod.val hb1
+  rw [ZMod.val_natCast] at hval
+  rw [show (1 : ZMod 5).val = 1 from by decide] at hval
+  exact hval
+
+/-- **分支方程**：`5 ∣ y` 分支等价于单个显式方程（`ℤ` 上）
+`b^7 = t^44 - 2·5^6 a^7 t^33 + 2·5^12 a^14 t^22 - 5^18 a^21 t^11 + 5^23 a^28`。 -/
+theorem branch_equation {x a b t : ℕ} (hxt : x ≤ t ^ 11)
+    (hS : t ^ 11 - x = 5 ^ 6 * a ^ 7) (hH : fifthCyclotomic (t ^ 11) x = 5 * b ^ 7) :
+    (b : ℤ) ^ 7 = (t : ℤ) ^ 44 - 2 * 5 ^ 6 * (a : ℤ) ^ 7 * (t : ℤ) ^ 33 +
+      2 * 5 ^ 12 * (a : ℤ) ^ 14 * (t : ℤ) ^ 22 - 5 ^ 18 * (a : ℤ) ^ 21 * (t : ℤ) ^ 11 +
+      5 ^ 23 * (a : ℤ) ^ 28 := by
+  have hx : (x : ℤ) = (t : ℤ) ^ 11 - 5 ^ 6 * (a : ℤ) ^ 7 := by
+    have h : ((t ^ 11 : ℕ) : ℤ) - (x : ℤ) = ((5 ^ 6 * a ^ 7 : ℕ) : ℤ) := by
+      rw [← Nat.cast_sub hxt, hS]
+    push_cast at h
+    linarith
+  have hpoly : (fifthCyclotomic (t ^ 11) x : ℤ) =
+      5 * ((t : ℤ) ^ 44 - 2 * 5 ^ 6 * (a : ℤ) ^ 7 * (t : ℤ) ^ 33 +
+        2 * 5 ^ 12 * (a : ℤ) ^ 14 * (t : ℤ) ^ 22 - 5 ^ 18 * (a : ℤ) ^ 21 * (t : ℤ) ^ 11 +
+        5 ^ 23 * (a : ℤ) ^ 28) := by
+    unfold fifthCyclotomic
+    push_cast
+    rw [hx]
+    ring
+  have hHZ : (fifthCyclotomic (t ^ 11) x : ℤ) = 5 * (b : ℤ) ^ 7 := by
+    rw [hH]
+    push_cast
+    ring
+  have h5 : (5 : ℤ) * (b : ℤ) ^ 7 =
+      5 * ((t : ℤ) ^ 44 - 2 * 5 ^ 6 * (a : ℤ) ^ 7 * (t : ℤ) ^ 33 +
+        2 * 5 ^ 12 * (a : ℤ) ^ 14 * (t : ℤ) ^ 22 - 5 ^ 18 * (a : ℤ) ^ 21 * (t : ℤ) ^ 11 +
+        5 ^ 23 * (a : ℤ) ^ 28) := by
+    rw [← hHZ]
+    exact hpoly
+  exact mul_left_cancel₀ (by norm_num : (5 : ℤ) ≠ 0) h5
+
+/-- **分支还原**：任意满足 `x = t^11 - 5^6 a^7 ≥ 0` 与 `Φ_5(t^11, x) = 5b^7` 的
+数据都自动满足原方程 `x^5 + (5ab)^7 = (t^5)^11`。与 `branch_equation` 合起来
+说明：`5 ∣ y`、`z = t^5` 分支的解集恰好是分支方程的解集（互素条件另计）。 -/
+theorem solution_of_branch_data {a b t : ℕ} (hlt : 5 ^ 6 * a ^ 7 ≤ t ^ 11)
+    (hH : fifthCyclotomic (t ^ 11) (t ^ 11 - 5 ^ 6 * a ^ 7) = 5 * b ^ 7) :
+    (t ^ 11 - 5 ^ 6 * a ^ 7) ^ 5 + (5 * a * b) ^ 7 = (t ^ 5) ^ 11 := by
+  have hsub : t ^ 11 - (t ^ 11 - 5 ^ 6 * a ^ 7) = 5 ^ 6 * a ^ 7 := by omega
+  have hle : t ^ 11 - 5 ^ 6 * a ^ 7 ≤ t ^ 11 := by omega
+  have hfac : (t ^ 11 - (t ^ 11 - 5 ^ 6 * a ^ 7)) *
+      fifthCyclotomic (t ^ 11) (t ^ 11 - 5 ^ 6 * a ^ 7) = (5 * a * b) ^ 7 := by
+    rw [hsub, hH]
+    ring
+  have hiden := sub_mul_fifthCyclotomic hle
+  rw [hfac] at hiden
+  have hle2 : (t ^ 11 - 5 ^ 6 * a ^ 7) ^ 5 ≤ (t ^ 11) ^ 5 :=
+    Nat.pow_le_pow_left (Nat.sub_le _ _) 5
+  have hpow : (t ^ 11) ^ 5 = (t ^ 5) ^ 11 := by ring
+  have hkey : (t ^ 11) ^ 5 = (t ^ 11 - 5 ^ 6 * a ^ 7) ^ 5 + (5 * a * b) ^ 7 := by omega
+  rw [hpow] at hkey
+  exact hkey.symm
+
+/-- **`5 ∣ y` 分支的完整出口**：原方程 `x^5 + y^7 = z^11`、`z = t^5` 的本原解
+在 `5 ∣ y` 时给出分解 `x = t^11 - 5^6 a^7`、`Φ_5 = 5b^7`（分支方程），新的同余
+`b ≡ 1 (mod 5)`，以及曲线点 `(A, B)` 与 `11` 次幂提升数据
+`t^11 = 5^6 a^7 (C+1)/2`。 -/
 theorem genus_three_of_fifth_power {x y z t : ℕ} (hx : 0 < x) (hy : 0 < y)
     (hxz : x.Coprime z) (heq : x ^ 5 + y ^ 7 = z ^ 11) (hz : z = t ^ 5) (h5y : 5 ∣ y) :
-    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ¬ 5 ∣ b ∧
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ¬ 5 ∣ b ∧ b % 5 = 1 ∧
+      t ^ 11 - x = 5 ^ 6 * a ^ 7 ∧ fifthCyclotomic (t ^ 11) x = 5 * b ^ 7 ∧
       0 < genusThreeA a b ∧ 5 < genusThreeB (t ^ 11) x ∧
       5 * genusThreeB (t ^ 11) x ^ 2 = 4 * genusThreeA a b ^ 7 + 25 ∧
       2 * genusThreeB (t ^ 11) x - 5 = 5 * genusThreeC (t ^ 11) x ^ 2 ∧
@@ -896,7 +1018,8 @@ theorem genus_three_of_fifth_power {x y z t : ℕ} (hx : 0 < x) (hy : 0 < y)
   obtain ⟨a, b, ha, hb, h5b, hS, hH, _hy⟩ :=
     five_dvd_y_decomposition hx hxU hcop hfac h5y
   obtain ⟨hApos, hBgt, hcurve, hsq, hU, _hV⟩ := genusThree_curve ha hb hx hxU hS hH
-  refine ⟨a, b, ha, hb, h5b, hApos, hBgt, hcurve, hsq, ?_⟩
+  have hbmod : b % 5 = 1 := b_mod_five hxU.le hcop hS hH
+  refine ⟨a, b, ha, hb, h5b, hbmod, hS, hH, hApos, hBgt, hcurve, hsq, ?_⟩
   have hcast : ((t ^ 11 : ℕ) : ℚ) = (t : ℚ) ^ 11 := by push_cast; ring
   rw [← hcast]
   exact hU
