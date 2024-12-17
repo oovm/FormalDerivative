@@ -260,3 +260,11 @@ open FormalDerivativeRiemann
 #print axioms eta5Z_mul
 #print axioms chi5M_eq_eval
 #print axioms chi5M_mul
+#print axioms sum_monicFinset_eq_charCoeff5
+#print axioms pow_dvd_iff_le_count
+#print axioms sum_degrees_eq_deg
+#print axioms fiber_sum
+#print axioms double_counting
+#print axioms B5_one
+#print axioms B5_two
+#print axioms BZ5_recurrence
