@@ -35,3 +35,4 @@ import FormalDerivativeFermat.Experiments.DeltaObstruction
 import FormalDerivativeFermat.Experiments.GeneralizedFermat
 import FormalDerivativeFermat.Experiments.CatalanFunctionField
 import FormalDerivativeFermat.Experiments.FifthPowerDescent
+import FormalDerivativeFermat.Experiments.RiemannHurwitzP1
