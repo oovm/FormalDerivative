@@ -189,3 +189,10 @@ open FormalDerivative
 #print axioms b_mod_five
 #print axioms branch_equation
 #print axioms solution_of_branch_data
+#print axioms fiber_card_eq_degree_add_two_add_defect
+#print axioms degree_add_two_le_fiber_card
+#print axioms no_equal_degree_fermat_triple
+#print axioms defect_X_sq
+#print axioms defect_X_sq_add_two
+#print axioms fiber_card_X_sq
+#print axioms fiber_card_X_sq_add_two
