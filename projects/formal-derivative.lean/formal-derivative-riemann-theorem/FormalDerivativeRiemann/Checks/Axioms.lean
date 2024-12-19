@@ -287,3 +287,12 @@ open FormalDerivativeRiemann
 #print axioms Naff5_two
 #print axioms Naff5_three
 #print axioms E5_sq_bound
+#print axioms BZ5_eq_self_add
+#print axioms dvd_le_half
+#print axioms card_irrMonicFinset_mul_le
+#print axioms remainder_bound
+#print axioms abs_BZ5_le
+#print axioms Delta5_bound
+#print axioms Sdeg_one_two
+#print axioms Delta5_two
+#print axioms BZ5_two_regression
