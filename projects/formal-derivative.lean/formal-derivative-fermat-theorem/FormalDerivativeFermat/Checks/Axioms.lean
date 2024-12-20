@@ -196,3 +196,12 @@ open FormalDerivative
 #print axioms defect_X_sq_add_two
 #print axioms fiber_card_X_sq
 #print axioms fiber_card_X_sq_add_two
+#print axioms fourth_power_of_sum_one_mul_two
+#print axioms fourth_power_quadratic
+#print axioms cubic_sqrt_five
+#print axioms sixth_root_basic
+#print axioms sixth_root_pow_add
+#print axioms prime_mod_six_eq_one_or_five
+#print axioms fermat_three_to_mordell
+#print axioms mordell_to_fermat_three
+#print axioms mordell_to_fermat_three_nontrivial
