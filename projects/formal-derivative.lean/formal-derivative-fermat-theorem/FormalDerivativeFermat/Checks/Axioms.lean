@@ -205,3 +205,8 @@ open FormalDerivative
 #print axioms fermat_three_to_mordell
 #print axioms mordell_to_fermat_three
 #print axioms mordell_to_fermat_three_nontrivial
+#print axioms log_weight_balance
+#print axioms rational_log_weight_vanishes
+#print axioms fourth_power_not_rational
+#print axioms rational_weight_blind_on_counterexample
+#print axioms log_weight_balance_and_wronskian
