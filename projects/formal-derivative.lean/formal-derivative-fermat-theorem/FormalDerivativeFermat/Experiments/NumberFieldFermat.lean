@@ -217,4 +217,138 @@ theorem trivial_triples_map :
 
 end CubicCurve
 
+/-! ## 5. 对数权重的配平：四次方反例的两条检验
+
+取乘法群到加法群的形式权重 `ℓ`，令 `D(t) = t · ℓ(t)`（只要求乘积法则）。
+对非零解 `x^n + y^n = 1`，"配平"指 `D(x^n) + D(y^n) = D(1)`。
+
+* 若 `ℓ` 取值在 `ℚ`，而 `x^n ∉ ℚ`，配平迫使 `ℓ(x) = ℓ(y) = 0`：
+  找不到非退化配平权重只说明权重范围太窄，不能据此判无解。
+* 若把权重放宽到 `K`，四次方反例上存在配平权重：
+  `ℓ(a) = b^4`、`ℓ(b) = -a^4` 时两项配平，且区分两项的 Wronskian 为 `-64`。
+  存在非退化配平权重也完全可以与费马解共存。
+
+这两条都是代数推论；具体权重由素理想赋值给出（`(a)`、`(b)` 是范数 `2` 的
+不同素理想），赋值的存在性本文件未形式化。
+-/
+
+section LogWeight
+
+variable {K : Type*} [Field K]
+
+/-- 对数权重的定义：在非零元的乘法上是加性的，且 `ℓ 1 = 0`。 -/
+def IsLogWeight (l : K → K) : Prop :=
+  (∀ x y : K, x ≠ 0 → y ≠ 0 → l (x * y) = l x + l y) ∧ l 1 = 0
+
+/-- `ℓ(x^n) = n · ℓ(x)`。 -/
+theorem IsLogWeight.pow {l : K → K} (hl : IsLogWeight l) {x : K} (hx : x ≠ 0) (n : ℕ) :
+    l (x ^ n) = (n : K) * l x := by
+  induction n with
+  | zero => simpa using hl.2
+  | succ k ih =>
+    rw [pow_succ]
+    have hxk : x ^ k ≠ 0 := pow_ne_zero k hx
+    rw [hl.1 _ _ hxk hx, ih]
+    push_cast
+    ring
+
+/-- **配平方程**：`x^n + y^n = 1` 且配平时，`A (ℓ x - ℓ y) = -ℓ y`，`A = x^n`。 -/
+theorem log_weight_balance [CharZero K] {l : K → K} (hl : IsLogWeight l)
+    {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) {n : ℕ} (hn : n ≠ 0)
+    (hxy : x ^ n + y ^ n = 1)
+    (hbal : x ^ n * l (x ^ n) + y ^ n * l (y ^ n) = 0) :
+    x ^ n * (l x - l y) = -(l y) := by
+  have hnK : (n : K) ≠ 0 := Nat.cast_ne_zero.mpr hn
+  have hB : y ^ n = 1 - x ^ n := by linear_combination hxy
+  rw [hl.pow hx n, hl.pow hy n] at hbal
+  rw [hB] at hbal
+  have hfac : (n : K) * (x ^ n * l x + (1 - x ^ n) * l y) = 0 := by
+    rw [← hbal]
+    ring
+  have hzero : x ^ n * l x + (1 - x ^ n) * l y = 0 :=
+    (mul_eq_zero.mp hfac).resolve_left hnK
+  linear_combination hzero
+
+/-- **有理值权重必然零化**：`A ∉ ℚ` 时，配平 `A (s - t) = -t` 迫使 `s = t = 0`。 -/
+theorem rational_log_weight_vanishes [CharZero K] {A : K}
+    (hA : A ∉ Set.range ((↑) : ℚ → K)) {s t : ℚ}
+    (h : A * ((s : K) - (t : K)) = -(t : K)) : s = 0 ∧ t = 0 := by
+  by_cases hst : s = t
+  · have ht : t = 0 := by
+      have h0 : (t : K) = ((0 : ℚ) : K) := by
+        have h' := h
+        rw [hst, sub_self, mul_zero] at h'
+        linear_combination h'
+      exact Rat.cast_injective h0
+    exact ⟨hst.trans ht, ht⟩
+  · exfalso
+    have hne : ((s : K) - (t : K)) ≠ 0 := by
+      intro h0
+      exact hst (Rat.cast_injective (sub_eq_zero.mp h0))
+    have hq : A = ((-(t) / (s - t) : ℚ) : K) := by
+      push_cast
+      field_simp
+      linear_combination h
+    exact hA ⟨-(t) / (s - t), hq.symm⟩
+
+/-- `X^2 - X + 2 = 0` 的解满足 `a^4 = 2 - 3a`。 -/
+theorem fourth_power_eq_two_sub_three {a : K} (h : a ^ 2 - a + 2 = 0) :
+    a ^ 4 = 2 - 3 * a := by
+  linear_combination (a ^ 2 + a - 1) * h
+
+/-- `X^2 - X + 2 = 0` 的解满足 `a^4 ∉ ℚ`（判别式 `-7` 不是有理平方）。 -/
+theorem fourth_power_not_rational [CharZero K] {a : K} (h : a ^ 2 - a + 2 = 0) :
+    a ^ 4 ∉ Set.range ((↑) : ℚ → K) := by
+  rintro ⟨q, hq⟩
+  rw [fourth_power_eq_two_sub_three h] at hq
+  have haQ : ∃ r : ℚ, (r : K) = a := by
+    refine ⟨(2 - q) / 3, ?_⟩
+    push_cast
+    linear_combination (-1 / 3) * hq
+  obtain ⟨r, hr⟩ := haQ
+  have hr2 : r ^ 2 - r + 2 = 0 := by
+    have h' : ((r ^ 2 - r + 2 : ℚ) : K) = ((0 : ℚ) : K) := by
+      push_cast
+      rw [hr]
+      exact h
+    exact Rat.cast_injective h'
+  nlinarith [sq_nonneg (r - 1 / 2)]
+
+/-- **反例检验**：`a^2 - a + 2 = 0`（故 `a^4 ∉ ℚ`）时，任何能配平 `a^4 + b^4 = 1`
+的有理值权重都零化两项。 -/
+theorem rational_weight_blind_on_counterexample [CharZero K] {a : K}
+    (h : a ^ 2 - a + 2 = 0) {s t : ℚ}
+    (hbal : a ^ 4 * ((s : K) - (t : K)) = -(t : K)) : s = 0 ∧ t = 0 :=
+  rational_log_weight_vanishes (fourth_power_not_rational h) hbal
+
+/-- **放宽到 `K` 值权重**：若 `ℓ(a) = b^4`、`ℓ(b) = -a^4`、`ab = 2`、`a^4 + b^4 = 1`，
+则 `D(t) = t ℓ(t)` 在 `a^4 + b^4 = 1` 上配平，且区分两项的 Wronskian 为 `-64`。 -/
+theorem log_weight_balance_and_wronskian {l : K → K} (hl : IsLogWeight l)
+    {a b : K} (ha : a ≠ 0) (hb : b ≠ 0)
+    (hla : l a = b ^ 4) (hlb : l b = -a ^ 4) (hab : a * b = 2)
+    (h4 : a ^ 4 + b ^ 4 = 1) :
+    a ^ 4 * l (a ^ 4) + b ^ 4 * l (b ^ 4) = 0 ∧
+      a ^ 4 * (b ^ 4 * l (b ^ 4)) - b ^ 4 * (a ^ 4 * l (a ^ 4)) = -64 := by
+  have hla4 : l (a ^ 4) = 4 * b ^ 4 := by
+    rw [hl.pow ha 4, hla]
+    push_cast
+    ring
+  have hlb4 : l (b ^ 4) = -4 * a ^ 4 := by
+    rw [hl.pow hb 4, hlb]
+    push_cast
+    ring
+  have h2 : a ^ 4 * b ^ 4 = 16 := by
+    rw [← mul_pow, hab]
+    norm_num
+  constructor
+  · rw [hla4, hlb4]
+    ring
+  · rw [hla4, hlb4]
+    have hEq : a ^ 4 * (b ^ 4 * (-4 * a ^ 4)) - b ^ 4 * (a ^ 4 * (4 * b ^ 4)) =
+        -(4 * (a ^ 4 * b ^ 4)) * (a ^ 4 + b ^ 4) := by ring
+    rw [hEq, h2, h4]
+    norm_num
+
+end LogWeight
+
 end FormalDerivative
