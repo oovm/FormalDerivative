@@ -296,3 +296,8 @@ open FormalDerivativeRiemann
 #print axioms Sdeg_one_two
 #print axioms Delta5_two
 #print axioms BZ5_two_regression
+#print axioms Sq_eq_zero_of_mod_four_three
+#print axioms card_curve_aff
+#print axioms sum_comp_sq
+#print axioms Sq_sq_le_of_mod_four_one
+#print axioms Sq_sq_le
