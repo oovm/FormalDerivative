@@ -1,5 +1,6 @@
 import FormalDerivativeFermat.Comparison.LogDerivative
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Tactic.ComputeDegree
 
 /-!
 # `P¹` 上的精确 abc 缺陷公式
@@ -10,17 +11,21 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 `|S| = deg f + 2 + Σ_{P ∉ S} (e_P - 1)`
 
 （`deg f = max(deg p, deg q)`；右端的和是三个指定纤维以外的总分歧）。
-本文件在 `∞` 是极点或零点的情形（`deg p ≠ deg q`）证明该式，并给出两个结论：
+本文件对两种次数关系都证明该式：
 
-* 不等式 `deg f + 2 ≤ |S|`；
-* 广义费马约束：若 `p`、`q`、`q - p` 次数相同且根重数分别全被 `5`、`7`、`11`
-  整除，则矛盾。这对应亏格 `0` 上没有此类非常数映射。
+* `deg p ≠ deg q`：`∞` 是极点或零点，`|S| = deg f + 2 + defect`；
+* `deg p = deg q`：令 `k = deg (p - (lc p / lc q) q)`。`lc p = lc q` 时
+  `∞` 落在 `f = 1` 纤维上，同样 `|S| = deg f + 2 + defect`；`lc p ≠ lc q`
+  时 `∞ ∉ S`，`|S| = deg f + 2 + defect + (e_∞ - 1)`，其中
+  `e_∞ = deg p - k` 是 `∞` 处的分歧指数。
 
-`∞` 恰好落在三个纤维内（`deg p = deg q`）的情形需要主部系数的二阶分析，
-本文件未处理。
+由此得到统一的不等式 `deg f + 2 ≤ |S|`，以及广义费马约束：若 `p`、`q`、
+`q - p` 次数相同且根重数分别全被 `5`、`7`、`11` 整除，则矛盾。这对应亏格 `0`
+上没有此类非常数映射。
 
-验收例：`f = X^2`（缺陷 `0`，取等）与 `f = X^2 + 2`（缺陷 `1`，分歧点
-`X = 0` 的像从 `0` 移到 `2`）。
+验收例：`f = X^2` 与 `f = X^2 + 2`（缺陷 `0`、`1`），以及同次的
+`f = (X^2 + 1)/(X^2 + 2)`（`lc` 相等）与 `f = (2X^2 + 1)/(X^2 + 1)`
+（`lc` 不等，`∞ ∉ S`）。
 -/
 
 namespace FormalDerivative
@@ -241,6 +246,243 @@ theorem degree_add_two_le_fiber_card [IsAlgClosed K] [CharZero K] {p q : K[X]}
   have h := fiber_card_eq_degree_add_two_add_defect hp hq hcop hqp hN hm
   omega
 
+/-! ## 同次情形：`∞` 落在三个纤维内
+
+`deg p = deg q` 时 `∞` 不再自动是极点或零点。设
+`k = deg (p - (lc p / lc q) q) < deg p`：`lc p = lc q` 时 `∞` 落在 `f = 1`
+纤维上，公式与 `deg p ≠ deg q` 相同；`lc p ≠ lc q` 时 `∞ ∉ S`，多出贡献
+`e_∞ - 1 = deg p - k - 1`。
+-/
+
+section
+set_option linter.unusedSectionVars false
+
+/-- 同次时对齐主项系数后的差：`p - (lc p / lc q) q`，其次数记为 `k < deg p`。 -/
+noncomputable def leadingDifference (p q : K[X]) : K[X] :=
+  p - C (p.leadingCoeff / q.leadingCoeff) * q
+
+/-- 对齐主项系数不改变 Wronskian 分子。 -/
+theorem wronskianNum_leadingDifference (p q : K[X]) :
+    wronskianNum (leadingDifference p q) q = wronskianNum p q := by
+  unfold leadingDifference wronskianNum
+  rw [derivative_sub, derivative_C_mul]
+  ring
+
+/-- `lc p = lc q` 时 `leadingDifference` 就是 `p - q`。 -/
+theorem leadingDifference_eq_sub_of_leadingCoeff_eq {p q : K[X]} (hq : q ≠ 0)
+    (hlc : p.leadingCoeff = q.leadingCoeff) :
+    leadingDifference p q = p - q := by
+  unfold leadingDifference
+  rw [hlc, div_self (leadingCoeff_ne_zero.mpr hq), C_1, one_mul]
+
+/-- `W ≠ 0` 时 `leadingDifference ≠ 0`。 -/
+theorem leadingDifference_ne_zero {p q : K[X]}
+    (hN : wronskianNum p q ≠ 0) : leadingDifference p q ≠ 0 := by
+  intro h
+  apply hN
+  rw [← wronskianNum_leadingDifference p q, h]
+  simp [wronskianNum]
+
+/-- 同次时 `deg (p - (lc p / lc q) q) < deg p`。 -/
+theorem natDegree_leadingDifference_lt {p q : K[X]} (hq : q ≠ 0)
+    (hm : p.natDegree = q.natDegree) (hN : wronskianNum p q ≠ 0) :
+    (leadingDifference p q).natDegree < p.natDegree := by
+  have hle : (leadingDifference p q).natDegree ≤ p.natDegree := by
+    apply natDegree_le_iff_coeff_eq_zero.mpr
+    intro N hNlt
+    unfold leadingDifference
+    rw [coeff_sub, coeff_C_mul,
+      coeff_eq_zero_of_natDegree_lt (by omega),
+      coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, sub_zero]
+  have hcoeff : (leadingDifference p q).coeff p.natDegree = 0 := by
+    unfold leadingDifference
+    rw [coeff_sub, coeff_C_mul, hm, coeff_natDegree, ← hm, coeff_natDegree, sub_eq_zero]
+    exact (div_mul_cancel₀ _ (leadingCoeff_ne_zero.mpr hq)).symm
+  have hne : (leadingDifference p q).natDegree ≠ p.natDegree := by
+    intro h
+    have h1 : (leadingDifference p q).coeff p.natDegree =
+        (leadingDifference p q).leadingCoeff := by
+      rw [← h, coeff_natDegree]
+    exact leadingCoeff_ne_zero.mpr (leadingDifference_ne_zero hN) (h1.symm.trans hcoeff)
+  exact lt_of_le_of_ne hle hne
+
+/-- 同次时 `deg W = deg p + k - 1`，`k = deg (p - (lc p / lc q) q)`。 -/
+theorem natDegree_wronskianNum_eq_of_natDegree_eq [CharZero K] {p q : K[X]}
+    (hq : q ≠ 0) (hm : p.natDegree = q.natDegree)
+    (hN : wronskianNum p q ≠ 0) :
+    (wronskianNum p q).natDegree =
+      p.natDegree + (leadingDifference p q).natDegree - 1 := by
+  have hp' : leadingDifference p q ≠ 0 := leadingDifference_ne_zero hN
+  have hlt : (leadingDifference p q).natDegree < p.natDegree :=
+    natDegree_leadingDifference_lt hq hm hN
+  have hne : (leadingDifference p q).natDegree ≠ q.natDegree := by omega
+  have hN' : wronskianNum (leadingDifference p q) q ≠ 0 := by
+    rwa [wronskianNum_leadingDifference]
+  have h := wronskianNum_natDegree_eq hp' hq hN' hne
+  rw [← hm] at h
+  rw [← wronskianNum_leadingDifference p q]
+  omega
+
+/-- 同次且 `lc p = lc q` 时 `deg D = deg p + k`。 -/
+theorem natDegree_logDerivDenom_eq_of_leadingCoeff_eq {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hqp : q - p ≠ 0)
+    (hlc : p.leadingCoeff = q.leadingCoeff) :
+    (logDerivDenom p q).natDegree = p.natDegree + (leadingDifference p q).natDegree := by
+  have hpd : leadingDifference p q = p - q := leadingDifference_eq_sub_of_leadingCoeff_eq hq hlc
+  have hp' : leadingDifference p q ≠ 0 := by
+    rw [hpd, show p - q = -(q - p) by ring]
+    exact neg_ne_zero.mpr hqp
+  have hqpeq : q - p = -(leadingDifference p q) := by rw [hpd]; ring
+  rw [logDerivDenom, hqpeq, natDegree_mul hp (neg_ne_zero.mpr hp'), natDegree_neg]
+
+/-- 同次且 `lc p ≠ lc q` 时 `deg (q - p) = deg p`。 -/
+theorem natDegree_sub_eq_of_leadingCoeff_ne {p q : K[X]}
+    (hm : p.natDegree = q.natDegree) (hlc : p.leadingCoeff ≠ q.leadingCoeff) :
+    (q - p).natDegree = p.natDegree := by
+  have hle : (q - p).natDegree ≤ p.natDegree := by
+    have h := natDegree_sub_le q p
+    rw [← hm, max_self] at h
+    exact h
+  have hcoeff : (q - p).coeff p.natDegree ≠ 0 := by
+    rw [coeff_sub, hm, coeff_natDegree, ← hm, coeff_natDegree]
+    exact sub_ne_zero.mpr (Ne.symm hlc)
+  exact natDegree_eq_of_le_of_coeff_ne_zero hle hcoeff
+
+/-- 同次且 `lc p ≠ lc q` 时 `deg D = deg p + deg q`。 -/
+theorem natDegree_logDerivDenom_eq_of_leadingCoeff_ne {p q : K[X]}
+    (hp : p ≠ 0) (hqp : q - p ≠ 0)
+    (hm : p.natDegree = q.natDegree) (hlc : p.leadingCoeff ≠ q.leadingCoeff) :
+    (logDerivDenom p q).natDegree = p.natDegree + q.natDegree := by
+  rw [logDerivDenom, natDegree_mul hp hqp, natDegree_sub_eq_of_leadingCoeff_ne hm hlc, hm]
+
+/-- 通用恒等式：`|S_fin| = deg q - deg W + deg D + defect`（两种次数关系共用）。 -/
+theorem fiber_card_eq_natDegree_add_denom_sub_num [IsAlgClosed K] [CharZero K]
+    {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) (hqp : q - p ≠ 0) :
+    ((finiteFiberSet p q).card : ℤ) =
+      (q.natDegree : ℤ) - ((wronskianNum p q).natDegree : ℤ) +
+        ((logDerivDenom p q).natDegree : ℤ) + (defect p q : ℤ) := by
+  have h1 := sum_logDerivOrder_finite (p := p) (q := q) hp hq hcop hqp
+  have h2 := sum_logDerivOrder_eq_sum_sub (p := p) (q := q)
+  have h3 := sum_rootMultiplicity_num_add_defect (p := p) (q := q)
+  have h4 := sum_rootMultiplicity_denom_eq_natDegree (p := p) (q := q) hp hqp
+  have h3' : (finiteFiberSet p q).sum
+      (fun a => ((rootMultiplicity a (wronskianNum p q) : ℕ) : ℤ)) =
+      ((wronskianNum p q).natDegree : ℤ) - (defect p q : ℤ) := by
+    rw [← Nat.cast_sum]
+    have := h3
+    omega
+  have h4' : (finiteFiberSet p q).sum
+      (fun a => ((rootMultiplicity a (logDerivDenom p q) : ℕ) : ℤ)) =
+      ((logDerivDenom p q).natDegree : ℤ) := by
+    rw [← Nat.cast_sum, h4]
+  linarith [h1, h2, h3', h4']
+
+/-- 同次且 `lc p = lc q`（`∞` 落在 `f = 1` 纤维）：`|S| = deg f + 2 + defect`。 -/
+theorem fiber_card_eq_degree_add_two_add_defect_of_leadingCoeff_eq [IsAlgClosed K]
+    [CharZero K] {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q)
+    (hqp : q - p ≠ 0) (hN : wronskianNum p q ≠ 0) (hm : p.natDegree = q.natDegree)
+    (hlc : p.leadingCoeff = q.leadingCoeff) :
+    (finiteFiberSet p q).card + 1 = p.natDegree + 2 + defect p q := by
+  have hbase := fiber_card_eq_natDegree_add_denom_sub_num hp hq hcop hqp
+  have hW := natDegree_wronskianNum_eq_of_natDegree_eq hq hm hN
+  have hD := natDegree_logDerivDenom_eq_of_leadingCoeff_eq hp hq hqp hlc
+  have hlt := natDegree_leadingDifference_lt hq hm hN
+  have hDW : ((logDerivDenom p q).natDegree : ℤ) -
+      ((wronskianNum p q).natDegree : ℤ) = 1 := by
+    have h1 : ((wronskianNum p q).natDegree : ℤ) =
+        (p.natDegree : ℤ) + ((leadingDifference p q).natDegree : ℤ) - 1 := by
+      rw [hW]
+      omega
+    have h2 : ((logDerivDenom p q).natDegree : ℤ) =
+        (p.natDegree : ℤ) + ((leadingDifference p q).natDegree : ℤ) := by
+      rw [hD]
+      push_cast
+      ring
+    linarith
+  have hcard : ((finiteFiberSet p q).card : ℤ) =
+      (p.natDegree : ℤ) + 1 + (defect p q : ℤ) := by
+    have hq' : (q.natDegree : ℤ) = (p.natDegree : ℤ) := by rw [hm]
+    linarith [hbase, hDW, hq']
+  have hcard' : (finiteFiberSet p q).card = p.natDegree + 1 + defect p q := by
+    have h7' : ((finiteFiberSet p q).card : ℤ) =
+        ((p.natDegree + 1 + defect p q : ℕ) : ℤ) := by
+      push_cast
+      linarith [hcard]
+    exact_mod_cast h7'
+  omega
+
+/-- 同次且 `lc p ≠ lc q`（`∞ ∉ S`）：`|S_fin| + k = 2 deg p + 1 + defect`。 -/
+theorem fiber_card_eq_of_leadingCoeff_ne [IsAlgClosed K] [CharZero K] {p q : K[X]}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) (hqp : q - p ≠ 0)
+    (hN : wronskianNum p q ≠ 0) (hm : p.natDegree = q.natDegree)
+    (hlc : p.leadingCoeff ≠ q.leadingCoeff) :
+    (finiteFiberSet p q).card + (leadingDifference p q).natDegree =
+      2 * p.natDegree + 1 + defect p q := by
+  have hbase := fiber_card_eq_natDegree_add_denom_sub_num hp hq hcop hqp
+  have hW := natDegree_wronskianNum_eq_of_natDegree_eq hq hm hN
+  have hD := natDegree_logDerivDenom_eq_of_leadingCoeff_ne hp hqp hm hlc
+  have hlt := natDegree_leadingDifference_lt hq hm hN
+  have hcard : ((finiteFiberSet p q).card : ℤ) +
+      ((leadingDifference p q).natDegree : ℤ) =
+      (2 * p.natDegree : ℤ) + 1 + (defect p q : ℤ) := by
+    have hq' : (q.natDegree : ℤ) = (p.natDegree : ℤ) := by rw [hm]
+    have hW' : ((wronskianNum p q).natDegree : ℤ) =
+        (p.natDegree : ℤ) + ((leadingDifference p q).natDegree : ℤ) - 1 := by
+      rw [hW]
+      omega
+    have hD' : ((logDerivDenom p q).natDegree : ℤ) =
+        (p.natDegree : ℤ) + (q.natDegree : ℤ) := by
+      rw [hD]
+      push_cast
+      ring
+    linarith [hbase, hq', hW', hD']
+  have hcard' : (finiteFiberSet p q).card + (leadingDifference p q).natDegree =
+      2 * p.natDegree + 1 + defect p q := by
+    have h7' : (((finiteFiberSet p q).card +
+        (leadingDifference p q).natDegree : ℕ) : ℤ) =
+        ((2 * p.natDegree + 1 + defect p q : ℕ) : ℤ) := by
+      push_cast
+      linarith [hcard]
+    exact_mod_cast h7'
+  omega
+
+/-- **同次情形的精确公式（统一形式）**：
+
+`|S| = deg f + 2 + defect + extra`，其中 `extra = 0`（`lc p = lc q`，`∞ ∈ S`）
+或 `extra = e_∞ - 1 = k - 1`（`lc p ≠ lc q`，`∞ ∉ S`，`e_∞ = deg p - k`）。 -/
+theorem fiber_card_eq_degree_add_two_add_defect_of_equal_degree [IsAlgClosed K]
+    [CharZero K] {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q)
+    (hqp : q - p ≠ 0) (hN : wronskianNum p q ≠ 0) (hm : p.natDegree = q.natDegree) :
+    (finiteFiberSet p q).card + (if p.leadingCoeff = q.leadingCoeff then 1 else 0) =
+      p.natDegree + 2 + defect p q +
+        (if p.leadingCoeff = q.leadingCoeff then 0
+         else p.natDegree - (leadingDifference p q).natDegree - 1) := by
+  by_cases hlc : p.leadingCoeff = q.leadingCoeff
+  · rw [ite_eq_left hlc, ite_eq_left hlc]
+    have h := fiber_card_eq_degree_add_two_add_defect_of_leadingCoeff_eq hp hq hcop hqp hN hm hlc
+    omega
+  · rw [ite_eq_right hlc, ite_eq_right hlc]
+    have h := fiber_card_eq_of_leadingCoeff_ne hp hq hcop hqp hN hm hlc
+    have hlt := natDegree_leadingDifference_lt hq hm hN
+    omega
+
+/-- 同次情形的 abc 不等式：`deg f + 2 ≤ |S|`。 -/
+theorem degree_add_two_le_fiber_card_of_equal_degree [IsAlgClosed K] [CharZero K]
+    {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0) (hcop : IsCoprime p q) (hqp : q - p ≠ 0)
+    (hN : wronskianNum p q ≠ 0) (hm : p.natDegree = q.natDegree) :
+    p.natDegree + 2 ≤ (finiteFiberSet p q).card +
+      (if p.leadingCoeff = q.leadingCoeff then 1 else 0) := by
+  by_cases hlc : p.leadingCoeff = q.leadingCoeff
+  · rw [ite_eq_left hlc]
+    have h := fiber_card_eq_degree_add_two_add_defect_of_leadingCoeff_eq hp hq hcop hqp hN hm hlc
+    omega
+  · rw [ite_eq_right hlc]
+    have h := fiber_card_eq_of_leadingCoeff_ne hp hq hcop hqp hN hm hlc
+    have hlt := natDegree_leadingDifference_lt hq hm hN
+    omega
+
+end
+
 /-- **广义费马约束（亏格 `0`）**：若 `p`、`q`、`q - p` 次数相同，且根重数分别
 全被 `5`、`7`、`11` 整除，则不存在这样的非常数映射。 -/
 theorem no_equal_degree_fermat_triple [IsAlgClosed K] [CharZero K] {p q : K[X]} {H : ℕ}
@@ -443,5 +685,203 @@ theorem fiber_card_X_sq_add_two :
   norm_num
 
 end Examples
+
+/-! ## 同次情形的验收例
+
+两个例子都取 `deg f = 2`：
+
+* `f = (X^2 + 1)/(X^2 + 2)`：首项系数相等（`∞` 落在 `f = 1` 纤维），`|S| = 5`；
+* `f = (2X^2 + 1)/(X^2 + 1)`：首项系数不等（`∞ ∉ S`，`e_∞ = 2`），`|S| = 5`
+  （`2·2 + 1 + 1 - 0 = 5`）。
+-/
+
+section ExamplesEqualDegree
+
+/-- 例一的分子：`X^2 + 1`。 -/
+noncomputable def pEx1 : ℂ[X] := (X : ℂ[X]) ^ 2 + 1
+
+/-- 例一的分母：`X^2 + 2`。 -/
+noncomputable def qEx1 : ℂ[X] := (X : ℂ[X]) ^ 2 + 2
+
+/-- 例二的分子：`2X^2 + 1`。 -/
+noncomputable def pEx2 : ℂ[X] := 2 * (X : ℂ[X]) ^ 2 + 1
+
+/-- 例二的分母：`X^2 + 1`。 -/
+noncomputable def qEx2 : ℂ[X] := (X : ℂ[X]) ^ 2 + 1
+
+lemma natDegree_pEx1 : pEx1.natDegree = 2 := by unfold pEx1; compute_degree!
+lemma natDegree_qEx1 : qEx1.natDegree = 2 := by unfold qEx1; compute_degree!
+lemma natDegree_pEx2 : pEx2.natDegree = 2 := by unfold pEx2; compute_degree!
+lemma natDegree_qEx2 : qEx2.natDegree = 2 := by unfold qEx2; compute_degree!
+
+lemma ne_zero_of_natDegree_two {p : ℂ[X]} (h : p.natDegree = 2) : p ≠ 0 := by
+  intro hp
+  have h' : p.natDegree = 0 := by rw [hp]; simp
+  omega
+
+lemma leadingCoeff_eq_of_coeff_two {p : ℂ[X]} (hdeg : p.natDegree = 2) {c : ℂ}
+    (hc : p.coeff 2 = c) : p.leadingCoeff = c := by
+  unfold Polynomial.leadingCoeff
+  rw [hdeg, hc]
+
+lemma leadingCoeff_pEx1 : pEx1.leadingCoeff = 1 := by
+  refine leadingCoeff_eq_of_coeff_two natDegree_pEx1 ?_
+  unfold pEx1
+  simp [Polynomial.coeff_one]
+
+lemma leadingCoeff_qEx1 : qEx1.leadingCoeff = 1 := by
+  refine leadingCoeff_eq_of_coeff_two natDegree_qEx1 ?_
+  unfold qEx1
+  simp
+
+lemma leadingCoeff_pEx2 : pEx2.leadingCoeff = 2 := by
+  refine leadingCoeff_eq_of_coeff_two natDegree_pEx2 ?_
+  unfold pEx2
+  simp [Polynomial.coeff_one]
+
+lemma leadingCoeff_qEx2 : qEx2.leadingCoeff = 1 := by
+  refine leadingCoeff_eq_of_coeff_two natDegree_qEx2 ?_
+  unfold qEx2
+  simp [Polynomial.coeff_one]
+
+lemma wronskianNum_ex1 : wronskianNum pEx1 qEx1 = 2 * X := by
+  unfold wronskianNum pEx1 qEx1
+  simp
+  ring
+
+lemma wronskianNum_ex2 : wronskianNum pEx2 qEx2 = 2 * X := by
+  unfold wronskianNum pEx2 qEx2
+  simp
+  ring
+
+lemma isCoprime_ex1 : IsCoprime pEx1 qEx1 := by
+  refine ⟨-1, 1, ?_⟩
+  unfold pEx1 qEx1
+  ring
+
+lemma isCoprime_ex2 : IsCoprime pEx2 qEx2 := by
+  refine ⟨-1, 2, ?_⟩
+  unfold pEx2 qEx2
+  ring
+
+lemma sub_ne_zero_ex1 : qEx1 - pEx1 ≠ 0 := by
+  intro h
+  have h2 := congrArg (fun r : ℂ[X] => r.eval (0 : ℂ)) h
+  simp [pEx1, qEx1] at h2
+  norm_num at h2
+
+lemma sub_ne_zero_ex2 : qEx2 - pEx2 ≠ 0 := by
+  intro h
+  have h2 := congrArg (fun r : ℂ[X] => r.coeff 2) h
+  unfold pEx2 qEx2 at h2
+  simp at h2
+  norm_num at h2
+
+lemma two_ne_zero_poly : (2 : ℂ[X]) ≠ 0 := by
+  rw [show (2 : ℂ[X]) = Polynomial.C 2 from rfl]
+  exact Polynomial.C_ne_zero.mpr (by norm_num)
+
+lemma wronskian_ne_zero_ex1 : wronskianNum pEx1 qEx1 ≠ 0 := by
+  rw [wronskianNum_ex1]
+  exact mul_ne_zero two_ne_zero_poly X_ne_zero
+
+lemma wronskian_ne_zero_ex2 : wronskianNum pEx2 qEx2 ≠ 0 := by
+  rw [wronskianNum_ex2]
+  exact mul_ne_zero two_ne_zero_poly X_ne_zero
+
+/-- 例一：`0` 不属于三个纤维（`f(0) = 1/2`）。 -/
+lemma zero_not_mem_ex1 : (0 : ℂ) ∉ finiteFiberSet pEx1 qEx1 := by
+  intro hS
+  have e1 : pEx1.eval (0 : ℂ) = 1 := by simp [pEx1]
+  have e2 : qEx1.eval (0 : ℂ) = 2 := by simp [qEx1]
+  have e3 : (qEx1 - pEx1).eval (0 : ℂ) = 1 := by
+    simp [pEx1, qEx1]
+    norm_num
+  unfold finiteFiberSet at hS
+  rcases Finset.mem_union.mp hS with h | h
+  · rcases Finset.mem_union.mp h with h | h
+    · have hroot := ((Polynomial.mem_roots').mp (Multiset.mem_toFinset.mp h)).2
+      rw [Polynomial.IsRoot.def, e1] at hroot
+      norm_num at hroot
+    · have hroot := ((Polynomial.mem_roots').mp (Multiset.mem_toFinset.mp h)).2
+      rw [Polynomial.IsRoot.def, e2] at hroot
+      norm_num at hroot
+  · have hroot := ((Polynomial.mem_roots').mp (Multiset.mem_toFinset.mp h)).2
+    rw [Polynomial.IsRoot.def, e3] at hroot
+    norm_num at hroot
+
+/-- 例二：`0` 属于 `f = 1` 纤维（`q - p = -X^2`）。 -/
+lemma zero_mem_ex2 : (0 : ℂ) ∈ finiteFiberSet pEx2 qEx2 := by
+  have hsub : qEx2 - pEx2 = -(X : ℂ[X]) ^ 2 := by unfold pEx2 qEx2; ring
+  unfold finiteFiberSet
+  refine Finset.mem_union_right _ ?_
+  rw [hsub, roots_toFinset_neg, Multiset.mem_toFinset,
+    Polynomial.mem_roots (pow_ne_zero 2 X_ne_zero)]
+  simp
+
+/-- 例一的缺陷为 `1`：分歧点 `X = 0` 的像为 `2`，不在三个纤维中。 -/
+theorem defect_ex1 : defect pEx1 qEx1 = 1 := by
+  rw [defect, ramificationOutside, wronskianNum_ex1, roots_two_mul_X]
+  have hset : ({(0 : ℂ)} : Finset ℂ) \ finiteFiberSet pEx1 qEx1 = {(0 : ℂ)} := by
+    ext a
+    simp only [Finset.mem_sdiff, Finset.mem_singleton]
+    constructor
+    · rintro ⟨rfl, -⟩
+      rfl
+    · intro h
+      subst h
+      exact ⟨rfl, zero_not_mem_ex1⟩
+  rw [hset, Finset.sum_singleton]
+  have hfac : (2 : ℂ[X]) = Polynomial.C 2 := rfl
+  rw [hfac, rootMultiplicity_C_mul (by norm_num : (2 : ℂ) ≠ 0)]
+  rw [show (Polynomial.X : ℂ[X]) = Polynomial.X - Polynomial.C 0 from by simp,
+    Polynomial.rootMultiplicity_X_sub_C_self]
+
+/-- 例二的缺陷为 `0`：分歧点 `X = 0` 落在 `f = 1` 纤维上。 -/
+theorem defect_ex2 : defect pEx2 qEx2 = 0 := by
+  rw [defect, ramificationOutside, wronskianNum_ex2, roots_two_mul_X]
+  apply Finset.sum_eq_zero
+  intro a ha
+  obtain ⟨ha1, ha2⟩ := Finset.mem_sdiff.mp ha
+  rw [Finset.mem_singleton] at ha1
+  subst ha1
+  exact absurd zero_mem_ex2 ha2
+
+/-- 例二中 `k = 0`：`p - (lc p / lc q) q = -1`。 -/
+lemma leadingDifference_ex2 : leadingDifference pEx2 qEx2 = -1 := by
+  unfold leadingDifference
+  rw [leadingCoeff_pEx2, leadingCoeff_qEx2,
+    show (2 : ℂ) / 1 = 2 from by norm_num,
+    show Polynomial.C (2 : ℂ) = (2 : ℂ[X]) from rfl]
+  unfold pEx2 qEx2
+  ring
+
+lemma natDegree_leadingDifference_ex2 : (leadingDifference pEx2 qEx2).natDegree = 0 := by
+  rw [leadingDifference_ex2]
+  simp
+
+/-- 验收 1（`lc` 相等，`∞ ∈ S`）：`|S| = 2 + 2 + 1 = 5`。 -/
+theorem fiber_card_ex1 : (finiteFiberSet pEx1 qEx1).card + 1 = 5 := by
+  have h := fiber_card_eq_degree_add_two_add_defect_of_leadingCoeff_eq
+    (p := pEx1) (q := qEx1) (ne_zero_of_natDegree_two natDegree_pEx1)
+    (ne_zero_of_natDegree_two natDegree_qEx1) isCoprime_ex1 sub_ne_zero_ex1
+    wronskian_ne_zero_ex1 (by rw [natDegree_pEx1, natDegree_qEx1])
+    (by rw [leadingCoeff_pEx1, leadingCoeff_qEx1])
+  rw [h, defect_ex1, natDegree_pEx1]
+
+/-- 验收 2（`lc` 不等，`∞ ∉ S`）：`|S| = 2·2 + 1 + 0 - 0 = 5`。 -/
+theorem fiber_card_ex2 : (finiteFiberSet pEx2 qEx2).card = 5 := by
+  have h := fiber_card_eq_of_leadingCoeff_ne
+    (p := pEx2) (q := qEx2) (ne_zero_of_natDegree_two natDegree_pEx2)
+    (ne_zero_of_natDegree_two natDegree_qEx2) isCoprime_ex2 sub_ne_zero_ex2
+    wronskian_ne_zero_ex2 (by rw [natDegree_pEx2, natDegree_qEx2])
+    (by
+      rw [leadingCoeff_pEx2, leadingCoeff_qEx2]
+      norm_num)
+  rw [defect_ex2, natDegree_pEx2, natDegree_leadingDifference_ex2] at h
+  norm_num at h
+  exact h
+
+end ExamplesEqualDegree
 
 end FormalDerivative
