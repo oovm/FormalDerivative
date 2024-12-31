@@ -301,3 +301,9 @@ open FormalDerivativeRiemann
 #print axioms sum_comp_sq
 #print axioms Sq_sq_le_of_mod_four_one
 #print axioms Sq_sq_le
+#print axioms chiQ_mul
+#print axioms quadraticChar_norm
+#print axioms norm_algebraMap_sub_gen
+#print axioms norm_M_gen
+#print axioms minpoly_natDegree_dvd_gen
+#print axioms quadraticChar_M_eq_chiQ
