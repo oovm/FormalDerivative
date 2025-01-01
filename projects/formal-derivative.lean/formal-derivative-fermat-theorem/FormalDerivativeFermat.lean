@@ -37,3 +37,4 @@ import FormalDerivativeFermat.Experiments.CatalanFunctionField
 import FormalDerivativeFermat.Experiments.FifthPowerDescent
 import FormalDerivativeFermat.Experiments.RiemannHurwitzP1
 import FormalDerivativeFermat.Experiments.NumberFieldFermat
+import FormalDerivativeFermat.Experiments.NumberFieldLogDefect
