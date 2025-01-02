@@ -37,13 +37,29 @@ import FormalDerivativeFermat.Experiments.NumberFieldFermat
 这与 `P¹` 上的精确缺陷公式 `|S| = deg f + 2 + defect` 平行：那边把亏格
 信息压成常数，这边的余项不是常数，而是与 `z^n` 成正比的熵。
 
-## 3. 与反例的关系
+## 3. 反例检验
 
 * `Q(√-7)` 的四次方反例位于复嵌入，`log` 没有实值符号，本文件的不等式
   不适用于它；能看见它的是复数域上的事实，而不是序事实。
 * `Q(√5)` 的三次反例在两个实嵌入下坐标全正。第 3 节把不等式直接验证在
   它上面：缺陷严格为正。所以这条不等式**与解共存**，不能当作无解判据；
   它的作用是给出缺陷的精确大小与上界，供尺寸预算吸收。
+
+## 4. 权重本身的高度界
+
+`M_w(N) = Σ_{p ∣ N} v_p(N) |w p|`。若每个素数上的权重满足 `|w p| ≤ C log p`，
+则 `M_w(N) ≤ C log N`。这是 `deg W = deg p + deg q - 1` 在数域侧的对应物：
+局部界经积公式求和成为整体界，且与任何方程无关。于是权重不再是自由参数：
+它的总成本被高度控制，典范权重（`C = 1`）就是成本最大者。
+
+## 5. 缺陷的下界
+
+与第 2 节的上界合起来，典范权重的缺陷被夹在
+
+`2 x^n y^n / z^n < D(z^n) - D(x^n) - D(y^n) ≤ z^n log 2`。
+
+下界说明缺陷不可能任意小，上界说明它至多与解本身同阶。两侧都不涉及解的
+存在性，因此与第 3 节的反例相容。
 -/
 
 namespace FormalDerivative
@@ -276,5 +292,123 @@ theorem cubic_sqrt_five_log_defect_pos :
     (by norm_num) (by norm_num) cubic_sqrt_five_real
 
 end SqrtFiveCheck
+
+/-! ## 4. 权重本身的高度界 -/
+
+section WeightHeight
+
+/-- 实值加权对数大小 `M_w(N) = Σ_{p ∣ N} v_p(N) · |w p|`，是框架里
+`weightedLogSize` 的实值版本。 -/
+noncomputable def realWeightedLogSize (w : ℕ → ℝ) (N : ℕ) : ℝ :=
+  ∑ p ∈ N.primeFactors, (N.factorization p : ℝ) * |w p|
+
+/-- **权重的高度界**：每个素数上的权重若满足 `|w p| ≤ C log p`，则任何
+`N ≠ 0` 的加权大小不超过 `C log N`。局部界经积公式求和后成为整体界，
+与任何方程无关。 -/
+theorem realWeightedLogSize_le {w : ℕ → ℝ} {C : ℝ}
+    (hw : ∀ p, p.Prime → |w p| ≤ C * Real.log p) {N : ℕ} (hN : N ≠ 0) :
+    realWeightedLogSize w N ≤ C * Real.log N := by
+  have hstep : realWeightedLogSize w N ≤
+      ∑ p ∈ N.primeFactors, (N.factorization p : ℝ) * (C * Real.log p) := by
+    refine Finset.sum_le_sum fun p hp => ?_
+    exact mul_le_mul_of_nonneg_left (hw p (Nat.prime_of_mem_primeFactors hp)) (by positivity)
+  have hcalc : ∑ p ∈ N.primeFactors, (N.factorization p : ℝ) * (C * Real.log p) =
+      C * Real.log N := by
+    rw [log_eq_sum_primeFactors hN, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun p _ => by ring
+  linarith
+
+/-- 幂上的高度界：`M_w(x^n) ≤ C n log x`。 -/
+theorem realWeightedLogSize_pow_le {w : ℕ → ℝ} {C : ℝ}
+    (hw : ∀ p, p.Prime → |w p| ≤ C * Real.log p) {x : ℕ} (hx : x ≠ 0) (n : ℕ) :
+    realWeightedLogSize w (x ^ n) ≤ C * n * Real.log x := by
+  have h := realWeightedLogSize_le hw (pow_ne_zero n hx)
+  have hlog : Real.log ((x ^ n : ℕ) : ℝ) = (n : ℝ) * Real.log x := by
+    rw [Nat.cast_pow, Real.log_pow]
+  rw [hlog] at h
+  calc realWeightedLogSize w (x ^ n) ≤ C * ((n : ℝ) * Real.log x) := h
+    _ = C * n * Real.log x := by ring
+
+/-- 费马三元组两项的权重成本：`M_w(x^n) + M_w(y^n) ≤ C n (log x + log y)`，
+与 `x^n + y^n = z^n` 无关。 -/
+theorem fermat_weighted_cost_le {w : ℕ → ℝ} {C : ℝ}
+    (hw : ∀ p, p.Prime → |w p| ≤ C * Real.log p) {x y : ℕ} (hx : x ≠ 0) (hy : y ≠ 0)
+    (n : ℕ) :
+    realWeightedLogSize w (x ^ n) + realWeightedLogSize w (y ^ n) ≤
+      C * n * (Real.log x + Real.log y) := by
+  have hx' := realWeightedLogSize_pow_le hw hx n
+  have hy' := realWeightedLogSize_pow_le hw hy n
+  calc realWeightedLogSize w (x ^ n) + realWeightedLogSize w (y ^ n)
+      ≤ C * n * Real.log x + C * n * Real.log y := add_le_add hx' hy'
+    _ = C * n * (Real.log x + Real.log y) := by ring
+
+/-- **权重被消去**：对任何非负 `R`（取 `R = radical (x^n y^n z^n)` 即可），
+纯根式不等式 `R · Cn(log x + log y) < z^n` 已足以推出尺寸预算
+`R · (M_w(x^n) + M_w(y^n)) < z^n`。条件性排除里剩下的唯一输入是 radical
+比较，权重不再有自由度。 -/
+theorem fermat_budget_of_radical_bound {w : ℕ → ℝ} {C R : ℝ} (hR : 0 ≤ R)
+    (hw : ∀ p, p.Prime → |w p| ≤ C * Real.log p) {x y z n : ℕ} (hx : x ≠ 0) (hy : y ≠ 0)
+    (hrad : R * (C * n * (Real.log x + Real.log y)) < (z ^ n : ℝ)) :
+    R * (realWeightedLogSize w (x ^ n) + realWeightedLogSize w (y ^ n)) < (z ^ n : ℝ) := by
+  have hcost := fermat_weighted_cost_le hw hx hy n
+  calc R * (realWeightedLogSize w (x ^ n) + realWeightedLogSize w (y ^ n))
+      ≤ R * (C * n * (Real.log x + Real.log y)) := mul_le_mul_of_nonneg_left hcost hR
+    _ < (z ^ n : ℝ) := hrad
+
+end WeightHeight
+
+/-! ## 5. 缺陷的下界 -/
+
+section DefectLowerBound
+
+/-- 熵的下界：`2 α β < α log (1/α) + β log (1/β)`（`α + β = 1`，`α, β > 0`）。 -/
+theorem two_mul_mul_lt_entropy {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hαβ : α + β = 1) :
+    2 * α * β < α * Real.log (1 / α) + β * Real.log (1 / β) := by
+  have hα1 : α ≠ 1 := by
+    intro h
+    nlinarith
+  have hβ1 : β ≠ 1 := by
+    intro h
+    nlinarith
+  have h1 : 1 - α < Real.log (1 / α) := by
+    rw [one_div, Real.log_inv]
+    linarith [Real.log_lt_sub_one_of_pos hα hα1]
+  have h2 : 1 - β < Real.log (1 / β) := by
+    rw [one_div, Real.log_inv]
+    linarith [Real.log_lt_sub_one_of_pos hβ hβ1]
+  have h3 : 2 * α * β = α * (1 - α) + β * (1 - β) := by
+    linear_combination (α + β) * hαβ
+  rw [h3]
+  exact add_lt_add (mul_lt_mul_of_pos_left h1 hα) (mul_lt_mul_of_pos_left h2 hβ)
+
+/-- **缺陷的下界**：`2 x^n y^n / z^n < D(z^n) - D(x^n) - D(y^n)`。 -/
+theorem log_weight_defect_ge {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    {n : ℕ} (hF : x ^ n + y ^ n = z ^ n) :
+    2 * (x ^ n * y ^ n) / z ^ n <
+      z ^ n * Real.log |z ^ n| - x ^ n * Real.log |x ^ n| - y ^ n * Real.log |y ^ n| := by
+  rw [log_weight_defect_identity hx hy hz hF]
+  have hA : (0 : ℝ) < x ^ n := pow_pos hx n
+  have hB : (0 : ℝ) < y ^ n := pow_pos hy n
+  have hC : (0 : ℝ) < z ^ n := pow_pos hz n
+  have hαβ : x ^ n / z ^ n + y ^ n / z ^ n = 1 := by
+    rw [← add_div, hF, div_self hC.ne']
+  have h := two_mul_mul_lt_entropy (div_pos hA hC) (div_pos hB hC) hαβ
+  rw [one_div_div, one_div_div] at h
+  have hmul := mul_lt_mul_of_pos_left h hC
+  have hsimp : z ^ n * (2 * (x ^ n / z ^ n) * (y ^ n / z ^ n)) =
+      2 * (x ^ n * y ^ n) / z ^ n := by
+    field_simp
+  rwa [hsimp] at hmul
+
+/-- **两侧窗口**：`2 x^n y^n / z^n < 缺陷 ≤ z^n log 2`。 -/
+theorem log_weight_defect_window {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    {n : ℕ} (hF : x ^ n + y ^ n = z ^ n) :
+    2 * (x ^ n * y ^ n) / z ^ n <
+        z ^ n * Real.log |z ^ n| - x ^ n * Real.log |x ^ n| - y ^ n * Real.log |y ^ n| ∧
+      z ^ n * Real.log |z ^ n| - x ^ n * Real.log |x ^ n| - y ^ n * Real.log |y ^ n| ≤
+        z ^ n * Real.log 2 :=
+  ⟨log_weight_defect_ge hx hy hz hF, log_weight_defect_le hx hy hz hF⟩
+
+end DefectLowerBound
 
 end FormalDerivative

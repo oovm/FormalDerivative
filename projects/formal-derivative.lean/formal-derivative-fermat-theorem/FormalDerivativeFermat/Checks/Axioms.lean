@@ -240,3 +240,10 @@ open FormalDerivative
 #print axioms fermat_log_defect_le
 #print axioms cubic_sqrt_five_real
 #print axioms cubic_sqrt_five_log_defect_pos
+#print axioms realWeightedLogSize_le
+#print axioms realWeightedLogSize_pow_le
+#print axioms fermat_weighted_cost_le
+#print axioms fermat_budget_of_radical_bound
+#print axioms two_mul_mul_lt_entropy
+#print axioms log_weight_defect_ge
+#print axioms log_weight_defect_window
