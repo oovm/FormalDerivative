@@ -307,3 +307,11 @@ open FormalDerivativeRiemann
 #print axioms norm_M_gen
 #print axioms minpoly_natDegree_dvd_gen
 #print axioms quadraticChar_M_eq_chiQ
+#print axioms splits_X_pow_card_sub_X_map
+#print axioms card_minpoly_fiber_gen
+#print axioms double_countingQ
+#print axioms sum_quadraticChar_M_eq_BQ
+#print axioms Sq_eq_BQ
+#print axioms Naff_M_sub_card_eq_BQ
+#print axioms Sq_five
+#print axioms Sq_three
