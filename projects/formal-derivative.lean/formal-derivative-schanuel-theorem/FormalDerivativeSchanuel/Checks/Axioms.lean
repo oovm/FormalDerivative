@@ -22,6 +22,8 @@ import FormalDerivativeSchanuel.AxModel
 import FormalDerivativeSchanuel.AxModelRow
 import FormalDerivativeSchanuel.AxResidueOrder
 import FormalDerivativeSchanuel.AxResidue
+import FormalDerivativeSchanuel.AxDiffStructure
+import FormalDerivativeSchanuel.AxRowRelation
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -132,7 +134,17 @@ import FormalDerivativeSchanuel.AxResidue
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.ordZero_finset_sum_ge_one
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.euler_deriv_order
 #print axioms FormalDerivativeSchanuel.AxResidueOrder.euler_local_lemma
+#print axioms FormalDerivativeSchanuel.AxDiff.instDifferentialRatFunc
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_add
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_sub
 #print axioms FormalDerivativeSchanuel.AxResidue.residueZero_one
+#print axioms FormalDerivativeSchanuel.AxRowRelation.modelDifferential
+#print axioms FormalDerivativeSchanuel.AxRowRelation.modelDifferential_apply
+#print axioms FormalDerivativeSchanuel.AxRowRelation.modelEquiv_symm_deriv
+#print axioms FormalDerivativeSchanuel.AxRowRelation.modelDifferential_algebraMap
+#print axioms FormalDerivativeSchanuel.AxRowRelation.lift_coordPairingForm
+#print axioms FormalDerivativeSchanuel.AxRowRelation.diffPair
+#print axioms FormalDerivativeSchanuel.AxRowRelation.trace_norm_relation
+#print axioms FormalDerivativeSchanuel.AxRowRelation.modelRow_annihilates_constant_relations
+#print axioms FormalDerivativeSchanuel.AxRowRelation.exists_row_detecting_and_annihilating
