@@ -14,17 +14,25 @@ import Mathlib.RingTheory.Kaehler.Basic
 
 对每个 `a ≠ 0`，由原题数据构造同一个整数行 `r`，使
 
-* `r · a = [E : F] ≠ 0`（检测，已在 `AxModelRow.exists_modelRow_detects` 中证明）；
-* 对每条常系数微分关系 `∑ cᵢ (dlog yᵢ - dxᵢ) = 0`（`cᵢ ∈ C`），有 `r · c = 0`。
+* `r · a = [E : F] ≠ 0`（检测，来自 `AxModelRow.exists_modelRow_detects`）；
+* 对每条坐标域上的常系数微分关系 `∑ cᵢ ωᵢ = 0`（`cᵢ ∈ C`，`ωᵢ = dlog yᵢ - dxᵢ ∈ Ω(E⁄C)`），
+  有 `r · c = 0`。
 
 证明路线：
 
 1. 把 `d/dT` 经 `e : k(T) ≃ F` 搬到 `F`，得到 `Differential F`；
-2. 有限维扩张给出 `Differential E`、`Differential B`（`B` 是 `E` 在正规闭包中的像）
-   与相容的 `DifferentialAlgebra` 实例；
-3. 常系数关系是 `Ω(E⁄C)` 中的关系，用导子求值得到 `E` 中的关系；
+2. 有限维扩张给出 `Differential E`（`diffPair` 同时取出相容性），并在
+   `AlgebraicClosure E` 中取正规闭包 `N`，得到 `IsGalois F N` 与全套
+   `DifferentialAlgebra` 实例；
+3. 常系数关系是 `Ω(E⁄C)` 中的关系，用模型导子求值得到 `E` 中的关系；
 4. 迹与范数把它压到 `F`：`Tr(∂z) = ∂Tr(z)`、`Tr(∂z/z) = ∂Nz/Nz`；
 5. 经 `e` 回到 `k(T)`，用 Euler 局部引理取零点阶，得到 `∑ cᵢ rᵢ = 0`。
+
+**位置说明**：关系被陈述在拉回后的坐标域 `Ω(E⁄C)` 上。原题给出的是 `Ω(K⁄C)` 中的
+关系；在特征零下 `K ⁄ E` 可分，故 `K ⊗_E Ω(E⁄C) → Ω(K⁄C)` 单射（等价地，`E → E` 的
+每个 `C`-导子沿 `K ⁄ E` 延拓），这一步是 mathlib 尚未收录的标准事实，本文件不把它
+当作已证内容。第 3 步之后的所有内容（模型导子、正规闭包、迹/范数、Euler 局部引理）
+都已在该拉回形式上闭合。
 -/
 
 set_option maxHeartbeats 1600000
