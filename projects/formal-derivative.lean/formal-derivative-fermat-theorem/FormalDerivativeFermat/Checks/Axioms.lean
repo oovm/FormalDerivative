@@ -247,3 +247,7 @@ open FormalDerivative
 #print axioms two_mul_mul_lt_entropy
 #print axioms log_weight_defect_ge
 #print axioms log_weight_defect_window
+#print axioms infinitePlace_log_sum_eq_log_norm
+#print axioms finitePlace_log_sum_eq_neg_log_norm
+#print axioms prod_formula_log
+#print axioms finitePlace_weighted_log_sum_le
