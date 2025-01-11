@@ -41,3 +41,4 @@ import FormalDerivativeRiemann.OddCharPointCount
 import FormalDerivativeRiemann.OddCharNormReading
 import FormalDerivativeRiemann.OddCharEuler
 import FormalDerivativeRiemann.OddCharA2
+import FormalDerivativeRiemann.OddCharA1

@@ -322,3 +322,6 @@ open FormalDerivativeRiemann
 #print axioms sum_etaC_mul_etaC_sub_zero
 #print axioms chiQC_monicOfG_two
 #print axioms AQ_two
+#print axioms chiQC_monicOfG_one
+#print axioms AQ_one
+#print axioms AQ_one_five
