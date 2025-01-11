@@ -315,3 +315,10 @@ open FormalDerivativeRiemann
 #print axioms Naff_M_sub_card_eq_BQ
 #print axioms Sq_five
 #print axioms Sq_three
+#print axioms etaC_sq_eq_one
+#print axioms sum_etaC_sq
+#print axioms jacobiSum_etaC_self
+#print axioms sum_etaC_mul_etaC_sub_ne_zero
+#print axioms sum_etaC_mul_etaC_sub_zero
+#print axioms chiQC_monicOfG_two
+#print axioms AQ_two

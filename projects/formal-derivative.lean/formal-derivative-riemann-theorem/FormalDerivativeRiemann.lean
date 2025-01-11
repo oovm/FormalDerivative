@@ -40,3 +40,4 @@ import FormalDerivativeRiemann.SplittingBias
 import FormalDerivativeRiemann.OddCharPointCount
 import FormalDerivativeRiemann.OddCharNormReading
 import FormalDerivativeRiemann.OddCharEuler
+import FormalDerivativeRiemann.OddCharA2
