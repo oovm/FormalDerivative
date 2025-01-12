@@ -251,3 +251,5 @@ open FormalDerivative
 #print axioms finitePlace_log_sum_eq_neg_log_norm
 #print axioms prod_formula_log
 #print axioms finitePlace_weighted_log_sum_le
+#print axioms realWeightedLogSize_intCast
+#print axioms no_fermat_of_tame_weight
