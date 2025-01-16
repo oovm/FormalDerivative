@@ -116,4 +116,112 @@ theorem finitePlace_weighted_log_sum_le {x : K} (hx : x ≠ 0)
 
 end GeneralNumberField
 
+/-! ## 任意元素的权重界：分子与分母各付一次高度
+
+`finitePlace_weighted_log_sum_le` 要求 `v x ≤ 1`（有限位点整）。任意
+`x = a / b`（`a, b ∈ 𝓞 K`）可以拆成两个代数整数：
+
+`log(v x) = log(v a) - log(v b)`，
+
+于是权重界变成 `C · (log |N a| + log |N b|)`。这正是 `ℚ` 版
+`|ℓ(q)| ≤ C (log a + log b)` 的一般数域形式。 -/
+
+section RationalElement
+
+variable {K : Type*} [Field K] [NumberField K]
+
+/-- 代数整数在所有有限位点取值不超过 `1`。 -/
+theorem finitePlace_apply_le_one (a : 𝓞 K) (v : FinitePlace K) : v (a : K) ≤ 1 := by
+  rw [← FinitePlace.norm_embedding_eq v (a : K)]
+  simpa [RingOfIntegers.coe_eq_algebraMap] using
+    FinitePlace.norm_le_one (K := K) (v := v.maximalIdeal) a
+
+/-- 代数整数的有限位点权重界。 -/
+theorem finitePlace_weighted_log_sum_int_le {a : 𝓞 K} (ha : a ≠ 0)
+    {c : FinitePlace K → ℝ} {C : ℝ} (hc : ∀ v, |c v| ≤ C) :
+    |∑ᶠ v : FinitePlace K, c v * Real.log (v (a : K))| ≤
+      C * Real.log |(Algebra.norm ℚ (a : K) : ℝ)| :=
+  finitePlace_weighted_log_sum_le (RingOfIntegers.coe_ne_zero_iff.mpr ha) hc
+    (fun v => finitePlace_apply_le_one a v)
+
+/-- **任意元素的权重高度界**：`a, b ∈ 𝓞 K` 非零时
+
+`|∑ᶠ_v c v · log (v (a/b))| ≤ C · (log |N a| + log |N b|)`。 -/
+theorem finitePlace_weighted_log_sum_div_le {a b : 𝓞 K} (ha : a ≠ 0) (hb : b ≠ 0)
+    {c : FinitePlace K → ℝ} {C : ℝ} (hc : ∀ v, |c v| ≤ C) :
+    |∑ᶠ v : FinitePlace K, c v * Real.log (v ((a : K) / (b : K)))| ≤
+      C * (Real.log |(Algebra.norm ℚ (a : K) : ℝ)| +
+        Real.log |(Algebra.norm ℚ (b : K) : ℝ)|) := by
+  classical
+  have haK : (a : K) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.mpr ha
+  have hbK : (b : K) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.mpr hb
+  let sa : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport_int ha).toFinset
+  let sb : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport_int hb).toFinset
+  let s : Finset (FinitePlace K) := sa ∪ sb
+  have hsa : ∀ v : FinitePlace K, v ∈ sa ↔ v (a : K) ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport_int ha).mem_toFinset
+  have hsb : ∀ v : FinitePlace K, v ∈ sb ↔ v (b : K) ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport_int hb).mem_toFinset
+  have hs : ∀ v : FinitePlace K, v ∈ s ↔ v (a : K) ≠ 1 ∨ v (b : K) ≠ 1 := by
+    intro v
+    rw [Finset.mem_union, hsa, hsb]
+  have hlog : ∀ v : FinitePlace K, Real.log (v ((a : K) / (b : K))) =
+      Real.log (v (a : K)) - Real.log (v (b : K)) := by
+    intro v
+    rw [map_div₀, Real.log_div (ne_of_gt (FinitePlace.pos_iff.mpr haK))
+      (ne_of_gt (FinitePlace.pos_iff.mpr hbK))]
+  have hsuppX : Function.support
+      (fun v : FinitePlace K => c v * Real.log (v ((a : K) / (b : K)))) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hs]
+    by_contra hcon
+    push Not at hcon
+    exact hv (by simp [hcon.1, hcon.2])
+  have hsuppA : Function.support
+      (fun v : FinitePlace K => c v * Real.log (v (a : K))) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hs]
+    left
+    intro h1
+    exact hv (by simp [h1])
+  have hsuppB : Function.support
+      (fun v : FinitePlace K => c v * Real.log (v (b : K))) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hs]
+    right
+    intro h1
+    exact hv (by simp [h1])
+  have hbndA : |∑ v ∈ s, c v * Real.log (v (a : K))| ≤
+      C * Real.log |(Algebra.norm ℚ (a : K) : ℝ)| := by
+    rw [← finsum_eq_sum_of_support_subset
+      (fun v : FinitePlace K => c v * Real.log (v (a : K))) hsuppA]
+    exact finitePlace_weighted_log_sum_int_le ha hc
+  have hbndB : |∑ v ∈ s, c v * Real.log (v (b : K))| ≤
+      C * Real.log |(Algebra.norm ℚ (b : K) : ℝ)| := by
+    rw [← finsum_eq_sum_of_support_subset
+      (fun v : FinitePlace K => c v * Real.log (v (b : K))) hsuppB]
+    exact finitePlace_weighted_log_sum_int_le hb hc
+  have hsplit : ∑ v ∈ s, c v * Real.log (v ((a : K) / (b : K))) =
+      ∑ v ∈ s, c v * Real.log (v (a : K)) -
+        ∑ v ∈ s, c v * Real.log (v (b : K)) := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [hlog v, mul_sub]
+  calc |∑ᶠ v : FinitePlace K, c v * Real.log (v ((a : K) / (b : K)))|
+      = |∑ v ∈ s, c v * Real.log (v ((a : K) / (b : K)))| := by
+        rw [finsum_eq_sum_of_support_subset
+          (fun v : FinitePlace K => c v * Real.log (v ((a : K) / (b : K)))) hsuppX]
+    _ = |∑ v ∈ s, c v * Real.log (v (a : K)) -
+          ∑ v ∈ s, c v * Real.log (v (b : K))| := by rw [hsplit]
+    _ ≤ |∑ v ∈ s, c v * Real.log (v (a : K))| +
+          |∑ v ∈ s, c v * Real.log (v (b : K))| := by
+        simpa [sub_eq_add_neg] using abs_add_le (∑ v ∈ s, c v * Real.log (v (a : K)))
+          (-(∑ v ∈ s, c v * Real.log (v (b : K))))
+    _ ≤ C * Real.log |(Algebra.norm ℚ (a : K) : ℝ)| +
+          C * Real.log |(Algebra.norm ℚ (b : K) : ℝ)| := add_le_add hbndA hbndB
+    _ = C * (Real.log |(Algebra.norm ℚ (a : K) : ℝ)| +
+          Real.log |(Algebra.norm ℚ (b : K) : ℝ)|) := by ring
+
+end RationalElement
+
 end FormalDerivative
