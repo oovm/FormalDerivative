@@ -325,3 +325,8 @@ open FormalDerivativeRiemann
 #print axioms chiQC_monicOfG_one
 #print axioms AQ_one
 #print axioms AQ_one_five
+#print axioms monic_MMod
+#print axioms natDegree_MMod
+#print axioms sum_eta_three_coords
+#print axioms sum_monicFinsetQ_eq
+#print axioms AQ_eq_zero
