@@ -254,5 +254,9 @@ open FormalDerivative
 #print axioms finitePlace_apply_le_one
 #print axioms finitePlace_weighted_log_sum_int_le
 #print axioms finitePlace_weighted_log_sum_div_le
+#print axioms abs_eq_max_zero_add_max_neg_zero
+#print axioms max_neg_zero_eq_max_zero_sub
+#print axioms two_mul_height_eq
+#print axioms finitePlace_weighted_log_sum_le_height
 #print axioms realWeightedLogSize_intCast
 #print axioms no_fermat_of_tame_weight

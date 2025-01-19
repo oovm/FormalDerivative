@@ -224,4 +224,154 @@ theorem finitePlace_weighted_log_sum_div_le {a b : 𝓞 K} (ha : a ≠ 0) (hb : 
 
 end RationalElement
 
+/-! ## 高度：`L¹` 质量的一半
+
+定义绝对对数高度
+
+`h x = Σ_∞ mult(w) max(log(w x), 0) + Σᶠ_v max(log(v x), 0)`。
+
+积公式给出 `Σ_∞ mult(w) log(w x) + Σᶠ_v log(v x) = 0`，于是
+
+`2 h x = Σ_∞ mult(w) |log(w x)| + Σᶠ_v |log(v x)|`。
+
+这使任意有界位点权重都被高度控制：`|Σᶠ_v c v log(v x)| ≤ C · 2 h x`。
+与 `ℚ` 版 `M_w(N) ≤ C log N` 相比，整性假设消失了，代价是右端换成
+`2C h x`。这是数域侧"权重的总质量被高度钉死"的完整形式。 -/
+
+section Height
+
+variable {K : Type*} [Field K] [NumberField K]
+
+/-- 绝对对数高度：`h x = Σ_∞ mult(w) max(log(w x), 0) + Σᶠ_v max(log(v x), 0)`。 -/
+noncomputable def height (x : K) : ℝ :=
+  (∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w x)) 0) +
+    ∑ᶠ v : FinitePlace K, max (Real.log (v x)) 0
+
+/-- `|t| = max t 0 + max (-t) 0`。 -/
+theorem abs_eq_max_zero_add_max_neg_zero (t : ℝ) :
+    |t| = max t 0 + max (-t) 0 := by
+  rcases le_total 0 t with h | h
+  · rw [abs_of_nonneg h, max_eq_left h, max_eq_right (by linarith : -t ≤ 0)]
+    ring
+  · rw [abs_of_nonpos h, max_eq_right h, max_eq_left (by linarith : (0 : ℝ) ≤ -t)]
+    ring
+
+/-- `max (-t) 0 = max t 0 - t`。 -/
+theorem max_neg_zero_eq_max_zero_sub (t : ℝ) : max (-t) 0 = max t 0 - t := by
+  rcases le_total 0 t with h | h
+  · rw [max_eq_left h, max_eq_right (by linarith : -t ≤ 0)]
+    ring
+  · rw [max_eq_right h, max_eq_left (by linarith : (0 : ℝ) ≤ -t)]
+    ring
+
+/-- **高度的 `L¹` 形式**：`2 h x` 等于所有位点上 `|log|` 的和。 -/
+theorem two_mul_height_eq {x : K} (hx : x ≠ 0) :
+    2 * height x =
+      (∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x)|) +
+        ∑ᶠ v : FinitePlace K, |Real.log (v x)| := by
+  classical
+  have hinf : ∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x)| =
+      2 * (∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w x)) 0) -
+        ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (w x) := by
+    have h1 : ∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x)| =
+        ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w x)) 0 +
+          ∑ w : InfinitePlace K, (w.mult : ℝ) * max (-(Real.log (w x))) 0 := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun w _ => by
+        rw [abs_eq_max_zero_add_max_neg_zero, mul_add]
+    have h2 : ∑ w : InfinitePlace K, (w.mult : ℝ) * max (-(Real.log (w x))) 0 =
+        ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w x)) 0 -
+          ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (w x) := by
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun w _ => by
+        rw [max_neg_zero_eq_max_zero_sub, mul_sub]
+    rw [h1, h2]
+    ring
+  let s : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hx).toFinset
+  have hmem : ∀ v : FinitePlace K, v ∈ s ↔ v x ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport hx).mem_toFinset
+  have hsupp_log : Function.support (fun v : FinitePlace K => Real.log (v x)) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hmem]
+    intro hv1
+    exact hv (by simp [hv1])
+  have hsupp_abs : Function.support (fun v : FinitePlace K => |Real.log (v x)|) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hmem]
+    intro hv1
+    exact hv (by simp [hv1])
+  have hsupp_max : Function.support (fun v : FinitePlace K => max (Real.log (v x)) 0) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hmem]
+    intro hv1
+    exact hv (by simp [hv1])
+  have hfin : ∑ᶠ v : FinitePlace K, |Real.log (v x)| =
+      2 * (∑ᶠ v : FinitePlace K, max (Real.log (v x)) 0) -
+        ∑ᶠ v : FinitePlace K, Real.log (v x) := by
+    rw [finsum_eq_sum_of_support_subset (fun v : FinitePlace K => |Real.log (v x)|) hsupp_abs,
+      finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => max (Real.log (v x)) 0) hsupp_max,
+      finsum_eq_sum_of_support_subset (fun v : FinitePlace K => Real.log (v x)) hsupp_log]
+    have h1 : ∑ v ∈ s, |Real.log (v x)| =
+        ∑ v ∈ s, max (Real.log (v x)) 0 + ∑ v ∈ s, max (-(Real.log (v x))) 0 := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun v _ => abs_eq_max_zero_add_max_neg_zero _
+    have h2 : ∑ v ∈ s, max (-(Real.log (v x))) 0 =
+        ∑ v ∈ s, max (Real.log (v x)) 0 - ∑ v ∈ s, Real.log (v x) := by
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun v _ => max_neg_zero_eq_max_zero_sub _
+    rw [h1, h2]
+    ring
+  have hprod := prod_formula_log hx
+  unfold height
+  rw [hinf, hfin]
+  linarith
+
+/-- **任意元素的权重高度界**：无需整性假设，
+
+`|Σᶠ_v c v · log(v x)| ≤ C · 2 h x`（`C ≥ 0`）。 -/
+theorem finitePlace_weighted_log_sum_le_height {x : K} (hx : x ≠ 0)
+    {c : FinitePlace K → ℝ} {C : ℝ} (hC : 0 ≤ C) (hc : ∀ v, |c v| ≤ C) :
+    |∑ᶠ v : FinitePlace K, c v * Real.log (v x)| ≤ C * (2 * height x) := by
+  classical
+  have hnonneg : 0 ≤ ∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x)| :=
+    Finset.sum_nonneg fun w _ => mul_nonneg (by positivity) (abs_nonneg _)
+  have habs_le : (∑ᶠ v : FinitePlace K, |Real.log (v x)|) ≤ 2 * height x := by
+    have h := two_mul_height_eq hx
+    linarith
+  let s : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hx).toFinset
+  have hmem : ∀ v : FinitePlace K, v ∈ s ↔ v x ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport hx).mem_toFinset
+  have hsuppW : Function.support (fun v : FinitePlace K => c v * Real.log (v x)) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hmem]
+    intro hv1
+    exact hv (by simp [hv1])
+  have hsupp_abs : Function.support (fun v : FinitePlace K => |Real.log (v x)|) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hmem]
+    intro hv1
+    exact hv (by simp [hv1])
+  rw [finsum_eq_sum_of_support_subset
+    (fun v : FinitePlace K => c v * Real.log (v x)) hsuppW]
+  have hstep : |∑ v ∈ s, c v * Real.log (v x)| ≤
+      C * ∑ v ∈ s, |Real.log (v x)| := by
+    calc |∑ v ∈ s, c v * Real.log (v x)|
+        ≤ ∑ v ∈ s, |c v * Real.log (v x)| := Finset.abs_sum_le_sum_abs _ _
+      _ = ∑ v ∈ s, |c v| * |Real.log (v x)| := by
+          refine Finset.sum_congr rfl fun v _ => ?_
+          rw [abs_mul]
+      _ ≤ ∑ v ∈ s, C * |Real.log (v x)| := by
+          refine Finset.sum_le_sum fun v _ => ?_
+          exact mul_le_mul_of_nonneg_right (hc v) (abs_nonneg _)
+      _ = C * ∑ v ∈ s, |Real.log (v x)| := by rw [Finset.mul_sum]
+  have hsum_eq : ∑ v ∈ s, |Real.log (v x)| = ∑ᶠ v : FinitePlace K, |Real.log (v x)| := by
+    rw [finsum_eq_sum_of_support_subset (fun v : FinitePlace K => |Real.log (v x)|) hsupp_abs]
+  rw [hsum_eq] at hstep
+  calc |∑ v ∈ s, c v * Real.log (v x)|
+      ≤ C * ∑ᶠ v : FinitePlace K, |Real.log (v x)| := hstep
+    _ ≤ C * (2 * height x) := mul_le_mul_of_nonneg_left habs_le hC
+
+end Height
+
 end FormalDerivative
