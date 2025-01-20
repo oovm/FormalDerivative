@@ -330,3 +330,9 @@ open FormalDerivativeRiemann
 #print axioms sum_eta_three_coords
 #print axioms sum_monicFinsetQ_eq
 #print axioms AQ_eq_zero
+#print axioms AQ_zero
+#print axioms BQ_one
+#print axioms BQ_two
+#print axioms BQ_recurrence
+#print axioms BQ_closed_form
+#print axioms BQ_three_five
