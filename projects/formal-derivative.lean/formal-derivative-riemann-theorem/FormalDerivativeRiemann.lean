@@ -43,3 +43,4 @@ import FormalDerivativeRiemann.OddCharEuler
 import FormalDerivativeRiemann.OddCharA2
 import FormalDerivativeRiemann.OddCharA1
 import FormalDerivativeRiemann.OddCharAn
+import FormalDerivativeRiemann.OddCharRecurrence
