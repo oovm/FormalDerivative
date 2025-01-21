@@ -258,5 +258,10 @@ open FormalDerivative
 #print axioms max_neg_zero_eq_max_zero_sub
 #print axioms two_mul_height_eq
 #print axioms finitePlace_weighted_log_sum_le_height
+#print axioms max_add_zero_le
+#print axioms max_natCast_mul_zero
+#print axioms height_pow
+#print axioms height_inv
+#print axioms height_mul_le
 #print axioms realWeightedLogSize_intCast
 #print axioms no_fermat_of_tame_weight
