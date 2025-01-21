@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.NumberField.ProductFormula
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Finset.Lattice.Basic
 import Mathlib.Tactic
 
 /-!
@@ -371,6 +372,186 @@ theorem finitePlace_weighted_log_sum_le_height {x : K} (hx : x ≠ 0)
   calc |∑ v ∈ s, c v * Real.log (v x)|
       ≤ C * ∑ᶠ v : FinitePlace K, |Real.log (v x)| := hstep
     _ ≤ C * (2 * height x) := mul_le_mul_of_nonneg_left habs_le hC
+
+/-! ### 高度的基本性质
+
+乘积的次加性、幂的乘性、取逆不变。它们都从 `L¹` 形式直接读出；
+幂的乘性还说明 `h(x^n) = n h(x)`，这是费马三元组上高度记账的第一步。 -/
+
+/-- `max (t₁ + t₂) 0 ≤ max t₁ 0 + max t₂ 0`。 -/
+theorem max_add_zero_le (t₁ t₂ : ℝ) : max (t₁ + t₂) 0 ≤ max t₁ 0 + max t₂ 0 := by
+  refine max_le ?_ ?_
+  · linarith [le_max_left t₁ 0, le_max_left t₂ 0]
+  · linarith [le_max_right t₁ 0, le_max_right t₂ 0]
+
+/-- `max (n * t) 0 = n * max t 0`（`n : ℕ`）。 -/
+theorem max_natCast_mul_zero (n : ℕ) (t : ℝ) :
+    max ((n : ℝ) * t) 0 = (n : ℝ) * max t 0 := by
+  rcases le_total 0 t with h | h
+  · rw [max_eq_left (mul_nonneg (Nat.cast_nonneg n) h), max_eq_left h]
+  · rw [max_eq_right (mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg n) h),
+      max_eq_right h, mul_zero]
+
+/-- **幂的乘性**：`h(x^n) = n h(x)`。 -/
+theorem height_pow {x : K} (hx : x ≠ 0) (n : ℕ) :
+    height (x ^ n) = (n : ℝ) * height x := by
+  rcases Nat.eq_zero_or_pos n with h0 | hn
+  · subst h0
+    simp [height]
+  have hxn : x ^ n ≠ 0 := pow_ne_zero n hx
+  have h2n := two_mul_height_eq hxn
+  have h2 := two_mul_height_eq hx
+  have hpoint_inf : ∀ w : InfinitePlace K,
+      Real.log (w (x ^ n)) = (n : ℝ) * Real.log (w x) := by
+    intro w
+    rw [map_pow, Real.log_pow]
+  have hpoint_fin : ∀ v : FinitePlace K,
+      Real.log (v (x ^ n)) = (n : ℝ) * Real.log (v x) := by
+    intro v
+    rw [map_pow, Real.log_pow]
+  have hinf : (∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w (x ^ n))|) =
+      (n : ℝ) * ∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x)| := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun w _ => ?_
+    rw [hpoint_inf w, abs_mul, abs_of_nonneg (Nat.cast_nonneg n)]
+    ring
+  let s : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hx).toFinset
+  have hmem : ∀ v : FinitePlace K, v ∈ s ↔ v x ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport hx).mem_toFinset
+  have hsupp_pow : Function.support (fun v : FinitePlace K => |Real.log (v (x ^ n))|) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hmem]
+    intro hv1
+    have hzero : |Real.log (v (x ^ n))| = 0 := by
+      rw [hpoint_fin v, hv1, Real.log_one, mul_zero, abs_zero]
+    exact hv hzero
+  have hsupp : Function.support (fun v : FinitePlace K => |Real.log (v x)|) ⊆ s := by
+    intro v hv
+    rw [Finset.mem_coe, hmem]
+    intro hv1
+    exact hv (by simp [hv1])
+  have hfin : (∑ᶠ v : FinitePlace K, |Real.log (v (x ^ n))|) =
+      (n : ℝ) * ∑ᶠ v : FinitePlace K, |Real.log (v x)| := by
+    rw [finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => |Real.log (v (x ^ n))|) hsupp_pow,
+      finsum_eq_sum_of_support_subset (fun v : FinitePlace K => |Real.log (v x)|) hsupp]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [hpoint_fin v, abs_mul, abs_of_nonneg (Nat.cast_nonneg n)]
+  have hmain : 2 * height (x ^ n) = (n : ℝ) * (2 * height x) := by
+    rw [h2n, h2, hinf, hfin]
+    ring
+  linarith
+
+/-- **取逆不变**：`h(x⁻¹) = h(x)`。 -/
+theorem height_inv {x : K} (hx : x ≠ 0) : height x⁻¹ = height x := by
+  have hx' : x⁻¹ ≠ 0 := inv_ne_zero hx
+  have h2a := two_mul_height_eq hx'
+  have h2b := two_mul_height_eq hx
+  have hpoint_inf : ∀ w : InfinitePlace K, Real.log (w x⁻¹) = -Real.log (w x) := by
+    intro w
+    rw [map_inv₀, Real.log_inv]
+  have hpoint_fin : ∀ v : FinitePlace K, Real.log (v x⁻¹) = -Real.log (v x) := by
+    intro v
+    rw [map_inv₀, Real.log_inv]
+  have hinf : (∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x⁻¹)|) =
+      ∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x)| := by
+    refine Finset.sum_congr rfl fun w _ => ?_
+    rw [hpoint_inf w, abs_neg]
+  have hfin : (∑ᶠ v : FinitePlace K, |Real.log (v x⁻¹)|) =
+      ∑ᶠ v : FinitePlace K, |Real.log (v x)| := by
+    refine finsum_congr fun v => ?_
+    rw [hpoint_fin v, abs_neg]
+  have hmain : 2 * height x⁻¹ = 2 * height x := by
+    rw [h2a, h2b, hinf, hfin]
+  linarith
+
+/-- **乘积的次加性**：`h(x y) ≤ h(x) + h(y)`。 -/
+theorem height_mul_le {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) :
+    height (x * y) ≤ height x + height y := by
+  classical
+  have hxy : x * y ≠ 0 := mul_ne_zero hx hy
+  have hpoint_inf : ∀ w : InfinitePlace K,
+      Real.log (w (x * y)) = Real.log (w x) + Real.log (w y) := by
+    intro w
+    rw [map_mul, Real.log_mul (ne_of_gt (InfinitePlace.pos_iff.mpr hx))
+      (ne_of_gt (InfinitePlace.pos_iff.mpr hy))]
+  have hpoint_fin : ∀ v : FinitePlace K,
+      Real.log (v (x * y)) = Real.log (v x) + Real.log (v y) := by
+    intro v
+    rw [map_mul, Real.log_mul (ne_of_gt (FinitePlace.pos_iff.mpr hx))
+      (ne_of_gt (FinitePlace.pos_iff.mpr hy))]
+  have hinf : (∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w (x * y))) 0) ≤
+      ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w x)) 0 +
+        ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w y)) 0 := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun w _ => ?_
+    rw [hpoint_inf w]
+    calc (w.mult : ℝ) * max (Real.log (w x) + Real.log (w y)) 0
+        ≤ (w.mult : ℝ) * (max (Real.log (w x)) 0 + max (Real.log (w y)) 0) :=
+          mul_le_mul_of_nonneg_left (max_add_zero_le _ _) (by positivity)
+      _ = (w.mult : ℝ) * max (Real.log (w x)) 0 +
+            (w.mult : ℝ) * max (Real.log (w y)) 0 := by ring
+  let sx : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hx).toFinset
+  let sy : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hy).toFinset
+  let s : Finset (FinitePlace K) := sx ∪ sy
+  have hmemx : ∀ v : FinitePlace K, v ∈ sx ↔ v x ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport hx).mem_toFinset
+  have hmemy : ∀ v : FinitePlace K, v ∈ sy ↔ v y ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport hy).mem_toFinset
+  have hsupp_xy : Function.support
+      (fun v : FinitePlace K => max (Real.log (v (x * y))) 0) ⊆ s := by
+    intro v hv
+    change v ∈ sx ∪ sy
+    rw [Finset.mem_union]
+    by_contra hcon
+    simp only [not_or] at hcon
+    have hx1 : v x = 1 := by
+      by_contra h1
+      exact hcon.1 ((hmemx v).mpr h1)
+    have hy1 : v y = 1 := by
+      by_contra h1
+      exact hcon.2 ((hmemy v).mpr h1)
+    refine hv ?_
+    change max (Real.log (v (x * y))) 0 = 0
+    rw [hpoint_fin v, hx1, hy1, Real.log_one, add_zero, max_self]
+  have hsupp_x : Function.support
+      (fun v : FinitePlace K => max (Real.log (v x)) 0) ⊆ s := by
+    intro v hv
+    change v ∈ sx ∪ sy
+    rw [Finset.mem_union]
+    refine Or.inl ?_
+    rw [hmemx v]
+    intro h1
+    exact hv (by
+      change max (Real.log (v x)) 0 = 0
+      rw [h1, Real.log_one, max_self])
+  have hsupp_y : Function.support
+      (fun v : FinitePlace K => max (Real.log (v y)) 0) ⊆ s := by
+    intro v hv
+    change v ∈ sx ∪ sy
+    rw [Finset.mem_union]
+    refine Or.inr ?_
+    rw [hmemy v]
+    intro h1
+    exact hv (by
+      change max (Real.log (v y)) 0 = 0
+      rw [h1, Real.log_one, max_self])
+  have hfin : (∑ᶠ v : FinitePlace K, max (Real.log (v (x * y))) 0) ≤
+      ∑ᶠ v : FinitePlace K, max (Real.log (v x)) 0 +
+        ∑ᶠ v : FinitePlace K, max (Real.log (v y)) 0 := by
+    rw [finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => max (Real.log (v (x * y))) 0) hsupp_xy,
+      finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => max (Real.log (v x)) 0) hsupp_x,
+      finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => max (Real.log (v y)) 0) hsupp_y,
+      ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun v _ => ?_
+    rw [hpoint_fin v]
+    exact max_add_zero_le _ _
+  unfold height
+  linarith
 
 end Height
 
