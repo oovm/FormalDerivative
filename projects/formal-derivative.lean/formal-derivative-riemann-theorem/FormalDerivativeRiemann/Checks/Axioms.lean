@@ -336,3 +336,9 @@ open FormalDerivativeRiemann
 #print axioms BQ_recurrence
 #print axioms BQ_closed_form
 #print axioms BQ_three_five
+#print axioms psiQuartic_sq
+#print axioms conj_rho
+#print axioms rho_mul_conj
+#print axioms rho_add_conj
+#print axioms rho_root
+#print axioms BQ_eq_rho
