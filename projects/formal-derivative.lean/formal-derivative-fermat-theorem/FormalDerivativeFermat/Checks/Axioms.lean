@@ -263,5 +263,14 @@ open FormalDerivative
 #print axioms height_pow
 #print axioms height_inv
 #print axioms height_mul_le
+#print axioms log_pos_max_le
+#print axioms log_pos_add_le
+#print axioms log_pos_le_max
+#print axioms log_pos_le_add
+#print axioms height_add_le
+#print axioms height_div_le
+#print axioms height_nonneg
+#print axioms fermat_height_bound
+#print axioms realEmbedding_log_defect_pos
 #print axioms realWeightedLogSize_intCast
 #print axioms no_fermat_of_tame_weight

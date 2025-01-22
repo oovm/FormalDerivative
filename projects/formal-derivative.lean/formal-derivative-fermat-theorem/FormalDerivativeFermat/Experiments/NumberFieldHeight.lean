@@ -3,6 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Finset.Lattice.Basic
 import Mathlib.Tactic
 
+import FormalDerivativeFermat.Experiments.NumberFieldLogDefect
+
 /-!
 # 一般数域的高度界：有限位点权重被范数控制
 
@@ -552,6 +554,256 @@ theorem height_mul_le {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) :
     exact max_add_zero_le _ _
   unfold height
   linarith
+
+/-! ### 高度的加法不等式与费马高度界
+
+有限位点用非阿基米德三角不等式 `v(x+y) ≤ max (v x) (v y)`，不付常数；
+无穷位点用 `w(x+y) ≤ w x + w y`，每处付 `log 2`，合计 `[K:ℚ] · log 2`。
+由此得到费马三元组的高度记账：
+
+`n h(z) ≤ n h(x) + n h(y) + [K:ℚ] log 2`。 -/
+
+/-- `max (log (max a b)) 0 ≤ max (log a) 0 + max (log b) 0`（`a, b ≥ 0`）。 -/
+theorem log_pos_max_le {a b : ℝ} (ha : 0 ≤ a) (_hb : 0 ≤ b) :
+    max (Real.log (max a b)) 0 ≤ max (Real.log a) 0 + max (Real.log b) 0 := by
+  have h0 : 0 ≤ max a b := le_trans ha (le_max_left a b)
+  rcases le_total (max a b) 1 with h | h
+  · rw [max_eq_right (Real.log_nonpos h0 h)]
+    exact add_nonneg (le_max_right _ _) (le_max_right _ _)
+  · rcases eq_or_lt_of_le h with h1 | h1
+    · have hlog : Real.log (max a b) = 0 := by
+        rw [← h1, Real.log_one]
+      rw [hlog, max_self]
+      exact add_nonneg (le_max_right _ _) (le_max_right _ _)
+    · have hlog0 : 0 < Real.log (max a b) := Real.log_pos h1
+      rw [max_eq_left (le_of_lt hlog0)]
+      rcases le_total a b with hab | hab
+      · rw [max_eq_right hab]
+        calc Real.log b ≤ max (Real.log b) 0 := le_max_left _ _
+          _ ≤ max (Real.log a) 0 + max (Real.log b) 0 :=
+              le_add_of_nonneg_left (le_max_right _ _)
+      · rw [max_eq_left hab]
+        calc Real.log a ≤ max (Real.log a) 0 := le_max_left _ _
+          _ ≤ max (Real.log a) 0 + max (Real.log b) 0 :=
+              le_add_of_nonneg_right (le_max_right _ _)
+
+/-- `max (log (a + b)) 0 ≤ max (log a) 0 + max (log b) 0 + log 2`（`a, b ≥ 0`）。 -/
+theorem log_pos_add_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    max (Real.log (a + b)) 0 ≤ max (Real.log a) 0 + max (Real.log b) 0 + Real.log 2 := by
+  have h0 : 0 ≤ a + b := add_nonneg ha hb
+  have h2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  rcases le_total (a + b) 1 with h | h
+  · rw [max_eq_right (Real.log_nonpos h0 h)]
+    linarith [le_max_right (Real.log a) 0, le_max_right (Real.log b) 0]
+  · rcases eq_or_lt_of_le h with h1 | h1
+    · have hlog : Real.log (a + b) = 0 := by
+        rw [← h1, Real.log_one]
+      rw [hlog, max_self]
+      linarith [le_max_right (Real.log a) 0, le_max_right (Real.log b) 0]
+    · have hpos : 0 < a + b := lt_trans zero_lt_one h1
+      have hlog0 : 0 < Real.log (a + b) := Real.log_pos h1
+      rw [max_eq_left (le_of_lt hlog0)]
+      have hMle : a + b ≤ 2 * max a b := by
+        linarith [le_max_left a b, le_max_right a b]
+      have hMpos : 0 < max a b := by linarith
+      have hstep : Real.log (a + b) ≤ Real.log (2 * max a b) := Real.log_le_log hpos hMle
+      have hlog2M : Real.log (2 * max a b) = Real.log 2 + Real.log (max a b) := by
+        rw [Real.log_mul (by norm_num) (ne_of_gt hMpos)]
+      have hmax := log_pos_max_le ha hb
+      have hlogM : Real.log (max a b) ≤ max (Real.log a) 0 + max (Real.log b) 0 := by
+        rcases le_total (max a b) 1 with hM1 | hM1
+        · have hle0 : Real.log (max a b) ≤ 0 := Real.log_nonpos (le_of_lt hMpos) hM1
+          linarith [le_max_right (Real.log a) 0, le_max_right (Real.log b) 0]
+        · rcases eq_or_lt_of_le hM1 with hM1' | hM1'
+          · rw [← hM1', Real.log_one]
+            linarith [le_max_right (Real.log a) 0, le_max_right (Real.log b) 0]
+          · simpa [max_eq_left (le_of_lt (Real.log_pos hM1'))] using hmax
+      linarith
+
+/-- 若 `c ≤ max a b`，则 `log⁺ c ≤ log⁺ a + log⁺ b`（`a, b, c ≥ 0`）。 -/
+theorem log_pos_le_max {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (h : c ≤ max a b) :
+    max (Real.log c) 0 ≤ max (Real.log a) 0 + max (Real.log b) 0 := by
+  rcases eq_or_lt_of_le hc with hc0 | hcpos
+  · rw [← hc0, Real.log_zero, max_self]
+    exact add_nonneg (le_max_right _ _) (le_max_right _ _)
+  · refine le_trans ?_ (log_pos_max_le ha hb)
+    refine max_le ?_ ?_
+    · exact le_trans (Real.log_le_log hcpos h) (le_max_left _ _)
+    · exact le_max_right _ _
+
+/-- 若 `c ≤ a + b`，则 `log⁺ c ≤ log⁺ a + log⁺ b + log 2`（`a, b, c ≥ 0`）。 -/
+theorem log_pos_le_add {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (h : c ≤ a + b) :
+    max (Real.log c) 0 ≤ max (Real.log a) 0 + max (Real.log b) 0 + Real.log 2 := by
+  rcases eq_or_lt_of_le hc with hc0 | hcpos
+  · rw [← hc0, Real.log_zero, max_self]
+    have h2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+    linarith [le_max_right (Real.log a) 0, le_max_right (Real.log b) 0]
+  · refine le_trans ?_ (log_pos_add_le ha hb)
+    refine max_le ?_ ?_
+    · exact le_trans (Real.log_le_log hcpos h) (le_max_left _ _)
+    · exact le_max_right _ _
+
+/-- **高度的加法不等式**：`h(x + y) ≤ h(x) + h(y) + [K:ℚ] log 2`。 -/
+theorem height_add_le {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) :
+    height (x + y) ≤ height x + height y + (Module.finrank ℚ K : ℝ) * Real.log 2 := by
+  classical
+  have hinf : (∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w (x + y))) 0) ≤
+      ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w x)) 0 +
+        ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w y)) 0 +
+          (Module.finrank ℚ K : ℝ) * Real.log 2 := by
+    have hpoint : ∀ w : InfinitePlace K,
+        (w.mult : ℝ) * max (Real.log (w (x + y))) 0 ≤
+          (w.mult : ℝ) * max (Real.log (w x)) 0 +
+            (w.mult : ℝ) * max (Real.log (w y)) 0 + (w.mult : ℝ) * Real.log 2 := by
+      intro w
+      have hwx : (0 : ℝ) ≤ w x := w.1.nonneg x
+      have hwy : (0 : ℝ) ≤ w y := w.1.nonneg y
+      have hwxy : (0 : ℝ) ≤ w (x + y) := w.1.nonneg (x + y)
+      have h1 : max (Real.log (w (x + y))) 0 ≤
+          max (Real.log (w x)) 0 + max (Real.log (w y)) 0 + Real.log 2 :=
+        log_pos_le_add hwx hwy hwxy (w.1.add_le' x y)
+      calc (w.mult : ℝ) * max (Real.log (w (x + y))) 0
+          ≤ (w.mult : ℝ) * (max (Real.log (w x)) 0 + max (Real.log (w y)) 0 +
+              Real.log 2) := mul_le_mul_of_nonneg_left h1 (by positivity)
+        _ = (w.mult : ℝ) * max (Real.log (w x)) 0 +
+              (w.mult : ℝ) * max (Real.log (w y)) 0 + (w.mult : ℝ) * Real.log 2 := by
+            ring
+    calc (∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w (x + y))) 0)
+        ≤ ∑ w : InfinitePlace K, ((w.mult : ℝ) * max (Real.log (w x)) 0 +
+            (w.mult : ℝ) * max (Real.log (w y)) 0 + (w.mult : ℝ) * Real.log 2) :=
+          Finset.sum_le_sum fun w _ => hpoint w
+      _ = ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w x)) 0 +
+            ∑ w : InfinitePlace K, (w.mult : ℝ) * max (Real.log (w y)) 0 +
+              (Module.finrank ℚ K : ℝ) * Real.log 2 := by
+          have hmult : ∑ w : InfinitePlace K, (w.mult : ℝ) = (Module.finrank ℚ K : ℝ) := by
+            rw [← Nat.cast_sum, InfinitePlace.sum_mult_eq]
+          rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.sum_mul, hmult]
+  let sx : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hx).toFinset
+  let sy : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hy).toFinset
+  let s : Finset (FinitePlace K) := sx ∪ sy
+  have hmemx : ∀ v : FinitePlace K, v ∈ sx ↔ v x ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport hx).mem_toFinset
+  have hmemy : ∀ v : FinitePlace K, v ∈ sy ↔ v y ≠ 1 := fun v =>
+    (FinitePlace.hasFiniteMulSupport hy).mem_toFinset
+  have hsupp_xy : Function.support
+      (fun v : FinitePlace K => max (Real.log (v (x + y))) 0) ⊆ s := by
+    intro v hv
+    change v ∈ sx ∪ sy
+    rw [Finset.mem_union]
+    by_contra hcon
+    simp only [not_or] at hcon
+    have hx1 : v x = 1 := by
+      by_contra h1
+      exact hcon.1 ((hmemx v).mpr h1)
+    have hy1 : v y = 1 := by
+      by_contra h1
+      exact hcon.2 ((hmemy v).mpr h1)
+    have hle : v (x + y) ≤ 1 := by
+      calc v (x + y) ≤ max (v x) (v y) := FinitePlace.add_le v x y
+        _ = max 1 1 := by rw [hx1, hy1]
+        _ = 1 := max_self 1
+    have hlog : Real.log (v (x + y)) ≤ 0 := Real.log_nonpos (v.1.nonneg (x + y)) hle
+    refine hv ?_
+    change max (Real.log (v (x + y))) 0 = 0
+    rw [max_eq_right hlog]
+  have hsupp_x : Function.support
+      (fun v : FinitePlace K => max (Real.log (v x)) 0) ⊆ s := by
+    intro v hv
+    change v ∈ sx ∪ sy
+    rw [Finset.mem_union]
+    refine Or.inl ?_
+    rw [hmemx v]
+    intro h1
+    refine hv ?_
+    change max (Real.log (v x)) 0 = 0
+    rw [h1, Real.log_one, max_self]
+  have hsupp_y : Function.support
+      (fun v : FinitePlace K => max (Real.log (v y)) 0) ⊆ s := by
+    intro v hv
+    change v ∈ sx ∪ sy
+    rw [Finset.mem_union]
+    refine Or.inr ?_
+    rw [hmemy v]
+    intro h1
+    refine hv ?_
+    change max (Real.log (v y)) 0 = 0
+    rw [h1, Real.log_one, max_self]
+  have hfin : (∑ᶠ v : FinitePlace K, max (Real.log (v (x + y))) 0) ≤
+      ∑ᶠ v : FinitePlace K, max (Real.log (v x)) 0 +
+        ∑ᶠ v : FinitePlace K, max (Real.log (v y)) 0 := by
+    rw [finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => max (Real.log (v (x + y))) 0) hsupp_xy,
+      finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => max (Real.log (v x)) 0) hsupp_x,
+      finsum_eq_sum_of_support_subset
+        (fun v : FinitePlace K => max (Real.log (v y)) 0) hsupp_y,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum fun v _ =>
+      log_pos_le_max (v.1.nonneg x) (v.1.nonneg y) (v.1.nonneg (x + y))
+        (FinitePlace.add_le v x y)
+  unfold height
+  linarith
+
+/-- **高度的次加性（商）**：`h(x / y) ≤ h(x) + h(y)`。 -/
+theorem height_div_le {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) :
+    height (x / y) ≤ height x + height y := by
+  have hy' : y⁻¹ ≠ 0 := inv_ne_zero hy
+  rw [div_eq_mul_inv]
+  calc height (x * y⁻¹) ≤ height x + height y⁻¹ := height_mul_le hx hy'
+    _ = height x + height y := by rw [height_inv hy]
+
+/-- 高度非负。 -/
+theorem height_nonneg (x : K) : 0 ≤ height x := by
+  classical
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp [height]
+  · have h := two_mul_height_eq hx
+    have hinf : 0 ≤ ∑ w : InfinitePlace K, (w.mult : ℝ) * |Real.log (w x)| :=
+      Finset.sum_nonneg fun w _ => mul_nonneg (by positivity) (abs_nonneg _)
+    have hfin : 0 ≤ ∑ᶠ v : FinitePlace K, |Real.log (v x)| := by
+      let s : Finset (FinitePlace K) := (FinitePlace.hasFiniteMulSupport hx).toFinset
+      have hmem : ∀ v : FinitePlace K, v ∈ s ↔ v x ≠ 1 := fun v =>
+        (FinitePlace.hasFiniteMulSupport hx).mem_toFinset
+      have hsupp : Function.support (fun v : FinitePlace K => |Real.log (v x)|) ⊆ s := by
+        intro v hv
+        rw [Finset.mem_coe, hmem]
+        intro h1
+        refine hv ?_
+        change |Real.log (v x)| = 0
+        rw [h1, Real.log_one, abs_zero]
+      rw [finsum_eq_sum_of_support_subset (fun v : FinitePlace K => |Real.log (v x)|) hsupp]
+      exact Finset.sum_nonneg fun v _ => abs_nonneg _
+    linarith
+
+/-- **费马三元组的高度记账**：`x^n + y^n = z^n` 时
+
+`n h(z) ≤ n h(x) + n h(y) + [K:ℚ] log 2`。 -/
+theorem fermat_height_bound {x y z : K} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)
+    {n : ℕ} (hF : x ^ n + y ^ n = z ^ n) :
+    (n : ℝ) * height z ≤ (n : ℝ) * height x + (n : ℝ) * height y +
+      (Module.finrank ℚ K : ℝ) * Real.log 2 := by
+  have h1 : height (z ^ n) = (n : ℝ) * height z := height_pow hz n
+  have h2 : height (x ^ n + y ^ n) ≤
+      height (x ^ n) + height (y ^ n) + (Module.finrank ℚ K : ℝ) * Real.log 2 :=
+    height_add_le (pow_ne_zero n hx) (pow_ne_zero n hy)
+  have h3 : height (x ^ n) = (n : ℝ) * height x := height_pow hx n
+  have h4 : height (y ^ n) = (n : ℝ) * height y := height_pow hy n
+  calc (n : ℝ) * height z = height (z ^ n) := h1.symm
+    _ = height (x ^ n + y ^ n) := by rw [hF]
+    _ ≤ height (x ^ n) + height (y ^ n) + (Module.finrank ℚ K : ℝ) * Real.log 2 := h2
+    _ = (n : ℝ) * height x + (n : ℝ) * height y +
+          (Module.finrank ℚ K : ℝ) * Real.log 2 := by rw [h3, h4]
+
+/-- 实嵌入处的熵缺陷仍严格为正：费马关系逐个实嵌入下降为实数关系。 -/
+theorem realEmbedding_log_defect_pos {σ : K →+* ℝ} {x y z : K} {n : ℕ}
+    (hx : 0 < σ x) (hy : 0 < σ y) (hz : 0 < σ z) (hn : 0 < n)
+    (hF : x ^ n + y ^ n = z ^ n) :
+    0 < σ z ^ n * Real.log (σ z) - σ x ^ n * Real.log (σ x) - σ y ^ n * Real.log (σ y) := by
+  have hF' : σ x ^ n + σ y ^ n = σ z ^ n := by
+    rw [← map_pow, ← map_pow, ← map_pow, ← map_add, hF]
+  exact fermat_log_defect_pos hx hy hz hn hF'
 
 end Height
 
