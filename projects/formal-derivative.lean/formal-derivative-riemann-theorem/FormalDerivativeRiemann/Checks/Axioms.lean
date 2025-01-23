@@ -342,3 +342,11 @@ open FormalDerivativeRiemann
 #print axioms rho_add_conj
 #print axioms rho_root
 #print axioms BQ_eq_rho
+
+#print axioms card_irrMonicFinsetQ_mul_le
+#print axioms BQ_eq_self_add
+#print axioms norm_BQ_le
+#print axioms norm_rest_le
+#print axioms DeltaQ_bound_general
+#print axioms DeltaQ_bound
+#print axioms DeltaQ_bound_three
