@@ -2,6 +2,8 @@ import FormalDerivativeSchanuel.AxModelRow
 import FormalDerivativeSchanuel.AxDiffStructure
 import FormalDerivativeSchanuel.AxResidueOrder
 import FormalDerivativeSchanuel.AxTraceNorm
+import FormalDerivativeSchanuel.AxN2Forms
+import FormalDerivativeSchanuel.DerivationExtension
 import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Kaehler.Basic
@@ -24,15 +26,18 @@ import Mathlib.RingTheory.Kaehler.Basic
 2. 有限维扩张给出 `Differential E`（`diffPair` 同时取出相容性），并在
    `AlgebraicClosure E` 中取正规闭包 `N`，得到 `IsGalois F N` 与全套
    `DifferentialAlgebra` 实例；
-3. 常系数关系是 `Ω(E⁄C)` 中的关系，用模型导子求值得到 `E` 中的关系；
+3. 常系数关系是 `Ω(K⁄C)` 中的关系，先由 [coord_relation_of_K_relation](./AxRowRelation.lean)
+   降到 `Ω(E⁄C)`（对每条关系取坐标域上使求值非零的导子，用
+   [DerivationExtension.exists_derivation_extension](./DerivationExtension.lean)
+   延拓到 `K`，在 `Ω(K⁄C)` 中求值后沿 `E → K` 的单射下降），再用模型导子求值；
 4. 迹与范数把它压到 `F`：`Tr(∂z) = ∂Tr(z)`、`Tr(∂z/z) = ∂Nz/Nz`；
 5. 经 `e` 回到 `k(T)`，用 Euler 局部引理取零点阶，得到 `∑ cᵢ rᵢ = 0`。
 
-**位置说明**：关系被陈述在拉回后的坐标域 `Ω(E⁄C)` 上。原题给出的是 `Ω(K⁄C)` 中的
-关系；在特征零下 `K ⁄ E` 可分，故 `K ⊗_E Ω(E⁄C) → Ω(K⁄C)` 单射（等价地，`E → E` 的
-每个 `C`-导子沿 `K ⁄ E` 延拓），这一步是 mathlib 尚未收录的标准事实，本文件不把它
-当作已证内容。第 3 步之后的所有内容（模型导子、正规闭包、迹/范数、Euler 局部引理）
-都已在该拉回形式上闭合。
+**位置说明**：原题的关系给在 `Ω(K⁄C)` 上。特征零下 `K ⁄ E` 可分，故 `E` 上的每个
+`C`-导子都可沿 `K ⁄ E` 延拓（[DerivationExtension](./DerivationExtension.lean) 的 Zorn 证明：
+代数单步用 `Differential.differentialFiniteDimensional`，超越单步用
+`RatFuncDiff.ratFuncDerivation`）。于是 `Ω(E⁄C) → Ω(K⁄C)` 的关系可以拉回，
+验收出口的假设直接是原题中的 `Ω(K⁄C)` 形式。
 -/
 
 set_option maxHeartbeats 1600000
@@ -150,6 +155,93 @@ theorem lift_coordPairingForm (δ : Derivation ↥(constantSubfield D hD)
     Derivation.liftKaehlerDifferential_comp_D]
   rfl
 
+/-! ## 求值非退化与 `Ω(K⁄C) → Ω(E⁄C)` 的关系下降 -/
+
+/-- 求值非退化：若一个 Kähler 形式对所有导子求值为零，则它为零。 -/
+theorem kaehler_eq_zero_of_forall_lift_eq_zero {F W : Type*} [Field F] [Field W] [Algebra F W]
+    {θ : KaehlerDifferential F W}
+    (h : ∀ δ : Derivation F W W, Derivation.liftKaehlerDifferential δ θ = 0) : θ = 0 := by
+  by_contra hθ
+  obtain ⟨φ, hφ⟩ := Module.Projective.exists_dual_ne_zero W hθ
+  let e := KaehlerDifferential.linearMapEquivDerivation (R := F) (S := W) (M := W)
+  let δ : Derivation F W W := e φ
+  have hφ' : Derivation.liftKaehlerDifferential δ θ = φ θ := by
+    change e.symm δ θ = φ θ
+    rw [LinearEquiv.symm_apply_apply]
+  exact hφ (by rw [← hφ']; exact h δ)
+
+/-- **Kähler 微分不变性**：坐标域上的常系数关系由 `Ω(K⁄C)` 中的关系推出。
+
+若 `∑ cᵢ ωᵢ = 0` 在 `Ω(K⁄C)` 中成立，则它在坐标域 `Ω(E⁄C)` 中也成立。
+证明：取坐标域上使求值非零的导子 `δ`（若不存在则形式为零，与假设矛盾），
+用 [DerivationExtension.exists_derivation_extension](./DerivationExtension.lean) 把 `δ`
+延拓到 `K`，在 `Ω(K⁄C)` 的关系上求值，再沿 `E → K` 的单射下降。 -/
+theorem coord_relation_of_K_relation (c : ι → ↥(constantSubfield D hD))
+    (hrel : ∑ i, (c i : K) • pairingForm D hD (x i) (y i) = 0) :
+    ∑ i, (c i : ↥(AxModel.coordField D hD x y)) • coordPairingForm D hD x y i = 0 := by
+  classical
+  let Ck := ↥(constantSubfield D hD)
+  let kE := ↥(AxModel.coordField D hD x y)
+  let xx : ι → kE := fun i => ⟨x i, AxModel.mem_coordField_x D hD x y i⟩
+  let yy : ι → kE := fun i => ⟨(y i : K), AxModel.mem_coordField_y D hD x y i⟩
+  by_contra hne
+  have hex : ∃ δ : Derivation Ck kE kE,
+      Derivation.liftKaehlerDifferential δ
+        (∑ i, (c i : kE) • coordPairingForm D hD x y i) ≠ 0 := by
+    by_contra h
+    push Not at h
+    exact hne (kaehler_eq_zero_of_forall_lift_eq_zero fun δ => h δ)
+  obtain ⟨δ, hδ⟩ := hex
+  obtain ⟨dK, hdK⟩ := DerivationExtension.exists_derivation_extension
+    (F := Ck) (E := kE) (K := K) δ
+  -- 在 `K` 中对关系求值
+  have h0 : ∑ i, (c i : K) • (dK (y i) / (y i) - dK (x i)) = 0 := by
+    have h := congrArg (Derivation.liftKaehlerDifferential dK) hrel
+    rw [map_zero] at h
+    have h' : ∑ i, (c i : K) •
+        Derivation.liftKaehlerDifferential dK (pairingForm D hD (x i) (y i)) = 0 := by
+      rw [← h, map_sum]
+      exact Finset.sum_congr rfl fun i _ =>
+        (map_smul (Derivation.liftKaehlerDifferential dK) (c i : K)
+          (pairingForm D hD (x i) (y i))).symm
+    calc ∑ i, (c i : K) • (dK (y i) / (y i) - dK (x i))
+        = ∑ i, (c i : K) •
+            Derivation.liftKaehlerDifferential dK (pairingForm D hD (x i) (y i)) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [show dK (y i) / (y i) - dK (x i) =
+            Derivation.liftKaehlerDifferential dK (pairingForm D hD (x i) (y i)) from
+            (AxN2Forms.evalAt_pairingForm D hD dK (x i) (y i)).symm]
+      _ = 0 := h'
+  have hdKy : ∀ i, dK (y i) = algebraMap kE K (δ (yy i)) := by
+    intro i
+    have h := hdK (yy i)
+    rwa [show algebraMap kE K (yy i) = (y i : K) from rfl] at h
+  have hdKx : ∀ i, dK (x i) = algebraMap kE K (δ (xx i)) := by
+    intro i
+    have h := hdK (xx i)
+    rwa [show algebraMap kE K (xx i) = x i from rfl] at h
+  -- 把和式写成 `kE` 中元素在 `K` 中的像
+  have hpush : (algebraMap kE K)
+      (∑ i, (c i : kE) • ((yy i)⁻¹ * δ (yy i) - δ (xx i))) = 0 := by
+    rw [map_sum, ← h0]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Algebra.smul_def, Algebra.algebraMap_self, RingHom.id_apply, map_mul, map_sub,
+      map_mul, map_inv₀, hdKy i, hdKx i,
+      show algebraMap kE K (yy i) = (y i : K) from rfl,
+      show (algebraMap kE K) (c i : kE) = (c i : K) from rfl]
+    rw [div_eq_mul_inv, smul_eq_mul]
+    ring
+  have hzero : ∑ i, (c i : kE) • ((yy i)⁻¹ * δ (yy i) - δ (xx i)) = 0 :=
+    (algebraMap kE K).injective (by rw [hpush, map_zero])
+  refine hδ ?_
+  have hsum : Derivation.liftKaehlerDifferential δ
+      (∑ i, (c i : kE) • coordPairingForm D hD x y i) =
+      ∑ i, (c i : kE) • ((yy i)⁻¹ * δ (yy i) - δ (xx i)) := by
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_smul, lift_coordPairingForm]
+  rw [hsum, hzero]
+
 /-! ## 模型导子、正规闭包与迹/范数 -/
 
 /-- 规范选取的微分结构与相容性一起取出，避免 `letI` 与 `def` 的透明度失配。 -/
@@ -195,8 +287,7 @@ variable (hB : IsTranscendenceBasis (constantSubfield D hD)
 variable (hw : w ∈ B)
 
 /-- **同一行消去常系数关系**：模型给出的整数行与每条坐标域上的常系数微分关系正交。 -/
-theorem modelRow_annihilates_constant_relations
-    (c : ι → ↥(constantSubfield D hD))
+theorem modelRow_annihilates_constant_relations    (c : ι → ↥(constantSubfield D hD))
     (hrel : ∑ i, (c i : ↥(AxModel.coordField D hD x y)) •
       coordPairingForm D hD x y i = 0) :
     ∑ i, c i * (AxModelRow.modelRow D hD x y hB hw i :
@@ -372,7 +463,9 @@ theorem modelRow_annihilates_constant_relations
 （坐标域 `E = C(xᵢ, yᵢ)` 与乘法独立性）构造同一个模型、同一个整数行 `r`，使
 
 * `∑ aᵢ rᵢ = [E : k(w)] ≠ 0`（检测）；
-* `r` 消去每一条坐标域上的常系数微分关系 `∑ cᵢ ωᵢ = 0`（`cᵢ ∈ C`）。 -/
+* `r` 消去每一条原题中的常系数微分关系 `∑ cᵢ ωᵢ = 0`（`cᵢ ∈ C`）；这里
+  `ωᵢ = dlog yᵢ − dxᵢ ∈ Ω(K⁄C)` 是**原字段**上的形式，而不是拉回到坐标域的版本：
+  由 [coord_relation_of_K_relation](./AxRowRelation.lean) 把关系降到 `Ω(E⁄C)`。 -/
 theorem exists_row_detecting_and_annihilating
     (a : ι → ℤ) (ha : a ≠ 0)
     (hind : ∀ b : ι → ℤ, (∏ i, (y i : K) ^ b i) ∈ constantSubfield D hD → b = 0) :
@@ -388,12 +481,12 @@ theorem exists_row_detecting_and_annihilating
         ↥(AxModel.topField D hD x y B (AxModel.prodW D hD x y a))
         ↥(AxModel.coordField D hD x y) : ℤ) ≠ 0 ∧
       (∀ c : ι → ↥(constantSubfield D hD),
-        (∑ i, (c i : ↥(AxModel.coordField D hD x y)) •
-          coordPairingForm D hD x y i = 0) →
+        (∑ i, (c i : K) • pairingForm D hD (x i) (y i) = 0) →
         ∑ i, c i * (r i : ↥(constantSubfield D hD)) = 0) := by
   obtain ⟨B, hB, hw, hdet⟩ := AxModelRow.exists_modelRow_detects D hD x y a ha hind
   exact ⟨B, hB, hw, fun i => AxModelRow.modelRow D hD x y hB hw i, hdet.1, hdet.2,
-    fun c hrel => modelRow_annihilates_constant_relations D hD x y hB hw c hrel⟩
+    fun c hrel => modelRow_annihilates_constant_relations D hD x y hB hw c
+      (coord_relation_of_K_relation D hD x y c hrel)⟩
 
 end ModelRow
 

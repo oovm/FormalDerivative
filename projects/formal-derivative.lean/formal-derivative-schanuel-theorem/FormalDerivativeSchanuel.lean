@@ -18,3 +18,5 @@ import FormalDerivativeSchanuel.AxN2Forms
 import FormalDerivativeSchanuel.AxN2Rank
 import FormalDerivativeSchanuel.AxN2Norm
 import FormalDerivativeSchanuel.AxN2CharP
+import FormalDerivativeSchanuel.RatFuncDifferential
+import FormalDerivativeSchanuel.DerivationExtension
