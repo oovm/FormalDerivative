@@ -350,3 +350,13 @@ open FormalDerivativeRiemann
 #print axioms DeltaQ_bound_general
 #print axioms DeltaQ_bound
 #print axioms DeltaQ_bound_three
+#print axioms card_monicFinsetQ
+#print axioms card_irrMonicFinsetQ_one
+#print axioms isCoprime_of_mem_irrMonicFinsetQ
+#print axioms three_add_mul_card_le
+#print axioms geom_three_Icc_eq
+#print axioms geom_three_Icc_le
+#print axioms three_numeric_even
+#print axioms three_numeric_odd
+#print axioms norm_rest_le_three
+#print axioms DeltaQ_bound_three_weak
