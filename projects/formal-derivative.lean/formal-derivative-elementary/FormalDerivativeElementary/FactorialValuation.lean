@@ -1,21 +1,56 @@
-import Mathlib.Data.Nat.Choose.Factorization
-
-import FormalDerivative
+import FormalDerivativeElementary.EulerMultiplicity
 
 /-!
 # 阶乘重数
 
-Legendre 公式给出阶乘的素数赋值，进而给出十进制尾零数：
-尾零数等于 `min (v₂, v₅)`。本文件给出 Legendre 公式的桥接、`100!` 的两个赋值，
-以及 `10^24 ∣ 100!` 而 `10^25 ∤ 100!` 的形式化结论。
+在正整数乘法上展开任意对数权重对阶乘的读数。取 Euler 导子的单素数坐标，
+按所含素数幂重排有限和，得到 Legendre 公式和 `100!` 的尾零数。
 -/
 
 namespace FormalDerivativeElementary
 
+open FormalDerivative
+
+/-- 加法只在权重值域使用：任意乘法对数在阶乘上的值是逐因子的权重和。 -/
+theorem log_factorial {A : Type*} [AddCommMonoid A] (ℓ : LogMap NatPos A) (n : ℕ) :
+    Multiplicative.toAdd (ℓ ⟨n.factorial, n.factorial_ne_zero⟩) =
+      ∑ j ∈ Finset.range n, Multiplicative.toAdd (ℓ ⟨j + 1, Nat.succ_ne_zero j⟩) := by
+  induction n with
+  | zero => change Multiplicative.toAdd (ℓ 1) = _; simp
+  | succ n ih =>
+    have h : (⟨(n+1).factorial, (n+1).factorial_ne_zero⟩ : NatPos) =
+        ⟨n+1, Nat.succ_ne_zero n⟩ * ⟨n.factorial, n.factorial_ne_zero⟩ :=
+      Subtype.ext (Nat.factorial_succ n)
+    rw [h, LogMap.map_mul_add, ih, Finset.sum_range_succ, add_comm]
+
+/-- 先读出阶乘基向量的导数系数，再按素数幂计数。计数输入只是单个因子的赋值
+与 `1,…,n` 中一个整数的倍数个数。 -/
+theorem eulerMultiplicity_factorial (p n b : ℕ) (hp : p.Prime) (hb : Nat.log p n < b) :
+    eulerMultiplicity p ⟨n.factorial, n.factorial_ne_zero⟩ =
+      ∑ i ∈ Finset.Ico 1 b, n / p ^ i := by
+  rw [eulerMultiplicity_eq_log, log_factorial]
+  calc
+    _ = ∑ j ∈ Finset.range n, ∑ i ∈ Finset.Ico 1 b,
+          (if p ^ i ∣ j+1 then 1 else 0 : ℕ) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      change (j+1).factorization p = _
+      rw [Finset.sum_boole]
+      exact Nat.factorization_eq_card_pow_dvd_of_lt hp (Nat.succ_pos j)
+        (lt_of_le_of_lt (Nat.succ_le_of_lt (Finset.mem_range.mp hj))
+          (Nat.lt_pow_of_log_lt hp.one_lt hb))
+    _ = _ := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro i _
+      simp only [Finset.sum_boole, Nat.card_multiples, Nat.cast_id]
+
 /-- Legendre 公式：`v_p(n!) = Σ_{i=1}^{b-1} n / p^i`，只要 `log_p n < b`。 -/
 theorem legendre (p n b : ℕ) (hp : p.Prime) (hb : Nat.log p n < b) :
-    (Nat.factorial n).factorization p = ∑ i ∈ Finset.Ico 1 b, n / p ^ i :=
-  Nat.factorization_factorial hp hb
+    (Nat.factorial n).factorization p = ∑ i ∈ Finset.Ico 1 b, n / p ^ i := by
+  change Multiplicative.toAdd (valuationLog p ⟨n.factorial, n.factorial_ne_zero⟩) = _
+  rw [← eulerMultiplicity_eq_log]
+  exact eulerMultiplicity_factorial p n b hp hb
 
 /-- `100!` 中 `5` 的赋值是 `24`。 -/
 theorem v5_factorial_100 : (Nat.factorial 100).factorization 5 = 24 := by
