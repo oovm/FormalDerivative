@@ -5,7 +5,10 @@ Thumbs.db
 # 编辑器
 .vscode/
 .idea/
+*.iml
 *.swp
+*.log
+*.txt
 
 # Lean
 .lake/
