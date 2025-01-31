@@ -1,5 +1,6 @@
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Polynomial.Degree.Domain
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Data.ZMod.Basic
 
@@ -135,9 +136,55 @@ theorem cube_fiber_injective (B C : (ZMod 3)[X]) :
 
 end CubeDecomposition
 
+section DegreeBookkeeping
+
+variable {R : Type*} [CommRing R] [CharP R 3] [Nontrivial R] [NoZeroDivisors R]
+
+/-- `X * B³` 的次数是 `3 deg B + 1`。 -/
+theorem natDegree_X_mul_cube (B : R[X]) (hB : B ≠ 0) :
+    natDegree (X * B ^ 3) = 3 * natDegree B + 1 := by
+  rw [natDegree_mul X_ne_zero (pow_ne_zero 3 hB), natDegree_X, natDegree_pow]
+  omega
+
+/-- `X² * K³` 的次数是 `3 deg K + 2`。 -/
+theorem natDegree_X_sq_mul_cube (K : R[X]) (hK : K ≠ 0) :
+    natDegree (X ^ 2 * K ^ 3) = 3 * natDegree K + 2 := by
+  rw [natDegree_mul (pow_ne_zero 2 X_ne_zero) (pow_ne_zero 3 hK), natDegree_X_pow,
+    natDegree_pow]
+  omega
+
+/-- `A` 支配另两项时，立方纤维的次数恰为 `3 deg A`：自由参数就是 `A`。 -/
+theorem natDegree_cube_fiber {A B K : R[X]}
+    (hAB : natDegree (X * B ^ 3) < natDegree (A ^ 3))
+    (hAK : natDegree (X ^ 2 * K ^ 3) < natDegree (A ^ 3)) :
+    natDegree (A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3) = 3 * natDegree A := by
+  have h1 : natDegree (A ^ 3 + X * B ^ 3) = natDegree (A ^ 3) :=
+    natDegree_add_eq_left_of_natDegree_lt hAB
+  rw [← h1] at hAK
+  rw [natDegree_add_eq_left_of_natDegree_lt hAK, h1, natDegree_pow]
+
+/-- 因此目标次数为 `m` 时，纤维上的 `A` 满足 `m = 3 deg A`。 -/
+theorem natDegree_cube_fiber_eq {A B K : R[X]} {m : ℕ}
+    (hAB : natDegree (X * B ^ 3) < natDegree (A ^ 3))
+    (hAK : natDegree (X ^ 2 * K ^ 3) < natDegree (A ^ 3))
+    (hm : natDegree (A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3) = m) :
+    m = 3 * natDegree A := by
+  rw [← hm, natDegree_cube_fiber hAB hAK]
+
+/-- `ZMod 3` 上模 `T` 的局部因子：`F(0) = 0` 时有两个允许类，否则一个。 -/
+theorem zmod3_avoid_card (a : ZMod 3) :
+    (Finset.univ.filter (fun c : ZMod 3 => c ≠ 0 ∧ c ≠ a)).card =
+      if a = 0 then 2 else 1 := by
+  revert a
+  decide
+
+end DegreeBookkeeping
+
 -- 公理审计
 #print axioms cube_decomposition_and_derivative
 #print axioms cube_fiber_injective
 #print axioms derivative_cube_target
+#print axioms natDegree_cube_fiber_eq
+#print axioms zmod3_avoid_card
 
 end FormalDerivativeParity
