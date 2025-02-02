@@ -235,3 +235,8 @@ open FormalDerivativeParity
 #print axioms siftedSum_eq_card_coprime
 #print axioms diffCount_le_card_coprime
 #print axioms diffCount_le_of_sieve
+
+#print axioms locallyAdmissible_of_third_element
+#print axioms f2_locallyAdmissible_iff
+#print axioms f2_goldbach_two_local_zeros
+#print axioms f2Obstruction_spec

@@ -12,8 +12,10 @@ import Mathlib.Algebra.Polynomial.Degree.Operations
 * `PolyGoldbachBinary K n`：每个 `n` 次首一多项式可写成两个首一不可约多项式之和。
 * `PolyGoldbachTernary K n`：每个 `n` 次首一多项式可写成三个首一不可约多项式之和。
 
-经典结果（本包未形式化）：Hayes 证明三分对任意 `q` 成立；Effinger–Hayes 证明
-二分在 `q` 充分大时成立，小 `q` 需要附加条件。这里我们只形式化命题本身、
+经典结果（本包未形式化）：Effinger–Hayes 的三元结果有局部条件与低次例外；
+Bender 的二元定理对奇特征、固定次数与充分大的域成立，指定两端次数为
+`n-1,n`。此处的无次数窗口定义另有用途；小域固定次数窗口见
+`PolynomialGoldbachLocal`。这里我们只形式化命题本身、
 它与 `Ω` 分级 `(1,1)` 的接口，以及一个可手验的 `𝔽₅` 正例。
 -/
 
