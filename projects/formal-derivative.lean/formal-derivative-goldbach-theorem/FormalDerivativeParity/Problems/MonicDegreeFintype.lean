@@ -1,0 +1,210 @@
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.Degree.Domain
+import Mathlib.Algebra.Polynomial.Degree.Operations
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Extension
+
+/-!
+# 固定次数的首一多项式：有限的类型与计数
+
+* `monicOfVec : (Fin n → R) → {p // p.Monic ∧ p.natDegree = n}`，前 `n` 个系数补首项；
+* `monicDegreeEquiv` 把它做成等价，于是子类型有限，基数为 `q ^ n`；
+* 下一步 `card_irreducible_mul_le`：`e * I(e) ≤ q ^ e`，误差界 `E` 的计数输入。
+-/
+
+namespace FormalDerivativeParity
+
+open Polynomial
+
+section MonicVec
+
+variable (R : Type*) [Semiring R] [Nontrivial R]
+
+/-- 前 `n` 个系数补上首项，得到 `n` 次首一多项式。 -/
+noncomputable def monicOfVec (n : ℕ) (v : Fin n → R) : R[X] :=
+  X ^ n + ((Polynomial.degreeLTEquiv R n).symm v : R[X])
+
+/-- `monicOfVec` 的系数恢复：`i < n` 时第 `i` 个系数就是 `v i`。 -/
+theorem coeff_monicOfVec {n : ℕ} (v : Fin n → R) (i : Fin n) :
+    (monicOfVec R n v).coeff (i : ℕ) = v i := by
+  have hS : ((Polynomial.degreeLTEquiv R n).symm v : R[X]).coeff (i : ℕ) = v i :=
+    congrFun ((Polynomial.degreeLTEquiv R n).apply_symm_apply v) i
+  rw [monicOfVec, coeff_add, coeff_X_pow, if_neg (by omega), zero_add]
+  exact hS
+
+/-- `monicOfVec` 的像确实在目标子类型里。 -/
+theorem monicOfVec_mem (n : ℕ) (v : Fin n → R) :
+    (monicOfVec R n v).Monic ∧ (monicOfVec R n v).natDegree = n := by
+  rcases n with _ | m
+  · have hS : ((Polynomial.degreeLTEquiv R 0).symm v : R[X]) = 0 := by
+      have h := mem_degreeLT.mp ((Polynomial.degreeLTEquiv R 0).symm v).2
+      simpa using h
+    rw [monicOfVec, hS, add_zero, pow_zero]
+    exact ⟨monic_one, natDegree_one⟩
+  · have hdegS : ((Polynomial.degreeLTEquiv R (m + 1)).symm v : R[X]).degree <
+        (((m + 1 : ℕ)) : WithBot ℕ) :=
+      mem_degreeLT.mp ((Polynomial.degreeLTEquiv R (m + 1)).symm v).2
+    have hnatS : ((Polynomial.degreeLTEquiv R (m + 1)).symm v : R[X]).natDegree < m + 1 := by
+      rcases eq_or_ne ((Polynomial.degreeLTEquiv R (m + 1)).symm v : R[X]) 0 with h | h
+      · simp [h]
+      · rwa [natDegree_lt_iff_degree_lt h]
+    have hmonic : (monicOfVec R (m + 1) v).Monic := by
+      rw [monicOfVec]
+      refine (monic_X_pow (m + 1)).add_of_left ?_
+      rw [degree_X_pow]
+      exact hdegS
+    have hnat : (monicOfVec R (m + 1) v).natDegree = m + 1 := by
+      rw [monicOfVec, natDegree_add_eq_left_of_natDegree_lt (by rwa [natDegree_X_pow]),
+        natDegree_X_pow]
+    exact ⟨hmonic, hnat⟩
+
+end MonicVec
+
+section MonicEquiv
+
+variable (R : Type*) [CommRing R] [Nontrivial R]
+
+/-- 前 `n` 个系数与 `n` 次首一多项式之间的等价。 -/
+noncomputable def monicDegreeEquiv (n : ℕ) :
+    {p : R[X] // p.Monic ∧ p.natDegree = n} ≃ (Fin n → R) where
+  toFun p i := p.1.coeff (i : ℕ)
+  invFun v := ⟨monicOfVec R n v, monicOfVec_mem R n v⟩
+  left_inv p := by
+    obtain ⟨q, hm, hd⟩ := p
+    apply Subtype.ext
+    simp only []
+    change monicOfVec R n (fun i : Fin n => q.coeff (i : ℕ)) = q
+    have hdeg : (q - (X : R[X]) ^ n).degree < ((n : ℕ) : WithBot ℕ) := by
+      rw [degree_lt_iff_coeff_zero]
+      intro m hm'
+      rcases lt_or_eq_of_le hm' with hlt | rfl
+      · rw [coeff_sub, coeff_X_pow, if_neg (by omega), sub_zero]
+        exact coeff_eq_zero_of_natDegree_lt (by omega)
+      · rw [coeff_sub, coeff_X_pow, if_pos rfl, ← hd, hm.coeff_natDegree]
+        norm_num
+    have hvec : (fun i : Fin n => q.coeff (i : ℕ)) =
+        (fun i : Fin n => (q - (X : R[X]) ^ n).coeff (i : ℕ)) := by
+      funext i
+      rw [coeff_sub, coeff_X_pow, if_neg (by omega), sub_zero]
+    have hS : ((Polynomial.degreeLTEquiv R n).symm (fun i : Fin n => q.coeff (i : ℕ)) : R[X]) =
+        q - (X : R[X]) ^ n := by
+      have h1 : (Polynomial.degreeLTEquiv R n) ⟨q - (X : R[X]) ^ n, mem_degreeLT.mpr hdeg⟩ =
+          (fun i : Fin n => (q - (X : R[X]) ^ n).coeff (i : ℕ)) := rfl
+      rw [← hvec] at h1
+      have h2 : (Polynomial.degreeLTEquiv R n).symm (fun i : Fin n => q.coeff (i : ℕ)) =
+          ⟨q - (X : R[X]) ^ n, mem_degreeLT.mpr hdeg⟩ := by
+        rw [← h1, LinearEquiv.symm_apply_apply]
+      exact congrArg Subtype.val h2
+    unfold monicOfVec
+    rw [hS]
+    ring
+  right_inv v := by
+    funext i
+    exact coeff_monicOfVec R v i
+
+end MonicEquiv
+
+section Finite
+
+variable (R : Type*) [Fintype R] [CommRing R] [Nontrivial R]
+
+/-- 固定次数首一多项式构成有限类型。 -/
+noncomputable instance monicDegreeFintype (n : ℕ) :
+    Fintype {p : R[X] // p.Monic ∧ p.natDegree = n} :=
+  Fintype.ofEquiv (Fin n → R) (monicDegreeEquiv R n).symm
+
+/-- 基数为 `q ^ n`。 -/
+theorem card_monicDegree (n : ℕ) :
+    Fintype.card {p : R[X] // p.Monic ∧ p.natDegree = n} = Fintype.card R ^ n := by
+  rw [Fintype.card_congr (monicDegreeEquiv R n), Fintype.card_fun, Fintype.card_fin]
+
+end Finite
+
+section IrreducibleCount
+
+open scoped BigOperators
+
+/-- `ZMod 3` 上 `e` 次首一不可约多项式的个数。 -/
+noncomputable def irredCount (e : ℕ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun p : {p : (ZMod 3)[X] // p.Monic ∧ p.natDegree = e} =>
+    Irreducible p.1)).card
+
+/-- 计数引理：`e * I(e) ≤ 3 ^ e`。
+每个 `e` 次首一不可约多项式整除 `X ^ (3 ^ e) - X`；两两互素，故乘积整除；
+比较次数即得。这是误差界 `E` 的计数输入。 -/
+theorem irredCount_mul_le (e : ℕ) :
+    e * irredCount e ≤ 3 ^ e := by
+  classical
+  rcases e with _ | e
+  · simp
+  set N : (ZMod 3)[X] := X ^ (3 ^ (e + 1)) - X with hN
+  set S : Finset {p : (ZMod 3)[X] // p.Monic ∧ p.natDegree = e + 1} :=
+    Finset.univ.filter (fun p => Irreducible p.1) with hS
+  have hdvd : ∀ p ∈ S, p.1 ∣ N := by
+    intro p hp
+    have hirr : Irreducible p.1 := (Finset.mem_filter.mp hp).2
+    have hdeg : p.1.natDegree = e + 1 := p.2.2
+    have hd : p.1.natDegree ∣ (e + 1) := by rw [hdeg]
+    have h := (Irreducible.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X (f := p.1) hirr
+      (n := e + 1)).mp hd
+    simpa [hN, Nat.card_eq_fintype_card, ZMod.card] using h
+  have hpair : ∀ p ∈ S, ∀ q ∈ S, p ≠ q → IsCoprime p.1 q.1 := by
+    intro p hp q hq hpq
+    have hp' : Irreducible p.1 := (Finset.mem_filter.mp hp).2
+    have hq' : Irreducible q.1 := (Finset.mem_filter.mp hq).2
+    rw [hp'.coprime_iff_not_dvd]
+    intro hd
+    exact hpq (Subtype.ext
+      (eq_of_monic_of_associated p.2.1 q.2.1 (hp'.associated_of_dvd hq' hd)))
+  have hprod : (∏ p ∈ S, p.1) ∣ N := by
+    have key : ∀ T : Finset {p : (ZMod 3)[X] // p.Monic ∧ p.natDegree = e + 1},
+        (∀ p ∈ T, p.1 ∣ N) →
+        (∀ p ∈ T, ∀ q ∈ T, p ≠ q → IsCoprime p.1 q.1) →
+        (∏ p ∈ T, p.1) ∣ N := by
+      intro T
+      induction T using Finset.induction with
+      | empty =>
+          intro _ _
+          simp
+      | insert a T ha ih =>
+          intro hdiv hTpair
+          have h1 : a.1 ∣ N := hdiv a (Finset.mem_insert_self a T)
+          have h2 : (∏ p ∈ T, p.1) ∣ N :=
+            ih (fun p hp => hdiv p (Finset.mem_insert_of_mem hp))
+              (fun p hp q hq hpq =>
+                hTpair p (Finset.mem_insert_of_mem hp) q (Finset.mem_insert_of_mem hq) hpq)
+          have hcop : IsCoprime a.1 (∏ p ∈ T, p.1) :=
+            IsCoprime.prod_right (fun p hp =>
+              hTpair a (Finset.mem_insert_self a T) p (Finset.mem_insert_of_mem hp)
+                (by rintro h; exact ha (h.symm ▸ hp)))
+          rw [Finset.prod_insert ha]
+          exact hcop.mul_dvd h1 h2
+    exact key S hdvd hpair
+  have hdegprod : natDegree (∏ p ∈ S, p.1) = (e + 1) * S.card := by
+    rw [natDegree_prod]
+    · rw [Finset.sum_congr rfl (fun p _ => p.2.2), Finset.sum_const, smul_eq_mul,
+        Nat.mul_comm]
+    · intro p _
+      exact p.2.1.ne_zero
+  have hdegN : natDegree N = 3 ^ (e + 1) := by
+    rw [hN]
+    exact natDegree_X_pow_sub_X (Nat.one_lt_pow (n := e + 1) (by omega) (by norm_num))
+  have hN0 : N ≠ 0 := by
+    intro h0
+    rw [h0] at hdegN
+    rw [natDegree_zero] at hdegN
+    exact pow_ne_zero _ (by norm_num) hdegN.symm
+  have hle : natDegree (∏ p ∈ S, p.1) ≤ natDegree N :=
+    natDegree_le_of_dvd hprod hN0
+  rw [hdegprod, hdegN] at hle
+  simpa [irredCount, hS] using hle
+
+end IrreducibleCount
+
+-- 公理审计
+#print axioms card_monicDegree
+#print axioms irredCount_mul_le
+
+end FormalDerivativeParity

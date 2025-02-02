@@ -38,6 +38,7 @@ import FormalDerivativeParity.Problems.PolynomialFrobenius
 import FormalDerivativeParity.Problems.PolynomialGoldbach
 import FormalDerivativeParity.Problems.PolynomialGoldbachLocal
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
+import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.QuadraticSumModel
 import FormalDerivativeParity.Problems.CubicSumModel
 import FormalDerivativeParity.Problems.AlmostAllEven
