@@ -12,7 +12,8 @@ import Mathlib.Algebra.Polynomial.Degree.Operations
 * `PolyGoldbachBinary K n`：每个 `n` 次首一多项式可写成两个首一不可约多项式之和。
 * `PolyGoldbachTernary K n`：每个 `n` 次首一多项式可写成三个首一不可约多项式之和。
 
-这里仅给出命题的定义、
+上面的定义不限制两端次数。小域固定次数窗口见
+`PolynomialGoldbachLocal`。这里我们只形式化命题本身、
 它与 `Ω` 分级 `(1,1)` 的接口，以及一个可手验的 `𝔽₅` 正例。
 -/
 

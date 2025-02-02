@@ -26,6 +26,7 @@
 | `FormalDerivativeParity.Problems.PolynomialExample` | `𝔽₅[T]` 正反例、判别式分离与重因子对照 |
 | `FormalDerivativeParity.Problems.PolynomialFrobenius` | Frobenius 符号、判别式特征与 Vandermonde 恒等式 |
 | `FormalDerivativeParity.Problems.PolynomialGoldbach` | 多项式情形的次数记账与二元归约 |
+| `FormalDerivativeParity.Problems.PolynomialGoldbachLocal` | 固定域次数窗口、局部可容许性的判别、𝔽₂ 上任意高次数的“或”条件反例 |
 | `FormalDerivativeParity.Problems.QuadraticSumModel` | 二次固定和的不可约对精确计数与三次负例 |
 | `FormalDerivativeParity.Problems.CubicSumModel` | 三次固定和：非立方密度与不可约对的正下界 |
 | `FormalDerivativeParity.Problems.AlmostAllEven` | 整数表示的第二节矩恒等式与条件性正比例判据 |
