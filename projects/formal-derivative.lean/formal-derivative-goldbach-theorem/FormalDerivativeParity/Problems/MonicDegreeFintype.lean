@@ -203,8 +203,47 @@ theorem irredCount_mul_le (e : ℕ) :
 
 end IrreducibleCount
 
+section ProperPowerCount
+
+open scoped BigOperators
+
+/-- 次数 `d` 的真素数幂（`L ^ j`，`j ≥ 2`）个数上界：
+`Σ_{2 ≤ j ≤ d} I(d / j) ≤ d * 3 ^ (d / 2)`。
+固定 `j` 时 `L ↦ L ^ j` 单射，故每个 `j` 至多贡献 `I(d / j)` 个；
+再用 `I(e) * e ≤ 3 ^ e` 与 `d / j ≤ d / 2`。 -/
+theorem properPowerCount_le (d : ℕ) :
+    (∑ j ∈ Finset.Icc 2 d, irredCount (d / j)) ≤ d * 3 ^ (d / 2) := by
+  classical
+  have hterm : ∀ j ∈ Finset.Icc 2 d, irredCount (d / j) ≤ 3 ^ (d / 2) := by
+    intro j hj
+    obtain ⟨hj2, hjd⟩ := Finset.mem_Icc.mp hj
+    have hpos : 0 < d / j :=
+      Nat.div_pos hjd (by omega)
+    have h1 : irredCount (d / j) * (d / j) ≤ 3 ^ (d / j) := by
+      rw [Nat.mul_comm]
+      exact irredCount_mul_le (d / j)
+    have h2 : irredCount (d / j) ≤ irredCount (d / j) * (d / j) := by
+      calc irredCount (d / j) = irredCount (d / j) * 1 := by ring
+        _ ≤ irredCount (d / j) * (d / j) := Nat.mul_le_mul_left _ hpos
+    have h3 : 3 ^ (d / j) ≤ 3 ^ (d / 2) :=
+      Nat.pow_le_pow_right (by norm_num) (Nat.div_le_div_left hj2 (by norm_num))
+    calc irredCount (d / j) ≤ irredCount (d / j) * (d / j) := h2
+      _ ≤ 3 ^ (d / j) := h1
+      _ ≤ 3 ^ (d / 2) := h3
+  calc (∑ j ∈ Finset.Icc 2 d, irredCount (d / j))
+      ≤ ∑ j ∈ Finset.Icc 2 d, 3 ^ (d / 2) := Finset.sum_le_sum hterm
+    _ = (Finset.Icc 2 d).card * 3 ^ (d / 2) := by
+        rw [Finset.sum_const, smul_eq_mul]
+    _ ≤ d * 3 ^ (d / 2) := by
+        apply Nat.mul_le_mul_right
+        rw [Nat.card_Icc]
+        omega
+
+end ProperPowerCount
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
+#print axioms properPowerCount_le
 
 end FormalDerivativeParity
