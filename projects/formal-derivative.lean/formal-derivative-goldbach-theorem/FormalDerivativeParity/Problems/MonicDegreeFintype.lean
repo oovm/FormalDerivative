@@ -241,9 +241,60 @@ theorem properPowerCount_le (d : ℕ) :
 
 end ProperPowerCount
 
+section Weight
+
+/-- 素数幂权重：不可约取次数；真幂 `L ^ j`（`j ≥ 2`）取底层不可约因子的次数；其余为零。
+这就是 `Λ` 在 `ZMod 3` 上的具体化，只保留误差界 `E` 需要的两条性质。 -/
+noncomputable def ppWeight (f : (ZMod 3)[X]) : ℕ := by
+  classical
+  exact if Irreducible f then f.natDegree
+    else if h : ∃ (L : (ZMod 3)[X]) (j : ℕ), Irreducible L ∧ 2 ≤ j ∧ f = L ^ j then
+      (Classical.choose h).natDegree
+    else 0
+
+/-- 不可约时权重就是次数。 -/
+theorem ppWeight_irreducible {f : (ZMod 3)[X]} (h : Irreducible f) :
+    ppWeight f = f.natDegree := by
+  classical
+  unfold ppWeight
+  rw [if_pos h]
+
+/-- 既不可约也不是真幂时权重为零。 -/
+theorem ppWeight_eq_zero {f : (ZMod 3)[X]} (h1 : ¬ Irreducible f)
+    (h2 : ¬ ∃ (L : (ZMod 3)[X]) (j : ℕ), Irreducible L ∧ 2 ≤ j ∧ f = L ^ j) :
+    ppWeight f = 0 := by
+  classical
+  unfold ppWeight
+  rw [if_neg h1, dif_neg h2]
+
+/-- 真幂的权重不超过次数的一半：`deg L ≤ deg (L ^ j) / 2`（`j ≥ 2`）。 -/
+theorem ppWeight_le_half {f : (ZMod 3)[X]} (h1 : ¬ Irreducible f) :
+    ppWeight f ≤ f.natDegree / 2 := by
+  classical
+  unfold ppWeight
+  by_cases h2 : ∃ (L : (ZMod 3)[X]) (j : ℕ), Irreducible L ∧ 2 ≤ j ∧ f = L ^ j
+  · rw [if_neg h1, dif_pos h2]
+    set L := Classical.choose h2 with hL
+    obtain ⟨j, _hirr, hj2, hf⟩ := Classical.choose_spec h2
+    have hf' : f = L ^ j := by
+      rw [hf, ← hL]
+    have hdeg : L.natDegree * j = f.natDegree := by
+      have h2' : (L ^ j).natDegree = j * L.natDegree := natDegree_pow L j
+      rw [← hf'] at h2'
+      rw [h2']
+      exact Nat.mul_comm _ _
+    rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 2)]
+    calc L.natDegree * 2 ≤ L.natDegree * j := Nat.mul_le_mul_left _ hj2
+      _ = f.natDegree := hdeg
+  · rw [if_neg h1, dif_neg h2]
+    exact Nat.zero_le _
+
+end Weight
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
 #print axioms properPowerCount_le
+#print axioms ppWeight_le_half
 
 end FormalDerivativeParity
