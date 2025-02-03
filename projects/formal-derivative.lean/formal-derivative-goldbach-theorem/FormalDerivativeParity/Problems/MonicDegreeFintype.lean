@@ -291,10 +291,37 @@ theorem ppWeight_le_half {f : (ZMod 3)[X]} (h1 : ¬ Irreducible f) :
 
 end Weight
 
+section ComplementDegree
+
+/-- 减一个次数更小的多项式不改变次数：`natDegree (F - P) = natDegree F`。
+首项没有被消掉，故不需要首一假设。 -/
+theorem natDegree_sub_eq_left_of_natDegree_lt {F P : (ZMod 3)[X]}
+    (h : P.natDegree < F.natDegree) :
+    (F - P).natDegree = F.natDegree := by
+  rw [sub_eq_add_neg]
+  exact natDegree_add_eq_left_of_natDegree_lt (by rwa [natDegree_neg])
+
+/-- `n` 次目标与 `m` 次加数（`m < n`）的互补端仍是 `n` 次。 -/
+theorem natDegree_sub_complement {F P : (ZMod 3)[X]} {m n : ℕ}
+    (hFn : F.natDegree = n) (hP : P.natDegree = m) (hmn : m < n) :
+    (F - P).natDegree = n := by
+  rw [natDegree_sub_eq_left_of_natDegree_lt (by omega), hFn]
+
+/-- 互补端不可约时，其素数幂权重恰为 `n`：这是 `W` 与 `mn·R` 对上的那一半。 -/
+theorem ppWeight_sub_of_irreducible {F P : (ZMod 3)[X]} {m n : ℕ}
+    (hFn : F.natDegree = n) (hP : P.natDegree = m) (hmn : m < n)
+    (hirr : Irreducible (F - P)) :
+    ppWeight (F - P) = n := by
+  rw [ppWeight_irreducible hirr, natDegree_sub_complement hFn hP hmn]
+
+end ComplementDegree
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
 #print axioms properPowerCount_le
 #print axioms ppWeight_le_half
+#print axioms natDegree_sub_complement
+#print axioms ppWeight_sub_of_irreducible
 
 end FormalDerivativeParity
