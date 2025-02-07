@@ -321,22 +321,22 @@ section Counts
 open scoped BigOperators
 
 /-- `m` 次首一加数中，两端都不可约的个数 `R(F)`。 -/
-noncomputable def repCount (F : (ZMod 3)[X]) (m : ℕ) : ℕ := by
+noncomputable def polyRepCount (F : (ZMod 3)[X]) (m : ℕ) : ℕ := by
   classical
   exact (Finset.univ.filter (fun P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} =>
     Irreducible P.1 ∧ Irreducible (F - P.1))).card
 
 /-- 带素数幂权重的计数和 `W(F)`。 -/
-noncomputable def weightedCount (F : (ZMod 3)[X]) (m : ℕ) : ℕ :=
+noncomputable def polyWeightedCount (F : (ZMod 3)[X]) (m : ℕ) : ℕ :=
   ∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
     ppWeight P.1 * ppWeight (F - P.1)
 
 /-- 主不等式：`mn · R(F) ≤ W(F)`，即 `W − mn·R ≥ 0`。
 逐点用 `ppWeight_irreducible` 与 `ppWeight_sub_of_irreducible`，
 其余项由非负性给出。 -/
-theorem repCount_mul_le_weighted {F : (ZMod 3)[X]} {m n : ℕ}
+theorem polyRepCount_mul_le_weighted {F : (ZMod 3)[X]} {m n : ℕ}
     (hFn : F.natDegree = n) (hmn : m < n) :
-    m * n * repCount F m ≤ weightedCount F m := by
+    m * n * polyRepCount F m ≤ polyWeightedCount F m := by
   classical
   have hpoint : ∀ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
       (if Irreducible P.1 ∧ Irreducible (F - P.1) then m * n else 0) ≤
@@ -350,12 +350,12 @@ theorem repCount_mul_le_weighted {F : (ZMod 3)[X]} {m n : ℕ}
       exact Nat.zero_le _
   have hsum : (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
       (if Irreducible P.1 ∧ Irreducible (F - P.1) then m * n else 0)) ≤
-        weightedCount F m :=
+        polyWeightedCount F m :=
     Finset.sum_le_sum (fun P _ => hpoint P)
   have hleft : (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
       (if Irreducible P.1 ∧ Irreducible (F - P.1) then m * n else 0))
-        = m * n * repCount F m := by
-    rw [repCount, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul,
+        = m * n * polyRepCount F m := by
+    rw [polyRepCount, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul,
       Nat.mul_comm (m * n)]
   rw [← hleft]
   exact hsum
@@ -369,6 +369,6 @@ end Counts
 #print axioms ppWeight_le_half
 #print axioms natDegree_sub_complement
 #print axioms ppWeight_sub_of_irreducible
-#print axioms repCount_mul_le_weighted
+#print axioms polyRepCount_mul_le_weighted
 
 end FormalDerivativeParity
