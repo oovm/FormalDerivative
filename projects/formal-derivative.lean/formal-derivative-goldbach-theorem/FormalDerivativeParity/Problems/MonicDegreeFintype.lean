@@ -362,6 +362,60 @@ theorem polyRepCount_mul_le_weighted {F : (ZMod 3)[X]} {m n : ℕ}
 
 end Counts
 
+section ErrorBound
+
+open scoped BigOperators
+
+/-- `d` 次首一真幂（`L ^ j`，`j ≥ 2`）的集合。 -/
+noncomputable def properPowers (d : ℕ) :
+    Finset {f : (ZMod 3)[X] // f.Monic ∧ f.natDegree = d} := by
+  classical
+  exact Finset.univ.filter (fun f =>
+    ∃ (L : (ZMod 3)[X]) (j : ℕ), Irreducible L ∧ 2 ≤ j ∧ (f : (ZMod 3)[X]) = L ^ j)
+
+/-- 权重不超过次数。 -/
+theorem ppWeight_le_natDegree (f : (ZMod 3)[X]) : ppWeight f ≤ f.natDegree := by
+  classical
+  unfold ppWeight
+  by_cases h1 : Irreducible f
+  · rw [if_pos h1]
+  · rw [if_neg h1]
+    by_cases h2 : ∃ (L : (ZMod 3)[X]) (j : ℕ), Irreducible L ∧ 2 ≤ j ∧ f = L ^ j
+    · rw [dif_pos h2]
+      set L := Classical.choose h2 with hL
+      obtain ⟨j, _hirr, hj2, hf⟩ := Classical.choose_spec h2
+      have hf' : f = L ^ j := by rw [hf, ← hL]
+      have hdeg : L.natDegree * j = f.natDegree := by
+        have h2' : (L ^ j).natDegree = j * L.natDegree := natDegree_pow L j
+        rw [← hf'] at h2'
+        rw [h2']
+        exact Nat.mul_comm _ _
+      rw [← hdeg]
+      calc L.natDegree = L.natDegree * 1 := (Nat.mul_one _).symm
+        _ ≤ L.natDegree * j := Nat.mul_le_mul_left _ (by omega)
+    · rw [dif_neg h2]
+      exact Nat.zero_le _
+
+/-- 权重非零且不可约的 `d` 次多项式集合。 -/
+noncomputable def badSet (d : ℕ) :
+    Finset {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = d} := by
+  classical
+  exact Finset.univ.filter (fun P => ppWeight P.1 ≠ 0 ∧ ¬ Irreducible P.1)
+
+/-- 权重非零且不可约的 `d` 次多项式都是真幂。 -/
+theorem card_bad_le (d : ℕ) : (badSet d).card ≤ (properPowers d).card := by
+  classical
+  apply Finset.card_le_card
+  intro P hP
+  rw [badSet, Finset.mem_filter] at hP
+  obtain ⟨-, hw0, hni⟩ := hP
+  rw [properPowers, Finset.mem_filter]
+  refine ⟨Finset.mem_univ _, ?_⟩
+  by_contra hwit
+  exact hw0 (ppWeight_eq_zero hni hwit)
+
+end ErrorBound
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -370,5 +424,6 @@ end Counts
 #print axioms natDegree_sub_complement
 #print axioms ppWeight_sub_of_irreducible
 #print axioms polyRepCount_mul_le_weighted
+#print axioms card_bad_le
 
 end FormalDerivativeParity
