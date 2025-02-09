@@ -416,6 +416,153 @@ theorem card_bad_le (d : ℕ) : (badSet d).card ≤ (properPowers d).card := by
 
 end ErrorBound
 
+section ErrorInequality
+
+open scoped BigOperators
+
+/-- 互补端为真幂的 `m` 次加数集合。 -/
+noncomputable def badQSet (F : (ZMod 3)[X]) (m : ℕ) :
+    Finset {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} := by
+  classical
+  exact Finset.univ.filter (fun P => ppWeight (F - P.1) ≠ 0 ∧ ¬ Irreducible (F - P.1))
+
+/-- `P ↦ F - P` 把 `m` 次加数送到 `n` 次互补端，且是单射。 -/
+theorem card_badQ_le {F : (ZMod 3)[X]} {m n : ℕ}
+    (hF : F.Monic) (hFn : F.natDegree = n) (hmn : m < n) :
+    (badQSet F m).card ≤ (properPowers n).card := by
+  classical
+  set e : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} →
+      {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n} :=
+    fun P => ⟨F - P.1, hF.sub_of_left (by
+      rw [degree_eq_natDegree hF.ne_zero, degree_eq_natDegree P.2.1.ne_zero, hFn, P.2.2]
+      exact_mod_cast hmn), by
+      rw [natDegree_sub_complement hFn P.2.2 hmn]⟩ with he
+  have hinj : Function.Injective e := by
+    intro P Q hPQ
+    have h : F - P.1 = F - Q.1 := congrArg Subtype.val hPQ
+    exact Subtype.ext (sub_right_injective h)
+  have hmem : ∀ P ∈ badQSet F m, e P ∈ properPowers n := by
+    intro P hP
+    rw [badQSet, Finset.mem_filter] at hP
+    obtain ⟨-, hw0, hni⟩ := hP
+    rw [properPowers, Finset.mem_filter]
+    refine ⟨Finset.mem_univ _, ?_⟩
+    by_contra hwit
+    exact hw0 (ppWeight_eq_zero hni hwit)
+  calc (badQSet F m).card = ((badQSet F m).image e).card := by
+        rw [Finset.card_image_of_injective]
+        exact hinj
+    _ ≤ (properPowers n).card := by
+        apply Finset.card_le_card
+        intro Q hQ
+        obtain ⟨P, hP, rfl⟩ := Finset.mem_image.mp hQ
+        exact hmem P hP
+
+end ErrorInequality
+
+section ErrorAssembly
+
+open scoped BigOperators
+
+/-- 误差上界：`E(F) = W - mn·R` 不超过两端真幂各自的贡献。 -/
+theorem polyError_le {F : (ZMod 3)[X]} {m n : ℕ}
+    (hF : F.Monic) (hFn : F.natDegree = n) (hmn : m < n) :
+    polyWeightedCount F m - m * n * polyRepCount F m ≤
+      (m / 2) * n * (badSet m).card + m * (n / 2) * (badQSet F m).card := by
+  classical
+  have hQdeg : ∀ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+      (F - P.1).natDegree = n := fun P => natDegree_sub_complement hFn P.2.2 hmn
+  -- 逐点三项界
+  have hpoint : ∀ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+      ppWeight P.1 * ppWeight (F - P.1) ≤
+        (if Irreducible P.1 ∧ Irreducible (F - P.1) then m * n else 0) +
+        (if ppWeight P.1 ≠ 0 ∧ ¬ Irreducible P.1 then (m / 2) * n else 0) +
+        (if ppWeight (F - P.1) ≠ 0 ∧ ¬ Irreducible (F - P.1) then m * (n / 2) else 0) := by
+    intro P
+    have hwP : ppWeight P.1 ≤ m := by
+      have := ppWeight_le_natDegree P.1
+      rwa [P.2.2] at this
+    have hwQ : ppWeight (F - P.1) ≤ n := by
+      have := ppWeight_le_natDegree (F - P.1)
+      rwa [hQdeg P] at this
+    rcases eq_or_ne (ppWeight P.1) 0 with h0 | h0
+    · rw [h0, zero_mul]
+      exact Nat.zero_le _
+    rcases eq_or_ne (ppWeight (F - P.1)) 0 with h1 | h1
+    · rw [h1, mul_zero]
+      exact Nat.zero_le _
+    by_cases hP : Irreducible P.1
+    · by_cases hQ : Irreducible (F - P.1)
+      · rw [if_pos ⟨hP, hQ⟩, if_neg (by simp [hP]), if_neg (by simp [hQ])]
+        rw [ppWeight_irreducible hP, P.2.2,
+          ppWeight_sub_of_irreducible hFn P.2.2 hmn hQ]
+        omega
+      · rw [if_neg (by simp [hQ]), if_neg (by simp [hP]), if_pos ⟨h1, hQ⟩]
+        have hq : ppWeight (F - P.1) ≤ n / 2 := by
+          have := ppWeight_le_half hQ
+          rwa [hQdeg P] at this
+        calc ppWeight P.1 * ppWeight (F - P.1) ≤ m * (n / 2) := Nat.mul_le_mul hwP hq
+          _ ≤ 0 + 0 + m * (n / 2) := by omega
+    · by_cases hQ : Irreducible (F - P.1)
+      · rw [if_neg (by simp [hP]), if_pos ⟨h0, hP⟩, if_neg (by simp [hQ])]
+        have hp : ppWeight P.1 ≤ m / 2 := by
+          have := ppWeight_le_half hP
+          rwa [P.2.2] at this
+        calc ppWeight P.1 * ppWeight (F - P.1) ≤ (m / 2) * n := Nat.mul_le_mul hp hwQ
+          _ ≤ 0 + (m / 2) * n + 0 := by omega
+      · rw [if_neg (by simp [hP]), if_pos ⟨h0, hP⟩, if_pos ⟨h1, hQ⟩]
+        have hp : ppWeight P.1 ≤ m / 2 := by
+          have := ppWeight_le_half hP
+          rwa [P.2.2] at this
+        have hq : ppWeight (F - P.1) ≤ n / 2 := by
+          have := ppWeight_le_half hQ
+          rwa [hQdeg P] at this
+        calc ppWeight P.1 * ppWeight (F - P.1) ≤ (m / 2) * (n / 2) := Nat.mul_le_mul hp hq
+          _ ≤ 0 + (m / 2) * n + m * (n / 2) := by
+              have : (m / 2) * (n / 2) ≤ (m / 2) * n := Nat.mul_le_mul_left _ (by omega)
+              omega
+  have hsum1 : (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+      (if Irreducible P.1 ∧ Irreducible (F - P.1) then m * n else 0))
+      = m * n * polyRepCount F m := by
+    rw [polyRepCount, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul,
+      Nat.mul_comm (m * n)]
+  have hsum2 : (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+      (if ppWeight P.1 ≠ 0 ∧ ¬ Irreducible P.1 then (m / 2) * n else 0))
+      = (m / 2) * n * (badSet m).card := by
+    rw [badSet, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul,
+      Nat.mul_comm ((m / 2) * n)]
+  have hsum3 : (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+      (if ppWeight (F - P.1) ≠ 0 ∧ ¬ Irreducible (F - P.1) then m * (n / 2) else 0))
+      = m * (n / 2) * (badQSet F m).card := by
+    rw [badQSet, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul,
+      Nat.mul_comm (m * (n / 2))]
+  have hle : polyWeightedCount F m ≤
+      m * n * polyRepCount F m + (m / 2) * n * (badSet m).card +
+        m * (n / 2) * (badQSet F m).card := by
+    calc polyWeightedCount F m
+        = ∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+            ppWeight P.1 * ppWeight (F - P.1) := rfl
+      _ ≤ ∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+            ((if Irreducible P.1 ∧ Irreducible (F - P.1) then m * n else 0) +
+            (if ppWeight P.1 ≠ 0 ∧ ¬ Irreducible P.1 then (m / 2) * n else 0) +
+            (if ppWeight (F - P.1) ≠ 0 ∧ ¬ Irreducible (F - P.1) then m * (n / 2) else 0)) :=
+        Finset.sum_le_sum (fun P _ => hpoint P)
+      _ = (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+            (if Irreducible P.1 ∧ Irreducible (F - P.1) then m * n else 0)) +
+          (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+            (if ppWeight P.1 ≠ 0 ∧ ¬ Irreducible P.1 then (m / 2) * n else 0)) +
+          (∑ P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m},
+            (if ppWeight (F - P.1) ≠ 0 ∧ ¬ Irreducible (F - P.1) then m * (n / 2) else 0)) := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+      _ = m * n * polyRepCount F m + (m / 2) * n * (badSet m).card +
+            m * (n / 2) * (badQSet F m).card := by
+        rw [hsum1, hsum2, hsum3]
+  have hmono : m * n * polyRepCount F m ≤ polyWeightedCount F m :=
+    polyRepCount_mul_le_weighted hFn hmn
+  omega
+
+end ErrorAssembly
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -425,5 +572,7 @@ end ErrorBound
 #print axioms ppWeight_sub_of_irreducible
 #print axioms polyRepCount_mul_le_weighted
 #print axioms card_bad_le
+#print axioms card_badQ_le
+#print axioms polyError_le
 
 end FormalDerivativeParity
