@@ -291,6 +291,46 @@ theorem ppWeight_le_half {f : (ZMod 3)[X]} (h1 : ¬ Irreducible f) :
 
 end Weight
 
+section MonicNormalization
+
+/-- 首一真幂可取首一底：`f` 首一、`f = L^j`、`L` 不可约时，
+存在首一不可约 `L'` 使 `f = (L')^j`。
+取 `L' = C (lc L)⁻¹ * L`；由 `f` 首一得 `lc(L)^j = 1`，故 `f = (L')^j`。 -/
+theorem exists_monic_pow {f : (ZMod 3)[X]} (hf : f.Monic) {L : (ZMod 3)[X]} {j : ℕ}
+    (hirr : Irreducible L) (hfL : f = L ^ j) :
+    ∃ L' : (ZMod 3)[X], L'.Monic ∧ Irreducible L' ∧ f = L' ^ j := by
+  classical
+  have hL0 : L ≠ 0 := hirr.ne_zero
+  set c : ZMod 3 := L.leadingCoeff with hc
+  have hc0 : c ≠ 0 := by
+    rw [hc]
+    exact leadingCoeff_ne_zero.mpr hL0
+  have hmonic : (C c⁻¹ * L).Monic := by
+    show (C c⁻¹ * L).leadingCoeff = 1
+    rw [leadingCoeff_mul, leadingCoeff_C, hc, inv_mul_cancel₀ hc0]
+  have hL_eq : L = C c * (C c⁻¹ * L) := by
+    rw [← mul_assoc, ← C_mul, mul_inv_cancel₀ hc0, C_1, one_mul]
+  have hirr' : Irreducible (C c⁻¹ * L) := by
+    have h1 : (C c⁻¹ * L) ∣ L := ⟨C c, by
+      calc L = C c * (C c⁻¹ * L) := hL_eq
+        _ = (C c⁻¹ * L) * C c := by ring⟩
+    have h2 : L ∣ (C c⁻¹ * L) := ⟨C c⁻¹, by rw [mul_comm]⟩
+    exact (associated_of_dvd_dvd h1 h2).irreducible_iff.mpr hirr
+  refine ⟨C c⁻¹ * L, hmonic, hirr', ?_⟩
+  have hpow : L ^ j = C (c ^ j) * (C c⁻¹ * L) ^ j := by
+    conv_lhs => rw [hL_eq]
+    rw [mul_pow, ← C_pow]
+  have hc1 : c ^ j = 1 := by
+    have hm : (C (c ^ j) * (C c⁻¹ * L) ^ j).Monic := by
+      rw [← hpow, ← hfL]
+      exact hf
+    have h1 : (C (c ^ j) * (C c⁻¹ * L) ^ j).leadingCoeff = 1 := hm
+    rw [leadingCoeff_mul, leadingCoeff_C, (hmonic.pow j).leadingCoeff, mul_one] at h1
+    exact h1
+  rw [hfL, hpow, hc1, C_1, one_mul]
+
+end MonicNormalization
+
 section ComplementDegree
 
 /-- 减一个次数更小的多项式不改变次数：`natDegree (F - P) = natDegree F`。
@@ -574,5 +614,6 @@ end ErrorAssembly
 #print axioms card_bad_le
 #print axioms card_badQ_le
 #print axioms polyError_le
+#print axioms exists_monic_pow
 
 end FormalDerivativeParity
