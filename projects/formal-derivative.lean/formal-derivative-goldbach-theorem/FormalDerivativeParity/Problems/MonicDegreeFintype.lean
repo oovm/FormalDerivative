@@ -603,6 +603,113 @@ theorem polyError_le {F : (ZMod 3)[X]} {m n : ℕ}
 
 end ErrorAssembly
 
+section ProperPowerCard
+
+open scoped BigOperators
+
+/-- 真幂的见证：指数 `j ∈ [2, d]` 与首一不可约底 `L`（`deg L = d / j`）。 -/
+abbrev PpWitness (d : ℕ) :=
+  Σ j : {j : ℕ // j ∈ Finset.Icc 2 d},
+    {L : (ZMod 3)[X] // L.Monic ∧ L.natDegree = d / (j : ℕ) ∧ Irreducible L}
+
+/-- 每个首一真幂都有首一见证。 -/
+theorem exists_witness {d : ℕ} {f : {f : (ZMod 3)[X] // f.Monic ∧ f.natDegree = d}}
+    (hf : f ∈ properPowers d) :
+    ∃ w : PpWitness d, (w.2.1 : (ZMod 3)[X]) ^ ((w.1 : ℕ)) = (f : (ZMod 3)[X]) := by
+  classical
+  rw [properPowers, Finset.mem_filter] at hf
+  obtain ⟨-, L, j, hirr, hj2, hfL⟩ := hf
+  obtain ⟨L', hL'm, hL'i, hf'⟩ := exists_monic_pow f.2.1 hirr hfL
+  have hdeg : j * L'.natDegree = d := by
+    rw [← f.2.2, hf', natDegree_pow]
+  have hpos : 0 < L'.natDegree :=
+    hL'm.natDegree_pos.mpr (by
+      intro h1
+      exact hL'i.not_isUnit (h1 ▸ isUnit_one))
+  have hjle : j ≤ d := by
+    rw [← hdeg]
+    calc j = j * 1 := (Nat.mul_one j).symm
+      _ ≤ j * L'.natDegree := Nat.mul_le_mul_left _ hpos
+  have hdiv : d / j = L'.natDegree := by
+    rw [← hdeg]
+    exact Nat.mul_div_right L'.natDegree (by omega : 0 < j)
+  exact ⟨⟨⟨j, by simp [Finset.mem_Icc, hj2, hjle]⟩, ⟨L', hL'm, hdiv.symm, hL'i⟩⟩, hf'.symm⟩
+
+/-- 真幂个数不超过 `d · 3^{d/2}`：见证 `(j, L)` 落入按 `j` 分组的首一多项式盒子。 -/
+theorem properPowers_card_le (d : ℕ) :
+    (properPowers d).card ≤ d * 3 ^ (d / 2) := by
+  classical
+  let e : {f : {f : (ZMod 3)[X] // f.Monic ∧ f.natDegree = d} // f ∈ properPowers d} →
+      (Σ _j : ℕ, (ZMod 3)[X]) :=
+    fun f => Sigma.mk ((Classical.choose (exists_witness f.2)).1 : ℕ)
+      ((Classical.choose (exists_witness f.2)).2.1)
+  have hspec : ∀ f : {f : {f : (ZMod 3)[X] // f.Monic ∧ f.natDegree = d} // f ∈ properPowers d},
+      (Classical.choose (exists_witness f.2)).2.1 ^
+          ((Classical.choose (exists_witness f.2)).1 : ℕ) = (f.1 : (ZMod 3)[X]) :=
+    fun f => Classical.choose_spec (exists_witness f.2)
+  have hinj : Function.Injective e := by
+    intro f g hfg
+    have h1 : ((Classical.choose (exists_witness f.2)).1 : ℕ) =
+        ((Classical.choose (exists_witness g.2)).1 : ℕ) := congrArg Sigma.fst hfg
+    have h2 : (Classical.choose (exists_witness f.2)).2.1 =
+        (Classical.choose (exists_witness g.2)).2.1 := congrArg Sigma.snd hfg
+    have h : (f.1 : (ZMod 3)[X]) = (g.1 : (ZMod 3)[X]) := by
+      calc (f.1 : (ZMod 3)[X]) = (Classical.choose (exists_witness f.2)).2.1 ^
+            ((Classical.choose (exists_witness f.2)).1 : ℕ) := (hspec f).symm
+        _ = (Classical.choose (exists_witness g.2)).2.1 ^
+            ((Classical.choose (exists_witness f.2)).1 : ℕ) := by rw [h2]
+        _ = (Classical.choose (exists_witness g.2)).2.1 ^
+            ((Classical.choose (exists_witness g.2)).1 : ℕ) := by rw [h1]
+        _ = (g.1 : (ZMod 3)[X]) := hspec g
+    exact Subtype.ext (Subtype.ext h)
+  set S : Finset (Σ _j : ℕ, (ZMod 3)[X]) :=
+    (Finset.Icc 2 d).sigma (fun j =>
+      (Finset.univ : Finset {L : (ZMod 3)[X] // L.Monic ∧ L.natDegree = d / j}).image
+        (fun L => L.1)) with hS
+  have hmem : ∀ f ∈ (properPowers d).attach, e f ∈ S := by
+    intro f _
+    obtain ⟨hLm, hLd, -⟩ := (Classical.choose (exists_witness f.2)).2.2
+    have hjI : ((Classical.choose (exists_witness f.2)).1 : ℕ) ∈ Finset.Icc 2 d :=
+      (Classical.choose (exists_witness f.2)).1.2
+    refine Finset.mem_sigma.mpr ⟨hjI, ?_⟩
+    refine Finset.mem_image.mpr
+      ⟨⟨(Classical.choose (exists_witness f.2)).2.1, hLm, hLd⟩, Finset.mem_univ _, rfl⟩
+  have h1 : (properPowers d).card = ((properPowers d).attach.image e).card := by
+    rw [Finset.card_image_of_injective _ hinj, Finset.card_attach]
+  have h2 : ((properPowers d).attach.image e).card ≤ S.card := by
+    apply Finset.card_le_card
+    intro x hx
+    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp hx
+    exact hmem f hf
+  have h3 : S.card ≤ d * 3 ^ (d / 2) := by
+    rw [hS, Finset.card_sigma]
+    calc ∑ j ∈ Finset.Icc 2 d,
+          ((Finset.univ : Finset {L : (ZMod 3)[X] // L.Monic ∧ L.natDegree = d / j}).image
+            (fun L => L.1)).card
+        ≤ ∑ j ∈ Finset.Icc 2 d, 3 ^ (d / j) := by
+          apply Finset.sum_le_sum
+          intro j _
+          calc ((Finset.univ : Finset {L : (ZMod 3)[X] // L.Monic ∧ L.natDegree = d / j}).image
+                (fun L => L.1)).card
+              ≤ (Finset.univ : Finset {L : (ZMod 3)[X] // L.Monic ∧ L.natDegree = d / j}).card :=
+                Finset.card_image_le
+            _ = 3 ^ (d / j) := by
+                rw [Finset.card_univ, card_monicDegree, ZMod.card]
+      _ ≤ ∑ _j ∈ Finset.Icc 2 d, 3 ^ (d / 2) := by
+          apply Finset.sum_le_sum
+          intro j hj
+          exact Nat.pow_le_pow_right (by norm_num)
+            (Nat.div_le_div_left (Finset.mem_Icc.mp hj).1 (by norm_num))
+      _ = (Finset.Icc 2 d).card * 3 ^ (d / 2) := by
+          rw [Finset.sum_const, smul_eq_mul]
+      _ ≤ d * 3 ^ (d / 2) := by
+          apply Nat.mul_le_mul_right
+          rw [Nat.card_Icc]
+          omega
+  omega
+
+end ProperPowerCard
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -615,5 +722,7 @@ end ErrorAssembly
 #print axioms card_badQ_le
 #print axioms polyError_le
 #print axioms exists_monic_pow
+#print axioms exists_witness
+#print axioms properPowers_card_le
 
 end FormalDerivativeParity
