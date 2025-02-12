@@ -710,6 +710,52 @@ theorem properPowers_card_le (d : ℕ) :
 
 end ProperPowerCard
 
+section CubicErrorBound
+
+open scoped BigOperators
+
+/-- 误差的数值上界：`E(F) ≤ 2·n³·3^{n/2}`（`m = n − 1`）。 -/
+theorem polyError_le_cubic {F : (ZMod 3)[X]} {n : ℕ}
+    (hF : F.Monic) (hFn : F.natDegree = n) (h : 2 ≤ n) :
+    polyWeightedCount F (n - 1) - (n - 1) * n * polyRepCount F (n - 1) ≤
+      2 * (n ^ 3 * 3 ^ (n / 2)) := by
+  have hmn : n - 1 < n := by omega
+  have hE := polyError_le (m := n - 1) (n := n) hF hFn hmn
+  have hA : ((n - 1) / 2) * n * (badSet (n - 1)).card ≤
+      ((n - 1) / 2) * n * ((n - 1) * 3 ^ ((n - 1) / 2)) :=
+    Nat.mul_le_mul_left _ ((card_bad_le (n - 1)).trans (properPowers_card_le (n - 1)))
+  have hB : (n - 1) * (n / 2) * (badQSet F (n - 1)).card ≤
+      (n - 1) * (n / 2) * (n * 3 ^ (n / 2)) :=
+    Nat.mul_le_mul_left _ ((card_badQ_le hF hFn hmn).trans (properPowers_card_le n))
+  have hp : 3 ^ ((n - 1) / 2) ≤ 3 ^ (n / 2) :=
+    Nat.pow_le_pow_right (by norm_num) (by omega)
+  have h3 : ((n - 1) / 2) * n * ((n - 1) * 3 ^ ((n - 1) / 2)) ≤ n ^ 3 * 3 ^ (n / 2) := by
+    have h4 : (n - 1) / 2 ≤ n := by omega
+    have h5 : n - 1 ≤ n := by omega
+    have h6 : ((n - 1) / 2) * n * (n - 1) ≤ n * n * n :=
+      Nat.mul_le_mul (Nat.mul_le_mul h4 le_rfl) h5
+    calc ((n - 1) / 2) * n * ((n - 1) * 3 ^ ((n - 1) / 2))
+        = (((n - 1) / 2) * n * (n - 1)) * 3 ^ ((n - 1) / 2) := by ring
+      _ ≤ (n * n * n) * 3 ^ (n / 2) := Nat.mul_le_mul h6 hp
+      _ = n ^ 3 * 3 ^ (n / 2) := by ring
+  have h4 : (n - 1) * (n / 2) * (n * 3 ^ (n / 2)) ≤ n ^ 3 * 3 ^ (n / 2) := by
+    have h5 : n - 1 ≤ n := by omega
+    have h6 : n / 2 ≤ n := by omega
+    have h7 : (n - 1) * (n / 2) * n ≤ n * n * n :=
+      Nat.mul_le_mul (Nat.mul_le_mul h5 h6) le_rfl
+    calc (n - 1) * (n / 2) * (n * 3 ^ (n / 2))
+        = ((n - 1) * (n / 2) * n) * 3 ^ (n / 2) := by ring
+      _ ≤ (n * n * n) * 3 ^ (n / 2) := Nat.mul_le_mul h7 le_rfl
+      _ = n ^ 3 * 3 ^ (n / 2) := by ring
+  calc polyWeightedCount F (n - 1) - (n - 1) * n * polyRepCount F (n - 1)
+      ≤ ((n - 1) / 2) * n * (badSet (n - 1)).card +
+          (n - 1) * (n / 2) * (badQSet F (n - 1)).card := hE
+    _ ≤ n ^ 3 * 3 ^ (n / 2) + n ^ 3 * 3 ^ (n / 2) :=
+        Nat.add_le_add (hA.trans h3) (hB.trans h4)
+    _ = 2 * (n ^ 3 * 3 ^ (n / 2)) := by ring
+
+end CubicErrorBound
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -724,5 +770,6 @@ end ProperPowerCard
 #print axioms exists_monic_pow
 #print axioms exists_witness
 #print axioms properPowers_card_le
+#print axioms polyError_le_cubic
 
 end FormalDerivativeParity
