@@ -756,6 +756,25 @@ theorem polyError_le_cubic {F : (ZMod 3)[X]} {n : ℕ}
 
 end CubicErrorBound
 
+section PositivityCriterion
+
+/-- 正性判据：若加权和超过误差界 `2n³3^{n/2}`，则至少有一个两端不可约的表示。 -/
+theorem polyRepCount_pos_of_weighted {F : (ZMod 3)[X]} {n : ℕ}
+    (hF : F.Monic) (hFn : F.natDegree = n) (h : 2 ≤ n)
+    (hW : 2 * (n ^ 3 * 3 ^ (n / 2)) < polyWeightedCount F (n - 1)) :
+    0 < polyRepCount F (n - 1) := by
+  classical
+  by_contra hR
+  have hR0 : polyRepCount F (n - 1) = 0 := by omega
+  have hmn : n - 1 < n := by omega
+  have hmono : (n - 1) * n * polyRepCount F (n - 1) ≤ polyWeightedCount F (n - 1) :=
+    polyRepCount_mul_le_weighted (m := n - 1) (n := n) hFn hmn
+  have herr := polyError_le_cubic (F := F) (n := n) hF hFn h
+  rw [hR0, Nat.mul_zero, Nat.sub_zero] at herr
+  omega
+
+end PositivityCriterion
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -771,5 +790,6 @@ end CubicErrorBound
 #print axioms exists_witness
 #print axioms properPowers_card_le
 #print axioms polyError_le_cubic
+#print axioms polyRepCount_pos_of_weighted
 
 end FormalDerivativeParity
