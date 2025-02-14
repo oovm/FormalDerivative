@@ -775,6 +775,111 @@ theorem polyRepCount_pos_of_weighted {F : (ZMod 3)[X]} {n : ℕ}
 
 end PositivityCriterion
 
+section Supply
+
+open scoped BigOperators
+
+/-- 表示对 `(F, P)`：`F` 是 `n` 次首一目标，`P` 是 `m` 次首一加数，两端不可约。 -/
+noncomputable def repPairSet (m n : ℕ) :
+    Finset ({F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n} ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m}) := by
+  classical
+  exact Finset.univ.filter (fun x => Irreducible x.2.1 ∧ Irreducible (x.1.1 - x.2.1))
+
+/-- 不可约对 `(P, Q)`：`P` 为 `m` 次、`Q` 为 `n` 次首一不可约。 -/
+noncomputable def irredPairSet (m n : ℕ) :
+    Finset ({P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n}) := by
+  classical
+  exact Finset.univ.filter (fun y => Irreducible y.1.1 ∧ Irreducible y.2.1)
+
+/-- 双射 `(F, P) ↦ (P, F − P)`：表示对与不可约对基数相同。 -/
+theorem card_repPairs_eq {m n : ℕ} (hmn : m < n) :
+    (repPairSet m n).card = (irredPairSet m n).card := by
+  classical
+  unfold repPairSet irredPairSet
+  refine Finset.card_bij
+    (fun (x : {F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n} ×
+        {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m}) _ =>
+      (x.2, (⟨x.1.1 - x.2.1, x.1.2.1.sub_of_left (by
+        rw [degree_eq_natDegree x.1.2.1.ne_zero, degree_eq_natDegree x.2.2.1.ne_zero,
+          x.1.2.2, x.2.2.2]
+        exact_mod_cast hmn),
+        natDegree_sub_complement x.1.2.2 x.2.2.2 hmn⟩ :
+        {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n}))) ?_ ?_ ?_
+  · intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
+    exact ⟨hx.1, hx.2⟩
+  · intro x _ y _ hxy
+    have h1 : x.2 = y.2 := congrArg Prod.fst hxy
+    have h3 : x.1.1 - x.2.1 = y.1.1 - y.2.1 := congrArg (fun z => (z.2 : (ZMod 3)[X])) hxy
+    have h4 : x.1.1 = y.1.1 := by
+      have hh : x.1.1 - x.2.1 + x.2.1 = y.1.1 - y.2.1 + y.2.1 := by rw [h3, h1]
+      rwa [sub_add_cancel, sub_add_cancel] at hh
+    exact Prod.ext (Subtype.ext h4) h1
+  · intro y hy
+    rw [Finset.mem_filter] at hy
+    obtain ⟨-, hPi, hQi⟩ := hy
+    have hdeg : y.1.1.degree < y.2.1.degree := by
+      rw [degree_eq_natDegree y.1.2.1.ne_zero, degree_eq_natDegree y.2.2.1.ne_zero,
+        y.1.2.2, y.2.2.2]
+      exact_mod_cast hmn
+    have hmonic : (y.1.1 + y.2.1).Monic := by
+      rw [add_comm]
+      exact y.2.2.1.add_of_left hdeg
+    have hnat : (y.1.1 + y.2.1).natDegree = n := by
+      rw [natDegree_add_eq_right_of_natDegree_lt (by rw [y.1.2.2, y.2.2.2]; exact hmn),
+        y.2.2.2]
+    refine ⟨(⟨y.1.1 + y.2.1, hmonic, hnat⟩, y.1), ?_, ?_⟩
+    · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      refine ⟨hPi, ?_⟩
+      show Irreducible ((y.1.1 + y.2.1) - y.1.1)
+      rw [add_sub_cancel_left]
+      exact hQi
+    · refine Prod.ext rfl (Subtype.ext ?_)
+      show (y.1.1 + y.2.1) - y.1.1 = y.2.1
+      exact add_sub_cancel_left _ _
+
+/-- `irredPairSet` 的基数是个数之积。 -/
+theorem card_irredPairSet (m n : ℕ) :
+    (irredPairSet m n).card = irredCount m * irredCount n := by
+  classical
+  unfold irredPairSet irredCount
+  rw [show (Finset.univ : Finset ({P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n})) = Finset.univ ×ˢ Finset.univ from
+    Finset.univ_product_univ.symm]
+  rw [show ((Finset.univ ×ˢ Finset.univ : Finset ({P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n})).filter
+      (fun y => Irreducible y.1.1 ∧ Irreducible y.2.1)) =
+      (Finset.univ.filter (fun P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} =>
+        Irreducible P.1)).product
+      (Finset.univ.filter (fun Q : {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n} =>
+        Irreducible Q.1)) from by
+    ext y
+    simp [Finset.mem_product]]
+  exact Finset.card_product _ _
+
+/-- 目标和等于 `repPairSet` 的基数。 -/
+theorem sum_polyRepCount_eq_card (m n : ℕ) :
+    (∑ F : {F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n}, polyRepCount F.1 m)
+      = (repPairSet m n).card := by
+  classical
+  unfold repPairSet
+  rw [show (Finset.univ : Finset ({F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n} ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m})) = Finset.univ ×ˢ Finset.univ from
+    Finset.univ_product_univ.symm]
+  rw [Finset.card_filter, Finset.sum_product]
+  refine Finset.sum_congr rfl (fun F _ => ?_)
+  rw [polyRepCount, Finset.card_filter]
+
+/-- 总供给恒等式：`Σ_F R_m(F) = I(m)·I(n)`。 -/
+theorem sum_polyRepCount {m n : ℕ} (hmn : m < n) :
+    (∑ F : {F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n}, polyRepCount F.1 m)
+      = irredCount m * irredCount n := by
+  rw [sum_polyRepCount_eq_card, card_repPairs_eq hmn, card_irredPairSet]
+
+end Supply
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -791,5 +896,7 @@ end PositivityCriterion
 #print axioms properPowers_card_le
 #print axioms polyError_le_cubic
 #print axioms polyRepCount_pos_of_weighted
+#print axioms card_repPairs_eq
+#print axioms sum_polyRepCount
 
 end FormalDerivativeParity
