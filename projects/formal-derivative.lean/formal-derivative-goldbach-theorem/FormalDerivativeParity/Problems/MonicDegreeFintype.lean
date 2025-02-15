@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Degree.Domain
 import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.Algebra.Field.ZMod
@@ -880,6 +881,33 @@ theorem sum_polyRepCount {m n : ℕ} (hmn : m < n) :
 
 end Supply
 
+section Shifted
+
+open scoped BigOperators
+
+/-- 差 `h` 上 `d` 次首一不可约对（`P` 与 `P + h`）的个数。 -/
+noncomputable def shiftCount (d : ℕ) (h : (ZMod 3)[X]) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun P : {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = d} =>
+    Irreducible P.1 ∧ Irreducible (P.1 + h))).card
+
+/-- `shiftCount` 不超过不可约个数。 -/
+theorem shiftCount_le_irredCount (d : ℕ) (h : (ZMod 3)[X]) :
+    shiftCount d h ≤ irredCount d := by
+  classical
+  unfold shiftCount irredCount
+  apply Finset.card_le_card
+  intro P hP
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hP ⊢
+  exact hP.1
+
+/-- 次数 `< m` 的多项式构成有限类型。 -/
+noncomputable def shiftIndexFintype (m : ℕ) :
+    Fintype (Polynomial.degreeLT (ZMod 3) m) :=
+  Fintype.ofEquiv (Fin m → ZMod 3) (Polynomial.degreeLTEquiv (ZMod 3) m).symm
+
+end Shifted
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -898,5 +926,6 @@ end Supply
 #print axioms polyRepCount_pos_of_weighted
 #print axioms card_repPairs_eq
 #print axioms sum_polyRepCount
+#print axioms shiftCount_le_irredCount
 
 end FormalDerivativeParity
