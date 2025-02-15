@@ -902,11 +902,37 @@ theorem shiftCount_le_irredCount (d : ℕ) (h : (ZMod 3)[X]) :
   exact hP.1
 
 /-- 次数 `< m` 的多项式构成有限类型。 -/
-noncomputable def shiftIndexFintype (m : ℕ) :
+noncomputable instance shiftIndexFintype (m : ℕ) :
     Fintype (Polynomial.degreeLT (ZMod 3) m) :=
   Fintype.ofEquiv (Fin m → ZMod 3) (Polynomial.degreeLTEquiv (ZMod 3) m).symm
 
 end Shifted
+
+section SecondMoment
+
+open scoped BigOperators
+
+/-- 目标与其两个表示构成的三元组：`(F, P₁, P₂)`，两端都不可约。 -/
+noncomputable def repTripleSet (m n : ℕ) :
+    Finset ({F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n} ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m}) := by
+  classical
+  exact Finset.univ.filter (fun x =>
+    Irreducible x.2.1.1 ∧ Irreducible (x.1.1 - x.2.1.1) ∧
+      Irreducible x.2.2.1 ∧ Irreducible (x.1.1 - x.2.2.1))
+
+/-- 差 `h`（次数 `< m`）与差对 `(P, Q)`：`P` 与 `P + h`、`Q` 与 `Q + h` 均不可约。 -/
+noncomputable def shiftedPairSet (m n : ℕ) :
+    Finset (Polynomial.degreeLT (ZMod 3) m ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n}) := by
+  classical
+  exact Finset.univ.filter (fun x =>
+    Irreducible x.2.1.1 ∧ Irreducible (x.2.1.1 + (x.1.1 : (ZMod 3)[X])) ∧
+      Irreducible x.2.2.1 ∧ Irreducible (x.2.2.1 + (x.1.1 : (ZMod 3)[X])))
+
+end SecondMoment
 
 -- 公理审计
 #print axioms card_monicDegree
