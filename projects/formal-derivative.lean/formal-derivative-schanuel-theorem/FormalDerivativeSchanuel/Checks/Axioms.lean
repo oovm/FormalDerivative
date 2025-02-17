@@ -25,6 +25,7 @@ import FormalDerivativeSchanuel.AxResidue
 import FormalDerivativeSchanuel.AxDiffStructure
 import FormalDerivativeSchanuel.AxRowRelation
 import FormalDerivativeSchanuel.AxRowSpan
+import FormalDerivativeSchanuel.AxLogIndependence
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -159,3 +160,14 @@ import FormalDerivativeSchanuel.AxRowSpan
 #print axioms FormalDerivativeSchanuel.AxRowSpan.dotLinear
 #print axioms FormalDerivativeSchanuel.AxRowSpan.dotLinear_row
 #print axioms FormalDerivativeSchanuel.AxRowSpan.constant_relation_free
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.sum_deriv_smul_eq_zero
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.linearIndependent_of_cartan
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.exists_rowData
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.pairingForm_linearIndependent
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.finrank_kaehler_ge_card_add_one
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.coordPairingForm_map
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.coordPairingForm_linearIndependent
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.lift_coordPairingForm_K
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.restrictDerivation
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.restrictDerivation_coordPairingForm
+#print axioms FormalDerivativeSchanuel.AxLogIndependence.finrank_coordKaehler_ge_card_add_one
