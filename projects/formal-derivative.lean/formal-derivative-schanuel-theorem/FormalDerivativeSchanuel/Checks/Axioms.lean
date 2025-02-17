@@ -24,6 +24,7 @@ import FormalDerivativeSchanuel.AxResidueOrder
 import FormalDerivativeSchanuel.AxResidue
 import FormalDerivativeSchanuel.AxDiffStructure
 import FormalDerivativeSchanuel.AxRowRelation
+import FormalDerivativeSchanuel.AxRowSpan
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -152,3 +153,9 @@ import FormalDerivativeSchanuel.AxRowRelation
 #print axioms FormalDerivativeSchanuel.AxRowRelation.coord_relation_of_K_relation
 #print axioms FormalDerivativeSchanuel.DerivationExtension.Ext.exists_derivation_extension_z
 #print axioms FormalDerivativeSchanuel.DerivationExtension.exists_derivation_extension
+#print axioms FormalDerivativeSchanuel.AxRowSpan.rat_exists_int_mul
+#print axioms FormalDerivativeSchanuel.AxRowSpan.dual_apply_eq_sum
+#print axioms FormalDerivativeSchanuel.AxRowSpan.row_span_top
+#print axioms FormalDerivativeSchanuel.AxRowSpan.dotLinear
+#print axioms FormalDerivativeSchanuel.AxRowSpan.dotLinear_row
+#print axioms FormalDerivativeSchanuel.AxRowSpan.constant_relation_free

@@ -20,3 +20,4 @@ import FormalDerivativeSchanuel.AxN2Norm
 import FormalDerivativeSchanuel.AxN2CharP
 import FormalDerivativeSchanuel.RatFuncDifferential
 import FormalDerivativeSchanuel.DerivationExtension
+import FormalDerivativeSchanuel.AxRowSpan
