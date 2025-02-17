@@ -934,6 +934,31 @@ noncomputable def shiftedPairSet (m n : ℕ) :
 
 end SecondMoment
 
+section SecondMomentAux
+
+/-- 两个同次首一多项式之差次数严格更小。 -/
+theorem degree_sub_lt_of_monic {P Q : (ZMod 3)[X]} (hP : P.Monic) (hQ : Q.Monic)
+    (hdeg : Q.natDegree = P.natDegree) : (P - Q).degree < (P.natDegree : WithBot ℕ) := by
+  rw [degree_lt_iff_coeff_zero]
+  intro k hk
+  rcases lt_or_eq_of_le hk with hlt | rfl
+  · rw [coeff_sub, coeff_eq_zero_of_natDegree_lt (by omega),
+      coeff_eq_zero_of_natDegree_lt (by omega), sub_zero]
+  · rw [coeff_sub, hP.coeff_natDegree, ← hdeg, hQ.coeff_natDegree, sub_self]
+
+/-- 加一个次数更小的多项式保持首一与次数。 -/
+theorem monic_add_of_natDegree_lt {P h : (ZMod 3)[X]} (hP : P.Monic)
+    (hh : h.natDegree < P.natDegree) :
+    (P + h).Monic ∧ (P + h).natDegree = P.natDegree := by
+  rcases eq_or_ne h 0 with rfl | hh0
+  · exact ⟨by simpa using hP, by simp⟩
+  · have hd : h.degree < P.degree := by
+      rw [degree_eq_natDegree hh0, degree_eq_natDegree hP.ne_zero]
+      exact_mod_cast hh
+    exact ⟨hP.add_of_left hd, natDegree_add_eq_left_of_natDegree_lt hh⟩
+
+end SecondMomentAux
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -953,5 +978,7 @@ end SecondMoment
 #print axioms card_repPairs_eq
 #print axioms sum_polyRepCount
 #print axioms shiftCount_le_irredCount
+#print axioms degree_sub_lt_of_monic
+#print axioms monic_add_of_natDegree_lt
 
 end FormalDerivativeParity
