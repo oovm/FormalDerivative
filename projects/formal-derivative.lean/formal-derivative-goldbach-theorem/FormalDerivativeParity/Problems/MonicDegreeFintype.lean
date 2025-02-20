@@ -959,6 +959,116 @@ theorem monic_add_of_natDegree_lt {P h : (ZMod 3)[X]} (hP : P.Monic)
 
 end SecondMomentAux
 
+section SecondMomentBij
+
+/-- `degreeLT` 成员的多项式次数严格小于指标（指标为正时）。 -/
+theorem natDegree_lt_of_mem_degreeLT {h : (ZMod 3)[X]} {m : ℕ}
+    (hh : h ∈ Polynomial.degreeLT (ZMod 3) m) (hm : 1 ≤ m) : h.natDegree < m := by
+  rcases eq_or_ne h 0 with rfl | h0
+  · rw [natDegree_zero]
+    omega
+  · have h1 := mem_degreeLT.mp hh
+    rw [degree_eq_natDegree h0] at h1
+    exact_mod_cast h1
+
+/-- 三元组与差对一一对应：`(F, P₁, P₂) ↦ (P₂ − P₁, P₁, F − P₂)`。 -/
+theorem card_repTriple_eq {m n : ℕ} (hm1 : 1 ≤ m) (hmn : m < n) :
+    (repTripleSet m n).card = (shiftedPairSet m n).card := by
+  classical
+  unfold repTripleSet shiftedPairSet
+  refine Finset.card_bij
+    (fun (x : {F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n} ×
+        {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+        {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m}) _ =>
+      (⟨x.2.2.1 - x.2.1.1, mem_degreeLT.mpr (by
+        have h := degree_sub_lt_of_monic x.2.2.2.1 x.2.1.2.1
+          (by rw [x.2.1.2.2, x.2.2.2.2])
+        rwa [x.2.2.2.2] at h)⟩,
+       x.2.1,
+       (⟨x.1.1 - x.2.2.1, x.1.2.1.sub_of_left (by
+          rw [degree_eq_natDegree x.1.2.1.ne_zero, degree_eq_natDegree x.2.2.2.1.ne_zero,
+            x.1.2.2, x.2.2.2.2]
+          exact_mod_cast hmn),
+        natDegree_sub_complement x.1.2.2 x.2.2.2.2 hmn⟩ :
+        {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n}))) ?_ ?_ ?_
+  · intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
+    refine ⟨hx.1, ?_, hx.2.2.2, ?_⟩
+    · show Irreducible (x.2.1.1 + (x.2.2.1 - x.2.1.1))
+      rw [add_sub_cancel]
+      exact hx.2.2.1
+    · show Irreducible (x.1.1 - x.2.2.1 + (x.2.2.1 - x.2.1.1))
+      have h : x.1.1 - x.2.2.1 + (x.2.2.1 - x.2.1.1) = x.1.1 - x.2.1.1 := by ring
+      rw [h]
+      exact hx.2.1
+  · intro x _ y _ hxy
+    simp only [Prod.mk.injEq] at hxy
+    obtain ⟨hh, hP, hQ⟩ := hxy
+    have h1 : x.2.1 = y.2.1 := hP
+    have hQ' : x.1.1 - x.2.2.1 = y.1.1 - y.2.2.1 := Subtype.ext_iff.mp hQ
+    have hh' : x.2.2.1 - x.2.1.1 = y.2.2.1 - y.2.1.1 := Subtype.ext_iff.mp hh
+    have h11 : x.2.1.1 = y.2.1.1 := Subtype.ext_iff.mp h1
+    have hP2 : x.2.2.1 = y.2.2.1 := by
+      have h := hh'
+      rw [h11] at h
+      have h2 : x.2.2.1 - y.2.1.1 + y.2.1.1 = y.2.2.1 - y.2.1.1 + y.2.1.1 := by rw [h]
+      rwa [sub_add_cancel, sub_add_cancel] at h2
+    have hF : x.1.1 = y.1.1 := by
+      have h2 : x.1.1 - x.2.2.1 + x.2.2.1 = y.1.1 - y.2.2.1 + y.2.2.1 := by
+        rw [hQ', hP2]
+      rwa [sub_add_cancel, sub_add_cancel] at h2
+    exact Prod.ext (Subtype.ext hF) (Prod.ext h1 (Subtype.ext hP2))
+  · intro y hy
+    rw [Finset.mem_filter] at hy
+    obtain ⟨-, hPi, hPhi, hQi, hQhi⟩ := hy
+    have hhm : (y.1.1 : (ZMod 3)[X]).natDegree < m := natDegree_lt_of_mem_degreeLT y.1.2 hm1
+    have hPh : (y.2.1.1 + (y.1.1 : (ZMod 3)[X])).Monic ∧
+        (y.2.1.1 + (y.1.1 : (ZMod 3)[X])).natDegree = m := by
+      have h := monic_add_of_natDegree_lt y.2.1.2.1
+        (show (y.1.1 : (ZMod 3)[X]).natDegree < y.2.1.1.natDegree from by
+          rw [y.2.1.2.2]
+          exact hhm)
+      exact ⟨h.1, h.2.trans y.2.1.2.2⟩
+    have hQh : (y.2.2.1 + (y.1.1 : (ZMod 3)[X])).Monic ∧
+        (y.2.2.1 + (y.1.1 : (ZMod 3)[X])).natDegree = n := by
+      have h := monic_add_of_natDegree_lt y.2.2.2.1
+        (show (y.1.1 : (ZMod 3)[X]).natDegree < y.2.2.1.natDegree from by
+          rw [y.2.2.2.2]
+          exact lt_trans hhm hmn)
+      exact ⟨h.1, h.2.trans y.2.2.2.2⟩
+    have hF : (y.2.1.1 + (y.2.2.1 + (y.1.1 : (ZMod 3)[X]))).Monic ∧
+        (y.2.1.1 + (y.2.2.1 + (y.1.1 : (ZMod 3)[X]))).natDegree = n := by
+      have hdegP : y.2.1.1.degree < (y.2.2.1 + (y.1.1 : (ZMod 3)[X])).degree := by
+        rw [degree_eq_natDegree y.2.1.2.1.ne_zero, degree_eq_natDegree hQh.1.ne_zero,
+          y.2.1.2.2, hQh.2]
+        exact_mod_cast hmn
+      refine ⟨?_, ?_⟩
+      · rw [add_comm]
+        exact hQh.1.add_of_left hdegP
+      · rw [natDegree_add_eq_right_of_natDegree_lt
+          (by rw [y.2.1.2.2, hQh.2]; exact hmn), hQh.2]
+    refine ⟨(⟨y.2.1.1 + (y.2.2.1 + (y.1.1 : (ZMod 3)[X])), hF.1, hF.2⟩, y.2.1,
+      ⟨y.2.1.1 + (y.1.1 : (ZMod 3)[X]), hPh.1, hPh.2⟩), ?_, ?_⟩
+    · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      refine ⟨hPi, ?_, hPhi, ?_⟩
+      · show Irreducible ((y.2.1.1 + (y.2.2.1 + (y.1.1 : (ZMod 3)[X]))) - y.2.1.1)
+        rw [add_sub_cancel_left]
+        exact hQhi
+      · show Irreducible ((y.2.1.1 + (y.2.2.1 + (y.1.1 : (ZMod 3)[X]))) -
+            (y.2.1.1 + (y.1.1 : (ZMod 3)[X])))
+        have h : (y.2.1.1 + (y.2.2.1 + (y.1.1 : (ZMod 3)[X]))) -
+            (y.2.1.1 + (y.1.1 : (ZMod 3)[X])) = (y.2.2.1 : (ZMod 3)[X]) := by ring
+        rw [h]
+        exact hQi
+    · refine Prod.ext (Subtype.ext ?_) (Prod.ext rfl (Subtype.ext ?_))
+      · show (y.2.1.1 + (y.1.1 : (ZMod 3)[X])) - y.2.1.1 = (y.1.1 : (ZMod 3)[X])
+        ring
+      · show (y.2.1.1 + (y.2.2.1 + (y.1.1 : (ZMod 3)[X]))) -
+            (y.2.1.1 + (y.1.1 : (ZMod 3)[X])) = (y.2.2.1 : (ZMod 3)[X])
+        ring
+
+end SecondMomentBij
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -980,5 +1090,7 @@ end SecondMomentAux
 #print axioms shiftCount_le_irredCount
 #print axioms degree_sub_lt_of_monic
 #print axioms monic_add_of_natDegree_lt
+#print axioms natDegree_lt_of_mem_degreeLT
+#print axioms card_repTriple_eq
 
 end FormalDerivativeParity
