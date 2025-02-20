@@ -1069,6 +1069,81 @@ theorem card_repTriple_eq {m n : ℕ} (hm1 : 1 ≤ m) (hmn : m < n) :
 
 end SecondMomentBij
 
+section SecondMomentSum
+
+open scoped BigOperators
+
+/-- 差对集合的基数等于 `Σ_h C_m(h)·C_n(h)`。 -/
+theorem card_shiftPair_eq_sum (m n : ℕ) :
+    (shiftedPairSet m n).card =
+      ∑ h : Polynomial.degreeLT (ZMod 3) m,
+        shiftCount m (h : (ZMod 3)[X]) * shiftCount n (h : (ZMod 3)[X]) := by
+  classical
+  unfold shiftedPairSet
+  rw [show (Finset.univ : Finset (Polynomial.degreeLT (ZMod 3) m ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n})) =
+      Finset.univ ×ˢ Finset.univ from Finset.univ_product_univ.symm]
+  rw [show (Finset.univ : Finset ({P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {Q : (ZMod 3)[X] // Q.Monic ∧ Q.natDegree = n})) =
+      Finset.univ ×ˢ Finset.univ from Finset.univ_product_univ.symm]
+  rw [Finset.card_filter, Finset.sum_product]
+  refine Finset.sum_congr rfl (fun h _ => ?_)
+  rw [Finset.sum_product]
+  rw [shiftCount, shiftCount, Finset.card_filter, Finset.card_filter, Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl (fun P _ => ?_)
+  refine Finset.sum_congr rfl (fun Q _ => ?_)
+  by_cases h1 : Irreducible P.1 ∧ Irreducible (P.1 + (h : (ZMod 3)[X]))
+  · by_cases h2 : Irreducible Q.1 ∧ Irreducible (Q.1 + (h : (ZMod 3)[X]))
+    · simp [h1, h2]
+    · simp [h1, h2]
+  · by_cases h2 : Irreducible Q.1 ∧ Irreducible (Q.1 + (h : (ZMod 3)[X]))
+    · simp [h1, h2]
+    · simp [h1, h2]
+
+end SecondMomentSum
+
+section SecondMomentFinal
+
+open scoped BigOperators
+
+/-- 三元组基数等于 `Σ_F R_m(F)²`。 -/
+theorem card_repTriple_eq_sum (m n : ℕ) :
+    (repTripleSet m n).card =
+      ∑ F : {F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n}, polyRepCount F.1 m ^ 2 := by
+  classical
+  unfold repTripleSet
+  rw [show (Finset.univ : Finset ({F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n} ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m})) =
+      Finset.univ ×ˢ Finset.univ from Finset.univ_product_univ.symm]
+  rw [show (Finset.univ : Finset ({P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m} ×
+      {P : (ZMod 3)[X] // P.Monic ∧ P.natDegree = m})) =
+      Finset.univ ×ˢ Finset.univ from Finset.univ_product_univ.symm]
+  rw [Finset.card_filter, Finset.sum_product]
+  refine Finset.sum_congr rfl (fun F _ => ?_)
+  rw [Finset.sum_product]
+  simp only [pow_two, polyRepCount, Finset.card_filter]
+  rw [Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl (fun P1 _ => ?_)
+  refine Finset.sum_congr rfl (fun P2 _ => ?_)
+  by_cases h1 : Irreducible P1.1 ∧ Irreducible (F.1 - P1.1)
+  · by_cases h2 : Irreducible P2.1 ∧ Irreducible (F.1 - P2.1)
+    · simp [h1, h2]
+    · simp [h1, h2]
+  · by_cases h2 : Irreducible P2.1 ∧ Irreducible (F.1 - P2.1)
+    · simp [h1, h2]
+    · simp [h1, h2]
+
+/-- 二阶矩恒等式：`Σ_F R_m(F)² = Σ_h C_m(h)·C_n(h)`。 -/
+theorem sum_sq_polyRepCount {m n : ℕ} (hm1 : 1 ≤ m) (hmn : m < n) :
+    (∑ F : {F : (ZMod 3)[X] // F.Monic ∧ F.natDegree = n}, polyRepCount F.1 m ^ 2) =
+      ∑ h : Polynomial.degreeLT (ZMod 3) m,
+        shiftCount m (h : (ZMod 3)[X]) * shiftCount n (h : (ZMod 3)[X]) := by
+  rw [← card_repTriple_eq_sum, card_repTriple_eq hm1 hmn, card_shiftPair_eq_sum]
+
+end SecondMomentFinal
+
 -- 公理审计
 #print axioms card_monicDegree
 #print axioms irredCount_mul_le
@@ -1092,5 +1167,7 @@ end SecondMomentBij
 #print axioms monic_add_of_natDegree_lt
 #print axioms natDegree_lt_of_mem_degreeLT
 #print axioms card_repTriple_eq
+#print axioms card_repTriple_eq_sum
+#print axioms sum_sq_polyRepCount
 
 end FormalDerivativeParity
