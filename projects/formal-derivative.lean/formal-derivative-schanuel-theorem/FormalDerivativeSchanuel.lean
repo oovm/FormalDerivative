@@ -22,3 +22,4 @@ import FormalDerivativeSchanuel.RatFuncDifferential
 import FormalDerivativeSchanuel.DerivationExtension
 import FormalDerivativeSchanuel.AxRowSpan
 import FormalDerivativeSchanuel.AxLogIndependence
+import FormalDerivativeSchanuel.AxStatements
