@@ -240,3 +240,6 @@ open FormalDerivativeParity
 #print axioms f2_locallyAdmissible_iff
 #print axioms f2_goldbach_two_local_zeros
 #print axioms f2Obstruction_spec
+#print axioms hasGoldbachAtDegree_of_polyRepCount_pos
+#print axioms hasGoldbachAtDegree_of_weighted_gt
+#print axioms fixedFieldGoldbach_of_weighted_bound
