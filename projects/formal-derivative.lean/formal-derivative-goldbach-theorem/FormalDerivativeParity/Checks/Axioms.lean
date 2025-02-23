@@ -243,3 +243,7 @@ open FormalDerivativeParity
 #print axioms hasGoldbachAtDegree_of_polyRepCount_pos
 #print axioms hasGoldbachAtDegree_of_weighted_gt
 #print axioms fixedFieldGoldbach_of_weighted_bound
+#print axioms card_residues
+#print axioms eq_modByMonic_of_dvd_sub
+#print axioms card_avoiding_residues_of_dvd
+#print axioms card_avoiding_residues_of_not_dvd
