@@ -90,6 +90,40 @@ theorem card_dvd (P : F[X]) (hP : P.Monic) {d n : ℕ} (hd : P.natDegree = d) (h
         exact hmulDiv p.1 p.2 }
   rw [← Nat.card_congr e, Nat.card_eq_fintype_card, card_monicDeg]
 
+/-- 与固定余数 `r`（`deg r < d`）同余的 `n` 次首一样本数同样是 `q ^ (n - d)`：
+`p ↦ p - r` 把“`P ∣ p - r`”的样本双射到“`P ∣ p`”的样本。 -/
+theorem card_dvd_sub (P r : F[X]) (hP : P.Monic) {d n : ℕ} (hd : P.natDegree = d)
+    (hr : r.degree < ((d : ℕ) : WithBot ℕ)) (h : d ≤ n) :
+    Nat.card { p : MonicDeg (F := F) n // P ∣ p.1 - r } = Fintype.card F ^ (n - d) := by
+  classical
+  have hrn : r.degree < ((n : ℕ) : WithBot ℕ) :=
+    lt_of_lt_of_le hr (by exact_mod_cast h)
+  have key : ∀ p : MonicDeg (F := F) n, r.degree < p.1.degree := by
+    intro p
+    rw [degree_eq_natDegree p.2.1.ne_zero, p.2.2]
+    exact hrn
+  let e' : { p : MonicDeg (F := F) n // P ∣ p.1 - r } ≃
+      { p : MonicDeg (F := F) n // P ∣ p.1 } :=
+    { toFun := fun p => ⟨⟨p.1.1 - r, p.1.2.1.sub_of_left (key p.1), by
+          rw [sub_eq_add_neg, natDegree_add_eq_left_of_degree_lt (by
+            rw [degree_neg]
+            exact key p.1), p.1.2.2]⟩, p.2⟩
+      invFun := fun p => ⟨⟨p.1.1 + r, p.1.2.1.add_of_left (key p.1), by
+          rw [natDegree_add_eq_left_of_degree_lt (key p.1), p.1.2.2]⟩, by
+          simpa using p.2⟩
+      left_inv := fun p => by
+        apply Subtype.ext
+        apply Subtype.ext
+        show (p.1.1 - r) + r = p.1.1
+        ring
+      right_inv := fun p => by
+        apply Subtype.ext
+        apply Subtype.ext
+        show (p.1.1 + r) - r = p.1.1
+        ring }
+  rw [Nat.card_congr e']
+  exact card_dvd P hP hd h
+
 /-- `P * Q` 整除的 `n` 次首一样本恰有 `q ^ (n - (d + e))` 个。 -/
 theorem card_dvd_mul (P Q : F[X]) (hP : P.Monic) (hQ : Q.Monic)
     {d e n : ℕ} (hd : P.natDegree = d) (he : Q.natDegree = e) (h : d + e ≤ n) :
