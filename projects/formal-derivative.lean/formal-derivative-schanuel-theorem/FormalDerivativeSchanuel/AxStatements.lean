@@ -37,16 +37,19 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 签收 `n = 1` 情形：模常数有理独立在该情形等价于 `D x ≠ 0`，代数独立给出
 `C(x,y)` 的超越次数为 `2`。
 
-`n ≥ 2` 的完整命题尚未签收。按当前路线，从标准前提推出
-[AxLogIndependence.finrank_coordKaehler_ge_card_add_one](./AxLogIndependence.lean)
-还需两条推论：
+`n ≥ 2` 的完整命题已在 [AxTrdeg.axSchanuelSingle](./AxTrdeg.lean) 无条件签收。
+路线不再依赖 `finrank Ω = trdeg`：
 
-1. 有限生成性：`Module.Finite C Ω(C(x,y)⁄C)`；
-2. 微分维数等于超越次数：`(finrank_C Ω(C(x,y)⁄C) : Cardinal) = trdeg_C C(x,y)`。
+1. [AxTrdeg.rank_kaehler_le_mk_of_isTranscendenceBasis](./AxTrdeg.lean)：
+   任取超越基 `B`，`Ω(E⁄C)` 被 `{dt : t ∈ B}` 张成，故 `rank Ω ≤ #B = trdeg_C E`；
+   证明用导子在可分代数扩张上消失，不调用 Kähler–超越次数等式。
+2. [AxTrdeg.coordPairingForm_option_linearIndependent](./AxTrdeg.lean)：
+   `n` 个配对形式与一个非零 `dxᵢ` 联合 `E`-线性无关。
+3. `LinearIndependent.cardinal_le_rank` 与 `rank_span_le` 给出
+   `n + 1 ≤ rank Ω ≤ trdeg_C C(x,y)`。
 
-第 2 条是 mathlib 目前缺失的 Kähler–超越次数接口；本文件不把它当作已证，
-也不引入 `sorry` 或新公理。标准前提中的乘法独立与 `∃ i, D xᵢ ≠ 0` 已经由
-`hmod` 推出（见下方辅助引理），不再作为顶层命题的额外假设。
+`axSchanuelSingle_of_differentialDim` 保留为使用 `finrank` 的另一条条件性路径，
+它不再是相对顶层命题的缺口。
 -/
 
 set_option maxHeartbeats 1600000
@@ -82,19 +85,19 @@ def AxSchanuelSingle : Prop :=
 
 /-! ## 标准前提的两个推论 -/
 
-/-- 模常数有理独立推出某个 `D xᵢ ≠ 0`（`n ≥ 1`）。 -/
+/-- 模常数有理独立推出某个 `D xᵢ ≠ 0`（非空指标集）。 -/
 theorem exists_deriv_ne_zero_of_modConstant
     {K : Type*} [Field K] [CharZero K] (D : K → K) (hD : IsDerivation D)
-    {n : ℕ} (hn : 1 ≤ n) (x : Fin n → K)
-    (hmod : ∀ q : Fin n → ℚ, (∑ i, q i • x i) ∈ constantSubfield D hD → q = 0) :
+    {ι : Type*} [Fintype ι] [Nonempty ι] (x : ι → K)
+    (hmod : ∀ q : ι → ℚ, (∑ i, q i • x i) ∈ constantSubfield D hD → q = 0) :
     ∃ i, D (x i) ≠ 0 := by
   classical
   by_contra h
   push Not at h
-  obtain ⟨j⟩ : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  obtain ⟨j⟩ := ‹Nonempty ι›
   have hmem : x j ∈ constantSubfield D hD := mem_constantSubfield.mpr (h j)
-  have hq := hmod (Pi.single j (1 : ℚ) : Fin n → ℚ) ?_
-  · have h1 : (Pi.single j (1 : ℚ) : Fin n → ℚ) j = 1 := by simp
+  have hq := hmod (Pi.single j (1 : ℚ) : ι → ℚ) ?_
+  · have h1 : (Pi.single j (1 : ℚ) : ι → ℚ) j = 1 := by simp
     rw [hq] at h1
     simp at h1
   · simpa [Pi.single_apply] using hmem
@@ -102,10 +105,10 @@ theorem exists_deriv_ne_zero_of_modConstant
 /-- 标准前提推出乘法独立：`∏ yᵢ^{bᵢ} ∈ C` 迫使 `b = 0`。 -/
 theorem multiplicative_independent_of_modConstant
     {K : Type*} [Field K] [CharZero K] (D : K → K) (hD : IsDerivation D)
-    {n : ℕ} (x : Fin n → K) (y : Fin n → Kˣ)
+    {ι : Type*} [Fintype ι] (x : ι → K) (y : ι → Kˣ)
     (hdy : ∀ i, D (y i : K) = (y i : K) * D (x i))
-    (hmod : ∀ q : Fin n → ℚ, (∑ i, q i • x i) ∈ constantSubfield D hD → q = 0) :
-    ∀ b : Fin n → ℤ, (∏ i, (y i : K) ^ b i) ∈ constantSubfield D hD → b = 0 := by
+    (hmod : ∀ q : ι → ℚ, (∑ i, q i • x i) ∈ constantSubfield D hD → q = 0) :
+    ∀ b : ι → ℤ, (∏ i, (y i : K) ^ b i) ∈ constantSubfield D hD → b = 0 := by
   classical
   intro b hb
   have hpair : ∀ i, D (x i) = unitLogDeriv D (y i) := by
@@ -185,8 +188,8 @@ theorem axSchanuelSingle_fin_one
 /-- **顶层命题的条件化归约**：在“坐标域 Kähler 模有限”与“微分维数等于超越次数”
 两条推论成立时，标准前提直接给出完整 Ax–Schanuel。
 
-这两条正是当前证明相对顶层命题仅剩的缺口；乘法独立与 `∃ i, D xᵢ ≠ 0`
-已由 `hmod` 推出，不出现在假设中。 -/
+这是使用 `finrank` 的条件性路径；无条件证明见
+[AxTrdeg.axSchanuelSingle](./AxTrdeg.lean)，它不以这两条为假设。 -/
 theorem axSchanuelSingle_of_differentialDim
     (hfin : ∀ (K : Type u) [Field K] [CharZero K] (D : K → K) (hD : IsDerivation D)
       (n : ℕ) (x : Fin n → K) (y : Fin n → Kˣ),
@@ -202,7 +205,8 @@ theorem axSchanuelSingle_of_differentialDim
     AxSchanuelSingle.{u} := by
   intro K _ _ D hD n hn x y hdy hmod
   have hind := multiplicative_independent_of_modConstant D hD x y hdy hmod
-  have hDx := exists_deriv_ne_zero_of_modConstant D hD hn x hmod
+  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  have hDx := exists_deriv_ne_zero_of_modConstant D hD x hmod
   have hpair : ∀ i, D (x i) = D (y i : K) / (y i : K) := by
     intro i
     have hy : (y i : K) ≠ 0 := (y i).ne_zero
