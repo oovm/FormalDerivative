@@ -108,6 +108,7 @@ open FormalDerivativeParity
 #print axioms two_not_square_in_ZsqrtNegFive
 #print axioms card_monicDeg
 #print axioms card_dvd
+#print axioms card_dvd_sub
 #print axioms card_dvd_mul
 #print axioms card_dvd_both
 #print axioms independent_card
