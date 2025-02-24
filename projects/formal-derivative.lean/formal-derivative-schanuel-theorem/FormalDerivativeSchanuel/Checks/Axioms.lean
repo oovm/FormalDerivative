@@ -27,6 +27,7 @@ import FormalDerivativeSchanuel.AxRowRelation
 import FormalDerivativeSchanuel.AxRowSpan
 import FormalDerivativeSchanuel.AxLogIndependence
 import FormalDerivativeSchanuel.AxStatements
+import FormalDerivativeSchanuel.AxTrdeg
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -178,3 +179,9 @@ import FormalDerivativeSchanuel.AxStatements
 #print axioms FormalDerivativeSchanuel.multiplicative_independent_of_modConstant
 #print axioms FormalDerivativeSchanuel.axSchanuelSingle_fin_one
 #print axioms FormalDerivativeSchanuel.axSchanuelSingle_of_differentialDim
+#print axioms FormalDerivativeSchanuel.AxTrdeg.deriv_eq_zero_of_kills_adjoin
+#print axioms FormalDerivativeSchanuel.AxTrdeg.deriv_eq_zero_of_isAlgebraic
+#print axioms FormalDerivativeSchanuel.AxTrdeg.rank_kaehler_le_mk_of_isTranscendenceBasis
+#print axioms FormalDerivativeSchanuel.AxTrdeg.coordPairingForm_option_linearIndependent
+#print axioms FormalDerivativeSchanuel.AxTrdeg.trdeg_coordField_ge_card_add_one
+#print axioms FormalDerivativeSchanuel.AxTrdeg.axSchanuelSingle
