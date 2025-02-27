@@ -248,3 +248,7 @@ open FormalDerivativeParity
 #print axioms eq_modByMonic_of_dvd_sub
 #print axioms card_avoiding_residues_of_dvd
 #print axioms card_avoiding_residues_of_not_dvd
+#print axioms card_residue_fiber
+#print axioms card_good_samples
+#print axioms card_good_samples_of_dvd
+#print axioms card_good_samples_of_not_dvd
