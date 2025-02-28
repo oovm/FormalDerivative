@@ -124,6 +124,24 @@ theorem card_dvd_sub (P r : F[X]) (hP : P.Monic) {d n : ℕ} (hd : P.natDegree =
   rw [Nat.card_congr e']
   exact card_dvd P hP hd h
 
+/-- 次数低于 `n` 的平移不改变 `n` 次首一性（减法方向）。 -/
+theorem monic_sub_of_degree_lt {p A : F[X]} {n : ℕ} (hp : p.Monic) (hpn : p.natDegree = n)
+    (hA : A.degree < ((n : ℕ) : WithBot ℕ)) : (p - A).Monic ∧ (p - A).natDegree = n := by
+  have hpdeg : p.degree = ((n : ℕ) : WithBot ℕ) := by
+    rw [degree_eq_natDegree hp.ne_zero, hpn]
+  have hlt : A.degree < p.degree := by rwa [hpdeg]
+  refine ⟨hp.sub_of_left hlt, ?_⟩
+  rw [sub_eq_add_neg, natDegree_add_eq_left_of_degree_lt (by rwa [degree_neg]), hpn]
+
+/-- 次数低于 `n` 的平移不改变 `n` 次首一性（加法方向）。 -/
+theorem monic_add_of_degree_lt {p A : F[X]} {n : ℕ} (hp : p.Monic) (hpn : p.natDegree = n)
+    (hA : A.degree < ((n : ℕ) : WithBot ℕ)) : (p + A).Monic ∧ (p + A).natDegree = n := by
+  have hpdeg : p.degree = ((n : ℕ) : WithBot ℕ) := by
+    rw [degree_eq_natDegree hp.ne_zero, hpn]
+  have hlt : A.degree < p.degree := by rwa [hpdeg]
+  refine ⟨hp.add_of_left hlt, ?_⟩
+  rw [natDegree_add_eq_left_of_degree_lt hlt, hpn]
+
 /-- `P * Q` 整除的 `n` 次首一样本恰有 `q ^ (n - (d + e))` 个。 -/
 theorem card_dvd_mul (P Q : F[X]) (hP : P.Monic) (hQ : Q.Monic)
     {d e n : ℕ} (hd : P.natDegree = d) (he : Q.natDegree = e) (h : d + e ≤ n) :
@@ -319,5 +337,41 @@ theorem card_fixed_sum_self (P A : F[X]) (hP : P.Monic) {d n : ℕ}
     haveI : IsEmpty { p : MonicDeg (F := F) n // P ∣ p.1 ∧ P ∣ A - p.1 } :=
       ⟨fun p => hPA ((fixed_sum_compat_iff p.2.1).mp p.2.2)⟩
     exact Nat.card_of_isEmpty
+
+/-- 两个互素模数、两个给定余数：`n` 次首一样本数仍为 `q ^ (n - (d + e))`。
+证明把 `p` 平移 `A` 化归到 `card_fixed_sum`。 -/
+theorem card_dvd_two {P Q A B : F[X]} (hP : P.Monic) (hQ : Q.Monic) (hcop : IsCoprime P Q)
+    {d e n : ℕ} (hd : P.natDegree = d) (he : Q.natDegree = e)
+    (ha : A.degree < ((d : ℕ) : WithBot ℕ)) (h : d + e ≤ n) :
+    Nat.card { p : MonicDeg (F := F) n // P ∣ p.1 - A ∧ Q ∣ p.1 - B }
+      = Fintype.card F ^ (n - (d + e)) := by
+  classical
+  have hAn : A.degree < ((n : ℕ) : WithBot ℕ) :=
+    lt_of_lt_of_le ha (by exact_mod_cast (le_trans (Nat.le_add_right d e) h))
+  let e' : { p : MonicDeg (F := F) n // P ∣ p.1 - A ∧ Q ∣ p.1 - B } ≃
+      { p : MonicDeg (F := F) n // P ∣ p.1 ∧ Q ∣ B - A - p.1 } :=
+    { toFun := fun p => ⟨⟨p.1.1 - A, (monic_sub_of_degree_lt p.1.2.1 p.1.2.2 hAn).1,
+          (monic_sub_of_degree_lt p.1.2.1 p.1.2.2 hAn).2⟩, p.2.1, by
+          have hsub : B - A - (p.1.1 - A) = -(p.1.1 - B) := by ring
+          rw [hsub]
+          exact dvd_neg.mpr p.2.2⟩
+      invFun := fun p => ⟨⟨p.1.1 + A, (monic_add_of_degree_lt p.1.2.1 p.1.2.2 hAn).1,
+          (monic_add_of_degree_lt p.1.2.1 p.1.2.2 hAn).2⟩, by
+          simpa using p.2.1, by
+          have hsub : p.1.1 + A - B = -(B - A - p.1.1) := by ring
+          rw [hsub]
+          exact dvd_neg.mpr p.2.2⟩
+      left_inv := fun p => by
+        apply Subtype.ext
+        apply Subtype.ext
+        show (p.1.1 - A) + A = p.1.1
+        ring
+      right_inv := fun p => by
+        apply Subtype.ext
+        apply Subtype.ext
+        show (p.1.1 + A) - A = p.1.1
+        ring }
+  rw [Nat.card_congr e']
+  exact card_fixed_sum P Q (B - A) hP hQ hcop hd he h
 
 end FormalDerivativeParity
