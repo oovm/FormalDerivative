@@ -253,3 +253,7 @@ open FormalDerivativeParity
 #print axioms card_good_samples
 #print axioms card_good_samples_of_dvd
 #print axioms card_good_samples_of_not_dvd
+#print axioms cube_eq_expand
+#print axioms coeff_cube_eq_zero
+#print axioms coeff_three_k_add_two
+#print axioms natDegree_dominant_sq
