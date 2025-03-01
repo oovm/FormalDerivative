@@ -368,6 +368,89 @@ theorem natDegree_dominant_sq {A B K : (ZMod 3)[X]} {k : ℕ}
         omega)) hlead'
   exact ⟨hKne, hKdeg, hsqdeg, hA_lt, hB_lt⟩
 
+/-- 在 `3i` 处三项之和的系数就是 `A.coeff i`。 -/
+theorem coeff_three_mul {A B C : (ZMod 3)[X]} (i : ℕ) :
+    (A ^ 3 + X * B ^ 3 + X ^ 2 * C ^ 3).coeff (3 * i) = A.coeff i := by
+  have h1 : (A ^ 3).coeff (3 * i) = A.coeff i := by
+    rw [cube_eq_expand, Nat.mul_comm 3 i, Polynomial.coeff_expand_mul (by norm_num)]
+  have h2 : (X * B ^ 3).coeff (3 * i) = 0 := by
+    rcases i with _ | j
+    · simpa using Polynomial.coeff_X_mul_zero (B ^ 3)
+    · refine coeff_X_mul_cube_eq_zero (by omega) ?_
+      have hsub : 3 * (j + 1) - 1 = 3 * j + 2 := by omega
+      rw [hsub]
+      omega
+  have h3 : (X ^ 2 * C ^ 3).coeff (3 * i) = 0 := by
+    rcases i with _ | j
+    · rw [show 3 * 0 = 0 by norm_num, Polynomial.coeff_X_pow_mul', if_neg (by omega)]
+    · refine coeff_X_sq_mul_cube_eq_zero (by omega) ?_
+      have hsub : 3 * (j + 1) - 2 = 3 * j + 1 := by omega
+      rw [hsub]
+      omega
+  rw [coeff_add, coeff_add, h1, h2, h3, add_zero, add_zero]
+
+/-- 在 `3i+1` 处三项之和的系数就是 `B.coeff i`。 -/
+theorem coeff_three_mul_add_one {A B C : (ZMod 3)[X]} (i : ℕ) :
+    (A ^ 3 + X * B ^ 3 + X ^ 2 * C ^ 3).coeff (3 * i + 1) = B.coeff i := by
+  have h1 : (A ^ 3).coeff (3 * i + 1) = 0 := coeff_cube_eq_zero (by omega)
+  have h2 : (X * B ^ 3).coeff (3 * i + 1) = B.coeff i := by
+    rw [show X * B ^ 3 = X ^ 1 * B ^ 3 by ring, Polynomial.coeff_X_pow_mul',
+      if_pos (by omega)]
+    have hsub : 3 * i + 1 - 1 = 3 * i := by omega
+    rw [hsub, cube_eq_expand, Nat.mul_comm 3 i, Polynomial.coeff_expand_mul (by norm_num)]
+  have h3 : (X ^ 2 * C ^ 3).coeff (3 * i + 1) = 0 := by
+    rcases i with _ | j
+    · rw [show 3 * 0 + 1 = 1 by norm_num, Polynomial.coeff_X_pow_mul', if_neg (by omega)]
+    · refine coeff_X_sq_mul_cube_eq_zero (by omega) ?_
+      have hsub : 3 * (j + 1) + 1 - 2 = 3 * j + 2 := by omega
+      rw [hsub]
+      omega
+  rw [coeff_add, coeff_add, h1, h2, h3, zero_add, add_zero]
+
+/-- 立方分解唯一：三个系数块由和唯一确定。 -/
+theorem cube_decomposition_unique {A₁ B₁ C₁ A₂ B₂ C₂ : (ZMod 3)[X]}
+    (h : A₁ ^ 3 + X * B₁ ^ 3 + X ^ 2 * C₁ ^ 3 =
+      A₂ ^ 3 + X * B₂ ^ 3 + X ^ 2 * C₂ ^ 3) :
+    A₁ = A₂ ∧ B₁ = B₂ ∧ C₁ = C₂ := by
+  have hA : A₁ = A₂ := by
+    ext i
+    have hh := congrArg (fun p : (ZMod 3)[X] => p.coeff (3 * i)) h
+    rw [coeff_three_mul, coeff_three_mul] at hh
+    exact hh
+  have hB : B₁ = B₂ := by
+    ext i
+    have hh := congrArg (fun p : (ZMod 3)[X] => p.coeff (3 * i + 1)) h
+    rw [coeff_three_mul_add_one, coeff_three_mul_add_one] at hh
+    exact hh
+  have hC : C₁ = C₂ := by
+    ext i
+    have hh := congrArg (fun p : (ZMod 3)[X] => p.coeff (3 * i + 2)) h
+    rw [coeff_three_k_add_two, coeff_three_k_add_two] at hh
+    simpa using hh
+  exact ⟨hA, hB, hC⟩
+
+/-- 只有两个立方项时分解也唯一。 -/
+theorem two_cube_decomposition_unique {A B A' B' : (ZMod 3)[X]}
+    (h : A ^ 3 + X * B ^ 3 = A' ^ 3 + X * B' ^ 3) : A = A' ∧ B = B' := by
+  have h' : A ^ 3 + X * B ^ 3 + X ^ 2 * (0 : (ZMod 3)[X]) ^ 3 =
+      A' ^ 3 + X * B' ^ 3 + X ^ 2 * (0 : (ZMod 3)[X]) ^ 3 := by
+    simpa using h
+  have hh := cube_decomposition_unique h'
+  exact ⟨hh.1, hh.2.1⟩
+
+/-- 同型立方分解下，导数相同等价于两个立方项相同。 -/
+theorem cube_terms_of_derivative {A B C A' B' C' : (ZMod 3)[X]}
+    (h : derivative (A ^ 3 + X * B ^ 3 + X ^ 2 * C ^ 3) =
+      derivative (A' ^ 3 + X * B' ^ 3 + X ^ 2 * C' ^ 3)) :
+    B = B' ∧ C = C' := by
+  rw [derivative_of_cube_decomposition rfl, derivative_of_cube_decomposition rfl] at h
+  have h' : B ^ 3 + X * (-C) ^ 3 = B' ^ 3 + X * (-C') ^ 3 := by
+    have h1 : B ^ 3 + X * (-C) ^ 3 = B ^ 3 - X * C ^ 3 := by ring
+    have h2 : B' ^ 3 + X * (-C') ^ 3 = B' ^ 3 - X * C' ^ 3 := by ring
+    rw [h1, h2, h]
+  have hh := two_cube_decomposition_unique h'
+  exact ⟨hh.1, neg_injective hh.2⟩
+
 end DominantSquare
 
 -- 公理审计
@@ -380,5 +463,10 @@ end DominantSquare
 #print axioms coeff_cube_eq_zero
 #print axioms coeff_three_k_add_two
 #print axioms natDegree_dominant_sq
+#print axioms coeff_three_mul
+#print axioms coeff_three_mul_add_one
+#print axioms cube_decomposition_unique
+#print axioms two_cube_decomposition_unique
+#print axioms cube_terms_of_derivative
 
 end FormalDerivativeParity
