@@ -257,3 +257,6 @@ open FormalDerivativeParity
 #print axioms coeff_cube_eq_zero
 #print axioms coeff_three_k_add_two
 #print axioms natDegree_dominant_sq
+#print axioms cube_decomposition_unique
+#print axioms two_cube_decomposition_unique
+#print axioms cube_terms_of_derivative
