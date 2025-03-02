@@ -260,3 +260,6 @@ open FormalDerivativeParity
 #print axioms cube_decomposition_unique
 #print axioms two_cube_decomposition_unique
 #print axioms cube_terms_of_derivative
+#print axioms natDegree_dominant_cube
+#print axioms cube_target_decomposition
+#print axioms cube_target_dominant
