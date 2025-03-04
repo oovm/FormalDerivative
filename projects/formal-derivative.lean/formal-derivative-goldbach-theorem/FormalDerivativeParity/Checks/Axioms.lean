@@ -264,3 +264,6 @@ open FormalDerivativeParity
 #print axioms natDegree_dominant_X_mul
 #print axioms cube_target_decomposition
 #print axioms cube_target_dominant
+#print axioms cube_decomp_spec
+#print axioms cube_decomp_eq_of
+#print axioms card_derivative_fiber
