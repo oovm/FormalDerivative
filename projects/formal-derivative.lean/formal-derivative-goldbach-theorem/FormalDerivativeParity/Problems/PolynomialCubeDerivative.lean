@@ -602,6 +602,152 @@ theorem natDegree_dominant_cube {A B K : (ZMod 3)[X]} {k : ℕ} (hk : 1 ≤ k)
       omega
   exact ⟨hAne, hAdeg', hB_lt, hK_lt⟩
 
+/-- 目标次数 `≡ 1 (mod 3)` 时 `T * B³` 主导。 -/
+theorem natDegree_dominant_X_mul {A B K : (ZMod 3)[X]} {k : ℕ}
+    (hP : natDegree (A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3) = 3 * k + 1) :
+    B ≠ 0 ∧ natDegree B = k ∧ natDegree (X ^ 2 * K ^ 3) < 3 * k + 1 ∧
+      natDegree (A ^ 3) < 3 * k + 1 := by
+  classical
+  have hPne : A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3 ≠ 0 := by
+    intro h0
+    rw [h0, natDegree_zero] at hP
+    omega
+  have hlead : (A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3).coeff (3 * k + 1) ≠ 0 := by
+    rw [← hP, coeff_natDegree]
+    exact fun h0 => hPne (Polynomial.leadingCoeff_eq_zero.mp h0)
+  have hBcoeff : B.coeff k ≠ 0 := by
+    intro h0
+    exact hlead ((coeff_three_mul_add_one (A := A) (B := B) (C := K) k).trans h0)
+  have hBne : B ≠ 0 := by
+    intro h0
+    exact hBcoeff (by rw [h0]; simp)
+  have hBge : k ≤ natDegree B := by
+    by_contra hlt
+    exact hBcoeff (coeff_eq_zero_of_natDegree_lt (p := B) (n := k) (by omega))
+  have hBdeg : natDegree (X * B ^ 3) = 3 * natDegree B + 1 := natDegree_X_mul_cube B hBne
+  have hB_le : natDegree (X * B ^ 3) ≤ 3 * k + 1 := by
+    by_contra hle
+    have hgt : 3 * k + 1 < natDegree (X * B ^ 3) := by omega
+    have hne : X * B ^ 3 ≠ 0 := by
+      intro h0
+      rw [h0, natDegree_zero] at hgt
+      omega
+    have h2' : (A ^ 3).coeff (natDegree (X * B ^ 3)) = 0 := by
+      refine coeff_cube_eq_zero ?_
+      rw [hBdeg]
+      omega
+    have h3' : (X ^ 2 * K ^ 3).coeff (natDegree (X * B ^ 3)) = 0 := by
+      refine coeff_X_sq_mul_cube_eq_zero (by rw [hBdeg]; omega) ?_
+      rw [hBdeg]
+      have hsub : 3 * natDegree B + 1 - 2 = 3 * natDegree B - 1 := by omega
+      rw [hsub]
+      have hsub2 : 3 * natDegree B - 1 = 3 * (natDegree B - 1) + 2 := by omega
+      rw [hsub2]
+      omega
+    have h1' : (X * B ^ 3).coeff (natDegree (X * B ^ 3)) ≠ 0 := by
+      rw [coeff_natDegree]
+      exact fun h0 => hne (Polynomial.leadingCoeff_eq_zero.mp h0)
+    have h0 : (A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3).coeff (natDegree (X * B ^ 3)) = 0 :=
+      coeff_eq_zero_of_natDegree_lt (by omega)
+    rw [coeff_add, coeff_add, h2', h3', zero_add, add_zero] at h0
+    exact h1' h0
+  have hBdeg' : natDegree B = k := by omega
+  have hA_le : natDegree (A ^ 3) ≤ 3 * k + 1 := by
+    by_contra hle
+    have hgt : 3 * k + 1 < natDegree (A ^ 3) := by omega
+    have hne : A ^ 3 ≠ 0 := by
+      intro h0
+      rw [h0, natDegree_zero] at hgt
+      omega
+    have hAne : A ≠ 0 := by
+      intro h0
+      exact hne (by rw [h0]; simp)
+    have he : natDegree (A ^ 3) = 3 * natDegree A :=
+      natDegree_pow' (p := A) (n := 3) (pow_ne_zero 3 (fun h0 =>
+        hAne (Polynomial.leadingCoeff_eq_zero.mp h0)))
+    have h2' : (X * B ^ 3).coeff (natDegree (A ^ 3)) = 0 := by
+      refine coeff_X_mul_cube_eq_zero (by rw [he]; omega) ?_
+      rw [he]
+      have hsub : 3 * natDegree A - 1 = 3 * (natDegree A - 1) + 2 := by omega
+      rw [hsub]
+      omega
+    have h3' : (X ^ 2 * K ^ 3).coeff (natDegree (A ^ 3)) = 0 := by
+      refine coeff_X_sq_mul_cube_eq_zero (by rw [he]; omega) ?_
+      rw [he]
+      have hsub : 3 * natDegree A - 2 = 3 * (natDegree A - 1) + 1 := by omega
+      rw [hsub]
+      omega
+    have h1' : (A ^ 3).coeff (natDegree (A ^ 3)) ≠ 0 := by
+      rw [coeff_natDegree]
+      exact fun h0 => hne (Polynomial.leadingCoeff_eq_zero.mp h0)
+    have h0 : (A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3).coeff (natDegree (A ^ 3)) = 0 :=
+      coeff_eq_zero_of_natDegree_lt (by omega)
+    rw [coeff_add, coeff_add, h2', h3', add_zero, add_zero] at h0
+    exact h1' h0
+  have hA_lt : natDegree (A ^ 3) < 3 * k + 1 := by
+    rcases lt_or_ge (natDegree (A ^ 3)) (3 * k + 1) with h | h
+    · exact h
+    · have heq : natDegree (A ^ 3) = 3 * k + 1 := le_antisymm hA_le h
+      have hne : A ^ 3 ≠ 0 := by
+        intro h0
+        rw [h0, natDegree_zero] at heq
+        omega
+      have hlead' : (A ^ 3).coeff (3 * k + 1) ≠ 0 := by
+        rw [← heq, coeff_natDegree]
+        exact fun h0 => hne (Polynomial.leadingCoeff_eq_zero.mp h0)
+      exact absurd (coeff_cube_eq_zero (A := A) (m := 3 * k + 1) (by omega)) hlead'
+  have hK_le : natDegree (X ^ 2 * K ^ 3) ≤ 3 * k + 1 := by
+    by_contra hle
+    have hgt : 3 * k + 1 < natDegree (X ^ 2 * K ^ 3) := by omega
+    have hne : X ^ 2 * K ^ 3 ≠ 0 := by
+      intro h0
+      rw [h0, natDegree_zero] at hgt
+      omega
+    have hKne : K ≠ 0 := by
+      intro h0
+      exact hne (by rw [h0]; simp)
+    have he : natDegree (X ^ 2 * K ^ 3) = 3 * natDegree K + 2 :=
+      natDegree_X_sq_mul_cube K hKne
+    have h1' : (A ^ 3).coeff (natDegree (X ^ 2 * K ^ 3)) = 0 := by
+      refine coeff_cube_eq_zero ?_
+      rw [he]
+      omega
+    have h2' : (X * B ^ 3).coeff (natDegree (X ^ 2 * K ^ 3)) = 0 := by
+      refine coeff_X_mul_cube_eq_zero (by rw [he]; omega) ?_
+      rw [he]
+      have hsub : 3 * natDegree K + 2 - 1 = 3 * natDegree K + 1 := by omega
+      rw [hsub]
+      omega
+    have h3' : (X ^ 2 * K ^ 3).coeff (natDegree (X ^ 2 * K ^ 3)) ≠ 0 := by
+      rw [coeff_natDegree]
+      exact fun h0 => hne (Polynomial.leadingCoeff_eq_zero.mp h0)
+    have h0 : (A ^ 3 + X * B ^ 3 + X ^ 2 * K ^ 3).coeff
+        (natDegree (X ^ 2 * K ^ 3)) = 0 :=
+      coeff_eq_zero_of_natDegree_lt (by omega)
+    rw [coeff_add, coeff_add, h1', h2', zero_add, zero_add] at h0
+    exact h3' h0
+  have hK_lt : natDegree (X ^ 2 * K ^ 3) < 3 * k + 1 := by
+    rcases lt_or_ge (natDegree (X ^ 2 * K ^ 3)) (3 * k + 1) with h | h
+    · exact h
+    · have heq : natDegree (X ^ 2 * K ^ 3) = 3 * k + 1 := le_antisymm hK_le h
+      have hne : X ^ 2 * K ^ 3 ≠ 0 := by
+        intro h0
+        rw [h0, natDegree_zero] at heq
+        omega
+      have hlead' : (X ^ 2 * K ^ 3).coeff (3 * k + 1) ≠ 0 := by
+        rw [← heq, coeff_natDegree]
+        exact fun h0 => hne (Polynomial.leadingCoeff_eq_zero.mp h0)
+      rcases Nat.eq_zero_or_pos k with hk | hk
+      · rw [hk, show 3 * 0 + 1 = 1 by norm_num] at hlead'
+        exact absurd (coeff_X_sq_mul_cube_eq_zero_of_lt (by norm_num)) hlead'
+      · refine absurd (coeff_X_sq_mul_cube_eq_zero (by omega) ?_) hlead'
+        have hsub : 3 * k + 1 - 2 = 3 * k - 1 := by omega
+        rw [hsub]
+        have hsub2 : 3 * k - 1 = 3 * (k - 1) + 2 := by omega
+        rw [hsub2]
+        omega
+  exact ⟨hBne, hBdeg', hK_lt, hA_lt⟩
+
 /-- `F = H³` 时互补端的块分解：`H³ − (A³ + T B³ + T² C³) = (H−A)³ + T(−B)³ + T²(−C)³`。 -/
 theorem cube_target_decomposition (H A B C : (ZMod 3)[X]) :
     H ^ 3 - (A ^ 3 + X * B ^ 3 + X ^ 2 * C ^ 3) =
@@ -656,6 +802,7 @@ end DominantSquare
 #print axioms two_cube_decomposition_unique
 #print axioms cube_terms_of_derivative
 #print axioms natDegree_dominant_cube
+#print axioms natDegree_dominant_X_mul
 #print axioms cube_target_decomposition
 #print axioms cube_target_dominant
 
