@@ -58,6 +58,25 @@ end Canonical
 
 section Fiber
 
+/-- 目标次数 `3c+2` 的首一多项式，其 `C` 槽首一。 -/
+theorem cubeC_monic {P : (ZMod 3)[X]} {c : ℕ} (hPm : P.Monic)
+    (hPd : natDegree P = 3 * c + 2) : (cubeC P).Monic := by
+  classical
+  have hspec := cube_decomp_spec P
+  have hP' : natDegree (cubeA P ^ 3 + X * cubeB P ^ 3 + X ^ 2 * cubeC P ^ 3)
+      = 3 * c + 2 := by
+    rw [← hspec.1]
+    exact hPd
+  obtain ⟨-, hCdeg, -, -, -⟩ :=
+    natDegree_dominant_sq (A := cubeA P) (B := cubeB P) (K := cubeC P) hP'
+  have h1 : (cubeC P).coeff c = 1 := by
+    have h2 : P.coeff (3 * c + 2) = (cubeC P).coeff c := by
+      conv_lhs => rw [hspec.1]
+      rw [coeff_three_k_add_two]
+    rw [← h2, ← hPd, hPm.coeff_natDegree]
+  rw [← hCdeg] at h1
+  exact h1
+
 /-- 目标次数 `3c+2` 的首一样本按导数分组，每个纤维恰有 `3 ^ (c + 1)` 个元素。 -/
 theorem card_derivative_fiber {P₀ : (ZMod 3)[X]} {c : ℕ}
     (hP₀ : P₀.Monic) (hd₀ : P₀.natDegree = 3 * c + 2) :
@@ -71,14 +90,7 @@ theorem card_derivative_fiber {P₀ : (ZMod 3)[X]} {c : ℕ}
     exact hd₀
   obtain ⟨hCne, hCdeg, hsqdeg, -, hB_lt⟩ :=
     natDegree_dominant_sq (A := cubeA P₀) (B := cubeB P₀) (K := cubeC P₀) hP₀'
-  have hCmono : (cubeC P₀).Monic := by
-    have h1 : (cubeC P₀).coeff c = 1 := by
-      have h2 : P₀.coeff (3 * c + 2) = (cubeC P₀).coeff c := by
-        conv_lhs => rw [hspec₀.1]
-        rw [coeff_three_k_add_two]
-      rw [← h2, ← hd₀, hP₀.coeff_natDegree]
-    rw [← hCdeg] at h1
-    exact h1
+  have hCmono : (cubeC P₀).Monic := cubeC_monic hP₀ hd₀
   have hC3 : (X ^ 2 * cubeC P₀ ^ 3).Monic := (monic_X_pow 2).mul (hCmono.pow 3)
   have hC3deg : natDegree (X ^ 2 * cubeC P₀ ^ 3) = 3 * c + 2 := hsqdeg
   -- 纤维元素的 `A` 槽次数不超过 `c`
