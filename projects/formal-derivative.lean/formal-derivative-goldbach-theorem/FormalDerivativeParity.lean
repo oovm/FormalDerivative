@@ -42,6 +42,7 @@ import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
 import FormalDerivativeParity.Problems.GoldbachLocalFactor
 import FormalDerivativeParity.Problems.CubeDerivativeFiber
+import FormalDerivativeParity.Problems.CubeTargetRepresentation
 import FormalDerivativeParity.Problems.QuadraticSumModel
 import FormalDerivativeParity.Problems.CubicSumModel
 import FormalDerivativeParity.Problems.AlmostAllEven

@@ -267,3 +267,6 @@ open FormalDerivativeParity
 #print axioms cube_decomp_spec
 #print axioms cube_decomp_eq_of
 #print axioms card_derivative_fiber
+#print axioms cubeC_monic
+#print axioms cube_triple_of_representation
+#print axioms representation_of_cube_triple
