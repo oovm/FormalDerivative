@@ -171,9 +171,25 @@ theorem representation_of_cube_triple {H A B C : (ZMod 3)[X]} {h : ℕ} (hh : 1 
 
 end Backward
 
+section CubeRoot
+
+/-- 特征三：模不可约 `L`，方程 `A³ ≡ c` 的解在模 `L` 下至多一个。
+证明用 `A³ - A'³ = (A - A')³` 与 `L` 的不可约性（三次幂逐次分解）。 -/
+theorem dvd_sub_of_cube_sub_dvd {L c A A' : (ZMod 3)[X]} (hL : Irreducible L)
+    (hA : L ∣ A ^ 3 - c) (hA' : L ∣ A' ^ 3 - c) : L ∣ A - A' := by
+  have h : L ∣ (A - A') ^ 3 := by
+    have h' : L ∣ A ^ 3 - A' ^ 3 := by
+      rw [show A ^ 3 - A' ^ 3 = (A ^ 3 - c) - (A' ^ 3 - c) by ring]
+      exact hA.sub hA'
+    rwa [← sub_pow_char] at h'
+  exact (irreducible_iff_prime.mp hL).dvd_of_dvd_pow h
+
+end CubeRoot
+
 -- 公理审计
 #print axioms cubeC_monic
 #print axioms cube_triple_of_representation
 #print axioms representation_of_cube_triple
+#print axioms dvd_sub_of_cube_sub_dvd
 
 end FormalDerivativeParity
