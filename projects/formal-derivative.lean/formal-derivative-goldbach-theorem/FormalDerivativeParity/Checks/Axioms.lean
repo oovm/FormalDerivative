@@ -273,3 +273,8 @@ open FormalDerivativeParity
 #print axioms dvd_sub_of_cube_sub_dvd
 #print axioms natDegree_divByMonic_lt
 #print axioms card_bad_cube_le
+#print axioms card_degreeLT
+#print axioms card_bad_cube_union_le
+#print axioms card_good_cube_union
+#print axioms exists_avoiding_cube_union
+#print axioms exists_cube_triple_avoiding

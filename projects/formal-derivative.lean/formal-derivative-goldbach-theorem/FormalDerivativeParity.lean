@@ -44,6 +44,7 @@ import FormalDerivativeParity.Problems.GoldbachLocalFactor
 import FormalDerivativeParity.Problems.CubeDerivativeFiber
 import FormalDerivativeParity.Problems.CubeTargetRepresentation
 import FormalDerivativeParity.Problems.CubeSieveLocal
+import FormalDerivativeParity.Problems.CubeSieveMulti
 import FormalDerivativeParity.Problems.QuadraticSumModel
 import FormalDerivativeParity.Problems.CubicSumModel
 import FormalDerivativeParity.Problems.AlmostAllEven
