@@ -271,3 +271,5 @@ open FormalDerivativeParity
 #print axioms cube_triple_of_representation
 #print axioms representation_of_cube_triple
 #print axioms dvd_sub_of_cube_sub_dvd
+#print axioms natDegree_divByMonic_lt
+#print axioms card_bad_cube_le
