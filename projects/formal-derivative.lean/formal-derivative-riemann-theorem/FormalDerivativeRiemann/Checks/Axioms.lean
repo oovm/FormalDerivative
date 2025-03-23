@@ -360,3 +360,68 @@ open FormalDerivativeRiemann
 #print axioms three_numeric_odd
 #print axioms norm_rest_le_three
 #print axioms DeltaQ_bound_three_weak
+
+#print axioms LQ_eq_poly
+#print axioms LQ_eq_familyL
+#print axioms LQ_root_normSq
+#print axioms LQ_critical_line
+#print axioms BQ_eq_supersingular
+#print axioms BQ_supersingular_odd
+#print axioms BQ_supersingular_even
+#print axioms Naff_M_eq_card_sub_rho
+
+#print axioms NaffM_eq_card_add_Sq
+#print axioms abs_Sq_le
+#print axioms hasse_affine
+#print axioms hasse_projective
+#print axioms hasse_affine_cubic
+#print axioms NaffM_eq_card_add_BQ
+#print axioms LQ_functional
+#print axioms LQ_root_reciprocal
+#print axioms LQ_conj
+#print axioms LQ_root_conj
+#print axioms functionField_RH
+
+#print axioms two_mul_card_div_two
+#print axioms card_div_two_pos
+#print axioms quadraticChar_eq_indicator
+#print axioms sum_quadraticChar_eq_rootCount_sub
+#print axioms rootCount_partition
+#print axioms abs_sub_le_of_rootCount_bounds
+#print axioms abs_sum_quadraticChar_le_of_rootCount
+#print axioms rootCount_le_natDegree
+#print axioms rootCount_cubic_le
+
+#print axioms blockMon_injective
+#print axioms blockMon_linearIndependent
+#print axioms finrank_blockSpace
+#print axioms blockSpace_natDegree_le
+#print axioms X_pow_mul_mod
+#print axioms blockMon_mod
+#print axioms modByMonic_add_eq
+#print axioms modByMonic_smul_eq
+#print axioms blockSpace_mod_natDegree_le
+
+#print axioms pow_dvd_of_hasseDeriv_eval_eq_zero
+#print axioms mul_rootCount_le_natDegree_of_hasse
+
+#print axioms blockSpace_mono_width
+#print axioms X_pow_mul_mem_blockSpace
+#print axioms mul_mem_blockSpace_of_natDegree_le
+#print axioms derivative_mem_blockSpace
+#print axioms iterate_derivative_main
+#print axioms stepPair_mem_blockSpace
+#print axioms stepIterLin_eq
+#print axioms blockSpace_coeff_mod
+#print axioms vanishFun_mem_degreeLT
+#print axioms finrank_system_codomain
+#print axioms finrank_system_domain
+#print axioms exists_vanish_solution
+#print axioms vanish_condition_of_solution
+#print axioms stepIter_natDegree_le
+#print axioms gU_add_V_ne_zero
+#print axioms degree_r_le
+#print axioms root_count_bound_of_solution
+#print axioms rootCount_le_sqrt
+#print axioms rootCount_plus_one_le
+#print axioms stepanov_character_sum_bound
