@@ -278,3 +278,5 @@ open FormalDerivativeParity
 #print axioms card_good_cube_union
 #print axioms exists_avoiding_cube_union
 #print axioms exists_cube_triple_avoiding
+#print axioms card_bad_cube_pair_eq
+#print axioms card_bad_cube_pair_le
