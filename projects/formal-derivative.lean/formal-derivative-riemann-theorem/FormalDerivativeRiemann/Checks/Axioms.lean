@@ -425,3 +425,10 @@ open FormalDerivativeRiemann
 #print axioms rootCount_le_sqrt
 #print axioms rootCount_plus_one_le
 #print axioms stepanov_character_sum_bound
+
+#print axioms Nproj_eq
+#print axioms rhoC_root
+#print axioms rhoC_add_rho2C
+#print axioms rhoC_mul_rho2C
+#print axioms BQ_eq_rhoC
+#print axioms Nproj_eq_rhoC
