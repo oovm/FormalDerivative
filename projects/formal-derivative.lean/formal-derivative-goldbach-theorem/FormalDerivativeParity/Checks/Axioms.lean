@@ -283,3 +283,7 @@ open FormalDerivativeParity
 #print axioms pairwise_coprime_of_monic_irreducible
 #print axioms card_bad_cube_prod_eq
 #print axioms card_bad_cube_prod_le
+#print axioms cube_residue_injective
+#print axioms cube_residue_surjective
+#print axioms exists_dvd_cube_sub
+#print axioms card_bad_cube_eq
