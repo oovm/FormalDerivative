@@ -48,6 +48,7 @@ import FormalDerivativeParity.Problems.CubeSieveMulti
 import FormalDerivativeParity.Problems.CubeSievePair
 import FormalDerivativeParity.Problems.CubeSieveProduct
 import FormalDerivativeParity.Problems.CubeSieveExact
+import FormalDerivativeParity.Problems.CubeSieveCRT
 import FormalDerivativeParity.Problems.QuadraticSumModel
 import FormalDerivativeParity.Problems.CubicSumModel
 import FormalDerivativeParity.Problems.AlmostAllEven

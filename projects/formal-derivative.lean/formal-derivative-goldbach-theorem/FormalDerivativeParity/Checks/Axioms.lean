@@ -287,3 +287,6 @@ open FormalDerivativeParity
 #print axioms cube_residue_surjective
 #print axioms exists_dvd_cube_sub
 #print axioms card_bad_cube_eq
+#print axioms exists_dvd_cube_finset
+#print axioms exists_cube_solution_degreeLT
+#print axioms card_bad_cube_prod
