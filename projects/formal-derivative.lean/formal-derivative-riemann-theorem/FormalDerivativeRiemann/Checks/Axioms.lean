@@ -432,3 +432,13 @@ open FormalDerivativeRiemann
 #print axioms rhoC_mul_rho2C
 #print axioms BQ_eq_rhoC
 #print axioms Nproj_eq_rhoC
+
+#print axioms coeff_Sprime
+#print axioms derivative_Sser
+#print axioms derivative_ZCser
+#print axioms derivative_Zrat
+#print axioms eq_of_derivative_eq_mul
+#print axioms ZCser_eq_ratio
+#print axioms ZCser_mul_denom
+#print axioms ZCser_eq_div
+#print axioms ZC_numerator_roots
