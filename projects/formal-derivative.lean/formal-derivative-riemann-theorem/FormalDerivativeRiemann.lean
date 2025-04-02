@@ -50,6 +50,7 @@ import FormalDerivativeRiemann.OddCharClosed
 import FormalDerivativeRiemann.FunctionFieldRH
 import FormalDerivativeRiemann.FunctionFieldZetaPointCount
 import FormalDerivativeRiemann.FunctionFieldZeta
+import FormalDerivativeRiemann.FunctionFieldZetaEuler
 import FormalDerivativeRiemann.StepanovGeneral
 import FormalDerivativeRiemann.StepanovBlock
 import FormalDerivativeRiemann.StepanovMultiplicity
