@@ -290,3 +290,9 @@ open FormalDerivativeParity
 #print axioms exists_dvd_cube_finset
 #print axioms exists_cube_solution_degreeLT
 #print axioms card_bad_cube_prod
+#print axioms triple_conditions_sq
+#print axioms representation_of_triple_sq
+#print axioms triple_conditions_cube
+#print axioms representation_of_triple_cube
+#print axioms triple_conditions_X_mul
+#print axioms representation_of_triple_X_mul
