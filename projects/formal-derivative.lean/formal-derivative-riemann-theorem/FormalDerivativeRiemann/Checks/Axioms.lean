@@ -432,6 +432,7 @@ open FormalDerivativeRiemann
 #print axioms rhoC_mul_rho2C
 #print axioms BQ_eq_rhoC
 #print axioms Nproj_eq_rhoC
+#print axioms NaffM_add_one_eq_Nproj
 
 #print axioms coeff_Sprime
 #print axioms derivative_Sser
