@@ -141,4 +141,30 @@ theorem Nproj_eq_rhoC (p : ℕ) [Fact p.Prime] [CharP k p]
 
 end Roots
 
+/-! ## 点数与扩域模型无关 -/
+
+section ModelIndependence
+
+variable {k K : Type*} [Field k] [Fintype k] [DecidableEq k]
+  [Field K] [Fintype K] [DecidableEq K] [Algebra k K]
+variable (p : ℕ) [Fact p.Prime] [CharP k p]
+
+/-- **点数与扩域模型无关**：任何 `#K = q^r` 的有限扩域 `K/k`，其射影点数
+（仿射点数加唯一无穷远点）都等于 `Nproj r`。这把 `Z_C` 的点数输入从
+`FiniteField.Extension` 这一具体模型提升为“任意实现”。 -/
+theorem NaffM_add_one_eq_Nproj (r : ℕ) (hr : 1 ≤ r) (h2 : ringChar k ≠ 2)
+    (hcard : Fintype.card K = Fintype.card k ^ r) :
+    NaffM K + 1 = Nproj (k := k) p r := by
+  have h1 := NaffM_eq_card_add_BQ (k := k) (K := K) r hr h2 hcard
+  have h2' := Nproj_eq (k := k) p r hr h2
+  have hc : (Fintype.card K : ℂ) = (Fintype.card k : ℂ) ^ r := by
+    exact_mod_cast hcard
+  have hcast : ((NaffM K + 1 : ℕ) : ℂ) = (Nproj (k := k) p r : ℂ) := by
+    push_cast
+    rw [h1, h2', hc]
+    ring
+  exact Nat.cast_injective hcast
+
+end ModelIndependence
+
 end FormalDerivativeRiemann
