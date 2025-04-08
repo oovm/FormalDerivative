@@ -50,6 +50,7 @@ import FormalDerivativeParity.Problems.CubeSieveProduct
 import FormalDerivativeParity.Problems.CubeSieveExact
 import FormalDerivativeParity.Problems.CubeSieveCRT
 import FormalDerivativeParity.Problems.CubeTargetGeneral
+import FormalDerivativeParity.Problems.TripleReduction
 import FormalDerivativeParity.Problems.QuadraticSumModel
 import FormalDerivativeParity.Problems.CubicSumModel
 import FormalDerivativeParity.Problems.AlmostAllEven
