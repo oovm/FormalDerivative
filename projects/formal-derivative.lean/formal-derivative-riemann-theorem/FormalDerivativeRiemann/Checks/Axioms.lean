@@ -446,3 +446,6 @@ open FormalDerivativeRiemann
 #print axioms isUnit_ZCser
 #print axioms X_mul_derivative_ZCser_mul_inv
 #print axioms coeff_logDeriv_ZCser
+
+#print axioms cubic_affine_pointCount_bound
+#print axioms cubic_projective_pointCount_bound
