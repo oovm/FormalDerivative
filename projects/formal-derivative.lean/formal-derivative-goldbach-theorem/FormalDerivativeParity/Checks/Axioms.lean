@@ -298,3 +298,6 @@ open FormalDerivativeParity
 #print axioms representation_of_triple_X_mul
 #print axioms hasGoldbachAtDegree_of_hasTripleSum
 #print axioms fixedFieldGoldbach_of_triple_existence
+#print axioms hasTripleSum_of_hasGoldbachAtDegree
+#print axioms hasTripleSum_iff_hasGoldbachAtDegree
+#print axioms fixedFieldGoldbach_iff_triple_existence
