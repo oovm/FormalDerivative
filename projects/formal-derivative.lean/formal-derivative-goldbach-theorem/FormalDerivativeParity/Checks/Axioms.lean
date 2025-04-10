@@ -301,3 +301,5 @@ open FormalDerivativeParity
 #print axioms hasTripleSum_of_hasGoldbachAtDegree
 #print axioms hasTripleSum_iff_hasGoldbachAtDegree
 #print axioms fixedFieldGoldbach_iff_triple_existence
+#print axioms card_good_two
+#print axioms card_good_pair_add
