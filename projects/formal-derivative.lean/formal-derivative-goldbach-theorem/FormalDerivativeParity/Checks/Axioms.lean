@@ -303,3 +303,5 @@ open FormalDerivativeParity
 #print axioms fixedFieldGoldbach_iff_triple_existence
 #print axioms card_good_two
 #print axioms card_good_pair_add
+#print axioms prod_one_sub_expand
+#print axioms card_good_prod_eq
