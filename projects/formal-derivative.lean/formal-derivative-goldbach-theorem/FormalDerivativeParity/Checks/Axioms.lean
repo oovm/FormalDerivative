@@ -305,3 +305,4 @@ open FormalDerivativeParity
 #print axioms card_good_pair_add
 #print axioms prod_one_sub_expand
 #print axioms card_good_prod_eq
+#print axioms card_good_prod_mul
