@@ -14,8 +14,9 @@ import FormalDerivativeParity.Problems.CubeSievePairExact
 证明：对每个 `A` 把指示函数之积按幂集展开，再交换求和次序；每个子集 `T` 的联合坏类
 基数由 `card_bad_cube_prod` 精确给出 `3^{h-Σ_T}`（`Σ_T ≤ h` 由 `Σ_S ≤ h` 保证）。
 这是该设定下的“基本引理”等式形式：只要总模数次数不超过样本次数，筛法没有误差项。
-把它乘以 `3^{∑_{L∈S} deg L}` 并重指标（`T ↦ S \ T`）就得到通常的乘积形式
-`#good = 3^h ∏_{L∈S} (1 - 3^{-deg L})`；该重指标步骤尚未形式化。
+另外 `card_good_prod_mul` 给出无分母的乘积形式
+`#good · 3^{Σ_S} = 3^h ∏_{L∈S} (3^{deg L} - 1)`，即筛后密度恰为
+`∏_{L∈S} (1 - 3^{-deg L})`。
 -/
 
 namespace FormalDerivativeParity
