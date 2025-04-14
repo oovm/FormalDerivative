@@ -142,9 +142,64 @@ theorem card_good_prod_eq {S : Finset (ZMod 3)[X]}
           rw [← Fintype.card_subtype, Nat.card_eq_fintype_card]
   exact hgood.symm.trans hmain
 
+/-- 无分母的乘积形式：`#good · 3^{Σ_S} = 3^h · ∏ (3^{deg L} - 1)`，
+即筛后密度恰为 `∏_{L∈S} (1 - 3^{-deg L})`。 -/
+theorem card_good_prod_mul {S : Finset (ZMod 3)[X]}
+    (hmono : ∀ L ∈ S, L.Monic) (hirr : ∀ L ∈ S, Irreducible L)
+    (c : (ZMod 3)[X] → (ZMod 3)[X]) {h : ℕ}
+    (hsum : ∑ L ∈ S, L.natDegree ≤ h) :
+    (Nat.card {A : Polynomial.degreeLT (ZMod 3) h //
+        ∀ L ∈ S, ¬ L ∣ (A : (ZMod 3)[X]) ^ 3 - c L} : ℤ) * (3 : ℤ) ^ (∑ L ∈ S, L.natDegree)
+      = (3 : ℤ) ^ h * ∏ L ∈ S, ((3 : ℤ) ^ L.natDegree - 1) := by
+  classical
+  rw [card_good_prod_eq hmono hirr c hsum, Finset.sum_mul]
+  have hstep : ∀ T ∈ S.powerset,
+      ((-1) ^ T.card * (3 : ℤ) ^ (h - ∑ L ∈ T, L.natDegree)) *
+          (3 : ℤ) ^ (∑ L ∈ S, L.natDegree)
+        = (3 : ℤ) ^ h * ((-1) ^ T.card * ∏ L ∈ S \ T, (3 : ℤ) ^ L.natDegree) := by
+    intro T hT
+    have hsub : T ⊆ S := Finset.mem_powerset.mp hT
+    have hle : ∑ L ∈ T, L.natDegree ≤ ∑ L ∈ S, L.natDegree :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => Nat.zero_le _)
+    have hleg : ∑ L ∈ T, L.natDegree ≤ h := le_trans hle hsum
+    have hd : ∑ L ∈ S, L.natDegree - ∑ L ∈ T, L.natDegree = ∑ L ∈ S \ T, L.natDegree := by
+      have h := Finset.sum_sdiff hsub (f := fun L => L.natDegree)
+      omega
+    have hexp : (h - ∑ L ∈ T, L.natDegree) + ∑ L ∈ S, L.natDegree
+        = h + (∑ L ∈ S, L.natDegree - ∑ L ∈ T, L.natDegree) := by omega
+    calc ((-1) ^ T.card * (3 : ℤ) ^ (h - ∑ L ∈ T, L.natDegree)) *
+          (3 : ℤ) ^ (∑ L ∈ S, L.natDegree)
+        = (-1) ^ T.card * ((3 : ℤ) ^ (h - ∑ L ∈ T, L.natDegree) *
+            (3 : ℤ) ^ (∑ L ∈ S, L.natDegree)) := by ring
+      _ = (-1) ^ T.card * (3 : ℤ) ^ ((h - ∑ L ∈ T, L.natDegree) +
+            ∑ L ∈ S, L.natDegree) := by rw [← pow_add]
+      _ = (-1) ^ T.card * (3 : ℤ) ^ (h + (∑ L ∈ S, L.natDegree -
+            ∑ L ∈ T, L.natDegree)) := by rw [hexp]
+      _ = (-1) ^ T.card * ((3 : ℤ) ^ h *
+            (3 : ℤ) ^ (∑ L ∈ S \ T, L.natDegree)) := by rw [pow_add, hd]
+      _ = (-1) ^ T.card * ((3 : ℤ) ^ h *
+            ∏ L ∈ S \ T, (3 : ℤ) ^ L.natDegree) := by
+          rw [← Finset.prod_pow_eq_pow_sum]
+      _ = (3 : ℤ) ^ h * ((-1) ^ T.card *
+            ∏ L ∈ S \ T, (3 : ℤ) ^ L.natDegree) := by ring
+  have hprod : ∏ L ∈ S, ((3 : ℤ) ^ L.natDegree - 1)
+      = ∑ T ∈ S.powerset, (-1) ^ T.card * ∏ L ∈ S \ T, (3 : ℤ) ^ L.natDegree := by
+    rw [Finset.prod_sub (fun L => (3 : ℤ) ^ L.natDegree) (fun _ => (1 : ℤ)) S]
+    refine Finset.sum_congr rfl (fun T _ => ?_)
+    rw [Finset.prod_const_one]
+    ring
+  calc ∑ T ∈ S.powerset, ((-1) ^ T.card * (3 : ℤ) ^ (h - ∑ L ∈ T, L.natDegree)) *
+        (3 : ℤ) ^ (∑ L ∈ S, L.natDegree)
+      = ∑ T ∈ S.powerset, (3 : ℤ) ^ h * ((-1) ^ T.card *
+          ∏ L ∈ S \ T, (3 : ℤ) ^ L.natDegree) := Finset.sum_congr rfl hstep
+    _ = (3 : ℤ) ^ h * ∑ T ∈ S.powerset, ((-1) ^ T.card *
+          ∏ L ∈ S \ T, (3 : ℤ) ^ L.natDegree) := by rw [Finset.mul_sum]
+    _ = (3 : ℤ) ^ h * ∏ L ∈ S, ((3 : ℤ) ^ L.natDegree - 1) := by rw [hprod]
+
 -- 公理审计
 #print axioms prod_one_sub_expand
 #print axioms card_good_prod_eq
+#print axioms card_good_prod_mul
 
 end FormalDerivativeParity
 
