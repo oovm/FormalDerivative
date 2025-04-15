@@ -306,3 +306,7 @@ open FormalDerivativeParity
 #print axioms prod_one_sub_expand
 #print axioms card_good_prod_eq
 #print axioms card_good_prod_mul
+#print axioms card_good_two_classes_same
+#print axioms card_good_two_classes_diff
+#print axioms card_good_PQ_same
+#print axioms card_good_PQ_diff
