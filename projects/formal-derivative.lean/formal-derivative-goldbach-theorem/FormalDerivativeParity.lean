@@ -52,6 +52,7 @@ import FormalDerivativeParity.Problems.CubeSieveCRT
 import FormalDerivativeParity.Problems.CubeSievePairExact
 import FormalDerivativeParity.Problems.CubeSieveInclusionExclusion
 import FormalDerivativeParity.Problems.CubeLocalTwoClasses
+import FormalDerivativeParity.Problems.RepToTriple
 import FormalDerivativeParity.Problems.CubeTargetGeneral
 import FormalDerivativeParity.Problems.TripleReduction
 import FormalDerivativeParity.Problems.QuadraticSumModel
