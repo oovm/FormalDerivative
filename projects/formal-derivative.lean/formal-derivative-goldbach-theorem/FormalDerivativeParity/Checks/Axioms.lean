@@ -310,3 +310,4 @@ open FormalDerivativeParity
 #print axioms card_good_two_classes_diff
 #print axioms card_good_PQ_same
 #print axioms card_good_PQ_diff
+#print axioms polyRepCount_cube_eq
