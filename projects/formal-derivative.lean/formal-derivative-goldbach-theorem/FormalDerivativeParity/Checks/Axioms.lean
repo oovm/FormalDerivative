@@ -311,3 +311,6 @@ open FormalDerivativeParity
 #print axioms card_good_PQ_same
 #print axioms card_good_PQ_diff
 #print axioms polyRepCount_cube_eq
+#print axioms card_degreeLT_nat
+#print axioms card_monicDeg_nat
+#print axioms card_cubeTriple
