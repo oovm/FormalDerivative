@@ -314,3 +314,4 @@ open FormalDerivativeParity
 #print axioms card_degreeLT_nat
 #print axioms card_monicDeg_nat
 #print axioms card_cubeTriple
+#print axioms card_bad_cubeTriple
