@@ -449,3 +449,7 @@ open FormalDerivativeRiemann
 
 #print axioms cubic_affine_pointCount_bound
 #print axioms cubic_projective_pointCount_bound
+
+#print axioms BQ_norm_le
+#print axioms tower_pointCount_bound
+#print axioms tower_numerator_roots
