@@ -33,6 +33,7 @@ import FormalDerivativeSchanuel.PeriodObstruction
 import FormalDerivativeSchanuel.TwoVariableTarget
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
+import FormalDerivativeSchanuel.SixExponentials.Normalize
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -209,3 +210,6 @@ import FormalDerivativeSchanuel.SixExponentials.ExpSum
 #print axioms FormalDerivativeSchanuel.SixExponentials.formalD_single
 #print axioms FormalDerivativeSchanuel.SixExponentials.deriv_realize_single
 #print axioms FormalDerivativeSchanuel.SixExponentials.hasDerivAt_expSum
+#print axioms FormalDerivativeSchanuel.SixExponentials.normalizeExpSum_eq
+#print axioms FormalDerivativeSchanuel.SixExponentials.normalizeExpSum_eq_zero_iff
+#print axioms FormalDerivativeSchanuel.SixExponentials.hasDerivAt_normalizeExpSum
