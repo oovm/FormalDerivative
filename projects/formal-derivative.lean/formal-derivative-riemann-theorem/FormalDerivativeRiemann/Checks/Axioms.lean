@@ -453,3 +453,7 @@ open FormalDerivativeRiemann
 #print axioms BQ_norm_le
 #print axioms tower_pointCount_bound
 #print axioms tower_numerator_roots
+
+#print axioms norm_eq_sqrt_of_uniform_powerSum
+#print axioms familyL_root_normSq_of_uniform_powerSum
+#print axioms familyL_critical_line_of_uniform_powerSum
