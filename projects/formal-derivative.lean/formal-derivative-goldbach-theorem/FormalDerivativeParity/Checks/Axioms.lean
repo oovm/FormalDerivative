@@ -315,3 +315,10 @@ open FormalDerivativeParity
 #print axioms card_monicDeg_nat
 #print axioms card_cubeTriple
 #print axioms card_bad_cubeTriple
+#print axioms modByMonic_mem_degreeLT
+#print axioms eq_of_dvd_sub_of_mem_degreeLT
+#print axioms dvd_modByMonic_sub_iff
+#print axioms card_degreeLT_ne_two
+#print axioms card_good_residue
+#print axioms card_good_two_classes_prod
+#print axioms card_good_cubeTriple_eq
