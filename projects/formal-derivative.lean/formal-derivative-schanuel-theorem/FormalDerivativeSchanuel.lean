@@ -29,3 +29,4 @@ import FormalDerivativeSchanuel.PeriodObstruction
 import FormalDerivativeSchanuel.TwoVariableTarget
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
+import FormalDerivativeSchanuel.SixExponentials.Normalize
