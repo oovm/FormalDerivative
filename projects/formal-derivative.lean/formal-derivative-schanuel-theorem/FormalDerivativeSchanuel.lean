@@ -24,3 +24,7 @@ import FormalDerivativeSchanuel.AxRowSpan
 import FormalDerivativeSchanuel.AxLogIndependence
 import FormalDerivativeSchanuel.AxStatements
 import FormalDerivativeSchanuel.AxTrdeg
+import FormalDerivativeSchanuel.HermiteLindemann
+import FormalDerivativeSchanuel.PeriodObstruction
+import FormalDerivativeSchanuel.TwoVariableTarget
+import FormalDerivativeSchanuel.SixExponentials.Basic
