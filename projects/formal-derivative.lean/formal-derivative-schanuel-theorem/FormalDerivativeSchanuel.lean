@@ -30,3 +30,4 @@ import FormalDerivativeSchanuel.TwoVariableTarget
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
+import FormalDerivativeSchanuel.SixExponentials.RolleZeros
