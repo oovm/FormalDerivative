@@ -322,3 +322,11 @@ open FormalDerivativeParity
 #print axioms card_good_residue
 #print axioms card_good_two_classes_prod
 #print axioms card_good_cubeTriple_eq
+#print axioms mem_smallIrred
+#print axioms sum_smallIrred
+#print axioms sum_range_pow_three_le
+#print axioms sum_smallIrred_le
+#print axioms card_good_smallIrred_eq
+#print axioms card_good_smallIrred_ge
+#print axioms exists_cubeTriple_no_small_factors
+#print axioms exists_cubeTriple_no_small_factors_of_pow
