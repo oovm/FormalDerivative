@@ -39,6 +39,7 @@ import FormalDerivativeSchanuel.SixExponentials.NormalizeOn
 import FormalDerivativeSchanuel.SixExponentials.ZeroCount
 import FormalDerivativeSchanuel.SixExponentials.DetNonzero
 import FormalDerivativeSchanuel.SixExponentials.NormIntegral
+import FormalDerivativeSchanuel.SixExponentials.NormConjBound
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -226,3 +227,4 @@ import FormalDerivativeSchanuel.SixExponentials.NormIntegral
 #print axioms FormalDerivativeSchanuel.SixExponentials.expSum_zero_count_aux
 #print axioms FormalDerivativeSchanuel.SixExponentials.det_exp_ne_zero
 #print axioms FormalDerivativeSchanuel.SixExponentials.one_le_abs_norm_of_isIntegral
+#print axioms FormalDerivativeSchanuel.SixExponentials.norm_conj_bound
