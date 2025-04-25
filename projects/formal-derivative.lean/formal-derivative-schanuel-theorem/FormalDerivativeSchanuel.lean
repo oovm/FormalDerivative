@@ -33,3 +33,4 @@ import FormalDerivativeSchanuel.SixExponentials.Normalize
 import FormalDerivativeSchanuel.SixExponentials.RolleZeros
 import FormalDerivativeSchanuel.SixExponentials.NormalizeOn
 import FormalDerivativeSchanuel.SixExponentials.ZeroCount
+import FormalDerivativeSchanuel.SixExponentials.DetNonzero
