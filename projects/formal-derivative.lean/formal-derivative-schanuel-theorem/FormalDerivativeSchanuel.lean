@@ -36,3 +36,4 @@ import FormalDerivativeSchanuel.SixExponentials.ZeroCount
 import FormalDerivativeSchanuel.SixExponentials.DetNonzero
 import FormalDerivativeSchanuel.SixExponentials.NormIntegral
 import FormalDerivativeSchanuel.SixExponentials.NormConjBound
+import FormalDerivativeSchanuel.SixExponentials.DetNormBound
