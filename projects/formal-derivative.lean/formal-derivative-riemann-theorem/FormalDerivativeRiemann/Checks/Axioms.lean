@@ -457,3 +457,19 @@ open FormalDerivativeRiemann
 #print axioms norm_eq_sqrt_of_uniform_powerSum
 #print axioms familyL_root_normSq_of_uniform_powerSum
 #print axioms familyL_critical_line_of_uniform_powerSum
+
+#print axioms chiQabc_mul
+#print axioms chiQCabc_mul
+#print axioms sum_etaC_mul_etaC_add
+#print axioms eval_quad_third
+#print axioms eval3LM_eq_zero
+#print axioms sum_eta_eval3
+#print axioms AQabc_eq_zero
+#print axioms AQabc_zero
+#print axioms AQabc_one
+#print axioms AQabc_two
+#print axioms LQabc_eq_poly
+#print axioms LQabc_eq_familyL
+#print axioms LQabc_root_normSq
+#print axioms LQabc_critical_line
+#print axioms LQabc_root_normSq_of_uniform_powerSum
