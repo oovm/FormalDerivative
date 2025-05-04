@@ -39,3 +39,4 @@ import FormalDerivativeSchanuel.SixExponentials.NormConjBound
 import FormalDerivativeSchanuel.SixExponentials.DetNormBound
 import FormalDerivativeSchanuel.SixExponentials.DetNormLower
 import FormalDerivativeSchanuel.SixExponentials.VandermondeBound
+import FormalDerivativeSchanuel.SixExponentials.IteratedRolle
