@@ -62,3 +62,4 @@ import FormalDerivativeRiemann.StepanovCount
 import FormalDerivativeRiemann.StepanovBound
 import FormalDerivativeRiemann.StepanovCurve
 import FormalDerivativeRiemann.GeneralCubicL
+import FormalDerivativeRiemann.GeneralCubicNorm

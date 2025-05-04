@@ -473,3 +473,12 @@ open FormalDerivativeRiemann
 #print axioms LQabc_root_normSq
 #print axioms LQabc_critical_line
 #print axioms LQabc_root_normSq_of_uniform_powerSum
+
+#print axioms norm_fabc_gen
+#print axioms quadraticChar_fabc_eq_chiQabc
+#print axioms sum_quadraticChar_f_eq_BQ
+#print axioms card_pts_fabc
+#print axioms Naff_fabc_sub_card_eq_BQ
+#print axioms BQabc_one
+#print axioms BQabc_two
+#print axioms BQabc_recurrence
