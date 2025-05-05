@@ -482,3 +482,15 @@ open FormalDerivativeRiemann
 #print axioms BQabc_one
 #print axioms BQabc_two
 #print axioms BQabc_recurrence
+
+#print axioms Ngen_eq
+#print axioms coeff_LserG_ge_three
+#print axioms TserG_mul_LserG
+#print axioms TserG_eq_deriv_mul_inv
+#print axioms coeff_SprimeG
+#print axioms derivative_SserG
+#print axioms derivative_ZserG
+#print axioms derivative_ZratG
+#print axioms ZserG_eq_ratio
+#print axioms ZserG_mul_denom
+#print axioms ZserG_numerator_roots
