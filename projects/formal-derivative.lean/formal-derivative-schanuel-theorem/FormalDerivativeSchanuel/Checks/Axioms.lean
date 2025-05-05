@@ -44,6 +44,7 @@ import FormalDerivativeSchanuel.SixExponentials.DetNormBound
 import FormalDerivativeSchanuel.SixExponentials.DetNormLower
 import FormalDerivativeSchanuel.SixExponentials.VandermondeBound
 import FormalDerivativeSchanuel.SixExponentials.IteratedRolle
+import FormalDerivativeSchanuel.SixExponentials.PolynomialDeriv
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -237,3 +238,6 @@ import FormalDerivativeSchanuel.SixExponentials.IteratedRolle
 #print axioms FormalDerivativeSchanuel.SixExponentials.sum_card_Ioi_fin
 #print axioms FormalDerivativeSchanuel.SixExponentials.abs_prod_Ioi_sub_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.exists_iteratedDeriv_eq_zero_of_roots
+#print axioms FormalDerivativeSchanuel.SixExponentials.iteratedDeriv_polynomial_eval
+#print axioms FormalDerivativeSchanuel.SixExponentials.iterate_derivative_eq_C_of_natDegree_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.iteratedDeriv_polynomial_eval_of_natDegree_le
