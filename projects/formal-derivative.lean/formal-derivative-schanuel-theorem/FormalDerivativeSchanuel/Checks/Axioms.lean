@@ -45,6 +45,7 @@ import FormalDerivativeSchanuel.SixExponentials.DetNormLower
 import FormalDerivativeSchanuel.SixExponentials.VandermondeBound
 import FormalDerivativeSchanuel.SixExponentials.IteratedRolle
 import FormalDerivativeSchanuel.SixExponentials.PolynomialDeriv
+import FormalDerivativeSchanuel.SixExponentials.InterpolationMVT
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -241,3 +242,4 @@ import FormalDerivativeSchanuel.SixExponentials.PolynomialDeriv
 #print axioms FormalDerivativeSchanuel.SixExponentials.iteratedDeriv_polynomial_eval
 #print axioms FormalDerivativeSchanuel.SixExponentials.iterate_derivative_eq_C_of_natDegree_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.iteratedDeriv_polynomial_eval_of_natDegree_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.exists_iteratedDeriv_eq_factorial_mul_interpolate_coeff
