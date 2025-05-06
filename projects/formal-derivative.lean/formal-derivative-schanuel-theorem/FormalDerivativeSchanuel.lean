@@ -42,3 +42,4 @@ import FormalDerivativeSchanuel.SixExponentials.VandermondeBound
 import FormalDerivativeSchanuel.SixExponentials.IteratedRolle
 import FormalDerivativeSchanuel.SixExponentials.PolynomialDeriv
 import FormalDerivativeSchanuel.SixExponentials.InterpolationMVT
+import FormalDerivativeSchanuel.SixExponentials.ExpInterpolation
