@@ -43,3 +43,4 @@ import FormalDerivativeSchanuel.SixExponentials.IteratedRolle
 import FormalDerivativeSchanuel.SixExponentials.PolynomialDeriv
 import FormalDerivativeSchanuel.SixExponentials.InterpolationMVT
 import FormalDerivativeSchanuel.SixExponentials.ExpInterpolation
+import FormalDerivativeSchanuel.SixExponentials.NewtonBasis
