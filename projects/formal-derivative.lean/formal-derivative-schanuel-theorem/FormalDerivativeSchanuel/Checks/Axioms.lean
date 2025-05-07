@@ -47,6 +47,7 @@ import FormalDerivativeSchanuel.SixExponentials.IteratedRolle
 import FormalDerivativeSchanuel.SixExponentials.PolynomialDeriv
 import FormalDerivativeSchanuel.SixExponentials.InterpolationMVT
 import FormalDerivativeSchanuel.SixExponentials.ExpInterpolation
+import FormalDerivativeSchanuel.SixExponentials.NewtonBasis
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -247,3 +248,9 @@ import FormalDerivativeSchanuel.SixExponentials.ExpInterpolation
 #print axioms FormalDerivativeSchanuel.SixExponentials.iteratedDeriv_exp_mul
 #print axioms FormalDerivativeSchanuel.SixExponentials.abs_iteratedDeriv_exp_mul_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.abs_interpolate_coeff_exp_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.newtonPoly_monic
+#print axioms FormalDerivativeSchanuel.SixExponentials.newtonPoly_natDegree
+#print axioms FormalDerivativeSchanuel.SixExponentials.newtonPoly_coeff_self
+#print axioms FormalDerivativeSchanuel.SixExponentials.newtonPoly_eval_of_lt
+#print axioms FormalDerivativeSchanuel.SixExponentials.newtonPoly_eval_self
+#print axioms FormalDerivativeSchanuel.SixExponentials.newtonPoly_eval_self_ne_zero
