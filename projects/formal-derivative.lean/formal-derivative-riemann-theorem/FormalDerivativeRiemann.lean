@@ -64,3 +64,4 @@ import FormalDerivativeRiemann.StepanovCurve
 import FormalDerivativeRiemann.GeneralCubicL
 import FormalDerivativeRiemann.GeneralCubicNorm
 import FormalDerivativeRiemann.GeneralCubicZeta
+import FormalDerivativeRiemann.GeneralCubicChar
