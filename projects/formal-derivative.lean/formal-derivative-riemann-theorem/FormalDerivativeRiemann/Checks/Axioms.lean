@@ -494,3 +494,8 @@ open FormalDerivativeRiemann
 #print axioms ZserG_eq_ratio
 #print axioms ZserG_mul_denom
 #print axioms ZserG_numerator_roots
+
+#print axioms chiResC_one
+#print axioms chiResC_mul
+#print axioms resultant_split
+#print axioms chiResC_split
