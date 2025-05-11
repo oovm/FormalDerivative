@@ -50,6 +50,8 @@ import FormalDerivativeSchanuel.SixExponentials.ExpInterpolation
 import FormalDerivativeSchanuel.SixExponentials.NewtonBasis
 import FormalDerivativeSchanuel.SixExponentials.NewtonExpansion
 import FormalDerivativeSchanuel.SixExponentials.DetFactorization
+import FormalDerivativeSchanuel.SixExponentials.DetUpperBound
+import FormalDerivativeSchanuel.SixExponentials.NodeExtension
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -267,3 +269,14 @@ import FormalDerivativeSchanuel.SixExponentials.DetFactorization
 #print axioms FormalDerivativeSchanuel.SixExponentials.newtonMat_isLowerTriangular
 #print axioms FormalDerivativeSchanuel.SixExponentials.det_newtonMat
 #print axioms FormalDerivativeSchanuel.SixExponentials.det_expValMat
+#print axioms FormalDerivativeSchanuel.SixExponentials.abs_det_le_col
+#print axioms FormalDerivativeSchanuel.SixExponentials.abs_det_le_uniform
+#print axioms FormalDerivativeSchanuel.SixExponentials.sum_fin_val
+#print axioms FormalDerivativeSchanuel.SixExponentials.abs_prod_Fin_lt_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.abs_det_newtonMat_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.abs_det_ddMat_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.abs_det_expValMat_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.extendNodes_of_lt
+#print axioms FormalDerivativeSchanuel.SixExponentials.extendNodes_of_ge
+#print axioms FormalDerivativeSchanuel.SixExponentials.extendNodes_apply_fin
+#print axioms FormalDerivativeSchanuel.SixExponentials.extendNodes_strictMono

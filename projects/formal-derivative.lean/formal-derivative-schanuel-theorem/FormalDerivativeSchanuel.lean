@@ -46,3 +46,5 @@ import FormalDerivativeSchanuel.SixExponentials.ExpInterpolation
 import FormalDerivativeSchanuel.SixExponentials.NewtonBasis
 import FormalDerivativeSchanuel.SixExponentials.NewtonExpansion
 import FormalDerivativeSchanuel.SixExponentials.DetFactorization
+import FormalDerivativeSchanuel.SixExponentials.DetUpperBound
+import FormalDerivativeSchanuel.SixExponentials.NodeExtension
