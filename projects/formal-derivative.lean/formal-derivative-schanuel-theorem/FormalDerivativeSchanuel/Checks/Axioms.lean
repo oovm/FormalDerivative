@@ -49,6 +49,7 @@ import FormalDerivativeSchanuel.SixExponentials.InterpolationMVT
 import FormalDerivativeSchanuel.SixExponentials.ExpInterpolation
 import FormalDerivativeSchanuel.SixExponentials.NewtonBasis
 import FormalDerivativeSchanuel.SixExponentials.NewtonExpansion
+import FormalDerivativeSchanuel.SixExponentials.DetFactorization
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -262,3 +263,7 @@ import FormalDerivativeSchanuel.SixExponentials.NewtonExpansion
 #print axioms FormalDerivativeSchanuel.SixExponentials.prefixInterp_eq_sum_newton
 #print axioms FormalDerivativeSchanuel.SixExponentials.prefixInterp_eval
 #print axioms FormalDerivativeSchanuel.SixExponentials.abs_newtonCoeff_exp_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.expValMat_eq_mul_transpose
+#print axioms FormalDerivativeSchanuel.SixExponentials.newtonMat_isLowerTriangular
+#print axioms FormalDerivativeSchanuel.SixExponentials.det_newtonMat
+#print axioms FormalDerivativeSchanuel.SixExponentials.det_expValMat
