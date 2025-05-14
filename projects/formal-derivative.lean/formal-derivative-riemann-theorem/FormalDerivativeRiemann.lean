@@ -65,3 +65,4 @@ import FormalDerivativeRiemann.GeneralCubicL
 import FormalDerivativeRiemann.GeneralCubicNorm
 import FormalDerivativeRiemann.GeneralCubicZeta
 import FormalDerivativeRiemann.GeneralCubicChar
+import FormalDerivativeRiemann.GeneralCubicResidue
