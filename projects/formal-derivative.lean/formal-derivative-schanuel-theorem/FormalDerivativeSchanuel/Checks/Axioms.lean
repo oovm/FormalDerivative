@@ -52,6 +52,8 @@ import FormalDerivativeSchanuel.SixExponentials.NewtonExpansion
 import FormalDerivativeSchanuel.SixExponentials.DetFactorization
 import FormalDerivativeSchanuel.SixExponentials.DetUpperBound
 import FormalDerivativeSchanuel.SixExponentials.NodeExtension
+import FormalDerivativeSchanuel.SixExponentials.ExpProduct
+import FormalDerivativeSchanuel.SixExponentials.SixExpAlgebra
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -280,3 +282,9 @@ import FormalDerivativeSchanuel.SixExponentials.NodeExtension
 #print axioms FormalDerivativeSchanuel.SixExponentials.extendNodes_of_ge
 #print axioms FormalDerivativeSchanuel.SixExponentials.extendNodes_apply_fin
 #print axioms FormalDerivativeSchanuel.SixExponentials.extendNodes_strictMono
+#print axioms FormalDerivativeSchanuel.SixExponentials.exp_freq_mul_node
+#print axioms FormalDerivativeSchanuel.SixExponentials.complex_exp_freq_mul_node
+#print axioms FormalDerivativeSchanuel.SixExponentials.map_prod_pow_exp
+#print axioms FormalDerivativeSchanuel.SixExponentials.isIntegral_finset_prod
+#print axioms FormalDerivativeSchanuel.SixExponentials.isIntegral_prod_pow_of_integral
+#print axioms FormalDerivativeSchanuel.SixExponentials.isIntegral_gamma
