@@ -499,3 +499,11 @@ open FormalDerivativeRiemann
 #print axioms chiResC_mul
 #print axioms resultant_split
 #print axioms chiResC_split
+
+#print axioms resultant_eq_sign_mul_resultant_mod
+#print axioms chiResC_eq_sign_mul_eta_resultant_mod
+#print axioms lowPartG_smul
+#print axioms sum_etaC_resultant_lowPart
+#print axioms AQ_zero_of_cubic
+#print axioms AQ_one_of_cubic
+#print axioms AQ_eq_zero_of_cubic
