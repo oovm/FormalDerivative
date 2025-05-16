@@ -50,3 +50,4 @@ import FormalDerivativeSchanuel.SixExponentials.DetUpperBound
 import FormalDerivativeSchanuel.SixExponentials.NodeExtension
 import FormalDerivativeSchanuel.SixExponentials.ExpProduct
 import FormalDerivativeSchanuel.SixExponentials.SixExpAlgebra
+import FormalDerivativeSchanuel.SixExponentials.SixExpSetup
