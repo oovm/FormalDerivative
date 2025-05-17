@@ -55,6 +55,7 @@ import FormalDerivativeSchanuel.SixExponentials.NodeExtension
 import FormalDerivativeSchanuel.SixExponentials.ExpProduct
 import FormalDerivativeSchanuel.SixExponentials.SixExpAlgebra
 import FormalDerivativeSchanuel.SixExponentials.SixExpSetup
+import FormalDerivativeSchanuel.SixExponentials.SixExpDelta
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -296,3 +297,6 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpSetup
 #print axioms FormalDerivativeSchanuel.SixExponentials.abs_nodeVal_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.abs_freqVal_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.exists_strictMono_nodes
+#print axioms FormalDerivativeSchanuel.SixExponentials.freqFun_injective
+#print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_ne_zero
+#print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_abs_le
