@@ -56,6 +56,9 @@ import FormalDerivativeSchanuel.SixExponentials.ExpProduct
 import FormalDerivativeSchanuel.SixExponentials.SixExpAlgebra
 import FormalDerivativeSchanuel.SixExponentials.SixExpSetup
 import FormalDerivativeSchanuel.SixExponentials.SixExpDelta
+import FormalDerivativeSchanuel.SixExponentials.SixExpGamma
+import FormalDerivativeSchanuel.SixExponentials.SixExpGammaMat
+import FormalDerivativeSchanuel.SixExponentials.SixExpNormBound
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -300,3 +303,13 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpDelta
 #print axioms FormalDerivativeSchanuel.SixExponentials.freqFun_injective
 #print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_ne_zero
 #print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_abs_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.map_prod_pow_exp_scaled
+#print axioms FormalDerivativeSchanuel.SixExponentials.isIntegral_gammaEntry
+#print axioms FormalDerivativeSchanuel.SixExponentials.map_gammaEntry
+#print axioms FormalDerivativeSchanuel.SixExponentials.isIntegral_gammaMat
+#print axioms FormalDerivativeSchanuel.SixExponentials.map_gammaMat
+#print axioms FormalDerivativeSchanuel.SixExponentials.map_det_gammaMat
+#print axioms FormalDerivativeSchanuel.SixExponentials.det_gammaMat_ne_zero
+#print axioms FormalDerivativeSchanuel.SixExponentials.map_gammaEntry_general
+#print axioms FormalDerivativeSchanuel.SixExponentials.norm_gammaEntry_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.norm_gammaMat_le
