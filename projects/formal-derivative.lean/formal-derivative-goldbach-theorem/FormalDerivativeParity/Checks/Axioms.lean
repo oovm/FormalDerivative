@@ -330,3 +330,13 @@ open FormalDerivativeParity
 #print axioms card_good_smallIrred_ge
 #print axioms exists_cubeTriple_no_small_factors
 #print axioms exists_cubeTriple_no_small_factors_of_pow
+#print axioms prod_smallIrred
+#print axioms prod_smallIrred_Icc
+#print axioms irredCount_zero
+#print axioms localDensityBase_pos
+#print axioms localDensityBase_pow_ge
+#print axioms smallLocalProduct_lower
+#print axioms prod_Icc_one_sub_two_div
+#print axioms smallLocalProduct_lower_final
+#print axioms prod_nat_sub_cast
+#print axioms card_good_smallIrred_lower
