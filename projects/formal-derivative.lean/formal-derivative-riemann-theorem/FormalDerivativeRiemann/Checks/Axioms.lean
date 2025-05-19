@@ -524,3 +524,7 @@ open FormalDerivativeRiemann
 #print axioms TserGen_mul_LserGen
 #print axioms ZserGen_eq_ratio
 #print axioms ZserGen_mul_denom
+
+#print axioms splits_cubic_map
+#print axioms exists_roots_cubic
+#print axioms AQ_two_of_splits_cubic
