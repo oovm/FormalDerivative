@@ -67,3 +67,5 @@ import FormalDerivativeRiemann.GeneralCubicZeta
 import FormalDerivativeRiemann.GeneralCubicChar
 import FormalDerivativeRiemann.GeneralCubicResidue
 import FormalDerivativeRiemann.NormResultant
+import FormalDerivativeRiemann.GeneralCubicEuler
+import FormalDerivativeRiemann.GeneralCubicZetaGen

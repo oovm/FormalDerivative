@@ -512,3 +512,15 @@ open FormalDerivativeRiemann
 #print axioms algHom_gen_eq_aroot
 #print axioms prod_embeddings_eq_prod_aroots
 #print axioms norm_aeval_gen_eq_resultant
+
+#print axioms norm_aeval_resultant
+#print axioms quadraticChar_aeval_eq_chiResGen
+#print axioms sum_quadraticChar_aeval_eq_BQ
+#print axioms Naff_aeval_sub_card_eq_BQ
+
+#print axioms BQ_gen_one
+#print axioms BQ_gen_two
+#print axioms BQ_gen_recurrence
+#print axioms TserGen_mul_LserGen
+#print axioms ZserGen_eq_ratio
+#print axioms ZserGen_mul_denom
