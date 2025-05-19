@@ -507,3 +507,8 @@ open FormalDerivativeRiemann
 #print axioms AQ_zero_of_cubic
 #print axioms AQ_one_of_cubic
 #print axioms AQ_eq_zero_of_cubic
+
+#print axioms algebraMap_resultant_eq_prod_aroots
+#print axioms algHom_gen_eq_aroot
+#print axioms prod_embeddings_eq_prod_aroots
+#print axioms norm_aeval_gen_eq_resultant
