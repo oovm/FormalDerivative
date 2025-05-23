@@ -95,4 +95,46 @@ theorem AQ_two_of_splits_cubic (hcard : Fintype.card K = Fintype.card k ^ 3)
 
 end Splitting
 
+section Transport
+
+variable {F F' : Type*} [Field F] [Fintype F] [DecidableEq F]
+  [Field F'] [Fintype F'] [DecidableEq F']
+
+/-- **点数搬运**：环同构 `σ : F ≃+* F'` 把 `y²=g(x)` 在 `F` 上的解集
+双射到 `y²=(g.map σ)(x)` 在 `F'` 上的解集。 -/
+theorem card_pts_map_ringEquiv (σ : F ≃+* F') (g : F[X]) :
+    (univ.filter (fun p : F × F => p.2 ^ 2 = g.eval p.1)).card
+      = (univ.filter (fun p : F' × F' =>
+          p.2 ^ 2 = (g.map σ.toRingHom).eval p.1)).card := by
+  classical
+  have key : ∀ x : F, σ (g.eval x) = (g.map σ.toRingHom).eval (σ x) := by
+    intro x
+    rw [Polynomial.eval_map]
+    exact (Polynomial.eval₂_at_apply σ.toRingHom x).symm
+  refine Finset.card_bij (fun p (_ : p ∈ Finset.univ.filter
+      (fun p : F × F => p.2 ^ 2 = g.eval p.1)) => (σ p.1, σ p.2)) ?_ ?_ ?_
+  · intro p hp
+    rw [Finset.mem_filter] at hp ⊢
+    refine ⟨Finset.mem_univ _, ?_⟩
+    show (σ p.2) ^ 2 = (g.map σ.toRingHom).eval (σ p.1)
+    rw [← key, ← hp.2, map_pow]
+  · intro p _ q _ hpq
+    have h1 : σ p.1 = σ q.1 := congrArg Prod.fst hpq
+    have h2 : σ p.2 = σ q.2 := congrArg Prod.snd hpq
+    exact Prod.ext (σ.injective h1) (σ.injective h2)
+  · intro q hq
+    rw [Finset.mem_filter] at hq
+    have hx := key (σ.symm q.1)
+    rw [RingEquiv.apply_symm_apply] at hx
+    refine ⟨(σ.symm q.1, σ.symm q.2), ?_, ?_⟩
+    · rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ _, ?_⟩
+      show (σ.symm q.2) ^ 2 = g.eval (σ.symm q.1)
+      calc (σ.symm q.2) ^ 2 = σ.symm (q.2 ^ 2) := (map_pow σ.symm q.2 2).symm
+        _ = σ.symm ((g.map σ.toRingHom).eval q.1) := by rw [hq.2]
+        _ = g.eval (σ.symm q.1) := by rw [← hx, RingEquiv.symm_apply_apply]
+    · exact Prod.ext (σ.apply_symm_apply q.1) (σ.apply_symm_apply q.2)
+
+end Transport
+
 end FormalDerivativeRiemann

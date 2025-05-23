@@ -528,3 +528,4 @@ open FormalDerivativeRiemann
 #print axioms splits_cubic_map
 #print axioms exists_roots_cubic
 #print axioms AQ_two_of_splits_cubic
+#print axioms card_pts_map_ringEquiv
