@@ -144,4 +144,103 @@ theorem BQ_tower_eq {f : k[X]} (hk : ringChar k ≠ 2) :
   rw [← hL, ← hM]
   rw [hpts, hcardL, hcardM]
 
+/-- `AQ (chiResC f) n` 是整数（经 `ℂ` 的整系数和）。 -/
+theorem AQ_chiResC_int (f : k[X]) (n : ℕ) :
+    ∃ z : ℤ, AQ (chiResC f) n = (z : ℂ) := by
+  classical
+  refine ⟨∑ P ∈ monicFinsetQ (k := k) n, chiRes f P, ?_⟩
+  rw [AQ, Int.cast_sum]
+  exact Finset.sum_congr rfl (fun P _ => rfl)
+
+/-- 三次扩张上分裂情形的二次 Euler 系数：`B_2 = 2#K − B_1²`。 -/
+theorem BQ_two_split_of_cubic {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+    [Algebra k K] (hcard : Fintype.card K = Fintype.card k ^ 3)
+    {f : k[X]} (hf : f.Monic) (hirr : Irreducible f) (hdeg : f.natDegree = 3)
+    (hkK : ringChar K ≠ 2) :
+    BQ (chiResC (f.map (algebraMap k K))) 2
+      = 2 * (Fintype.card K : ℂ) - (BQ (chiResC (f.map (algebraMap k K))) 1) ^ 2 := by
+  classical
+  obtain ⟨ra, rb, rc, hab, hac, hbc, hfac⟩ := exists_roots_cubic hcard hf hirr hdeg
+  have hchi : chiResC (f.map (algebraMap k K)) = chiQCabc ra rb rc := by
+    rw [hfac]
+    funext P
+    exact chiResC_split ra rb rc P
+  rw [hchi, show BQ (chiQCabc ra rb rc) 2
+        = 2 * (Fintype.card K : ℂ) - (Sf ra rb rc : ℂ) ^ 2 from
+      BQabc_two hab hac hbc hkK,
+    show BQ (chiQCabc ra rb rc) 1 = (Sf ra rb rc : ℂ) from BQabc_one ra rb rc]
+
+/-- **不可约情形的立方约束**：`A_2(k)³ = q³`。 -/
+theorem A2_cube_eq (p : ℕ) [Fact p.Prime] [CharP k p] {f : k[X]} (hf : f.Monic)
+    (hdeg : f.natDegree = 3) (hirr : Irreducible f) (hk : ringChar k ≠ 2) :
+    (AQ (chiResC f) 2) ^ 3 = (Fintype.card k : ℂ) ^ 3 := by
+  classical
+  have hχ1 : chiResC f 1 = 1 := chiResC_one f
+  have hχmul : ∀ P Q : k[X], chiResC f (P * Q) = chiResC f P * chiResC f Q :=
+    fun P Q => chiResC_mul f P Q (by rw [hdeg]; norm_num)
+  have hA3 : ∀ n : ℕ, 3 ≤ n → AQ (chiResC f) n = 0 :=
+    fun n hn => AQ_eq_zero_of_cubic hf hdeg hk n hn
+  have hk3 : ringChar (FiniteField.Extension k p 3) ≠ 2 := by
+    rw [← Algebra.ringChar_eq k (FiniteField.Extension k p 3)]
+    exact hk
+  have hcard3nat : Fintype.card (FiniteField.Extension k p 3) = Fintype.card k ^ 3 := by
+    rw [Fintype.card_eq_nat_card,
+      FiniteField.natCard_extension (k := k) (p := p) (n := 3),
+      ← Nat.card_eq_fintype_card]
+  have hsplit := BQ_two_split_of_cubic (k := k) (K := FiniteField.Extension k p 3)
+    hcard3nat hf hirr hdeg hk3
+  have h1 : BQ (chiResC (f.map (algebraMap k (FiniteField.Extension k p 3)))) 1
+      = BQ (chiResC f) 3 := by
+    have := BQ_tower_eq (k := k) (p := p) (r := 1) (f := f) hk
+    simpa using this
+  have h2 : BQ (chiResC (f.map (algebraMap k (FiniteField.Extension k p 3)))) 2
+      = BQ (chiResC f) 6 := by
+    have := BQ_tower_eq (k := k) (p := p) (r := 2) (f := f) hk
+    simpa using this
+  have hcard3 : (Fintype.card (FiniteField.Extension k p 3) : ℂ) =
+      (Fintype.card k : ℂ) ^ 3 := by
+    rw [hcard3nat]
+    push_cast
+    ring
+  have hmain : BQ (chiResC f) 6
+      = 2 * (Fintype.card k : ℂ) ^ 3 - (BQ (chiResC f) 3) ^ 2 := by
+    rw [← h2, hsplit, h1, hcard3]
+  have hB1 : BQ (chiResC f) 1 = AQ (chiResC f) 1 := BQ_gen_one hχ1 hχmul
+  have hB2 : BQ (chiResC f) 2
+      = 2 * AQ (chiResC f) 2 - (AQ (chiResC f) 1) ^ 2 := BQ_gen_two hχ1 hχmul
+  have hB3 : BQ (chiResC f) 3
+      = -AQ (chiResC f) 1 * BQ (chiResC f) 2 - AQ (chiResC f) 2 * BQ (chiResC f) 1 :=
+    BQ_gen_recurrence hχ1 hχmul hA3 1 (by norm_num)
+  have hB4 : BQ (chiResC f) 4
+      = -AQ (chiResC f) 1 * BQ (chiResC f) 3 - AQ (chiResC f) 2 * BQ (chiResC f) 2 :=
+    BQ_gen_recurrence hχ1 hχmul hA3 2 (by norm_num)
+  have hB5 : BQ (chiResC f) 5
+      = -AQ (chiResC f) 1 * BQ (chiResC f) 4 - AQ (chiResC f) 2 * BQ (chiResC f) 3 :=
+    BQ_gen_recurrence hχ1 hχmul hA3 3 (by norm_num)
+  have hB6 : BQ (chiResC f) 6
+      = -AQ (chiResC f) 1 * BQ (chiResC f) 5 - AQ (chiResC f) 2 * BQ (chiResC f) 4 :=
+    BQ_gen_recurrence hχ1 hχmul hA3 4 (by norm_num)
+  rw [hB6, hB5, hB4, hB3, hB2, hB1] at hmain
+  have h2a : 2 * AQ (chiResC f) 2 ^ 3 = 2 * (Fintype.card k : ℂ) ^ 3 := by
+    linear_combination hmain
+  linear_combination (1 / 2 : ℂ) * h2a
+
+/-- **不可约情形的二次系数**：`A_2 = q`。 -/
+theorem A2_eq_card (p : ℕ) [Fact p.Prime] [CharP k p] {f : k[X]} (hf : f.Monic)
+    (hdeg : f.natDegree = 3) (hirr : Irreducible f) (hk : ringChar k ≠ 2) :
+    AQ (chiResC f) 2 = (Fintype.card k : ℂ) := by
+  classical
+  obtain ⟨z, hz⟩ := AQ_chiResC_int f 2
+  have hcube := A2_cube_eq p hf hdeg hirr hk
+  rw [hz] at hcube ⊢
+  have hcubeZ : z ^ 3 = (Fintype.card k : ℤ) ^ 3 := by
+    apply Int.cast_injective (α := ℂ)
+    push_cast
+    exact hcube
+  have hzq : z = (Fintype.card k : ℤ) :=
+    (Odd.pow_injective (R := ℤ) (n := 3) (by decide)) hcubeZ
+  rw [hzq]
+  push_cast
+  ring
+
 end FormalDerivativeRiemann
