@@ -531,3 +531,7 @@ open FormalDerivativeRiemann
 #print axioms card_pts_map_ringEquiv
 #print axioms card_pts_tower_eq
 #print axioms BQ_tower_eq
+#print axioms AQ_chiResC_int
+#print axioms BQ_two_split_of_cubic
+#print axioms A2_cube_eq
+#print axioms A2_eq_card
