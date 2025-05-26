@@ -535,3 +535,9 @@ open FormalDerivativeRiemann
 #print axioms BQ_two_split_of_cubic
 #print axioms A2_cube_eq
 #print axioms A2_eq_card
+
+#print axioms AQ_irred_two
+#print axioms LQirred_eq_poly
+#print axioms ZserGen_eq_Lirred_ratio
+#print axioms Lirred_root_normSq
+#print axioms Lirred_critical_line

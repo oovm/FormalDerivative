@@ -71,3 +71,4 @@ import FormalDerivativeRiemann.GeneralCubicEuler
 import FormalDerivativeRiemann.GeneralCubicZetaGen
 import FormalDerivativeRiemann.GeneralCubicBaseChange
 import FormalDerivativeRiemann.GeneralCubicBaseChangeTower
+import FormalDerivativeRiemann.GeneralCubicIrredClosed
