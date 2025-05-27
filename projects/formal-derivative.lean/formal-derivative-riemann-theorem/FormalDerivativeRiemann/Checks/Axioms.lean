@@ -541,3 +541,6 @@ open FormalDerivativeRiemann
 #print axioms ZserGen_eq_Lirred_ratio
 #print axioms Lirred_root_normSq
 #print axioms Lirred_critical_line
+
+#print axioms chiResC_mixed_factor
+#print axioms AQ_two_mixed_factor
