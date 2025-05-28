@@ -547,3 +547,6 @@ open FormalDerivativeRiemann
 #print axioms chiResC_quadratic_eq_etaK
 #print axioms chiResC_mixed_eq_eta_etaK
 #print axioms AQ_two_mixed_eq_eta_sum
+
+#print axioms sum_etaC_sq_sub
+#print axioms sum_etaC_quadratic
