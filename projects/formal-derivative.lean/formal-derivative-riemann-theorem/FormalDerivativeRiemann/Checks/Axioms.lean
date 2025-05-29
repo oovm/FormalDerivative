@@ -550,3 +550,10 @@ open FormalDerivativeRiemann
 
 #print axioms sum_etaC_sq_sub
 #print axioms sum_etaC_quadratic
+#print axioms norm_root_linear
+#print axioms card_adjoinRoot_quadratic
+#print axioms etaC_aeval_root_linear
+#print axioms sum_etaC_norm_line
+#print axioms sum_fin2_reindex
+#print axioms sum_etaC_erase_eq_neg
+#print axioms A2_mixed_eq_card
