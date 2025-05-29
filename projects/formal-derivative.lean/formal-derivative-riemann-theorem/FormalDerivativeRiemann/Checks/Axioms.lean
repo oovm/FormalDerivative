@@ -557,3 +557,12 @@ open FormalDerivativeRiemann
 #print axioms sum_fin2_reindex
 #print axioms sum_etaC_erase_eq_neg
 #print axioms A2_mixed_eq_card
+#print axioms AQ_mixed_two
+#print axioms LQmixed_eq_poly
+#print axioms LserGen_eq_LmixedSer
+#print axioms ZserGen_eq_Lmixed_ratio
+#print axioms Lmixed_root_normSq
+#print axioms Lmixed_critical_line
+#print axioms BQ_eq_neg_powerSum
+#print axioms Lmixed_root_normSq_of_tower_bound
+#print axioms Lmixed_critical_line_of_tower_bound
