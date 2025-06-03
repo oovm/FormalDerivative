@@ -566,3 +566,13 @@ open FormalDerivativeRiemann
 #print axioms BQ_eq_neg_powerSum
 #print axioms Lmixed_root_normSq_of_tower_bound
 #print axioms Lmixed_critical_line_of_tower_bound
+
+#print axioms CFunc.natDegree_normPoly_le
+#print axioms CFunc.poleOrder_add_le
+#print axioms CFunc.poleOrder_mul_le
+#print axioms CFunc.poleOrder_mul_eq
+#print axioms CFunc.poleOrder_add_of_gt
+#print axioms CFunc.normPoly_powFrob
+#print axioms CFunc.poleOrder_powFrob_le
+#print axioms CFunc.eval_mul
+#print axioms CFunc.eval_powFrob
