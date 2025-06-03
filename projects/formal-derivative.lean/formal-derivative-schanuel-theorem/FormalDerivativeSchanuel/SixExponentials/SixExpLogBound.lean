@@ -66,6 +66,9 @@ theorem log_abs_det_lower_bound
       Real.log_pow, Real.log_pow]
     ring
   rw [hlogP] at hlog
+  have hdcast : ((d - 1 : ℕ) : ℝ) = ((Module.finrank ℚ E - 1 : ℕ) : ℝ) := by rw [hddef]
+  rw [hdcast] at hlog
+  push_cast at hlog ⊢
   linarith
 
 end SixExponentials

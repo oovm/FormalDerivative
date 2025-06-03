@@ -59,6 +59,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpDelta
 import FormalDerivativeSchanuel.SixExponentials.SixExpGamma
 import FormalDerivativeSchanuel.SixExponentials.SixExpGammaMat
 import FormalDerivativeSchanuel.SixExponentials.SixExpNormBound
+import FormalDerivativeSchanuel.SixExponentials.SixExpLowerBound
+import FormalDerivativeSchanuel.SixExponentials.SixExpLogBound
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -313,3 +315,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpNormBound
 #print axioms FormalDerivativeSchanuel.SixExponentials.map_gammaEntry_general
 #print axioms FormalDerivativeSchanuel.SixExponentials.norm_gammaEntry_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.norm_gammaMat_le
+#print axioms FormalDerivativeSchanuel.SixExponentials.det_norm_lower_bound_gamma
+#print axioms FormalDerivativeSchanuel.SixExponentials.log_abs_det_lower_bound
