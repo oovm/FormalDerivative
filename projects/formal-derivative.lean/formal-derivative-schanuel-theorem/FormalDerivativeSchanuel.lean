@@ -55,3 +55,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpDelta
 import FormalDerivativeSchanuel.SixExponentials.SixExpGamma
 import FormalDerivativeSchanuel.SixExponentials.SixExpGammaMat
 import FormalDerivativeSchanuel.SixExponentials.SixExpNormBound
+import FormalDerivativeSchanuel.SixExponentials.SixExpLowerBound
+import FormalDerivativeSchanuel.SixExponentials.SixExpLogBound
