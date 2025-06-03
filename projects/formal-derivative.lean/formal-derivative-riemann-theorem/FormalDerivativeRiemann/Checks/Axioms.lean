@@ -576,3 +576,11 @@ open FormalDerivativeRiemann
 #print axioms CFunc.poleOrder_powFrob_le
 #print axioms CFunc.eval_mul
 #print axioms CFunc.eval_powFrob
+#print axioms CFunc.eval_add
+#print axioms CFunc.eval_normPoly_eq
+#print axioms CFunc.poleOrder_powFrob_eq
+#print axioms CFunc.powFrob_add
+#print axioms CFunc.powFrob_mul
+#print axioms CFunc.fiberZeros_card_le_two
+#print axioms CFunc.fiberZeros_card_le_rootMultiplicity
+#print axioms CFunc.vanishCount_le_natDegree
