@@ -236,6 +236,50 @@ theorem poleOrder_mul_le (u v : CFunc f) :
 /-- 零函数。 -/
 noncomputable def zero : CFunc f := ⟨0, 0⟩
 
+/-! ## 加法群结构（逐分量） -/
+
+@[ext] theorem ext {u v : CFunc f} (hA : u.A = v.A) (hB : u.B = v.B) : u = v := by
+  obtain ⟨a, b⟩ := u
+  obtain ⟨a', b'⟩ := v
+  simp only at hA hB
+  rw [hA, hB]
+
+noncomputable instance : Zero (CFunc f) := ⟨⟨0, 0⟩⟩
+
+noncomputable instance : Add (CFunc f) := ⟨fun u v => ⟨u.A + v.A, u.B + v.B⟩⟩
+
+noncomputable instance : Neg (CFunc f) := ⟨fun u => ⟨-u.A, -u.B⟩⟩
+
+noncomputable instance : Sub (CFunc f) := ⟨fun u v => ⟨u.A - v.A, u.B - v.B⟩⟩
+
+noncomputable instance : SMul ℕ (CFunc f) := ⟨fun n u => ⟨n • u.A, n • u.B⟩⟩
+
+noncomputable instance : SMul ℤ (CFunc f) := ⟨fun n u => ⟨n • u.A, n • u.B⟩⟩
+
+@[simp] theorem zero_A : (0 : CFunc f).A = 0 := rfl
+@[simp] theorem zero_B : (0 : CFunc f).B = 0 := rfl
+@[simp] theorem add_A (u v : CFunc f) : (u + v).A = u.A + v.A := rfl
+@[simp] theorem add_B (u v : CFunc f) : (u + v).B = u.B + v.B := rfl
+@[simp] theorem neg_A (u : CFunc f) : (-u).A = -u.A := rfl
+@[simp] theorem neg_B (u : CFunc f) : (-u).B = -u.B := rfl
+@[simp] theorem sub_A (u v : CFunc f) : (u - v).A = u.A - v.A := rfl
+@[simp] theorem sub_B (u v : CFunc f) : (u - v).B = u.B - v.B := rfl
+@[simp] theorem nsmul_A (n : ℕ) (u : CFunc f) : (n • u).A = n • u.A := rfl
+@[simp] theorem nsmul_B (n : ℕ) (u : CFunc f) : (n • u).B = n • u.B := rfl
+@[simp] theorem zsmul_A (n : ℤ) (u : CFunc f) : (n • u).A = n • u.A := rfl
+@[simp] theorem zsmul_B (n : ℤ) (u : CFunc f) : (n • u).B = n • u.B := rfl
+
+noncomputable instance : AddCommGroup (CFunc f) :=
+  Function.Injective.addCommGroup (M₁ := CFunc f) (M₂ := F[X] × F[X])
+    (fun u => (u.A, u.B))
+    (by
+      intro u v h
+      have h1 : u.A = v.A := congrArg Prod.fst h
+      have h2 : u.B = v.B := congrArg Prod.snd h
+      exact ext h1 h2)
+    rfl (fun u v => rfl) (fun u => rfl) (fun u v => rfl)
+    (fun n u => rfl) (fun n u => rfl)
+
 /-- 加法求值。 -/
 theorem eval_add (u v : CFunc f) (x y : F) :
     eval (add u v) x y = eval u x y + eval v x y := by
@@ -362,6 +406,57 @@ theorem poleOrder_powFrob_le (hp2 : p ≠ 2) (μ : ℕ) (u : CFunc f) :
   simpa [poleOrder] using
     (natDegree_pow_le (p := normPoly u) (n := p ^ μ))
 
+/-- 非零范数时 Frobenius 幂的极点阶恰为 `p^μ · poleOrder u`。 -/
+theorem poleOrder_powFrob_eq (hp2 : p ≠ 2) {μ : ℕ} {u : CFunc f}
+    (hnu : normPoly u ≠ 0) :
+    poleOrder (powFrob p μ u) = p ^ μ * poleOrder u := by
+  rw [poleOrder, normPoly_powFrob p hp2]
+  have hlead : (normPoly u).leadingCoeff ^ (p ^ μ) ≠ 0 :=
+    pow_ne_zero _ (Polynomial.leadingCoeff_ne_zero.mpr hnu)
+  rw [Polynomial.natDegree_pow' hlead]
+  rfl
+
+/-- Frobenius 幂与加法交换。 -/
+theorem powFrob_add (hp2 : p ≠ 2) (μ : ℕ) (u v : CFunc f) :
+    powFrob p μ (add u v) = add (powFrob p μ u) (powFrob p μ v) := by
+  unfold powFrob add
+  simp only [CFunc.mk.injEq]
+  constructor
+  · exact add_pow_char_pow u.A v.A p μ
+  · rw [add_pow_char_pow]
+    ring
+
+/-- Frobenius 幂与乘法交换。 -/
+theorem powFrob_mul (hp2 : p ≠ 2) (μ : ℕ) (u v : CFunc f) :
+    powFrob p μ (mul u v) = mul (powFrob p μ u) (powFrob p μ v) := by
+  set e := p ^ μ with hedef
+  set k := e / 2 with hkdef
+  have hoddmod : (p ^ μ) % 2 = 1 := Nat.odd_iff.mp (Odd.pow (p_odd p hp2))
+  have h2k : 2 * k = e - 1 := Nat.two_mul_odd_div_two hoddmod
+  have hek : e = 2 * k + 1 := by
+    have hepos : 0 < e := pow_pos (Nat.Prime.pos (Fact.out)) μ
+    omega
+  have hfk : f ^ e = f * (f ^ k) ^ 2 := by
+    rw [← pow_mul, ← pow_succ']
+    congr 1
+    omega
+  have hfk' : (f ^ k) ^ 2 = f ^ (e - 1) := by
+    rw [← pow_mul]
+    congr 1
+    omega
+  unfold powFrob mul
+  simp only [CFunc.mk.injEq]
+  constructor
+  · -- A 分量
+    rw [add_pow_char_pow]
+    simp only [mul_pow]
+    rw [hfk]
+    ring
+  · -- B 分量
+    rw [add_pow_char_pow]
+    simp only [mul_pow]
+    ring
+
 /-- 求值与 Frobenius 幂交换（在 `y²=f(x)` 上）。 -/
 theorem eval_powFrob (hp2 : p ≠ 2) (μ : ℕ) (u : CFunc f) {x y : F}
     (hy : y ^ 2 = f.eval x) :
@@ -382,6 +477,127 @@ theorem eval_powFrob (hp2 : p ≠ 2) (μ : ℕ) (u : CFunc f) {x y : F}
   ring
 
 end Frobenius
+
+/-! ## 范数零点计数 -/
+
+section Counting
+
+variable [Fintype F]
+
+/-- 固定 `x` 上满足 `y²=f(x)` 且 `u(x,y)=0` 的 `y` 的集合。 -/
+noncomputable def fiberZeros (u : CFunc f) (x : F) : Finset F := by
+  classical
+  exact Finset.univ.filter (fun y : F => y ^ 2 = f.eval x ∧ eval u x y = 0)
+
+/-- 纤维零点数不超过 `2`。 -/
+theorem fiberZeros_card_le_two (u : CFunc f) (x : F) :
+    (fiberZeros u x).card ≤ 2 := by
+  classical
+  by_cases hne : (fiberZeros u x).Nonempty
+  · obtain ⟨y₀, hy₀⟩ := hne
+    have hsub : fiberZeros u x ⊆ ({y₀, -y₀} : Finset F) := by
+      intro y hy
+      rw [fiberZeros, Finset.mem_filter] at hy hy₀
+      have hsq : y ^ 2 = y₀ ^ 2 := by rw [hy.2.1, hy₀.2.1]
+      have hfac : (y - y₀) * (y + y₀) = 0 := by
+        linear_combination hsq
+      rcases mul_eq_zero.mp hfac with h | h
+      · rw [Finset.mem_insert, Finset.mem_singleton]
+        exact Or.inl (sub_eq_zero.mp h)
+      · rw [Finset.mem_insert, Finset.mem_singleton]
+        exact Or.inr (by linear_combination h)
+    calc (fiberZeros u x).card ≤ ({y₀, -y₀} : Finset F).card := Finset.card_le_card hsub
+      _ ≤ 2 := Finset.card_insert_le _ _
+  · rw [Finset.not_nonempty_iff_eq_empty] at hne
+    rw [hne]
+    simp
+
+/-- 在 `x` 处范数的取值分解为两个共轭点的乘积。 -/
+theorem eval_normPoly_eq {x y : F} (hy : y ^ 2 = f.eval x) (u : CFunc f) :
+    (normPoly u).eval x = eval u x y * eval u x (-y) := by
+  have hy' : y * y = f.eval x := by rw [← pow_two]; exact hy
+  unfold normPoly eval
+  simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_mul]
+  linear_combination (u.B.eval x * u.B.eval x) * hy'
+
+/-- **纤维零点数不超过范数根重数**。 -/
+theorem fiberZeros_card_le_rootMultiplicity (hdeg : f.natDegree = 3) {u : CFunc f}
+    (hu : normPoly u ≠ 0) (x : F) :
+    (fiberZeros u x).card ≤ (normPoly u).rootMultiplicity x := by
+  classical
+  by_cases hB : u.B.eval x = 0
+  · -- `B(x)=0`：任一消失点迫使 `A(x)=0`，故 `(X-x)² | N`
+    by_cases hcard : (fiberZeros u x).card = 0
+    · rw [hcard]
+      exact Nat.zero_le _
+    · have hpos : 0 < (fiberZeros u x).card := Nat.pos_of_ne_zero hcard
+      obtain ⟨y, hy⟩ := Finset.card_pos.mp hpos
+      rw [fiberZeros, Finset.mem_filter] at hy
+      have hyA : u.A.eval x = 0 := by
+        have h := hy.2.2
+        unfold eval at h
+        rw [hB, mul_zero, add_zero] at h
+        exact h
+      have hdvdA : (X - C x) ∣ u.A := by
+        rw [Polynomial.dvd_iff_isRoot]
+        exact hyA
+      have hdvdB : (X - C x) ∣ u.B := by
+        rw [Polynomial.dvd_iff_isRoot]
+        exact hB
+      obtain ⟨A', hA'⟩ := hdvdA
+      obtain ⟨B', hB'⟩ := hdvdB
+      have hdvdN : (X - C x) ^ 2 ∣ normPoly u := by
+        refine ⟨A' ^ 2 - f * B' ^ 2, ?_⟩
+        unfold normPoly
+        rw [hA', hB']
+        ring
+      have h2 : 2 ≤ (normPoly u).rootMultiplicity x :=
+        (Polynomial.le_rootMultiplicity_iff hu).mpr hdvdN
+      exact (fiberZeros_card_le_two u x).trans h2
+  · -- `B(x)≠0`：线性方程至多一个解
+    have hcard1 : (fiberZeros u x).card ≤ 1 := by
+      rw [Finset.card_le_one]
+      intro y hy z hz
+      rw [fiberZeros, Finset.mem_filter] at hy hz
+      have hy' : u.A.eval x + y * u.B.eval x = 0 := hy.2.2
+      have hz' : u.A.eval x + z * u.B.eval x = 0 := hz.2.2
+      have hdiff : (y - z) * u.B.eval x = 0 := by
+        linear_combination hy' - hz'
+      rcases mul_eq_zero.mp hdiff with h | h
+      · exact sub_eq_zero.mp h
+      · exact absurd h hB
+    rcases Nat.eq_zero_or_pos (fiberZeros u x).card with h0 | hpos
+    · rw [h0]
+      exact Nat.zero_le _
+    · have h1 : 1 ≤ (normPoly u).rootMultiplicity x := by
+        have hpos' : 0 < (normPoly u).rootMultiplicity x := by
+          rw [Polynomial.rootMultiplicity_pos hu]
+          obtain ⟨y, hy⟩ := Finset.card_pos.mp hpos
+          rw [fiberZeros, Finset.mem_filter] at hy
+          rw [Polynomial.IsRoot, eval_normPoly_eq hy.2.1]
+          rw [hy.2.2, zero_mul]
+        omega
+      exact hcard1.trans h1
+
+/-- 消失的 `F_q`-点数（按 `x` 纤维求和）。 -/
+noncomputable def vanishCount (u : CFunc f) : ℕ :=
+  ∑ x : F, (fiberZeros u x).card
+
+/-- **零点计数主引理**：消失点数不超过范数的次数。 -/
+theorem vanishCount_le_natDegree (hdeg : f.natDegree = 3) {u : CFunc f}
+    (hu : normPoly u ≠ 0) :
+    vanishCount u ≤ (normPoly u).natDegree := by
+  classical
+  have h1 : vanishCount u ≤ ∑ x : F, (normPoly u).rootMultiplicity x := by
+    refine Finset.sum_le_sum fun x _ => ?_
+    exact fiberZeros_card_le_rootMultiplicity hdeg hu x
+  have h2 : (∑ x : F, (normPoly u).rootMultiplicity x) = (normPoly u).roots.card := by
+    rw [Finset.sum_congr rfl (fun x _ => (Polynomial.count_roots (normPoly u)).symm)]
+    exact Multiset.sum_count_eq_card (fun a _ => Finset.mem_univ a)
+  have h3 : (normPoly u).roots.card ≤ (normPoly u).natDegree := Polynomial.card_roots' _
+  omega
+
+end Counting
 
 end CFunc
 
