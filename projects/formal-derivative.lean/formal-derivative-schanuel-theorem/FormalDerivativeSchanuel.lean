@@ -59,3 +59,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpLowerBound
 import FormalDerivativeSchanuel.SixExponentials.SixExpLogBound
 import FormalDerivativeSchanuel.SixExponentials.SixExpLogUpper
 import FormalDerivativeSchanuel.SixExponentials.SixExpStirling
+import FormalDerivativeSchanuel.SixExponentials.SixExpUpperCombined
