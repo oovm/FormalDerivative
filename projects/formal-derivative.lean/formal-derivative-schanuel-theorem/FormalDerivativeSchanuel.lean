@@ -62,3 +62,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpStirling
 import FormalDerivativeSchanuel.SixExponentials.SixExpUpperCombined
 import FormalDerivativeSchanuel.SixExponentials.SixExpAsymptotic
 import FormalDerivativeSchanuel.SixExponentials.SixExpIndex
+import FormalDerivativeSchanuel.SixExponentials.SixExpCubeUpper
