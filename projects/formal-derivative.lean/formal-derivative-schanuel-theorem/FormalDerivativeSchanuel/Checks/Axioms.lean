@@ -65,6 +65,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpLogUpper
 import FormalDerivativeSchanuel.SixExponentials.SixExpStirling
 import FormalDerivativeSchanuel.SixExponentials.SixExpUpperCombined
 import FormalDerivativeSchanuel.SixExponentials.SixExpAsymptotic
+import FormalDerivativeSchanuel.SixExponentials.SixExpIndex
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -332,3 +333,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpAsymptotic
 #print axioms FormalDerivativeSchanuel.SixExponentials.log_factorial_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.exists_log_gt
 #print axioms FormalDerivativeSchanuel.SixExponentials.no_two_sided_bound
+#print axioms FormalDerivativeSchanuel.SixExponentials.freqOf_mfOf
+#print axioms FormalDerivativeSchanuel.SixExponentials.nodeOf_nfOf
+#print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_eq_det_expFinMat
+#print axioms FormalDerivativeSchanuel.SixExponentials.det_expFinMat_ne_zero
+#print axioms FormalDerivativeSchanuel.SixExponentials.injective_freqOf_mfOf
+#print axioms FormalDerivativeSchanuel.SixExponentials.strictMono_nodeOf_nfOf
