@@ -89,6 +89,17 @@ theorem placeOrder_of_isUnit (P : FinitePlace F K) {r : ringOfIntegers F K}
   intro hmem
   exact P.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem P.asIdeal hmem hr)
 
+/-- 整数环元素在位置处的阶等于该位置在主理想中的重数。
+
+这是把位置阶与 Dedekind 域的理想分解连接起来的关键接口。 -/
+theorem placeOrder_algebraMap_eq_multiplicity (P : FinitePlace F K)
+    {r : ringOfIntegers F K} (hr : r ≠ 0) :
+    placeOrder F K P (algebraMap (ringOfIntegers F K) K r) =
+      (multiplicity P.asIdeal (Ideal.span {r}) : ℤ) := by
+  rw [placeOrder, P.valuation_of_algebraMap r,
+    P.intValuation_eq_exp_neg_multiplicity hr]
+  simp
+
 /-! ## 主除子
 
 用 Dedekind 域的分式理想分解 `FractionalIdeal.count` 定义主除子。这样
