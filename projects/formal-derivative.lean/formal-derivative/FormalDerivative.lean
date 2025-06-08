@@ -20,6 +20,12 @@ import FormalDerivative.Algebra.WronskianChain
 import FormalDerivative.Algebra.FunctionField
 import FormalDerivative.Algebra.FunctionFieldPlace
 import FormalDerivative.Algebra.FunctionFieldInfinity
+import FormalDerivative.Algebra.FunctionFieldDegree
+import FormalDerivative.Algebra.FunctionFieldInfinityDegree
+import FormalDerivative.Algebra.FunctionFieldComplete
+import FormalDerivative.Algebra.FunctionFieldNorm
+import FormalDerivative.Algebra.FunctionFieldInfinityNorm
+import FormalDerivative.Algebra.FunctionFieldProductFormula
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate
