@@ -64,3 +64,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpAsymptotic
 import FormalDerivativeSchanuel.SixExponentials.SixExpIndex
 import FormalDerivativeSchanuel.SixExponentials.SixExpCubeUpper
 import FormalDerivativeSchanuel.SixExponentials.SixExpCubeLower
+import FormalDerivativeSchanuel.SixExponentials.SixExpContradiction
