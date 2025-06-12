@@ -68,6 +68,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpAsymptotic
 import FormalDerivativeSchanuel.SixExponentials.SixExpIndex
 import FormalDerivativeSchanuel.SixExponentials.SixExpCubeUpper
 import FormalDerivativeSchanuel.SixExponentials.SixExpCubeLower
+import FormalDerivativeSchanuel.SixExponentials.SixExpContradiction
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -346,3 +347,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpCubeLower
 #print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_log_upper_cube
 #print axioms FormalDerivativeSchanuel.SixExponentials.sum_exponent_le
 #print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_log_lower_cube
+#print axioms FormalDerivativeSchanuel.SixExponentials.Clower_nonneg
+#print axioms FormalDerivativeSchanuel.SixExponentials.false_of_six_exp_data
