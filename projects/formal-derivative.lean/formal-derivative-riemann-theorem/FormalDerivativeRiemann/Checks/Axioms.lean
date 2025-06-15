@@ -584,3 +584,16 @@ open FormalDerivativeRiemann
 #print axioms CFunc.fiberZeros_card_le_two
 #print axioms CFunc.fiberZeros_card_le_rootMultiplicity
 #print axioms CFunc.vanishCount_le_natDegree
+
+#print axioms CFunc.poleOrder_smono
+#print axioms CFunc.normPoly_smono_odd
+#print axioms CFunc.normPoly_smono_even
+#print axioms Param.card_param
+#print axioms CFunc.poleOrder_Wof_le
+#print axioms CFunc.poleOrder_delta_le
+#print axioms CFunc.eval_Wof_cOf_eq_zero
+#print axioms CFunc.Wof_cOf_ne_zero
+#print axioms CFunc.exists_auxiliary
+#print axioms CFunc.affCount_le_of_aux
+#print axioms CFunc.affCount_le_sqrt
+#print axioms CFunc.affCount_abs_le_sqrt
