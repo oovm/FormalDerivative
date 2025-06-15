@@ -69,6 +69,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpIndex
 import FormalDerivativeSchanuel.SixExponentials.SixExpCubeUpper
 import FormalDerivativeSchanuel.SixExponentials.SixExpCubeLower
 import FormalDerivativeSchanuel.SixExponentials.SixExpContradiction
+import FormalDerivativeSchanuel.SixExponentials.SixExpNumberField
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -349,3 +350,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpContradiction
 #print axioms FormalDerivativeSchanuel.SixExponentials.sixDelta_log_lower_cube
 #print axioms FormalDerivativeSchanuel.SixExponentials.Clower_nonneg
 #print axioms FormalDerivativeSchanuel.SixExponentials.false_of_six_exp_data
+#print axioms FormalDerivativeSchanuel.SixExponentials.isIntegral_int_of_coe
