@@ -200,6 +200,11 @@ open FormalDerivative
 #print axioms degY_reverseInY
 #print axioms infinityPartDegree_mul
 #print axioms infinityPartDegree_inv
+#print axioms count_intNorm_y_eq_sum_fiber
+#print axioms infinityPartDegree_algebraMap_eq_count
+#print axioms infinityPartDegree_algebraMap_eq_count'
+#print axioms not_dvd_span_reverseInY
+#print axioms count_span_eq_zero_of_not_dvd
 #print axioms infinityOrder_mul
 #print axioms infinityOrder_of_isUnit
 #print axioms divisorPositivePartDegree_nonneg

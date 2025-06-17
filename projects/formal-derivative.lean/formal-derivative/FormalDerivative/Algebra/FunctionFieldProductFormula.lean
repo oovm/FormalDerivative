@@ -377,6 +377,246 @@ theorem infinityPartDegree_inv {x : K} (hx : x ≠ 0) :
   rw [mul_inv_cancel₀ hx, infinityPartDegree_one] at h
   linarith
 
+/-! ## `(y)` 处的纤维公式
+
+`(y)` 是 `F[y]` 的极大理想。对 `s ∈ O_∞`，范数 `N_y s` 在 `(y)` 处的重数
+等于 `(y)` 之上各位置的阶乘以惯性次数之和。 -/
+
+/-- `(y)` 是 `F[y]` 的极大理想。 -/
+theorem span_infinityChartX_isMaximal :
+    (Ideal.span {infinityChartX F K}).IsMaximal := by
+  haveI : (Ideal.span {(Polynomial.X : Polynomial F)}).IsMaximal :=
+    PrincipalIdealRing.isMaximal_of_irreducible Polynomial.irreducible_X
+  have hmap : Ideal.map (infinityPolynomialsAlgEquiv F K).toRingHom
+      (Ideal.span {(Polynomial.X : Polynomial F)}) =
+        Ideal.span {infinityChartX F K} := by
+    rw [Ideal.map_span, Set.image_singleton]
+    rfl
+  rw [← hmap]
+  exact Ideal.map_isMaximal_of_equiv (infinityPolynomialsAlgEquiv F K)
+
+/-- `(y)` 作为 `F[y]` 的高度一素理想。 -/
+noncomputable def infinityChartSpectrum :
+    IsDedekindDomain.HeightOneSpectrum ↥(infinityPolynomials F K) :=
+  ⟨Ideal.span {infinityChartX F K}, (span_infinityChartX_isMaximal F K).isPrime, by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact infinityChartX_ne_zero F K⟩
+
+/-- `(y)` 处范数重数等于上方各位置的阶乘惯性次数之和。 -/
+theorem count_intNorm_y_eq_sum_fiber (s : InfinityIntegers F K) (hs : s ≠ 0)
+    (t : Finset (InfinityPlace F K))
+    (ht : ∀ q, multiplicity q.asIdeal (Ideal.span {s}) ≠ 0 → q ∈ t) :
+    FractionalIdeal.count (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K)
+        (Ideal.span {Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) s} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) =
+      ∑ q ∈ t, ((multiplicity q.asIdeal (Ideal.span {s}) *
+          q.asIdeal.inertiaDeg ↥(infinityPolynomials F K) : ℕ) : ℤ) *
+        (if q.asIdeal.under ↥(infinityPolynomials F K) = Ideal.span {infinityChartX F K}
+          then 1 else 0) := by
+  classical
+  set g : InfinityPlace F K → ↥(infinityPolynomials F K) :=
+    fun q => generator (q.asIdeal.under ↥(infinityPolynomials F K)) with hg
+  set n : InfinityPlace F K → ℕ :=
+    fun q => multiplicity q.asIdeal (Ideal.span {s}) *
+      q.asIdeal.inertiaDeg ↥(infinityPolynomials F K) with hn
+  have hfac : Ideal.span {Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) s} =
+      ∏ q ∈ t, (Ideal.span {(g q : ↥(infinityPolynomials F K))}) ^ n q :=
+    span_intNorm_eq_prod_y F K s hs t ht
+  have hcoe : (Ideal.span {Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) s} :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) =
+      ∏ q ∈ t, (((Ideal.span {(g q : ↥(infinityPolynomials F K))}) ^ n q : Ideal ↥(infinityPolynomials F K)) :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) := by
+    calc (Ideal.span {Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) s} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K)))
+        = ((∏ q ∈ t, (Ideal.span {(g q : ↥(infinityPolynomials F K))}) ^ n q :
+            Ideal ↥(infinityPolynomials F K)) :
+            FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+              (FractionRing ↥(infinityPolynomials F K))) := by
+          rw [hfac]
+      _ = ∏ q ∈ t,
+            (((Ideal.span {(g q : ↥(infinityPolynomials F K))}) ^ n q :
+              Ideal ↥(infinityPolynomials F K)) :
+              FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+                (FractionRing ↥(infinityPolynomials F K))) := by
+          simpa only [FractionalIdeal.coeIdealHom_apply] using
+            (map_prod (FractionalIdeal.coeIdealHom (nonZeroDivisors ↥(infinityPolynomials F K))
+              (FractionRing ↥(infinityPolynomials F K)))
+              (fun q => ((Ideal.span {(g q : ↥(infinityPolynomials F K))}) ^ n q :
+                Ideal ↥(infinityPolynomials F K))) t)
+  rw [hcoe, FractionalIdeal.count_prod]
+  · refine Finset.sum_congr rfl ?_
+    intro q hq
+    rw [FractionalIdeal.coeIdeal_pow, FractionalIdeal.count_pow, hn]
+    have hq0 : Ideal.span {(g q : ↥(infinityPolynomials F K))} ≠ ⊥ := by
+      rw [hg, Ideal.span_singleton_generator]
+      exact Ideal.under_ne_bot (A := ↥(infinityPolynomials F K)) (P := q.asIdeal) q.ne_bot
+    have hqprime : (Ideal.span {(g q : ↥(infinityPolynomials F K))}).IsPrime := by
+      rw [hg, Ideal.span_singleton_generator]
+      exact (inferInstance : (q.asIdeal.under ↥(infinityPolynomials F K)).IsMaximal).isPrime
+    let vq : IsDedekindDomain.HeightOneSpectrum ↥(infinityPolynomials F K) :=
+      ⟨Ideal.span {(g q : ↥(infinityPolynomials F K))}, hqprime, hq0⟩
+    have hcount : FractionalIdeal.count (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K)
+        ((Ideal.span {(g q : ↥(infinityPolynomials F K))}) :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) =
+        if vq = infinityChartSpectrum F K then 1 else 0 :=
+      FractionalIdeal.count_maximal (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K) vq
+    rw [hcount]
+    have hvq_iff : vq = infinityChartSpectrum F K ↔
+        q.asIdeal.under ↥(infinityPolynomials F K) = Ideal.span {infinityChartX F K} := by
+      rw [IsDedekindDomain.HeightOneSpectrum.ext_iff]
+      show Ideal.span {(g q : ↥(infinityPolynomials F K))} = Ideal.span {infinityChartX F K} ↔
+        q.asIdeal.under ↥(infinityPolynomials F K) = Ideal.span {infinityChartX F K}
+      rw [hg, Ideal.span_singleton_generator]
+    rw [hvq_iff]
+    rfl
+  · intro q hq
+    exact FractionalIdeal.coeIdeal_ne_zero.mpr (pow_ne_zero _ (by
+      rw [hg, Ideal.span_singleton_generator]
+      exact Ideal.under_ne_bot (A := ↥(infinityPolynomials F K)) (P := q.asIdeal) q.ne_bot))
+
+/-- 整元素的无穷远部分次数等于其范数在 `(y)` 处的重数。 -/
+theorem infinityPartDegree_algebraMap_eq_count (s : InfinityIntegers F K) (hs : s ≠ 0)
+    (t : Finset (InfinityPlace F K))
+    (ht : ∀ q, multiplicity q.asIdeal (Ideal.span {s}) ≠ 0 → q ∈ t) :
+    infinityPartDegree F K (algebraMap (InfinityIntegers F K) K s) =
+      FractionalIdeal.count (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K)
+        (Ideal.span {Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) s} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) := by
+  classical
+  rw [count_intNorm_y_eq_sum_fiber F K s hs t ht, infinityPartDegree]
+  refine Eq.trans (Finsupp.sum_of_support_subset
+    (infinityPartFinsupp F K (algebraMap (InfinityIntegers F K) K s)) (s := t)
+    ?_ (fun P n => n * (infinityDegree F K P : ℤ)) (by intro i _; simp)) ?_
+  · intro P hPne
+    by_contra hPt
+    have hzero : infinityPartFinsupp F K (algebraMap (InfinityIntegers F K) K s) P = 0 := by
+      rw [infinityPartFinsupp_apply]
+      split_ifs with hmem
+      · have hm0 : multiplicity P.asIdeal (Ideal.span {s}) = 0 := by
+          by_contra hne
+          exact hPt (ht P hne)
+        rw [infinityPrincipalDivisor_algebraMap_eq_infinityOrder F K P hs,
+          infinityOrder_algebraMap_eq_multiplicity F K P hs, hm0]
+        norm_num
+      · rfl
+    exact (Finsupp.mem_support_iff.mp hPne) hzero
+  · refine Finset.sum_congr rfl ?_
+    intro P hP
+    rw [infinityPartFinsupp_apply]
+    by_cases hmem : P.asIdeal ∈
+        (Ideal.span {infinityChartX F K}).primesOver (InfinityIntegers F K)
+    · rw [if_pos hmem,
+        infinityPrincipalDivisor_algebraMap_eq_infinityOrder F K P hs,
+        infinityOrder_algebraMap_eq_multiplicity F K P hs,
+        infinityDegree_eq_inertiaDeg F K P hmem,
+        if_pos (show Ideal.under (↥(infinityPolynomials F K)) P.asIdeal =
+            Ideal.span {infinityChartX F K} from
+          ((Ideal.liesOver_iff P.asIdeal (Ideal.span {infinityChartX F K})).mp hmem.2).symm)]
+      push_cast
+      ring
+    · rw [if_neg hmem]
+      have hne : Ideal.under (↥(infinityPolynomials F K)) P.asIdeal ≠
+          Ideal.span {infinityChartX F K} := by
+        intro h
+        exact hmem ⟨P.isPrime,
+          (Ideal.liesOver_iff P.asIdeal (Ideal.span {infinityChartX F K})).mpr h.symm⟩
+      rw [if_neg hne]
+      ring
+
+/-! ## 反转多项式在 `(y)` 处不为零 -/
+
+/-- `(y)` 不整除反转多项式的主理想。 -/
+theorem not_dvd_span_reverseInY {N : Polynomial F} (hN : N ≠ 0) :
+    ¬ (Ideal.span {infinityChartX F K}) ∣ Ideal.span {reverseInY F K N} := by
+  intro h
+  have hcoeff : ((infinityPolynomialsAlgEquiv F K).symm (reverseInY F K N)).coeff 0 ≠ 0 := by
+    rw [show (infinityPolynomialsAlgEquiv F K).symm (reverseInY F K N) = N.reverse from
+      AlgEquiv.symm_apply_apply _ _, Polynomial.coeff_zero_reverse]
+    exact Polynomial.leadingCoeff_ne_zero.mpr hN
+  have hmem : reverseInY F K N ∈ Ideal.span {infinityChartX F K} :=
+    (Ideal.dvd_iff_le.mp h) (Ideal.mem_span_singleton_self _)
+  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.mp hmem
+  have hc' : (infinityPolynomialsAlgEquiv F K).symm (reverseInY F K N) =
+      Polynomial.X * (infinityPolynomialsAlgEquiv F K).symm c := by
+    rw [hc, map_mul]
+    congr 1
+    rw [infinityChartX]
+    exact AlgEquiv.symm_apply_apply _ _
+  rw [hc'] at hcoeff
+  have hdvd : Polynomial.X ∣ Polynomial.X * (infinityPolynomialsAlgEquiv F K).symm c :=
+    dvd_mul_right _ _
+  exact hcoeff (Polynomial.X_dvd_iff.mp hdvd)
+
+/-- 主理想在 `(y)` 处的重数为零当且仅当 `(y)` 不整除它。 -/
+theorem count_span_eq_zero_of_not_dvd {P : ↥(infinityPolynomials F K)} (hP : P ≠ 0)
+    (h : ¬ (Ideal.span {infinityChartX F K}) ∣ Ideal.span {P}) :
+    FractionalIdeal.count (FractionRing ↥(infinityPolynomials F K))
+      (infinityChartSpectrum F K)
+      (Ideal.span {P} : FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+        (FractionRing ↥(infinityPolynomials F K))) = 0 := by
+  classical
+  have hJ : Ideal.span {P} ≠ ⊥ := by
+    simpa [Ideal.span_singleton_eq_bot] using hP
+  have hpne : Ideal.span {infinityChartX F K} ≠ ⊥ := by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact infinityChartX_ne_zero F K
+  let p0 : Ideal ↥(infinityPolynomials F K) := Ideal.span {infinityChartX F K}
+  let v0 : IsDedekindDomain.HeightOneSpectrum ↥(infinityPolynomials F K) :=
+    ⟨p0, (span_infinityChartX_isMaximal F K).isPrime, hpne⟩
+  have hv0 : infinityChartSpectrum F K = v0 := rfl
+  rw [hv0]
+  rw [FractionalIdeal.count_coeIdeal _ _ hJ, Ideal.count_associates_factors_eq hJ v0.isPrime
+    v0.ne_bot, Nat.cast_eq_zero]
+  have hfm : FiniteMultiplicity p0 (Ideal.span {P}) :=
+    FiniteMultiplicity.of_prime_left v0.prime hJ
+  have h0 : multiplicity p0 (Ideal.span {P}) = 0 :=
+    multiplicity_eq_zero_of_not_dvd h
+  have hmain : (↑(Multiset.count p0
+      (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {P}))) : ℕ∞) =
+      ↑(multiplicity p0 (Ideal.span {P})) := by
+    rw [show (↑(Multiset.count p0
+        (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {P}))) : ℕ∞) =
+        (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {P})).count
+          (normalize p0) by rw [normalize_eq]]
+    rw [← UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors v0.irreducible hJ]
+    exact FiniteMultiplicity.emultiplicity_eq_multiplicity hfm
+  have hzero : (↑(Multiset.count p0
+      (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {P}))) : ℕ∞) =
+      (↑(0 : ℕ) : ℕ∞) := by
+    rw [hmain, h0]
+  exact_mod_cast hzero
+
+/-- 整元素的无穷远部分次数等于其范数在 `(y)` 处的重数（自动选取支撑）。 -/
+theorem infinityPartDegree_algebraMap_eq_count' (s : InfinityIntegers F K) (hs : s ≠ 0) :
+    infinityPartDegree F K (algebraMap (InfinityIntegers F K) K s) =
+      FractionalIdeal.count (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K)
+        (Ideal.span {Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) s} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) := by
+  have hI : Ideal.span {s} ≠ ⊥ := by rwa [Ne, Ideal.span_singleton_eq_bot]
+  have hfin := Ideal.hasFiniteMulSupport (R := InfinityIntegers F K) hI
+  have hfin' : (Function.mulSupport fun v : InfinityPlace F K =>
+      v.maxPowDividing (Ideal.span {s})).Finite := hfin
+  refine infinityPartDegree_algebraMap_eq_count F K s hs hfin'.toFinset ?_
+  intro q hq
+  rw [Set.Finite.mem_toFinset, Function.mem_mulSupport]
+  rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing_eq_pow_multiplicity hI, Ideal.one_eq_top]
+  intro htop
+  rcases Ideal.pow_eq_top_iff.mp htop with h | h
+  · exact q.isMaximal.ne_top h
+  · exact hq h
+
 end
 
 end FormalDerivative
