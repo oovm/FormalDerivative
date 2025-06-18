@@ -351,3 +351,6 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpNumberField
 #print axioms FormalDerivativeSchanuel.SixExponentials.Clower_nonneg
 #print axioms FormalDerivativeSchanuel.SixExponentials.false_of_six_exp_data
 #print axioms FormalDerivativeSchanuel.SixExponentials.isIntegral_int_of_coe
+#print axioms FormalDerivativeSchanuel.SixExponentials.isAlgebraic_int_of_rat
+#print axioms FormalDerivativeSchanuel.SixExponentials.false_of_all_algebraic
+#print axioms FormalDerivativeSchanuel.SixExponentials.six_exponentials
