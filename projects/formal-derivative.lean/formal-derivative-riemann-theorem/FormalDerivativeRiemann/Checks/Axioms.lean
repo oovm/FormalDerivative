@@ -597,3 +597,10 @@ open FormalDerivativeRiemann
 #print axioms CFunc.affCount_le_of_aux
 #print axioms CFunc.affCount_le_sqrt
 #print axioms CFunc.affCount_abs_le_sqrt
+
+#print axioms BQ_two_mul_le_of_bombieri
+#print axioms norm_eq_sqrt_of_even_powerSum
+#print axioms quadratic_root_normSq_of_even_powerSum
+#print axioms critical_line_of_root_normSq
+#print axioms Lmixed_root_normSq_of_bombieri
+#print axioms Lmixed_critical_line_of_bombieri

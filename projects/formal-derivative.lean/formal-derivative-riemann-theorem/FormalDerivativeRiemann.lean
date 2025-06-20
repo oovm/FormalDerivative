@@ -77,3 +77,4 @@ import FormalDerivativeRiemann.GeneralCubicMixedA2
 import FormalDerivativeRiemann.GeneralCubicMixedClosed
 import FormalDerivativeRiemann.BombieriStepanov
 import FormalDerivativeRiemann.BombieriAux
+import FormalDerivativeRiemann.BombieriTower
