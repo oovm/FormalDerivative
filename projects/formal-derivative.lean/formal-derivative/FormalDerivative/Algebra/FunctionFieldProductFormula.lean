@@ -25,8 +25,9 @@ import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 
 `FunctionFieldComplete.lean` 中的 `fullPrincipalDivisorDegree` 是**两个图表的次数之和**
 （`FinitePlace` 与整个倒数图的 `HeightOneSpectrum`）。由于 `X = 0` 与 `X = ∞` 之外的位置
-在两个图表中各被数一次，它并不等于主除子的总次数；真正的无穷远部分只取 `(y)` 之上的位置。
-本文件只负责单元素（非整）的图表相容，乘积公式的最终装配见后续文件。
+在两个图表中各被数一次，它并不等于主除子的总次数；真正的无穷远部分只取 `(y)` 之上的位置，
+即本文件的 `infinityPartDegree`。最终结果是 `productFormula`：
+`principalDivisorDegree x + infinityPartDegree x = 0`（`x ≠ 0`）。
 -/
 
 namespace FormalDerivative
@@ -396,7 +397,7 @@ theorem span_infinityChartX_isMaximal :
   exact Ideal.map_isMaximal_of_equiv (infinityPolynomialsAlgEquiv F K)
 
 /-- `(y)` 作为 `F[y]` 的高度一素理想。 -/
-noncomputable def infinityChartSpectrum :
+noncomputable abbrev infinityChartSpectrum :
     IsDedekindDomain.HeightOneSpectrum ↥(infinityPolynomials F K) :=
   ⟨Ideal.span {infinityChartX F K}, (span_infinityChartX_isMaximal F K).isPrime, by
     rw [Ne, Ideal.span_singleton_eq_bot]
@@ -616,6 +617,177 @@ theorem infinityPartDegree_algebraMap_eq_count' (s : InfinityIntegers F K) (hs :
   rcases Ideal.pow_eq_top_iff.mp htop with h | h
   · exact q.isMaximal.ne_top h
   · exact hq h
+
+/-! ## 主除子的无穷远部分 -/
+
+/-- 主除子在无穷远处的次数等于负的范数次数。 -/
+theorem infinityPartDegree_eq_neg_natDegree (r : ringOfIntegers F K) (hr : r ≠ 0) :
+    infinityPartDegree F K (algebraMap (ringOfIntegers F K) K r) =
+      -((Algebra.intNorm (Polynomial F) (ringOfIntegers F K) r).natDegree : ℤ) := by
+  classical
+  set N : Polynomial F := Algebra.intNorm (Polynomial F) (ringOfIntegers F K) r with hNdef
+  have hN : N ≠ 0 := by rw [hNdef]; exact Algebra.intNorm_ne_zero.mpr hr
+  obtain ⟨a, b, hb, hrab⟩ := IsFractionRing.div_surjective (InfinityIntegers F K)
+    (algebraMap (ringOfIntegers F K) K r)
+  have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
+  have hbK : (algebraMap (InfinityIntegers F K) K b) ≠ 0 :=
+    (IsFractionRing.injective (InfinityIntegers F K) K).ne hb0
+  have haK : (algebraMap (InfinityIntegers F K) K a) ≠ 0 := by
+    intro h
+    have hzero : algebraMap (ringOfIntegers F K) K r = 0 := by
+      rw [← hrab, h, zero_div]
+    exact hr ((IsFractionRing.injective (ringOfIntegers F K) K) hzero)
+  have hab : algebraMap (InfinityIntegers F K) K a =
+      algebraMap (ringOfIntegers F K) K r * algebraMap (InfinityIntegers F K) K b := by
+    rw [← hrab, div_eq_mul_inv, mul_assoc, inv_mul_cancel₀ hbK, mul_one]
+  have ha : a ≠ 0 := by
+    intro h
+    exact haK (by rw [h, map_zero])
+  set A : ↥(infinityPolynomials F K) :=
+    Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) a with hA
+  set B : ↥(infinityPolynomials F K) :=
+    Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) b with hB
+  have hA0 : A ≠ 0 := by rw [hA]; exact Algebra.intNorm_ne_zero.mpr ha
+  have hB0 : B ≠ 0 := by rw [hB]; exact Algebra.intNorm_ne_zero.mpr hb0
+  have hNinf : reverseInY F K N ≠ 0 := reverseInY_ne_zero F K hN
+  have hnorm := algebraMap_intNorm_y_eq_mul F K r a b hab
+  rw [← hA, ← hB, ← hNdef] at hnorm
+  have hdesc := algebraMap_reverseInY F K N
+  have hK : (infinityCoord F K) ^ N.natDegree * algebraMap ↥(infinityPolynomials F K) K A =
+      algebraMap ↥(infinityPolynomials F K) K (reverseInY F K N) *
+        algebraMap ↥(infinityPolynomials F K) K B := by
+    rw [hnorm, ← mul_assoc, ← hdesc]
+  have hinj : Function.Injective (algebraMap ↥(infinityPolynomials F K) K) := by
+    intro x y hxy
+    apply IsFractionRing.injective ↥(infinityPolynomials F K) ↥(infinityChartField F K)
+    apply Subtype.ext
+    change algebraMap ↥(infinityPolynomials F K) K x =
+      algebraMap ↥(infinityPolynomials F K) K y
+    exact hxy
+  have hident : (infinityChartX F K) ^ N.natDegree * A = reverseInY F K N * B := by
+    apply hinj
+    rw [map_mul, map_pow, map_mul]
+    rw [show algebraMap ↥(infinityPolynomials F K) K (infinityChartX F K) =
+        infinityCoord F K from by
+      rw [infinityCoord, ← IsScalarTower.algebraMap_apply ↥(infinityPolynomials F K)
+        (InfinityIntegers F K) K]]
+    exact hK
+  have hspan : (Ideal.span {(infinityChartX F K) ^ N.natDegree * A} :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) =
+      (Ideal.span {reverseInY F K N * B} :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) := by
+    rw [hident]
+  have hleft : (Ideal.span {(infinityChartX F K) ^ N.natDegree * A} :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) =
+      (Ideal.span {infinityChartX F K} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) ^ N.natDegree *
+        (Ideal.span {A} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) := by
+    rw [← FractionalIdeal.coeIdeal_pow, ← FractionalIdeal.coeIdeal_mul,
+      Ideal.span_singleton_pow, Ideal.span_singleton_mul_span_singleton]
+  have hright : (Ideal.span {reverseInY F K N * B} :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) =
+      (Ideal.span {reverseInY F K N} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) *
+        (Ideal.span {B} :
+          FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+            (FractionRing ↥(infinityPolynomials F K))) := by
+    rw [← FractionalIdeal.coeIdeal_mul, ← Ideal.span_singleton_mul_span_singleton]
+  have hcountKey : FractionalIdeal.count (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K)
+        (Ideal.span {A} : FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) -
+      FractionalIdeal.count (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K)
+        (Ideal.span {B} : FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) = -(N.natDegree : ℤ) := by
+    have h1 := congrArg (fun J => FractionalIdeal.count
+      (FractionRing ↥(infinityPolynomials F K)) (infinityChartSpectrum F K) J) hspan
+    have hY0 : (Ideal.span {infinityChartX F K} :
+        Ideal ↥(infinityPolynomials F K)) ≠ ⊥ := by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact infinityChartX_ne_zero F K
+    have hA0' : (Ideal.span {A} : Ideal ↥(infinityPolynomials F K)) ≠ ⊥ := by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact hA0
+    have hB0' : (Ideal.span {B} : Ideal ↥(infinityPolynomials F K)) ≠ ⊥ := by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact hB0
+    have hNinf0 : (Ideal.span {reverseInY F K N} :
+        Ideal ↥(infinityPolynomials F K)) ≠ ⊥ := by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact hNinf
+    have hpow0 : ((Ideal.span {infinityChartX F K} :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) ^ N.natDegree) ≠ 0 :=
+      pow_ne_zero _ (FractionalIdeal.coeIdeal_ne_zero.mpr hY0)
+    have hAFI : (Ideal.span {A} : FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+        (FractionRing ↥(infinityPolynomials F K))) ≠ 0 :=
+      FractionalIdeal.coeIdeal_ne_zero.mpr hA0'
+    have hBFI : (Ideal.span {B} : FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+        (FractionRing ↥(infinityPolynomials F K))) ≠ 0 :=
+      FractionalIdeal.coeIdeal_ne_zero.mpr hB0'
+    have hNinfFI : (Ideal.span {reverseInY F K N} :
+        FractionalIdeal (nonZeroDivisors ↥(infinityPolynomials F K))
+          (FractionRing ↥(infinityPolynomials F K))) ≠ 0 :=
+      FractionalIdeal.coeIdeal_ne_zero.mpr hNinf0
+    rw [hleft, hright] at h1
+    rw [FractionalIdeal.count_mul (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K) hpow0 hAFI,
+      FractionalIdeal.count_mul (FractionRing ↥(infinityPolynomials F K))
+        (infinityChartSpectrum F K) hNinfFI hBFI] at h1
+    rw [FractionalIdeal.count_pow, FractionalIdeal.count_self, mul_one,
+      count_span_eq_zero_of_not_dvd F K hNinf (not_dvd_span_reverseInY F K hN)] at h1
+    linarith
+  rw [← hrab, div_eq_mul_inv,
+    infinityPartDegree_mul F K haK (inv_ne_zero hbK), infinityPartDegree_inv F K hbK,
+    infinityPartDegree_algebraMap_eq_count' F K a ha,
+    infinityPartDegree_algebraMap_eq_count' F K b hb0,
+    show Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) a = A from hA.symm,
+    show Algebra.intNorm ↥(infinityPolynomials F K) (InfinityIntegers F K) b = B from hB.symm]
+  linarith [hcountKey]
+
+/-! ## 乘积公式 -/
+
+/-- **函数域乘积公式**：非零元素的主除子总次数为零。
+
+有限图 `F[X]` 部分给出 `natDegree (intNorm r)`，真正的无穷远部分给出其相反数；
+对一般的 `x = r / s` 用乘性延拓。 -/
+theorem productFormula {x : K} (hx : x ≠ 0) :
+    principalDivisorDegree F K x + infinityPartDegree F K x = 0 := by
+  classical
+  obtain ⟨r, s, hs, hrs⟩ := IsFractionRing.div_surjective (ringOfIntegers F K) x
+  have hs0 : s ≠ 0 := nonZeroDivisors.ne_zero hs
+  have hsK : (algebraMap (ringOfIntegers F K) K s) ≠ 0 :=
+    (IsFractionRing.injective (ringOfIntegers F K) K).ne hs0
+  have hrK : (algebraMap (ringOfIntegers F K) K r) ≠ 0 := by
+    intro h
+    exact hx (by rw [← hrs, h, zero_div])
+  have hr : r ≠ 0 := by
+    intro h
+    exact hrK (by rw [h, map_zero])
+  have h1 : principalDivisorDegree F K (algebraMap (ringOfIntegers F K) K r) +
+      infinityPartDegree F K (algebraMap (ringOfIntegers F K) K r) = 0 := by
+    rw [principalDivisorDegree_eq_natDegree_intNorm F K r hr,
+      infinityPartDegree_eq_neg_natDegree F K r hr]
+    ring
+  have h2 : principalDivisorDegree F K (algebraMap (ringOfIntegers F K) K s) +
+      infinityPartDegree F K (algebraMap (ringOfIntegers F K) K s) = 0 := by
+    rw [principalDivisorDegree_eq_natDegree_intNorm F K s hs0,
+      infinityPartDegree_eq_neg_natDegree F K s hs0]
+    ring
+  rw [← hrs, div_eq_mul_inv,
+    principalDivisorDegree_mul F K hrK (inv_ne_zero hsK),
+    infinityPartDegree_mul F K hrK (inv_ne_zero hsK),
+    principalDivisorDegree_inv, infinityPartDegree_inv F K hsK]
+  linarith
 
 end
 
