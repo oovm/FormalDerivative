@@ -1,6 +1,5 @@
 /-
-公理审计入口：列出关键导出定理实际依赖的公理。
--/
+鍏悊瀹¤鍏ュ彛锛氬垪鍑哄叧閿鍑哄畾鐞嗗疄闄呬緷璧栫殑鍏悊銆?-/
 import FormalDerivative
 
 open FormalDerivative
@@ -205,6 +204,8 @@ open FormalDerivative
 #print axioms infinityPartDegree_algebraMap_eq_count'
 #print axioms not_dvd_span_reverseInY
 #print axioms count_span_eq_zero_of_not_dvd
+#print axioms infinityPartDegree_eq_neg_natDegree
+#print axioms productFormula
 #print axioms infinityOrder_mul
 #print axioms infinityOrder_of_isUnit
 #print axioms divisorPositivePartDegree_nonneg
