@@ -359,3 +359,6 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.SixExponentials.one_lt_phi
 #print axioms FormalDerivativeSchanuel.SixExponentials.irrational_phi
 #print axioms FormalDerivativeSchanuel.SixExponentials.phi_pow_eq
+#print axioms FormalDerivativeSchanuel.SixExponentials.phi_zpow_irrational
+#print axioms FormalDerivativeSchanuel.SixExponentials.two_zpow_three_zpow_eq_one
+#print axioms FormalDerivativeSchanuel.SixExponentials.two_phi_three_mul_indep
