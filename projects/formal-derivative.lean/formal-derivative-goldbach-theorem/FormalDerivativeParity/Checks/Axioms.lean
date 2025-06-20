@@ -340,3 +340,9 @@ open FormalDerivativeParity
 #print axioms smallLocalProduct_lower_final
 #print axioms prod_nat_sub_cast
 #print axioms card_good_smallIrred_lower
+#print axioms dvd_iff_eq_zero_of_mem_degreeLT
+#print axioms dvd_sub_iff_eq_modByMonic
+#print axioms exists_dvd_sub_finset
+#print axioms card_fiber_general
+#print axioms card_two_residues
+#print axioms card_bad_general
