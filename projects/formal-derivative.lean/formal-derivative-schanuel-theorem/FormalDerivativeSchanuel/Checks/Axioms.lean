@@ -70,6 +70,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpCubeUpper
 import FormalDerivativeSchanuel.SixExponentials.SixExpCubeLower
 import FormalDerivativeSchanuel.SixExponentials.SixExpContradiction
 import FormalDerivativeSchanuel.SixExponentials.SixExpNumberField
+import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -354,3 +355,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpNumberField
 #print axioms FormalDerivativeSchanuel.SixExponentials.isAlgebraic_int_of_rat
 #print axioms FormalDerivativeSchanuel.SixExponentials.false_of_all_algebraic
 #print axioms FormalDerivativeSchanuel.SixExponentials.six_exponentials
+#print axioms FormalDerivativeSchanuel.SixExponentials.phi_sq
+#print axioms FormalDerivativeSchanuel.SixExponentials.one_lt_phi
+#print axioms FormalDerivativeSchanuel.SixExponentials.irrational_phi
+#print axioms FormalDerivativeSchanuel.SixExponentials.phi_pow_eq
