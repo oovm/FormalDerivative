@@ -68,6 +68,7 @@ import FormalDerivativeParity.Problems.PowerRecovery
 import FormalDerivativeParity.Problems.DivisibilityIndependence
 import FormalDerivativeParity.Problems.PowerRecoveryCriterion
 import FormalDerivativeParity.Problems.DivisibilityCounts
+import FormalDerivativeParity.Problems.GeneralModulusCount
 import FormalDerivativeParity.Problems.FractionalPowerCriterion
 import FormalDerivativeParity.Problems.ExtensionNormReadings
 import FormalDerivativeParity.Problems.SUnitLogReading
