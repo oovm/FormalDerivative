@@ -10,11 +10,12 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 * `phi_sq`：`φ² = φ + 1`；
 * `one_lt_phi`：`1 < φ`；
 * `irrational_phi`：`φ` 无理；
-* `phi_pow_eq`：`φⁿ = u + v·φ`（`u v : ℕ`），且 `n ≥ 1` 时 `v ≥ 1`。
+* `phi_pow_eq`：`φⁿ = u + v·φ`（`u v : ℕ`），且 `n ≥ 1` 时 `v ≥ 1`；
+* `phi_zpow_irrational`：`φ` 的非零整数幂无理；
+* `two_zpow_three_zpow_eq_one`：`2^A·3^C = 1`（`A C : ℤ`）迫使 `A = C = 0`。
 
-最后一条是“`φ` 的整数幂不可能是有理数”的来源，也是 `2, φ, 3` 乘法独立的
-关键。`ℚ(√5)` 上的范数计算 `N(2)=4, N(φ)=-1, N(3)=9` 在这里用
-`φ² = φ + 1` 的递推替代，结论相同。
+这些是 `2, φ, 3` 乘法独立的全部输入，也是蓝图第 4.1 步用 `ℚ(√5)` 范数
+（`N(2)=4, N(φ)=-1, N(3)=9`）想表达的同一结论。
 -/
 
 namespace FormalDerivativeSchanuel
@@ -81,6 +82,198 @@ theorem phi_pow_eq (n : ℕ) :
         · have := hv hn
           omega
       exact h1
+
+/-- `φ` 的正整数幂无理。 -/
+theorem phi_pow_irrational {n : ℕ} (hn : 1 ≤ n) : Irrational (phi ^ n) := by
+  obtain ⟨u, v, huv, hv⟩ := phi_pow_eq n
+  have hv1 : 1 ≤ v := hv hn
+  rintro ⟨q, hq⟩
+  apply irrational_phi
+  refine ⟨(q - u) / v, ?_⟩
+  have hv0 : ((v : ℝ)) ≠ 0 := by
+    have : (0 : ℝ) < (v : ℝ) := by exact_mod_cast (by omega : 0 < v)
+    exact this.ne'
+  have hq' : (q : ℝ) = (u : ℝ) + (v : ℝ) * phi := by rw [hq, huv]
+  push_cast
+  rw [div_eq_iff hv0]
+  linarith
+
+/-- `φ` 的非零整数幂无理。 -/
+theorem phi_zpow_irrational {b : ℤ} (hb : b ≠ 0) : Irrational (phi ^ b) := by
+  rcases Int.eq_nat_or_neg b with ⟨n, rfl | rfl⟩
+  · rw [zpow_natCast]
+    exact phi_pow_irrational (by omega)
+  · rw [zpow_neg, zpow_natCast]
+    have hn : 1 ≤ n := by omega
+    have hinv : Irrational ((phi ^ n)⁻¹) := by
+      rintro ⟨q, hq⟩
+      apply phi_pow_irrational hn
+      refine ⟨q⁻¹, ?_⟩
+      push_cast
+      rw [hq, inv_inv]
+    simpa using hinv
+
+/-- `2^a ≠ 3^c`（非平凡情形）。 -/
+theorem two_pow_ne_three_pow {a c : ℕ} (ha : 1 ≤ a) (hc : 1 ≤ c) :
+    (2 : ℕ) ^ a ≠ 3 ^ c := by
+  intro h
+  have hcop : Nat.Coprime (2 ^ a) (3 ^ c) := (by norm_num : Nat.Coprime 2 3).pow a c
+  have hdvd : 2 ^ a ∣ 3 ^ c := h ▸ dvd_rfl
+  have h1 : 2 ^ a ∣ Nat.gcd (2 ^ a) (3 ^ c) := Nat.dvd_gcd dvd_rfl hdvd
+  rw [hcop] at h1
+  have hone : 2 ^ a = 1 := Nat.dvd_one.mp h1
+  have hgt : 1 < 2 ^ a := by
+    have h1 : 2 ^ 1 ≤ 2 ^ a := Nat.pow_le_pow_right (by norm_num) ha
+    norm_num at h1 ⊢
+    linarith
+  linarith
+
+/-- 从 `2^a·3^c = 1`（`a c : ℕ`）读出 `a = c = 0`。 -/
+theorem two_pow_three_pow_eq_one {a c : ℕ} (h : (2 : ℕ) ^ a * 3 ^ c = 1) :
+    a = 0 ∧ c = 0 := by
+  have ha0 : a = 0 := by
+    have h1 : 2 ^ a ∣ (1 : ℕ) := by rw [← h]; exact dvd_mul_right _ _
+    have h2 : 2 ^ a = 1 := Nat.dvd_one.mp h1
+    rcases Nat.eq_zero_or_pos a with h0 | hpos
+    · exact h0
+    · exfalso
+      have hgt : 1 < 2 ^ a :=
+        Nat.one_lt_pow (Nat.pos_iff_ne_zero.mp hpos) (by norm_num : 1 < 2)
+      omega
+  have hc0 : c = 0 := by
+    have h1 : 3 ^ c ∣ (1 : ℕ) := by rw [← h]; exact dvd_mul_left _ _
+    have h2 : 3 ^ c = 1 := Nat.dvd_one.mp h1
+    rcases Nat.eq_zero_or_pos c with h0 | hpos
+    · exact h0
+    · exfalso
+      have hgt : 1 < 3 ^ c :=
+        Nat.one_lt_pow (Nat.pos_iff_ne_zero.mp hpos) (by norm_num : 1 < 3)
+      omega
+  exact ⟨ha0, hc0⟩
+
+/-- 把 `(2 : ℚ)^a = (3 : ℚ)^c` 转成自然数等式。 -/
+theorem two_pow_eq_three_pow_of_rat {a c : ℕ} (h : (2 : ℚ) ^ a = (3 : ℚ) ^ c) :
+    (2 : ℕ) ^ a = 3 ^ c := by
+  have hq : (((2 : ℕ) ^ a : ℕ) : ℚ) = ((3 : ℕ) ^ c : ℚ) := by push_cast; exact h
+  exact_mod_cast hq
+
+/-- `2^A·3^C = 1`（`A C : ℤ`）迫使 `A = C = 0`。 -/
+theorem two_zpow_three_zpow_eq_one {A C : ℤ} (h : (2 : ℚ) ^ A * (3 : ℚ) ^ C = 1) :
+    A = 0 ∧ C = 0 := by
+  rcases Int.eq_nat_or_neg A with ⟨a, rfl | rfl⟩ <;>
+    rcases Int.eq_nat_or_neg C with ⟨c, rfl | rfl⟩
+  · -- `A = a`、`C = c`
+    rw [zpow_natCast, zpow_natCast] at h
+    have hnat : (2 : ℕ) ^ a * 3 ^ c = 1 := by
+      have hq : (((2 : ℕ) ^ a * 3 ^ c : ℕ) : ℚ) = 1 := by push_cast; exact h
+      exact_mod_cast hq
+    obtain ⟨ha0, hc0⟩ := two_pow_three_pow_eq_one hnat
+    subst ha0 hc0
+    exact ⟨rfl, rfl⟩
+  · -- `A = a`、`C = -c`
+    rw [zpow_natCast, zpow_neg, zpow_natCast] at h
+    have h3c : (3 : ℚ) ^ c ≠ 0 := pow_ne_zero _ (by norm_num)
+    have h2 : (2 : ℚ) ^ a = (3 : ℚ) ^ c := by
+      field_simp at h ⊢
+      linarith [h]
+    rcases Nat.eq_zero_or_pos c with hc0 | hc0
+    · subst hc0
+      simp only [pow_zero, mul_one] at h2
+      have hnat : (2 : ℕ) ^ a = 1 * 1 := by
+        have hq : (((2 : ℕ) ^ a : ℕ) : ℚ) = 1 := by push_cast; exact h2
+        exact_mod_cast hq
+      have ha0 : a = 0 := by
+        rcases Nat.eq_zero_or_pos a with h0 | hpos
+        · exact h0
+        · exfalso
+          have hgt : 1 < 2 ^ a :=
+            Nat.one_lt_pow (Nat.pos_iff_ne_zero.mp hpos) (by norm_num : 1 < 2)
+          linarith
+      subst ha0
+      exact ⟨rfl, by norm_num⟩
+    · rcases Nat.eq_zero_or_pos a with ha0 | ha0
+      · subst ha0
+        simp only [pow_zero] at h2
+        have hnat : (3 : ℕ) ^ c = 1 := by
+          have hq : (((3 : ℕ) ^ c : ℕ) : ℚ) = 1 := by push_cast; exact h2.symm
+          exact_mod_cast hq
+        have hgt : 1 < 3 ^ c :=
+          Nat.one_lt_pow (Nat.pos_iff_ne_zero.mp hc0) (by norm_num : 1 < 3)
+        omega
+      · have hnat := two_pow_eq_three_pow_of_rat h2
+        exact absurd hnat
+          (two_pow_ne_three_pow (Nat.succ_le_of_lt ha0) (Nat.succ_le_of_lt hc0))
+  · -- `A = -a`、`C = c`
+    rw [zpow_neg, zpow_natCast, zpow_natCast] at h
+    have h2 : (3 : ℚ) ^ c = (2 : ℚ) ^ a := by
+      field_simp at h ⊢
+      linarith [h]
+    rcases Nat.eq_zero_or_pos a with ha0 | ha0
+    · subst ha0
+      simp only [pow_zero, one_mul] at h2
+      have hnat : (3 : ℕ) ^ c = 1 := by
+        have hq : (((3 : ℕ) ^ c : ℕ) : ℚ) = 1 := by push_cast; exact h2
+        exact_mod_cast hq
+      have hc0 : c = 0 := by
+        rcases Nat.eq_zero_or_pos c with h0 | hpos
+        · exact h0
+        · exfalso
+          have hgt : 1 < 3 ^ c :=
+            Nat.one_lt_pow (Nat.pos_iff_ne_zero.mp hpos) (by norm_num : 1 < 3)
+          linarith
+      subst hc0
+      exact ⟨by norm_num, rfl⟩
+    · rcases Nat.eq_zero_or_pos c with hc0 | hc0
+      · subst hc0
+        simp only [pow_zero] at h2
+        have hnat : (2 : ℕ) ^ a = 1 := by
+          have hq : (((2 : ℕ) ^ a : ℕ) : ℚ) = 1 := by push_cast; exact h2.symm
+          exact_mod_cast hq
+        have hgt : 1 < 2 ^ a :=
+          Nat.one_lt_pow (Nat.pos_iff_ne_zero.mp ha0) (by norm_num : 1 < 2)
+        omega
+      · have hnat := two_pow_eq_three_pow_of_rat h2.symm
+        exact absurd hnat
+          (two_pow_ne_three_pow (Nat.succ_le_of_lt ha0) (Nat.succ_le_of_lt hc0))
+  · -- `A = -a`、`C = -c`
+    rw [zpow_neg, zpow_neg, zpow_natCast, zpow_natCast] at h
+    have hnat : (2 : ℕ) ^ a * 3 ^ c = 1 := by
+      have hq : (2 : ℚ) ^ a * (3 : ℚ) ^ c = 1 := by
+        field_simp at h ⊢
+        linarith [h]
+      have hcast : (((2 : ℕ) ^ a * 3 ^ c : ℕ) : ℚ) = 1 := by push_cast; exact hq
+      exact_mod_cast hcast
+    obtain ⟨ha0, hc0⟩ := two_pow_three_pow_eq_one hnat
+    subst ha0 hc0
+    exact ⟨by norm_num, by norm_num⟩
+
+/-- `2^A·φ^B·3^C = 1`（`A B C : ℤ`）迫使 `A = B = C = 0`。 -/
+theorem two_phi_three_mul_indep {A B C : ℤ}
+    (h : (2 : ℝ) ^ A * phi ^ B * (3 : ℝ) ^ C = 1) : A = 0 ∧ B = 0 ∧ C = 0 := by
+  have hB : B = 0 := by
+    by_contra hBne
+    have hX : (2 : ℝ) ^ A * (3 : ℝ) ^ C ≠ 0 := by
+      refine mul_ne_zero (zpow_ne_zero _ (by norm_num)) (zpow_ne_zero _ (by norm_num))
+    have h1 : phi ^ B = ((2 : ℝ) ^ A * (3 : ℝ) ^ C)⁻¹ := by
+      field_simp
+      nlinarith [h]
+    have hrat : ∃ q : ℚ, (q : ℝ) = phi ^ B := by
+      refine ⟨((2 : ℚ) ^ A * (3 : ℚ) ^ C)⁻¹, ?_⟩
+      have hcast : ((((2 : ℚ) ^ A * (3 : ℚ) ^ C)⁻¹ : ℚ) : ℝ) =
+          ((2 : ℝ) ^ A * (3 : ℝ) ^ C)⁻¹ := by
+        push_cast
+        ring
+      rw [hcast, h1]
+    exact phi_zpow_irrational hBne hrat
+  have hAC : (2 : ℚ) ^ A * (3 : ℚ) ^ C = 1 := by
+    have hR : (2 : ℝ) ^ A * (3 : ℝ) ^ C = 1 := by
+      simpa [hB] using h
+    have hcast : ((((2 : ℚ) ^ A * (3 : ℚ) ^ C : ℚ)) : ℝ) = 1 := by
+      push_cast
+      exact hR
+    exact_mod_cast hcast
+  obtain ⟨hA, hC⟩ := two_zpow_three_zpow_eq_one hAC
+  exact ⟨hA, hB, hC⟩
 
 end SixExponentials
 end FormalDerivativeSchanuel
