@@ -369,5 +369,89 @@ theorem log_two_phi_three_indep {a b c : ℚ}
     exact_mod_cast h3
   exact ⟨ha0, hb0, hc0⟩
 
+/-- `φ` 在 `ℚ` 上代数（`X² - X - 1` 的根）。 -/
+theorem isAlgebraic_phi : IsAlgebraic ℚ phi := by
+  refine ⟨Polynomial.X ^ 2 - Polynomial.X - 1, ?_, ?_⟩
+  · intro hzero
+    have h2 : (Polynomial.X ^ 2 - Polynomial.X - 1 : Polynomial ℚ).eval 0 = -1 := by
+      simp
+    rw [hzero] at h2
+    simp at h2
+  · simp [phi_sq]
+
+/-- 频率向量 `(1, τ)`。 -/
+noncomputable def xVec : Fin 2 → ℝ :=
+  fun i => if i = (0 : Fin 2) then 1 else Real.log phi / Real.log 2
+
+/-- 节点向量 `(log 2, log φ, log 3)`。 -/
+noncomputable def yVec : Fin 3 → ℝ :=
+  fun j => if j = (0 : Fin 3) then Real.log 2
+    else if j = (1 : Fin 3) then Real.log phi else Real.log 3
+
+theorem xVec_zero : xVec 0 = 1 := by simp [xVec]
+theorem xVec_one : xVec 1 = Real.log phi / Real.log 2 := by simp [xVec]
+theorem yVec_zero : yVec 0 = Real.log 2 := by simp [yVec]
+theorem yVec_one : yVec 1 = Real.log phi := by simp [yVec]
+theorem yVec_two : yVec 2 = Real.log 3 := by simp [yVec]
+
+/-- `1` 与 `τ` 在 `ℚ` 上线性无关。 -/
+theorem ratIndep_two_one_tau : RatIndep2 xVec := by
+  intro a b hab
+  rw [xVec_zero, xVec_one] at hab
+  have hlog2 : Real.log (2 : ℝ) ≠ 0 := (Real.log_pos (by norm_num)).ne'
+  by_cases hb : b = 0
+  · subst hb
+    have ha : (a : ℝ) = 0 := by simpa using hab
+    exact ⟨by exact_mod_cast ha, rfl⟩
+  · exfalso
+    have hphi : Real.log phi = (-(a : ℝ) / (b : ℝ)) * Real.log 2 := by
+      have h1 : (b : ℝ) * (Real.log phi / Real.log 2) = -(a : ℝ) := by linarith [hab]
+      field_simp at h1 ⊢
+      linarith [h1]
+    have hzero : ((a / b : ℚ) : ℝ) * Real.log 2 + 1 * Real.log phi +
+        0 * Real.log 3 = 0 := by
+      push_cast
+      rw [hphi]
+      ring
+    obtain ⟨-, h1, -⟩ := log_two_phi_three_indep (a := a / b) (b := 1) (c := 0) hzero
+    norm_num at h1
+
+/-- `log 2, log φ, log 3` 在 `ℚ` 上线性无关（三元形式）。 -/
+theorem ratIndep_three_logs : RatIndep3 yVec := by
+  intro a b c habc
+  rw [yVec_zero, yVec_one, yVec_two] at habc
+  exact log_two_phi_three_indep habc
+
+/-- **黄金比应用**：`τ = log φ / log 2` 时 `φ^τ` 与 `3^τ` 至少一个超越。 -/
+theorem golden_ratio_transcendental :
+    Transcendental ℚ (phi ^ (Real.log phi / Real.log 2)) ∨
+      Transcendental ℚ ((3 : ℝ) ^ (Real.log phi / Real.log 2)) := by
+  have hmain := six_exponentials (x := xVec) (y := yVec)
+    ratIndep_two_one_tau ratIndep_three_logs
+  obtain ⟨i, j, hij⟩ := hmain
+  have hi : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  have hj : j = 0 ∨ j = 1 ∨ j = 2 := by fin_cases j <;> simp
+  rcases hi with rfl | rfl <;> rcases hj with rfl | rfl | rfl
+  · exfalso
+    rw [xVec_zero, yVec_zero, one_mul, Real.exp_log (by norm_num : (0:ℝ) < 2)] at hij
+    exact hij (isAlgebraic_natCast 2)
+  · exfalso
+    rw [xVec_zero, yVec_one, one_mul, Real.exp_log phi_pos] at hij
+    exact hij isAlgebraic_phi
+  · exfalso
+    rw [xVec_zero, yVec_two, one_mul, Real.exp_log (by norm_num : (0:ℝ) < 3)] at hij
+    exact hij (isAlgebraic_natCast 3)
+  · exfalso
+    rw [xVec_one, yVec_zero, div_mul_cancel₀ _ (Real.log_pos (by norm_num)).ne',
+      Real.exp_log phi_pos] at hij
+    exact hij isAlgebraic_phi
+  · left
+    rw [xVec_one, yVec_one, mul_comm, ← Real.rpow_def_of_pos phi_pos] at hij
+    exact hij
+  · right
+    rw [xVec_one, yVec_two, mul_comm,
+      ← Real.rpow_def_of_pos (by norm_num : (0:ℝ) < 3)] at hij
+    exact hij
+
 end SixExponentials
 end FormalDerivativeSchanuel
