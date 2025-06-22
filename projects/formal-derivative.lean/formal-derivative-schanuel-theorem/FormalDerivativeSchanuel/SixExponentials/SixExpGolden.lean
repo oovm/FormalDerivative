@@ -275,5 +275,99 @@ theorem two_phi_three_mul_indep {A B C : ℤ}
   obtain ⟨hA, hC⟩ := two_zpow_three_zpow_eq_one hAC
   exact ⟨hA, hB, hC⟩
 
+/-- `exp (n log x) = x^n`（`n : ℤ`）。 -/
+theorem exp_int_mul_log {x : ℝ} (hx : 0 < x) (n : ℤ) :
+    Real.exp ((n : ℝ) * Real.log x) = x ^ n := by
+  rw [mul_comm, ← Real.rpow_def_of_pos hx, Real.rpow_intCast]
+
+/-- 有理数乘上自己的分母等于分子。 -/
+theorem rat_mul_den (q : ℚ) : (q : ℝ) * (q.den : ℝ) = (q.num : ℝ) := by
+  have h1 := congrArg (fun t : ℚ => (t : ℝ)) (Rat.num_div_den q)
+  push_cast at h1
+  have h2 : ((q.den : ℕ) : ℝ) ≠ 0 := by
+    have := q.den_pos
+    exact_mod_cast this.ne'
+  field_simp at h1
+  linarith
+
+/-- `log 2, log φ, log 3` 在 `ℚ` 上线性无关。 -/
+theorem log_two_phi_three_indep {a b c : ℚ}
+    (h : (a : ℝ) * Real.log 2 + (b : ℝ) * Real.log phi +
+      (c : ℝ) * Real.log 3 = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  set A : ℤ := a.num * (b.den * c.den) with hAdef
+  set B : ℤ := b.num * (a.den * c.den) with hBdef
+  set C : ℤ := c.num * (a.den * b.den) with hCdef
+  set D : ℝ := (a.den : ℝ) * (b.den : ℝ) * (c.den : ℝ) with hDdef
+  have hDne : D ≠ 0 := by
+    have h1 : (0 : ℝ) < (a.den : ℝ) := by exact_mod_cast a.den_pos
+    have h2 : (0 : ℝ) < (b.den : ℝ) := by exact_mod_cast b.den_pos
+    have h3 : (0 : ℝ) < (c.den : ℝ) := by exact_mod_cast c.den_pos
+    rw [hDdef]
+    positivity
+  have hcoefA : (a : ℝ) * D = (A : ℝ) := by
+    have ha := rat_mul_den a
+    calc (a : ℝ) * D
+        = ((a : ℝ) * (a.den : ℝ)) * ((b.den : ℝ) * (c.den : ℝ)) := by
+          rw [hDdef]; ring
+      _ = (a.num : ℝ) * ((b.den : ℝ) * (c.den : ℝ)) := by rw [ha]
+      _ = (A : ℝ) := by
+          rw [hAdef]
+          push_cast
+          ring
+  have hcoefB : (b : ℝ) * D = (B : ℝ) := by
+    have hb := rat_mul_den b
+    calc (b : ℝ) * D
+        = ((b : ℝ) * (b.den : ℝ)) * ((a.den : ℝ) * (c.den : ℝ)) := by
+          rw [hDdef]; ring
+      _ = (b.num : ℝ) * ((a.den : ℝ) * (c.den : ℝ)) := by rw [hb]
+      _ = (B : ℝ) := by
+          rw [hBdef]
+          push_cast
+          ring
+  have hcoefC : (c : ℝ) * D = (C : ℝ) := by
+    have hc := rat_mul_den c
+    calc (c : ℝ) * D
+        = ((c : ℝ) * (c.den : ℝ)) * ((a.den : ℝ) * (b.den : ℝ)) := by
+          rw [hDdef]; ring
+      _ = (c.num : ℝ) * ((a.den : ℝ) * (b.den : ℝ)) := by rw [hc]
+      _ = (C : ℝ) := by
+          rw [hCdef]
+          push_cast
+          ring
+  have h' : (A : ℝ) * Real.log 2 + (B : ℝ) * Real.log phi +
+      (C : ℝ) * Real.log 3 = 0 := by
+    have hmul : D * ((a : ℝ) * Real.log 2 + (b : ℝ) * Real.log phi +
+        (c : ℝ) * Real.log 3) = 0 := by
+      rw [h]
+      ring
+    calc (A : ℝ) * Real.log 2 + (B : ℝ) * Real.log phi + (C : ℝ) * Real.log 3
+        = D * ((a : ℝ) * Real.log 2 + (b : ℝ) * Real.log phi +
+            (c : ℝ) * Real.log 3) := by
+          rw [← hcoefA, ← hcoefB, ← hcoefC]
+          ring
+      _ = 0 := hmul
+  have hexp : (2 : ℝ) ^ A * phi ^ B * (3 : ℝ) ^ C = 1 := by
+    have h1 : Real.exp ((A : ℝ) * Real.log 2 + (B : ℝ) * Real.log phi +
+        (C : ℝ) * Real.log 3) = 1 := by
+      rw [h']
+      simp
+    rwa [Real.exp_add, Real.exp_add, exp_int_mul_log (by norm_num) A,
+      exp_int_mul_log phi_pos B, exp_int_mul_log (by norm_num) C] at h1
+  obtain ⟨hA0, hB0, hC0⟩ := two_phi_three_mul_indep hexp
+  have ha0 : a = 0 := by
+    have h2 : (a : ℝ) * D = 0 := by rw [hcoefA, hA0]; simp
+    have h3 : (a : ℝ) = 0 := (mul_eq_zero.mp h2).resolve_right hDne
+    exact_mod_cast h3
+  have hb0 : b = 0 := by
+    have h2 : (b : ℝ) * D = 0 := by rw [hcoefB, hB0]; simp
+    have h3 : (b : ℝ) = 0 := (mul_eq_zero.mp h2).resolve_right hDne
+    exact_mod_cast h3
+  have hc0 : c = 0 := by
+    have h2 : (c : ℝ) * D = 0 := by rw [hcoefC, hC0]; simp
+    have h3 : (c : ℝ) = 0 := (mul_eq_zero.mp h2).resolve_right hDne
+    exact_mod_cast h3
+  exact ⟨ha0, hb0, hc0⟩
+
 end SixExponentials
 end FormalDerivativeSchanuel
