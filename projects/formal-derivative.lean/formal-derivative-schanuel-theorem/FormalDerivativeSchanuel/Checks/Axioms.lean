@@ -364,3 +364,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.SixExponentials.two_phi_three_mul_indep
 #print axioms FormalDerivativeSchanuel.SixExponentials.exp_int_mul_log
 #print axioms FormalDerivativeSchanuel.SixExponentials.log_two_phi_three_indep
+#print axioms FormalDerivativeSchanuel.SixExponentials.isAlgebraic_phi
+#print axioms FormalDerivativeSchanuel.SixExponentials.ratIndep_two_one_tau
+#print axioms FormalDerivativeSchanuel.SixExponentials.ratIndep_three_logs
+#print axioms FormalDerivativeSchanuel.SixExponentials.golden_ratio_transcendental
