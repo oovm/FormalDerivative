@@ -346,3 +346,5 @@ open FormalDerivativeParity
 #print axioms card_fiber_general
 #print axioms card_two_residues
 #print axioms card_bad_general
+#print axioms card_good_general
+#print axioms card_good_general_lower
