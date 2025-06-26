@@ -348,3 +348,8 @@ open FormalDerivativeParity
 #print axioms card_bad_general
 #print axioms card_good_general
 #print axioms card_good_general_lower
+#print axioms derivative_X_pow_three_mul_sub_one
+#print axioms derivative_family_P
+#print axioms derivative_family_Q
+#print axioms no_sq_dvd_family_P
+#print axioms no_sq_dvd_family_Q
