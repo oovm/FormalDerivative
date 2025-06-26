@@ -213,6 +213,14 @@ open FormalDerivative
 #print axioms finitePoleDegree_nonneg
 #print axioms FreeLogExample.comparisonMap_not_injective
 #print axioms weightedDerivationIter_apply_eq_iterate
+#print axioms placeOrder_add_ge_min
+#print axioms infinityOrder_add_ge_min
+#print axioms placeOrderFull_add_ge_min
+#print axioms placeOrderFull_neg
+#print axioms placeOrderFull_min_three_eq_min_two
+#print axioms placeOrderFull_eq_min_of_ne
+#print axioms placeOrderFull_max_three_eq_max_two_of_ne
+#print axioms placeOrderFull_spread_of_ne
 #print axioms FreeLogExample.relationIdeal_stable_iterate
 #print axioms FreeLogExample.quotientDividedDeriv_mul
 #print axioms FreeLogExample.quotientHasseSchmidt_one_apply
