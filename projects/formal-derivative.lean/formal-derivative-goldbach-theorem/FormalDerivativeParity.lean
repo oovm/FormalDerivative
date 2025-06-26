@@ -70,6 +70,7 @@ import FormalDerivativeParity.Problems.PowerRecoveryCriterion
 import FormalDerivativeParity.Problems.DivisibilityCounts
 import FormalDerivativeParity.Problems.GeneralModulusCount
 import FormalDerivativeParity.Problems.GeneralGoodSieve
+import FormalDerivativeParity.Problems.CubeSquarefreeFamily
 import FormalDerivativeParity.Problems.FractionalPowerCriterion
 import FormalDerivativeParity.Problems.ExtensionNormReadings
 import FormalDerivativeParity.Problems.SUnitLogReading
