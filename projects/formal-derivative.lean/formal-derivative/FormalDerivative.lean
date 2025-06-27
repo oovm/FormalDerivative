@@ -27,6 +27,7 @@ import FormalDerivative.Algebra.FunctionFieldNorm
 import FormalDerivative.Algebra.FunctionFieldInfinityNorm
 import FormalDerivative.Algebra.FunctionFieldProductFormula
 import FormalDerivative.Algebra.FunctionFieldOrder
+import FormalDerivative.Algebra.FunctionFieldDivisor
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate
