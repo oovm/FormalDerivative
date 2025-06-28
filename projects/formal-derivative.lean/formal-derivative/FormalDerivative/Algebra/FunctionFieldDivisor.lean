@@ -180,6 +180,13 @@ theorem max_add_two_mul_min_three {x y z : ℤ} (hz : min x y ≤ z)
       · rw [max_eq_left h, min_eq_right h]
     linarith
 
+/-- 配平恒等式的加法形式：`max + (min + min) = x + y + z`。 -/
+theorem max_add_min_add_min_three {x y z : ℤ} (hz : min x y ≤ z)
+    (hmid : x = y ∨ z = min x y) :
+    max x (max y z) + (min x (min y z) + min x (min y z)) = x + y + z := by
+  have h := max_add_two_mul_min_three hz hmid
+  linarith
+
 /-- 三个除子的逐点最小值。 -/
 noncomputable def divisorMin (D E G : Place F K →₀ ℤ) : Place F K →₀ ℤ :=
   Finsupp.ofSupportFinite (fun P => min (D P) (min (E P) (G P)))
@@ -242,22 +249,23 @@ theorem finiteChartDivisor_inr (x : K) (P : InfinityPlace F K) :
 
 这是把逐位置局部不等式累加成整体不等式的代数骨架：取次数后，右端是
 `deg div (abc) = 0`，于是 `maxDeg + 2·minDeg = 0`。 -/
-theorem finiteChart_max_add_two_smul_min {a b c : K} (ha : a ≠ 0) (hb : b ≠ 0)
+theorem finiteChart_max_add_min_add_min {a b c : K} (ha : a ≠ 0) (hb : b ≠ 0)
     (h : a + b = c) (hc : c ≠ 0) :
     divisorMax F K (finiteChartDivisor F K a) (finiteChartDivisor F K b)
         (finiteChartDivisor F K c) +
-      2 • divisorMin F K (finiteChartDivisor F K a) (finiteChartDivisor F K b)
-        (finiteChartDivisor F K c) =
+      (divisorMin F K (finiteChartDivisor F K a) (finiteChartDivisor F K b)
+          (finiteChartDivisor F K c) +
+        divisorMin F K (finiteChartDivisor F K a) (finiteChartDivisor F K b)
+          (finiteChartDivisor F K c)) =
       finiteChartDivisor F K a + finiteChartDivisor F K b +
         finiteChartDivisor F K c := by
   apply Finsupp.ext
   intro P
   rcases P with P | P
-  · rw [Finsupp.add_apply, Finsupp.smul_apply, divisorMax_apply, divisorMin_apply,
-      Finsupp.add_apply, Finsupp.add_apply, finiteChartDivisor_inl, finiteChartDivisor_inl,
+  · simp only [Finsupp.add_apply, divisorMax_apply, divisorMin_apply,
       finiteChartDivisor_inl, principalDivisor_eq_placeOrder F K P ha,
       principalDivisor_eq_placeOrder F K P hb, principalDivisor_eq_placeOrder F K P hc]
-    refine max_add_two_mul_min_three ?_ ?_
+    refine max_add_min_add_min_three ?_ ?_
     · have hstep := placeOrder_add_ge_min F K P (x := a) (y := b) (by rw [h]; exact hc)
       rwa [h] at hstep
     · by_cases hab : placeOrder F K P a = placeOrder F K P b
@@ -266,10 +274,87 @@ theorem finiteChart_max_add_two_smul_min {a b c : K} (ha : a ≠ 0) (hb : b ≠ 
           have hfull := placeOrderFull_eq_min_of_ne F K ha hb h hc (Sum.inl P)
             (by simpa using hab)
           simpa using hfull)
-  · rw [Finsupp.add_apply, Finsupp.smul_apply, divisorMax_apply, divisorMin_apply,
-      Finsupp.add_apply, Finsupp.add_apply, finiteChartDivisor_inr, finiteChartDivisor_inr,
-      finiteChartDivisor_inr]
+  · simp only [Finsupp.add_apply, divisorMax_apply, divisorMin_apply, finiteChartDivisor_inr]
     simp
+
+/-- **完整位置集上的配平恒等式**：`max + min + min = div a + div b + div c`。
+
+有限位置用有限图的阶；`(y)` 之上的无穷远位置用无穷远处的阶；其余无穷远位置
+（即 `X ≠ ∞` 的点）三个系数同时为零，逐点恒等式两端都为零。 -/
+theorem trueDivisor_max_add_min_add_min {a b c : K} (ha : a ≠ 0) (hb : b ≠ 0)
+    (h : a + b = c) (hc : c ≠ 0) :
+    divisorMax F K (trueDivisorFinsupp F K a) (trueDivisorFinsupp F K b)
+        (trueDivisorFinsupp F K c) +
+      (divisorMin F K (trueDivisorFinsupp F K a) (trueDivisorFinsupp F K b)
+          (trueDivisorFinsupp F K c) +
+        divisorMin F K (trueDivisorFinsupp F K a) (trueDivisorFinsupp F K b)
+          (trueDivisorFinsupp F K c)) =
+      trueDivisorFinsupp F K a + trueDivisorFinsupp F K b +
+        trueDivisorFinsupp F K c := by
+  apply Finsupp.ext
+  intro P
+  rcases P with P | P
+  · simp only [Finsupp.add_apply, divisorMax_apply, divisorMin_apply,
+      trueDivisorFinsupp_inl, principalDivisor_eq_placeOrder F K P ha,
+      principalDivisor_eq_placeOrder F K P hb, principalDivisor_eq_placeOrder F K P hc]
+    refine max_add_min_add_min_three ?_ ?_
+    · have hstep := placeOrder_add_ge_min F K P (x := a) (y := b) (by rw [h]; exact hc)
+      rwa [h] at hstep
+    · by_cases hab : placeOrder F K P a = placeOrder F K P b
+      · exact Or.inl hab
+      · exact Or.inr (by
+          have hfull := placeOrderFull_eq_min_of_ne F K ha hb h hc (Sum.inl P)
+            (by simpa using hab)
+          simpa using hfull)
+  · simp only [Finsupp.add_apply, divisorMax_apply, divisorMin_apply,
+      trueDivisorFinsupp_inr, infinityPartFinsupp_apply]
+    by_cases hmem : P.asIdeal ∈
+        (Ideal.span {infinityChartX F K}).primesOver (InfinityIntegers F K)
+    · simp only [if_pos hmem, infinityPrincipalDivisor_eq_infinityOrder F K P ha,
+        infinityPrincipalDivisor_eq_infinityOrder F K P hb,
+        infinityPrincipalDivisor_eq_infinityOrder F K P hc]
+      refine max_add_min_add_min_three ?_ ?_
+      · have hstep := infinityOrder_add_ge_min F K P (x := a) (y := b) (by rw [h]; exact hc)
+        rwa [h] at hstep
+      · by_cases hab : infinityOrder F K P a = infinityOrder F K P b
+        · exact Or.inl hab
+        · exact Or.inr (by
+            have hfull := placeOrderFull_eq_min_of_ne F K ha hb h hc (Sum.inr P)
+              (by simpa using hab)
+            simpa using hfull)
+    · simp only [if_neg hmem]
+      norm_num
+
+/-! ## 次数层面的配平恒等式 -/
+
+/-- 三个主除子的逐点最大次数。 -/
+noncomputable def maxOrderDegree (a b c : K) : ℤ :=
+  fullDivisorDegree F K (divisorMax F K (trueDivisorFinsupp F K a)
+    (trueDivisorFinsupp F K b) (trueDivisorFinsupp F K c))
+
+/-- 三个主除子的逐点最小次数（Mason 不等式左端的负数）。 -/
+noncomputable def minOrderDegree (a b c : K) : ℤ :=
+  fullDivisorDegree F K (divisorMin F K (trueDivisorFinsupp F K a)
+    (trueDivisorFinsupp F K b) (trueDivisorFinsupp F K c))
+
+/-- **次数层面的配平**：`maxDeg + 2·minDeg = 0`。
+
+三个主除子之和的次数为零（乘积公式），逐点配平恒等式取次数后即得。 -/
+theorem maxOrderDegree_add_two_mul_minOrderDegree {a b c : K} (ha : a ≠ 0) (hb : b ≠ 0)
+    (h : a + b = c) (hc : c ≠ 0) :
+    maxOrderDegree F K a b c + 2 * minOrderDegree F K a b c = 0 := by
+  have hdeg := congrArg (fullDivisorDegree F K)
+    (trueDivisor_max_add_min_add_min F K ha hb h hc)
+  simp only [fullDivisorDegree_add] at hdeg
+  have h1 : fullDivisorDegree F K (trueDivisorFinsupp F K a) = 0 :=
+    trueDivisorDegree_eq_zero F K ha
+  have h2 : fullDivisorDegree F K (trueDivisorFinsupp F K b) = 0 :=
+    trueDivisorDegree_eq_zero F K hb
+  have h3 : fullDivisorDegree F K (trueDivisorFinsupp F K c) = 0 :=
+    trueDivisorDegree_eq_zero F K hc
+  rw [h1, h2, h3] at hdeg
+  unfold maxOrderDegree minOrderDegree
+  linarith
 
 /-- 离散度除子：`max − min`，在“三值不全相等”的位置处非零。 -/
 noncomputable def divisorSpread (D E G : Place F K →₀ ℤ) : Place F K →₀ ℤ :=
