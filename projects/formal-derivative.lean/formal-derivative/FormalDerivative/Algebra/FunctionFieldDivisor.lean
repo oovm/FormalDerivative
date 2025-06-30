@@ -395,6 +395,35 @@ theorem divisorSpread_eq_zero_iff (D E G : Place F K →₀ ℤ) (P : Place F K)
     rw [h1, h2]
     simp
 
+/-! ## 离散度的次数 -/
+
+/-- 三个主除子的离散度次数：Mason 右端修正项 `#S` 的加权计数。 -/
+noncomputable def spreadDegree (a b c : K) : ℤ :=
+  fullDivisorDegree F K (divisorSpread F K (trueDivisorFinsupp F K a)
+    (trueDivisorFinsupp F K b) (trueDivisorFinsupp F K c))
+
+/-- 离散度次数非负。 -/
+theorem spreadDegree_nonneg (a b c : K) : 0 ≤ spreadDegree F K a b c := by
+  rw [spreadDegree, fullDivisorDegree]
+  refine Finsupp.sum_nonneg ?_
+  intro P n
+  exact mul_nonneg (divisorSpread_nonneg F K _ _ _ P) (by positivity)
+
+/-- 离散度次数把最小值次数补成最大值次数：`minDeg + spreadDeg = maxDeg`。 -/
+theorem minOrderDegree_add_spreadDegree (a b c : K) :
+    minOrderDegree F K a b c + spreadDegree F K a b c = maxOrderDegree F K a b c := by
+  rw [minOrderDegree, spreadDegree, maxOrderDegree, divisorSpread, ← fullDivisorDegree_add]
+  congr 1
+  abel
+
+/-- 与配平恒等式合并：`3·minDeg + spreadDeg = 0`。 -/
+theorem three_mul_minOrderDegree_add_spreadDegree {a b c : K} (ha : a ≠ 0) (hb : b ≠ 0)
+    (h : a + b = c) (hc : c ≠ 0) :
+    3 * minOrderDegree F K a b c + spreadDegree F K a b c = 0 := by
+  have hbal := maxOrderDegree_add_two_mul_minOrderDegree F K ha hb h hc
+  have hsplit := minOrderDegree_add_spreadDegree F K a b c
+  linarith
+
 end
 
 end FormalDerivative

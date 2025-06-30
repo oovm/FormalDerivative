@@ -234,6 +234,9 @@ open FormalDerivative
 #print axioms finiteChart_max_add_min_add_min
 #print axioms trueDivisor_max_add_min_add_min
 #print axioms maxOrderDegree_add_two_mul_minOrderDegree
+#print axioms spreadDegree_nonneg
+#print axioms minOrderDegree_add_spreadDegree
+#print axioms three_mul_minOrderDegree_add_spreadDegree
 #print axioms divisorSpread_nonneg
 #print axioms divisorSpread_eq_zero_iff
 #print axioms FreeLogExample.relationIdeal_stable_iterate
