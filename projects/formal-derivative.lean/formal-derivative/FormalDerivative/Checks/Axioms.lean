@@ -248,6 +248,9 @@ open FormalDerivative
 #print axioms spreadSupportDegree_nonneg
 #print axioms spreadSupportDegree_eq_radicalDegree
 #print axioms spreadSupportDegree_le_spreadDegree
+#print axioms fullDivisorDegree_neg
+#print axioms fullDivisorDegree_localBoundDivisor
+#print axioms mason_of_local_bounds
 #print axioms divisorSpread_nonneg
 #print axioms divisorSpread_eq_zero_iff
 #print axioms FreeLogExample.relationIdeal_stable_iterate
