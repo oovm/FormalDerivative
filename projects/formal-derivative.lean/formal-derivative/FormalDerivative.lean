@@ -29,6 +29,7 @@ import FormalDerivative.Algebra.FunctionFieldProductFormula
 import FormalDerivative.Algebra.FunctionFieldOrder
 import FormalDerivative.Algebra.FunctionFieldDivisor
 import FormalDerivative.Algebra.FunctionFieldRadical
+import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate
