@@ -237,6 +237,17 @@ open FormalDerivative
 #print axioms spreadDegree_nonneg
 #print axioms minOrderDegree_add_spreadDegree
 #print axioms three_mul_minOrderDegree_add_spreadDegree
+#print axioms fullDivisorDegree_eq_sum_support
+#print axioms fullDivisorDegree_eq_sum_finset
+#print axioms fullDivisorDegree_le_of_apply_le
+#print axioms support_divisorRadical
+#print axioms divisorRadical_add_apply_le
+#print axioms fullDivisorDegree_divisorRadical
+#print axioms supportDegree_nonneg
+#print axioms supportDegree_le_of_support_subset
+#print axioms spreadSupportDegree_nonneg
+#print axioms spreadSupportDegree_eq_radicalDegree
+#print axioms spreadSupportDegree_le_spreadDegree
 #print axioms divisorSpread_nonneg
 #print axioms divisorSpread_eq_zero_iff
 #print axioms FreeLogExample.relationIdeal_stable_iterate
