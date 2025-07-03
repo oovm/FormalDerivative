@@ -120,4 +120,51 @@ theorem polynomial_natDegree_wronskian_lt_add {a b : K[X]}
   · rw [Polynomial.degree_eq_natDegree ha, Polynomial.degree_eq_natDegree hb]
     rfl
 
+/-! ## 局部重数：Wronskian 的分母清除形式
+
+设 `f = A / B` 是有理函数。它的导数是 `f' = (A'B − AB') / B²`，因此在素元 `p` 处的阶为
+
+`ord_p (f') = ord_p (A'B − AB') − 2·ord_p (B)`。
+
+本节的局部重数引理给出 `ord_p (A'B − AB')` 的下界：
+
+若 `p^k ∣ A`、`p^l ∣ B` 且 `k + l ≥ 1`，则 `p^(k+l−1) ∣ (A'B − AB')`。
+
+证明只用导数降低重数一层（`pow_pred_dvd_derivation`）与整除的乘法封闭性，
+不需要特征假设或 Mason–Stothers 结论。 -/
+
+/-- **Wronskian 局部重数下界**：`p^(k+l−1) ∣ A'B − AB'`。 -/
+theorem polynomial_pow_add_sub_one_dvd_wronskian (p : K[X]) {A B : K[X]} {k l : ℕ}
+    (hA : p ^ k ∣ A) (hB : p ^ l ∣ B) (hkl : 1 ≤ k + l) :
+    p ^ (k + l - 1) ∣ Polynomial.derivative A * B - A * Polynomial.derivative B := by
+  rcases Nat.eq_zero_or_pos k with hk | hk
+  · -- `k = 0`，故 `l ≥ 1`
+    have hl : 1 ≤ l := by omega
+    have hkl' : k + l - 1 = l - 1 := by omega
+    have hBd : p ^ (l - 1) ∣ B := dvd_trans (pow_dvd_pow p (Nat.sub_le l 1)) hB
+    have hB' : p ^ (l - 1) ∣ Polynomial.derivative B :=
+      polynomial_pow_pred_dvd_derivative p hl hB
+    refine dvd_sub ?_ ?_
+    · rw [hkl']; exact dvd_mul_of_dvd_right hBd (Polynomial.derivative A)
+    · rw [hkl']; exact dvd_mul_of_dvd_right hB' A
+  · rcases Nat.eq_zero_or_pos l with hl | hl
+    · -- `k ≥ 1`，`l = 0`
+      have hkl' : k + l - 1 = k - 1 := by omega
+      have hAd : p ^ (k - 1) ∣ A := dvd_trans (pow_dvd_pow p (Nat.sub_le k 1)) hA
+      have hA' : p ^ (k - 1) ∣ Polynomial.derivative A :=
+        polynomial_pow_pred_dvd_derivative p hk hA
+      refine dvd_sub ?_ ?_
+      · rw [hkl']; exact dvd_mul_of_dvd_left hA' B
+      · rw [hkl']; exact dvd_mul_of_dvd_left hAd (Polynomial.derivative B)
+    · -- `k ≥ 1` 且 `l ≥ 1`
+      have hkl' : k + l - 1 = (k - 1) + l := by omega
+      have hkl'' : k + l - 1 = k + (l - 1) := by omega
+      have hA' : p ^ (k - 1) ∣ Polynomial.derivative A :=
+        polynomial_pow_pred_dvd_derivative p hk hA
+      have hB' : p ^ (l - 1) ∣ Polynomial.derivative B :=
+        polynomial_pow_pred_dvd_derivative p hl hB
+      refine dvd_sub ?_ ?_
+      · rw [hkl', pow_add]; exact mul_dvd_mul hA' hB
+      · rw [hkl'', pow_add]; exact mul_dvd_mul hA hB'
+
 end FormalDerivative
