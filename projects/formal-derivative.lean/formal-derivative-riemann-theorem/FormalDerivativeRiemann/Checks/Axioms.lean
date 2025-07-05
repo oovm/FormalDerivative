@@ -604,3 +604,13 @@ open FormalDerivativeRiemann
 #print axioms critical_line_of_root_normSq
 #print axioms Lmixed_root_normSq_of_bombieri
 #print axioms Lmixed_critical_line_of_bombieri
+
+#print axioms exists_reciprocal_roots
+#print axioms Lmixed_root_normSq_of_A2
+#print axioms Lmixed_critical_line_of_A2
+#print axioms LQirred_root_normSq_of_bombieri
+#print axioms LQirred_critical_line_of_bombieri
+#print axioms LQmixed_root_normSq_of_bombieri
+#print axioms LQmixed_critical_line_of_bombieri
+#print axioms LQsplit_root_normSq_of_bombieri
+#print axioms LQsplit_critical_line_of_bombieri
