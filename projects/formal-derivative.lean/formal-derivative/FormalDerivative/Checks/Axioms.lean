@@ -252,6 +252,9 @@ open FormalDerivative
 #print axioms fullDivisorDegree_localBoundDivisor
 #print axioms mason_of_local_bounds
 #print axioms polynomial_pow_add_sub_one_dvd_wronskian
+#print axioms int_le_max_add_min_of_le_add
+#print axioms nat_le_max_add_min_of_le_add
+#print axioms polynomial_wronskian_natDegree_add_one_le
 #print axioms divisorSpread_nonneg
 #print axioms divisorSpread_eq_zero_iff
 #print axioms FreeLogExample.relationIdeal_stable_iterate
