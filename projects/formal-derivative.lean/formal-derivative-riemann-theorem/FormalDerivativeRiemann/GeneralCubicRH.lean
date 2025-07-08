@@ -27,15 +27,6 @@ namespace FormalDerivativeRiemann
 open Polynomial Finset
 open scoped BigOperators
 
-/-- **逆根存在性**：任意 `a, q : ℂ` 存在 `α, β` 使 `αβ = q`、`α+β = -a`。 -/
-theorem exists_reciprocal_roots (a q : ℂ) : ∃ α β : ℂ, α * β = q ∧ α + β = -a := by
-  obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq (a ^ 2 - 4 * q) (by norm_num : 0 < 2)
-  refine ⟨(-a + w) / 2, (-a - w) / 2, ?_, ?_⟩
-  · have hw2 : w ^ 2 = a ^ 2 - 4 * q := hw
-    field_simp
-    linear_combination -hw2
-  · ring
-
 section A2
 
 variable {k : Type*} [Field k] [Fintype k] [DecidableEq k]
@@ -43,27 +34,22 @@ variable {p m : ℕ} [Fact p.Prime] [CharP k p]
 
 /-- **`A_2 = q` ⇒ 尖锐根模长**（逆根由 `exists_reciprocal_roots` 构造）。 -/
 theorem Lmixed_root_normSq_of_A2 {f : k[X]} (hp2 : p ≠ 2)
-    (hcardk : Fintype.card k = p ^ m) (hq5 : 5 ≤ Fintype.card k)
+    (hcardk : Fintype.card k = p ^ m) (hq3 : 3 ≤ Fintype.card k)
     (hf : f.Monic) (hdeg : f.natDegree = 3)
     (h2 : AQ (chiResC f) 2 = (Fintype.card k : ℂ)) (hk : ringChar k ≠ 2)
     {u : ℂ} (hu : LmixedPoly f u = 0) :
     ‖u‖ ^ 2 = (Fintype.card k : ℝ)⁻¹ := by
-  obtain ⟨α, β, hαβ, hsum⟩ :=
-    exists_reciprocal_roots (AQ (chiResC f) 1) (Fintype.card k : ℂ)
-  exact Lmixed_root_normSq_of_bombieri (p := p) (m := m) hp2 hcardk hq5 hf hdeg h2 hk
-    hαβ hsum hu
+  exact Lmixed_root_normSq_of_bombieri_odd (p := p) (m := m) hp2 hcardk hq3 hf hdeg h2 hk hu
 
 /-- **`A_2 = q` ⇒ 临界线**（`u = q^{-s}` 时 `Re s = 1/2`）。 -/
 theorem Lmixed_critical_line_of_A2 {f : k[X]} (hp2 : p ≠ 2)
-    (hcardk : Fintype.card k = p ^ m) (hq5 : 5 ≤ Fintype.card k)
+    (hcardk : Fintype.card k = p ^ m) (hq3 : 3 ≤ Fintype.card k)
     (hf : f.Monic) (hdeg : f.natDegree = 3)
     (h2 : AQ (chiResC f) 2 = (Fintype.card k : ℂ)) (hk : ringChar k ≠ 2)
     {u s : ℂ} (hu : LmixedPoly f u = 0)
     (hs : u = (Fintype.card k : ℂ) ^ (-s)) : s.re = 1 / 2 := by
-  obtain ⟨α, β, hαβ, hsum⟩ :=
-    exists_reciprocal_roots (AQ (chiResC f) 1) (Fintype.card k : ℂ)
-  exact Lmixed_critical_line_of_bombieri (p := p) (m := m) hp2 hcardk hq5 hf hdeg h2 hk
-    hαβ hsum hu hs
+  exact Lmixed_critical_line_of_bombieri_odd (p := p) (m := m) hp2 hcardk hq3 hf hdeg h2 hk
+    hu hs
 
 end A2
 
@@ -77,25 +63,25 @@ variable {p m : ℕ} [Fact p.Prime] [CharP k p]
 /-- **不可约三次曲线的尖锐根模长**（无条件）：`L` 级数的每个复零点满足
 `‖u‖² = q⁻¹`。 -/
 theorem LQirred_root_normSq_of_bombieri {f : k[X]} (hp2 : p ≠ 2)
-    (hcardk : Fintype.card k = p ^ m) (hq5 : 5 ≤ Fintype.card k)
+    (hcardk : Fintype.card k = p ^ m) (hq3 : 3 ≤ Fintype.card k)
     (hf : f.Monic) (hdeg : f.natDegree = 3) (hirr : Irreducible f)
     (hk : ringChar k ≠ 2) {u : ℂ}
     (hu : (∑' n : ℕ, AQ (chiResC f) n * u ^ n) = 0) :
     ‖u‖ ^ 2 = (Fintype.card k : ℝ)⁻¹ := by
   have h2 := AQ_irred_two p hf hdeg hirr hk
   rw [LQirred_eq_poly p hf hdeg hirr hk u] at hu
-  exact Lmixed_root_normSq_of_A2 (p := p) (m := m) hp2 hcardk hq5 hf hdeg h2 hk hu
+  exact Lmixed_root_normSq_of_A2 (p := p) (m := m) hp2 hcardk hq3 hf hdeg h2 hk hu
 
 /-- **不可约三次曲线的临界线**（无条件）。 -/
 theorem LQirred_critical_line_of_bombieri {f : k[X]} (hp2 : p ≠ 2)
-    (hcardk : Fintype.card k = p ^ m) (hq5 : 5 ≤ Fintype.card k)
+    (hcardk : Fintype.card k = p ^ m) (hq3 : 3 ≤ Fintype.card k)
     (hf : f.Monic) (hdeg : f.natDegree = 3) (hirr : Irreducible f)
     (hk : ringChar k ≠ 2) {u s : ℂ}
     (hu : (∑' n : ℕ, AQ (chiResC f) n * u ^ n) = 0)
     (hs : u = (Fintype.card k : ℂ) ^ (-s)) : s.re = 1 / 2 := by
   have h2 := AQ_irred_two p hf hdeg hirr hk
   rw [LQirred_eq_poly p hf hdeg hirr hk u] at hu
-  exact Lmixed_critical_line_of_A2 (p := p) (m := m) hp2 hcardk hq5 hf hdeg h2 hk hu hs
+  exact Lmixed_critical_line_of_A2 (p := p) (m := m) hp2 hcardk hq3 hf hdeg h2 hk hu hs
 
 end Irred
 
@@ -109,7 +95,7 @@ variable {p m : ℕ} [Fact p.Prime] [CharP k p]
 /-- **混合三次曲线的尖锐根模长**（无条件）。 -/
 theorem LQmixed_root_normSq_of_bombieri (c : k) (g : k[X]) [Fact (Irreducible g)]
     [Fintype (AdjoinRoot g)] [DecidableEq (AdjoinRoot g)]
-    (hp2 : p ≠ 2) (hcardk : Fintype.card k = p ^ m) (hq5 : 5 ≤ Fintype.card k)
+    (hp2 : p ≠ 2) (hcardk : Fintype.card k = p ^ m) (hq3 : 3 ≤ Fintype.card k)
     (hg : g.Monic) (hirr : Irreducible g) (hdeg : g.natDegree = 2)
     {α β : k} (hgαβ : g = X ^ 2 + C α * X + C β)
     (hk : ringChar k ≠ 2) {u : ℂ}
@@ -120,12 +106,12 @@ theorem LQmixed_root_normSq_of_bombieri (c : k) (g : k[X]) [Fact (Irreducible g)
   have hdeg3 : ((X - C c) * g).natDegree = 3 := by
     rw [natDegree_mul (X_sub_C_ne_zero c) hg.ne_zero, natDegree_X_sub_C, hdeg]
   rw [LQmixed_eq_poly hfm hdeg3 h2 hk u] at hu
-  exact Lmixed_root_normSq_of_A2 (p := p) (m := m) hp2 hcardk hq5 hfm hdeg3 h2 hk hu
+  exact Lmixed_root_normSq_of_A2 (p := p) (m := m) hp2 hcardk hq3 hfm hdeg3 h2 hk hu
 
 /-- **混合三次曲线的临界线**（无条件）。 -/
 theorem LQmixed_critical_line_of_bombieri (c : k) (g : k[X]) [Fact (Irreducible g)]
     [Fintype (AdjoinRoot g)] [DecidableEq (AdjoinRoot g)]
-    (hp2 : p ≠ 2) (hcardk : Fintype.card k = p ^ m) (hq5 : 5 ≤ Fintype.card k)
+    (hp2 : p ≠ 2) (hcardk : Fintype.card k = p ^ m) (hq3 : 3 ≤ Fintype.card k)
     (hg : g.Monic) (hirr : Irreducible g) (hdeg : g.natDegree = 2)
     {α β : k} (hgαβ : g = X ^ 2 + C α * X + C β)
     (hk : ringChar k ≠ 2) {u s : ℂ}
@@ -136,7 +122,7 @@ theorem LQmixed_critical_line_of_bombieri (c : k) (g : k[X]) [Fact (Irreducible 
   have hdeg3 : ((X - C c) * g).natDegree = 3 := by
     rw [natDegree_mul (X_sub_C_ne_zero c) hg.ne_zero, natDegree_X_sub_C, hdeg]
   rw [LQmixed_eq_poly hfm hdeg3 h2 hk u] at hu
-  exact Lmixed_critical_line_of_A2 (p := p) (m := m) hp2 hcardk hq5 hfm hdeg3 h2 hk hu hs
+  exact Lmixed_critical_line_of_A2 (p := p) (m := m) hp2 hcardk hq3 hfm hdeg3 h2 hk hu hs
 
 end Mixed
 
@@ -150,7 +136,7 @@ variable {p m : ℕ} [Fact p.Prime] [CharP k p]
 /-- **分裂三次曲线的尖锐根模长**（无条件）。 -/
 theorem LQsplit_root_normSq_of_bombieri {a b c : k} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) (hp2 : p ≠ 2) (hcardk : Fintype.card k = p ^ m)
-    (hq5 : 5 ≤ Fintype.card k) (hk : ringChar k ≠ 2) {u : ℂ}
+    (hq3 : 3 ≤ Fintype.card k) (hk : ringChar k ≠ 2) {u : ℂ}
     (hu : (∑' n : ℕ, AQ (chiResC (Mabc a b c)) n * u ^ n) = 0) :
     ‖u‖ ^ 2 = (Fintype.card k : ℝ)⁻¹ := by
   have hchi : chiResC (Mabc a b c) = chiQCabc a b c := by
@@ -162,12 +148,12 @@ theorem LQsplit_root_normSq_of_bombieri {a b c : k} (hab : a ≠ b) (hac : a ≠
   have hfm : (Mabc a b c).Monic := monic_Mabc a b c
   have hdeg3 : (Mabc a b c).natDegree = 3 := natDegree_Mabc a b c
   rw [LQmixed_eq_poly hfm hdeg3 h2 hk u] at hu
-  exact Lmixed_root_normSq_of_A2 (p := p) (m := m) hp2 hcardk hq5 hfm hdeg3 h2 hk hu
+  exact Lmixed_root_normSq_of_A2 (p := p) (m := m) hp2 hcardk hq3 hfm hdeg3 h2 hk hu
 
 /-- **分裂三次曲线的临界线**（无条件）。 -/
 theorem LQsplit_critical_line_of_bombieri {a b c : k} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) (hp2 : p ≠ 2) (hcardk : Fintype.card k = p ^ m)
-    (hq5 : 5 ≤ Fintype.card k) (hk : ringChar k ≠ 2) {u s : ℂ}
+    (hq3 : 3 ≤ Fintype.card k) (hk : ringChar k ≠ 2) {u s : ℂ}
     (hu : (∑' n : ℕ, AQ (chiResC (Mabc a b c)) n * u ^ n) = 0)
     (hs : u = (Fintype.card k : ℂ) ^ (-s)) : s.re = 1 / 2 := by
   have hchi : chiResC (Mabc a b c) = chiQCabc a b c := by
@@ -179,7 +165,7 @@ theorem LQsplit_critical_line_of_bombieri {a b c : k} (hab : a ≠ b) (hac : a �
   have hfm : (Mabc a b c).Monic := monic_Mabc a b c
   have hdeg3 : (Mabc a b c).natDegree = 3 := natDegree_Mabc a b c
   rw [LQmixed_eq_poly hfm hdeg3 h2 hk u] at hu
-  exact Lmixed_critical_line_of_A2 (p := p) (m := m) hp2 hcardk hq5 hfm hdeg3 h2 hk hu hs
+  exact Lmixed_critical_line_of_A2 (p := p) (m := m) hp2 hcardk hq3 hfm hdeg3 h2 hk hu hs
 
 end Split
 

@@ -614,3 +614,12 @@ open FormalDerivativeRiemann
 #print axioms LQmixed_critical_line_of_bombieri
 #print axioms LQsplit_root_normSq_of_bombieri
 #print axioms LQsplit_critical_line_of_bombieri
+
+#print axioms BQ_two_mul_le_of_bombieri_pow
+#print axioms norm_eq_sqrt_of_eventual_powerSum
+#print axioms norm_eq_sqrt_of_eventual_even_powerSum
+#print axioms quadratic_root_normSq_of_eventual_even_powerSum
+#print axioms Lmixed_root_normSq_of_eventual_bombieri
+#print axioms Lmixed_critical_line_of_eventual_bombieri
+#print axioms Lmixed_root_normSq_of_bombieri_odd
+#print axioms Lmixed_critical_line_of_bombieri_odd
