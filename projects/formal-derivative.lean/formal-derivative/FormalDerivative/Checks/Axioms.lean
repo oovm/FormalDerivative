@@ -255,6 +255,10 @@ open FormalDerivative
 #print axioms int_le_max_add_min_of_le_add
 #print axioms nat_le_max_add_min_of_le_add
 #print axioms polynomial_wronskian_natDegree_add_one_le
+#print axioms IsDerivation.map_inv'
+#print axioms wronskian_div_div
+#print axioms wronskian_three_pairings
+#print axioms localBound_of_support
 #print axioms divisorSpread_nonneg
 #print axioms divisorSpread_eq_zero_iff
 #print axioms FreeLogExample.relationIdeal_stable_iterate
