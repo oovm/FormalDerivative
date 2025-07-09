@@ -32,6 +32,7 @@ import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound
 import FormalDerivative.Algebra.FunctionFieldWronskian
+import FormalDerivative.Algebra.FunctionFieldScaling
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate

@@ -259,6 +259,12 @@ open FormalDerivative
 #print axioms wronskian_div_div
 #print axioms wronskian_three_pairings
 #print axioms localBound_of_support
+#print axioms min_three_add_right
+#print axioms max_three_add_right
+#print axioms divisorMin_add_right
+#print axioms divisorSpread_add_right
+#print axioms minOrderDegree_mul_right
+#print axioms spreadSupportDegree_mul_right
 #print axioms divisorSpread_nonneg
 #print axioms divisorSpread_eq_zero_iff
 #print axioms FreeLogExample.relationIdeal_stable_iterate
