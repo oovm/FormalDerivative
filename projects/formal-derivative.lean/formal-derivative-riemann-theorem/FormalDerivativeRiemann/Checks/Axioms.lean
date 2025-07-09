@@ -623,3 +623,7 @@ open FormalDerivativeRiemann
 #print axioms Lmixed_critical_line_of_eventual_bombieri
 #print axioms Lmixed_root_normSq_of_bombieri_odd
 #print axioms Lmixed_critical_line_of_bombieri_odd
+
+#print axioms LQcubic_root_normSq
+#print axioms LQcubic_critical_line
+#print axioms cubic_functionField_RH
