@@ -627,3 +627,12 @@ open FormalDerivativeRiemann
 #print axioms LQcubic_root_normSq
 #print axioms LQcubic_critical_line
 #print axioms cubic_functionField_RH
+
+#print axioms CFunc.natDegree_f_mul_sq_gen
+#print axioms CFunc.normPoly_eq_zero_iff_gen
+#print axioms CFunc.natDegree_normPoly_le_gen
+#print axioms CFunc.poleOrder_le_of_deg_le_gen
+#print axioms CFunc.two_mul_natDegree_le_poleOrder_gen
+#print axioms CFunc.natDegree_B_add_le_poleOrder_gen
+#print axioms CFunc.poleOrder_add_le_gen
+#print axioms CFunc.poleOrder_add_of_gt_gen
