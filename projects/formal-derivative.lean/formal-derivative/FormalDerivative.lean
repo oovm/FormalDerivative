@@ -34,6 +34,7 @@ import FormalDerivative.Algebra.FunctionFieldLocalBound
 import FormalDerivative.Algebra.FunctionFieldWronskian
 import FormalDerivative.Algebra.FunctionFieldScaling
 import FormalDerivative.Algebra.FunctionFieldRatFuncPlace
+import FormalDerivative.Algebra.FunctionFieldRatFuncInfinity
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate
