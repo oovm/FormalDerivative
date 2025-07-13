@@ -636,3 +636,12 @@ open FormalDerivativeRiemann
 #print axioms CFunc.natDegree_B_add_le_poleOrder_gen
 #print axioms CFunc.poleOrder_add_le_gen
 #print axioms CFunc.poleOrder_add_of_gt_gen
+#print axioms CFunc.poleOrder_sum_le_of_forall_le_gen
+#print axioms CFunc.poleOrder_sum_eq_of_dominant_gen
+
+#print axioms ParamG.card_paramG
+#print axioms CFunc.poleOrder_smonoG
+#print axioms poleOrder_deltaG_le
+#print axioms poleOrder_WofG_le
+#print axioms eval_WofG_eq_zero
+#print axioms WofG_ne_zero
