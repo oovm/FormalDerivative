@@ -237,6 +237,82 @@ theorem poleOrder_add_of_gt_gen (hdeg : f.natDegree = d) (hodd : Odd d) {u v : C
   unfold poleOrder
   rw [hsum, Polynomial.natDegree_add_eq_left_of_natDegree_lt h5]
 
+/-- **和的极点阶上界**（任意奇数次数）。 -/
+theorem poleOrder_sum_le_of_forall_le_gen (hdeg : f.natDegree = d) (hodd : Odd d)
+    {ι : Type*} (s : Finset ι) (u : ι → CFunc f) {M : ℕ}
+    (h : ∀ i ∈ s, poleOrder (u i) ≤ M) :
+    poleOrder (∑ i ∈ s, u i) ≤ M := by
+  classical
+  revert h
+  induction s using Finset.induction_on with
+  | empty =>
+      intro h
+      simp [poleOrder, normPoly]
+  | insert a s ha ih =>
+      intro h
+      rw [Finset.sum_insert ha]
+      have h1 : poleOrder (u a) ≤ M := h a (by simp)
+      have h2 : poleOrder (∑ i ∈ s, u i) ≤ M := ih (fun i hi => h i (by simp [hi]))
+      exact (poleOrder_add_le_gen hdeg hodd (u a) (∑ i ∈ s, u i)).trans (max_le h1 h2)
+
+/-- **严格支配的有限和**（任意奇数次数）：除 `i₀` 外各项极点阶严格更小，
+且 `i₀` 项范数非零，则和的极点阶等于 `i₀` 项。 -/
+theorem poleOrder_sum_eq_of_dominant_gen (hdeg : f.natDegree = d) (hodd : Odd d)
+    {ι : Type*} (s : Finset ι) (u : ι → CFunc f) {i₀ : ι}
+    (hi₀ : i₀ ∈ s) (hn : normPoly (u i₀) ≠ 0)
+    (h : ∀ i ∈ s, i ≠ i₀ → poleOrder (u i) < poleOrder (u i₀)) :
+    poleOrder (∑ i ∈ s, u i) = poleOrder (u i₀) := by
+  classical
+  revert hi₀ hn h
+  induction s using Finset.induction_on with
+  | empty =>
+      intro hi₀ _ _
+      simp at hi₀
+  | insert a s ha ih =>
+      intro hi₀ hn h
+      rw [Finset.sum_insert ha]
+      by_cases hai : a = i₀
+      · subst hai
+        by_cases hs : s = ∅
+        · subst hs
+          simp
+        · have hpos : 0 < poleOrder (u a) := by
+            obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hs
+            have hlt := h i (by simp [hi]) (by rintro rfl; exact ha hi)
+            omega
+          have hT : poleOrder (∑ i ∈ s, u i) < poleOrder (u a) := by
+            have hle : poleOrder (∑ i ∈ s, u i) ≤ poleOrder (u a) - 1 := by
+              refine poleOrder_sum_le_of_forall_le_gen hdeg hodd s u (M := poleOrder (u a) - 1) ?_
+              intro i hi
+              have hlt := h i (by simp [hi]) (by rintro rfl; exact ha hi)
+              omega
+            omega
+          exact poleOrder_add_of_gt_gen hdeg hodd hn hT
+      · have hi₀s : i₀ ∈ s := by
+          rcases Finset.mem_insert.mp hi₀ with h' | h'
+          · exact absurd h'.symm hai
+          · exact h'
+        have ih' := ih hi₀s hn (fun i hi hii => h i (by simp [hi]) hii)
+        have hT_eq : poleOrder (∑ i ∈ s, u i) = poleOrder (u i₀) := ih'
+        have hdom : poleOrder (u a) < poleOrder (∑ i ∈ s, u i) := by
+          rw [hT_eq]
+          exact h a (by simp) hai
+        have hnT : normPoly (∑ i ∈ s, u i) ≠ 0 := by
+          intro hzero
+          have hz : (∑ i ∈ s, u i) = 0 := by
+            obtain ⟨hA0, hB0⟩ := (normPoly_eq_zero_iff_gen hdeg hodd (∑ i ∈ s, u i)).mp hzero
+            apply ext
+            · rw [hA0]; simp
+            · rw [hB0]; simp
+          rw [hz] at hT_eq
+          have h0 : poleOrder (0 : CFunc f) = 0 := by simp [poleOrder, normPoly]
+          rw [h0] at hT_eq
+          have hlt := h a (by simp) hai
+          omega
+        have hsum : poleOrder ((∑ i ∈ s, u i) + u a) = poleOrder (∑ i ∈ s, u i) :=
+          poleOrder_add_of_gt_gen hdeg hodd hnT hdom
+        rw [add_comm, hsum, hT_eq]
+
 end CFunc
 
 end FormalDerivativeRiemann
