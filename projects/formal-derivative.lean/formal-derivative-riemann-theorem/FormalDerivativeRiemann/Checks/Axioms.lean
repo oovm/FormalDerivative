@@ -645,3 +645,12 @@ open FormalDerivativeRiemann
 #print axioms poleOrder_WofG_le
 #print axioms eval_WofG_eq_zero
 #print axioms WofG_ne_zero
+
+#print axioms aux_dim_lt
+#print axioms aux_poleBound
+#print axioms exists_auxiliary_gen
+#print axioms CFunc.fiberZeros_card_le_rootMultiplicity_gen
+#print axioms CFunc.vanishCount_le_natDegree_gen
+#print axioms CFunc.affCount_le_of_aux_gen
+#print axioms CFunc.affCount_le_sqrt_gen
+#print axioms CFunc.affCount_abs_le_sqrt_gen
