@@ -497,6 +497,239 @@ theorem WofG_ne_zero (hp2 : p ≠ 2) (hdeg : f.natDegree = d) (hd : d = 2 * g + 
       omega
     omega
 
+/-! ## 辅助函数的存在性（维数比较） -/
+
+/-- 维数比较：`e·(e−1) + (e+2g+2) + 1 < (e+2g+2)·((e−1)−g+1)`，即
+`P−g+1 < m(n−g+1)`（`n = e−1`、`m = e+2g+2`、`P = en+m+g`）。 -/
+theorem aux_dim_lt {g e : ℕ} (he : 2 * g + 2 ≤ e) :
+    e * (e - 1) + (e + 2 * g + 2) + 1 < (e + 2 * g + 2) * ((e - 1) - g + 1) := by
+  have h1 : (e - 1) - g + 1 = e - g := by omega
+  rw [h1]
+  have hcastl : ((e - 1 : ℕ) : ℤ) = (e : ℤ) - 1 :=
+    Nat.cast_sub (by omega : 1 ≤ e)
+  have hcastr : ((e - g : ℕ) : ℤ) = (e : ℤ) - g :=
+    Nat.cast_sub (by omega : g ≤ e)
+  have hgoal : ((e * (e - 1) + (e + 2 * g + 2) + 1 : ℕ) : ℤ)
+      < (((e + 2 * g + 2) * (e - g) : ℕ) : ℤ) := by
+    push_cast [hcastl, hcastr]
+    nlinarith [mul_nonneg (show (0 : ℤ) ≤ (e : ℤ) - 2 * g - 2 by omega)
+      (show (0 : ℤ) ≤ (g : ℤ) + 2 by omega)]
+  exact_mod_cast hgoal
+
+/-- 极点阶预算的算术：`(e−1) + e·((e+2g+2)+g−1) ≤ e² + (3g+2)·e`。 -/
+theorem aux_poleBound (g e : ℕ) :
+    (e - 1) + e * ((e + 2 * g + 2) + g - 1) ≤ e ^ 2 + (3 * g + 2) * e := by
+  rcases Nat.eq_zero_or_pos e with h0 | hpos
+  · subst h0
+    simp
+  · have h1 : (e + 2 * g + 2) + g - 1 = e + 3 * g + 1 := by omega
+    rw [h1]
+    have hcastl : ((e - 1 : ℕ) : ℤ) = (e : ℤ) - 1 :=
+      Nat.cast_sub (by omega : 1 ≤ e)
+    have hgoal : (((e - 1) + e * (e + 3 * g + 1) : ℕ) : ℤ)
+        ≤ ((e ^ 2 + (3 * g + 2) * e : ℕ) : ℤ) := by
+      push_cast [hcastl]
+      nlinarith
+    exact_mod_cast hgoal
+
+/-- **Bombieri 辅助函数存在性（任意亏格）**：`q = p^(2μ)`、`deg f = 2g+1`、
+`2g+2 ≤ p^μ` 时存在非零 `W`，极点阶 `≤ q + (3g+2)√q`，且在曲线
+`y²=f(x)` 的全部 `F_q`-点上消失。 -/
+theorem exists_auxiliary_gen (hp2 : p ≠ 2) (hdeg : f.natDegree = d) (hd : d = 2 * g + 1)
+    (hcard : Fintype.card F = p ^ (2 * μ)) (he : 2 * g + 2 ≤ p ^ μ) :
+    ∃ W : CFunc f, W ≠ 0 ∧ CFunc.poleOrder W ≤ (p ^ μ) ^ 2 + (3 * g + 2) * p ^ μ ∧
+      ∀ x y : F, y ^ 2 = f.eval x → CFunc.eval W x y = 0 := by
+  classical
+  have hodd : Odd d := ⟨g, by omega⟩
+  set e := p ^ μ with hedef
+  set n := e - 1 with hndef
+  set m := e + 2 * g + 2 with hmdef
+  set P := e * n + (m + g) with hPdef
+  have hn_lt : n < p ^ μ := by omega
+  have hdn : d ≤ n := by omega
+  have hPn : d ≤ P := by omega
+  have h2e : 2 ≤ p ^ μ := by omega
+  have hq1 : 1 < Fintype.card F := by
+    rw [hcard, show 2 * μ = μ * 2 from by ring, pow_mul]
+    have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
+    have hμ : μ ≠ 0 := by
+      rintro rfl
+      simp only [pow_zero] at h2e
+      omega
+    exact Nat.one_lt_pow (by norm_num : (2 : ℕ) ≠ 0) (Nat.one_lt_pow hμ hp1)
+  have hcard_dom : Fintype.card (Fin m → ParamG F d n)
+      = Fintype.card F ^ (m * (n - g + 1)) := by
+    rw [Fintype.card_fun, ParamG.card_paramG (F := F) (d := d) (g := g) hd hdn,
+      Fintype.card_fin, ← pow_mul, Nat.mul_comm]
+  have hcard_cod : Fintype.card (ParamG F d P) = Fintype.card F ^ (P - g + 1) :=
+    ParamG.card_paramG (F := F) (d := d) (g := g) hd hPn
+  have hPsub : P - g + 1 = e * n + m + 1 := by omega
+  have hdim : P - g + 1 < m * (n - g + 1) := by
+    rw [hPsub, hndef, hmdef]
+    exact aux_dim_lt (by omega : 2 * g + 2 ≤ e)
+  have hcard_lt : Fintype.card (ParamG F d P) < Fintype.card (Fin m → ParamG F d n) := by
+    rw [hcard_dom, hcard_cod]
+    exact Nat.pow_lt_pow_right hq1 hdim
+  have hle : ∀ b : Fin m → ParamG F d n,
+      CFunc.poleOrder (deltaG (f := f) (d := d) (g := g) p μ n m b) ≤ P := by
+    intro b
+    refine (poleOrder_deltaG_le (p := p) (μ := μ) hp2 hdeg hd (fun i => ?_)).trans ?_
+    · exact ParamG.poleOrder_toCFunc_le (F := F) (d := d) hdeg hodd hdn (b i)
+    · rw [hPdef, ← hedef]
+      omega
+  obtain ⟨b, b', hne, henc⟩ := Fintype.exists_ne_map_eq_of_card_lt
+    (fun b : Fin m → ParamG F d n =>
+      ParamG.ofCFunc (F := F) (d := d) hdeg hodd P hPn
+        (deltaG (f := f) (d := d) (g := g) p μ n m b) (hle b)) hcard_lt
+  have hδ : deltaG (f := f) (d := d) (g := g) p μ n m b
+      = deltaG (f := f) (d := d) (g := g) p μ n m b' := by
+    calc deltaG (f := f) (d := d) (g := g) p μ n m b
+        = (ParamG.ofCFunc (F := F) (d := d) hdeg hodd P hPn
+            (deltaG (f := f) (d := d) (g := g) p μ n m b) (hle b)).toCFunc f :=
+          (ParamG.toCFunc_ofCFunc hdeg hodd P hPn _ (hle b)).symm
+      _ = (ParamG.ofCFunc (F := F) (d := d) hdeg hodd P hPn
+            (deltaG (f := f) (d := d) (g := g) p μ n m b') (hle b')).toCFunc f := by
+          rw [henc]
+      _ = deltaG (f := f) (d := d) (g := g) p μ n m b' :=
+          ParamG.toCFunc_ofCFunc hdeg hodd P hPn _ (hle b')
+  refine ⟨WofG (f := f) (g := g) p μ m (fun i => (b i).toCFunc f - (b' i).toCFunc f),
+    ?_, ?_, ?_⟩
+  · exact WofG_ne_zero (p := p) (μ := μ) hp2 hdeg hd hdn hn_lt hne
+  · have hb : ∀ i, CFunc.poleOrder ((b i).toCFunc f - (b' i).toCFunc f) ≤ n := by
+      intro i
+      have h1 : CFunc.poleOrder ((b i).toCFunc f) ≤ n :=
+        ParamG.poleOrder_toCFunc_le (F := F) (d := d) hdeg hodd hdn (b i)
+      have h2 : CFunc.poleOrder (-((b' i).toCFunc f)) ≤ n := by
+        rw [CFunc.poleOrder_neg]
+        exact ParamG.poleOrder_toCFunc_le (F := F) (d := d) hdeg hodd hdn (b' i)
+      have hsub : (b i).toCFunc f - (b' i).toCFunc f
+          = (b i).toCFunc f + (-((b' i).toCFunc f)) := by
+        rw [sub_eq_add_neg]
+      rw [hsub]
+      exact (CFunc.poleOrder_add_le_gen hdeg hodd _ _).trans (max_le h1 h2)
+    have hbound := poleOrder_WofG_le (p := p) (μ := μ) hp2 hdeg hd hb
+    refine hbound.trans ?_
+    rw [← hedef, hndef, hmdef]
+    exact aux_poleBound g e
+  · intro x y hy
+    exact eval_WofG_eq_zero (p := p) (μ := μ) hp2 hdeg hd hcard hδ hy
+
+namespace CFunc
+
+/-- **仿射点数上界（任意亏格）**：`N_aff ≤ q + (3g+2)e`。 -/
+theorem affCount_le_of_aux_gen (hp2 : p ≠ 2) {f : F[X]} {d g : ℕ}
+    (hdeg : f.natDegree = d) (hd : d = 2 * g + 1)
+    (hcard : Fintype.card F = p ^ (2 * μ)) (he : 2 * g + 2 ≤ p ^ μ) :
+    affCount f ≤ Fintype.card F + (3 * g + 2) * p ^ μ := by
+  classical
+  obtain ⟨W, hWne, hpole, hvan⟩ :=
+    exists_auxiliary_gen (p := p) (μ := μ) (f := f) (d := d) (g := g)
+      hp2 hdeg hd hcard he
+  have hnorm : normPoly W ≠ 0 := by
+    intro h0
+    apply hWne
+    obtain ⟨hA, hB⟩ := (normPoly_eq_zero_iff_gen hdeg ⟨g, by omega⟩ W).mp h0
+    exact CFunc.ext hA hB
+  have hsplit : affCount f
+      = ∑ x : F, (Finset.univ.filter (fun y : F => y ^ 2 = f.eval x)).card := by
+    unfold affCount
+    rw [Finset.card_filter, Fintype.sum_prod_type]
+    exact Finset.sum_congr rfl fun x _ =>
+      (Finset.card_filter (s := (Finset.univ : Finset F))
+        (p := fun y : F => y ^ 2 = f.eval x)).symm
+  have hle : affCount f ≤ vanishCount W := by
+    rw [hsplit]
+    unfold vanishCount
+    refine Finset.sum_le_sum fun x _ => Finset.card_le_card ?_
+    intro y hy
+    simp only [fiberZeros, Finset.mem_filter] at hy ⊢
+    exact ⟨hy.1, hy.2, hvan x y hy.2⟩
+  have hle2 : vanishCount W ≤ poleOrder W := vanishCount_le_natDegree_gen hnorm
+  have hpole' : poleOrder W ≤ Fintype.card F + (3 * g + 2) * p ^ μ := by
+    rw [hcard, show 2 * μ = μ * 2 from by ring, pow_mul]
+    exact hpole
+  exact hle.trans (hle2.trans hpole')
+
+/-- **仿射点数上界（实形式，任意亏格）**：`N_aff ≤ q + (3g+2)√q`。 -/
+theorem affCount_le_sqrt_gen (hp2 : p ≠ 2) {f : F[X]} {d g : ℕ}
+    (hdeg : f.natDegree = d) (hd : d = 2 * g + 1)
+    (hcard : Fintype.card F = p ^ (2 * μ)) (he : 2 * g + 2 ≤ p ^ μ) :
+    (affCount f : ℝ) ≤ (Fintype.card F : ℝ) + (3 * g + 2) * Real.sqrt (Fintype.card F : ℝ) := by
+  have h := affCount_le_of_aux_gen (p := p) (μ := μ) (f := f) (d := d) (g := g)
+    hp2 hdeg hd hcard he
+  have hsqrt : Real.sqrt (Fintype.card F : ℝ) = (p ^ μ : ℝ) := by
+    have hsq : ((p ^ μ : ℕ) : ℝ) ^ 2 = (Fintype.card F : ℝ) := by
+      rw [hcard, show 2 * μ = μ * 2 from by ring, pow_mul]
+      push_cast
+      ring
+    rw [← hsq, Real.sqrt_sq (by positivity), Nat.cast_pow]
+  have hcast : (affCount f : ℝ) ≤ (Fintype.card F : ℝ) + (3 * g + 2) * (p ^ μ : ℝ) := by
+    exact_mod_cast h
+  rw [hsqrt]
+  exact hcast
+
+/-- **仿射点数的双侧界（任意亏格，二次扭曲）**：`|N_aff − q| ≤ (3g+2)√q`。 -/
+theorem affCount_abs_le_sqrt_gen (hp2 : p ≠ 2) {f : F[X]} {d g : ℕ}
+    (hdeg : f.natDegree = d) (hd : d = 2 * g + 1)
+    (hcard : Fintype.card F = p ^ (2 * μ)) (he : 2 * g + 2 ≤ p ^ μ) :
+    |(affCount f : ℝ) - (Fintype.card F : ℝ)|
+      ≤ (3 * g + 2) * Real.sqrt (Fintype.card F : ℝ) := by
+  classical
+  have hk : ringChar F ≠ 2 := by
+    rw [ringChar.eq (R := F) p]
+    exact hp2
+  obtain ⟨d₀, hd₀⟩ := quadraticChar_exists_neg_one (F := F) hk
+  have hd0 : d₀ ≠ 0 := by
+    intro h0
+    rw [h0, quadraticChar_zero] at hd₀
+    norm_num at hd₀
+  set f' : F[X] := C d₀ * f with hf'
+  have hCd : (C d₀ : F[X]) ≠ 0 := by
+    rw [Polynomial.C_ne_zero]
+    exact hd0
+  have hf0 : f ≠ 0 := by
+    rintro rfl
+    rw [Polynomial.natDegree_zero] at hdeg
+    omega
+  have hf'deg : f'.natDegree = d := by
+    rw [hf', Polynomial.natDegree_mul hCd hf0, Polynomial.natDegree_C, hdeg]
+    omega
+  have hupf := affCount_le_sqrt_gen (p := p) (μ := μ) (f := f) (d := d) (g := g)
+    hp2 hdeg hd hcard he
+  have hupg := affCount_le_sqrt_gen (p := p) (μ := μ) (f := f') (d := d) (g := g)
+    hp2 hf'deg hd hcard he
+  have hcf : (affCount f : ℤ) = Fintype.card F + ∑ x : F, quadraticChar F (f.eval x) := by
+    have := card_pts_eq (K := F) hk (fun x : F => f.eval x)
+    simpa [affCount] using this
+  have hcg : (affCount f' : ℤ) = Fintype.card F + ∑ x : F, quadraticChar F (f'.eval x) := by
+    have := card_pts_eq (K := F) hk (fun x : F => f'.eval x)
+    simpa [affCount] using this
+  have hsum : (∑ x : F, quadraticChar F (f'.eval x))
+      = quadraticChar F d₀ * ∑ x : F, quadraticChar F (f.eval x) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [hf']
+    simp only [Polynomial.eval_mul, Polynomial.eval_C]
+    exact (quadraticChar F).map_mul d₀ (f.eval x)
+  have hrelZ : (affCount f' : ℤ) - Fintype.card F
+      = -((affCount f : ℤ) - Fintype.card F) := by
+    rw [hcf, hcg, hsum, hd₀]
+    ring
+  have hrel : (affCount f' : ℝ) - (Fintype.card F : ℝ)
+      = -((affCount f : ℝ) - (Fintype.card F : ℝ)) := by
+    have h := congrArg (fun z : ℤ => (z : ℝ)) hrelZ
+    push_cast at h
+    linarith
+  have h1 : (affCount f : ℝ) - (Fintype.card F : ℝ)
+      ≤ (3 * g + 2) * Real.sqrt (Fintype.card F : ℝ) := by linarith
+  have h2 : -((affCount f : ℝ) - (Fintype.card F : ℝ))
+      ≤ (3 * g + 2) * Real.sqrt (Fintype.card F : ℝ) := by
+    rw [← hrel]
+    linarith
+  exact abs_le.mpr ⟨by linarith, h1⟩
+
+end CFunc
+
 end Construction
 
 end FormalDerivativeRiemann
