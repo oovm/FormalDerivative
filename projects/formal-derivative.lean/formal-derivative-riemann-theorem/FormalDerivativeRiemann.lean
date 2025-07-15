@@ -81,3 +81,4 @@ import FormalDerivativeRiemann.BombieriTower
 import FormalDerivativeRiemann.GeneralCubicRH
 import FormalDerivativeRiemann.HyperellipticDegree
 import FormalDerivativeRiemann.HyperellipticBombieri
+import FormalDerivativeRiemann.HyperellipticTower

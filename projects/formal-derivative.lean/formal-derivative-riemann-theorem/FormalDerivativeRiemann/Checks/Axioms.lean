@@ -654,3 +654,7 @@ open FormalDerivativeRiemann
 #print axioms CFunc.affCount_le_of_aux_gen
 #print axioms CFunc.affCount_le_sqrt_gen
 #print axioms CFunc.affCount_abs_le_sqrt_gen
+
+#print axioms BQ_two_mul_le_of_bombieri_gen_pow
+#print axioms BQ_two_mul_le_of_bombieri_gen
+#print axioms BQ_two_mul_le_of_bombieri_gen_eventual
