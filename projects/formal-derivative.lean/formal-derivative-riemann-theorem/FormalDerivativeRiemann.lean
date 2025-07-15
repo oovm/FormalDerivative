@@ -82,3 +82,4 @@ import FormalDerivativeRiemann.GeneralCubicRH
 import FormalDerivativeRiemann.HyperellipticDegree
 import FormalDerivativeRiemann.HyperellipticBombieri
 import FormalDerivativeRiemann.HyperellipticTower
+import FormalDerivativeRiemann.PowerSumRootBound

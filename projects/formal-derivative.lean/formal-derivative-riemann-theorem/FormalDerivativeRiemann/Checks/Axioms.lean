@@ -658,3 +658,7 @@ open FormalDerivativeRiemann
 #print axioms BQ_two_mul_le_of_bombieri_gen_pow
 #print axioms BQ_two_mul_le_of_bombieri_gen
 #print axioms BQ_two_mul_le_of_bombieri_gen_eventual
+
+#print axioms norm_sum_range_geom_le
+#print axioms norm_le_sqrt_of_powerSum_bound
+#print axioms norm_le_sqrt_of_even_powerSum_bound
