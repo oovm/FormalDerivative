@@ -313,6 +313,88 @@ theorem poleOrder_sum_eq_of_dominant_gen (hdeg : f.natDegree = d) (hodd : Odd d)
           poleOrder_add_of_gt_gen hdeg hodd hnT hdom
         rw [add_comm, hsum, hT_eq]
 
+/-! ## 范数零点计数（任意次数）
+
+`BombieriStepanov` 中的计数引理写死了 `deg f = 3`，但证明中并未用到该假设。
+这里给出不依赖次数的版本，供任意亏格使用。 -/
+
+section CountingGen
+
+variable [Fintype F]
+
+/-- **纤维零点数不超过范数根重数**（任意次数）。 -/
+theorem fiberZeros_card_le_rootMultiplicity_gen {u : CFunc f} (hu : normPoly u ≠ 0)
+    (x : F) : (fiberZeros u x).card ≤ (normPoly u).rootMultiplicity x := by
+  classical
+  by_cases hB : u.B.eval x = 0
+  · -- `B(x)=0`：任一消失点迫使 `A(x)=0`，故 `(X-x)² | N`
+    by_cases hcard : (fiberZeros u x).card = 0
+    · rw [hcard]
+      exact Nat.zero_le _
+    · have hpos : 0 < (fiberZeros u x).card := Nat.pos_of_ne_zero hcard
+      obtain ⟨y, hy⟩ := Finset.card_pos.mp hpos
+      rw [fiberZeros, Finset.mem_filter] at hy
+      have hyA : u.A.eval x = 0 := by
+        have h := hy.2.2
+        unfold eval at h
+        rw [hB, mul_zero, add_zero] at h
+        exact h
+      have hdvdA : (X - C x) ∣ u.A := by
+        rw [Polynomial.dvd_iff_isRoot]
+        exact hyA
+      have hdvdB : (X - C x) ∣ u.B := by
+        rw [Polynomial.dvd_iff_isRoot]
+        exact hB
+      obtain ⟨A', hA'⟩ := hdvdA
+      obtain ⟨B', hB'⟩ := hdvdB
+      have hdvdN : (X - C x) ^ 2 ∣ normPoly u := by
+        refine ⟨A' ^ 2 - f * B' ^ 2, ?_⟩
+        unfold normPoly
+        rw [hA', hB']
+        ring
+      have h2 : 2 ≤ (normPoly u).rootMultiplicity x :=
+        (Polynomial.le_rootMultiplicity_iff hu).mpr hdvdN
+      exact (fiberZeros_card_le_two u x).trans h2
+  · -- `B(x)≠0`：线性方程至多一个解
+    have hcard1 : (fiberZeros u x).card ≤ 1 := by
+      rw [Finset.card_le_one]
+      intro y hy z hz
+      rw [fiberZeros, Finset.mem_filter] at hy hz
+      have hy' : u.A.eval x + y * u.B.eval x = 0 := hy.2.2
+      have hz' : u.A.eval x + z * u.B.eval x = 0 := hz.2.2
+      have hdiff : (y - z) * u.B.eval x = 0 := by
+        linear_combination hy' - hz'
+      rcases mul_eq_zero.mp hdiff with h | h
+      · exact sub_eq_zero.mp h
+      · exact absurd h hB
+    rcases Nat.eq_zero_or_pos (fiberZeros u x).card with h0 | hpos
+    · rw [h0]
+      exact Nat.zero_le _
+    · have h1 : 1 ≤ (normPoly u).rootMultiplicity x := by
+        have hpos' : 0 < (normPoly u).rootMultiplicity x := by
+          rw [Polynomial.rootMultiplicity_pos hu]
+          obtain ⟨y, hy⟩ := Finset.card_pos.mp hpos
+          rw [fiberZeros, Finset.mem_filter] at hy
+          rw [Polynomial.IsRoot, eval_normPoly_eq hy.2.1]
+          rw [hy.2.2, zero_mul]
+        omega
+      exact hcard1.trans h1
+
+/-- **零点计数主引理**（任意次数）：消失点数不超过范数的次数。 -/
+theorem vanishCount_le_natDegree_gen {u : CFunc f} (hu : normPoly u ≠ 0) :
+    vanishCount u ≤ (normPoly u).natDegree := by
+  classical
+  have h1 : vanishCount u ≤ ∑ x : F, (normPoly u).rootMultiplicity x := by
+    refine Finset.sum_le_sum fun x _ => ?_
+    exact fiberZeros_card_le_rootMultiplicity_gen hu x
+  have h2 : (∑ x : F, (normPoly u).rootMultiplicity x) = (normPoly u).roots.card := by
+    rw [Finset.sum_congr rfl (fun x _ => (Polynomial.count_roots (normPoly u)).symm)]
+    exact Multiset.sum_count_eq_card (fun a _ => Finset.mem_univ a)
+  have h3 : (normPoly u).roots.card ≤ (normPoly u).natDegree := Polynomial.card_roots' _
+  omega
+
+end CountingGen
+
 end CFunc
 
 end FormalDerivativeRiemann
