@@ -662,3 +662,13 @@ open FormalDerivativeRiemann
 #print axioms norm_sum_range_geom_le
 #print axioms norm_le_sqrt_of_powerSum_bound
 #print axioms norm_le_sqrt_of_even_powerSum_bound
+
+#print axioms resultant_add_mul_of_monic
+#print axioms card_monic_natDegree
+#print axioms monic_divByMonic
+#print axioms monic_add_mul_monic
+#print axioms natDegree_add_mul_monic
+#print axioms monicParamEquiv
+#print axioms scaleEquiv
+#print axioms sum_quadChar_resultant_eq_zero
+#print axioms sum_quadChar_resultant_eq_zero_genus
