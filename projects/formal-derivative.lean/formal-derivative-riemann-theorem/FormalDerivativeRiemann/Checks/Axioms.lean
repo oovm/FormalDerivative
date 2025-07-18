@@ -672,8 +672,3 @@ open FormalDerivativeRiemann
 #print axioms scaleEquiv
 #print axioms sum_quadChar_resultant_eq_zero
 #print axioms sum_quadChar_resultant_eq_zero_genus
-
-#print axioms norm_aeval_eq_resultant_pow
-#print axioms resultant_reciprocity
-#print axioms quadraticChar_pow_apply
-#print axioms quadraticChar_aeval_eq_resultant
