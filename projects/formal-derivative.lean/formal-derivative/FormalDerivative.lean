@@ -38,6 +38,7 @@ import FormalDerivative.Algebra.FunctionFieldRatFuncInfinity
 import FormalDerivative.Algebra.FunctionFieldWronskianMultiplicity
 import FormalDerivative.Algebra.FunctionFieldWronskianDegree
 import FormalDerivative.Algebra.FunctionFieldRatFuncMason
+import FormalDerivative.Algebra.FunctionFieldRatFuncMasonInfinity
 import FormalDerivative.Algebra.PositiveCharacteristic
 import FormalDerivative.Relations.AdditiveDefect
 import FormalDerivative.Relations.AdditionCandidate
