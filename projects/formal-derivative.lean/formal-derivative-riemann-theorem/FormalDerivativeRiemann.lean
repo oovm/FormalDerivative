@@ -84,3 +84,4 @@ import FormalDerivativeRiemann.HyperellipticBombieri
 import FormalDerivativeRiemann.HyperellipticTower
 import FormalDerivativeRiemann.PowerSumRootBound
 import FormalDerivativeRiemann.PolyQuadraticCharacter
+import FormalDerivativeRiemann.LInverseRoots
