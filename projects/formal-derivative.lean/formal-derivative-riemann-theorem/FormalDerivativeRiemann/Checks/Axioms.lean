@@ -698,3 +698,11 @@ open FormalDerivativeRiemann
 #print axioms Lser_mul_Bser
 #print axioms Pser_roots_eq
 #print axioms sum_pow_roots
+
+#print axioms list_sum_get_eq_multiset_sum
+#print axioms sum_alphaFam_pow
+#print axioms norm_powerSum_alphaFam_le
+#print axioms norm_alphaFam_le_sqrt
+#print axioms LPoly_eval_eq_prod
+#print axioms LPoly_root_norm_ge
+#print axioms roots_prod_eq
