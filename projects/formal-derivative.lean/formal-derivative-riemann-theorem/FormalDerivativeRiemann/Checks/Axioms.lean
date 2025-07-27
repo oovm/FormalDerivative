@@ -706,3 +706,13 @@ open FormalDerivativeRiemann
 #print axioms LPoly_eval_eq_prod
 #print axioms LPoly_root_norm_ge
 #print axioms roots_prod_eq
+
+#print axioms norm_multiset_prod
+#print axioms prod_norm_alphaFam
+#print axioms prod_le_pow_card_real
+#print axioms eq_of_prod_eq_pow_of_le
+#print axioms norm_alphaFam_eq_sqrt_of_prod
+#print axioms norm_roots_prod_eq
+#print axioms LPoly_root_normSq_eq
+#print axioms LPoly_critical_line
+#print axioms LPoly_critical_line_of_AQ
