@@ -271,3 +271,25 @@ open FormalDerivative
 #print axioms FreeLogExample.quotientDividedDeriv_mul
 #print axioms FreeLogExample.quotientHasseSchmidt_one_apply
 #print axioms FreeLogExample.quotientDividedDeriv_genX_ne_zero
+
+/-! ## 有理函数域 `F(X)` 上的 Mason–Stothers（导子化证明） -/
+
+#print axioms ratFuncIntegers_algebraMap_surjective
+#print axioms ratFuncIntegersEquiv
+#print axioms placeOrder_finitePlaceOfIrreducible
+#print axioms isFractionRing_infinityPolynomials
+#print axioms infinityIntegersEquiv
+#print axioms infinityOrder_infinityPlace_polynomial
+#print axioms infinityDegree_infinityPlace
+#print axioms wronskian_pow_mul_pow
+#print axioms polynomial_pow_two_mul_dvd_wronskian
+#print axioms polynomial_multiplicity_wronskian_ge_two
+#print axioms polynomial_multiplicity_wronskian_ge_sub_one
+#print axioms natDegree_wronskian_add_two_le
+#print axioms masonW_ne_zero
+#print axioms finitePlace_localBound
+#print axioms infinityPlace_mem_primesOver
+#print axioms eq_infinityPlace_of_mem_primesOver
+#print axioms infinityPlace_localBound
+#print axioms exists_finitePlaceOfIrreducible
+#print axioms mason_ratFunc
