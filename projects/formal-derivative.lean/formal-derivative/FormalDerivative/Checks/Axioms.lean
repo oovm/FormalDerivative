@@ -293,3 +293,11 @@ open FormalDerivative
 #print axioms infinityPlace_localBound
 #print axioms exists_finitePlaceOfIrreducible
 #print axioms mason_ratFunc
+/-! ## 多项式 Mason–Stothers（经典形式） -/
+
+#print axioms divRadical_mul_prime_dvd
+#print axioms multiplicity_divRadical_le_multiplicity_wronskian
+#print axioms divRadical_dvd_wronskian
+#print axioms natDegree_mul_le_radical_add_wronskian
+#print axioms natDegree_wronskian_add_one_le_pair
+#print axioms polynomial_mason
