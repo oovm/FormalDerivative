@@ -301,3 +301,7 @@ open FormalDerivative
 #print axioms natDegree_mul_le_radical_add_wronskian
 #print axioms natDegree_wronskian_add_one_le_pair
 #print axioms polynomial_mason
+/-! ## 多项式 Mason–Stothers：特征零形式（无 Wronskian 假设） -/
+
+#print axioms isConstant_of_wronskian_eq_zero
+#print axioms polynomial_mason_charZero
