@@ -260,6 +260,57 @@ theorem polynomial_mason {A B C : Polynomial F}
       (UniqueFactorizationMonoid.radical (A * B * C)).natDegree := max_lt hα (max_lt hβ hγ)
   omega
 
+
+/-- 特征零下：互素且 Wronskian 消失迫使 `A`、`B` 都是常数。 -/
+theorem isConstant_of_wronskian_eq_zero [CharZero F] {A B : Polynomial F}
+    (hA : A ≠ 0) (hB : B ≠ 0) (hAB : IsCoprime A B)
+    (hW : Polynomial.derivative A * B - A * Polynomial.derivative B = 0) :
+    A.natDegree = 0 ∧ B.natDegree = 0 := by
+  have heq : Polynomial.derivative A * B = A * Polynomial.derivative B := sub_eq_zero.mp hW
+  have hBdvd : B ∣ Polynomial.derivative B := by
+    have h1 : B ∣ A * Polynomial.derivative B := by
+      rw [← heq]
+      exact dvd_mul_left B _
+    exact hAB.symm.dvd_of_dvd_mul_left h1
+  have hB' : Polynomial.derivative B = 0 := by
+    rcases eq_or_ne (Polynomial.derivative B) 0 with h0 | hne
+    · exact h0
+    · exfalso
+      have hdeg := Polynomial.degree_derivative_lt hB
+      have hle := Polynomial.degree_le_of_dvd hBdvd hne
+      exact absurd hle (not_le.mpr hdeg)
+  have hAdvd : A ∣ Polynomial.derivative A := by
+    have h1 : A ∣ B * Polynomial.derivative A := by
+      rw [mul_comm, heq]
+      exact dvd_mul_right A _
+    exact hAB.dvd_of_dvd_mul_left h1
+  have hA' : Polynomial.derivative A = 0 := by
+    rcases eq_or_ne (Polynomial.derivative A) 0 with h0 | hne
+    · exact h0
+    · exfalso
+      have hdeg := Polynomial.degree_derivative_lt hA
+      have hle := Polynomial.degree_le_of_dvd hAdvd hne
+      exact absurd hle (not_le.mpr hdeg)
+  exact ⟨Polynomial.derivative_eq_zero.mp hA', Polynomial.derivative_eq_zero.mp hB'⟩
+
+/-- **多项式 Mason–Stothers（特征零、去掉 Wronskian 假设）**：
+
+两两互素的非零 `A + B = C`，只要 `C` 不是常数，就有
+`max(deg) + 1 ≤ deg rad(A·B·C)`。 -/
+theorem polynomial_mason_charZero [CharZero F] {A B C : Polynomial F}
+    (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0) (h : A + B = C)
+    (hAB : IsCoprime A B) (hAC : IsCoprime A C) (hBC : IsCoprime B C)
+    (hCne : C.natDegree ≠ 0) :
+    max A.natDegree (max B.natDegree C.natDegree) + 1 ≤
+      (UniqueFactorizationMonoid.radical (A * B * C)).natDegree := by
+  by_cases hW : Polynomial.derivative A * B - A * Polynomial.derivative B = 0
+  · exfalso
+    obtain ⟨hA0, hB0⟩ := isConstant_of_wronskian_eq_zero hA hB hAB hW
+    have hle : C.natDegree ≤ max A.natDegree B.natDegree := by
+      rw [← h]
+      exact Polynomial.natDegree_add_le A B
+    omega
+  · exact polynomial_mason hA hB hC h hAB hAC hBC hW
 end
 
 end FormalDerivative
