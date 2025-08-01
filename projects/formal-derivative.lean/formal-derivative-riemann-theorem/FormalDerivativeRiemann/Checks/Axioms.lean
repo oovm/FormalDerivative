@@ -716,3 +716,13 @@ open FormalDerivativeRiemann
 #print axioms LPoly_root_normSq_eq
 #print axioms LPoly_critical_line
 #print axioms LPoly_critical_line_of_AQ
+
+#print axioms etaQ_mul
+#print axioms etaQ_sq
+#print axioms quadraticChar_inv
+#print axioms sum_etaQ_eq_zero
+#print axioms sum_etaQ_erase_zero
+#print axioms qGauss_zero
+#print axioms qGauss_eq_eta_mul
+#print axioms sum_psi_erase_zero
+#print axioms qGauss_sq
