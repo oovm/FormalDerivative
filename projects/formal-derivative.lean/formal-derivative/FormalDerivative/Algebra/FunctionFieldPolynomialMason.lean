@@ -293,23 +293,22 @@ theorem isConstant_of_wronskian_eq_zero [CharZero F] {A B : Polynomial F}
       exact absurd hle (not_le.mpr hdeg)
   exact ⟨Polynomial.derivative_eq_zero.mp hA', Polynomial.derivative_eq_zero.mp hB'⟩
 
-/-- **多项式 Mason–Stothers（特征零、去掉 Wronskian 假设）**：
+/-- **多项式 Mason–Stothers（特征零、经典假设）**：
 
-两两互素的非零 `A + B = C`，只要 `C` 不是常数，就有
+两两互素的非零 `A + B = C`，只要 `A, B` 不同时为常数（即三者不全为常数），就有
 `max(deg) + 1 ≤ deg rad(A·B·C)`。 -/
 theorem polynomial_mason_charZero [CharZero F] {A B C : Polynomial F}
     (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0) (h : A + B = C)
     (hAB : IsCoprime A B) (hAC : IsCoprime A C) (hBC : IsCoprime B C)
-    (hCne : C.natDegree ≠ 0) :
+    (hne : A.natDegree ≠ 0 ∨ B.natDegree ≠ 0) :
     max A.natDegree (max B.natDegree C.natDegree) + 1 ≤
       (UniqueFactorizationMonoid.radical (A * B * C)).natDegree := by
   by_cases hW : Polynomial.derivative A * B - A * Polynomial.derivative B = 0
   · exfalso
     obtain ⟨hA0, hB0⟩ := isConstant_of_wronskian_eq_zero hA hB hAB hW
-    have hle : C.natDegree ≤ max A.natDegree B.natDegree := by
-      rw [← h]
-      exact Polynomial.natDegree_add_le A B
-    omega
+    rcases hne with h' | h'
+    · exact h' hA0
+    · exact h' hB0
   · exact polynomial_mason hA hB hC h hAB hAC hBC hW
 end
 
