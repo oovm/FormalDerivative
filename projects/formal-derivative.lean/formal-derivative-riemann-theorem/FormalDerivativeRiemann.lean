@@ -88,3 +88,4 @@ import FormalDerivativeRiemann.LInverseRoots
 import FormalDerivativeRiemann.InverseRootBound
 import FormalDerivativeRiemann.CriticalLineGen
 import FormalDerivativeRiemann.QuadraticGaussSum
+import FormalDerivativeRiemann.LagrangeLead
