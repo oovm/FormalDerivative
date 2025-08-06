@@ -726,3 +726,9 @@ open FormalDerivativeRiemann
 #print axioms qGauss_eq_eta_mul
 #print axioms sum_psi_erase_zero
 #print axioms qGauss_sq
+
+#print axioms coeff_finset_sum
+#print axioms coeff_interpolate_top
+#print axioms coeff_top_eq_sum_lagWeight
+#print axioms coeff_top_eq_one_iff
+#print axioms evalEquiv
