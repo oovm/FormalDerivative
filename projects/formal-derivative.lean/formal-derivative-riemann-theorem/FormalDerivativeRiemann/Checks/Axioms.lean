@@ -732,6 +732,7 @@ open FormalDerivativeRiemann
 #print axioms coeff_top_eq_sum_lagWeight
 #print axioms coeff_top_eq_one_iff
 #print axioms evalEquiv
+#print axioms resultant_split_prod
 
 #print axioms AddChar.map_finset_sum
 #print axioms delta_sum
