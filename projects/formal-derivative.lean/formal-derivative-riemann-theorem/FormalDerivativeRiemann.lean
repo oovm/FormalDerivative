@@ -90,3 +90,4 @@ import FormalDerivativeRiemann.CriticalLineGen
 import FormalDerivativeRiemann.QuadraticGaussSum
 import FormalDerivativeRiemann.LagrangeLead
 import FormalDerivativeRiemann.SplitHyperplane
+import FormalDerivativeRiemann.SplitLead
