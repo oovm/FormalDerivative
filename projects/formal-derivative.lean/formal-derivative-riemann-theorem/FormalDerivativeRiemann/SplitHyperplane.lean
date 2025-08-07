@@ -219,4 +219,39 @@ theorem sum_psi_gauss_prod {ψ : AddChar F ℂ} (hk : ringChar F ≠ 2)
   rw [show (qGauss ψ 1) ^ (d + 1) = (qGauss ψ 1) ^ d * qGauss ψ 1 from by rw [pow_succ]]
   ring
 
+/-- **超平面和的值**：`d = 2g+1` 时 `Σ_{Σc_iy_i=1} ∏η(y_i) = η(∏c)·η(−1)^g·q^g`。 -/
+theorem sum_hyperplane_value {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) (hk : ringChar F ≠ 2)
+    {d g : ℕ} (hdg : d = 2 * g + 1) {c : Fin d → F} (hc : ∀ i, c i ≠ 0) :
+    (∑ y : Fin d → F, if ∑ i, c i * y i = 1 then ∏ i, etaQ (y i) else 0)
+      = etaQ (F := F) (∏ i, c i) * (etaQ (F := F) (-1)) ^ g * (Fintype.card F : ℂ) ^ g := by
+  have hd : Odd d := ⟨g, by omega⟩
+  rw [sum_hyperplane_prod_eta ψ hψ, sum_psi_gauss_prod hk hd hc]
+  set A := etaQ (F := F) (∏ i, c i) with hA
+  set B := etaQ (F := F) (-1) with hBdef
+  set Q := (Fintype.card F : ℂ) with hQdef
+  have hsq : qGauss ψ 1 * qGauss ψ 1 = B * Q := by
+    rw [show qGauss ψ 1 * qGauss ψ 1 = qGauss ψ 1 ^ 2 from (sq _).symm, qGauss_sq ψ hψ hk]
+  have hB2 : B * B = 1 := etaQ_sq (neg_ne_zero.mpr one_ne_zero)
+  have hQpos : Q ≠ 0 := by
+    have hpos : 0 < Fintype.card F := Fintype.card_pos
+    simp only [hQdef]
+    exact_mod_cast hpos.ne'
+  have hBpow : B ^ (g + 2) = B ^ g := by
+    have : g + 2 = g + 2 := rfl
+    rw [show B ^ (g + 2) = B ^ g * B ^ 2 from by rw [pow_add]]
+    rw [show B ^ 2 = 1 from by rw [sq]; exact hB2, mul_one]
+  have hG : (qGauss ψ 1) ^ (d + 1) = B ^ (g + 1) * Q ^ (g + 1) := by
+    rw [show d + 1 = 2 * (g + 1) from by omega, pow_mul, show (2 : ℕ) = 2 from rfl,
+      pow_two, hsq, mul_pow]
+  rw [hG]
+  have hBmul : B * B ^ (g + 1) = B ^ g := by
+    rw [pow_succ' B g, ← mul_assoc, hB2, one_mul]
+  rw [show A * B * (B ^ (g + 1) * Q ^ (g + 1))
+      = Q * (A * B ^ g * Q ^ g) from by
+    rw [show A * B * (B ^ (g + 1) * Q ^ (g + 1))
+        = A * (B * B ^ (g + 1)) * Q ^ (g + 1) from by ring]
+    rw [hBmul, pow_succ' Q g]
+    ring]
+  field_simp
+
 end FormalDerivativeRiemann

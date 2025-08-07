@@ -743,3 +743,4 @@ open FormalDerivativeRiemann
 #print axioms qGauss_one_eq_sum_erase
 #print axioms sum_psi_neg_mul_eta
 #print axioms sum_psi_gauss_prod
+#print axioms sum_hyperplane_value
