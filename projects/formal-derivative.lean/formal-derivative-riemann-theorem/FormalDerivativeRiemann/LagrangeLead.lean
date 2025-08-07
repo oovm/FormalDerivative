@@ -120,4 +120,39 @@ noncomputable def evalEquiv {d : ℕ} (a : Fin d → F) (ha : Function.Injective
     exact Lagrange.eval_interpolate_at_node (s := (Finset.univ : Finset (Fin d))) (v := a)
       (r := y) hvs (Finset.mem_univ i)
 
+/-! ## 分裂模的结式 -/
+
+/-- **分裂模的结式**：`res(f, ∏_i (X − a_i)) = ∏_i f(a_i)`（`deg f = d−1`，`d ≥ 1`）。 -/
+theorem resultant_split_prod {d : ℕ} (hd1 : 1 ≤ d) {a : Fin d → F} {f : F[X]}
+    (hf : f.natDegree = d - 1) :
+    Polynomial.resultant f (∏ i, (Polynomial.X - Polynomial.C (a i)))
+      = ∏ i, f.eval (a i) := by
+  classical
+  have hne : ∀ i, (Polynomial.X - Polynomial.C (a i)) ≠ 0 := fun i =>
+    Polynomial.X_sub_C_ne_zero (a i)
+  have hDdeg : (∏ i, (Polynomial.X - Polynomial.C (a i))).natDegree = d := by
+    rw [Polynomial.natDegree_prod _ _ (fun i _ => hne i)]
+    rw [Finset.sum_congr rfl (fun i _ => Polynomial.natDegree_X_sub_C (a i)), Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
+  have hcomm : Polynomial.resultant f (∏ i, (Polynomial.X - Polynomial.C (a i)))
+      = (-1 : F) ^ (f.natDegree * (∏ i, (Polynomial.X - Polynomial.C (a i))).natDegree) *
+        (∏ i, (Polynomial.X - Polynomial.C (a i))).resultant f
+          (∏ i, (Polynomial.X - Polynomial.C (a i))).natDegree f.natDegree :=
+    Polynomial.resultant_comm f (∏ i, (Polynomial.X - Polynomial.C (a i))) f.natDegree
+      (∏ i, (Polynomial.X - Polynomial.C (a i))).natDegree
+  have hsign : ((-1 : F) ^ (f.natDegree * (∏ i, (Polynomial.X - Polynomial.C (a i))).natDegree))
+      = 1 := by
+    rw [hDdeg, hf, show (d - 1) * d = (d - 1) * ((d - 1) + 1) from by rw [Nat.sub_add_cancel hd1]]
+    exact Even.neg_one_pow (Nat.even_mul_succ_self (d - 1))
+  have hprod := Polynomial.resultant_prod_left (R := F) Finset.univ
+    (fun i => Polynomial.X - Polynomial.C (a i)) f f.natDegree
+    (by
+      rw [Finset.prod_congr rfl (fun i _ => (Polynomial.monic_X_sub_C (a i)).leadingCoeff)]
+      simp)
+    (le_refl f.natDegree)
+  rw [hcomm, hsign, one_mul, hprod]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [Polynomial.natDegree_X_sub_C]
+  exact Polynomial.resultant_X_sub_C_left (g := f) (n := f.natDegree) (a i) le_rfl
+
 end FormalDerivativeRiemann
