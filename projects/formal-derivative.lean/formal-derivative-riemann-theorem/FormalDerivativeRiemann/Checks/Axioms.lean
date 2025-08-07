@@ -745,3 +745,8 @@ open FormalDerivativeRiemann
 #print axioms sum_psi_neg_mul_eta
 #print axioms sum_psi_gauss_prod
 #print axioms sum_hyperplane_value
+
+#print axioms monicEquivHyperplane
+#print axioms AQ_split_eq
+#print axioms norm_etaQ_of_ne_zero
+#print axioms AQ_split_abs
