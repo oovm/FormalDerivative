@@ -92,3 +92,4 @@ import FormalDerivativeRiemann.LagrangeLead
 import FormalDerivativeRiemann.SplitHyperplane
 import FormalDerivativeRiemann.SplitLead
 import FormalDerivativeRiemann.TowerGen
+import FormalDerivativeRiemann.PowerSumDet
