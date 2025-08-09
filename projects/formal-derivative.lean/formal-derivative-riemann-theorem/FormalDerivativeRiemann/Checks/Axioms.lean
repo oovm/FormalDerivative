@@ -750,3 +750,6 @@ open FormalDerivativeRiemann
 #print axioms AQ_split_eq
 #print axioms norm_etaQ_of_ne_zero
 #print axioms AQ_split_abs
+
+#print axioms card_pts_tower_eq_gen
+#print axioms BQ_tower_eq_gen
