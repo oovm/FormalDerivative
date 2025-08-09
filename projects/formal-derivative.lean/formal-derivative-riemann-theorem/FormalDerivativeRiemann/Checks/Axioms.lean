@@ -753,3 +753,9 @@ open FormalDerivativeRiemann
 
 #print axioms card_pts_tower_eq_gen
 #print axioms BQ_tower_eq_gen
+
+#print axioms coeff_mul_P_eq
+#print axioms eq_of_mul_P_eq
+#print axioms coeff_zero_Lprod
+#print axioms coeff_top_Lprod
+#print axioms coeff_Pser_map_pow
