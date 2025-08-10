@@ -93,3 +93,4 @@ import FormalDerivativeRiemann.SplitHyperplane
 import FormalDerivativeRiemann.SplitLead
 import FormalDerivativeRiemann.TowerGen
 import FormalDerivativeRiemann.PowerSumDet
+import FormalDerivativeRiemann.LeadingGeneral

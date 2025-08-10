@@ -759,3 +759,8 @@ open FormalDerivativeRiemann
 #print axioms coeff_zero_Lprod
 #print axioms coeff_top_Lprod
 #print axioms coeff_Pser_map_pow
+
+#print axioms exists_addChar_ne_one
+#print axioms coeff_top_Lprod_gen
+#print axioms Pser_map_pow_eq_Pser_roots
+#print axioms AQ_abs_of_split_extension
