@@ -764,3 +764,8 @@ open FormalDerivativeRiemann
 #print axioms coeff_top_Lprod_gen
 #print axioms Pser_map_pow_eq_Pser_roots
 #print axioms AQ_abs_of_split_extension
+
+#print axioms norm_AQ_leading_of_squarefree
+#print axioms exists_card_eq_prime_pow
+#print axioms normSq_LPoly_root_general
+#print axioms LPoly_critical_line_general
