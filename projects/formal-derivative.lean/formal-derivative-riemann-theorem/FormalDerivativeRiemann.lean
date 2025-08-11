@@ -94,3 +94,5 @@ import FormalDerivativeRiemann.SplitLead
 import FormalDerivativeRiemann.TowerGen
 import FormalDerivativeRiemann.PowerSumDet
 import FormalDerivativeRiemann.LeadingGeneral
+import FormalDerivativeRiemann.SplitExist
+import FormalDerivativeRiemann.FunctionFieldRHGen
