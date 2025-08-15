@@ -769,3 +769,8 @@ open FormalDerivativeRiemann
 #print axioms exists_card_eq_prime_pow
 #print axioms normSq_LPoly_root_general
 #print axioms LPoly_critical_line_general
+
+#print axioms norm_le_sqrt_of_eventual_powerSum_bound
+#print axioms norm_le_sqrt_of_eventual_even_powerSum_bound
+#print axioms norm_powerSum_alphaFam_le_eventual
+#print axioms norm_alphaFam_le_sqrt_uncond

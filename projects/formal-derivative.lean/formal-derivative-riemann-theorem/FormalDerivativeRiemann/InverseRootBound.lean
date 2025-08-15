@@ -93,6 +93,58 @@ theorem norm_alphaFam_le_sqrt {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Mon
   intro s hs
   exact norm_powerSum_alphaFam_le hp2 hD hfdeg hdg hcardF hq s hs
 
+/-! ## 阈值形式：去掉 `2g+2 ≤ #F` -/
+
+/-- 偶数幂和界（阈值 `S` 版本）：`s ≥ S` 且 `2g+2 ≤ p^(m*S)` 时
+`‖Σ_i (α_i²)^s‖ ≤ (3g+2) q^s`。 -/
+theorem norm_powerSum_alphaFam_le_eventual {f : F[X]} {d g S : ℕ} (hp2 : p ≠ 2)
+    (hD : f.Monic) (hfdeg : f.natDegree = d) (hdg : d = 2 * g + 1)
+    (hcardF : Fintype.card F = p ^ m) (hT : 2 * g + 2 ≤ p ^ (m * S))
+    (s : ℕ) (hs : S ≤ s) (hs1 : 1 ≤ s) :
+    ‖∑ i : Fin (RPoly f d).roots.toList.length, (alphaFam f d i ^ 2) ^ s‖
+      ≤ (3 * g + 2 : ℝ) * (Fintype.card F : ℝ) ^ s := by
+  have hd1 : 1 ≤ d := by omega
+  have hod : Odd d := ⟨g, by omega⟩
+  have h1 : (∑ i : Fin (RPoly f d).roots.toList.length, (alphaFam f d i ^ 2) ^ s)
+      = ((RPoly f d).roots.map fun a => a ^ (2 * s)).sum := by
+    rw [show (∑ i : Fin (RPoly f d).roots.toList.length, (alphaFam f d i ^ 2) ^ s)
+        = ∑ i : Fin (RPoly f d).roots.toList.length, alphaFam f d i ^ (2 * s) from
+      Finset.sum_congr rfl fun i _ => by rw [pow_mul]]
+    exact sum_alphaFam_pow f d (2 * s)
+  rw [h1]
+  have h2 := sum_pow_roots hp2 hD hfdeg hod hd1 (2 * s - 1)
+  rw [Nat.sub_add_cancel (by omega)] at h2
+  rw [h2, norm_neg]
+  exact BQ_two_mul_le_of_bombieri_gen_eventual hp2 hcardF hfdeg hdg hT hs hs1
+
+/-- **逆根模长上界（无域大小限制）**：`‖α‖ ≤ √q`（`g ≥ 1`）。
+
+阈值取 `S = 2g+2`：`p^(m·S) = (#F)^S ≥ 2^S ≥ S`，故 Bombieri 界总可用。 -/
+theorem norm_alphaFam_le_sqrt_uncond {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Monic)
+    (hfdeg : f.natDegree = d) (hdg : d = 2 * g + 1) (hg : 1 ≤ g)
+    (hcardF : Fintype.card F = p ^ m) :
+    ∀ i : Fin (RPoly f d).roots.toList.length,
+      ‖alphaFam f d i‖ ≤ Real.sqrt (Fintype.card F) := by
+  have hcardPos : 0 < (RPoly f d).roots.toList.length := by
+    have hd1 : 1 ≤ d := by omega
+    rw [Multiset.length_toList, card_roots_RPoly hd1, hdg]
+    omega
+  haveI : Nonempty (Fin (RPoly f d).roots.toList.length) := ⟨⟨0, hcardPos⟩⟩
+  have hT : 2 * g + 2 ≤ p ^ (m * (2 * g + 2)) := by
+    have hq2 : 2 ≤ Fintype.card F := Fintype.one_lt_card
+    have h1 : p ^ (m * (2 * g + 2)) = Fintype.card F ^ (2 * g + 2) := by
+      rw [hcardF, pow_mul]
+    rw [h1]
+    calc 2 * g + 2 ≤ 2 ^ (2 * g + 2) := (Nat.lt_two_pow_self (n := 2 * g + 2)).le
+      _ ≤ Fintype.card F ^ (2 * g + 2) := Nat.pow_le_pow_left hq2 _
+  refine norm_le_sqrt_of_eventual_even_powerSum_bound (α := alphaFam f d)
+    (C := (3 * g + 2 : ℝ)) (Q := (Fintype.card F : ℝ)) (S := 2 * g + 2)
+    (by omega) ?_ ?_ ?_
+  · positivity
+  · positivity
+  · intro s hs
+    exact norm_powerSum_alphaFam_le_eventual hp2 hD hfdeg hdg hcardF hT s hs (by omega)
+
 /-! ## L 多项式的零点：`‖u‖ ≥ q^{-1/2}` -/
 
 /-- `L_D(u)` 在 `u` 处的值等于 `∏_α (1 − α u)`。 -/
@@ -107,11 +159,11 @@ theorem LPoly_eval_eq_prod {f : F[X]} {d : ℕ} (hd1 : 1 ≤ d) (u : ℂ) :
 /-- **零点模长下界**：`L_D` 的每个复零点满足 `‖u‖ ≥ q^{-1/2}`。 -/
 theorem LPoly_root_norm_ge {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Monic)
     (hfdeg : f.natDegree = d) (hdg : d = 2 * g + 1) (hg : 1 ≤ g)
-    (hcardF : Fintype.card F = p ^ m) (hq : 2 * g + 2 ≤ Fintype.card F)
+    (hcardF : Fintype.card F = p ^ m)
     {u : ℂ} (hu : (LPoly f d).eval u = 0) :
     (Real.sqrt (Fintype.card F))⁻¹ ≤ ‖u‖ := by
   have hd1 : 1 ≤ d := by omega
-  have hb := norm_alphaFam_le_sqrt hp2 hD hfdeg hdg hg hcardF hq
+  have hb := norm_alphaFam_le_sqrt_uncond hp2 hD hfdeg hdg hg hcardF
   rw [LPoly_eval_eq_prod hd1] at hu
   obtain ⟨a, ha, hx0⟩ := Multiset.mem_map.mp (Multiset.prod_eq_zero_iff.mp hu)
   -- `a` 是某个逆根：把它认成 `alphaFam f d i`

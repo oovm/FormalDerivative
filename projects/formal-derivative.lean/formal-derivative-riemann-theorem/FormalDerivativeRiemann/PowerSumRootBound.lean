@@ -284,4 +284,52 @@ theorem norm_le_sqrt_of_even_powerSum_bound {ι : Type*} [Fintype ι] [Nonempty 
   calc ‖α i‖ = Real.sqrt (‖α i‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
     _ ≤ Real.sqrt Q := Real.sqrt_le_sqrt h
 
+/-! ## 阈值形式：幂和界只需从某一层起成立 -/
+
+/-- `√(x^n) = (√x)^n`（`x ≥ 0`）。 -/
+theorem sqrt_pow_nat {x : ℝ} (hx : 0 ≤ x) (n : ℕ) : Real.sqrt (x ^ n) = Real.sqrt x ^ n := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, Real.sqrt_mul (pow_nonneg hx k) x, ih, pow_succ]
+
+/-- **最终一致的幂和增长 ⇒ 根模长上界**：只需对 `n ≥ N₀`（`N₀ ≥ 1`）有界。
+证明把 `α^N₀` 当作新的根族，把阈值挪回原生定理。 -/
+theorem norm_le_sqrt_of_eventual_powerSum_bound {ι : Type*} [Fintype ι] [Nonempty ι]
+    {α : ι → ℂ} {C Q : ℝ} {N₀ : ℕ} (hN₀ : 1 ≤ N₀) (hC : 0 ≤ C) (hQ : 0 ≤ Q)
+    (hS : ∀ n : ℕ, N₀ ≤ n → ‖∑ i, α i ^ n‖ ≤ C * Real.sqrt Q ^ n) :
+    ∀ i, ‖α i‖ ≤ Real.sqrt Q := by
+  have hQN : (0 : ℝ) ≤ Q ^ N₀ := by positivity
+  have hsqrtN : Real.sqrt (Q ^ N₀) = Real.sqrt Q ^ N₀ := sqrt_pow_nat hQ N₀
+  have hmain := norm_le_sqrt_of_powerSum_bound (α := fun i => α i ^ N₀) (C := C)
+    (Q := Q ^ N₀) hC hQN (fun n hn => by
+      have hle : N₀ ≤ N₀ * n := by
+        calc N₀ = N₀ * 1 := (Nat.mul_one N₀).symm
+          _ ≤ N₀ * n := Nat.mul_le_mul_left N₀ hn
+      have hb := hS (N₀ * n) hle
+      calc ‖∑ i, (α i ^ N₀) ^ n‖ = ‖∑ i, α i ^ (N₀ * n)‖ := by
+            congr 1
+            exact Finset.sum_congr rfl fun i _ => (pow_mul _ _ _).symm
+        _ ≤ C * Real.sqrt Q ^ (N₀ * n) := hb
+        _ = C * Real.sqrt (Q ^ N₀) ^ n := by rw [hsqrtN, pow_mul])
+  intro i
+  have h := hmain i
+  rw [hsqrtN, norm_pow] at h
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (Real.sqrt_nonneg Q) (by omega)).mp h
+
+/-- **最终一致的偶数层幂和增长 ⇒ 根模长上界**：只需 `s ≥ S`（`S ≥ 1`）。 -/
+theorem norm_le_sqrt_of_eventual_even_powerSum_bound {ι : Type*} [Fintype ι] [Nonempty ι]
+    {α : ι → ℂ} {C Q : ℝ} {S : ℕ} (hS1 : 1 ≤ S) (hC : 0 ≤ C) (hQ : 0 ≤ Q)
+    (hS : ∀ s : ℕ, S ≤ s → ‖∑ i, (α i ^ 2) ^ s‖ ≤ C * Q ^ s) :
+    ∀ i, ‖α i‖ ≤ Real.sqrt Q := by
+  have hQ2 : 0 ≤ Q ^ 2 := by positivity
+  have hsqrt : Real.sqrt (Q ^ 2) = Q := Real.sqrt_sq hQ
+  have hmain := norm_le_sqrt_of_eventual_powerSum_bound (α := fun i => α i ^ 2)
+    (Q := Q ^ 2) (N₀ := S) hS1 hC hQ2 (fun n hn => by rw [hsqrt]; exact hS n hn)
+  intro i
+  have h := hmain i
+  rw [hsqrt, norm_pow] at h
+  calc ‖α i‖ = Real.sqrt (‖α i‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
+    _ ≤ Real.sqrt Q := Real.sqrt_le_sqrt h
+
 end FormalDerivativeRiemann
