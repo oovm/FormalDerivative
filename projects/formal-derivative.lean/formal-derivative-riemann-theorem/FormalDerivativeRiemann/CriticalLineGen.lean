@@ -97,11 +97,11 @@ theorem eq_of_prod_eq_pow_of_le {ι : Type*} [Fintype ι] [Nonempty ι]
 
 theorem norm_alphaFam_eq_sqrt_of_prod {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Monic)
     (hfdeg : f.natDegree = d) (hdg : d = 2 * g + 1) (hg : 1 ≤ g)
-    (hcardF : Fintype.card F = p ^ m) (hq : 2 * g + 2 ≤ Fintype.card F)
+    (hcardF : Fintype.card F = p ^ m)
     (hprod : (Real.sqrt (Fintype.card F)) ^ (2 * g) ≤ ‖(RPoly f d).roots.prod‖) :
     ∀ i, ‖alphaFam f d i‖ = Real.sqrt (Fintype.card F) := by
   have hd1 : 1 ≤ d := by omega
-  have hb := norm_alphaFam_le_sqrt hp2 hD hfdeg hdg hg hcardF hq
+  have hb := norm_alphaFam_le_sqrt_uncond hp2 hD hfdeg hdg hg hcardF
   have hcardPos : 0 < (RPoly f d).roots.toList.length := by
     rw [Multiset.length_toList, card_roots_RPoly hd1, hdg]
     omega
@@ -125,12 +125,12 @@ theorem norm_roots_prod_eq {f : F[X]} {d : ℕ} (hd1 : 1 ≤ d) :
 
 theorem LPoly_root_normSq_eq {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Monic)
     (hfdeg : f.natDegree = d) (hdg : d = 2 * g + 1) (hg : 1 ≤ g)
-    (hcardF : Fintype.card F = p ^ m) (hq : 2 * g + 2 ≤ Fintype.card F)
+    (hcardF : Fintype.card F = p ^ m)
     (hprod : (Real.sqrt (Fintype.card F)) ^ (2 * g) ≤ ‖(RPoly f d).roots.prod‖)
     {u : ℂ} (hu : (LPoly f d).eval u = 0) :
     ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
   have hd1 : 1 ≤ d := by omega
-  have hb := norm_alphaFam_eq_sqrt_of_prod hp2 hD hfdeg hdg hg hcardF hq hprod
+  have hb := norm_alphaFam_eq_sqrt_of_prod hp2 hD hfdeg hdg hg hcardF hprod
   rw [LPoly_eval_eq_prod hd1] at hu
   obtain ⟨a, ha, hx0⟩ := Multiset.mem_map.mp (Multiset.prod_eq_zero_iff.mp hu)
   obtain ⟨i, hi⟩ := List.get_of_mem (Multiset.mem_toList.mpr ha)
@@ -150,24 +150,25 @@ theorem LPoly_root_normSq_eq {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Moni
 则 `Re s = 1/2`。 -/
 theorem LPoly_critical_line {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Monic)
     (hfdeg : f.natDegree = d) (hdg : d = 2 * g + 1) (hg : 1 ≤ g)
-    (hcardF : Fintype.card F = p ^ m) (hq : 2 * g + 2 ≤ Fintype.card F)
+    (hcardF : Fintype.card F = p ^ m)
     (hprod : (Real.sqrt (Fintype.card F)) ^ (2 * g) ≤ ‖(RPoly f d).roots.prod‖)
     {u s : ℂ} (hu : (LPoly f d).eval u = 0)
     (hs : u = (Fintype.card F : ℂ) ^ (-s)) : s.re = 1 / 2 := by
   have hq1 : (1 : ℝ) < (Fintype.card F : ℝ) := by exact_mod_cast Fintype.one_lt_card
   exact critical_line_of_root_normSq hq1
-    (LPoly_root_normSq_eq hp2 hD hfdeg hdg hg hcardF hq hprod hu) hs
+    (LPoly_root_normSq_eq hp2 hD hfdeg hdg hg hcardF hprod hu) hs
 
 /-- **临界线（一般亏格，条件形式，以首项系数表述）**：若 `|A_{2g}| ≥ q^g`，
 则 `L_D` 的每个零点写作 `u = q^{-s}` 时 `Re s = 1/2`。 -/
 theorem LPoly_critical_line_of_AQ {f : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : f.Monic)
     (hfdeg : f.natDegree = d) (hdg : d = 2 * g + 1) (hg : 1 ≤ g)
-    (hcardF : Fintype.card F = p ^ m) (hq : 2 * g + 2 ≤ Fintype.card F)
+    (hcardF : Fintype.card F = p ^ m)
     (hA : (Real.sqrt (Fintype.card F)) ^ (2 * g) ≤ ‖AQ (chiResC f) (d - 1)‖)
     {u s : ℂ} (hu : (LPoly f d).eval u = 0)
     (hs : u = (Fintype.card F : ℂ) ^ (-s)) : s.re = 1 / 2 := by
   have hd1 : 1 ≤ d := by omega
-  refine LPoly_critical_line hp2 hD hfdeg hdg hg hcardF hq ?_ hu hs
+  refine LPoly_critical_line hp2 hD hfdeg hdg hg hcardF ?_ hu hs
   rwa [norm_roots_prod_eq hd1]
 
 end FormalDerivativeRiemann
+
