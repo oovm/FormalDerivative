@@ -774,3 +774,9 @@ open FormalDerivativeRiemann
 #print axioms norm_le_sqrt_of_eventual_even_powerSum_bound
 #print axioms norm_powerSum_alphaFam_le_eventual
 #print axioms norm_alphaFam_le_sqrt_uncond
+
+#print axioms norm_BQ_le_gen
+#print axioms hasseWeil_affine_gen
+#print axioms hasseWeil_projective_gen
+#print axioms hasseWeil_affine_base
+#print axioms hasseWeil_projective_base
