@@ -91,6 +91,8 @@ import FormalDerivativeRiemann.QuadraticGaussSum
 import FormalDerivativeRiemann.LagrangeLead
 import FormalDerivativeRiemann.SplitHyperplane
 import FormalDerivativeRiemann.SplitLead
+import FormalDerivativeRiemann.SplitHyperplaneEven
+import FormalDerivativeRiemann.SplitLeadEven
 import FormalDerivativeRiemann.TowerGen
 import FormalDerivativeRiemann.PowerSumDet
 import FormalDerivativeRiemann.LeadingGeneral
