@@ -780,3 +780,9 @@ open FormalDerivativeRiemann
 #print axioms hasseWeil_projective_gen
 #print axioms hasseWeil_affine_base
 #print axioms hasseWeil_projective_base
+
+#print axioms geomOne_eq_inv
+#print axioms geomGeom_eq_inv
+#print axioms zeta_deriv_pointCount
+#print axioms zeta_zero_RH
+#print axioms zeta_critical_line
