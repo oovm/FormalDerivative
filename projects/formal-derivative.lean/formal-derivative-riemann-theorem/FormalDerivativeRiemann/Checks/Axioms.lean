@@ -752,6 +752,7 @@ open FormalDerivativeRiemann
 #print axioms AQ_split_abs
 
 #print axioms etaQ_pow_of_even
+#print axioms sum_etaQ_pow
 #print axioms sum_psi_gauss_prod_even
 #print axioms sum_hyperplane_value_even
 
