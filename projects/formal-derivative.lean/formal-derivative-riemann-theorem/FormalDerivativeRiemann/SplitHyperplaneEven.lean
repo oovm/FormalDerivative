@@ -36,6 +36,29 @@ theorem etaQ_pow_of_even {d : ℕ} (hd : Even d) {x : F} (hx : x ≠ 0) :
     exact etaQ_sq hx
   rw [hk, ← two_mul, pow_mul, h2, one_pow]
 
+/-- **`F^×` 上的 `η` 幂和**：`Σ_{c≠0} η(c)^d =`（`d` 偶）`q − 1`，否则 `0`。
+
+这是偶数次/奇数次消失性差异的唯一来源：`res(D, c·r̃) = c^d·res(D, r̃)` 中的
+`η(c)^d` 在 `d` 偶时恒为 `1`，在 `d` 奇时求和抵消。 -/
+theorem sum_etaQ_pow (d : ℕ) (hd : 0 < d) (hk : ringChar F ≠ 2) :
+    (∑ c ∈ (Finset.univ : Finset F).erase 0, etaQ (F := F) c ^ d)
+      = if Even d then ((Fintype.card F : ℂ) - 1) else 0 := by
+  classical
+  by_cases hpar : Even d
+  · rw [if_pos hpar]
+    have h1 : ∀ c ∈ (Finset.univ : Finset F).erase 0, etaQ (F := F) c ^ d = 1 := by
+      intro c hc
+      exact etaQ_pow_of_even hpar (Finset.mem_erase.mp hc).1
+    rw [Finset.sum_congr rfl h1, Finset.sum_const, Finset.card_erase_of_mem
+      (Finset.mem_univ 0), Finset.card_univ, nsmul_eq_mul,
+      Nat.cast_sub (Nat.one_le_iff_ne_zero.mpr (Fintype.card_ne_zero))]
+    ring
+  · rw [if_neg hpar]
+    have hodd : Odd d := Nat.not_even_iff_odd.mp hpar
+    have h1 : ∀ c ∈ (Finset.univ : Finset F).erase 0, etaQ (F := F) c ^ d = etaQ c :=
+      fun c _ => etaQ_pow_of_odd hodd c
+    rw [Finset.sum_congr rfl h1, sum_etaQ_erase_zero hk]
+
 /-- **偶数次的 Gauss 和乘积求和**：`Σ_s ψ(−s)∏_i G(s c_i) = −η(∏c)·G(1)^d`。 -/
 theorem sum_psi_gauss_prod_even {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) (hk : ringChar F ≠ 2)
     {d : ℕ} (hd : Even d) (hd0 : 0 < d) {c : Fin d → F} (hc : ∀ i, c i ≠ 0) :
