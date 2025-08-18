@@ -759,6 +759,13 @@ open FormalDerivativeRiemann
 #print axioms AQ_split_eq_gen
 #print axioms AQ_split_abs_even
 
+#print axioms monicScaleEquiv
+#print axioms resultant_C_mul_eq_pow
+#print axioms sum_monic_etaQ_resultant
+#print axioms sum_degreeLT_resultant_eq
+#print axioms sum_degreeLT_resultant_eq'
+#print axioms sum_degreeLT_resultant_eq_even
+
 #print axioms card_pts_tower_eq_gen
 #print axioms BQ_tower_eq_gen
 
