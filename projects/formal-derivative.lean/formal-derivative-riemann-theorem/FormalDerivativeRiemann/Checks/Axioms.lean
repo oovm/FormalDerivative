@@ -775,6 +775,8 @@ open FormalDerivativeRiemann
 #print axioms AQ_chiResC_eq_zero_of_witness
 #print axioms sum_AQ_eq_zero_of_witness
 
+#print axioms exists_monic_irreducible_dvd
+
 #print axioms card_pts_tower_eq_gen
 #print axioms BQ_tower_eq_gen
 
