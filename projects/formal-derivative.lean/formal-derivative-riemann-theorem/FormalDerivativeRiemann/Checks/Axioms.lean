@@ -766,6 +766,10 @@ open FormalDerivativeRiemann
 #print axioms sum_degreeLT_resultant_eq'
 #print axioms sum_degreeLT_resultant_eq_even
 
+#print axioms resultant_add_mul_of_monic_even
+#print axioms AQ_chiResC_eq_zero_of_even
+#print axioms sum_AQ_eq_zero_of_even
+
 #print axioms card_pts_tower_eq_gen
 #print axioms BQ_tower_eq_gen
 
