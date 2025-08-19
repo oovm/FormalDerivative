@@ -770,6 +770,11 @@ open FormalDerivativeRiemann
 #print axioms AQ_chiResC_eq_zero_of_even
 #print axioms sum_AQ_eq_zero_of_even
 
+#print axioms natDegree_lt_of_mem_degreeLT
+#print axioms sum_degreeLT_eq_zero_of_witness
+#print axioms AQ_chiResC_eq_zero_of_witness
+#print axioms sum_AQ_eq_zero_of_witness
+
 #print axioms card_pts_tower_eq_gen
 #print axioms BQ_tower_eq_gen
 
