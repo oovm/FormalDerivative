@@ -94,6 +94,7 @@ import FormalDerivativeRiemann.SplitLead
 import FormalDerivativeRiemann.SplitHyperplaneEven
 import FormalDerivativeRiemann.SplitLeadEven
 import FormalDerivativeRiemann.DegreeLTSum
+import FormalDerivativeRiemann.EvenReduction
 import FormalDerivativeRiemann.TowerGen
 import FormalDerivativeRiemann.PowerSumDet
 import FormalDerivativeRiemann.LeadingGeneral
