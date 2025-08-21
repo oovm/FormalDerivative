@@ -72,4 +72,46 @@ theorem quadraticChar_aeval_gen_eq_chiRes {k K : Type*} [Field k] [Fintype k] [D
   rw [IntermediateField.minpoly_gen] at h
   rwa [Nat.div_self (by omega), pow_one] at h
 
+/-! ## `res` 特征取 −1 的多项式 -/
+
+/-- **存在 `f` 使 `η_F(res(P, f)) = −1`**（`P` 首一不可约、正次数）。
+
+用 `K = AdjoinRoot P`：`quadraticChar_exists_neg_one` 给出 `y ∈ K`，
+`AdjoinRoot.mk_surjective` 把 `y` 写成 `mk P f = aeval (root P) f`，
+再用指数为 `1` 的范数—结式恒等式（`quadraticChar_aeval_eq_chiResGen`）。 -/
+theorem exists_chiRes_eq_neg_one {p : ℕ} [Fact p.Prime] [CharP F p] {P : F[X]}
+    (hP : P.Monic) (hirr : Irreducible P) (hdeg : 0 < P.natDegree) (hk : ringChar F ≠ 2) :
+    ∃ f : F[X], chiRes f P = -1 := by
+  classical
+  haveI : Fact (Irreducible P) := ⟨hirr⟩
+  haveI : Fintype (AdjoinRoot P) :=
+    Fintype.ofEquiv _ (AdjoinRoot.powerBasis' hP).basis.equivFun.symm.toEquiv
+  haveI : DecidableEq (AdjoinRoot P) := Classical.decEq _
+  have hk' : ringChar (AdjoinRoot P) ≠ 2 := by
+    rw [← Algebra.ringChar_eq F (AdjoinRoot P)]
+    exact hk
+  obtain ⟨y, hy⟩ := quadraticChar_exists_neg_one (F := AdjoinRoot P) hk'
+  obtain ⟨f, hf⟩ := AdjoinRoot.mk_surjective y
+  refine ⟨f, ?_⟩
+  -- 极小多项式是 `P`
+  have hmin : minpoly F (AdjoinRoot.root P) = P := by
+    have h := AdjoinRoot.minpoly_root (f := P) hP.ne_zero
+    rwa [hP.leadingCoeff, inv_one, Polynomial.C_1, mul_one] at h
+  -- 次数与基数
+  have hcard2 : Fintype.card (AdjoinRoot P) = Fintype.card F ^ P.natDegree := by
+    rw [Fintype.card_congr (AdjoinRoot.powerBasis' hP).basis.equivFun.toEquiv]
+    simp
+  have hfin : Module.finrank F (AdjoinRoot P) = P.natDegree := by
+    have h1 : Fintype.card (AdjoinRoot P) = Fintype.card F ^ Module.finrank F (AdjoinRoot P) :=
+      Module.card_eq_pow_finrank (K := F) (V := AdjoinRoot P)
+    exact Nat.pow_right_injective (by have := Fintype.one_lt_card (α := F); omega)
+      (h1.symm.trans hcard2)
+  have hcard : Fintype.card (AdjoinRoot P) = Fintype.card F ^ P.natDegree := hcard2
+  have hn : 1 ≤ P.natDegree := hdeg
+  have hkey := quadraticChar_aeval_eq_chiResGen (k := F) (K := AdjoinRoot P) f hk
+    P.natDegree hn hcard hfin (AdjoinRoot.root P)
+  rw [AdjoinRoot.aeval_eq, hf, hmin, Nat.div_self (by omega), pow_one] at hkey
+  rw [← hkey]
+  exact hy
+
 end FormalDerivativeRiemann
