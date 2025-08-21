@@ -777,6 +777,7 @@ open FormalDerivativeRiemann
 
 #print axioms exists_monic_irreducible_dvd
 #print axioms quadraticChar_aeval_gen_eq_chiRes
+#print axioms exists_chiRes_eq_neg_one
 
 #print axioms card_pts_tower_eq_gen
 #print axioms BQ_tower_eq_gen
