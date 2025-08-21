@@ -17,7 +17,7 @@ set_option linter.unusedSectionVars false
 
 namespace FormalDerivativeRiemann
 
-open Polynomial
+open Polynomial IntermediateField
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
@@ -48,5 +48,28 @@ theorem exists_monic_irreducible_dvd {D : F[X]} (hD : D.Monic) (hd0 : 0 < D.natD
   refine minpoly.dvd F a ?_
   rw [Polynomial.aeval_def, ← Polynomial.eval_map]
   exact ha
+
+/-! ## 根处的范数—二次特征（指数 1） -/
+
+/-- **`P = minpoly F a` 的根处**：`K = F⟮a⟯`、`x = gen`，则
+`η_K(v(x)) = η_F(res(P, v)) = chiRes v P`（指数 `[K:F]/deg P = 1`）。 -/
+theorem quadraticChar_aeval_gen_eq_chiRes {k K : Type*} [Field k] [Fintype k] [DecidableEq k]
+    [PerfectField k] [Field K] [Fintype K] [DecidableEq K] [Algebra k K]
+    (x : K) [Fintype ↥k⟮x⟯] [DecidableEq ↥k⟮x⟯] (hk : ringChar k ≠ 2) (f : k[X]) :
+    quadraticChar ↥k⟮x⟯ (aeval (IntermediateField.AdjoinSimple.gen k x) f)
+      = chiRes f (minpoly k x) := by
+  have hx : IsIntegral k x := Algebra.IsIntegral.isIntegral x
+  haveI : FiniteDimensional k ↥k⟮x⟯ := IntermediateField.adjoin.finiteDimensional hx
+  have hfin : Module.finrank k ↥k⟮x⟯ = (minpoly k x).natDegree :=
+    IntermediateField.adjoin.finrank hx
+  have hcard1 : Fintype.card ↥k⟮x⟯ = Fintype.card k ^ Module.finrank k ↥k⟮x⟯ :=
+    Module.card_eq_pow_finrank (K := k) (V := ↥k⟮x⟯)
+  have hcard : Fintype.card ↥k⟮x⟯ = Fintype.card k ^ (minpoly k x).natDegree := by
+    rw [hcard1, hfin]
+  have hn : 1 ≤ (minpoly k x).natDegree := minpoly.natDegree_pos hx
+  have h := quadraticChar_aeval_eq_chiResGen (k := k) (K := ↥k⟮x⟯) f hk
+    (minpoly k x).natDegree hn hcard hfin (IntermediateField.AdjoinSimple.gen k x)
+  rw [IntermediateField.minpoly_gen] at h
+  rwa [Nat.div_self (by omega), pow_one] at h
 
 end FormalDerivativeRiemann
