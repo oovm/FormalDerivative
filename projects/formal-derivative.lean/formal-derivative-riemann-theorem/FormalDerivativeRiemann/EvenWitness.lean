@@ -11,7 +11,7 @@ set_option linter.unusedSectionVars false
 
 设 `D ∈ F[X]` 首一、`deg D = d`（`d` 偶），`T := Σ_{deg r < d} η(res(r, D))`。
 
-若存在与 `D` 互素的 `u`（`deg u < d`）满足 `η(res(u, D)) = −1`，则
+若存在与 `D` 互素的 `u` 满足 `η(res(u, D)) = −1`，则
 `r ↦ u·r mod D` 是 `degreeLT F d` 上的双射，且
 `χ(u r) = χ(u)·χ(r) = −χ(r)`，于是 `T = −T`，故 `T = 0`。
 
@@ -38,11 +38,14 @@ theorem natDegree_lt_of_mem_degreeLT {m : ℕ} {f : F[X]} (hf : f ∈ Polynomial
   · rw [h0, Polynomial.natDegree_zero]; exact hm
   · exact (Polynomial.natDegree_lt_iff_degree_lt h0).mpr h
 
-/-- **见证元 ⇒ `T = 0`**：`u` 与 `D` 互素、`deg u < d`、`η(res(u,D)) = −1`
-⇒ `Σ_{deg r < d} η(res(r,D)) = 0`。 -/
+/-- **见证元 ⇒ `T = 0`**：`u` 与 `D` 互素、`η(res(u,D)) = −1`
+⇒ `Σ_{deg r < d} η(res(r,D)) = 0`。
+
+（`u` 的次数不受限制：`r ↦ u·r mod D` 的双射性与 `res` 在模 `D` 下的不变性
+只用到 `deg((u·r) mod D) < d`。） -/
 theorem sum_degreeLT_eq_zero_of_witness {p : ℕ} [Fact p.Prime] [CharP F p]
     {D : F[X]} {d : ℕ} (hev : Even d) (hD : D.Monic) (hd : D.natDegree = d) (hd0 : 0 < d)
-    {u : F[X]} (hudeg : u.natDegree < d) (hcop : IsCoprime u D)
+    {u : F[X]} (hcop : IsCoprime u D)
     (hchi : etaQ (F := F) (Polynomial.resultant u D) = -1) :
     (∑ r : Polynomial.degreeLT F d, etaQ (F := F) (Polynomial.resultant r.1 D)) = 0 := by
   classical
@@ -142,19 +145,19 @@ theorem sum_degreeLT_eq_zero_of_witness {p : ℕ} [Fact p.Prime] [CharP F p]
 /-- 见证元 ⇒ **Dirichlet 系数在 `n ≥ d` 处消失**。 -/
 theorem AQ_chiResC_eq_zero_of_witness {p : ℕ} [Fact p.Prime] [CharP F p]
     {D : F[X]} {d : ℕ} (hev : Even d) (hD : D.Monic) (hd : D.natDegree = d) (hd0 : 0 < d)
-    {u : F[X]} (hudeg : u.natDegree < d) (hcop : IsCoprime u D)
+    {u : F[X]} (hcop : IsCoprime u D)
     (hchi : etaQ (F := F) (Polynomial.resultant u D) = -1)
     {n : ℕ} (hn : d ≤ n) : AQ (chiResC D) n = 0 :=
   AQ_chiResC_eq_zero_of_even hev hD hd hd0
-    (sum_degreeLT_eq_zero_of_witness hev hD hd hd0 hudeg hcop hchi) hn
+    (sum_degreeLT_eq_zero_of_witness hev hD hd hd0 hcop hchi) hn
 
 /-- 见证元 ⇒ **`L(1) = 0`**。 -/
 theorem sum_AQ_eq_zero_of_witness {p : ℕ} [Fact p.Prime] [CharP F p]
     (hp2 : p ≠ 2) {D : F[X]} {d : ℕ} (hev : Even d) (hD : D.Monic) (hd : D.natDegree = d)
-    (hd0 : 0 < d) {u : F[X]} (hudeg : u.natDegree < d) (hcop : IsCoprime u D)
+    (hd0 : 0 < d) {u : F[X]} (hcop : IsCoprime u D)
     (hchi : etaQ (F := F) (Polynomial.resultant u D) = -1) :
     (∑ n ∈ Finset.range d, AQ (chiResC D) n) = 0 :=
   sum_AQ_eq_zero_of_even hp2 hd hd0 hev
-    (sum_degreeLT_eq_zero_of_witness hev hD hd hd0 hudeg hcop hchi)
+    (sum_degreeLT_eq_zero_of_witness hev hD hd hd0 hcop hchi)
 
 end FormalDerivativeRiemann

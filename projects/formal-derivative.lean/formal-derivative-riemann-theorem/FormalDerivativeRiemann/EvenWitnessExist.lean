@@ -114,4 +114,66 @@ theorem exists_chiRes_eq_neg_one {p : ℕ} [Fact p.Prime] [CharP F p] {P : F[X]}
   rw [← hkey]
   exact hy
 
+/-! ## 首一同次的见证多项式 -/
+
+/-- **首一见证多项式**：`P` 首一不可约、正次数时，存在**首一**的 `deg P` 次多项式 `f`
+使 `chiRes f P = −1`。
+
+与 `exists_chiRes_eq_neg_one` 的差别：`f` 取成同余类中**唯一的首一同次代表**
+（`X ^ m + r`，`deg r < m`），这样后续与 `P` 作结式时两次都用自然次数参数，
+不需要首项系数修正。 -/
+theorem exists_monic_chiRes_eq_neg_one {p : ℕ} [Fact p.Prime] [CharP F p] {P : F[X]}
+    (hP : P.Monic) (hirr : Irreducible P) (hdeg : 0 < P.natDegree) (hk : ringChar F ≠ 2) :
+    ∃ f : F[X], f.Monic ∧ f.natDegree = P.natDegree ∧ chiRes f P = -1 := by
+  classical
+  haveI : Fact (Irreducible P) := ⟨hirr⟩
+  haveI : Fintype (AdjoinRoot P) :=
+    Fintype.ofEquiv _ (AdjoinRoot.powerBasis' hP).basis.equivFun.symm.toEquiv
+  haveI : DecidableEq (AdjoinRoot P) := Classical.decEq _
+  have hk' : ringChar (AdjoinRoot P) ≠ 2 := by
+    rw [← Algebra.ringChar_eq F (AdjoinRoot P)]
+    exact hk
+  obtain ⟨y, hy⟩ := quadraticChar_exists_neg_one (F := AdjoinRoot P) hk'
+  have hP1 : P ≠ 1 := by
+    rintro rfl
+    rw [Polynomial.natDegree_one] at hdeg
+    omega
+  -- `y − root^m` 取原像，模 `P` 降到次数 `< m`
+  obtain ⟨f₀, hf₀⟩ := AdjoinRoot.mk_surjective (y - AdjoinRoot.root P ^ P.natDegree)
+  have hred : AdjoinRoot.mk P (f₀ %ₘ P) = y - AdjoinRoot.root P ^ P.natDegree := by
+    rw [← hf₀, AdjoinRoot.mk_eq_mk]
+    exact Polynomial.dvd_modByMonic_sub f₀ P
+  have hrdeg_nat : (f₀ %ₘ P).natDegree < P.natDegree :=
+    Polynomial.natDegree_modByMonic_lt f₀ hP hP1
+  set r : F[X] := f₀ %ₘ P with hr
+  have hrdeg : r.degree < (P.natDegree : WithBot ℕ) := by
+    rcases eq_or_ne r 0 with h0 | h0
+    · rw [h0, Polynomial.degree_zero]; exact WithBot.bot_lt_coe _
+    · rw [Polynomial.degree_eq_natDegree h0]
+      exact WithBot.coe_lt_coe.mpr hrdeg_nat
+  refine ⟨X ^ P.natDegree + r, Polynomial.monic_X_pow_add hrdeg, ?_, ?_⟩
+  · rw [Polynomial.natDegree_add_eq_left_of_degree_lt (by rwa [Polynomial.degree_X_pow]),
+      Polynomial.natDegree_X_pow]
+  · have hz : AdjoinRoot.mk P (X ^ P.natDegree + r) = y := by
+      have h1 : AdjoinRoot.mk P (X ^ P.natDegree) = AdjoinRoot.root P ^ P.natDegree := by
+        rw [map_pow, AdjoinRoot.mk_X]
+      rw [map_add, h1, hr, hred]
+      abel
+    have hmin : minpoly F (AdjoinRoot.root P) = P := by
+      have h := AdjoinRoot.minpoly_root (f := P) hP.ne_zero
+      rwa [hP.leadingCoeff, inv_one, Polynomial.C_1, mul_one] at h
+    have hcard : Fintype.card (AdjoinRoot P) = Fintype.card F ^ P.natDegree := by
+      rw [Fintype.card_congr (AdjoinRoot.powerBasis' hP).basis.equivFun.toEquiv]
+      simp
+    have hfin : Module.finrank F (AdjoinRoot P) = P.natDegree := by
+      have h1 : Fintype.card (AdjoinRoot P) = Fintype.card F ^ Module.finrank F (AdjoinRoot P) :=
+        Module.card_eq_pow_finrank (K := F) (V := AdjoinRoot P)
+      exact Nat.pow_right_injective (by have := Fintype.one_lt_card (α := F); omega)
+        (h1.symm.trans hcard)
+    have hkey := quadraticChar_aeval_eq_chiResGen (k := F) (K := AdjoinRoot P)
+      (X ^ P.natDegree + r) hk P.natDegree hdeg hcard hfin (AdjoinRoot.root P)
+    rw [AdjoinRoot.aeval_eq, hz, hmin, Nat.div_self (by omega), pow_one] at hkey
+    rw [← hkey]
+    exact hy
+
 end FormalDerivativeRiemann
