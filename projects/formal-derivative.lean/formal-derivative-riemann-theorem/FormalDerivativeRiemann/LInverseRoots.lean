@@ -222,14 +222,20 @@ noncomputable def Bser (D : F[X]) : ℂ⟦X⟧ := PowerSeries.mk fun n => BQ (ch
 noncomputable def Lprod (s : Multiset ℂ) : ℂ⟦X⟧ :=
   (s.map fun a => 1 - PowerSeries.C a * PowerSeries.X).prod
 
-theorem coeff_Lser {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : F[X]} {d : ℕ}
-    (hD : D.Monic) (hd : D.natDegree = d) (hod : Odd d) (n : ℕ) :
+/-- `A_n` 在 `n ≥ d` 处消失的一般形式 ⇒ `Lser` 的系数即 `A_n`。 -/
+theorem coeff_Lser_gen {D : F[X]} {d : ℕ}
+    (hvan : ∀ n, d ≤ n → AQ (chiResC D) n = 0) (n : ℕ) :
     PowerSeries.coeff n (Lser D d) = AQ (chiResC D) n := by
   rw [Lser, Polynomial.coeff_coe, coeff_LPoly]
   by_cases h : n < d
   · rw [if_pos h]
   · rw [if_neg h]
-    exact (AQ_chiResC_eq_zero hp2 hD hd hod (by omega)).symm
+    exact (hvan n (by omega)).symm
+
+theorem coeff_Lser {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : F[X]} {d : ℕ}
+    (hD : D.Monic) (hd : D.natDegree = d) (hod : Odd d) (n : ℕ) :
+    PowerSeries.coeff n (Lser D d) = AQ (chiResC D) n :=
+  coeff_Lser_gen (fun _ hn => AQ_chiResC_eq_zero hp2 hD hd hod hn) n
 
 /-- 多项式乘积强制到幂级数与幂级数乘积一致。 -/
 theorem coe_prod_one_sub (s : Multiset ℂ) :
@@ -307,6 +313,25 @@ theorem sum_antidiag_eq_sum_Icc (A B : ℕ → ℂ) (n : ℕ) :
     ring
   rw [h2]
 
+/-- **`L·B = L'`（消失性版本）**：`uL'/L = Σ_j B_j u^{j-1}`。 -/
+theorem Lser_mul_Bser_gen {D : F[X]} {d : ℕ} (hpos : 0 < D.natDegree)
+    (hvan : ∀ n, d ≤ n → AQ (chiResC D) n = 0) :
+    Lser D d * Bser D = d⁄dX (Lser D d) := by
+  ext n
+  rw [PowerSeries.coeff_derivative, PowerSeries.coeff_mul]
+  have hterm : (∑ q ∈ Finset.antidiagonal n,
+        PowerSeries.coeff q.1 (Lser D d) * PowerSeries.coeff q.2 (Bser D))
+      = ∑ q ∈ Finset.antidiagonal n,
+          AQ (chiResC D) q.1 * BQ (chiResC D) (q.2 + 1) := by
+    refine Finset.sum_congr rfl fun q _ => ?_
+    rw [coeff_Lser_gen hvan, Bser, PowerSeries.coeff_mk]
+  rw [hterm, sum_antidiag_eq_sum_Icc]
+  have hdc := double_countingQ (chiResC_one D) (fun P Q => chiResC_mul D P Q hpos) (n + 1)
+    (by omega)
+  rw [← hdc, coeff_Lser_gen hvan]
+  push_cast
+  ring
+
 /-- **`L·B = L'`**：`uL'/L = Σ_j B_j u^{j-1}`（`double_countingQ` 的生成函数形式）。 -/
 theorem Lser_mul_Bser {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : F[X]} {d : ℕ}
     (hD : D.Monic) (hd : D.natDegree = d) (hod : Odd d) :
@@ -315,31 +340,18 @@ theorem Lser_mul_Bser {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : 
     rw [hd]
     obtain ⟨k, hk⟩ := hod
     omega
-  ext n
-  rw [PowerSeries.coeff_derivative, PowerSeries.coeff_mul]
-  have hterm : (∑ q ∈ Finset.antidiagonal n,
-        PowerSeries.coeff q.1 (Lser D d) * PowerSeries.coeff q.2 (Bser D))
-      = ∑ q ∈ Finset.antidiagonal n,
-          AQ (chiResC D) q.1 * BQ (chiResC D) (q.2 + 1) := by
-    refine Finset.sum_congr rfl fun q _ => ?_
-    rw [coeff_Lser hp2 hD hd hod, Bser, PowerSeries.coeff_mk]
-  rw [hterm, sum_antidiag_eq_sum_Icc]
-  have hdc := double_countingQ (chiResC_one D) (fun P Q => chiResC_mul D P Q hpos) (n + 1)
-    (by omega)
-  rw [← hdc, coeff_Lser hp2 hD hd hod]
-  push_cast
-  ring
+  exact Lser_mul_Bser_gen hpos (fun _ hn => AQ_chiResC_eq_zero hp2 hD hd hod hn)
 
 /-! ### 主定理：幂和恒等式 -/
 
-theorem Pser_roots_eq {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : F[X]} {d : ℕ}
-    (hD : D.Monic) (hd : D.natDegree = d) (hod : Odd d) (hd1 : 1 ≤ d) :
+theorem Pser_roots_eq_gen {D : F[X]} {d : ℕ} (hpos : 0 < D.natDegree)
+    (hvan : ∀ n, d ≤ n → AQ (chiResC D) n = 0) (hd1 : 1 ≤ d) :
     Pser (RPoly D d).roots
       = PowerSeries.C ((RPoly D d).roots.card : ℂ) - PowerSeries.X * Bser D := by
   have hL : Lser D d = Lprod (RPoly D d).roots := Lser_eq_Lprod_roots hd1
-  have hB : Lser D d * Bser D = d⁄dX (Lser D d) := Lser_mul_Bser hp2 hD hd hod
+  have hB : Lser D d * Bser D = d⁄dX (Lser D d) := Lser_mul_Bser_gen hpos hvan
   have h0 : PowerSeries.constantCoeff (Lser D d) = 1 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_Lser hp2 hD hd hod,
+    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_Lser_gen hvan,
       AQ_zero_gen (chiResC_one D)]
   have h0' : PowerSeries.constantCoeff (Lser D d) ≠ 0 := by rw [h0]; norm_num
   have key : Lser D d * Pser (RPoly D d).roots
@@ -357,16 +369,36 @@ theorem Pser_roots_eq {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : 
     _ = PowerSeries.C ((RPoly D d).roots.card : ℂ) - PowerSeries.X * Bser D := by
           rw [← mul_assoc, PowerSeries.inv_mul_cancel _ h0', one_mul]
 
-/-- **Newton 恒等式（逆根幂和）**：`Σ_{α ∈ roots R_D} α^{j+1} = −B_{j+1}`。 -/
-theorem sum_pow_roots {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : F[X]} {d : ℕ}
-    (hD : D.Monic) (hd : D.natDegree = d) (hod : Odd d) (hd1 : 1 ≤ d) (j : ℕ) :
+theorem Pser_roots_eq {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : F[X]} {d : ℕ}
+    (hD : D.Monic) (hd : D.natDegree = d) (hod : Odd d) (hd1 : 1 ≤ d) :
+    Pser (RPoly D d).roots
+      = PowerSeries.C ((RPoly D d).roots.card : ℂ) - PowerSeries.X * Bser D := by
+  have hpos : 0 < D.natDegree := by
+    rw [hd]
+    obtain ⟨k, hk⟩ := hod
+    omega
+  exact Pser_roots_eq_gen hpos (fun _ hn => AQ_chiResC_eq_zero hp2 hD hd hod hn) hd1
+
+/-- **Newton 恒等式（逆根幂和，消失性版本）**：`Σ_{α ∈ roots R_D} α^{j+1} = −B_{j+1}`。 -/
+theorem sum_pow_roots_gen {D : F[X]} {d : ℕ} (hpos : 0 < D.natDegree)
+    (hvan : ∀ n, d ≤ n → AQ (chiResC D) n = 0) (hd1 : 1 ≤ d) (j : ℕ) :
     ((RPoly D d).roots.map fun a => a ^ (j + 1)).sum = -BQ (chiResC D) (j + 1) := by
-  have hP := Pser_roots_eq hp2 hD hd hod hd1
+  have hP := Pser_roots_eq_gen hpos hvan hd1
   have h := congrArg (PowerSeries.coeff (j + 1)) hP
   rw [coeff_Pser] at h
   rw [map_sub, PowerSeries.coeff_C, if_neg (by omega), zero_sub,
     show PowerSeries.coeff (j + 1) (PowerSeries.X * Bser D) = BQ (chiResC D) (j + 1) from by
       rw [PowerSeries.coeff_succ_X_mul, Bser, PowerSeries.coeff_mk]] at h
   rw [h]
+
+/-- **Newton 恒等式（逆根幂和）**：`Σ_{α ∈ roots R_D} α^{j+1} = −B_{j+1}`。 -/
+theorem sum_pow_roots {p : ℕ} [Fact p.Prime] [CharP F p] (hp2 : p ≠ 2) {D : F[X]} {d : ℕ}
+    (hD : D.Monic) (hd : D.natDegree = d) (hod : Odd d) (hd1 : 1 ≤ d) (j : ℕ) :
+    ((RPoly D d).roots.map fun a => a ^ (j + 1)).sum = -BQ (chiResC D) (j + 1) := by
+  have hpos : 0 < D.natDegree := by
+    rw [hd]
+    obtain ⟨k, hk⟩ := hod
+    omega
+  exact sum_pow_roots_gen hpos (fun _ hn => AQ_chiResC_eq_zero hp2 hD hd hod hn) hd1 j
 
 end FormalDerivativeRiemann
