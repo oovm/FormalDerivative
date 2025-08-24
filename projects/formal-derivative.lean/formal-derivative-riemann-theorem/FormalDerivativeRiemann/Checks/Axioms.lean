@@ -802,6 +802,12 @@ open FormalDerivativeRiemann
 #print axioms AQ_abs_of_split_extension
 
 #print axioms norm_AQ_leading_of_squarefree
+#print axioms AQ_split_abs_even
+#print axioms sum_hyperplane_value_even
+#print axioms Lser_mul_Pser_roots_gen
+#print axioms Pser_map_pow_eq_Pser_roots_gen
+#print axioms AQ_abs_of_split_extension_even
+#print axioms norm_AQ_leading_of_squarefree_even
 #print axioms exists_card_eq_prime_pow
 #print axioms normSq_LPoly_root_general
 #print axioms LPoly_critical_line_general
