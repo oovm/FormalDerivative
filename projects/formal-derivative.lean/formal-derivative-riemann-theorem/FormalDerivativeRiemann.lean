@@ -102,6 +102,7 @@ import FormalDerivativeRiemann.TowerGen
 import FormalDerivativeRiemann.PowerSumDet
 import FormalDerivativeRiemann.LeadingGeneral
 import FormalDerivativeRiemann.LeadingGeneralEven
+import FormalDerivativeRiemann.EvenCriticalLine
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen

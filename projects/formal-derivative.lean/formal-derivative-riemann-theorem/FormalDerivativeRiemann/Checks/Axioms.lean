@@ -808,6 +808,14 @@ open FormalDerivativeRiemann
 #print axioms Pser_map_pow_eq_Pser_roots_gen
 #print axioms AQ_abs_of_split_extension_even
 #print axioms norm_AQ_leading_of_squarefree_even
+#print axioms eval_one_LPoly
+#print axioms eval_one_RPoly
+#print axioms eval_one_RPoly_eq_zero
+#print axioms norm_multiset_prod_le_pow_card
+#print axioms eq_of_multiset_prod_eq_pow_card
+#print axioms norm_alphaFam_eq_sqrt_even
+#print axioms LPoly_root_normSq_eq_even
+#print axioms LPoly_critical_line_even
 #print axioms exists_card_eq_prime_pow
 #print axioms normSq_LPoly_root_general
 #print axioms LPoly_critical_line_general
