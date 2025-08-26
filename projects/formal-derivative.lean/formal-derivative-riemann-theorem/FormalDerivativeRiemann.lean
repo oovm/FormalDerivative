@@ -103,6 +103,7 @@ import FormalDerivativeRiemann.PowerSumDet
 import FormalDerivativeRiemann.LeadingGeneral
 import FormalDerivativeRiemann.LeadingGeneralEven
 import FormalDerivativeRiemann.EvenCriticalLine
+import FormalDerivativeRiemann.EvenRootBound
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
