@@ -820,6 +820,8 @@ open FormalDerivativeRiemann
 #print axioms norm_alphaFam_le_sqrt_even
 #print axioms normSq_LPoly_root_general_even
 #print axioms LPoly_critical_line_general_even
+#print axioms affCount_comp_X_add_C
+#print axioms normPoly_eq_zero_of_squarefree
 #print axioms exists_card_eq_prime_pow
 #print axioms normSq_LPoly_root_general
 #print axioms LPoly_critical_line_general
