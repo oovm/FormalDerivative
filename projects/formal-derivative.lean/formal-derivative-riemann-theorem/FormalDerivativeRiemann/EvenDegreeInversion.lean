@@ -1,0 +1,156 @@
+import FormalDerivativeRiemann.BombieriAux
+import Mathlib.FieldTheory.Perfect
+import Mathlib.FieldTheory.Separable
+
+set_option maxHeartbeats 2000000
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/-!
+# 偶数次超椭圆模型的倒数平移归约
+
+设 `D ∈ F[X]` 首一、平方自由、`deg D = 2g+2`（偶数）。取 `D` 的任意一个根 `a`
+（只需在某个有限扩域中取得，不必让 `D` 完全分裂），令 `E(T) = D(T + a)`、
+`H := E.reverse`，即
+
+  `H(U) = U^{2g+2} · D(a + U⁻¹)`。
+
+本文件（逻辑块 A）证明多项式层面的事实：
+
+* `E` 首一、`deg E = 2g+2`、`E(0) = 0`、`E.coeff 1 = D'(a)`；
+* `a` 是单根（`D'(a) ≠ 0`）时 `deg H = 2g+1`（**降为奇数**）；
+* `H` 的常数项 = `E` 的首项系数 = `1`，故 `H(0) = 1`；
+* 求值恒等式 `H(t⁻¹) · t^d = D(t + a)`（`t ≠ 0`，`d = deg D`）；
+* 平方自由 ⇒ 根是单根（有限域完备：`Separable.eval₂_derivative_ne_zero`）。
+
+下一文件（逻辑块 B）证明点数恒等式 `affCount H = affCount D + 1`
+（`U = 0` 处两点 `(0, ±1)`，`x = a` 处一点 `(a, 0)`，其余点由
+`(x, y) ↦ (x⁻¹, y·x^{-(g+1)})` 对合双射）。
+-/
+
+namespace FormalDerivativeRiemann
+
+open Polynomial Finset
+open scoped BigOperators
+
+variable {K : Type*} [Field K] [DecidableEq K]
+
+/-! ## 平移多项式 `E(T) = D(T + a)` -/
+
+/-- 一次项系数 = 导数的常数项。 -/
+theorem coeff_one_eq_derivative_coeff_zero (p : K[X]) :
+    p.coeff 1 = p.derivative.coeff 0 := by
+  rw [Polynomial.coeff_derivative]; simp
+
+/-- 首一多项式平移后仍首一。 -/
+theorem monic_comp_X_add_C {D : K[X]} (hD : D.Monic) (a : K) :
+    (D.comp (X + C a)).Monic :=
+  hD.comp (monic_X_add_C a) (by rw [natDegree_X_add_C]; omega)
+
+/-- 平移后次数不变。 -/
+theorem natDegree_comp_X_add_C {D : K[X]} {d : ℕ} (hd : D.natDegree = d)
+    (a : K) : (D.comp (X + C a)).natDegree = d := by
+  rw [Polynomial.natDegree_comp, natDegree_X_add_C, hd, Nat.mul_one]
+
+/-- 平移多项式的一次项系数 = 原多项式导数在平移点的值。 -/
+theorem coeff_one_comp_X_add_C (D : K[X]) (a : K) :
+    (D.comp (X + C a)).coeff 1 = D.derivative.eval a := by
+  rw [coeff_one_eq_derivative_coeff_zero, Polynomial.derivative_comp,
+    Polynomial.derivative_X_add_C, one_mul, Polynomial.coeff_zero_eq_eval_zero,
+    Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C, zero_add]
+
+/-! ## 倒数平移 `H = (D(X + a)).reverse` -/
+
+/-- **倒数平移多项式**：`invTrans D a = reverse (D(X + a))`，
+几何含义 `H(U) = U^d · D(a + U⁻¹)`（`d = deg D`）。 -/
+noncomputable def invTrans (D : K[X]) (a : K) : K[X] :=
+  (D.comp (X + C a)).reverse
+
+/-- **求值恒等式**：`t ≠ 0` 时 `H.eval t⁻¹ · t^d = D.eval (t + a)`。
+由 `eval₂_reflect_mul_pow`（`reflect E.natDegree E = E.reverse`）。 -/
+theorem eval_invTrans_mul_pow {D : K[X]} {d : ℕ} (hd : D.natDegree = d)
+    {a t : K} (ht : t ≠ 0) : (invTrans D a).eval t⁻¹ * t ^ d = D.eval (t + a) := by
+  set E : K[X] := D.comp (X + C a) with hE
+  have hEd : E.natDegree = d := natDegree_comp_X_add_C hd a
+  haveI : Invertible t := ⟨t⁻¹, by field_simp, by field_simp⟩
+  have h := Polynomial.eval₂_reflect_mul_pow (RingHom.id K) t d E (by rw [hEd])
+  have hrev : Polynomial.reflect d E = invTrans D a := by
+    rw [← hEd]
+    show Polynomial.reflect E.natDegree E = (D.comp (X + C a)).reverse
+    rfl
+  have hinv : (⅟ t) = (t⁻¹ : K) :=
+    eq_inv_of_mul_eq_one_left (Invertible.invOf_mul_self (a := t))
+  rw [hrev, hinv] at h
+  have hgoal : (invTrans D a).eval t⁻¹ * t ^ d = E.eval t := h
+  rw [hgoal]
+  show (D.comp (X + C a)).eval t = D.eval (t + a)
+  rw [Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
+
+/-- **求值恒等式（正向）**：`t ≠ 0` 时 `H.eval t = t^d · D.eval (a + t⁻¹)`。 -/
+theorem eval_invTrans {D : K[X]} {d : ℕ} (hd : D.natDegree = d)
+    {a t : K} (ht : t ≠ 0) :
+    (invTrans D a).eval t = t ^ d * D.eval (a + t⁻¹) := by
+  have h := eval_invTrans_mul_pow hd (a := a) (t := t⁻¹) (inv_ne_zero ht)
+  rw [inv_inv, inv_pow] at h
+  rw [add_comm]
+  field_simp at h ⊢
+  exact h
+
+/-- **降次**：`a` 是单根（`D(a) = 0`、`D'(a) ≠ 0`）时 `deg H = d - 1`。 -/
+theorem natDegree_invTrans {D : K[X]} {d : ℕ} (hd : D.natDegree = d)
+    (hd1 : 1 ≤ d) {a : K} (hroot : D.eval a = 0) (hsimple : D.derivative.eval a ≠ 0) :
+    (invTrans D a).natDegree = d - 1 := by
+  classical
+  set E : K[X] := D.comp (X + C a) with hE
+  have hEd : E.natDegree = d := natDegree_comp_X_add_C hd a
+  have hE0 : E.eval 0 = 0 := by
+    rw [hE, Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C,
+      zero_add]
+    exact hroot
+  have hE1 : E.coeff 1 ≠ 0 := by rw [coeff_one_comp_X_add_C]; exact hsimple
+  have hc1 : (invTrans D a).coeff (d - 1) = E.coeff 1 := by
+    rw [invTrans, Polynomial.coeff_reverse, hEd, revAt_le (by omega : d - 1 ≤ d)]
+    rw [show d - (d - 1) = 1 from by omega]
+  have hcd : (invTrans D a).coeff d = 0 := by
+    rw [invTrans, Polynomial.coeff_reverse, hEd, revAt_le (Nat.le_refl d), Nat.sub_self,
+      Polynomial.coeff_zero_eq_eval_zero]
+    exact hE0
+  have hEc : ∀ n, (invTrans D a).coeff n = E.coeff (revAt d n) := by
+    intro n
+    rw [invTrans, Polynomial.coeff_reverse, ← hE, hEd]
+  refine Nat.le_antisymm ?_ (le_natDegree_of_ne_zero (hc1 ▸ hE1))
+  rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
+  intro m hm
+  have hmsucc : (d - 1).succ ≤ m := Nat.succ_le_of_lt hm
+  rcases Nat.eq_or_lt_of_le hmsucc with h | h
+  · subst h
+    rw [hEc, show ((d - 1).succ : ℕ) = d from Nat.sub_add_cancel hd1,
+      revAt_le (Nat.le_refl d), Nat.sub_self, Polynomial.coeff_zero_eq_eval_zero]
+    exact hE0
+  · rw [hEc, revAt_eq_self_of_lt (by omega : d < m)]
+    exact Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hEd]; omega)
+
+/-- **常数项**：`H.coeff 0 = E.leadingCoeff = 1`（不需要根条件）。 -/
+theorem coeff_zero_invTrans {D : K[X]} (hD : D.Monic) (a : K) :
+    (invTrans D a).coeff 0 = 1 := by
+  rw [invTrans, Polynomial.coeff_zero_reverse]
+  exact (monic_comp_X_add_C hD a).leadingCoeff
+
+/-- **`H(0) = 1`**：故 `U = 0` 处曲线 `V² = H(U)` 恰有两个点 `(0, ±1)`。 -/
+theorem eval_zero_invTrans {D : K[X]} (hD : D.Monic) (a : K) :
+    (invTrans D a).eval 0 = 1 := by
+  rw [← Polynomial.coeff_zero_eq_eval_zero, coeff_zero_invTrans hD]
+
+/-! ## 平方自由 ⇒ 单根（有限域完备） -/
+
+/-- **平方自由模的根是单根**：`D` 平方自由（`K` 有限），`a` 在任意扩域中
+满足 `D(a) = 0`，则 `D'(a) ≠ 0`。证明：完备域上平方自由 ⇒ 可分，
+可分多项式在根处导数非零。 -/
+theorem derivative_ne_zero_of_root_of_squarefree {L : Type*} [Field L] [Algebra K L]
+    [Fintype K] {D : K[X]} (hsf : Squarefree D) {a : L}
+    (ha : D.eval₂ (algebraMap K L) a = 0) :
+    (D.derivative).eval₂ (algebraMap K L) a ≠ 0 := by
+  have hsep : D.Separable := PerfectField.separable_iff_squarefree.mpr hsf
+  exact hsep.eval₂_derivative_ne_zero (algebraMap K L) ha
+
+end FormalDerivativeRiemann
