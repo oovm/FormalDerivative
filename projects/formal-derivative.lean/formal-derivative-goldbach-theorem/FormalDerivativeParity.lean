@@ -55,6 +55,7 @@ import FormalDerivativeParity.Problems.CubeLocalTwoClasses
 import FormalDerivativeParity.Problems.RepToTriple
 import FormalDerivativeParity.Problems.TripleSpaceCard
 import FormalDerivativeParity.Problems.TripleSpaceSieve
+import FormalDerivativeParity.Problems.TripleFiber
 import FormalDerivativeParity.Problems.TripleSieveTwoClasses
 import FormalDerivativeParity.Problems.TripleSieveTruncated
 import FormalDerivativeParity.Problems.TripleSieveSmallBound
