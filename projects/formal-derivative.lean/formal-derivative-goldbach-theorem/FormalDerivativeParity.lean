@@ -37,6 +37,7 @@ import FormalDerivativeParity.Problems.PolynomialExample
 import FormalDerivativeParity.Problems.PolynomialFrobenius
 import FormalDerivativeParity.Problems.PolynomialGoldbach
 import FormalDerivativeParity.Problems.PolynomialGoldbachLocal
+import FormalDerivativeParity.Problems.FiniteFieldDerivStrata
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
