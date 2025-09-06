@@ -842,3 +842,24 @@ open FormalDerivativeRiemann
 #print axioms zeta_deriv_pointCount
 #print axioms zeta_zero_RH
 #print axioms zeta_critical_line
+
+#print axioms coeff_one_eq_derivative_coeff_zero
+#print axioms monic_comp_X_add_C
+#print axioms natDegree_comp_X_add_C
+#print axioms coeff_one_comp_X_add_C
+#print axioms eval_invTrans_mul_pow
+#print axioms eval_invTrans
+#print axioms natDegree_invTrans
+#print axioms coeff_zero_invTrans
+#print axioms eval_zero_invTrans
+#print axioms derivative_ne_zero_of_root_of_squarefree
+#print axioms affCount_invTrans
+
+#print axioms BQ_two_mul_le_of_bombieri_even
+
+#print axioms norm_alphaFam_le_sqrt_uncond_even
+#print axioms normSq_LPoly_root_uncond_even
+#print axioms LPoly_critical_line_uncond_even
+
+#print axioms normSq_LPoly_root_hyperelliptic
+#print axioms LPoly_critical_line_hyperelliptic
