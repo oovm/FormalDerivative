@@ -860,6 +860,7 @@ open FormalDerivativeRiemann
 #print axioms norm_alphaFam_le_sqrt_uncond_even
 #print axioms normSq_LPoly_root_uncond_even
 #print axioms LPoly_critical_line_uncond_even
+#print axioms BQ_two_mul_le_uncond_even
 
 #print axioms normSq_LPoly_root_hyperelliptic
 #print axioms LPoly_critical_line_hyperelliptic
