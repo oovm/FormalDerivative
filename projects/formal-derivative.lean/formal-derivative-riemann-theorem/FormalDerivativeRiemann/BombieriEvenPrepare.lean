@@ -10,9 +10,13 @@ set_option linter.unusedSectionVars false
 偶数次超椭圆模型 `y² = D`（`deg D = 2g+2`）的 Stepanov/Bombieri 构造需要
 两件在奇数次的 `HyperellipticBombieri` 中由 `Odd d` 自动成立、偶数次却要单独论证的事：
 
-* `affCount_comp_X_add_C`：仿射点数在平移 `x ↦ x + c` 下不变
-  （故可把 `D` 归一化成“次高项系数非零”，这时 `D − X^{2g+2}` 的次数恰为 `2g+1`，
-  `y − x^{g+1}` 的极点阶为奇数 `2g+1`，单项式序列的极点阶才严格递增）；
+* `affCount_comp_X_add_C`：仿射点数在平移 `x ↦ x + c` 下不变。
+  注意：平移把次高项系数 `a_{d-1}` 改为 `a_{d-1} + d·c`，`p ∣ d` 时
+  （如 `deg D = 6` 在 `F₃`）平移无法把次高项归一化为非零，
+  旧注释"故可把 `D` 归一化成次高项系数非零"不成立。
+  `smonoE` 路线若使用需另找归一化手段；
+  偶数层的 Bombieri 界已由 `EvenSubtowerBombieri`（倒数平移归约）无条件给出，
+  不依赖此引理的归一化用法。
 * `normPoly_eq_zero_of_squarefree`：`D` 平方自由、正次数时 `A² = D·B²` 只有零解。
   奇数次用次数奇偶性一步得到；偶数次必须用平方自由性：`f ∣ A² ⇒ f ∣ A`
   （`Squarefree.dvd_pow_iff_dvd`），再对 `deg A` 做强递降。

@@ -159,4 +159,99 @@ theorem LPoly_critical_line_uncond_even {D : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (
     (forall_mem_roots_le_sqrt (norm_alphaFam_le_sqrt_uncond_even hp2 hD hd hdg hg hsf))
     hu hu1 hs
 
+/-! ## 全层 Bombieri 界（第三十四轮原始目标的具名出口） -/
+
+/-- **偶数次全层 Bombieri 界（无条件）**：对**所有** `s ≥ 1`，
+
+  `‖BQ (chiResC D) (2s)‖ ≤ (3g+4)·q^s`
+
+（实际给出锐利的 `1 + 2g·q^s`）。这正是第三十四轮列为"唯一分析输入"、
+`EvenRootBound.norm_alphaFam_le_sqrt_even` 假设 `hb` 的那条命题——
+现在由根结构直接导出：`RPoly D d` 有一个根 `1`，其余 `2g` 个根模长 `√q`，
+Newton 幂和 `B_{2s} = -Σ α^{2s}` 逐项三角即得。
+
+注意与 `BQ_two_mul_le_of_bombieri_even`（子塔 `2rs` 层、含 `+1`）的方向关系：
+子塔界是**输入**（Stepanov 只在奇数次模型上跑），本定理是其**下游推论**，
+供直接引用，不必重做 Stepanov。 -/
+theorem BQ_two_mul_le_uncond_even {D : F[X]} {d g : ℕ} (hp2 : p ≠ 2) (hD : D.Monic)
+    (hd : D.natDegree = d) (hdg : d = 2 * g + 2) (hg : 1 ≤ g) (hsf : Squarefree D)
+    (s : ℕ) (hs : 1 ≤ s) :
+    ‖BQ (chiResC D) (2 * s)‖ ≤ (3 * g + 4 : ℝ) * (Fintype.card F : ℝ) ^ s := by
+  classical
+  have hd0 : 0 < d := by omega
+  have hd1 : 1 ≤ d := by omega
+  have hev : Even d := ⟨g + 1, by omega⟩
+  have hk : ringChar F ≠ 2 := by
+    rw [ringChar.eq (R := F) p]
+    exact hp2
+  obtain ⟨u, -, hcop, hchi⟩ := exists_witness_etaQ hev hD hd hd0 hsf hk
+  have hvan : ∀ n, d ≤ n → AQ (chiResC D) n = 0 :=
+    fun n hn => AQ_chiResC_eq_zero_of_witness hev hD hd hd0 hcop hchi hn
+  have hpos : 0 < D.natDegree := by rw [hd]; omega
+  -- 根结构：一个根 1，其余 2g 个模长 √q
+  have hb := forall_mem_roots_le_sqrt (norm_alphaFam_le_sqrt_uncond_even hp2 hD hd hdg hg hsf)
+  have hroot : (1 : ℂ) ∈ (RPoly D d).roots := by
+    rw [Polynomial.mem_roots (monic_RPoly hd1).ne_zero, Polynomial.IsRoot.def]
+    exact eval_one_RPoly_eq_zero hp2 hD hd hd0 hev hsf
+  set t : Multiset ℂ := (RPoly D d).roots.erase 1 with htdef
+  have hs_eq : (RPoly D d).roots = 1 ::ₘ t := (Multiset.cons_erase hroot).symm
+  have htcard : t.card = 2 * g := by
+    have h1 : (RPoly D d).roots.card = d - 1 := card_roots_RPoly hd1
+    have h2 : (RPoly D d).roots.card = t.card + 1 := by rw [hs_eq, Multiset.card_cons]
+    have h3 : d - 1 = 2 * g + 1 := by rw [hdg]; omega
+    omega
+  have hsq : ∀ a ∈ t, ‖a‖ = Real.sqrt (Fintype.card F) :=
+    norm_alphaFam_eq_sqrt_even hp2 hD hd hdg hsf hb
+  -- Newton 幂和
+  have hsum : ((RPoly D d).roots.map fun a => a ^ (2 * s)).sum
+      = -BQ (chiResC D) (2 * s) := by
+    have h := sum_pow_roots_gen hpos hvan hd1 (2 * s - 1)
+    have h2 : 2 * s - 1 + 1 = 2 * s := Nat.sub_add_cancel (by omega : 1 ≤ 2 * s)
+    rw [h2] at h
+    exact h
+  -- 底数 ≥ 1
+  have hps : (1 : ℝ) ≤ (Fintype.card F : ℝ) ^ s := by
+    have hq1 : (1 : ℝ) ≤ (Fintype.card F : ℝ) := by
+      have := Fintype.one_lt_card (α := F)
+      exact_mod_cast this.le
+    have h : ∀ n : ℕ, (1 : ℝ) ≤ (Fintype.card F : ℝ) ^ n := by
+      intro n
+      induction n with
+      | zero => norm_num
+      | succ k ih =>
+          rw [pow_succ]
+          nlinarith
+    exact h s
+  calc ‖BQ (chiResC D) (2 * s)‖
+      = ‖((RPoly D d).roots.map fun a => a ^ (2 * s)).sum‖ := by
+        rw [hsum, norm_neg]
+    _ ≤ ((RPoly D d).roots.map fun a => ‖a‖ ^ (2 * s)).sum := by
+        have h1 : ((RPoly D d).roots.map fun a => a ^ (2 * s)).map norm
+            = (RPoly D d).roots.map fun a => ‖a‖ ^ (2 * s) := by
+          rw [Multiset.map_map]
+          congr 1
+          funext a
+          simp only [Function.comp_apply, norm_pow]
+        rw [← h1]
+        exact norm_multiset_sum_le _
+    _ = 1 + (t.map fun a => ‖a‖ ^ (2 * s)).sum := by
+        rw [hs_eq, Multiset.map_cons, Multiset.sum_cons]
+        simp only [norm_one, one_pow, id_eq]
+    _ = 1 + (t.map fun _ => (Fintype.card F : ℝ) ^ s).sum := by
+        have hmap : t.map (fun a => ‖a‖ ^ (2 * s))
+            = t.map (fun _ => (Fintype.card F : ℝ) ^ s) := by
+          refine Multiset.map_congr rfl ?_
+          intro a ha
+          rw [hsq a ha, pow_mul, Real.sq_sqrt (by positivity)]
+        rw [hmap]
+    _ = 1 + (t.card : ℝ) * (Fintype.card F : ℝ) ^ s := by
+        rw [Multiset.map_const', Multiset.sum_replicate, nsmul_eq_mul]
+    _ = 1 + 2 * g * (Fintype.card F : ℝ) ^ s := by
+        rw [htcard]
+        push_cast
+        ring
+    _ ≤ (3 * g + 4 : ℝ) * (Fintype.card F : ℝ) ^ s := by
+        push_cast
+        nlinarith
+
 end FormalDerivativeRiemann
