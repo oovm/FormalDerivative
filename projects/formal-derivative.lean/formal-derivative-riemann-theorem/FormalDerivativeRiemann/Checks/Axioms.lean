@@ -864,3 +864,14 @@ open FormalDerivativeRiemann
 
 #print axioms normSq_LPoly_root_hyperelliptic
 #print axioms LPoly_critical_line_hyperelliptic
+
+-- 特征二 Artin–Schreier：迹判据与纤维计数（逻辑块 F1-a/F1-b）
+#print axioms ArtinSchreier.sq_add_self_eq_zero_iff
+#print axioms ArtinSchreier.sq_add_self_add
+#print axioms ArtinSchreier.card_fiber
+#print axioms ArtinSchreier.tr2_sq
+#print axioms ArtinSchreier.tr2_self_add
+#print axioms ArtinSchreier.ker_asLin
+#print axioms ArtinSchreier.range_asLin_eq_ker_tr2
+#print axioms ArtinSchreier.exists_sq_add_self_iff
+#print axioms ArtinSchreier.card_fiber_tr2
