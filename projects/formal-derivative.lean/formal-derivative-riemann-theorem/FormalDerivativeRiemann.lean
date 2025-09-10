@@ -109,6 +109,7 @@ import FormalDerivativeRiemann.EvenDegreeInversion
 import FormalDerivativeRiemann.EvenSubtowerBombieri
 import FormalDerivativeRiemann.EvenRHUncond
 import FormalDerivativeRiemann.HyperellipticRHAll
+import FormalDerivativeRiemann.ArtinSchreierFiber
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
