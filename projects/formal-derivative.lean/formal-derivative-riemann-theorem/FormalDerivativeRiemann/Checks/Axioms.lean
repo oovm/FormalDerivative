@@ -875,3 +875,13 @@ open FormalDerivativeRiemann
 #print axioms ArtinSchreier.range_asLin_eq_ker_tr2
 #print axioms ArtinSchreier.exists_sq_add_self_iff
 #print axioms ArtinSchreier.card_fiber_tr2
+
+-- 特征二 Artin–Schreier：Gauss 和平方根界（逻辑块 F1-c）
+#print axioms ArtinSchreier.Qh_add
+#print axioms ArtinSchreier.Bh_add_left
+#print axioms ArtinSchreier.tr2_nondegenerate
+#print axioms ArtinSchreier.radical_subset_root
+#print axioms ArtinSchreier.root_card_le
+#print axioms ArtinSchreier.inner_sum_eq
+#print axioms ArtinSchreier.sq_sum_eq
+#print axioms ArtinSchreier.gauss_sum_bound
