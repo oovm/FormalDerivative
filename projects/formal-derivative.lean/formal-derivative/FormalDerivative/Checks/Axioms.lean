@@ -312,3 +312,9 @@ open FormalDerivative
 #print axioms aeval_minpoly_deriv_ne_zero
 #print axioms differentExponent_eq_placeOrder_minpoly_deriv
 #print axioms placeOrder_derivative_ge_neg_differentExponent
+/-! ## 一般元素导数局部界（导子化路线，第二块） -/
+
+#print axioms exists_uniformizer
+#print axioms placeOrder_derivative_unit_ge
+#print axioms placeOrder_derivative_integers_ge_sub_one
+#print axioms placeOrder_derivative_ge_sub_one
