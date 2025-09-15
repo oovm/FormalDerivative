@@ -33,9 +33,6 @@ open scoped BigOperators
 
 variable {n : ℕ}
 
-local instance instFintypeGF2 (n : ℕ) : Fintype (GaloisField 2 n) := Fintype.ofFinite _
-local instance instDecEqGF2 (n : ℕ) : DecidableEq (GaloisField 2 n) := Classical.decEq _
-
 /-- 迹二次型：`Q_h(x) = Tr(x^{2^h+1})`。 -/
 def Qh (h : ℕ) (x : GaloisField 2 n) : ZMod 2 := tr2 (x ^ (2 ^ h + 1))
 

@@ -885,3 +885,8 @@ open FormalDerivativeRiemann
 #print axioms ArtinSchreier.inner_sum_eq
 #print axioms ArtinSchreier.sq_sum_eq
 #print axioms ArtinSchreier.gauss_sum_bound
+
+-- 特征二 Artin–Schreier：点数公式与 Hasse–Weil 界（逻辑块 F1-d）
+#print axioms ArtinSchreier.affine_card
+#print axioms ArtinSchreier.hasseWeil_affine
+#print axioms ArtinSchreier.hasseWeil_affine_two_g
