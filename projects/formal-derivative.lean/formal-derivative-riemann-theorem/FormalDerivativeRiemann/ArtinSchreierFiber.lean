@@ -101,8 +101,8 @@ section GaloisFieldTwo
 
 variable {n : ℕ}
 
-local instance instFintypeGF (n : ℕ) : Fintype (GaloisField 2 n) := Fintype.ofFinite _
-local instance instDecEqGF (n : ℕ) : DecidableEq (GaloisField 2 n) := Classical.decEq _
+instance instFintypeGaloisFieldTwo (n : ℕ) : Fintype (GaloisField 2 n) := Fintype.ofFinite _
+instance instDecidableEqGaloisFieldTwo (n : ℕ) : DecidableEq (GaloisField 2 n) := Classical.decEq _
 
 /-- `F_{2^n} → F₂` 的域迹。 -/
 def tr2 (x : GaloisField 2 n) : ZMod 2 := Algebra.trace (ZMod 2) (GaloisField 2 n) x
