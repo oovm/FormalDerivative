@@ -890,3 +890,7 @@ open FormalDerivativeRiemann
 #print axioms ArtinSchreier.affine_card
 #print axioms ArtinSchreier.hasseWeil_affine
 #print axioms ArtinSchreier.hasseWeil_affine_two_g
+
+-- 对角曲线 F2-b：Gauss/Jacobi 和模长
+#print axioms norm_gaussSum
+#print axioms norm_jacobiSum
