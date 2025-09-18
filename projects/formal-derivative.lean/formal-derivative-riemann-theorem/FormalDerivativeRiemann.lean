@@ -112,6 +112,7 @@ import FormalDerivativeRiemann.HyperellipticRHAll
 import FormalDerivativeRiemann.ArtinSchreierFiber
 import FormalDerivativeRiemann.ArtinSchreierGauss
 import FormalDerivativeRiemann.ArtinSchreierPointCount
+import FormalDerivativeRiemann.GaussJacobiModulus
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
