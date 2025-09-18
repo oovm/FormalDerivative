@@ -318,3 +318,9 @@ open FormalDerivative
 #print axioms placeOrder_derivative_unit_ge
 #print axioms placeOrder_derivative_integers_ge_sub_one
 #print axioms placeOrder_derivative_ge_sub_one
+/-! ## 有限位置导子化局部界（导子化路线，第三块） -/
+
+#print axioms wronskian_pair_ge
+#print axioms conductor_local_bound_arith
+#print axioms three_eq_iff_spread_zero
+#print axioms finitePlace_localBound_conductor
