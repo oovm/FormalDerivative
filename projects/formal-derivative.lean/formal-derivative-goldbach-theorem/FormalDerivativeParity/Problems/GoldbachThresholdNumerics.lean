@@ -1,0 +1,137 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Complex.ExponentialBounds
+
+/-!
+# 哥德巴赫门槛的数值层证书
+
+18 号蓝图 §14/§15 审计数值的机器核验（第三轮自复核的第四轮——数值层零人工）：
+
+* `omega_quadratic`：精确平衡点 $\omega=(103-\sqrt{30803/3})/64$ 满足
+  $96\omega^2-309\omega+8=0$（§14.1 重推的二次方程）；
+* `omega_lt_inv32`、`balance_eq`：$\omega<1/32$ 与平衡式
+  $2(4/\omega-1)=1+50/(1-32\omega)$（SS (6.26)）；
+* `six28`：$(2e(4/\omega-1))^2<685090$（SS (6.28)，余量 $0.78$ 的机器确认——
+  经 $101.32949553<\sqrt{30803/3}<101.32949555$ 与 `Real.exp_one_lt_d9` 的有理夹逼）；
+* `station_*` / `not_station_*`：窗口绑定门槛 $985400p^2$ 的首站表
+  （$3^{15},5^{11},7^{10},11^8$ 过；$3^{14},7^9$ 不过，§12.1/§14.1）。
+-/
+
+namespace FormalDerivativeParity
+
+noncomputable section
+
+open scoped Classical
+
+/-- 精确平衡点 $\omega=(103-\sqrt{30803/3})/64$（SS (6.27)）。 -/
+def omegaBal : ℝ := (103 - Real.sqrt (30803 / 3)) / 64
+
+/-- $\sqrt{30803/3}$ 的两侧有理夹逼（8 位小数）。 -/
+theorem sqrt30803_bounds :
+    (101.32949553 : ℝ) < Real.sqrt (30803 / 3) ∧
+      Real.sqrt (30803 / 3) < 101.32949555 := by
+  refine ⟨?_, ?_⟩
+  · rw [Real.lt_sqrt (by positivity)]
+    norm_num
+  · rw [Real.sqrt_lt' (by positivity)]
+    norm_num
+
+/-- $\omega>0$。 -/
+theorem omega_pos : 0 < omegaBal := by
+  obtain ⟨h1, h2⟩ := sqrt30803_bounds
+  unfold omegaBal
+  linarith
+
+/-- $\omega<1/32$（SS $\omega<1/32$ 前提）。 -/
+theorem omega_lt_inv32 : omegaBal < 1 / 32 := by
+  obtain ⟨h1, _⟩ := sqrt30803_bounds
+  unfold omegaBal
+  linarith
+
+/-- 区间夹逼：$0.02610163203125<\omega<0.02610163234375$。 -/
+theorem omega_interval :
+    (0.02610163203125 : ℝ) < omegaBal ∧ omegaBal < 0.02610163234375 := by
+  obtain ⟨h1, h2⟩ := sqrt30803_bounds
+  refine ⟨?_, ?_⟩
+  · unfold omegaBal
+    linarith
+  · unfold omegaBal
+    linarith
+
+/-- 平衡二次方程：$96\omega^2-309\omega+8=0$（§14.1）。 -/
+theorem omega_quadratic : 96 * omegaBal ^ 2 - 309 * omegaBal + 8 = 0 := by
+  set s : ℝ := Real.sqrt (30803 / 3) with hsd
+  have hs2 : s ^ 2 = 30803 / 3 := by rw [hsd]; exact Real.sq_sqrt (by positivity)
+  have key : 96 * (103 - s) ^ 2 - 309 * 64 * (103 - s) + 8 * 4096
+      = 96 * (s ^ 2 - 30803 / 3) := by ring
+  have hnum : 96 * (103 - s) ^ 2 - 309 * 64 * (103 - s) + 8 * 4096 = 0 := by
+    rw [key, hs2, sub_self, mul_zero]
+  have hcalc : 96 * ((103 - s) / 64) ^ 2 - 309 * ((103 - s) / 64) + 8
+      = (96 * (103 - s) ^ 2 - 309 * 64 * (103 - s) + 8 * 4096) / 4096 := by
+    field_simp
+    ring
+  rw [show omegaBal = (103 - s) / 64 from by rw [hsd]; rfl]
+  rw [hcalc, hnum, zero_div]
+
+/-- 平衡式 SS (6.26)：$2(4/\omega-1)=1+50/(1-32\omega)$。 -/
+theorem balance_eq : 2 * (4 / omegaBal - 1) = 1 + 50 / (1 - 32 * omegaBal) := by
+  have hq := omega_quadratic
+  have hp : 0 < omegaBal := omega_pos
+  have hd : (1 : ℝ) - 32 * omegaBal ≠ 0 := by linarith [omega_lt_inv32]
+  have h2 : 2 * (4 / omegaBal - 1) = (8 - 2 * omegaBal) / omegaBal := by
+    field_simp [hp.ne']
+    ring
+  have h3 : 1 + 50 / (1 - 32 * omegaBal) = (51 - 32 * omegaBal) / (1 - 32 * omegaBal) := by
+    field_simp [hd]
+    ring
+  rw [h2, h3, div_eq_div_iff hp.ne' hd]
+  nlinarith
+
+/-- SS (6.28) 机器确认：$(2e(4/\omega-1))^2<685090$（余量 $0.78$）。 -/
+theorem six28 : (2 * Real.exp 1 * (4 / omegaBal - 1)) ^ 2 < 685090 := by
+  obtain ⟨hwlo, hwhi⟩ := omega_interval
+  have hp : 0 < omegaBal := omega_pos
+  have he : Real.exp 1 < 2.7182818286 := Real.exp_one_lt_d9
+  have hdiv : 4 / omegaBal < 4 / (0.02610163203125 : ℝ) :=
+    (div_lt_div_iff₀ hp (by norm_num : (0 : ℝ) < (0.02610163203125 : ℝ))).mpr
+      (by nlinarith)
+  have hX : 2 * Real.exp 1 * (4 / omegaBal - 1) <
+      2 * (2.7182818286 : ℝ) * (4 / (0.02610163203125 : ℝ) - 1) := by
+    have h₁ : 2 * Real.exp 1 * (4 / omegaBal - 1) <
+        2 * Real.exp 1 * (4 / (0.02610163203125 : ℝ) - 1) :=
+      mul_lt_mul_of_pos_left (by linarith) (by positivity)
+    have h₂ : 2 * Real.exp 1 * (4 / (0.02610163203125 : ℝ) - 1) <
+        2 * (2.7182818286 : ℝ) * (4 / (0.02610163203125 : ℝ) - 1) :=
+      mul_lt_mul_of_pos_right (by nlinarith) (by norm_num)
+    linarith
+  have hnonneg : 0 ≤ 2 * Real.exp 1 * (4 / omegaBal - 1) := by
+    refine mul_nonneg (mul_nonneg (by norm_num) (le_of_lt (Real.exp_pos 1))) ?_
+    have h1 : (1 : ℝ) < 4 / omegaBal :=
+      (lt_div_iff₀ hp).mpr (by nlinarith [hwhi])
+    linarith
+  have hfinal : (2 * (2.7182818286 : ℝ) * (4 / (0.02610163203125 : ℝ) - 1)) ^ 2
+      < 685090 := by norm_num
+  have hY : 0 ≤ 2 * (2.7182818286 : ℝ) * (4 / (0.02610163203125 : ℝ) - 1) := by
+    linarith [hX, hnonneg]
+  calc (2 * Real.exp 1 * (4 / omegaBal - 1)) ^ 2
+      < (2 * (2.7182818286 : ℝ) * (4 / (0.02610163203125 : ℝ) - 1)) ^ 2 := by
+        nlinarith [hX, hnonneg, hY]
+    _ < 685090 := hfinal
+
+/-- 首站表（窗口绑定门槛 $985400p^2$，§12.1/§14.1）：全部通过。 -/
+theorem station_3 : (985400 * 9 : ℕ) < 3 ^ 15 := by norm_num
+theorem station_5 : (985400 * 25 : ℕ) < 5 ^ 11 := by norm_num
+theorem station_7 : (985400 * 49 : ℕ) < 7 ^ 10 := by norm_num
+theorem station_11 : (985400 * 121 : ℕ) < 11 ^ 8 := by norm_num
+
+/-- 落选站：$3^{14}$、$7^9$ 不过窗口门槛（§14.4/§15.3）。 -/
+theorem not_station_3_14 : (3 ^ 14 : ℕ) < 985400 * 9 := by norm_num
+theorem not_station_7_9 : (7 ^ 9 : ℕ) < 985400 * 49 := by norm_num
+
+/-- 五带平凡界指数均 $<1$（命题 13.4 最终版，§15.2）。 -/
+theorem band_exponents_lt_one :
+    (9919 : ℝ) / 10000 < 1 ∧ (9939 : ℝ) / 10000 < 1 ∧ (9989 : ℝ) / 10000 < 1 := by
+  norm_num
+
+end
+
+end FormalDerivativeParity
