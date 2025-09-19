@@ -324,3 +324,7 @@ open FormalDerivative
 #print axioms conductor_local_bound_arith
 #print axioms three_eq_iff_spread_zero
 #print axioms finitePlace_localBound_conductor
+/-! ## 导子化 Mason 一般亏格装配 -/
+
+#print axioms mason_of_local_bounds_neg
+#print axioms mason_conductorized

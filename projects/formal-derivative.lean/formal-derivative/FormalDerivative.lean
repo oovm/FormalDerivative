@@ -32,6 +32,7 @@ import FormalDerivative.Algebra.FunctionFieldDifferentDivisor
 import FormalDerivative.Algebra.FunctionFieldMonogenicLocal
 import FormalDerivative.Algebra.FunctionFieldDerivativeOrder
 import FormalDerivative.Algebra.FunctionFieldLocalBoundConductor
+import FormalDerivative.Algebra.FunctionFieldMasonConductor
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound
