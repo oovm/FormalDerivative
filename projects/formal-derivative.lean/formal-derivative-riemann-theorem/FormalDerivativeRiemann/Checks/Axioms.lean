@@ -894,3 +894,9 @@ open FormalDerivativeRiemann
 -- 对角曲线 F2-b：Gauss/Jacobi 和模长
 #print axioms norm_gaussSum
 #print axioms norm_jacobiSum
+
+-- 对角曲线 F2-a：F₇ 实算锚点
+#print axioms DiagonalF7.cube_set_F7
+#print axioms DiagonalF7.fiber_cube_F7
+#print axioms DiagonalF7.card_affine_F7
+#print axioms DiagonalF7.card_projective_F7
