@@ -102,6 +102,52 @@ theorem isDerivation_aeval {A : Type*} [CommRing A] [Algebra F[X] A] (D : A → 
       simp only [map_nsmul, map_natCast, nsmul_eq_mul, mul_assoc]
       ring
 
+/-! ## 推广链式法则：任意基环与系数导子 -/
+
+/-- 导子的常数倍仍是导子：`fun x => c * D x`。 -/
+theorem IsDerivation.const_mul {A : Type*} [CommRing A] (D : A → A) (hD : IsDerivation D)
+    (c : A) : IsDerivation (fun x => c * D x) := by
+  refine ⟨?_, ?_⟩
+  · intro x y
+    rw [hD.map_add]
+    ring
+  · intro x y
+    rw [hD.map_mul]
+    ring
+
+/-- **推广链式法则**：设 `D` 是 `A` 的加法导子，`dR` 是基环 `R` 的加法导子，且
+`D` 在 `R` 的像上等于 `dR`。则对 `θ : A` 与 `p : R[X]`：
+
+`D (aeval θ p) = aeval θ p' · D θ + Σ i, aeval.. 把 dR 作用在系数上的贡献`。
+
+与 `isDerivation_aeval` 同形，但基环 `R` 与系数导子 `dR` 都是任意的——
+无穷远图 `F[X⁻¹]` 上 `d/dX = −X⁻²·d/dX⁻¹` 的系数导子不是标准求导，
+必须走这条推广路线。 -/
+theorem isDerivation_aeval_of_isDerivation {R A : Type*} [CommRing R] [CommRing A]
+    [Algebra R A] (D : A → A) (hD : IsDerivation D) (dR : R → R) (hdR : IsDerivation dR)
+    (θ : A) (hDmap : ∀ x : R, D (algebraMap R A x) = algebraMap R A (dR x)) (p : R[X]) :
+    D (Polynomial.aeval θ p) =
+      Polynomial.aeval θ p.derivative * D θ +
+        p.sum fun i a => algebraMap R A (dR a) * θ ^ i := by
+  classical
+  induction p using Polynomial.induction_on' with
+  | add p q ihp ihq =>
+      rw [Polynomial.aeval_add, hD.map_add, ihp, ihq, Polynomial.derivative_add,
+        Polynomial.aeval_add]
+      have hsum : (p + q).sum (fun i a => algebraMap R A (dR a) * θ ^ i) =
+          p.sum (fun i a => algebraMap R A (dR a) * θ ^ i) +
+            q.sum (fun i a => algebraMap R A (dR a) * θ ^ i) :=
+        Polynomial.sum_add_index p q _ (fun i => by simp [hdR.map_zero]) fun a b₁ b₂ => by
+          rw [hdR.map_add, map_add, add_mul]
+      rw [hsum]
+      ring
+  | monomial n a =>
+      rw [Polynomial.aeval_monomial, hD.map_mul, hDmap, hD.map_pow,
+        Polynomial.derivative_monomial, Polynomial.aeval_monomial,
+        Polynomial.sum_monomial_index a _ (by simp [hdR.map_zero]), mul_comm a, map_mul]
+      simp only [map_nsmul, map_natCast, nsmul_eq_mul, mul_assoc]
+      ring
+
 /-! ## 单原素分歧理想 -/
 
 /-- **单原素分歧理想**：`O_K = F[X][θ]` 且 `K = F(X)(θ)` 时

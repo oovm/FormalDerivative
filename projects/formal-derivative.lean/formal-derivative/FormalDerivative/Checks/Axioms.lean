@@ -308,6 +308,8 @@ open FormalDerivative
 /-! ## 单原素导数局部界（导子化路线，一般亏格第一块） -/
 
 #print axioms isDerivation_aeval
+#print axioms IsDerivation.const_mul
+#print axioms isDerivation_aeval_of_isDerivation
 #print axioms differentIdeal_eq_span_minpoly_deriv
 #print axioms aeval_minpoly_deriv_ne_zero
 #print axioms differentExponent_eq_placeOrder_minpoly_deriv
