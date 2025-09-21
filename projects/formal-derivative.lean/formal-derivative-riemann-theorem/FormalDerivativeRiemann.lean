@@ -114,6 +114,7 @@ import FormalDerivativeRiemann.ArtinSchreierGauss
 import FormalDerivativeRiemann.ArtinSchreierPointCount
 import FormalDerivativeRiemann.GaussJacobiModulus
 import FormalDerivativeRiemann.DiagonalF7
+import FormalDerivativeRiemann.CubicQuarticChar
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen

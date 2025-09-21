@@ -900,3 +900,10 @@ open FormalDerivativeRiemann
 #print axioms DiagonalF7.fiber_cube_F7
 #print axioms DiagonalF7.card_affine_F7
 #print axioms DiagonalF7.card_projective_F7
+
+-- 对角曲线 F2-c1：三阶/四阶特征（逻辑块 CubicQuarticChar）
+#print axioms exists_cubic_char
+#print axioms exists_quartic_char
+#print axioms cubic_char_pow_three
+#print axioms quartic_char_pow_four
+#print axioms cubic_geom_sum
