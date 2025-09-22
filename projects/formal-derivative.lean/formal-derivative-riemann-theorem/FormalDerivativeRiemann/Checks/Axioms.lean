@@ -907,3 +907,10 @@ open FormalDerivativeRiemann
 #print axioms cubic_char_pow_three
 #print axioms quartic_char_pow_four
 #print axioms cubic_geom_sum
+
+-- 偶数次 Stepanov 单项式序列（逻辑块 HyperellipticEven）
+#print axioms natDegree_X_pow_sub_even
+#print axioms CFunc.normPoly_shift
+#print axioms CFunc.poleOrder_smonoE
+#print axioms CFunc.poleOrder_smonoE_strictMono
+#print axioms CFunc.normPoly_smonoE_ne_zero
