@@ -914,3 +914,8 @@ open FormalDerivativeRiemann
 #print axioms CFunc.poleOrder_smonoE
 #print axioms CFunc.poleOrder_smonoE_strictMono
 #print axioms CFunc.normPoly_smonoE_ne_zero
+
+-- Kummer 纤维计数（逻辑块 G3a）
+#print axioms Kummer.card_ker_powEnd
+#print axioms Kummer.card_pow_eq_a
+#print axioms Kummer.card_kummer_fiber
