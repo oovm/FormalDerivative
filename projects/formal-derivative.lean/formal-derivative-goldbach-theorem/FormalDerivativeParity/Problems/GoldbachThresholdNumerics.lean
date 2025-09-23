@@ -132,6 +132,49 @@ theorem band_exponents_lt_one :
     (9919 : ℝ) / 10000 < 1 ∧ (9939 : ℝ) / 10000 < 1 ∧ (9989 : ℝ) / 10000 < 1 := by
   norm_num
 
+/-- 带 III 比率下界（引理 16.1 的数值核心，机器验证）：带约束
+$d\ge\frac{n-1}{2}+\tau n$、$k\ge k_0=\frac{n-1}{2-\omega}$、$d\le k-2$、
+$m=n-k$、$z=\frac{d+m}{2}$ 之下 $\frac{d-z}{z}\ge.0110$、$\frac{d-z}{k}\ge.0108$。
+（$\delta$ 单调性关键点：$\frac{d-z}{k}=\frac12+\frac{d-n}{2k}$ 随 $k$ 增，最坏在
+$k=k_0$——§16 展开中的"虚惊"即误在此处除以 $n$。） -/
+theorem band_ratios {n d k m z : ℝ} (hn : (1000000 : ℝ) ≤ n)
+    (hd : (n - 1) / 2 + (0.005 : ℝ) * n ≤ d) (hd2 : d ≤ k - 2)
+    (hk0 : (n - 1) / (2 - omegaBal) ≤ k) (hk2 : k ≤ n - 2)
+    (hm : m = n - k) (hz : z = (d + m) / 2) :
+    (0.0110 : ℝ) ≤ (d - z) / z ∧ (0.0108 : ℝ) ≤ (d - z) / k := by
+  obtain ⟨hωlo, hωhi⟩ := omega_interval
+  have h2b : 2 - omegaBal ≤ (1.973898368 : ℝ) := by linarith
+  have h2pos : (0 : ℝ) < 2 - omegaBal := by linarith [hωhi]
+  have hinv : (1 : ℝ) / (2 - omegaBal) ≥ 0.5066115 := by
+    refine (le_div_iff₀ (by linarith)).mpr ?_
+    nlinarith [h2b]
+  have hkk : k ≥ 0.5066115 * (n - 1) := by
+    calc k ≥ (n - 1) / (2 - omegaBal) := hk0
+      _ = (n - 1) * (1 / (2 - omegaBal)) := by field_simp
+      _ ≥ (n - 1) * 0.5066115 := by gcongr; linarith
+      _ = 0.5066115 * (n - 1) := by ring
+  have hdw : d ≥ 0.505 * n - 0.5 := by linarith
+  have hmup : m ≤ 0.4934 * n + 1 := by
+    rw [hm]
+    nlinarith [hkk]
+  have hdm : 0 < d - m := by nlinarith
+  have hzpos : 0 < z := by nlinarith [hz, hm, hk2]
+  have hkpos : (0 : ℝ) < k := by nlinarith [hkk, hn]
+  refine ⟨?_, ?_⟩
+  · have h1 : (d - z) / z = (d - m) / (d + m) := by
+      rw [hz]
+      field_simp
+      ring
+    rw [h1]
+    refine (le_div_iff₀ (by nlinarith)).mpr ?_
+    nlinarith [hdw, hmup]
+  · have h1 : (d - z) / k = (d - m) / (2 * k) := by
+      rw [hz]
+      ring
+    rw [h1]
+    refine (le_div_iff₀ (by nlinarith)).mpr ?_
+    nlinarith [hdw, hkk, hm]
+
 end
 
 end FormalDerivativeParity
