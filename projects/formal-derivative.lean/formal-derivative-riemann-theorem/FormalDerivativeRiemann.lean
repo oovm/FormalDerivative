@@ -116,6 +116,7 @@ import FormalDerivativeRiemann.GaussJacobiModulus
 import FormalDerivativeRiemann.DiagonalF7
 import FormalDerivativeRiemann.CubicQuarticChar
 import FormalDerivativeRiemann.HyperellipticEven
+import FormalDerivativeRiemann.KummerFiberCount
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
