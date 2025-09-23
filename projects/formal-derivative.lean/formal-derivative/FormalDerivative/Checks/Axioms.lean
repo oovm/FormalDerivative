@@ -330,3 +330,9 @@ open FormalDerivative
 
 #print axioms mason_of_local_bounds_neg
 #print axioms mason_conductorized
+/-! ## 无穷远图基础设施（导子化路线第五块） -/
+
+#print axioms reciprocalDerivation_XInv
+#print axioms reciprocalDerivation_C
+#print axioms reciprocalDerivation_algebraMap
+#print axioms infinityOrder_reciprocalDerivation
