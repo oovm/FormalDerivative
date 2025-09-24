@@ -919,3 +919,9 @@ open FormalDerivativeRiemann
 #print axioms Kummer.card_ker_powEnd
 #print axioms Kummer.card_pow_eq_a
 #print axioms Kummer.card_kummer_fiber
+
+-- Kummer 特征和恒等式（逻辑块 G3b）
+#print axioms Kummer.sum_subgroup_eq_zero
+#print axioms Kummer.card_Xm
+#print axioms Kummer.mem_range_powEnd_iff_forall_Xm
+#print axioms Kummer.kummer_fiber_char_sum
