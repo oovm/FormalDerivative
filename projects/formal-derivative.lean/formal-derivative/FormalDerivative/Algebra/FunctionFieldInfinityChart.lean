@@ -134,6 +134,15 @@ instance : IsIntegrallyClosed ↥(infinityPolynomials F K) := by
     infinityPolynomials_uniqueFactorizationMonoid F K
   exact UniqueFactorizationMonoid.instIsIntegrallyClosed
 
+/-- 平凡标量塔 `F[Y] → F[Y] → C`：`algebraMap F[Y] F[Y]` 取恒等。 -/
+instance : IsScalarTower ↥(infinityPolynomials F K) ↥(infinityPolynomials F K)
+    (InfinityIntegers F K) :=
+  IsScalarTower.of_algebraMap_eq fun _ => rfl
+
+/-- 平凡标量塔 `F[Y] → F[Y] → K`：`algebraMap F[Y] F[Y]` 取恒等。 -/
+instance : IsScalarTower ↥(infinityPolynomials F K) ↥(infinityPolynomials F K) K :=
+  IsScalarTower.of_algebraMap_eq fun _ => rfl
+
 /-! ## 倒数导子 `Δ = −X² · D` -/
 
 /-- 倒数图导子：`Δ := −X² · D`，其中 `X` 是标准坐标在 `K` 中的像。
@@ -279,6 +288,28 @@ theorem reciprocalDerivation_algebraMap (D : K → K) (hD : IsDerivation D)
     infinityPolynomialsAlgEquiv_apply_coe F K p.derivative]
 
 /-! ## 无穷远位置的阶换算 -/
+
+/-- `ord_Q(x) ≥ 0 ↔ Q.valuation x ≤ 1`（`x ≠ 0`）。 -/
+theorem infinityOrder_nonneg_iff_valuation_le_one (Q : InfinityPlace F K) {x : K}
+    (hx : x ≠ 0) : (0 : ℤ) ≤ infinityOrder F K Q x ↔ Q.valuation K x ≤ 1 := by
+  have hv : Q.valuation K x ≠ 0 := (Valuation.ne_zero_iff _).mpr hx
+  have hexp : Q.valuation K x = WithZero.exp (-(infinityOrder F K Q x)) := by
+    rw [infinityOrder, neg_neg, WithZero.exp_log hv]
+  constructor
+  · intro h
+    rw [hexp, ← WithZero.exp_zero]
+    exact WithZero.exp_le_exp.mpr (neg_nonpos.mpr h)
+  · intro h
+    rw [hexp, ← WithZero.exp_zero, WithZero.exp_le_exp] at h
+    exact neg_nonpos.mp h
+
+/-- 每个无穷远位置存在阶为一的整数环元素（一致化因子）。 -/
+theorem exists_uniformizer_infinity (Q : InfinityPlace F K) :
+    ∃ t : InfinityIntegers F K, infinityOrder F K Q (t : K) = 1 := by
+  obtain ⟨π, hπ⟩ := Q.intValuation_exists_uniformizer
+  refine ⟨π, ?_⟩
+  have h2 : Q.valuation K (π : K) = Q.intValuation π := Q.valuation_of_algebraMap π
+  rw [infinityOrder, h2, hπ, WithZero.log_exp, neg_neg]
 
 /-- 无穷远位置处幂的阶：`ord_Q (x ^ n) = n * ord_Q x`（`x ≠ 0`）。 -/
 theorem infinityOrder_pow (Q : InfinityPlace F K) {x : K} (hx : x ≠ 0) (n : ℕ) :

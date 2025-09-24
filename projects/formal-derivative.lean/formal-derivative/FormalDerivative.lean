@@ -34,6 +34,7 @@ import FormalDerivative.Algebra.FunctionFieldDerivativeOrder
 import FormalDerivative.Algebra.FunctionFieldLocalBoundConductor
 import FormalDerivative.Algebra.FunctionFieldMasonConductor
 import FormalDerivative.Algebra.FunctionFieldInfinityChart
+import FormalDerivative.Algebra.FunctionFieldInfinityMonogenicLocal
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound
