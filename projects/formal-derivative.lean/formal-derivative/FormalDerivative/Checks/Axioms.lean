@@ -336,3 +336,9 @@ open FormalDerivative
 #print axioms reciprocalDerivation_C
 #print axioms reciprocalDerivation_algebraMap
 #print axioms infinityOrder_reciprocalDerivation
+/-! ## 单原素倒数导子局部界（导子化路线，第五块续） -/
+
+#print axioms infinityAeval_minpoly_deriv_ne_zero
+#print axioms infinityDifferentIdeal_eq_span_minpoly_deriv
+#print axioms infinityDifferentExponent_eq_infinityOrder_minpoly_deriv
+#print axioms infinityOrder_reciprocalDerivation_integers_ge_neg
