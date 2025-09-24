@@ -342,3 +342,11 @@ open FormalDerivative
 #print axioms infinityDifferentIdeal_eq_span_minpoly_deriv
 #print axioms infinityDifferentExponent_eq_infinityOrder_minpoly_deriv
 #print axioms infinityOrder_reciprocalDerivation_integers_ge_neg
+/-! ## 倒数图一般元素导数局部界（导子化路线，第五块续） -/
+
+#print axioms exists_local_fraction_infinity
+#print axioms infinityOrder_reciprocalDerivation_unit_ge
+#print axioms infinityOrder_reciprocalDerivation_integers_ge_sub_one
+#print axioms infinityOrder_reciprocalDerivation_ge_sub_one_of_nonneg
+#print axioms infinityOrder_reciprocalDerivation_ge_sub_one
+#print axioms infinityOrder_D_ge_sub_one
