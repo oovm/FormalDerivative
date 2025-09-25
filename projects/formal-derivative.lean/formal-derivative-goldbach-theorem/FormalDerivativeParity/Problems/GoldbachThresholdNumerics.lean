@@ -13,7 +13,11 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 * `six28`：$(2e(4/\omega-1))^2<685090$（SS (6.28)，余量 $0.78$ 的机器确认——
   经 $101.32949553<\sqrt{30803/3}<101.32949555$ 与 `Real.exp_one_lt_d9` 的有理夹逼）；
 * `station_*` / `not_station_*`：窗口绑定门槛 $985400p^2$ 的首站表
-  （$3^{15},5^{11},7^{10},11^8$ 过；$3^{14},7^9$ 不过，§12.1/§14.1）。
+  （$3^{15},5^{11},7^{10},11^8$ 过；$3^{14},7^9$ 不过，§12.1/§14.1）；
+* `band_ratios_tau6` / `tau6_constants` / `station_7_9_tau6`：§16.5 网格优化
+  $\tau=.006$（带 II′ 吸收约束 $\tau<.0066$ 内的最大三位小数格点）——比率 $\varepsilon_0\ge.0125$、
+  $\delta_0\ge.0123$，$C\le161.31$，平方门槛 $(2eC)^2<770000$，窗口门槛降至 $770000p^2$，
+  $7^9$ 恢复通过，首站表回到 SS (1.6) 的 $\mathbb F_{3^{15}},\mathbb F_{5^{11}},\mathbb F_{7^9},\mathbb F_{11^8}$。
 -/
 
 namespace FormalDerivativeParity
@@ -174,6 +178,72 @@ theorem band_ratios {n d k m z : ℝ} (hn : (1000000 : ℝ) ≤ n)
     rw [h1]
     refine (le_div_iff₀ (by nlinarith)).mpr ?_
     nlinarith [hdw, hkk, hm]
+
+/-- 带 III 比率下界，$\tau=.006$ 网格点（§16.5 优化）：目标 $.0125/.0123$，
+带 II′ 吸收指数 $.506+.4934=.9994<1$（$\lambda_2\ge.0006$）。 -/
+theorem band_ratios_tau6 {n d k m z : ℝ} (hn : (1000000 : ℝ) ≤ n)
+    (hd : (n - 1) / 2 + (0.006 : ℝ) * n ≤ d) (hd2 : d ≤ k - 2)
+    (hk0 : (n - 1) / (2 - omegaBal) ≤ k) (hk2 : k ≤ n - 2)
+    (hm : m = n - k) (hz : z = (d + m) / 2) :
+    (0.0125 : ℝ) ≤ (d - z) / z ∧ (0.0123 : ℝ) ≤ (d - z) / k := by
+  obtain ⟨hωlo, hωhi⟩ := omega_interval
+  have h2b : 2 - omegaBal ≤ (1.973898368 : ℝ) := by linarith
+  have h2pos : (0 : ℝ) < 2 - omegaBal := by linarith [hωhi]
+  have hinv : (1 : ℝ) / (2 - omegaBal) ≥ 0.5066115 := by
+    refine (le_div_iff₀ (by linarith)).mpr ?_
+    nlinarith [h2b]
+  have hkk : k ≥ 0.5066115 * (n - 1) := by
+    calc k ≥ (n - 1) / (2 - omegaBal) := hk0
+      _ = (n - 1) * (1 / (2 - omegaBal)) := by field_simp
+      _ ≥ (n - 1) * 0.5066115 := by gcongr; linarith
+      _ = 0.5066115 * (n - 1) := by ring
+  have hdw : d ≥ 0.506 * n - 0.5 := by linarith
+  have hmup : m ≤ 0.4934 * n + 1 := by
+    rw [hm]
+    nlinarith [hkk]
+  have hzpos : 0 < z := by nlinarith [hz, hm, hk2]
+  refine ⟨?_, ?_⟩
+  · have h1 : (d - z) / z = (d - m) / (d + m) := by
+      rw [hz]
+      field_simp
+      ring
+    rw [h1]
+    refine (le_div_iff₀ (by nlinarith)).mpr ?_
+    nlinarith [hdw, hmup]
+  · have h1 : (d - z) / k = (d - m) / (2 * k) := by
+      rw [hz]
+      ring
+    rw [h1]
+    refine (le_div_iff₀ (by nlinarith)).mpr ?_
+    nlinarith [hdw, hkk, hm]
+
+/-- $\tau=.006$ 网格的门槛常数链（§16.5）：$C=\max\{1+2/.0125,\,1/.0125+1/.0123\}\le161.3$、
+$(2e\cdot161.3)^2<770000$、带 II′ 指数 $.9994<1$、$770000\cdot9<3^{15}$。 -/
+theorem tau6_constants :
+    (max (1 + 2 / (0.0125 : ℝ)) (1 / 0.0125 + 1 / 0.0123) : ℝ) ≤ 161.31 ∧
+      (2 * Real.exp 1 * 161.31) ^ 2 < 770000 ∧
+      ((0.506 : ℝ) + 0.4934 < 1) ∧ ((770000 * 9 : ℕ) < 3 ^ 15) := by
+  refine ⟨?_, ?_, by norm_num, by norm_num⟩
+  · refine max_le ?_ ?_
+    · norm_num
+    · norm_num
+  · have he : Real.exp 1 < 2.7182818286 := Real.exp_one_lt_d9
+    have h2 : 2 * Real.exp 1 < 2 * (2.7182818286 : ℝ) :=
+      mul_lt_mul_of_pos_left he (by norm_num)
+    have hX : 2 * Real.exp 1 * 161.31 < 2 * (2.7182818286 : ℝ) * 161.31 :=
+      mul_lt_mul_of_pos_right h2 (by norm_num)
+    have hnonneg : 0 ≤ 2 * Real.exp 1 * 161.31 := by positivity
+    have hY : 0 ≤ 2 * (2.7182818286 : ℝ) * 161.31 := by positivity
+    have hb : (2 * (2.7182818286 : ℝ) * 161.31) ^ 2 < 770000 := by norm_num
+    nlinarith [hX, hnonneg, hY]
+
+/-- $\tau=.006$ 下 $7^9$ 恢复通过（$770000\cdot49<7^9$，§16.5 首站表回到 SS (1.6)）。 -/
+theorem station_7_9_tau6 : (770000 * 49 : ℕ) < 7 ^ 9 := by norm_num
+
+/-- $\tau=.006$ 门槛 $770000p^2$ 的首站表其余站点（§16.5）。 -/
+theorem station_3_tau6 : (770000 * 9 : ℕ) < 3 ^ 15 := by norm_num
+theorem station_5_tau6 : (770000 * 25 : ℕ) < 5 ^ 11 := by norm_num
+theorem station_11_tau6 : (770000 * 121 : ℕ) < 11 ^ 8 := by norm_num
 
 end
 
