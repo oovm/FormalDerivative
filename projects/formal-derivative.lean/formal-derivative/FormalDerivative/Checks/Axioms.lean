@@ -350,3 +350,9 @@ open FormalDerivative
 #print axioms infinityOrder_reciprocalDerivation_ge_sub_one_of_nonneg
 #print axioms infinityOrder_reciprocalDerivation_ge_sub_one
 #print axioms infinityOrder_D_ge_sub_one
+/-! ## 无穷远位置导子化局部界与最终装配（导子化路线，第五块终） -/
+
+#print axioms wronskian_pair_ge_infinity
+#print axioms infinityEinftyFinsupp_apply
+#print axioms infinityPlace_localBound_conductor
+#print axioms mason_conductorized_full
