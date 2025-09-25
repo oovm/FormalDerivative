@@ -925,3 +925,6 @@ open FormalDerivativeRiemann
 #print axioms Kummer.card_Xm
 #print axioms Kummer.mem_range_powEnd_iff_forall_Xm
 #print axioms Kummer.kummer_fiber_char_sum
+
+-- Kummer 覆盖点数分解（逻辑块 G4）
+#print axioms Kummer.kummer_affine_decomp
