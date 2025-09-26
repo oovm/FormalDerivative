@@ -34,6 +34,7 @@ import FormalDerivativeSchanuel.TwoVariableTarget
 import FormalDerivativeSchanuel.Positive.Obstruction
 import FormalDerivativeSchanuel.Positive.Hasse
 import FormalDerivativeSchanuel.Positive.Carlitz
+import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -390,3 +391,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_pow
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_not_pow
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_one
+#print axioms FormalDerivativeSchanuel.Positive.Carlitz.two_pow_add_two_pow_iff
+#print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_sq_pow
+#print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_sq_ne
+#print axioms FormalDerivativeSchanuel.Positive.Carlitz.expCarlitz_theta
