@@ -40,6 +40,7 @@ import FormalDerivativeParity.Problems.PolynomialGoldbachLocal
 import FormalDerivativeParity.Problems.FiniteFieldDerivStrata
 import FormalDerivativeParity.Problems.WindowReductionGeneral
 import FormalDerivativeParity.Problems.WindowApClass
+import FormalDerivativeParity.Problems.AdditiveObstruction
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
