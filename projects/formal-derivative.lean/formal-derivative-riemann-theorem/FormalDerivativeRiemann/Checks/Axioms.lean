@@ -933,3 +933,9 @@ open FormalDerivativeRiemann
 #print axioms Kummer.charSum_one
 #print axioms Kummer.kummer_affine_decomp'
 #print axioms Kummer.zeroCount_le_degree
+
+-- 对角曲线特征纤维恒等式（逻辑块 F2-c2）
+#print axioms Diagonal.ne_one_of_orderOf_eq_three
+#print axioms Diagonal.apply_eq_one_of_cube
+#print axioms Diagonal.cube_of_apply_eq_one
+#print axioms Diagonal.fiber_cube_char
