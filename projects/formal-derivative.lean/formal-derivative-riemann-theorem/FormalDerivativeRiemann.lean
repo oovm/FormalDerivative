@@ -119,6 +119,7 @@ import FormalDerivativeRiemann.HyperellipticEven
 import FormalDerivativeRiemann.KummerFiberCount
 import FormalDerivativeRiemann.KummerCharSum
 import FormalDerivativeRiemann.KummerPointCount
+import FormalDerivativeRiemann.KummerTrivialChar
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen

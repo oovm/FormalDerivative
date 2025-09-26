@@ -928,3 +928,8 @@ open FormalDerivativeRiemann
 
 -- Kummer 覆盖点数分解（逻辑块 G4）
 #print axioms Kummer.kummer_affine_decomp
+
+-- Kummer 平凡项消去（逻辑块 G4b）
+#print axioms Kummer.charSum_one
+#print axioms Kummer.kummer_affine_decomp'
+#print axioms Kummer.zeroCount_le_degree
