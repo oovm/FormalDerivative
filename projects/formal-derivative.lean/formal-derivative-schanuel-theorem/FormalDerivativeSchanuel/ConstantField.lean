@@ -22,10 +22,11 @@ namespace FormalDerivativeSchanuel
 
 open FormalDerivative Polynomial
 
-variable {K : Type*} [Field K] [CharZero K]
+/-- 导子的核，作为子域；构造只用到环公理，对任意特征成立。
 
-/-- 导子的核，作为子域；在特征零情形这就是常数域。 -/
-noncomputable def constantSubfield (D : K → K) (hD : IsDerivation D) : Subfield K where
+特征零情形这就是常数域；正特征情形它至少包含 `K^p`（见 `Positive.Obstruction`）。 -/
+noncomputable def constantSubfield {K : Type*} [Field K] (D : K → K) (hD : IsDerivation D) :
+    Subfield K where
   carrier := {c | D c = 0}
   zero_mem' := hD.map_zero
   one_mem' := hD.map_one
@@ -57,9 +58,11 @@ noncomputable def constantSubfield (D : K → K) (hD : IsDerivation D) : Subfiel
 
 /-- 常数子域的成员判定。 -/
 @[simp]
-theorem mem_constantSubfield {D : K → K} {hD : IsDerivation D} {c : K} :
+theorem mem_constantSubfield {K : Type*} [Field K] {D : K → K} {hD : IsDerivation D} {c : K} :
     c ∈ constantSubfield D hD ↔ D c = 0 :=
   Iff.rfl
+
+variable {K : Type*} [Field K] [CharZero K]
 
 /-- 把裸导子包装成常数域上的 `Derivation`。 -/
 noncomputable def derivationOf (D : K → K) (hD : IsDerivation D) :
