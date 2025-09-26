@@ -31,6 +31,8 @@ import FormalDerivativeSchanuel.AxTrdeg
 import FormalDerivativeSchanuel.HermiteLindemann
 import FormalDerivativeSchanuel.PeriodObstruction
 import FormalDerivativeSchanuel.TwoVariableTarget
+import FormalDerivativeSchanuel.Positive.Obstruction
+import FormalDerivativeSchanuel.Positive.Hasse
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -368,3 +370,18 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.SixExponentials.ratIndep_two_one_tau
 #print axioms FormalDerivativeSchanuel.SixExponentials.ratIndep_three_logs
 #print axioms FormalDerivativeSchanuel.SixExponentials.golden_ratio_transcendental
+
+/-! ## 正特征障碍与 Hasse 导数 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.trdeg_constantSubfield_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.isAlgebraic_over_constantSubfield
+#print axioms FormalDerivativeSchanuel.Positive.pow_mem_constantSubfield
+#print axioms FormalDerivative.IsDerivation.map_pow
+#print axioms FormalDerivative.IsDerivation.pow_eq_zero_of_charP
+#print axioms FormalDerivativeSchanuel.Positive.coeff_hasse
+#print axioms FormalDerivativeSchanuel.Positive.hasse_zero
+#print axioms FormalDerivativeSchanuel.Positive.hasse_one
+#print axioms FormalDerivativeSchanuel.Positive.hasse_X_pow
+#print axioms FormalDerivativeSchanuel.Positive.hasse_one_X_pow_char
+#print axioms FormalDerivativeSchanuel.Positive.hasse_p_X_pow
+#print axioms FormalDerivativeSchanuel.Positive.hasse_X_pow_char_eq_zero
