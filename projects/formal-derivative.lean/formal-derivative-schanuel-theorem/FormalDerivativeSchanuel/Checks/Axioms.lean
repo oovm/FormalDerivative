@@ -35,6 +35,7 @@ import FormalDerivativeSchanuel.Positive.Obstruction
 import FormalDerivativeSchanuel.Positive.Hasse
 import FormalDerivativeSchanuel.Positive.Carlitz
 import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
+import FormalDerivativeSchanuel.Positive.Omega
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -395,3 +396,10 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_sq_pow
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_sq_ne
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.expCarlitz_theta
+
+/-! ## 无穷位完备域 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_eq_single
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_uInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_thetaInf

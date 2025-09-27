@@ -71,3 +71,4 @@ import FormalDerivativeSchanuel.Positive.Obstruction
 import FormalDerivativeSchanuel.Positive.Hasse
 import FormalDerivativeSchanuel.Positive.Carlitz
 import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
+import FormalDerivativeSchanuel.Positive.Omega
