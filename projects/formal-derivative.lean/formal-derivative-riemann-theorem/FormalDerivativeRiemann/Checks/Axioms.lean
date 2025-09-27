@@ -939,3 +939,9 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.apply_eq_one_of_cube
 #print axioms Diagonal.cube_of_apply_eq_one
 #print axioms Diagonal.fiber_cube_char
+
+-- 对角曲线的 Jacobi 展开（逻辑块 F2-c3）
+#print axioms Diagonal.quartic_geom_sum
+#print axioms Diagonal.orderOf_toUnitHom_eq_of_generator
+#print axioms Diagonal.fiber_fourth_char
+#print axioms Diagonal.sum_cubic_fourth_jacobi
