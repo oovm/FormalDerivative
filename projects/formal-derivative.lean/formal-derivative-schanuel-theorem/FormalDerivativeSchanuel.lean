@@ -73,3 +73,4 @@ import FormalDerivativeSchanuel.Positive.Carlitz
 import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
 import FormalDerivativeSchanuel.Positive.Omega
 import FormalDerivativeSchanuel.Positive.OmegaProduct
+import FormalDerivativeSchanuel.Positive.OmegaValues

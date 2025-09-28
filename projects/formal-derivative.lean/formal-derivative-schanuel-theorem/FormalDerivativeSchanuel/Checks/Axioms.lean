@@ -37,6 +37,7 @@ import FormalDerivativeSchanuel.Positive.Carlitz
 import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
 import FormalDerivativeSchanuel.Positive.Omega
 import FormalDerivativeSchanuel.Positive.OmegaProduct
+import FormalDerivativeSchanuel.Positive.OmegaValues
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -411,3 +412,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.sum_two_pow_range
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPart_eq_prod
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPart_eq
+
+/-! ## Ω 因子非零性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_mul_uInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_pow_ne_one
+#print axioms FormalDerivativeSchanuel.Positive.Omega.one_sub_theta_mul_uInf_pow_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPart_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_pow_eq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_pow_ne
