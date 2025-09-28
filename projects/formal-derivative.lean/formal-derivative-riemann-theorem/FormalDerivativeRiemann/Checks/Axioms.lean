@@ -945,3 +945,11 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.orderOf_toUnitHom_eq_of_generator
 #print axioms Diagonal.fiber_fourth_char
 #print axioms Diagonal.sum_cubic_fourth_jacobi
+
+-- 对角曲线仿射点数 Weil 界（逻辑块 F2-c4）
+#print axioms Diagonal.exists_addChar_ne_one
+#print axioms Diagonal.apply_neg_one_eq_one_of_orderOf_three
+#print axioms Diagonal.orderOf_sq_of_orderOf_three
+#print axioms Diagonal.sum_cubic_x4_sub_one
+#print axioms Diagonal.norm_jacobiSum_pow
+#print axioms Diagonal.diagonal_affine_bound

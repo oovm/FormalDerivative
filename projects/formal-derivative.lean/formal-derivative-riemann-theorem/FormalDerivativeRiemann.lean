@@ -122,6 +122,7 @@ import FormalDerivativeRiemann.KummerPointCount
 import FormalDerivativeRiemann.KummerTrivialChar
 import FormalDerivativeRiemann.DiagonalFiber
 import FormalDerivativeRiemann.DiagonalJacobi
+import FormalDerivativeRiemann.DiagonalWeilBound
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
