@@ -72,3 +72,4 @@ import FormalDerivativeSchanuel.Positive.Hasse
 import FormalDerivativeSchanuel.Positive.Carlitz
 import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
 import FormalDerivativeSchanuel.Positive.Omega
+import FormalDerivativeSchanuel.Positive.OmegaProduct
