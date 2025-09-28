@@ -953,3 +953,7 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.sum_cubic_x4_sub_one
 #print axioms Diagonal.norm_jacobiSum_pow
 #print axioms Diagonal.diagonal_affine_bound
+
+-- 对角曲线射影装配与存在性（逻辑块 F2-d）
+#print axioms Diagonal.diagonal_projective_bound
+#print axioms Diagonal.exists_diagonal_bound
