@@ -38,6 +38,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
 import FormalDerivativeSchanuel.Positive.Omega
 import FormalDerivativeSchanuel.Positive.OmegaProduct
 import FormalDerivativeSchanuel.Positive.OmegaValues
+import FormalDerivativeSchanuel.Positive.OmegaCarlitz
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -421,3 +422,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPart_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_pow_eq
 #print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_pow_ne
+
+/-! ## θ∞ 处的 Carlitz 理论 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzD_thetaInf_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitz_theta_thetaInf
