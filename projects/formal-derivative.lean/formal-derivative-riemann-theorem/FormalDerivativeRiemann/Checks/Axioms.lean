@@ -957,3 +957,9 @@ open FormalDerivativeRiemann
 -- 对角曲线射影装配与存在性（逻辑块 F2-d）
 #print axioms Diagonal.diagonal_projective_bound
 #print axioms Diagonal.exists_diagonal_bound
+
+-- 二次特征与平方纤维（逻辑块 F2-e1）
+#print axioms Diagonal.quadCharC_apply
+#print axioms Diagonal.quadCharC_neg_one
+#print axioms Diagonal.two_ne_zero_of_not_isSquare_neg_one
+#print axioms Diagonal.card_sq_eq
