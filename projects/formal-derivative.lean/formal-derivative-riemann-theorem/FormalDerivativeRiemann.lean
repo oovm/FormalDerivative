@@ -124,6 +124,7 @@ import FormalDerivativeRiemann.DiagonalFiber
 import FormalDerivativeRiemann.DiagonalJacobi
 import FormalDerivativeRiemann.DiagonalWeilBound
 import FormalDerivativeRiemann.DiagonalRH
+import FormalDerivativeRiemann.DiagonalQuadChar
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
