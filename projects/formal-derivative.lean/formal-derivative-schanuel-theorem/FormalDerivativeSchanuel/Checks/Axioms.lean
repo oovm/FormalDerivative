@@ -33,6 +33,7 @@ import FormalDerivativeSchanuel.PeriodObstruction
 import FormalDerivativeSchanuel.TwoVariableTarget
 import FormalDerivativeSchanuel.Positive.Obstruction
 import FormalDerivativeSchanuel.Positive.Hasse
+import FormalDerivativeSchanuel.Positive.HasseLeibniz
 import FormalDerivativeSchanuel.Positive.Carlitz
 import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
 import FormalDerivativeSchanuel.Positive.Omega
@@ -392,6 +393,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.hasse_one_X_pow_char
 #print axioms FormalDerivativeSchanuel.Positive.hasse_p_X_pow
 #print axioms FormalDerivativeSchanuel.Positive.hasse_X_pow_char_eq_zero
+
+/-! ## Hasse 导数 Leibniz 法则 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.hasse_eq_hasseDeriv
+#print axioms FormalDerivativeSchanuel.Positive.hasse_mul
+#print axioms FormalDerivativeSchanuel.Positive.hasse_map
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.carlitzD_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_pow
 #print axioms FormalDerivativeSchanuel.Positive.Carlitz.coeff_expCarlitz_not_pow

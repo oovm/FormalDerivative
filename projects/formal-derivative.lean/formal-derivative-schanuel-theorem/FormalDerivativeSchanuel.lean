@@ -69,6 +69,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpNumberField
 import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 import FormalDerivativeSchanuel.Positive.Obstruction
 import FormalDerivativeSchanuel.Positive.Hasse
+import FormalDerivativeSchanuel.Positive.HasseLeibniz
 import FormalDerivativeSchanuel.Positive.Carlitz
 import FormalDerivativeSchanuel.Positive.CarlitzFuncEq
 import FormalDerivativeSchanuel.Positive.Omega
