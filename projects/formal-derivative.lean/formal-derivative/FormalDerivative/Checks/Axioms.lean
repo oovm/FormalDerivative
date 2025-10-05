@@ -356,3 +356,10 @@ open FormalDerivative
 #print axioms infinityEinftyFinsupp_apply
 #print axioms infinityPlace_localBound_conductor
 #print axioms mason_conductorized_full
+/-! ## 去单原素基础：整本原元与 conductor（导子化路线第六块） -/
+
+#print axioms exists_polynomial_clear_denoms
+#print axioms exists_integral_field_generator
+#print axioms exists_integral_field_generator_infinity
+#print axioms exists_mem_conductor_ne_zero
+#print axioms exists_mem_conductor_infinity_ne_zero
