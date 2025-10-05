@@ -37,6 +37,7 @@ import FormalDerivative.Algebra.FunctionFieldInfinityChart
 import FormalDerivative.Algebra.FunctionFieldInfinityMonogenicLocal
 import FormalDerivative.Algebra.FunctionFieldInfinityDerivativeOrder
 import FormalDerivative.Algebra.FunctionFieldInfinityLocalBound
+import FormalDerivative.Algebra.FunctionFieldIntegralGenerator
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound
