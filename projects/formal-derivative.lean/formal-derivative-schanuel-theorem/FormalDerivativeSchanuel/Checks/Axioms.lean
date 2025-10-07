@@ -41,6 +41,7 @@ import FormalDerivativeSchanuel.Positive.OmegaProduct
 import FormalDerivativeSchanuel.Positive.OmegaValues
 import FormalDerivativeSchanuel.Positive.OmegaCarlitz
 import FormalDerivativeSchanuel.Positive.OmegaPoly
+import FormalDerivativeSchanuel.Positive.OmegaValuation
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -440,3 +441,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPoly_eval_theta
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPoly_eval_pow_eq_zero
+
+/-! ## 部分乘积的赋值不变量 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_uInf_pow'
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_one_sub_theta_mul_uInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaPart
