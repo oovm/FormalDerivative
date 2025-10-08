@@ -963,3 +963,8 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.quadCharC_neg_one
 #print axioms Diagonal.two_ne_zero_of_not_isSquare_neg_one
 #print axioms Diagonal.card_sq_eq
+
+-- 四次纤维计数（逻辑块 F2-e2a）
+#print axioms Diagonal.ringChar_ne_two_of_two_ne_zero
+#print axioms Diagonal.natCard_eq_filter_card
+#print axioms Diagonal.card_x4_eq
