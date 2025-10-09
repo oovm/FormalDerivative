@@ -968,3 +968,10 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.ringChar_ne_two_of_two_ne_zero
 #print axioms Diagonal.natCard_eq_filter_card
 #print axioms Diagonal.card_x4_eq
+
+-- q ≡ 3 (mod 4) 情形的 2√q 界（逻辑块 F2-e2b）
+#print axioms Diagonal.quadCharC_mul_self
+#print axioms Diagonal.quadCharC_ne_one
+#print axioms Diagonal.mul_quadCharC_ne_one
+#print axioms Diagonal.sum_cubic_x4_sub_one_quad
+#print axioms Diagonal.diagonal_affine_bound_quad
