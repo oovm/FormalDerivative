@@ -42,6 +42,7 @@ import FormalDerivativeSchanuel.Positive.OmegaValues
 import FormalDerivativeSchanuel.Positive.OmegaCarlitz
 import FormalDerivativeSchanuel.Positive.OmegaPoly
 import FormalDerivativeSchanuel.Positive.OmegaValuation
+import FormalDerivativeSchanuel.Positive.OmegaLimit
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -447,3 +448,13 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_uInf_pow'
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_one_sub_theta_mul_uInf_pow
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaPart
+
+/-! ## Ω(θ) 极限 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPart_succ_sub
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaPart_succ_sub
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaPart_succ_sub
+#print axioms FormalDerivativeSchanuel.Positive.Omega.cauchySeq_omegaPart
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaPart
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaAtTheta
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaAtTheta_ne_zero
