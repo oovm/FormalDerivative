@@ -975,3 +975,10 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.mul_quadCharC_ne_one
 #print axioms Diagonal.sum_cubic_x4_sub_one_quad
 #print axioms Diagonal.diagonal_affine_bound_quad
+
+-- 3 ∤ q−1 情形的精确点数（逻辑块 F2-f）
+#print axioms Diagonal.gcd_three_card_sub_one
+#print axioms Diagonal.cube_injective_units
+#print axioms Diagonal.card_cube_eq_one
+#print axioms Diagonal.sum_cube_fiber_eq_card
+#print axioms Diagonal.diagonal_projective_bound_of_three_not_dvd
