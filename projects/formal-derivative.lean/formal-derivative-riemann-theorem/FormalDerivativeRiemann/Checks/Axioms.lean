@@ -982,3 +982,9 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.card_cube_eq_one
 #print axioms Diagonal.sum_cube_fiber_eq_card
 #print axioms Diagonal.diagonal_projective_bound_of_three_not_dvd
+
+-- −1 平方性与统一界（逻辑块 F2-g）
+#print axioms Diagonal.four_dvd_of_isSquare_neg_one
+#print axioms Diagonal.isSquare_neg_one_of_four_dvd
+#print axioms Diagonal.isSquare_neg_one_iff_four_dvd
+#print axioms Diagonal.diagonal_projective_bound_odd_char
