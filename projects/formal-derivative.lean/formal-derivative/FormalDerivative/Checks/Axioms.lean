@@ -363,3 +363,12 @@ open FormalDerivative
 #print axioms exists_integral_field_generator_infinity
 #print axioms exists_mem_conductor_ne_zero
 #print axioms exists_mem_conductor_infinity_ne_zero
+/-! ## conductor 除子与 conductor 校正导数局部界（导子化路线第六块续） -/
+
+#print axioms conductor_ne_bot
+#print axioms differentExponent_add_conductorExponent_eq_placeOrder_minpoly_deriv
+#print axioms placeOrder_derivative_aeval_ge_neg_differentExponent_add_conductor
+#print axioms placeOrder_derivative_ge_neg_enlargedDifferentExponent
+#print axioms Conductorized.placeOrder_derivative_ge_sub_one
+#print axioms Conductorized.finitePlace_localBound_conductor
+#print axioms Conductorized.mason_conductorized_general
