@@ -43,6 +43,7 @@ import FormalDerivativeSchanuel.Positive.OmegaCarlitz
 import FormalDerivativeSchanuel.Positive.OmegaPoly
 import FormalDerivativeSchanuel.Positive.OmegaValuation
 import FormalDerivativeSchanuel.Positive.OmegaLimit
+import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -458,3 +459,10 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaPart
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaAtTheta
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaAtTheta_ne_zero
+
+/-! ## Carlitz 周期对象 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaValue_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_mul_omegaValue
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaAtTheta_eq
