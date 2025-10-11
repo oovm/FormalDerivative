@@ -988,3 +988,9 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.isSquare_neg_one_of_four_dvd
 #print axioms Diagonal.isSquare_neg_one_iff_four_dvd
 #print axioms Diagonal.diagonal_projective_bound_odd_char
+
+-- 特征 2 情形与全有限域统一界（逻辑块 F2-h）
+#print axioms Diagonal.four_injective_of_char_two
+#print axioms Diagonal.sum_cubic_x4_sub_one_eq_zero_of_char_two
+#print axioms Diagonal.diagonal_affine_eq_card_of_char_two
+#print axioms Diagonal.diagonal_projective_bound_all
