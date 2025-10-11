@@ -44,6 +44,7 @@ import FormalDerivativeSchanuel.Positive.OmegaPoly
 import FormalDerivativeSchanuel.Positive.OmegaValuation
 import FormalDerivativeSchanuel.Positive.OmegaLimit
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
+import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -466,3 +467,11 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_mul_omegaValue
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaAtTheta_eq
+
+/-! ## 一般 q 的对角引理与 Carlitz 层 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.pow_sum_eq_pow_diag
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.carlitzDGen_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_pow
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_not_pow
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_one

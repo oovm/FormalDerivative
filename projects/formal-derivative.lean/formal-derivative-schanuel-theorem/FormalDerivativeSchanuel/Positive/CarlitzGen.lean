@@ -1,0 +1,193 @@
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Log
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
+
+/-!
+# 一般 `q` 的对角引理（25 号 · 「验收按所有 q」的算术核心）
+
+`q ≥ 2` 时，若 `q` 个 `q` 的幂之和等于 `q^m`，则所有指数都等于 `m − 1`。
+
+证明：取最小指数 `emin`，归一化得 `S = Σ_t q^{e_t − emin} = q^{m−emin}`。
+模 `q` 下 `S ≡ #{t : e_t = emin} (mod q)`；而 `q^{m−emin}` 被 `q` 整除（`m > emin`），
+故该计数是 `q` 的倍数。它介于 `1` 与 `q` 之间，只能是 `q`，于是所有指数相同，
+`Σ = q·q^{emin} = q^{emin+1}`，得 `m = emin + 1`。
+
+这推广了 `q = 2` 的 `two_pow_add_two_pow_iff`，是任意素数幂 `q` 下
+`exp_C^q` 卷积中「交叉项消失」的算术核心。
+-/
+
+set_option linter.unusedSectionVars false
+
+namespace FormalDerivativeSchanuel
+namespace Positive
+namespace CarlitzGen
+
+/-- **对角引理**：`q` 个 `q` 的幂之和仍是 `q` 的幂时，所有指数相等且为 `m − 1`。 -/
+theorem pow_sum_eq_pow_diag {q m : ℕ} (hq : 2 ≤ q) (e : Fin q → ℕ)
+    (h : ∑ t, q ^ (e t) = q ^ m) : ∀ t, e t = m - 1 := by
+  classical
+  have hqpos : 0 < q := by omega
+  -- 取最小指数
+  obtain ⟨t₀, -, ht₀⟩ := Finset.exists_min_image (Finset.univ : Finset (Fin q)) e
+    ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+  set emin := e t₀ with hemin
+  have hle : ∀ t, emin ≤ e t := fun t => ht₀ t (Finset.mem_univ t)
+  -- 归一化
+  have hfac : ∀ t, q ^ (e t) = q ^ emin * q ^ (e t - emin) := fun t => by
+    have h1 := hle t
+    rw [← pow_add, show emin + (e t - emin) = e t by omega]
+  have hsum_fac : (∑ t, q ^ (e t)) = q ^ emin * (∑ t, q ^ (e t - emin)) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun t _ => hfac t)
+  have hS_all : q ^ emin * (∑ t, q ^ (e t - emin)) = q ^ m := by
+    rw [← hsum_fac]
+    exact h
+  have hqpow : 0 < q ^ emin := pow_pos hqpos _
+  have hsum_ge : q * q ^ emin ≤ q ^ m := by
+    rw [← hS_all]
+    have hge : q ≤ ∑ t : Fin q, q ^ (e t - emin) := by
+      calc q = ∑ _t : Fin q, 1 := by
+            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
+        _ ≤ ∑ t : Fin q, q ^ (e t - emin) := by
+            apply Finset.sum_le_sum
+            intro t _
+            exact Nat.one_le_pow _ q hqpos
+    calc q * q ^ emin = q ^ emin * q := by ring
+      _ ≤ q ^ emin * ∑ t : Fin q, q ^ (e t - emin) := Nat.mul_le_mul_left _ hge
+  have hm : emin < m := by
+    by_contra hcon
+    have hme' : m ≤ emin := not_lt.mp hcon
+    have hle' : q ^ m ≤ q ^ emin := Nat.pow_le_pow_right hqpos hme'
+    have hle2 : q * q ^ emin ≤ q ^ emin := le_trans hsum_ge hle'
+    have hq1 : q ^ emin * q ≤ q ^ emin * 1 := by
+      rw [mul_one]
+      calc q ^ emin * q = q * q ^ emin := by ring
+        _ ≤ q ^ emin := hle2
+    have := Nat.le_of_mul_le_mul_left hq1 hqpow
+    omega
+  -- 消去 q^emin
+  have hS : ∑ t, q ^ (e t - emin) = q ^ (m - emin) := by
+    have h1 : q ^ emin * (∑ t, q ^ (e t - emin)) = q ^ emin * q ^ (m - emin) := by
+      rw [hS_all, ← pow_add, show emin + (m - emin) = m by omega]
+    exact Nat.eq_of_mul_eq_mul_left hqpow h1
+  -- 计数
+  set k := (Finset.univ.filter (fun t => e t = emin)).card with hk
+  have hk1 : 1 ≤ k := Finset.card_pos.mpr ⟨t₀, by simp [hemin]⟩
+  have hkq : k ≤ q := by
+    have := Finset.card_le_card (Finset.filter_subset (fun t => e t = emin) Finset.univ)
+    simpa using this
+  have hmod : ((∑ t, q ^ (e t - emin) : ℕ) : ZMod q) = (k : ZMod q) := by
+    rw [Nat.cast_sum]
+    have hterm : ∀ t : Fin q, ((q ^ (e t - emin) : ℕ) : ZMod q)
+        = if e t = emin then 1 else 0 := by
+      intro t
+      by_cases hte : e t = emin
+      · rw [if_pos hte, hte, Nat.sub_self, pow_zero, Nat.cast_one]
+      · rw [if_neg hte]
+        have hlt := hle t
+        have hpos : 0 < e t - emin := by omega
+        obtain ⟨d, hd⟩ : ∃ d, e t - emin = d + 1 :=
+          ⟨_, (Nat.succ_pred_eq_of_pos hpos).symm⟩
+        rw [hd]
+        simp [ZMod.natCast_self]
+    rw [Finset.sum_congr rfl (fun t _ => hterm t)]
+    have hcountN : (∑ t : Fin q, if e t = emin then (1 : ℕ) else 0) = k := by
+      rw [hk]
+      simpa using (Finset.card_filter (s := (Finset.univ : Finset (Fin q)))
+        (p := fun t => e t = emin)).symm
+    have hcountZ : (∑ t : Fin q, if e t = emin then (1 : ZMod q) else 0) = (k : ZMod q) := by
+      rw [← hcountN, Nat.cast_sum]
+      exact Finset.sum_congr rfl (fun t _ => by simp)
+    exact hcountZ
+  have hS0 : ((q ^ (m - emin) : ℕ) : ZMod q) = 0 := by
+    have hpos : 0 < m - emin := Nat.sub_pos_of_lt hm
+    obtain ⟨d, hd⟩ : ∃ d, m - emin = d + 1 := ⟨_, (Nat.succ_pred_eq_of_pos hpos).symm⟩
+    rw [hd]
+    simp [ZMod.natCast_self]
+  have hk0 : (k : ZMod q) = 0 := by
+    rw [← hmod, hS, hS0]
+  have hdvd : q ∣ k := by
+    have hZ : (q : ℤ) ∣ (k : ℤ) :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd (k : ℤ) q).mp (by push_cast; exact hk0)
+    exact_mod_cast hZ
+  have hk_eq : k = q := by
+    have h1 : q ≤ k := Nat.le_of_dvd (by omega) hdvd
+    omega
+  -- 所有指数相等
+  have hfilter : Finset.univ.filter (fun t => e t = emin) = Finset.univ := by
+    apply Finset.eq_univ_of_card
+    rw [← hk, hk_eq]
+    exact (Fintype.card_fin q).symm
+  have hall : ∀ t, e t = emin := by
+    intro t
+    have hmem : t ∈ Finset.univ.filter (fun t => e t = emin) := by
+      rw [hfilter]
+      exact Finset.mem_univ t
+    exact (Finset.mem_filter.mp hmem).2
+  -- 于是和 = q^{emin+1}
+  have hsum_eq : ∑ t : Fin q, q ^ (e t) = q ^ (emin + 1) := by
+    rw [Finset.sum_congr rfl (fun t _ => by rw [hall t])]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, pow_succ, mul_comm]
+  have hme : m = emin + 1 := by
+    rw [hsum_eq] at h
+    exact (Nat.pow_right_injective hq h).symm
+  intro t
+  rw [hall t, hme]
+  omega
+
+/-! ## 一般 `q` 的 Carlitz 分母与指数 -/
+
+variable {K : Type*} [Field K]
+
+/-- 一般 `q` 的 Carlitz 分母：`D_0 = 1`，`D_{n+1} = (θ^{q^{n+1}} − θ)·D_n^q`。
+`q = 2` 时就是 `Carlitz.carlitzD`。 -/
+noncomputable def carlitzDGen (q : ℕ) (θ : K) : ℕ → K
+  | 0 => 1
+  | n + 1 => (θ ^ q ^ (n + 1) - θ) * carlitzDGen q θ n ^ q
+
+@[simp]
+theorem carlitzDGen_zero (q : ℕ) (θ : K) : carlitzDGen q θ 0 = 1 := rfl
+
+theorem carlitzDGen_succ (q : ℕ) (θ : K) (n : ℕ) :
+    carlitzDGen q θ (n + 1) = (θ ^ q ^ (n + 1) - θ) * carlitzDGen q θ n ^ q := rfl
+
+/-- 分母非零：若 `∀ m ≥ 1, θ^{q^m} ≠ θ`，则所有 `D_n ≠ 0`。 -/
+theorem carlitzDGen_ne_zero (q : ℕ) (θ : K)
+    (hD : ∀ m, 1 ≤ m → θ ^ q ^ m ≠ θ) (n : ℕ) : carlitzDGen q θ n ≠ 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [carlitzDGen_succ]
+      exact mul_ne_zero (sub_ne_zero.mpr (hD (n + 1) (by omega))) (pow_ne_zero _ ih)
+
+/-- 一般 `q` 的 Carlitz 指数：`exp_C = Σ_i z^{q^i} / D_i`。 -/
+noncomputable def expCarlitzGen (q : ℕ) (hq : 1 < q) (θ : K) : PowerSeries K :=
+  by
+  classical
+  exact PowerSeries.mk fun n =>
+    if h : ∃ i, n = q ^ i then (carlitzDGen q θ (Nat.log q n))⁻¹ else 0
+
+/-- `exp_C` 在 `q^i` 次项的系数为 `D_i⁻¹`。 -/
+theorem coeff_expCarlitzGen_pow (q : ℕ) (hq : 1 < q) (θ : K) (i : ℕ) :
+    PowerSeries.coeff (q ^ i) (expCarlitzGen q hq θ) = (carlitzDGen q θ i)⁻¹ := by
+  classical
+  rw [expCarlitzGen, PowerSeries.coeff_mk, dif_pos ⟨i, rfl⟩, Nat.log_pow hq i]
+
+/-- 非 `q` 的幂次项系数为零。 -/
+theorem coeff_expCarlitzGen_not_pow (q : ℕ) (hq : 1 < q) (θ : K) (n : ℕ)
+    (hn : ∀ i, n ≠ q ^ i) :
+    PowerSeries.coeff n (expCarlitzGen q hq θ) = 0 := by
+  classical
+  rw [expCarlitzGen, PowerSeries.coeff_mk, dif_neg (fun ⟨i, hi⟩ => hn i hi)]
+
+/-- 一次项系数为 `1`（归一化 `z`）。 -/
+theorem coeff_expCarlitzGen_one (q : ℕ) (hq : 1 < q) (θ : K) :
+    PowerSeries.coeff 1 (expCarlitzGen q hq θ) = 1 := by
+  show PowerSeries.coeff (q ^ 0) (expCarlitzGen q hq θ) = 1
+  rw [coeff_expCarlitzGen_pow, carlitzDGen_zero, inv_one]
+
+end CarlitzGen
+end Positive
+end FormalDerivativeSchanuel
