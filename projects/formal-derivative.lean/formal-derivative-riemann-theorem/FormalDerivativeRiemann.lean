@@ -129,6 +129,7 @@ import FormalDerivativeRiemann.DiagonalQuadFiber
 import FormalDerivativeRiemann.DiagonalQuadBound
 import FormalDerivativeRiemann.DiagonalThreeNotDvd
 import FormalDerivativeRiemann.DiagonalAllFields
+import FormalDerivativeRiemann.DiagonalCharTwo
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
