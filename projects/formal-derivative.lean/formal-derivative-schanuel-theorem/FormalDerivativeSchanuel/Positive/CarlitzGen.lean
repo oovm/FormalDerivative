@@ -1,8 +1,10 @@
 import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Log
 import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.Expand
 
 /-!
 # 一般 `q` 的对角引理（25 号 · 「验收按所有 q」的算术核心）
@@ -187,6 +189,33 @@ theorem coeff_expCarlitzGen_one (q : ℕ) (hq : 1 < q) (θ : K) :
     PowerSeries.coeff 1 (expCarlitzGen q hq θ) = 1 := by
   show PowerSeries.coeff (q ^ 0) (expCarlitzGen q hq θ) = 1
   rw [coeff_expCarlitzGen_pow, carlitzDGen_zero, inv_one]
+
+variable {K : Type*} [Field K] {q : ℕ} [ExpChar K q]
+
+/-- **`exp_C^q` 的系数**：`q ∤ n` 时为零；`n = q·m` 时为 `frobenius(c_m)`。
+
+这取代了 `q = 2` 时逐对 swap 的卷积论证：对任意素 `q`，`exp_C^q` 的系数只在
+`q` 的倍数位置非零，且该位置系数是原系数的 `q` 次幂。 -/
+theorem coeff_expCarlitzGen_pow' (hq : q.Prime) (θ : K) (n : ℕ) :
+    PowerSeries.coeff n (expCarlitzGen q hq.one_lt θ ^ q)
+      = if h : q ∣ n then frobenius K q (PowerSeries.coeff (n / q)
+          (expCarlitzGen q hq.one_lt θ)) else 0 := by
+  classical
+  have hmain : expCarlitzGen q hq.one_lt θ ^ q
+      = PowerSeries.map (frobenius K q) (PowerSeries.expand q hq.ne_zero
+          (expCarlitzGen q hq.one_lt θ)) :=
+    (PowerSeries.map_frobenius_expand (p := q) (hp := hq.ne_zero)).symm
+  rw [hmain]
+  by_cases h : q ∣ n
+  · obtain ⟨m, rfl⟩ := h
+    rw [dif_pos (dvd_mul_right q m), PowerSeries.coeff_map, PowerSeries.coeff_expand_mul]
+    have hdiv : (q * m) / q = m := by
+      rw [Nat.mul_comm q m, Nat.mul_div_cancel _ hq.pos]
+    rw [hdiv]
+  · simp only [dif_neg h, PowerSeries.coeff_map,
+      PowerSeries.coeff_expand_of_not_dvd (p := q) (hp := hq.ne_zero) (m := n) (φ :=
+        expCarlitzGen q hq.one_lt θ) h]
+    simp
 
 end CarlitzGen
 end Positive
