@@ -475,3 +475,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_pow
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_not_pow
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_one
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_pow'
