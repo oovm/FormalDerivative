@@ -994,3 +994,10 @@ open FormalDerivativeRiemann
 #print axioms Diagonal.sum_cubic_x4_sub_one_eq_zero_of_char_two
 #print axioms Diagonal.diagonal_affine_eq_card_of_char_two
 #print axioms Diagonal.diagonal_projective_bound_all
+
+-- 一般次幂纤维与几何和（逻辑块 F3-a）
+#print axioms PowerFiber.geom_sum_range_eq_zero
+#print axioms PowerFiber.geom_sum_range_dichotomy
+#print axioms PowerFiber.apply_eq_one_of_pow
+#print axioms PowerFiber.pow_of_apply_eq_one
+#print axioms PowerFiber.fiber_pow_char
