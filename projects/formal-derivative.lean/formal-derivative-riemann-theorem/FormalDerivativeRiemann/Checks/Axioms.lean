@@ -1001,3 +1001,7 @@ open FormalDerivativeRiemann
 #print axioms PowerFiber.apply_eq_one_of_pow
 #print axioms PowerFiber.pow_of_apply_eq_one
 #print axioms PowerFiber.fiber_pow_char
+
+-- Fermat 型 Jacobi 展开（逻辑块 F3-b）
+#print axioms PowerFiber.Icc_one_pred_eq_erase_range
+#print axioms PowerFiber.sum_pow_sub_jacobi
