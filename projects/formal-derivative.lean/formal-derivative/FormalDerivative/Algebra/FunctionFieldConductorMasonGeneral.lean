@@ -33,7 +33,6 @@ set_option maxHeartbeats 2000000
 theorem mason_conductorized_general
     {θ cond : ringOfIntegers F K}
     (hcond0 : cond ≠ 0) (hcond : cond ∈ conductor F[X] θ)
-    (hmon : (Algebra.adjoin F[X] {θ} : Subalgebra F[X] (ringOfIntegers F K)) = ⊤)
     (hmono : Algebra.adjoin F⟮X⟯ {(θ : K)} = ⊤)
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
@@ -56,7 +55,7 @@ theorem mason_conductorized_general
       Finsupp.embDomain_of_notMem_range Function.Embedding.inr Einfty (Sum.inl Q)
         (by rintro ⟨y, hy⟩; cases hy),
       add_zero, enlargedDifferentDivisor_inl]
-    exact finitePlace_localBound_conductor F K hcond0 hcond hmon hmono D hD hDmap
+    exact finitePlace_localBound_conductor F K hcond0 hcond hmono D hD hDmap
       ha hb hc hab hW hW0 Q
   · have h1 : enlargedDifferentDivisor F K θ cond hcond0 (Sum.inr Q) = 0 :=
       enlargedDifferentDivisor_inr F K θ cond hcond0 Q

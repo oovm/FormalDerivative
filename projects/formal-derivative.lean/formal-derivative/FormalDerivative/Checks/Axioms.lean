@@ -372,3 +372,13 @@ open FormalDerivative
 #print axioms Conductorized.placeOrder_derivative_ge_sub_one
 #print axioms Conductorized.finitePlace_localBound_conductor
 #print axioms Conductorized.mason_conductorized_general
+/-! ## 倒数图 conductor 校正与完整装配（导子化路线第六块终） -/
+
+#print axioms infinityConductor_ne_bot
+#print axioms infinityDifferentExponent_add_conductorExponent_eq_infinityOrder_minpoly_deriv
+#print axioms infinityOrder_reciprocalDerivation_aeval_ge_neg
+#print axioms infinityOrder_reciprocalDerivation_integers_ge_neg_enlarged
+#print axioms infinityEinftyConductorized_apply
+#print axioms ConductorizedInfinity.infinityPlace_localBound_conductor
+#print axioms mason_conductorized_full_general
+#print axioms exists_conductor_data
