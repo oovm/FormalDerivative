@@ -217,6 +217,82 @@ theorem coeff_expCarlitzGen_pow' (hq : q.Prime) (θ : K) (n : ℕ) :
         expCarlitzGen q hq.one_lt θ) h]
     simp
 
+/-- **`exp_C^q` 的系数（乘式指标）**：`q·m` 处为 `frobenius(c_m)`。 -/
+theorem coeff_expCarlitzGen_pow_mul (hq : q.Prime) (θ : K) (m : ℕ) :
+    PowerSeries.coeff (q * m) (expCarlitzGen q hq.one_lt θ ^ q)
+      = frobenius K q (PowerSeries.coeff m (expCarlitzGen q hq.one_lt θ)) := by
+  classical
+  have hmain : expCarlitzGen q hq.one_lt θ ^ q
+      = PowerSeries.map (frobenius K q) (PowerSeries.expand q hq.ne_zero
+          (expCarlitzGen q hq.one_lt θ)) :=
+    (PowerSeries.map_frobenius_expand (p := q) (hp := hq.ne_zero)).symm
+  rw [hmain, PowerSeries.coeff_map, PowerSeries.coeff_expand_mul]
+
+/-! ## 一般素 `q` 的函数方程 -/
+
+/-- `exp_C(θz)` 的系数刻画：`θ^n · c_n`。 -/
+noncomputable def expCarlitzGenTheta (q : ℕ) (hq : 1 < q) (θ : K) : PowerSeries K :=
+  PowerSeries.mk fun n => θ ^ n * PowerSeries.coeff n (expCarlitzGen q hq θ)
+
+/-- **一般素 `q` 的 Carlitz 模相容性**：
+`exp_C(θz) = θ·exp_C(z) + exp_C(z)^q`。
+
+这是 25 号归一化 `C_θ(X) = θX + X^q` 下的交换性 `exp_C ∘ C_θ = C_θ ∘ exp_C`，
+对任意素 `q` 成立（`q = 2` 的情形见 `Carlitz.expCarlitz_theta`）。 -/
+theorem expCarlitzGen_theta (hq : q.Prime) (θ : K)
+    (hD : ∀ m, 1 ≤ m → θ ^ q ^ m ≠ θ) :
+    expCarlitzGenTheta q hq.one_lt θ
+      = PowerSeries.C θ * expCarlitzGen q hq.one_lt θ
+        + expCarlitzGen q hq.one_lt θ ^ q := by
+  classical
+  ext n
+  rw [expCarlitzGenTheta, PowerSeries.coeff_mk, map_add, PowerSeries.coeff_C_mul,
+    coeff_expCarlitzGen_pow' hq θ n]
+  by_cases h : ∃ i, n = q ^ i
+  · obtain ⟨i, rfl⟩ := h
+    rcases i with _|i
+    · -- n = 1 = q^0
+      rw [pow_zero]
+      rw [coeff_expCarlitzGen_one]
+      have hnd : ¬ q ∣ 1 := by
+        intro hd
+        have h1 := Nat.le_of_dvd (by norm_num) hd
+        have h2 := hq.two_le
+        omega
+      rw [dif_neg hnd]
+      ring
+    · -- n = q^{i+1}
+      rw [coeff_expCarlitzGen_pow q hq.one_lt θ (i + 1)]
+      have hpow : q ^ (i + 1) = q * q ^ i := by rw [pow_succ]; ring
+      have hdiv : q * q ^ i / q = q ^ i := by
+        rw [Nat.mul_comm q (q ^ i)]
+        exact Nat.mul_div_cancel _ hq.pos
+      rw [hpow, dif_pos (dvd_mul_right q (q ^ i)), hdiv,
+        coeff_expCarlitzGen_pow q hq.one_lt θ i, carlitzDGen_succ, frobenius_def]
+      have hne : carlitzDGen q θ i ≠ 0 := carlitzDGen_ne_zero q θ hD i
+      have hsub : θ ^ q ^ (i + 1) - θ ≠ 0 := sub_ne_zero.mpr (hD (i + 1) (by omega))
+      have hdi : (θ ^ q ^ (i + 1) - θ) * carlitzDGen q θ i ^ q ≠ 0 :=
+        mul_ne_zero hsub (pow_ne_zero _ hne)
+      rw [inv_pow]
+      field_simp
+      ring
+  · -- n 不是 q 的幂
+    have hn : ∀ i, n ≠ q ^ i := fun i hi => h ⟨i, hi⟩
+    rw [coeff_expCarlitzGen_not_pow q hq.one_lt θ n hn]
+    by_cases hqdn : q ∣ n
+    · obtain ⟨m, rfl⟩ := hqdn
+      have hm : ¬ ∃ i, m = q ^ i := by
+        rintro ⟨i, hi⟩
+        exact h ⟨i + 1, by rw [hi, pow_succ]; ring⟩
+      have hdivm : q * m / q = m := by
+        rw [Nat.mul_comm q m]
+        exact Nat.mul_div_cancel _ hq.pos
+      rw [dif_pos (dvd_mul_right q m), hdivm,
+        coeff_expCarlitzGen_not_pow q hq.one_lt θ m (fun i hi => hm ⟨i, hi⟩)]
+      simp
+    · rw [dif_neg hqdn]
+      simp
+
 end CarlitzGen
 end Positive
 end FormalDerivativeSchanuel
