@@ -86,7 +86,6 @@ set_option maxHeartbeats 2000000 in
 /-- **单位界**：`ord_P(u) = 0` 时 `ord_P(D u) ≥ − v_P(𝔇)`。 -/
 theorem placeOrder_derivative_unit_ge
     (hcond0 : cond ≠ 0) (hcond : cond ∈ conductor F[X] θ)
-    (hmon : (Algebra.adjoin F[X] {θ} : Subalgebra F[X] (ringOfIntegers F K)) = ⊤)
     (hmono : Algebra.adjoin F⟮X⟯ {(θ : K)} = ⊤)
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
@@ -187,7 +186,6 @@ theorem placeOrder_pow (P : FinitePlace F K) {x : K} (hx : x ≠ 0) (n : ℕ) :
 /-- **O_K 精化**：`z ∈ O_K`、`D z ≠ 0` 时 `ord_P(D z) ≥ ord_P(z) − 1 − v_P(𝔇)`。 -/
 theorem placeOrder_derivative_integers_ge_sub_one
     (hcond0 : cond ≠ 0) (hcond : cond ∈ conductor F[X] θ)
-    (hmon : (Algebra.adjoin F[X] {θ} : Subalgebra F[X] (ringOfIntegers F K)) = ⊤)
     (hmono : Algebra.adjoin F⟮X⟯ {(θ : K)} = ⊤)
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
@@ -220,7 +218,7 @@ theorem placeOrder_derivative_integers_ge_sub_one
   have hDt : placeOrder F K P (D (t : K)) ≥ -(enlargedDifferentExponent F K θ cond P : ℤ) :=
     placeOrder_derivative_ge_neg_enlargedDifferentExponent F K hmono hcond0 hcond D hD hDmap P t
   have hDu : placeOrder F K P (D u) ≥ -(enlargedDifferentExponent F K θ cond P : ℤ) :=
-    placeOrder_derivative_unit_ge F K hcond0 hcond hmon hmono D hD hDmap P hu0 hut
+    placeOrder_derivative_unit_ge F K hcond0 hcond hmono D hD hDmap P hu0 hut
   rw [hvz, hDz]
   by_cases h1 : D ((t : K) ^ m) = 0
   · have hDu0 : D u ≠ 0 := by
@@ -283,7 +281,6 @@ theorem placeOrder_derivative_integers_ge_sub_one
 `ord_P(D y) ≥ ord_P(y) − 1 − v_P(𝔇)`。 -/
 theorem placeOrder_derivative_ge_sub_one_of_nonneg
     (hcond0 : cond ≠ 0) (hcond : cond ∈ conductor F[X] θ)
-    (hmon : (Algebra.adjoin F[X] {θ} : Subalgebra F[X] (ringOfIntegers F K)) = ⊤)
     (hmono : Algebra.adjoin F⟮X⟯ {(θ : K)} = ⊤)
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
@@ -317,7 +314,7 @@ theorem placeOrder_derivative_ge_sub_one_of_nonneg
     placeOrder_derivative_ge_neg_enlargedDifferentExponent F K hmono hcond0 hcond D hD hDmap P d
   have hDn : D (n : K) ≠ 0 → placeOrder F K P (D (n : K)) ≥
       placeOrder F K P (n : K) - 1 - (enlargedDifferentExponent F K θ cond P : ℤ) :=
-    placeOrder_derivative_integers_ge_sub_one F K hcond0 hcond hmon hmono D hD hDmap P n
+    placeOrder_derivative_integers_ge_sub_one F K hcond0 hcond hmono D hD hDmap P n
   have hy' : y = (n : K) / (d : K) := by
     rw [div_eq_mul_inv, ← hnd]
     field_simp [hdK]
@@ -372,7 +369,6 @@ theorem placeOrder_derivative_ge_sub_one_of_nonneg
 /-- **一般元素界**：`D y ≠ 0` 时 `ord_P(D y) ≥ ord_P(y) − 1 − v_P(𝔇)`。 -/
 theorem placeOrder_derivative_ge_sub_one
     (hcond0 : cond ≠ 0) (hcond : cond ∈ conductor F[X] θ)
-    (hmon : (Algebra.adjoin F[X] {θ} : Subalgebra F[X] (ringOfIntegers F K)) = ⊤)
     (hmono : Algebra.adjoin F⟮X⟯ {(θ : K)} = ⊤)
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
@@ -381,7 +377,7 @@ theorem placeOrder_derivative_ge_sub_one
       placeOrder F K P y - 1 - (enlargedDifferentExponent F K θ cond P : ℤ) := by
   classical
   by_cases hy0 : (0 : ℤ) ≤ placeOrder F K P y
-  · exact placeOrder_derivative_ge_sub_one_of_nonneg F K hcond0 hcond hmon hmono D hD hDmap P hy hdy hy0
+  · exact placeOrder_derivative_ge_sub_one_of_nonneg F K hcond0 hcond hmono D hD hDmap P hy hdy hy0
   · have hy1 : placeOrder F K P y⁻¹ = -placeOrder F K P y := placeOrder_inv F K P y
     have hdinv : D (y⁻¹) ≠ 0 := by
       intro hh
@@ -391,7 +387,7 @@ theorem placeOrder_derivative_ge_sub_one
       exact hdy (mul_eq_zero.mp h1.symm |>.resolve_right (inv_ne_zero hy))
     have hneg : (0 : ℤ) ≤ placeOrder F K P y⁻¹ := by
       rw [hy1]; omega
-    have h := placeOrder_derivative_ge_sub_one_of_nonneg F K hcond0 hcond hmon hmono D hD hDmap P
+    have h := placeOrder_derivative_ge_sub_one_of_nonneg F K hcond0 hcond hmono D hD hDmap P
       (inv_ne_zero hy) hdinv hneg
     -- D y = −y² · D (y⁻¹)
     have hDy : D y = -(y ^ 2) * D (y⁻¹) := by

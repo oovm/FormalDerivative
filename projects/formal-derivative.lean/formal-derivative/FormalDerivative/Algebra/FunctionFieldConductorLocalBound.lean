@@ -33,7 +33,6 @@ set_option maxHeartbeats 2000000
 `ord_P(W) ≥ ord_P(u) + ord_P(y) − 1 − v_P(𝔇)`。 -/
 theorem wronskian_pair_ge
     (hcond0 : cond ≠ 0) (hcond : cond ∈ conductor F[X] θ)
-    (hmon : (Algebra.adjoin F[X] {θ} : Subalgebra F[X] (ringOfIntegers F K)) = ⊤)
     (hmono : Algebra.adjoin F⟮X⟯ {(θ : K)} = ⊤)
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
@@ -49,11 +48,11 @@ theorem wronskian_pair_ge
       rw [hW, h1, mul_zero, hh, mul_zero, sub_zero] at hW0
       exact hW0 rfl
     rw [h1, mul_zero, zero_sub, placeOrder_neg, placeOrder_mul F K P hu h2]
-    have := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmon hmono D hD hDmap P hy h2
+    have := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmono D hD hDmap P hy h2
     omega
   · by_cases h2 : D y = 0
     · rw [h2, mul_zero, sub_zero, placeOrder_mul F K P hy h1]
-      have := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmon hmono D hD hDmap P hu h1
+      have := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmono D hD hDmap P hu h1
       omega
     · have hmin := placeOrder_add_ge_min F K P (x := y * D u) (y := -(u * D y))
         (by intro hh; rw [add_eq_zero_iff_eq_neg, neg_neg] at hh; exact hW0 (by rw [hW]; exact sub_eq_zero.mpr hh))
@@ -63,8 +62,8 @@ theorem wronskian_pair_ge
       have h4 : placeOrder F K P (-(u * D y)) =
           placeOrder F K P u + placeOrder F K P (D y) := by
         rw [placeOrder_neg, placeOrder_mul F K P hu h2]
-      have h5 := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmon hmono D hD hDmap P hu h1
-      have h6 := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmon hmono D hD hDmap P hy h2
+      have h5 := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmono D hD hDmap P hu h1
+      have h6 := placeOrder_derivative_ge_sub_one F K hcond0 hcond hmono D hD hDmap P hy h2
       rw [h3, h4] at hmin
       simp only [sub_eq_add_neg] at hmin ⊢
       omega
@@ -114,7 +113,6 @@ theorem three_eq_iff_spread_zero (va vb vc : ℤ) :
 在有限位置成立。 -/
 theorem finitePlace_localBound_conductor
     (hcond0 : cond ≠ 0) (hcond : cond ∈ conductor F[X] θ)
-    (hmon : (Algebra.adjoin F[X] {θ} : Subalgebra F[X] (ringOfIntegers F K)) = ⊤)
     (hmono : Algebra.adjoin F⟮X⟯ {(θ : K)} = ⊤)
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
@@ -160,7 +158,7 @@ theorem finitePlace_localBound_conductor
       rw [h1', h2']
       omega
     have hdu : placeOrder F K P (D (a / c)) ≥ -n :=
-      placeOrder_derivative_unit_ge F K hcond0 hcond hmon hmono D hD hDmap P hu hvu
+      placeOrder_derivative_unit_ge F K hcond0 hcond hmono D hD hDmap P hu hvu
     have hWv : placeOrder F K P (c ^ 2 * D (a / c)) =
         2 * vc + placeOrder F K P (D (a / c)) := by
       rw [placeOrder_mul F K P (pow_ne_zero 2 hc) hDinv, placeOrder_pow F K P hc 2, hvc]
@@ -186,10 +184,10 @@ theorem finitePlace_localBound_conductor
       have hW' : W = b * D a - a * D b := by
         rw [hW, hpair]
         ring
-      have := wronskian_pair_ge F K hcond0 hcond hmon hmono D hD hDmap P ha hb hW' hW0
+      have := wronskian_pair_ge F K hcond0 hcond hmono D hD hDmap P ha hb hW' hW0
       simpa [hva, hvb] using this
     · intro heq
-      have := wronskian_pair_ge F K hcond0 hcond hmon hmono D hD hDmap P ha hc hW hW0
+      have := wronskian_pair_ge F K hcond0 hcond hmono D hD hDmap P ha hc hW hW0
       simpa [hva, hvc] using this
 
 
