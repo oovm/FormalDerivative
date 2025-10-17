@@ -6,6 +6,8 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.Expand
 
+import FormalDerivativeSchanuel.Positive.Carlitz
+
 /-!
 # 一般 `q` 的对角引理（25 号 · 「验收按所有 q」的算术核心）
 
@@ -292,6 +294,29 @@ theorem expCarlitzGen_theta (hq : q.Prime) (θ : K)
       simp
     · rw [dif_neg hqdn]
       simp
+
+/-! ## 与 `q = 2` 专用层的对接
+
+`Positive.Carlitz` 与 `Positive.CarlitzFuncEq` 是 `q = 2` 的独立实现。
+下面的桥接引理保证两层完全一致，避免并行开发产生漂移。 -/
+
+/-- `q = 2` 时一般分母退化为 `Carlitz.carlitzD`。 -/
+theorem carlitzDGen_two_eq {K : Type*} [Field K] [CharP K 2] (θ : K) (n : ℕ) :
+    carlitzDGen 2 θ n = Carlitz.carlitzD θ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [carlitzDGen_succ, ih, Carlitz.carlitzD_succ]
+
+/-- `q = 2` 时一般指数等于 `Carlitz.expCarlitz`。 -/
+theorem expCarlitzGen_two_eq {K : Type*} [Field K] [CharP K 2] (θ : K) :
+    expCarlitzGen 2 (by norm_num) θ = Carlitz.expCarlitz θ := by
+  classical
+  ext n
+  rw [expCarlitzGen, Carlitz.expCarlitz, PowerSeries.coeff_mk, PowerSeries.coeff_mk]
+  by_cases h : ∃ i, n = 2 ^ i
+  · rw [dif_pos h, dif_pos h, carlitzDGen_two_eq]
+  · rw [dif_neg h, dif_neg h]
 
 end CarlitzGen
 end Positive
