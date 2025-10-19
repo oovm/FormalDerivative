@@ -1005,3 +1005,9 @@ open FormalDerivativeRiemann
 -- Fermat 型 Jacobi 展开（逻辑块 F3-b）
 #print axioms PowerFiber.Icc_one_pred_eq_erase_range
 #print axioms PowerFiber.sum_pow_sub_jacobi
+
+-- Fermat 曲线 Weil 界（逻辑块 F3-c）
+#print axioms PowerFiber.apply_ne_zero
+#print axioms PowerFiber.norm_apply_eq_one
+#print axioms PowerFiber.norm_sum_pow_sub_le
+#print axioms PowerFiber.fermat_affine_bound
