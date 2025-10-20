@@ -479,3 +479,6 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.expCarlitzGen_theta
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.carlitzDGen_two_eq
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.expCarlitzGen_two_eq
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.one_lt_prime_pow
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_pow_prime_pow
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.expCarlitzGen_theta_prime_pow

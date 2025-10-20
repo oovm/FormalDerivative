@@ -295,6 +295,110 @@ theorem expCarlitzGen_theta (hq : q.Prime) (θ : K)
     · rw [dif_neg hqdn]
       simp
 
+/-! ## 素数幂 `q = p^f`（25 号「验收按所有 q」）
+
+`ExpChar K q` 按定义只允许素 `q`（或 `q = 1`），所以素数幂情形必须改写成
+`p`-Frobenius 的 `f` 次迭代：`exp_C^{p^f} = map (iterateFrobenius K p f) (expand (p^f) exp_C)`，
+由 `PowerSeries.map_iterateFrobenius_expand` 给出。系数与函数方程的论证与素 `q` 逐字平行。 -/
+
+section PrimePower
+
+variable {K : Type*} [Field K] {p : ℕ} [ExpChar K p]
+
+/-- 素数幂 `p^f`（`f ≥ 1`）大于 `1`。 -/
+theorem one_lt_prime_pow (hp : p.Prime) {f : ℕ} (hf : 1 ≤ f) : 1 < p ^ f :=
+  one_lt_pow' hp.one_lt (by omega)
+
+/-- **`exp_C^{p^f}` 的系数**：`p^f ∤ n` 时为零；`n = p^f·m` 时为
+`iterateFrobenius K p f (c_m) = c_m^{p^f}`。 -/
+theorem coeff_expCarlitzGen_pow_prime_pow (hp : p.Prime) {f : ℕ} (hf : 1 ≤ f)
+    (θ : K) (n : ℕ) :
+    PowerSeries.coeff n (expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ ^ p ^ f)
+      = if h : p ^ f ∣ n then
+          iterateFrobenius K p f
+            (PowerSeries.coeff (n / p ^ f)
+              (expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ))
+        else 0 := by
+  classical
+  have hmain : expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ ^ p ^ f
+      = PowerSeries.map (iterateFrobenius K p f)
+          (PowerSeries.expand (p ^ f) (pow_ne_zero f hp.ne_zero)
+            (expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ)) :=
+    (PowerSeries.map_iterateFrobenius_expand (p := p) (hp := hp.ne_zero)
+      (f := expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ) (n := f)).symm
+  rw [hmain]
+  by_cases h : p ^ f ∣ n
+  · obtain ⟨m, rfl⟩ := h
+    rw [dif_pos (dvd_mul_right (p ^ f) m), PowerSeries.coeff_map,
+      PowerSeries.coeff_expand_mul]
+    have hdiv : (p ^ f * m) / p ^ f = m := by
+      rw [Nat.mul_comm (p ^ f) m]
+      exact Nat.mul_div_cancel _ (pow_pos hp.pos f)
+    rw [hdiv]
+  · simp only [dif_neg h, PowerSeries.coeff_map,
+      PowerSeries.coeff_expand_of_not_dvd (p := p ^ f) (hp := pow_ne_zero f hp.ne_zero)
+        (m := n) (φ := expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ) h]
+    simp
+
+/-- **素数幂 `q = p^f` 的 Carlitz 模相容性**：
+`exp_C(θz) = θ·exp_C(z) + exp_C(z)^{p^f}`。 -/
+theorem expCarlitzGen_theta_prime_pow (hp : p.Prime) {f : ℕ} (hf : 1 ≤ f) (θ : K)
+    (hD : ∀ m, 1 ≤ m → θ ^ ((p ^ f) ^ m) ≠ θ) :
+    expCarlitzGenTheta (p ^ f) (one_lt_prime_pow hp hf) θ
+      = PowerSeries.C θ * expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ
+        + expCarlitzGen (p ^ f) (one_lt_prime_pow hp hf) θ ^ p ^ f := by
+  classical
+  ext n
+  rw [expCarlitzGenTheta, PowerSeries.coeff_mk, map_add, PowerSeries.coeff_C_mul,
+    coeff_expCarlitzGen_pow_prime_pow hp hf θ n]
+  by_cases h : ∃ i, n = (p ^ f) ^ i
+  · obtain ⟨i, rfl⟩ := h
+    rcases i with _ | i
+    · rw [pow_zero, coeff_expCarlitzGen_one]
+      have hnd : ¬ p ^ f ∣ 1 := by
+        intro hd
+        have h1 := Nat.le_of_dvd (by norm_num) hd
+        have h2 : 2 ≤ p ^ f := by
+          have := one_lt_prime_pow hp hf
+          omega
+        omega
+      rw [dif_neg hnd]
+      ring
+    · rw [coeff_expCarlitzGen_pow (p ^ f) (one_lt_prime_pow hp hf) θ (i + 1)]
+      have hpow : (p ^ f) ^ (i + 1) = p ^ f * (p ^ f) ^ i := by rw [pow_succ]; ring
+      have hdiv : p ^ f * (p ^ f) ^ i / (p ^ f) = (p ^ f) ^ i := by
+        rw [Nat.mul_comm (p ^ f) ((p ^ f) ^ i)]
+        exact Nat.mul_div_cancel _ (pow_pos hp.pos f)
+      rw [hpow, dif_pos (dvd_mul_right (p ^ f) ((p ^ f) ^ i)), hdiv,
+        coeff_expCarlitzGen_pow (p ^ f) (one_lt_prime_pow hp hf) θ i, carlitzDGen_succ,
+        iterateFrobenius_def]
+      have hne : carlitzDGen (p ^ f) θ i ≠ 0 := carlitzDGen_ne_zero (p ^ f) θ hD i
+      have hsub : θ ^ ((p ^ f) ^ (i + 1)) - θ ≠ 0 :=
+        sub_ne_zero.mpr (hD (i + 1) (by omega))
+      have hdi : (θ ^ ((p ^ f) ^ (i + 1)) - θ) * carlitzDGen (p ^ f) θ i ^ (p ^ f) ≠ 0 :=
+        mul_ne_zero hsub (pow_ne_zero _ hne)
+      rw [inv_pow]
+      field_simp
+      ring
+  · have hn : ∀ i, n ≠ (p ^ f) ^ i := fun i hi => h ⟨i, hi⟩
+    rw [coeff_expCarlitzGen_not_pow (p ^ f) (one_lt_prime_pow hp hf) θ n hn]
+    by_cases hqdn : p ^ f ∣ n
+    · obtain ⟨m, rfl⟩ := hqdn
+      have hm : ¬ ∃ i, m = (p ^ f) ^ i := by
+        rintro ⟨i, hi⟩
+        exact h ⟨i + 1, by rw [hi, pow_succ]; ring⟩
+      have hdivm : p ^ f * m / (p ^ f) = m := by
+        rw [Nat.mul_comm (p ^ f) m]
+        exact Nat.mul_div_cancel _ (pow_pos hp.pos f)
+      rw [dif_pos (dvd_mul_right (p ^ f) m), hdivm,
+        coeff_expCarlitzGen_not_pow (p ^ f) (one_lt_prime_pow hp hf) θ m
+          (fun i hi => hm ⟨i, hi⟩)]
+      simp
+    · rw [dif_neg hqdn]
+      simp
+
+end PrimePower
+
 /-! ## 与 `q = 2` 专用层的对接
 
 `Positive.Carlitz` 与 `Positive.CarlitzFuncEq` 是 `q = 2` 的独立实现。
