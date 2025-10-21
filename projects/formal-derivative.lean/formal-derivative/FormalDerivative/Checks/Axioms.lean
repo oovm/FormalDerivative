@@ -381,4 +381,5 @@ open FormalDerivative
 #print axioms infinityEinftyConductorized_apply
 #print axioms ConductorizedInfinity.infinityPlace_localBound_conductor
 #print axioms mason_conductorized_full_general
+#print axioms mason_conductorized_exists
 #print axioms exists_conductor_data
