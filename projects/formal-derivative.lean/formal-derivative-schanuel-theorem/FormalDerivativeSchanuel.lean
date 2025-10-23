@@ -79,5 +79,6 @@ import FormalDerivativeSchanuel.Positive.OmegaCarlitz
 import FormalDerivativeSchanuel.Positive.OmegaPoly
 import FormalDerivativeSchanuel.Positive.OmegaValuation
 import FormalDerivativeSchanuel.Positive.OmegaLimit
+import FormalDerivativeSchanuel.Positive.OmegaSeries
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
