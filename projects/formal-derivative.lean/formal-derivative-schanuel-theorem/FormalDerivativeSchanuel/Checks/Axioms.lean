@@ -45,6 +45,7 @@ import FormalDerivativeSchanuel.Positive.OmegaValuation
 import FormalDerivativeSchanuel.Positive.OmegaLimit
 import FormalDerivativeSchanuel.Positive.OmegaSeries
 import FormalDerivativeSchanuel.Positive.OmegaGenValue
+import FormalDerivativeSchanuel.Positive.OmegaSquare
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -488,6 +489,20 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaAtThetaG_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_mul_omegaValueG
+
+/-! ## Ω 的系数逐项平方与扭转恒等式 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.sqCoeff_mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.sqCoeff_one
+#print axioms FormalDerivativeSchanuel.Positive.Omega.sqCoeff_one_sub_C_mul_X
+#print axioms FormalDerivativeSchanuel.Positive.Omega.coeff_omegaPS
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPoly_coe_succ
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPS_succ
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_pow_two_pow_sq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.one_sub_C_sq_X_mul_sqCoeff
+#print axioms FormalDerivativeSchanuel.Positive.Omega.coeff_sq_identity
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_coeff_omegaPS
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaCoeff_twist_coeff
 
 /-! ## Carlitz 周期对象 -/
 
