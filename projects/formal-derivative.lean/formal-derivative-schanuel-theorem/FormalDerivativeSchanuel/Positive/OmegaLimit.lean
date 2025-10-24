@@ -49,11 +49,12 @@ theorem v_omegaPart_succ_sub (N : ℕ) :
   push_cast
   ring
 
-/-- 估值判据：若 `v ∘ f → 0`，则 `f → 0`。 -/
-theorem tendsto_zero_of_valuation_tendsto {f : ℕ → KInf}
+/-- 估值判据：若 `v ∘ f → 0`，则 `f → 0`（任意值域为 `ℤᵐ⁰` 的赋值域）。 -/
+theorem tendsto_zero_of_valuation_tendsto {L : Type*} [Field L]
+    [Valued L (WithZero (Multiplicative ℤ))] {f : ℕ → L}
     (h : Tendsto (fun N => Valued.v (f N)) atTop (𝓝 0)) :
     Tendsto f atTop (𝓝 0) := by
-  rw [(Valued.hasBasis_nhds_zero KInf (WithZero (Multiplicative ℤ))).tendsto_right_iff]
+  rw [(Valued.hasBasis_nhds_zero L (WithZero (Multiplicative ℤ))).tendsto_right_iff]
   rintro γ -
   have hne : MonoidWithZeroHom.ValueGroup₀.embedding γ.1 ≠ (0 : WithZero (Multiplicative ℤ)) := by
     intro h
@@ -65,7 +66,7 @@ theorem tendsto_zero_of_valuation_tendsto {f : ℕ → KInf}
     (Γ₀ := WithZero (Multiplicative ℤ))).tendsto_right_iff.mp h
   filter_upwards [h' (WithZero.exp k) (fun h => WithZero.exp_ne_zero h)] with N hN
   exact (Valuation.restrict_lt_iff_lt_embedding
-    (v := (Valued.v : Valuation KInf (WithZero (Multiplicative ℤ))))
+    (v := (Valued.v : Valuation L (WithZero (Multiplicative ℤ))))
     (x := f N) (g := γ.1)).mpr (by rw [← hk]; exact hN)
 
 /-- 差异序列趋于零。 -/
@@ -99,12 +100,13 @@ theorem tendsto_omegaPart_succ_sub :
 
 /-! ## 极限 Ω(θ) -/
 
-/-- 跳跃趋于零 ⇒ Cauchy（非阿基米德望远镜求和）。 -/
-theorem cauchySeq_of_tendsto_sub {u : ℕ → KInf}
+/-- 跳跃趋于零 ⇒ Cauchy（非阿基米德望远镜求和，任意值域为 `ℤᵐ⁰` 的赋值域）。 -/
+theorem cauchySeq_of_tendsto_sub {L : Type*} [Field L]
+    [Valued L (WithZero (Multiplicative ℤ))] {u : ℕ → L}
     (h : Tendsto (fun n => u (n + 1) - u n) atTop (𝓝 0)) : CauchySeq u := by
   rw [cauchySeq_iff]
   intro V hV
-  rw [(Valued.hasBasis_uniformity KInf (WithZero (Multiplicative ℤ))).mem_iff] at hV
+  rw [(Valued.hasBasis_uniformity L (WithZero (Multiplicative ℤ))).mem_iff] at hV
   obtain ⟨γ, -, hγV⟩ := hV
   have hne : MonoidWithZeroHom.ValueGroup₀.embedding γ.1 ≠ (0 : WithZero (Multiplicative ℤ)) := by
     intro h0
@@ -113,12 +115,12 @@ theorem cauchySeq_of_tendsto_sub {u : ℕ → KInf}
       WithZero.exp m = MonoidWithZeroHom.ValueGroup₀.embedding γ.1 :=
     ⟨WithZero.log (MonoidWithZeroHom.ValueGroup₀.embedding γ.1), WithZero.exp_log hne⟩
   have hvstep : Tendsto (fun n => Valued.v.restrict (u (n + 1) - u n)) atTop (𝓝 0) := by
-    have hc := (Valued.continuous_valuation.tendsto (0 : KInf)).comp h
+    have hc := (Valued.continuous_valuation.tendsto (0 : L)).comp h
     simpa [Function.comp_def] using hc
   have hstep : ∀ᶠ n in atTop,
       Valued.v (u (n + 1) - u n) < MonoidWithZeroHom.ValueGroup₀.embedding γ.1 := by
-    have hb : (𝓝 (0 : (Valued.v : Valuation KInf (WithZero (Multiplicative ℤ))).ValueGroup₀)).HasBasis
-        (fun x : (Valued.v : Valuation KInf (WithZero (Multiplicative ℤ))).ValueGroup₀ => x ≠ 0)
+    have hb : (𝓝 (0 : (Valued.v : Valuation L (WithZero (Multiplicative ℤ))).ValueGroup₀)).HasBasis
+        (fun x : (Valued.v : Valuation L (WithZero (Multiplicative ℤ))).ValueGroup₀ => x ≠ 0)
         (fun x => Set.Iio x) := WithZeroTopology.hasBasis_nhds_zero
     have h' := hb.tendsto_right_iff.mp hvstep
     filter_upwards [h' γ.1 γ.ne_zero] with n hn
@@ -127,7 +129,7 @@ theorem cauchySeq_of_tendsto_sub {u : ℕ → KInf}
   refine ⟨N₀, fun k hk l hl => hγV ?_⟩
   show Valued.v.restrict (u l - u k) < γ.1
   rw [Valuation.restrict_lt_iff_lt_embedding (x := u l - u k) (g := γ.1)]
-  have hzero : Valued.v (0 : KInf) < MonoidWithZeroHom.ValueGroup₀.embedding γ.1 := by
+  have hzero : Valued.v (0 : L) < MonoidWithZeroHom.ValueGroup₀.embedding γ.1 := by
     rw [map_zero]
     exact zero_lt_iff.mpr hne
   have htel : ∀ d k : ℕ, N₀ ≤ k →

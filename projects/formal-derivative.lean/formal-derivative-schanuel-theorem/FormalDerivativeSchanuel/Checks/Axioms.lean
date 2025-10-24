@@ -44,6 +44,7 @@ import FormalDerivativeSchanuel.Positive.OmegaPoly
 import FormalDerivativeSchanuel.Positive.OmegaValuation
 import FormalDerivativeSchanuel.Positive.OmegaLimit
 import FormalDerivativeSchanuel.Positive.OmegaSeries
+import FormalDerivativeSchanuel.Positive.OmegaGenValue
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -471,6 +472,22 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaCoeff
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaCoeff_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaSeries_ne_zero
+
+/-! ## 任意有限域 q 的 Ω(θ) 与周期对象 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.two_le_card
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.thetaG_mul_uG_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_one_sub_theta_mul_uG_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_omegaPartG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaPartG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_omegaPartG_succ_sub
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_omegaPartG_succ_sub
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cauchySeq_omegaPartG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_omegaPartG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_omegaAtThetaG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaAtThetaG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_mul_omegaValueG
 
 /-! ## Carlitz 周期对象 -/
 
