@@ -46,6 +46,7 @@ import FormalDerivativeSchanuel.Positive.OmegaLimit
 import FormalDerivativeSchanuel.Positive.OmegaSeries
 import FormalDerivativeSchanuel.Positive.OmegaGenValue
 import FormalDerivativeSchanuel.Positive.OmegaSquare
+import FormalDerivativeSchanuel.Positive.OmegaHalf
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -503,6 +504,15 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.coeff_sq_identity
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_coeff_omegaPS
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaCoeff_twist_coeff
+
+/-! ## 半整数 Hahn 扩域（C∞ 片段） -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.embedHalf_uInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uHalf_sq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_uHalf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_uInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_coeff
+#print axioms FormalDerivativeSchanuel.Positive.Omega.embedHalf_coeff
 
 /-! ## Carlitz 周期对象 -/
 
