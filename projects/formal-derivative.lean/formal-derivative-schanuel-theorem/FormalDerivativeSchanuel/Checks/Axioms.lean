@@ -513,6 +513,14 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_uInf
 #print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_coeff
 #print axioms FormalDerivativeSchanuel.Positive.Omega.embedHalf_coeff
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frob_coeff
+#print axioms FormalDerivativeSchanuel.Positive.Omega.sum_swap_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.mul_self_eq_frob
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_frob
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frob_frobInv
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_sq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_embedHalf_omegaCoeff
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaSeries_twist
 
 /-! ## Carlitz 周期对象 -/
 
