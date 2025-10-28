@@ -47,6 +47,7 @@ import FormalDerivativeSchanuel.Positive.OmegaSeries
 import FormalDerivativeSchanuel.Positive.OmegaGenValue
 import FormalDerivativeSchanuel.Positive.OmegaSquare
 import FormalDerivativeSchanuel.Positive.OmegaHalf
+import FormalDerivativeSchanuel.Positive.OmegaHasse
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -521,6 +522,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_sq
 #print axioms FormalDerivativeSchanuel.Positive.Omega.frobInv_embedHalf_omegaCoeff
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaSeries_twist
+
+/-! ## 跨特征 Hasse 三角系统 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hassePS_map
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hassePS_one_sub_C_mul_X
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasse_twist
 
 /-! ## Carlitz 周期对象 -/
 
