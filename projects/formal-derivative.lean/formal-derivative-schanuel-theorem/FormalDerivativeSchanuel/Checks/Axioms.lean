@@ -48,6 +48,7 @@ import FormalDerivativeSchanuel.Positive.OmegaGenValue
 import FormalDerivativeSchanuel.Positive.OmegaSquare
 import FormalDerivativeSchanuel.Positive.OmegaHalf
 import FormalDerivativeSchanuel.Positive.OmegaHasse
+import FormalDerivativeSchanuel.Positive.OmegaHalfVal
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -528,6 +529,14 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hassePS_map
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hassePS_one_sub_C_mul_X
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hasse_twist
+
+/-! ## H 上的赋值 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.withZero_exp_max
+#print axioms FormalDerivativeSchanuel.Positive.Omega.neg_min_rat
+#print axioms FormalDerivativeSchanuel.Positive.Omega.order_mul_of_ne_zero'
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_single
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_uHalf
 
 /-! ## Carlitz 周期对象 -/
 
