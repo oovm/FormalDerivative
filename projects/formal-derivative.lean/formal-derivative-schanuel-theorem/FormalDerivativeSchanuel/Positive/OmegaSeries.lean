@@ -98,6 +98,62 @@ theorem v_coeff_omegaPoly_le_one (N j : ℕ) :
           _ = Valued.v (uInf ^ (2 ^ (N + 1))) := one_mul _
           _ ≤ 1 := v_uInf_pow_le_one (2 ^ (N + 1))
 
+/-- **次数界**：`Ω_N` 是 `N` 个线性因子之积，故 `coeff j Ω_N = 0`（`j > N`）。 -/
+theorem coeff_omegaPoly_eq_zero_of_lt (N j : ℕ) (hj : N < j) :
+    (omegaPoly N).coeff j = 0 := by
+  induction N generalizing j with
+  | zero =>
+      rw [omegaPoly, Finset.range_zero, Finset.prod_empty, Polynomial.coeff_one,
+        if_neg (Nat.ne_of_gt hj)]
+  | succ N ih =>
+      rcases j with _ | k
+      · omega
+      · rw [coeff_omegaPoly_succ_succ N k]
+        have h1 : (omegaPoly N).coeff (k + 1) = 0 := ih (k + 1) (by omega)
+        have h2 : (omegaPoly N).coeff k = 0 := ih k (by omega)
+        rw [h1, h2, zero_mul, sub_zero]
+
+/-- **系数赋值上界**：`v(coeff j Ω_N) ≤ exp(2 − 2^{j+1})`。
+最低次项是 `u^{2+4+…+2^j} = u^{2^{j+1}−2}`，其余项次数更高。 -/
+theorem v_coeff_omegaPoly_bound (N j : ℕ) :
+    Valued.v ((omegaPoly N).coeff j)
+      ≤ WithZero.exp ((2 : ℤ) - (2 : ℤ) ^ (j + 1)) := by
+  induction N generalizing j with
+  | zero =>
+      rcases j with _ | j
+      · rw [omegaPoly, Finset.range_zero, Finset.prod_empty, Polynomial.coeff_one,
+          if_pos rfl, map_one]
+        have h : ((2 : ℤ) - (2 : ℤ) ^ (0 + 1)) = 0 := by norm_num
+        rw [h, WithZero.exp_zero]
+      · rw [omegaPoly, Finset.range_zero, Finset.prod_empty, Polynomial.coeff_one,
+          if_neg (Nat.succ_ne_zero j), map_zero]
+        exact zero_le
+  | succ N ih =>
+      rcases j with _ | k
+      · rw [coeff_zero_omegaPoly, map_one]
+        have h : ((2 : ℤ) - (2 : ℤ) ^ (0 + 1)) = 0 := by norm_num
+        rw [h, WithZero.exp_zero]
+      · by_cases hdeg : N + 1 < k + 1
+        · rw [coeff_omegaPoly_eq_zero_of_lt (N + 1) (k + 1) hdeg, map_zero]
+          exact zero_le
+        · rw [coeff_omegaPoly_succ_succ N k, sub_eq_add_neg]
+          refine le_trans (Valuation.map_add Valued.v _ _) (max_le (ih (k + 1)) ?_)
+          rw [Valuation.map_neg, Valuation.map_mul, v_uInf_pow']
+          calc Valued.v ((omegaPoly N).coeff k) * WithZero.exp (-(2 ^ (N + 1) : ℤ))
+              ≤ WithZero.exp ((2 : ℤ) - (2 : ℤ) ^ (k + 1))
+                  * WithZero.exp (-(2 ^ (N + 1) : ℤ)) := mul_le_mul_left (ih k) _
+            _ = WithZero.exp (((2 : ℤ) - (2 : ℤ) ^ (k + 1)) + -(2 ^ (N + 1) : ℤ)) :=
+                withZero_exp_mul _ _
+            _ ≤ WithZero.exp ((2 : ℤ) - (2 : ℤ) ^ (k + 1 + 1)) := by
+                rw [WithZero.exp_le_exp]
+                have hk : k ≤ N := by omega
+                have hp : (2 : ℤ) ^ (k + 1) ≤ (2 : ℤ) ^ (N + 1) :=
+                  pow_le_pow_right₀ (by norm_num) (by omega)
+                have hs : (2 : ℤ) ^ (k + 1 + 1) = (2 : ℤ) ^ (k + 1) * 2 := by
+                  rw [pow_succ]
+                rw [hs]
+                omega
+
 /-! ## 系数序列的极限 -/
 
 /-- `exp(−2^{N+1}) → 0`。 -/
@@ -174,6 +230,23 @@ noncomputable def omegaCoeff (k : ℕ) : KInf :=
 theorem tendsto_omegaCoeff (k : ℕ) :
     Tendsto (fun N => (omegaPoly N).coeff k) atTop (𝓝 (omegaCoeff k)) :=
   Classical.choose_spec (cauchySeq_tendsto_of_complete (cauchySeq_coeff_omegaPoly k))
+
+/-- **赋值极限引理**：若 `f N → a` 且所有 `v(f N) ≤ B`，则 `v a ≤ B`。 -/
+theorem v_le_of_tendsto {a : KInf} {f : ℕ → KInf} {B : WithZero (Multiplicative ℤ)}
+    (h : Tendsto f atTop (𝓝 a)) (hB : ∀ N, Valued.v (f N) ≤ B) : Valued.v a ≤ B := by
+  by_cases ha : Valued.v a = 0
+  · rw [ha]
+    exact zero_le
+  · have hconst : {y : KInf | Valued.v y = Valued.v a} ∈ 𝓝 a :=
+      Valued.locally_const ha
+    obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (h.eventually hconst)
+    calc Valued.v a = Valued.v (f N) := (hN N le_rfl).symm
+      _ ≤ B := hB N
+
+/-- **`omegaCoeff` 的赋值上界**：`v(a_j) ≤ exp(2 − 2^{j+1})`。 -/
+theorem v_omegaCoeff_le (j : ℕ) :
+    Valued.v (omegaCoeff j) ≤ WithZero.exp ((2 : ℤ) - (2 : ℤ) ^ (j + 1)) :=
+  v_le_of_tendsto (tendsto_omegaCoeff j) fun N => v_coeff_omegaPoly_bound N j
 
 /-- **函数层 `Ω(t) ∈ k∞[[t]]`**：系数为 `omegaCoeff`。 -/
 noncomputable def omegaSeries : PowerSeries KInf := PowerSeries.mk omegaCoeff
