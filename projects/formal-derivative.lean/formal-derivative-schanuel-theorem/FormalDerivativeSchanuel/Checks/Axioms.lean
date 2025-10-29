@@ -49,6 +49,7 @@ import FormalDerivativeSchanuel.Positive.OmegaSquare
 import FormalDerivativeSchanuel.Positive.OmegaHalf
 import FormalDerivativeSchanuel.Positive.OmegaHasse
 import FormalDerivativeSchanuel.Positive.OmegaHalfVal
+import FormalDerivativeSchanuel.Positive.OmegaHalfEmbed
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -541,6 +542,17 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.order_mul_of_ne_zero'
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_single
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_uHalf
+
+/-! ## embedHalf 的序与赋值 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.embedHalf_eq_embDomain
+#print axioms FormalDerivativeSchanuel.Positive.Omega.embedHalf_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.embedHalf_order_of_ne
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_of_ne
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_eq_exp_neg_order
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_uInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_thetaInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_omegaCoeff_le
 
 /-! ## Carlitz 周期对象 -/
 
