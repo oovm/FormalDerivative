@@ -69,6 +69,21 @@ theorem tendsto_zero_of_valuation_tendsto {L : Type*} [Field L]
     (v := (Valued.v : Valuation L (WithZero (Multiplicative ℤ))))
     (x := f N) (g := γ.1)).mpr (by rw [← hk]; exact hN)
 
+/-- 估值判据（任意值群）：若 `v ∘ f → 0`，则 `f → 0`。 -/
+theorem tendsto_zero_of_valuation_tendsto' {L Γ₀ : Type*} [Field L]
+    [LinearOrderedCommGroupWithZero Γ₀] [Valued L Γ₀] {f : ℕ → L}
+    (h : Tendsto (fun N => Valued.v (f N)) atTop (𝓝 0)) :
+    Tendsto f atTop (𝓝 0) := by
+  rw [(Valued.hasBasis_nhds_zero L Γ₀).tendsto_right_iff]
+  rintro γ -
+  have hne : MonoidWithZeroHom.ValueGroup₀.embedding γ.1 ≠ (0 : Γ₀) := by
+    intro h0
+    exact γ.ne_zero (MonoidWithZeroHom.ValueGroup₀.embedding_strictMono.injective (by simpa using h0))
+  have h' := (WithZeroTopology.hasBasis_nhds_zero (Γ₀ := Γ₀)).tendsto_right_iff.mp h
+  filter_upwards [h' (MonoidWithZeroHom.ValueGroup₀.embedding γ.1) hne] with N hN
+  exact (Valuation.restrict_lt_iff_lt_embedding
+    (v := (Valued.v : Valuation L Γ₀)) (x := f N) (g := γ.1)).mpr hN
+
 /-- 差异序列趋于零。 -/
 theorem tendsto_omegaPart_succ_sub :
     Tendsto (fun N => omegaPart (N + 1) - omegaPart N) atTop (𝓝 0) := by
