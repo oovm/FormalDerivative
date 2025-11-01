@@ -248,6 +248,68 @@ theorem v_omegaCoeff_le (j : ℕ) :
     Valued.v (omegaCoeff j) ≤ WithZero.exp ((2 : ℤ) - (2 : ℤ) ^ (j + 1)) :=
   v_le_of_tendsto (tendsto_omegaCoeff j) fun N => v_coeff_omegaPoly_bound N j
 
+/-! ## 系数与有限层系数之差 -/
+
+/-- **单步差异的赋值界**：`v(coeff j Ω_{N+1} − coeff j Ω_N) ≤ exp(−2^{N+1})`。 -/
+theorem v_coeff_succ_sub_le (N j : ℕ) :
+    Valued.v ((omegaPoly (N + 1)).coeff j - (omegaPoly N).coeff j)
+      ≤ WithZero.exp (-(2 ^ (N + 1) : ℤ)) := by
+  rcases j with _ | k
+  · have h : (omegaPoly (N + 1)).coeff 0 - (omegaPoly N).coeff 0 = 0 := by
+      rw [coeff_zero_omegaPoly, coeff_zero_omegaPoly, sub_self]
+    rw [h, map_zero]
+    exact zero_le
+  · have h : (omegaPoly (N + 1)).coeff (k + 1) - (omegaPoly N).coeff (k + 1)
+        = -((omegaPoly N).coeff k * uInf ^ (2 ^ (N + 1))) := by
+      rw [coeff_omegaPoly_succ_succ N k]
+      ring
+    rw [h, Valuation.map_neg, Valuation.map_mul, v_uInf_pow']
+    calc Valued.v ((omegaPoly N).coeff k) * WithZero.exp (-(2 ^ (N + 1) : ℤ))
+        ≤ 1 * WithZero.exp (-(2 ^ (N + 1) : ℤ)) :=
+          mul_le_mul_left (v_coeff_omegaPoly_le_one N k) _
+      _ = WithZero.exp (-(2 ^ (N + 1) : ℤ)) := one_mul _
+
+/-- **望远镜估计**：`v(coeff j Ω_M − coeff j Ω_N) ≤ exp(−2^{N+1})`（`N ≤ M`）。 -/
+theorem v_coeff_sub_le {N M : ℕ} (hNM : N ≤ M) (j : ℕ) :
+    Valued.v ((omegaPoly M).coeff j - (omegaPoly N).coeff j)
+      ≤ WithZero.exp (-(2 ^ (N + 1) : ℤ)) := by
+  induction M with
+  | zero =>
+      have hN0 : N = 0 := Nat.eq_zero_of_le_zero hNM
+      subst hN0
+      rw [sub_self, map_zero]
+      exact zero_le
+  | succ M ih =>
+      rcases Nat.eq_or_lt_of_le hNM with hEq | hLt
+      · subst hEq
+        rw [sub_self, map_zero]
+        exact zero_le
+      · have hNM' : N ≤ M := by omega
+        have hsplit : (omegaPoly (M + 1)).coeff j - (omegaPoly N).coeff j
+            = ((omegaPoly M).coeff j - (omegaPoly N).coeff j)
+              + ((omegaPoly (M + 1)).coeff j - (omegaPoly M).coeff j) := by
+          ring
+        rw [hsplit]
+        refine le_trans (Valuation.map_add Valued.v _ _) (max_le (ih hNM') ?_)
+        calc Valued.v ((omegaPoly (M + 1)).coeff j - (omegaPoly M).coeff j)
+            ≤ WithZero.exp (-(2 ^ (M + 1) : ℤ)) := v_coeff_succ_sub_le M j
+          _ ≤ WithZero.exp (-(2 ^ (N + 1) : ℤ)) := by
+              rw [WithZero.exp_le_exp]
+              have hp : (2 : ℤ) ^ (N + 1) ≤ (2 : ℤ) ^ (M + 1) :=
+                pow_le_pow_right₀ (by norm_num) (by omega)
+              omega
+
+/-- **极限层的差异界**：`v(a_j − coeff j Ω_N) ≤ exp(−2^{N+1})`（`j ≤ N`）。 -/
+theorem v_omegaCoeff_sub_coeff_le {N j : ℕ} (hj : j ≤ N) :
+    Valued.v (omegaCoeff j - (omegaPoly N).coeff j)
+      ≤ WithZero.exp (-(2 ^ (N + 1) : ℤ)) := by
+  have hlim : Tendsto (fun m : ℕ => (omegaPoly (m + N)).coeff j - (omegaPoly N).coeff j)
+      atTop (𝓝 (omegaCoeff j - (omegaPoly N).coeff j)) := by
+    have h1 : Tendsto (fun m : ℕ => (omegaPoly (m + N)).coeff j) atTop (𝓝 (omegaCoeff j)) :=
+      (tendsto_omegaCoeff j).comp (tendsto_add_atTop_nat N)
+    simpa using h1.sub tendsto_const_nhds
+  exact v_le_of_tendsto hlim fun m => v_coeff_sub_le (by omega : N ≤ m + N) j
+
 /-- **函数层 `Ω(t) ∈ k∞[[t]]`**：系数为 `omegaCoeff`。 -/
 noncomputable def omegaSeries : PowerSeries KInf := PowerSeries.mk omegaCoeff
 
