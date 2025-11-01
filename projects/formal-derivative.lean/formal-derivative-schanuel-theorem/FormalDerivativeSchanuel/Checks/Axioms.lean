@@ -462,6 +462,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPart_succ_sub
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaPart_succ_sub
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_zero_of_valuation_tendsto'
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaPart_succ_sub
 #print axioms FormalDerivativeSchanuel.Positive.Omega.cauchySeq_omegaPart
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaPart
