@@ -50,6 +50,7 @@ import FormalDerivativeSchanuel.Positive.OmegaHalf
 import FormalDerivativeSchanuel.Positive.OmegaHasse
 import FormalDerivativeSchanuel.Positive.OmegaHalfVal
 import FormalDerivativeSchanuel.Positive.OmegaHalfEmbed
+import FormalDerivativeSchanuel.Positive.OmegaZero
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -557,6 +558,21 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_uInf_pow
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_thetaInf_pow
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_omegaCoeff_le
+
+/-! ## Ω 在 θ^{2^i} 处取零 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_le_of_v_le
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_embedHalf_sub_coeff_le
+#print axioms FormalDerivativeSchanuel.Positive.Omega.natDegree_omegaPoly_le
+#print axioms FormalDerivativeSchanuel.Positive.Omega.embedHalf_eval_omegaPoly
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaEvalSum_eq_sum_sub
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_sum_le_of_forall
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaEvalSum_le
+#print axioms FormalDerivativeSchanuel.Positive.Omega.two_mul_le_two_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.eventually_nat_mul_two_pow_le_two_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_exp_neg_two_pow_rat
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_exp_eval_bound
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaEvalSum_zero
 
 /-! ## Carlitz 周期对象 -/
 
