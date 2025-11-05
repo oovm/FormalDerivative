@@ -52,6 +52,7 @@ import FormalDerivativeSchanuel.Positive.OmegaHalfVal
 import FormalDerivativeSchanuel.Positive.OmegaHalfEmbed
 import FormalDerivativeSchanuel.Positive.OmegaZero
 import FormalDerivativeSchanuel.Positive.OmegaZeroK
+import FormalDerivativeSchanuel.Positive.OmegaPow
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -585,6 +586,11 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.eventually_int_mul_two_pow_le_two_pow
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_exp_eval_bound_int
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaEvalSumK_zero
+
+/-! ## Ω 的幂的系数衰减 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.pow_div_add_pow_ge
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaSeries_pow_le
 
 /-! ## Carlitz 周期对象 -/
 
