@@ -88,5 +88,6 @@ import FormalDerivativeSchanuel.Positive.OmegaHalfVal
 import FormalDerivativeSchanuel.Positive.OmegaHalfEmbed
 import FormalDerivativeSchanuel.Positive.OmegaZero
 import FormalDerivativeSchanuel.Positive.OmegaZeroK
+import FormalDerivativeSchanuel.Positive.OmegaPow
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
