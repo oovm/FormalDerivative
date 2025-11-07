@@ -53,6 +53,7 @@ import FormalDerivativeSchanuel.Positive.OmegaHalfEmbed
 import FormalDerivativeSchanuel.Positive.OmegaZero
 import FormalDerivativeSchanuel.Positive.OmegaZeroK
 import FormalDerivativeSchanuel.Positive.OmegaPow
+import FormalDerivativeSchanuel.Positive.OmegaSummable
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -591,6 +592,14 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 
 #print axioms FormalDerivativeSchanuel.Positive.Omega.pow_div_add_pow_ge
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaSeries_pow_le
+
+/-! ## Ω^k 在零点处的可和性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.eventually_mul_le_two_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.eventually_pow_div_dominates
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_exp_pow_div
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaSeries_pow_mul_le
+#print axioms FormalDerivativeSchanuel.Positive.Omega.summable_coeff_pow_mul_zero
 
 /-! ## Carlitz 周期对象 -/
 
