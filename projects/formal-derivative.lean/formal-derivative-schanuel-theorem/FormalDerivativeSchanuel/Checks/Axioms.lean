@@ -55,6 +55,7 @@ import FormalDerivativeSchanuel.Positive.OmegaZeroK
 import FormalDerivativeSchanuel.Positive.OmegaPow
 import FormalDerivativeSchanuel.Positive.OmegaSummable
 import FormalDerivativeSchanuel.Positive.OmegaEval
+import FormalDerivativeSchanuel.Positive.OmegaPolySubst
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -612,6 +613,14 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_lt_of_tendsto
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_tsum_lt_of_lt
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_eval_zero_of_coeff_bound
+
+/-! ## Ω 的截断与幂次系数界 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.coeff_omegaTrunc
+#print axioms FormalDerivativeSchanuel.Positive.Omega.coeff_omegaTrunc_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaTrunc
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_pow_le_of_coeff_bound
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaTrunc_pow
 
 /-! ## Carlitz 周期对象 -/
 
