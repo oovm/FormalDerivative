@@ -54,6 +54,7 @@ import FormalDerivativeSchanuel.Positive.OmegaZero
 import FormalDerivativeSchanuel.Positive.OmegaZeroK
 import FormalDerivativeSchanuel.Positive.OmegaPow
 import FormalDerivativeSchanuel.Positive.OmegaSummable
+import FormalDerivativeSchanuel.Positive.OmegaEval
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -600,6 +601,17 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_exp_pow_div
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaSeries_pow_mul_le
 #print axioms FormalDerivativeSchanuel.Positive.Omega.summable_coeff_pow_mul_zero
+
+/-! ## 一致系数界下的求值连续性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_exp_coeff_bound
+#print axioms FormalDerivativeSchanuel.Positive.Omega.summable_of_coeff_bound
+#print axioms FormalDerivativeSchanuel.Positive.Omega.exists_tail_coeff_bound
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_surjective
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_sum_lt_of_lt
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_lt_of_tendsto
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_tsum_lt_of_lt
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_eval_zero_of_coeff_bound
 
 /-! ## Carlitz 周期对象 -/
 
