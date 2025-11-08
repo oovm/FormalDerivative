@@ -56,6 +56,7 @@ import FormalDerivativeSchanuel.Positive.OmegaPow
 import FormalDerivativeSchanuel.Positive.OmegaSummable
 import FormalDerivativeSchanuel.Positive.OmegaEval
 import FormalDerivativeSchanuel.Positive.OmegaPolySubst
+import FormalDerivativeSchanuel.Positive.OmegaPolyBound
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -621,6 +622,14 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaTrunc
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_pow_le_of_coeff_bound
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_omegaTrunc_pow
+
+/-! ## P(t,S_N) 的一致系数界 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_coeff_le_sup
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_coeff_le_exp_log_sup
+#print axioms FormalDerivativeSchanuel.Positive.Omega.natDegree_coeff_le_polyDegSup
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_coe_mul_pow_le
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_coeff_polySubst_le
 
 /-! ## Carlitz 周期对象 -/
 
