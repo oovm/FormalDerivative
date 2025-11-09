@@ -93,5 +93,6 @@ import FormalDerivativeSchanuel.Positive.OmegaSummable
 import FormalDerivativeSchanuel.Positive.OmegaEval
 import FormalDerivativeSchanuel.Positive.OmegaPolySubst
 import FormalDerivativeSchanuel.Positive.OmegaPolyBound
+import FormalDerivativeSchanuel.Positive.OmegaTruncPoly
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
