@@ -59,6 +59,7 @@ import FormalDerivativeSchanuel.Positive.OmegaPolySubst
 import FormalDerivativeSchanuel.Positive.OmegaPolyBound
 import FormalDerivativeSchanuel.Positive.OmegaTruncPoly
 import FormalDerivativeSchanuel.Positive.OmegaPolyEval
+import FormalDerivativeSchanuel.Positive.OmegaTranscend
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -650,6 +651,16 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.eval_eval_eq_sum
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_sum_finset
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_eval_eval_zero
+
+/-! ## Ω 的超越性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_eval_polySubst_trunc_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.eval_coeff_zero_eq_zero_of_polySubst_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_pow_injective
+#print axioms FormalDerivativeSchanuel.Positive.Omega.coeff_zero_eq_zero_of_polySubst_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.eq_zero_of_polySubst_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.polySubst_eq_zero_iff
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaSeries_transcendental
 
 /-! ## Carlitz 周期对象 -/
 
