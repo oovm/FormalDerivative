@@ -60,6 +60,7 @@ import FormalDerivativeSchanuel.Positive.OmegaPolyBound
 import FormalDerivativeSchanuel.Positive.OmegaTruncPoly
 import FormalDerivativeSchanuel.Positive.OmegaPolyEval
 import FormalDerivativeSchanuel.Positive.OmegaTranscend
+import FormalDerivativeSchanuel.Positive.OmegaValueEval
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -661,6 +662,18 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.eq_zero_of_polySubst_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.polySubst_eq_zero_iff
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaSeries_transcendental
+
+/-! ## Ω(θ)：函数值 = 点值极限 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_thetaInf_pow_any
+#print axioms FormalDerivativeSchanuel.Positive.Omega.eval_omegaPoly_eq_sum
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaEvalSumK_sub_omegaPart
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_omegaEvalSumK_sub_omegaPart_le
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaEvalSumK_sub_omegaPart
+#print axioms FormalDerivativeSchanuel.Positive.Omega.summable_omegaCoeff_mul_theta
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaEvalSumK_theta
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tsum_omegaCoeff_mul_theta
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tsum_omegaCoeff_mul_theta_eq_value
 
 /-! ## Carlitz 周期对象 -/
 
