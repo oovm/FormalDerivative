@@ -96,5 +96,6 @@ import FormalDerivativeSchanuel.Positive.OmegaPolyBound
 import FormalDerivativeSchanuel.Positive.OmegaTruncPoly
 import FormalDerivativeSchanuel.Positive.OmegaPolyEval
 import FormalDerivativeSchanuel.Positive.OmegaTranscend
+import FormalDerivativeSchanuel.Positive.OmegaValueEval
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
