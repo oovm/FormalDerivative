@@ -61,6 +61,7 @@ import FormalDerivativeSchanuel.Positive.OmegaTruncPoly
 import FormalDerivativeSchanuel.Positive.OmegaPolyEval
 import FormalDerivativeSchanuel.Positive.OmegaTranscend
 import FormalDerivativeSchanuel.Positive.OmegaValueEval
+import FormalDerivativeSchanuel.Positive.OmegaABP
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -674,6 +675,13 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_omegaEvalSumK_theta
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tsum_omegaCoeff_mul_theta
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tsum_omegaCoeff_mul_theta_eq_value
+
+/-! ## ABP 提升判据接口 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.abpLift_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.abpLift_injective
+#print axioms FormalDerivativeSchanuel.Positive.Omega.value_transcendental_of_abp
+#print axioms FormalDerivativeSchanuel.Positive.Omega.value_eq_zero_iff_of_abp
 
 /-! ## Carlitz 周期对象 -/
 
