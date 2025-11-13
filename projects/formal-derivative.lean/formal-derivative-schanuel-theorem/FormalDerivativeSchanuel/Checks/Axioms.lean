@@ -63,6 +63,7 @@ import FormalDerivativeSchanuel.Positive.OmegaTranscend
 import FormalDerivativeSchanuel.Positive.OmegaValueEval
 import FormalDerivativeSchanuel.Positive.OmegaABP
 import FormalDerivativeSchanuel.Positive.OmegaValueTranscend
+import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscend
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -690,6 +691,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.evalAtTheta_abpLift_C_mul_X_pow
 #print axioms FormalDerivativeSchanuel.Positive.Omega.evalAtTheta_abpLift
 #print axioms FormalDerivativeSchanuel.Positive.Omega.omegaAtTheta_transcendental_of_abp
+
+/-! ## Carlitz 周期的超越性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_mul_omegaAtTheta
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaSqAdjoin_val
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_transcendental_of_abp
 
 /-! ## Carlitz 周期对象 -/
 
