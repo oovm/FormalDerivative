@@ -706,6 +706,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.v_expCarlitzEval_term
 #print axioms FormalDerivativeSchanuel.Positive.Omega.summable_expCarlitzEval
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_add
 #print axioms FormalDerivativeSchanuel.Positive.Omega.PeriodIdentification
 
 /-! ## Carlitz 周期对象 -/
