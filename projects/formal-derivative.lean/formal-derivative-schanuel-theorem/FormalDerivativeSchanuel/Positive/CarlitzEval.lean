@@ -156,6 +156,18 @@ theorem expCarlitzEval_zero : expCarlitzEval 0 = 0 := by
   rw [hzero]
   exact tsum_zero
 
+/-- **`F₂`-线性**：`e_C(z + w) = e_C(z) + e_C(w)`（特征 2 下 `(z+w)^{2^n}=z^{2^n}+w^{2^n}`）。 -/
+theorem expCarlitzEval_add (z w : KInf) :
+    expCarlitzEval (z + w) = expCarlitzEval z + expCarlitzEval w := by
+  unfold expCarlitzEval
+  rw [show (fun n : ℕ => (Carlitz.carlitzD thetaInf n)⁻¹ * (z + w) ^ (2 ^ n))
+      = (fun n : ℕ => (Carlitz.carlitzD thetaInf n)⁻¹ * z ^ (2 ^ n)
+          + (Carlitz.carlitzD thetaInf n)⁻¹ * w ^ (2 ^ n)) from by
+    funext n
+    rw [add_pow_char_pow]
+    ring]
+  exact (summable_expCarlitzEval z).tsum_add (summable_expCarlitzEval w)
+
 /-! ## 周期识别（目标陈述） -/
 
 /-- **周期识别**（25 号 · 第 3 步的目标）：`carlitzPeriod = 1/Ω(θ)` 是 Carlitz 指数
