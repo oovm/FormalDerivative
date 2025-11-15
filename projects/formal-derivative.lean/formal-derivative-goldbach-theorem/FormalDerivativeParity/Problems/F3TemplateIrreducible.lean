@@ -36,6 +36,10 @@ theorem h2poly : (2 : (ZMod 3)[X]) = -1 := by
   rw [show (2 : (ZMod 3)[X]) = C (2 : ZMod 3) from (Polynomial.C_eq_natCast 2).symm,
     show (2 : ZMod 3) = -1 from by decide, Polynomial.C_neg, Polynomial.C_1]
 
+/-- $\mathbb F_3[X]$ 中 $-2 = 1$。 -/
+theorem hneg2 : (-2 : (ZMod 3)[X]) = 1 := by
+  rw [show (2 : (ZMod 3)[X]) = -1 from h2poly, neg_neg]
+
 /-- 模板 `A5`。 -/
 noncomputable def A5 : (ZMod 3)[X] :=
   Polynomial.map I3 (X ^ 5 + X ^ 4 + 2 * X ^ 3 + 1 : ℤ[X])
@@ -474,31 +478,106 @@ theorem A5_quad_22 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X + 2 : ℤ[X])) ∣ A5 
     have hrM : (2 : (ZMod 3)[X]).natDegree = 0 := by simp
     omega
 
--- 装配（`irreducible_of_deg5`）留待下一块：`fin_cases` 在 `ZMod 3` 上
--- 产生 Fin 强制转换伪影，`rw` 无法匹配 `C 0` 等模式。
-
+/-- **`A5` 不可约**（§7.1 模板）。 -/
+theorem A5_irreducible : Irreducible A5 := by
+  refine irreducible_of_deg5 A5_monic A5_deg ?_ ?_
+  · intro a
+    have h : a = ((a.val : ℕ) : ZMod 3) := (ZMod.natCast_zmod_val a).symm
+    have hlt : a.val < 3 := ZMod.val_lt a
+    rw [h]
+    have hv : a.val = 0 ∨ a.val = 1 ∨ a.val = 2 := by omega
+    rcases hv with h0 | h1 | h2
+    · rw [h0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_lin_0
+    · rw [h1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_lin_1
+    · rw [h2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_lin_2
+  · intro b c
+    have hb : b = ((b.val : ℕ) : ZMod 3) := (ZMod.natCast_zmod_val b).symm
+    have hbv : b.val < 3 := ZMod.val_lt b
+    have hc : c = ((c.val : ℕ) : ZMod 3) := (ZMod.natCast_zmod_val c).symm
+    have hcv : c.val < 3 := ZMod.val_lt c
+    rw [hb, hc]
+    have hvb : b.val = 0 ∨ b.val = 1 ∨ b.val = 2 := by omega
+    have hvc : c.val = 0 ∨ c.val = 1 ∨ c.val = 2 := by omega
+    rcases hvb with b0 | b1 | b2 <;> rcases hvc with c0 | c1 | c2
+    · rw [b0, Nat.cast_zero, c0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_00
+    · rw [b0, Nat.cast_zero, c1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_01
+    · rw [b0, Nat.cast_zero, c2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_02
+    · rw [b1, Nat.cast_one, c0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_10
+    · rw [b1, Nat.cast_one, c1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_11
+    · rw [b1, Nat.cast_one, c2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_12
+    · rw [b2, Nat.cast_ofNat, c0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_20
+    · rw [b2, Nat.cast_ofNat, c1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_21
+    · rw [b2, Nat.cast_ofNat, c2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using A5_quad_22
 
 /-- 模板 `B5`。 -/
 noncomputable def B5 : (ZMod 3)[X] :=
-  Polynomial.map I3 (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X])
+  Polynomial.map I3 (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X])
 
 theorem B5_monic : B5.Monic := by
   unfold B5
-  have h : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]).Monic := by
-    rw [show (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) = X ^ 4 + (2 * X ^ 3 + X ^ 2 + X + 2) by ring]
+  have h : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]).Monic := by
+    rw [show (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) = X ^ 5 + (2 * X ^ 4 + X ^ 3 + X + 2) by ring]
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   exact h.map I3
 
-theorem B5_deg : B5.natDegree = 4 := by
+theorem B5_deg : B5.natDegree = 5 := by
   unfold B5
-  have hm : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]).Monic := by
-    rw [show (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) = X ^ 4 + (2 * X ^ 3 + X ^ 2 + X + 2) by ring]
+  have hm : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]).Monic := by
+    rw [show (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) = X ^ 5 + (2 * X ^ 4 + X ^ 3 + X + 2) by ring]
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
-  have hz : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]).natDegree = 4 := by compute_degree!
-  have hne : I3 (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]).leadingCoeff ≠ 0 := by
-    rw [show (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]).leadingCoeff = 1 from hm]
+  have hz : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]).natDegree = 5 := by compute_degree!
+  have hne : I3 (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]).leadingCoeff ≠ 0 := by
+    rw [show (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]).leadingCoeff = 1 from hm]
     exact one_ne_zero
   refine natDegree_eq_of_degree_eq_some ?_
   rw [degree_map_eq_of_leadingCoeff_ne_zero I3 hne,
@@ -506,8 +585,8 @@ theorem B5_deg : B5.natDegree = 4 := by
 
 /-- `B5` 不被 `X - C 0` 整除。 -/
 theorem B5_lin_0 : ¬ (Polynomial.map I3 (X : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X) * (X ^ 3 + 2 * X ^ 2 + X + 1) + (2) + 3 * (0) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X) * (X ^ 4 + 2 * X ^ 3 + X ^ 2 + 1) + (2) + 3 * (0) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -517,7 +596,7 @@ theorem B5_lin_0 : ¬ (Polynomial.map I3 (X : ℤ[X])) ∣ B5 := by
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 3 + 2 * X ^ 2 + X + 1 : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 4 + 2 * X ^ 3 + X ^ 2 + 1 : ℤ[X]))
     (r := (2 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -541,8 +620,8 @@ theorem B5_lin_0 : ¬ (Polynomial.map I3 (X : ℤ[X])) ∣ B5 := by
 
 /-- `B5` 不被 `X - C 1` 整除。 -/
 theorem B5_lin_1 : ¬ (Polynomial.map I3 (X + 2 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X + 2) * (X ^ 3 + X + 2) + (1) + 3 * ((-1) * X + (-1)) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X + 2) * (X ^ 4 + X ^ 2 + X + 2) + (1) + 3 * ((-1) * X ^ 2 + (-1) * X + (-1)) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -552,7 +631,7 @@ theorem B5_lin_1 : ¬ (Polynomial.map I3 (X + 2 : ℤ[X])) ∣ B5 := by
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X + 2 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 3 + X + 2 : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 4 + X ^ 2 + X + 2 : ℤ[X]))
     (r := (1 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -576,8 +655,8 @@ theorem B5_lin_1 : ¬ (Polynomial.map I3 (X + 2 : ℤ[X])) ∣ B5 := by
 
 /-- `B5` 不被 `X - C 2` 整除。 -/
 theorem B5_lin_2 : ¬ (Polynomial.map I3 (X + 1 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X + 1) * (X ^ 3 + X ^ 2 + 1) + (1) + 3 * (0) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X + 1) * (X ^ 4 + X ^ 3 + 1) + (1) + 3 * (0) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -587,7 +666,7 @@ theorem B5_lin_2 : ¬ (Polynomial.map I3 (X + 1 : ℤ[X])) ∣ B5 := by
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X + 1 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 3 + X ^ 2 + 1 : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 4 + X ^ 3 + 1 : ℤ[X]))
     (r := (1 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -611,8 +690,8 @@ theorem B5_lin_2 : ¬ (Polynomial.map I3 (X + 1 : ℤ[X])) ∣ B5 := by
 
 /-- `B5` 不被 `X^2 + C 0 * X + C 0` 整除。 -/
 theorem B5_quad_00 : ¬ (Polynomial.map I3 (X ^ 2 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2) * (X ^ 2 + 2 * X + 1) + (X + 2) + 3 * (0) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2) * (X ^ 3 + 2 * X ^ 2 + X) + (X + 2) + 3 * (0) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -622,7 +701,7 @@ theorem B5_quad_00 : ¬ (Polynomial.map I3 (X ^ 2 : ℤ[X])) ∣ B5 := by
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + 2 * X + 1 : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 3 + 2 * X ^ 2 + X : ℤ[X]))
     (r := (X + 2 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -644,8 +723,8 @@ theorem B5_quad_00 : ¬ (Polynomial.map I3 (X ^ 2 : ℤ[X])) ∣ B5 := by
 
 /-- `B5` 不被 `X^2 + C 0 * X + C 1` 整除。 -/
 theorem B5_quad_01 : ¬ (Polynomial.map I3 (X ^ 2 + 1 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + 1) * (X ^ 2 + 2 * X) + (2 * X + 2) + 3 * ((-1) * X) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + 1) * (X ^ 3 + 2 * X ^ 2 + 1) + (X + 1) + 3 * ((-1) * X ^ 2) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -655,11 +734,11 @@ theorem B5_quad_01 : ¬ (Polynomial.map I3 (X ^ 2 + 1 : ℤ[X])) ∣ B5 := by
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + 1 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + 2 * X : ℤ[X]))
-    (r := (2 * X + 2 : (ZMod 3)[X])) ?_ ?_ ?_
+    (s := Polynomial.map I3 (X ^ 3 + 2 * X ^ 2 + 1 : ℤ[X]))
+    (r := (X + 1 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
-    have hd1 : (2 * X + 2 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
+    have hd1 : (X + 1 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
     rw [h] at hd1
     simp at hd1
   · have hd : (Polynomial.map I3 (X ^ 2 + 1 : ℤ[X])).natDegree =
@@ -672,13 +751,13 @@ theorem B5_quad_01 : ¬ (Polynomial.map I3 (X ^ 2 + 1 : ℤ[X])) ∣ B5 := by
         degree_eq_natDegree hq.ne_zero]
     have hdD : (X ^ 2 + 1 : ℤ[X]).natDegree = 2 := by compute_degree!
     rw [hd, hdD]
-    have hrM : (2 * X + 2 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
+    have hrM : (X + 1 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
     omega
 
 /-- `B5` 不被 `X^2 + C 0 * X + C 2` 整除。 -/
 theorem B5_quad_02 : ¬ (Polynomial.map I3 (X ^ 2 + 2 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + 2) * (X ^ 2 + 2 * X + 2) + (1) + 3 * ((-1) * X ^ 2 + (-1) * X + (-1)) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + 2) * (X ^ 3 + 2 * X ^ 2 + 2 * X + 2) + (1) + 3 * ((-1) * X ^ 3 + (-2) * X ^ 2 + (-1) * X + (-1)) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -688,7 +767,7 @@ theorem B5_quad_02 : ¬ (Polynomial.map I3 (X ^ 2 + 2 : ℤ[X])) ∣ B5 := by
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + 2 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + 2 * X + 2 : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 3 + 2 * X ^ 2 + 2 * X + 2 : ℤ[X]))
     (r := (1 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -712,8 +791,8 @@ theorem B5_quad_02 : ¬ (Polynomial.map I3 (X ^ 2 + 2 : ℤ[X])) ∣ B5 := by
 
 /-- `B5` 不被 `X^2 + C 1 * X + C 0` 整除。 -/
 theorem B5_quad_10 : ¬ (Polynomial.map I3 (X ^ 2 + X : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + X) * (X ^ 2 + X) + (X + 2) + 3 * (0) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + X) * (X ^ 3 + X ^ 2) + (X + 2) + 3 * (0) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -723,7 +802,7 @@ theorem B5_quad_10 : ¬ (Polynomial.map I3 (X ^ 2 + X : ℤ[X])) ∣ B5 := by
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + X : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + X : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 3 + X ^ 2 : ℤ[X]))
     (r := (X + 2 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -745,8 +824,8 @@ theorem B5_quad_10 : ¬ (Polynomial.map I3 (X ^ 2 + X : ℤ[X])) ∣ B5 := by
 
 /-- `B5` 不被 `X^2 + C 1 * X + C 1` 整除。 -/
 theorem B5_quad_11 : ¬ (Polynomial.map I3 (X ^ 2 + X + 1 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + X + 1) * (X ^ 2 + X + 2) + (X) + 3 * ((-1) * X ^ 2 + (-1) * X) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + X + 1) * (X ^ 3 + X ^ 2 + 2 * X) + (2 * X + 2) + 3 * ((-1) * X ^ 3 + (-1) * X ^ 2 + (-1) * X) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -756,11 +835,11 @@ theorem B5_quad_11 : ¬ (Polynomial.map I3 (X ^ 2 + X + 1 : ℤ[X])) ∣ B5 := b
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + X + 1 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + X + 2 : ℤ[X]))
-    (r := (X : (ZMod 3)[X])) ?_ ?_ ?_
+    (s := Polynomial.map I3 (X ^ 3 + X ^ 2 + 2 * X : ℤ[X]))
+    (r := (2 * X + 2 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
-    have hd1 : (X : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
+    have hd1 : (2 * X + 2 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
     rw [h] at hd1
     simp at hd1
   · have hd : (Polynomial.map I3 (X ^ 2 + X + 1 : ℤ[X])).natDegree =
@@ -773,13 +852,13 @@ theorem B5_quad_11 : ¬ (Polynomial.map I3 (X ^ 2 + X + 1 : ℤ[X])) ∣ B5 := b
         degree_eq_natDegree hq.ne_zero]
     have hdD : (X ^ 2 + X + 1 : ℤ[X]).natDegree = 2 := by compute_degree!
     rw [hd, hdD]
-    have hrM : (X : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
+    have hrM : (2 * X + 2 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
     omega
 
 /-- `B5` 不被 `X^2 + C 1 * X + C 2` 整除。 -/
 theorem B5_quad_12 : ¬ (Polynomial.map I3 (X ^ 2 + X + 2 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + X + 2) * (X ^ 2 + X + 1) + (X) + 3 * ((-1) * X ^ 2 + (-1) * X) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + X + 2) * (X ^ 3 + X ^ 2 + X) + (2 * X + 2) + 3 * ((-1) * X ^ 3 + (-1) * X ^ 2 + (-1) * X) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -789,11 +868,11 @@ theorem B5_quad_12 : ¬ (Polynomial.map I3 (X ^ 2 + X + 2 : ℤ[X])) ∣ B5 := b
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + X + 2 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + X + 1 : ℤ[X]))
-    (r := (X : (ZMod 3)[X])) ?_ ?_ ?_
+    (s := Polynomial.map I3 (X ^ 3 + X ^ 2 + X : ℤ[X]))
+    (r := (2 * X + 2 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
-    have hd1 : (X : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
+    have hd1 : (2 * X + 2 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
     rw [h] at hd1
     simp at hd1
   · have hd : (Polynomial.map I3 (X ^ 2 + X + 2 : ℤ[X])).natDegree =
@@ -806,13 +885,13 @@ theorem B5_quad_12 : ¬ (Polynomial.map I3 (X ^ 2 + X + 2 : ℤ[X])) ∣ B5 := b
         degree_eq_natDegree hq.ne_zero]
     have hdD : (X ^ 2 + X + 2 : ℤ[X]).natDegree = 2 := by compute_degree!
     rw [hd, hdD]
-    have hrM : (X : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
+    have hrM : (2 * X + 2 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
     omega
 
 /-- `B5` 不被 `X^2 + C 2 * X + C 0` 整除。 -/
 theorem B5_quad_20 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + 2 * X) * (X ^ 2 + 1) + (2 * X + 2) + 3 * ((-1) * X) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + 2 * X) * (X ^ 3 + X + 1) + (2 * X + 2) + 3 * ((-1) * X ^ 2 + (-1) * X) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -822,7 +901,7 @@ theorem B5_quad_20 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X : ℤ[X])) ∣ B5 := b
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + 2 * X : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + 1 : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 3 + X + 1 : ℤ[X]))
     (r := (2 * X + 2 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -844,8 +923,8 @@ theorem B5_quad_20 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X : ℤ[X])) ∣ B5 := b
 
 /-- `B5` 不被 `X^2 + C 2 * X + C 1` 整除。 -/
 theorem B5_quad_21 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X + 1 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + 2 * X + 1) * (X ^ 2) + (X + 2) + 3 * (0) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + 2 * X + 1) * (X ^ 3) + (X + 2) + 3 * (0) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -855,7 +934,7 @@ theorem B5_quad_21 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X + 1 : ℤ[X])) ∣ B5 
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + 2 * X + 1 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 : ℤ[X]))
+    (s := Polynomial.map I3 (X ^ 3 : ℤ[X]))
     (r := (X + 2 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
@@ -877,8 +956,8 @@ theorem B5_quad_21 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X + 1 : ℤ[X])) ∣ B5 
 
 /-- `B5` 不被 `X^2 + C 2 * X + C 2` 整除。 -/
 theorem B5_quad_22 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X + 2 : ℤ[X])) ∣ B5 := by
-  have hZ : (X ^ 4 + 2 * X ^ 3 + X ^ 2 + X + 2 : ℤ[X]) =
-      (X ^ 2 + 2 * X + 2) * (X ^ 2 + 2) + (1) + 3 * ((-1) * X ^ 2 + (-1) * X + (-1)) := by ring
+  have hZ : (X ^ 5 + 2 * X ^ 4 + X ^ 3 + X + 2 : ℤ[X]) =
+      (X ^ 2 + 2 * X + 2) * (X ^ 3 + 2 * X + 2) + (2 * X + 1) + 3 * ((-1) * X ^ 3 + (-2) * X ^ 2 + (-3) * X + (-1)) := by ring
   have hm := congrArg (Polynomial.map I3) hZ
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_one,
     Polynomial.map_zero, Polynomial.map_natCast, Polynomial.map_neg, Polynomial.map_X,
@@ -888,15 +967,13 @@ theorem B5_quad_22 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X + 2 : ℤ[X])) ∣ B5 
     refine monic_X_pow_add (R := ℤ) ?_
     compute_degree!
   refine not_dvd_of_remainder (p := B5) (f := Polynomial.map I3 (X ^ 2 + 2 * X + 2 : ℤ[X]))
-    (s := Polynomial.map I3 (X ^ 2 + 2 : ℤ[X]))
-    (r := (1 : (ZMod 3)[X])) ?_ ?_ ?_
+    (s := Polynomial.map I3 (X ^ 3 + 2 * X + 2 : ℤ[X]))
+    (r := (2 * X + 1 : (ZMod 3)[X])) ?_ ?_ ?_
   · simpa [B5] using hm
   · intro h
-    first
-      | (simp at h)
-      | (have hc := congrArg (fun p : (ZMod 3)[X] => p.coeff 0) h
-         simp at hc
-         exact (by decide : (1 : ZMod 3) ≠ 0) hc)
+    have hd1 : (2 * X + 1 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
+    rw [h] at hd1
+    simp at hd1
   · have hd : (Polynomial.map I3 (X ^ 2 + 2 * X + 2 : ℤ[X])).natDegree =
         (X ^ 2 + 2 * X + 2 : ℤ[X]).natDegree := by
       have hne : I3 (X ^ 2 + 2 * X + 2 : ℤ[X]).leadingCoeff ≠ 0 := by
@@ -907,11 +984,86 @@ theorem B5_quad_22 : ¬ (Polynomial.map I3 (X ^ 2 + 2 * X + 2 : ℤ[X])) ∣ B5 
         degree_eq_natDegree hq.ne_zero]
     have hdD : (X ^ 2 + 2 * X + 2 : ℤ[X]).natDegree = 2 := by compute_degree!
     rw [hd, hdD]
-    have hrM : (1 : (ZMod 3)[X]).natDegree = 0 := by simp
+    have hrM : (2 * X + 1 : (ZMod 3)[X]).natDegree = 1 := by compute_degree!
     omega
 
--- 装配（`irreducible_of_deg5`）留待下一块：`fin_cases` 在 `ZMod 3` 上
--- 产生 Fin 强制转换伪影，`rw` 无法匹配 `C 0` 等模式。
-
+/-- **`B5` 不可约**（§7.1 模板）。 -/
+theorem B5_irreducible : Irreducible B5 := by
+  refine irreducible_of_deg5 B5_monic B5_deg ?_ ?_
+  · intro a
+    have h : a = ((a.val : ℕ) : ZMod 3) := (ZMod.natCast_zmod_val a).symm
+    have hlt : a.val < 3 := ZMod.val_lt a
+    rw [h]
+    have hv : a.val = 0 ∨ a.val = 1 ∨ a.val = 2 := by omega
+    rcases hv with h0 | h1 | h2
+    · rw [h0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_lin_0
+    · rw [h1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_lin_1
+    · rw [h2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_lin_2
+  · intro b c
+    have hb : b = ((b.val : ℕ) : ZMod 3) := (ZMod.natCast_zmod_val b).symm
+    have hbv : b.val < 3 := ZMod.val_lt b
+    have hc : c = ((c.val : ℕ) : ZMod 3) := (ZMod.natCast_zmod_val c).symm
+    have hcv : c.val < 3 := ZMod.val_lt c
+    rw [hb, hc]
+    have hvb : b.val = 0 ∨ b.val = 1 ∨ b.val = 2 := by omega
+    have hvc : c.val = 0 ∨ c.val = 1 ∨ c.val = 2 := by omega
+    rcases hvb with b0 | b1 | b2 <;> rcases hvc with c0 | c1 | c2
+    · rw [b0, Nat.cast_zero, c0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_00
+    · rw [b0, Nat.cast_zero, c1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_01
+    · rw [b0, Nat.cast_zero, c2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_02
+    · rw [b1, Nat.cast_one, c0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_10
+    · rw [b1, Nat.cast_one, c1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_11
+    · rw [b1, Nat.cast_one, c2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_12
+    · rw [b2, Nat.cast_ofNat, c0, Nat.cast_zero]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_20
+    · rw [b2, Nat.cast_ofNat, c1, Nat.cast_one]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_21
+    · rw [b2, Nat.cast_ofNat, c2, Nat.cast_ofNat]
+      simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+        Polynomial.map_X, Polynomial.map_natCast, Polynomial.C_0, Polynomial.C_1,
+        Polynomial.C_ofNat, h2poly, sub_eq_add_neg, zero_mul, zero_add, add_zero]
+        using B5_quad_22
 
 end FormalDerivativeParity
