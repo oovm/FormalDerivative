@@ -65,6 +65,7 @@ import FormalDerivativeSchanuel.Positive.OmegaABP
 import FormalDerivativeSchanuel.Positive.OmegaValueTranscend
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscend
 import FormalDerivativeSchanuel.Positive.CarlitzEval
+import FormalDerivativeSchanuel.Positive.CarlitzEvalFuncEq
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -708,6 +709,16 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_add
 #print axioms FormalDerivativeSchanuel.Positive.Omega.PeriodIdentification
+
+/-! ## Carlitz 指数求值的函数方程 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.summable_pow_two
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tsum_sq_charTwo
+#print axioms FormalDerivativeSchanuel.Positive.Omega.inv_carlitzD_succ_mul_theta_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_thetaInf_mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_add_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_thetaInf_mul_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_thetaInf_pow_mul_eq_zero
 
 /-! ## Carlitz 周期对象 -/
 
