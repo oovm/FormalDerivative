@@ -45,6 +45,7 @@ import FormalDerivativeParity.Problems.AdditiveObstruction
 import FormalDerivativeParity.Problems.HighSegmentParam
 import FormalDerivativeParity.Problems.F3IrredCriteria
 import FormalDerivativeParity.Problems.F3TemplateIrreducible
+import FormalDerivativeParity.Problems.F3WindowSextic
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
