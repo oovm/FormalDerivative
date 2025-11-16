@@ -66,6 +66,7 @@ import FormalDerivativeSchanuel.Positive.OmegaValueTranscend
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscend
 import FormalDerivativeSchanuel.Positive.CarlitzEval
 import FormalDerivativeSchanuel.Positive.CarlitzEvalFuncEq
+import FormalDerivativeSchanuel.Positive.CarlitzPeriodKernel
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -719,6 +720,15 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_add_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_thetaInf_mul_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_thetaInf_pow_mul_eq_zero
+
+/-! ## 周期生成元与 A-格结构 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.zmod_two_eq_zero_or_one
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_zmod_two_mul_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_aeval_mul_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_mem_ker
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_add
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_theta_mul
 
 /-! ## Carlitz 周期对象 -/
 
