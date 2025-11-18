@@ -201,6 +201,52 @@ theorem expCarlitzEvalG_thetaG_mul (hcard : Fintype.card F = p ^ f)
     _ = thetaG F * expCarlitzEvalG F z + (expCarlitzEvalG F z) ^ (Fintype.card F) := by
         rw [← hsplit2, ← hsplit3]
 
+/-! ## 加性与核的 `F_p[θ]`-模结构 -/
+
+/-- **`F_p`-线性**：`e_C(z + w) = e_C(z) + e_C(w)`（`x ↦ x^q` 加性）。 -/
+theorem expCarlitzEvalG_add (hcard : Fintype.card F = p ^ f)
+    (z w : LaurentSeries F) :
+    expCarlitzEvalG F (z + w) = expCarlitzEvalG F z + expCarlitzEvalG F w := by
+  unfold expCarlitzEvalG
+  rw [show (fun n : ℕ =>
+        (CarlitzGen.carlitzDGen (Fintype.card F) (thetaG F) n)⁻¹
+          * (z + w) ^ (Fintype.card F ^ n))
+      = (fun n : ℕ =>
+          (CarlitzGen.carlitzDGen (Fintype.card F) (thetaG F) n)⁻¹
+            * z ^ (Fintype.card F ^ n)
+          + (CarlitzGen.carlitzDGen (Fintype.card F) (thetaG F) n)⁻¹
+            * w ^ (Fintype.card F ^ n)) from by
+    funext n
+    have hq : (Fintype.card F) ^ n = p ^ (f * n) := by
+      rw [hcard, ← pow_mul]
+    rw [hq, add_pow_char_pow]
+    ring]
+  exact (summable_expCarlitzEvalG F z).tsum_add (summable_expCarlitzEvalG F w)
+
+/-- **核对加法封闭**：`e_C(z) = e_C(w) = 0 → e_C(z+w) = 0`。 -/
+theorem expCarlitzEvalG_add_eq_zero (hcard : Fintype.card F = p ^ f)
+    {z w : LaurentSeries F}
+    (hz : expCarlitzEvalG F z = 0) (hw : expCarlitzEvalG F w = 0) :
+    expCarlitzEvalG F (z + w) = 0 := by
+  rw [expCarlitzEvalG_add F p f hcard, hz, hw, add_zero]
+
+/-- **核对 `θ`-乘法封闭**：`e_C(z) = 0 → e_C(θz) = 0`。 -/
+theorem expCarlitzEvalG_thetaG_mul_eq_zero (hcard : Fintype.card F = p ^ f)
+    {z : LaurentSeries F} (hz : expCarlitzEvalG F z = 0) :
+    expCarlitzEvalG F (thetaG F * z) = 0 := by
+  have hp0 : p ^ f ≠ 0 := pow_ne_zero f (Fact.out : p.Prime).ne_zero
+  rw [expCarlitzEvalG_thetaG_mul F p f hcard, hz, mul_zero, hcard, zero_pow hp0, add_zero]
+
+/-- **核对 `θ^n`-乘法封闭**：`e_C(z) = 0 → e_C(θ^n·z) = 0`。 -/
+theorem expCarlitzEvalG_thetaG_pow_mul_eq_zero (hcard : Fintype.card F = p ^ f)
+    (n : ℕ) {z : LaurentSeries F} (hz : expCarlitzEvalG F z = 0) :
+    expCarlitzEvalG F ((thetaG F) ^ n * z) = 0 := by
+  induction n generalizing z with
+  | zero => simpa using hz
+  | succ n ih =>
+      rw [pow_succ, mul_assoc]
+      exact ih (expCarlitzEvalG_thetaG_mul_eq_zero F p f hcard hz)
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
