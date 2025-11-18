@@ -67,6 +67,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscend
 import FormalDerivativeSchanuel.Positive.CarlitzEval
 import FormalDerivativeSchanuel.Positive.CarlitzEvalFuncEq
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodKernel
+import FormalDerivativeSchanuel.Positive.CarlitzEvalContinuity
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -729,6 +730,17 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_mem_ker
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_add
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_theta_mul
+
+/-! ## 部分周期与周期识别的解析形式 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_expCarlitzEval_zero_seq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.partialPeriod
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_partialPeriod
+#print axioms FormalDerivativeSchanuel.Positive.Omega.PeriodIdentification
+#print axioms FormalDerivativeSchanuel.Positive.Omega.PartialPeriodKernelLimit
+#print axioms FormalDerivativeSchanuel.Positive.Omega.periodIdentification_of_partialPeriodKernelLimit
+#print axioms FormalDerivativeSchanuel.Positive.Omega.partialPeriodKernelLimit_of_periodIdentification
+#print axioms FormalDerivativeSchanuel.Positive.Omega.periodIdentification_iff_partialPeriodKernelLimit
 
 /-! ## Carlitz 周期对象 -/
 
