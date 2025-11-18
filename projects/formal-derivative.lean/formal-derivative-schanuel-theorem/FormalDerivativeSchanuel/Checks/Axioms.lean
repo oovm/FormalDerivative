@@ -70,6 +70,8 @@ import FormalDerivativeSchanuel.Positive.CarlitzPeriodKernel
 import FormalDerivativeSchanuel.Positive.CarlitzEvalContinuity
 import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
+import FormalDerivativeSchanuel.Positive.CarlitzEvalGen
+import FormalDerivativeSchanuel.Positive.CarlitzEvalGenFuncEq
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -763,3 +765,20 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.one_lt_prime_pow
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.coeff_expCarlitzGen_pow_prime_pow
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzGen.expCarlitzGen_theta_prime_pow
+
+/-! ## 一般素数幂 q 的 Carlitz 指数求值 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_thetaG_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_thetaG_pow_sub_theta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_carlitzDGen
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_expCarlitzEvalG_term
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_expCarlitzEvalG
+
+/-! ## 一般素数幂 q 的函数方程 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_pow_prime_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_pow_prime_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.thetaG_pow_ne
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.inv_carlitzDGen_succ_mul_theta_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_thetaG_mul
