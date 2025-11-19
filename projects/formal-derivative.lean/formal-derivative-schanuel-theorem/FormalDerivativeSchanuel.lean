@@ -110,3 +110,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzEvalGen
 import FormalDerivativeSchanuel.Positive.CarlitzEvalGenFuncEq
 import FormalDerivativeSchanuel.Positive.OmegaPolyGen
 import FormalDerivativeSchanuel.Positive.OmegaSeriesGen
+import FormalDerivativeSchanuel.Positive.OmegaValueEvalGen
