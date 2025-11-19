@@ -75,6 +75,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzEvalGenFuncEq
 import FormalDerivativeSchanuel.Positive.OmegaPolyGen
 import FormalDerivativeSchanuel.Positive.OmegaSeriesGen
 import FormalDerivativeSchanuel.Positive.OmegaValueEvalGen
+import FormalDerivativeSchanuel.Positive.OmegaZerosGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -822,3 +823,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_omegaCoeffG_mul_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_omegaEvalSumG_sub_omegaPartG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_omegaCoeffG_mul_theta_eq_value
+
+/-! ## 一般 q 的 Ω(t) 无穷零点 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_thetaG_pow_pow'
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_neg_geomSum_add_mul_lt
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_omegaCoeffG_mul_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaPolyG_eval_eq_sum
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_omegaEvalSumG_sub_omegaPartG_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_omegaCoeffG_mul_pow_eq_zero
