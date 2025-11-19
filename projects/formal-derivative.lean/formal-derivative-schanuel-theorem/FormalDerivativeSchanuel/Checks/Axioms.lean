@@ -72,6 +72,8 @@ import FormalDerivativeSchanuel.Positive.CarlitzPeriod
 import FormalDerivativeSchanuel.Positive.CarlitzGen
 import FormalDerivativeSchanuel.Positive.CarlitzEvalGen
 import FormalDerivativeSchanuel.Positive.CarlitzEvalGenFuncEq
+import FormalDerivativeSchanuel.Positive.OmegaPolyGen
+import FormalDerivativeSchanuel.Positive.OmegaSeriesGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -786,3 +788,24 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_add_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_thetaG_mul_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_thetaG_pow_mul_eq_zero
+
+/-! ## 一般 q 的有限层 Ω 多项式与零点 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaPolyG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaPolyG_eval_theta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaPolyG_eval_pow_eq_zero
+
+/-! ## 一般 q 的 Ω(t) 幂级数 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.geomSum
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_omegaPolyG_succ_succ
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_coeff_omegaPolyG_bound
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_exp_neg_card_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_coeff_omegaPolyG_succ_sub
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaCoeffG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_omegaCoeffG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_omegaCoeffG_le
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaSeriesG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_omegaSeriesG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaCoeffG_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaSeriesG_ne_zero
