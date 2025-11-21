@@ -81,6 +81,9 @@ import FormalDerivativeSchanuel.Positive.OmegaPolyBoundGen
 import FormalDerivativeSchanuel.Positive.OmegaPolyEvalGen
 import FormalDerivativeSchanuel.Positive.OmegaEvalGen
 import FormalDerivativeSchanuel.Positive.OmegaTranscendGen
+import FormalDerivativeSchanuel.Positive.OmegaABPGen
+import FormalDerivativeSchanuel.Positive.OmegaValueTranscendGen
+import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscendGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -855,3 +858,16 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_zero_eq_zero_of_polySubstG_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eq_zero_of_polySubstG_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaSeriesG_transcendental
+
+/-! ## 一般 q 的 ABP 提升与点值超越性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.abpLiftG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.abpLiftG_injective
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalAtThetaG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.ABPLiftingG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.value_transcendentalG_of_abp
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.value_eq_zero_iff_of_abpG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalAtThetaG_abpLiftG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaAtThetaG_transcendental_of_abpG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_mul_omegaAtThetaG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_transcendental_of_abpG
