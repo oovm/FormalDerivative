@@ -76,6 +76,11 @@ import FormalDerivativeSchanuel.Positive.OmegaPolyGen
 import FormalDerivativeSchanuel.Positive.OmegaSeriesGen
 import FormalDerivativeSchanuel.Positive.OmegaValueEvalGen
 import FormalDerivativeSchanuel.Positive.OmegaZerosGen
+import FormalDerivativeSchanuel.Positive.OmegaTruncPowGen
+import FormalDerivativeSchanuel.Positive.OmegaPolyBoundGen
+import FormalDerivativeSchanuel.Positive.OmegaPolyEvalGen
+import FormalDerivativeSchanuel.Positive.OmegaEvalGen
+import FormalDerivativeSchanuel.Positive.OmegaTranscendGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -832,3 +837,21 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaPolyG_eval_eq_sum
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_omegaEvalSumG_sub_omegaPartG_pow
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_omegaCoeffG_mul_pow_eq_zero
+
+/-! ## 一般 q 的超越性机器 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.pow_div_add_pow_ge_q
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaTruncG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_coeff_omegaTruncG_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_coeff_polySubstG_le
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_coeff_polySubstG_trunc
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_eval_eval_zero_q
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_eval_zero_of_coeff_bound_q
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaTruncPolyG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_eval_omegaTruncPolyG_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_eval_polySubstG_trunc_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eval_coeff_zero_eq_zero_of_polySubstG_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.thetaG_pow_pow_injective
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_zero_eq_zero_of_polySubstG_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eq_zero_of_polySubstG_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaSeriesG_transcendental
