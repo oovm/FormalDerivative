@@ -112,3 +112,8 @@ import FormalDerivativeSchanuel.Positive.OmegaPolyGen
 import FormalDerivativeSchanuel.Positive.OmegaSeriesGen
 import FormalDerivativeSchanuel.Positive.OmegaValueEvalGen
 import FormalDerivativeSchanuel.Positive.OmegaZerosGen
+import FormalDerivativeSchanuel.Positive.OmegaTruncPowGen
+import FormalDerivativeSchanuel.Positive.OmegaPolyBoundGen
+import FormalDerivativeSchanuel.Positive.OmegaPolyEvalGen
+import FormalDerivativeSchanuel.Positive.OmegaEvalGen
+import FormalDerivativeSchanuel.Positive.OmegaTranscendGen
