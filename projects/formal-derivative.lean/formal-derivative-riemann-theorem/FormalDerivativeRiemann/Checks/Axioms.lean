@@ -1011,3 +1011,11 @@ open FormalDerivativeRiemann
 #print axioms PowerFiber.norm_apply_eq_one
 #print axioms PowerFiber.norm_sum_pow_sub_le
 #print axioms PowerFiber.fermat_affine_bound
+
+-- Kummer 扭特征的欧拉系数读数（逻辑块 G5a）
+#print axioms Kummer.kummerChar_apply_unit
+#print axioms Kummer.kummerChar_zero
+#print axioms Kummer.kummerRes_one
+#print axioms Kummer.kummerRes_mul
+#print axioms Kummer.kummerChar_norm_eq_res_pow
+#print axioms Kummer.sum_kummerChar_norm_eq_BQ
