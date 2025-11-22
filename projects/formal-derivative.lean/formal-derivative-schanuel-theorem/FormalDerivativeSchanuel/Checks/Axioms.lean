@@ -84,6 +84,7 @@ import FormalDerivativeSchanuel.Positive.OmegaTranscendGen
 import FormalDerivativeSchanuel.Positive.OmegaABPGen
 import FormalDerivativeSchanuel.Positive.OmegaValueTranscendGen
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscendGen
+import FormalDerivativeSchanuel.Positive.CarlitzLogGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -871,3 +872,13 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaAtThetaG_transcendental_of_abpG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_mul_omegaAtThetaG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPeriodG_transcendental_of_abpG
+
+/-! ## 一般 q 的 Carlitz 对数级数 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzLGen
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_carlitzLGen
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.geomSum_eq_geom
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_const_lt_card_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_log_exponent_lt
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_logCarlitzEval
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval
