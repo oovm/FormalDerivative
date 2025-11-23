@@ -48,6 +48,7 @@ import FormalDerivativeParity.Problems.F3TemplateIrreducible
 import FormalDerivativeParity.Problems.F3WindowSextic
 import FormalDerivativeParity.Problems.LinearSubstIrreducible
 import FormalDerivativeParity.Problems.F3WindowRuleParts
+import FormalDerivativeParity.Problems.F3WindowRule
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
