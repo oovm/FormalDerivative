@@ -1019,3 +1019,11 @@ open FormalDerivativeRiemann
 #print axioms Kummer.kummerRes_mul
 #print axioms Kummer.kummerChar_norm_eq_res_pow
 #print axioms Kummer.sum_kummerChar_norm_eq_BQ
+
+-- 扭子群的范数提升双射与特征和桥（逻辑块 G5b）
+#print axioms Kummer.compNorm_pow
+#print axioms Kummer.compNorm_injective
+#print axioms Kummer.card_Xm_of_card_pow
+#print axioms Kummer.XmNormEquiv_apply
+#print axioms Kummer.sum_Xm_eq_sum_compNorm
+#print axioms Kummer.sum_charSumK_eq_sum_BQ
