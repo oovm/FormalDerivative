@@ -882,3 +882,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_log_exponent_lt
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_logCarlitzEval
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzLGen_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.thetaG_sub_pow_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logFunctionalCoeff
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzSeries
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logCarlitzSeries_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logCarlitzSeries_not_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logCarlitzSeries_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logCarlitzSeries_one
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logFunctionalCoeff_series
