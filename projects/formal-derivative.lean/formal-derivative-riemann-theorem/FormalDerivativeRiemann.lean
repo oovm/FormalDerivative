@@ -134,6 +134,7 @@ import FormalDerivativeRiemann.KummerPowerFiber
 import FormalDerivativeRiemann.KummerFermat
 import FormalDerivativeRiemann.KummerFermatBound
 import FormalDerivativeRiemann.KummerEuler
+import FormalDerivativeRiemann.KummerNormBridge
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
