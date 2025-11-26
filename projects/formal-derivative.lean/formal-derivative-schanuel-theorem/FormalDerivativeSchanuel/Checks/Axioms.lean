@@ -85,6 +85,7 @@ import FormalDerivativeSchanuel.Positive.OmegaABPGen
 import FormalDerivativeSchanuel.Positive.OmegaValueTranscendGen
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscendGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogGen
+import FormalDerivativeSchanuel.Positive.CarlitzEvalGSmul
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -891,3 +892,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logCarlitzSeries_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logCarlitzSeries_one
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logFunctionalCoeff_series
+
+/-! ## Carlitz 指数与对数的 F_q-线性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.algebraMap_pow_card_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_smul
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_smul
