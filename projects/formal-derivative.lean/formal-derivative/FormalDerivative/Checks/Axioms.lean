@@ -383,3 +383,9 @@ open FormalDerivative
 #print axioms mason_conductorized_full_general
 #print axioms mason_conductorized_exists
 #print axioms exists_conductor_data
+/-! ## 迹–导子交换（去 conductor 损失第一块 T1） -/
+
+#print axioms dR_trace_eq_trace_derivation
+#print axioms ratFuncDerivative_compat
+#print axioms trace_derivative_ratFunc
+#print axioms trace_derivative_mul
