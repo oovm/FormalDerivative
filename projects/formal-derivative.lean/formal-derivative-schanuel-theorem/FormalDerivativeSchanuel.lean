@@ -124,3 +124,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzLogGen
 import FormalDerivativeSchanuel.Positive.CarlitzEvalGSmul
 import FormalDerivativeSchanuel.Positive.CarlitzLogFuncEq
 import FormalDerivativeSchanuel.Positive.CarlitzDerivative
+import FormalDerivativeSchanuel.Positive.CarlitzTangency

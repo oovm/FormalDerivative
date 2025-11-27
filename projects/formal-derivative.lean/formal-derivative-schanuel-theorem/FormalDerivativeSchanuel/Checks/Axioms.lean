@@ -88,6 +88,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzLogGen
 import FormalDerivativeSchanuel.Positive.CarlitzEvalGSmul
 import FormalDerivativeSchanuel.Positive.CarlitzLogFuncEq
 import FormalDerivativeSchanuel.Positive.CarlitzDerivative
+import FormalDerivativeSchanuel.Positive.CarlitzTangency
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -913,3 +914,13 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.card_pow_cast_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.derivative_logCarlitzSeries
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.derivative_expCarlitzGenG
+
+/-! ## 指数/对数在单位球上的切性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_neg
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_expCarlitzEvalG_sub_self_lt
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_ne_zero_of_mem_ball
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_injOn_ball
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_logCarlitzEval_sub_self_lt
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_ne_zero_of_mem_ball
