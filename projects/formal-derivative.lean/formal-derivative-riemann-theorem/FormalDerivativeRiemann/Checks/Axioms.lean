@@ -1027,3 +1027,10 @@ open FormalDerivativeRiemann
 #print axioms Kummer.XmNormEquiv_apply
 #print axioms Kummer.sum_Xm_eq_sum_compNorm
 #print axioms Kummer.sum_charSumK_eq_sum_BQ
+
+-- Kummer 点数误差的 Euler 系数表达式（逻辑块 G5c）
+#print axioms Kummer.kummerChar_one
+#print axioms Kummer.eval_map_eq_aeval
+#print axioms Kummer.charSum_eq_sum_charAt
+#print axioms Kummer.charAt_one_eq
+#print axioms Kummer.kummer_pointError_eq_sum_BQ
