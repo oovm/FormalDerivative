@@ -87,6 +87,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscendGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogGen
 import FormalDerivativeSchanuel.Positive.CarlitzEvalGSmul
 import FormalDerivativeSchanuel.Positive.CarlitzLogFuncEq
+import FormalDerivativeSchanuel.Positive.CarlitzDerivative
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -906,3 +907,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_theta_mul_add_pow
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_theta_add_pow_eq
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_theta_mul_add_pow
+
+/-! ## 形式导数 e_C' = log_C' = 1 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.card_pow_cast_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.derivative_logCarlitzSeries
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.derivative_expCarlitzGenG
