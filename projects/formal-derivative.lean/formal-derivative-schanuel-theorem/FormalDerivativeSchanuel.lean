@@ -122,3 +122,4 @@ import FormalDerivativeSchanuel.Positive.OmegaValueTranscendGen
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodTranscendGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogGen
 import FormalDerivativeSchanuel.Positive.CarlitzEvalGSmul
+import FormalDerivativeSchanuel.Positive.CarlitzLogFuncEq
