@@ -1034,3 +1034,11 @@ open FormalDerivativeRiemann
 #print axioms Kummer.charSum_eq_sum_charAt
 #print axioms Kummer.charAt_one_eq
 #print axioms Kummer.kummer_pointError_eq_sum_BQ
+
+-- 三点覆盖的 L 因子线性化（逻辑块 K1）
+#print axioms Kummer.resultant_x_mul_x_sub_one
+#print axioms Kummer.kummerRes_threePoint
+#print axioms Kummer.monicFinsetQ_add_low
+#print axioms Kummer.AQ_threePoint_eq_zero
+#print axioms Kummer.AQ_zero
+#print axioms Kummer.BQ_of_AQ_zero
