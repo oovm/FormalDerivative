@@ -389,3 +389,10 @@ open FormalDerivative
 #print axioms ratFuncDerivative_compat
 #print axioms trace_derivative_ratFunc
 #print axioms trace_derivative_mul
+/-! ## 迹对偶包含 ⇒ 锐局部界（去 conductor 损失第二块 T2） -/
+
+#print axioms dual_one_eq_differentIdeal_inv
+#print axioms differentIdeal_coe_ne_zero
+#print axioms exists_mem_differentIdeal_placeOrder_eq
+#print axioms placeOrder_ge_neg_differentExponent_of_mem_traceDual
+#print axioms placeOrder_derivative_ge_neg_differentExponent_of_trace_integral
