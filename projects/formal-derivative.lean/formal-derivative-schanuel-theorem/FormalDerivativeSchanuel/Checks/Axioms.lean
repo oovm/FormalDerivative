@@ -90,6 +90,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzLogFuncEq
 import FormalDerivativeSchanuel.Positive.CarlitzDerivative
 import FormalDerivativeSchanuel.Positive.CarlitzTangency
 import FormalDerivativeSchanuel.Positive.CarlitzLogAdd
+import FormalDerivativeSchanuel.Positive.CarlitzBall
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -932,3 +933,11 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_logCarlitzEval_of_le
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_add
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_neg
+
+/-! ## 单位球映射性质 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_expCarlitzEvalG_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_logCarlitzEval_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_mem_ball
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_injOn_ball
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_theta_mul
