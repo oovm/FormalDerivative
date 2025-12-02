@@ -396,3 +396,12 @@ open FormalDerivative
 #print axioms exists_mem_differentIdeal_placeOrder_eq
 #print axioms placeOrder_ge_neg_differentExponent_of_mem_traceDual
 #print axioms placeOrder_derivative_ge_neg_differentExponent_of_trace_integral
+/-! ## 锐有限局部界链（去 conductor 损失第三块 T3） -/
+
+#print axioms Sharp.integral_bound
+#print axioms Sharp.placeOrder_derivative_unit_ge
+#print axioms Sharp.placeOrder_derivative_integers_ge_sub_one
+#print axioms Sharp.placeOrder_derivative_ge_sub_one
+#print axioms Sharp.wronskian_pair_ge
+#print axioms Sharp.finitePlace_localBound
+#print axioms Sharp.mason_sharp_of_trace_integral
