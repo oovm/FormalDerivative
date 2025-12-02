@@ -137,6 +137,7 @@ import FormalDerivativeRiemann.KummerEuler
 import FormalDerivativeRiemann.KummerNormBridge
 import FormalDerivativeRiemann.KummerPointBridge
 import FormalDerivativeRiemann.KummerThreePoint
+import FormalDerivativeRiemann.KummerThreePointRH
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
