@@ -1042,3 +1042,13 @@ open FormalDerivativeRiemann
 #print axioms Kummer.AQ_threePoint_eq_zero
 #print axioms Kummer.AQ_zero
 #print axioms Kummer.BQ_of_AQ_zero
+
+-- 三点覆盖的分子零点与 ζ 形式 RH（逻辑块 K2a）
+#print axioms Kummer.AQ_one_threePoint_eq
+#print axioms Kummer.pow_two_ne_one_of_Xm
+#print axioms Kummer.kummerChar_sq_ne_one
+#print axioms Kummer.norm_AQ_one_threePoint
+#print axioms Kummer.LKpoly_eval_zero_normSq
+#print axioms Kummer.zetaFunK_eq_zero_iff
+#print axioms Kummer.zetaFunK_zero_RH
+#print axioms Kummer.zetaFunK_critical_line
