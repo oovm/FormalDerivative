@@ -118,4 +118,21 @@ theorem window_rule_center (a b : ZMod 3) :
   · rw [hb, h2, Nat.cast_ofNat]
     exact ⟨_, _, rule_b2 a⟩
 
+/-- 平移恒等式（特征三）：$T^2+aT+c=(T-a)^2+(c-a^2)$。 -/
+theorem translate_sq (a c : ZMod 3) :
+    (X ^ 2 + C a * X + C c : (ZMod 3)[X]) = (X - C a) ^ 2 + C (c - a ^ 2) := by
+  have expand : (X - C a : (ZMod 3)[X]) ^ 2 =
+      X ^ 2 + (-2 : (ZMod 3)[X]) * (C a * X) + (C a) ^ 2 := by ring
+  rw [expand, hneg2, one_mul, Polynomial.C_sub, Polynomial.C_pow]
+  ring
+
+/-- **§7.1 选择规则（$T$ 坐标，完全形态）**：每个首一二次目标 $H=T^2+aT+c$ 的立方
+有显式双不可约表示，取法只通过 $b=c-a^2$ 依赖目标系数。 -/
+theorem window_rule (a c : ZMod 3) :
+    ∃ P Q : (ZMod 3)[X], P.Monic ∧ P.natDegree = 5 ∧ Irreducible P ∧
+      Q.Monic ∧ Q.natDegree = 6 ∧ Irreducible Q ∧
+      (X ^ 2 + C a * X + C c) ^ 3 = P + Q := by
+  obtain ⟨P, Q, hP, hPd, hPi, hQ, hQd, hQi, hsum⟩ := window_rule_center a (c - a ^ 2)
+  exact ⟨P, Q, hP, hPd, hPi, hQ, hQd, hQi, by rw [translate_sq]; exact hsum⟩
+
 end FormalDerivativeParity
