@@ -405,3 +405,9 @@ open FormalDerivative
 #print axioms Sharp.wronskian_pair_ge
 #print axioms Sharp.finitePlace_localBound
 #print axioms Sharp.mason_sharp_of_trace_integral
+/-! ## 倒数图迹–导子交换（去 conductor 损失：无穷远第一块 T1∞） -/
+
+#print axioms reciprocalDerivation_mem_infinityChartField
+#print axioms infinityChartFieldDerivative_compat
+#print axioms infinity_trace_derivative
+#print axioms infinity_trace_derivative_mul
