@@ -1065,3 +1065,6 @@ open FormalDerivativeRiemann
 #print axioms Kummer.derivative_ZratK
 #print axioms Kummer.ZKser_eq_ratio
 #print axioms Kummer.ZKser_mul_denom
+
+-- 三点覆盖：zeta 系数的逐层点数解释（逻辑块 K3）
+#print axioms Kummer.NaffK_eq_NK
