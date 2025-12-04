@@ -1052,3 +1052,16 @@ open FormalDerivativeRiemann
 #print axioms Kummer.zetaFunK_eq_zero_iff
 #print axioms Kummer.zetaFunK_zero_RH
 #print axioms Kummer.zetaFunK_critical_line
+
+-- 三点覆盖的 zeta 闭式（逻辑块 K2b）
+#print axioms Kummer.derivative_prod_eq_mul_sum
+#print axioms Kummer.derivative_linear
+#print axioms Kummer.derivative_linear_eq_mul
+#print axioms Kummer.derivative_LKser
+#print axioms Kummer.BQ_threePoint_eq
+#print axioms Kummer.SKderiv_eq
+#print axioms Kummer.derivative_SSKser
+#print axioms Kummer.derivative_ZKser
+#print axioms Kummer.derivative_ZratK
+#print axioms Kummer.ZKser_eq_ratio
+#print axioms Kummer.ZKser_mul_denom
