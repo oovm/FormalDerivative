@@ -411,3 +411,7 @@ open FormalDerivative
 #print axioms infinityChartFieldDerivative_compat
 #print axioms infinity_trace_derivative
 #print axioms infinity_trace_derivative_mul
+/-! ## 迹对偶一般桥与倒数图锐局部界（去 conductor 损失：无穷远第二块 T2∞） -/
+
+#print axioms TraceDual.ord_ge_neg_differentExponent_of_trace_integral
+#print axioms infinityOrder_reciprocalDerivation_ge_neg_of_trace_integral
