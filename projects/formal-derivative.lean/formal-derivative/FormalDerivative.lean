@@ -51,6 +51,7 @@ import FormalDerivative.Algebra.FunctionFieldTraceDerivation
 import FormalDerivative.Algebra.FunctionFieldDifferentTrace
 import FormalDerivative.Algebra.FunctionFieldSharpLocalBound
 import FormalDerivative.Algebra.FunctionFieldInfinityTraceDerivation
+import FormalDerivative.Algebra.FunctionFieldTraceDualGeneral
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound
