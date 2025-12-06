@@ -140,6 +140,7 @@ import FormalDerivativeRiemann.KummerThreePoint
 import FormalDerivativeRiemann.KummerThreePointRH
 import FormalDerivativeRiemann.KummerThreePointZeta
 import FormalDerivativeRiemann.KummerThreePointCount
+import FormalDerivativeRiemann.KummerThreePointGeneral
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
