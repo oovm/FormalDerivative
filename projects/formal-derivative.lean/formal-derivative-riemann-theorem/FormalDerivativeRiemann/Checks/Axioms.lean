@@ -1068,3 +1068,9 @@ open FormalDerivativeRiemann
 
 -- 三点覆盖：zeta 系数的逐层点数解释（逻辑块 K3）
 #print axioms Kummer.NaffK_eq_NK
+
+-- 一般三点指数：结式与读数（逻辑块 K4a）
+#print axioms Kummer.resultant_X_pow
+#print axioms Kummer.resultant_X_sub_one_pow
+#print axioms Kummer.resultant_x_pow_mul_x_sub_one_pow
+#print axioms Kummer.kummerRes_x_pow
