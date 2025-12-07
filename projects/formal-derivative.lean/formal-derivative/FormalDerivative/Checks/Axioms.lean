@@ -415,3 +415,9 @@ open FormalDerivative
 
 #print axioms TraceDual.ord_ge_neg_differentExponent_of_trace_integral
 #print axioms infinityOrder_reciprocalDerivation_ge_neg_of_trace_integral
+/-! ## 典范锐无穷远除子与锐 Mason（去 conductor 损失：装配 T4） -/
+
+#print axioms infinityEinftySharp
+#print axioms infinityEinftySharp_apply
+#print axioms infinityEinftySharp_eq_finsupp
+#print axioms mason_sharp_canonical
