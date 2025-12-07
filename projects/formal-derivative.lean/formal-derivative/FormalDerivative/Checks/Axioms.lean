@@ -421,3 +421,12 @@ open FormalDerivative
 #print axioms infinityEinftySharp_apply
 #print axioms infinityEinftySharp_eq_finsupp
 #print axioms mason_sharp_canonical
+/-! ## 倒数图锐局部界链与两图锐 Mason（去 conductor 损失：T3∞） -/
+
+#print axioms SharpInfinity.integral_bound
+#print axioms SharpInfinity.infinityOrder_reciprocalDerivation_unit_ge
+#print axioms SharpInfinity.infinityOrder_reciprocalDerivation_integers_ge_sub_one
+#print axioms SharpInfinity.infinityOrder_reciprocalDerivation_ge_sub_one
+#print axioms SharpInfinity.wronskian_pair_ge_infinity
+#print axioms SharpInfinity.infinityPlace_localBound_sharp
+#print axioms SharpInfinity.mason_sharp_of_trace_integral_both
