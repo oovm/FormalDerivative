@@ -1074,3 +1074,10 @@ open FormalDerivativeRiemann
 #print axioms Kummer.resultant_X_sub_one_pow
 #print axioms Kummer.resultant_x_pow_mul_x_sub_one_pow
 #print axioms Kummer.kummerRes_x_pow
+
+-- 一般三点指数：A_n 消失与 A_1 模长（逻辑块 K4b）
+#print axioms Kummer.kummerChar_pow_ne_one
+#print axioms Kummer.pow_ne_one_of_coprime
+#print axioms Kummer.AQ_x_pow_eq_zero
+#print axioms Kummer.AQ_one_x_pow_eq
+#print axioms Kummer.norm_AQ_one_x_pow
