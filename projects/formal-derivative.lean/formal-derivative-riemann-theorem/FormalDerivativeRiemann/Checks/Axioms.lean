@@ -1081,3 +1081,12 @@ open FormalDerivativeRiemann
 #print axioms Kummer.AQ_x_pow_eq_zero
 #print axioms Kummer.AQ_one_x_pow_eq
 #print axioms Kummer.norm_AQ_one_x_pow
+
+-- 参数化三点覆盖与一般指数族 RH（逻辑块 K5a）
+#print axioms Kummer.LKpolyG_eval_zero_normSq
+#print axioms Kummer.zetaFunG_eq_zero_iff
+#print axioms Kummer.zetaFunG_zero_RH
+#print axioms Kummer.zetaFunG_critical_line
+#print axioms Kummer.threePoint_general_hnorm
+#print axioms Kummer.threePoint_general_zeta_zero_RH
+#print axioms Kummer.threePoint_general_critical_line
