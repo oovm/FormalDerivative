@@ -430,3 +430,8 @@ open FormalDerivative
 #print axioms SharpInfinity.wronskian_pair_ge_infinity
 #print axioms SharpInfinity.infinityPlace_localBound_sharp
 #print axioms SharpInfinity.mason_sharp_of_trace_integral_both
+/-! ## 逆向桥：锐局部界 ⇒ 迹积分性（T5） -/
+
+#print axioms isIntegral_of_forall_placeOrder_nonneg
+#print axioms mem_traceDual_of_placeOrder_ge
+#print axioms trace_integral_iff_local_bound
