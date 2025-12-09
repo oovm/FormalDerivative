@@ -435,3 +435,8 @@ open FormalDerivative
 #print axioms isIntegral_of_forall_placeOrder_nonneg
 #print axioms mem_traceDual_of_placeOrder_ge
 #print axioms trace_integral_iff_local_bound
+/-! ## 经典形式的全函数域 abc（最终装配 T6） -/
+
+#print axioms trace_integral_of_placeOrder_ge
+#print axioms mason_classical_of_trace_integral_both
+#print axioms mason_classical_of_local_bound
