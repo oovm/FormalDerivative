@@ -1090,3 +1090,13 @@ open FormalDerivativeRiemann
 #print axioms Kummer.threePoint_general_hnorm
 #print axioms Kummer.threePoint_general_zeta_zero_RH
 #print axioms Kummer.threePoint_general_critical_line
+
+-- 参数化 zeta 闭式与逐层点数（逻辑块 K5b）
+#print axioms Kummer.derivative_LKserG
+#print axioms Kummer.BQG_eq
+#print axioms Kummer.SKderivG_eq
+#print axioms Kummer.ZKserG_eq_ratio
+#print axioms Kummer.ZKserG_mul_denom
+#print axioms Kummer.NaffK_eq_NKG
+#print axioms Kummer.threePoint_general_AQ_zero
+#print axioms Kummer.threePoint_general_ZKser_eq_ratio
