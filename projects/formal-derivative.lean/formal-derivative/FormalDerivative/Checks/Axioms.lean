@@ -440,3 +440,7 @@ open FormalDerivative
 #print axioms trace_integral_of_placeOrder_ge
 #print axioms mason_classical_of_trace_integral_both
 #print axioms mason_classical_of_local_bound
+/-! ## 一致性：锐定理 ⇒ conductor 校正定理（T7） -/
+
+#print axioms sharp_divisor_le_conductorized
+#print axioms mason_conductorized_of_trace_integral
