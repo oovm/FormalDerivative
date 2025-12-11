@@ -1100,3 +1100,8 @@ open FormalDerivativeRiemann
 #print axioms Kummer.NaffK_eq_NKG
 #print axioms Kummer.threePoint_general_AQ_zero
 #print axioms Kummer.threePoint_general_ZKser_eq_ratio
+
+-- 有理函数域 P^1 的 Euler 乘积（逻辑块 E1）
+#print axioms AQ_one_eq
+#print axioms BQ_one_eq
+#print axioms sum_divisors_irrMonic_card
