@@ -1105,3 +1105,12 @@ open FormalDerivativeRiemann
 #print axioms AQ_one_eq
 #print axioms BQ_one_eq
 #print axioms sum_divisors_irrMonic_card
+
+-- 一般乘法特征的 Euler 乘积（逻辑块 E2）
+#print axioms AQ_zero_eq_one
+#print axioms derivative_Lser
+#print axioms derivative_Bser
+#print axioms derivative_expBser
+#print axioms constantCoeff_expBser
+#print axioms constantCoeff_Lser
+#print axioms Lser_eq_exp_Bser
