@@ -1114,3 +1114,9 @@ open FormalDerivativeRiemann
 #print axioms constantCoeff_expBser
 #print axioms constantCoeff_Lser
 #print axioms Lser_eq_exp_Bser
+
+-- 三点覆盖 zeta 的显式 Euler 乘积（逻辑块 E3）
+#print axioms Kummer.Lfactor_eulerProduct
+#print axioms Kummer.BcharSer_one_eq
+#print axioms Kummer.SSKserG_eq_euler
+#print axioms Kummer.ZKserG_eq_eulerProduct
