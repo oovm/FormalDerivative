@@ -1120,3 +1120,7 @@ open FormalDerivativeRiemann
 #print axioms Kummer.BcharSer_one_eq
 #print axioms Kummer.SSKserG_eq_euler
 #print axioms Kummer.ZKserG_eq_eulerProduct
+
+-- 基本特征的 Euler 乘积实例（逻辑块 E4）
+#print axioms P1_zeta_eulerProduct
+#print axioms chiQC_eulerProduct
