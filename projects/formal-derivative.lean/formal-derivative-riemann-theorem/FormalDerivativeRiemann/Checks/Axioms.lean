@@ -1124,3 +1124,7 @@ open FormalDerivativeRiemann
 -- 基本特征的 Euler 乘积实例（逻辑块 E4）
 #print axioms P1_zeta_eulerProduct
 #print axioms chiQC_eulerProduct
+
+-- 分裂情形的结构引理 S1
+#print axioms Kummer.resultant_prod_X_sub_C
+#print axioms Kummer.kummerChar_resultant_prod
