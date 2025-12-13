@@ -448,3 +448,10 @@ open FormalDerivative
 
 #print axioms trace_integral_of_kaehler_annihilates
 #print axioms mason_classical_of_kaehler_annihilates
+/-! ## 一般逆向桥与两图局部界（T9） -/
+
+#print axioms TraceDual.trace_form_integral_of_ord_ge
+#print axioms trace_integral_of_placeOrder_ge_of_ord
+#print axioms isIntegral_of_forall_infinityOrder_nonneg
+#print axioms infinity_trace_integral_of_infinityOrder_ge
+#print axioms mason_classical_of_local_bounds_both
