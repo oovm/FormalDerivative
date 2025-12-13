@@ -444,3 +444,7 @@ open FormalDerivative
 
 #print axioms sharp_divisor_le_conductorized
 #print axioms mason_conductorized_of_trace_integral
+/-! ## Kähler 零化 ⇒ 迹积分性（T8） -/
+
+#print axioms trace_integral_of_kaehler_annihilates
+#print axioms mason_classical_of_kaehler_annihilates
