@@ -1128,3 +1128,8 @@ open FormalDerivativeRiemann
 -- 分裂情形的结构引理 S1
 #print axioms Kummer.resultant_prod_X_sub_C
 #print axioms Kummer.kummerChar_resultant_prod
+
+-- 分裂模的 Euler 系数消失（逻辑块 S2）
+#print axioms Kummer.monicFinsetQ_add_C_mul
+#print axioms Kummer.sum_prod_eval_eq_zero
+#print axioms Kummer.AQ_kummer_split_eq_zero
