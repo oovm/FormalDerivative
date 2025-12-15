@@ -461,3 +461,11 @@ open FormalDerivative
 #print axioms kaehler_aeval_chain
 #print axioms kaehler_annihilates_of_monogenic
 #print axioms trace_integral_of_monogenic
+/-! ## 倒数图 Kähler 化归（T11） -/
+
+#print axioms TraceDual.dual_one_eq_differentIdeal_inv
+#print axioms TraceDual.trace_form_integral_of_mem_inv
+#print axioms infinity_dual_one_eq_differentIdeal_inv
+#print axioms infinity_trace_integral_of_kaehler_annihilates
+#print axioms infinity_kaehler_annihilates_of_monogenic
+#print axioms mason_classical_of_kaehler_annihilates_both
