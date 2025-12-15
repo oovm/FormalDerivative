@@ -455,3 +455,9 @@ open FormalDerivative
 #print axioms isIntegral_of_forall_infinityOrder_nonneg
 #print axioms infinity_trace_integral_of_infinityOrder_ge
 #print axioms mason_classical_of_local_bounds_both
+/-! ## 单原素情形 Kähler 零化（T10） -/
+
+#print axioms kaehler_D_algebraMap
+#print axioms kaehler_aeval_chain
+#print axioms kaehler_annihilates_of_monogenic
+#print axioms trace_integral_of_monogenic
