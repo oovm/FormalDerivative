@@ -127,3 +127,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzDerivative
 import FormalDerivativeSchanuel.Positive.CarlitzTangency
 import FormalDerivativeSchanuel.Positive.CarlitzLogAdd
 import FormalDerivativeSchanuel.Positive.CarlitzBall
+import FormalDerivativeSchanuel.Positive.CarlitzBallScaling
