@@ -1133,3 +1133,7 @@ open FormalDerivativeRiemann
 #print axioms Kummer.monicFinsetQ_add_C_mul
 #print axioms Kummer.sum_prod_eval_eq_zero
 #print axioms Kummer.AQ_kummer_split_eq_zero
+
+-- r=3,m=3 恒等式基础件（逻辑块 S3）
+#print axioms Kummer.kummerChar_scale_prod_three
+#print axioms Kummer.poly_eq_zero_of_three_roots

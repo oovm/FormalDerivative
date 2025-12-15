@@ -148,6 +148,7 @@ import FormalDerivativeRiemann.EulerProductGeneral
 import FormalDerivativeRiemann.KummerThreePointEuler
 import FormalDerivativeRiemann.EulerProductBasic
 import FormalDerivativeRiemann.KummerSplitVanishing
+import FormalDerivativeRiemann.KummerThreePointCubic
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
