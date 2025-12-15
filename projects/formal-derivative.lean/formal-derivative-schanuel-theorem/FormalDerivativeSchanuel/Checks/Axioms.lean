@@ -91,6 +91,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzDerivative
 import FormalDerivativeSchanuel.Positive.CarlitzTangency
 import FormalDerivativeSchanuel.Positive.CarlitzLogAdd
 import FormalDerivativeSchanuel.Positive.CarlitzBall
+import FormalDerivativeSchanuel.Positive.CarlitzBallScaling
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -941,3 +942,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_mem_ball
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_injOn_ball
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_theta_mul
+
+/-! ## 缩放范围扩展与 `H = log_C ∘ e_C` 的加性 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_theta_mul_of_nonpos
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_add
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_zero
