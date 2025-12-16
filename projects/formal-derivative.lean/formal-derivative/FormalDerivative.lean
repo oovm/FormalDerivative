@@ -61,6 +61,7 @@ import FormalDerivative.Algebra.FunctionFieldKaehlerTrace
 import FormalDerivative.Algebra.FunctionFieldTraceDualConverseGeneral
 import FormalDerivative.Algebra.FunctionFieldKaehlerMonogenic
 import FormalDerivative.Algebra.FunctionFieldInfinityKaehlerTrace
+import FormalDerivative.Algebra.FunctionFieldClassicalRatFunc
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound

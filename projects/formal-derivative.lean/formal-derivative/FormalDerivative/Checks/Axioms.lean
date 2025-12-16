@@ -469,3 +469,13 @@ open FormalDerivative
 #print axioms infinity_trace_integral_of_kaehler_annihilates
 #print axioms infinity_kaehler_annihilates_of_monogenic
 #print axioms mason_classical_of_kaehler_annihilates_both
+/-! ## 有理函数域端到端回归（T12） -/
+
+#print axioms ratFuncDerivative_isDerivation
+#print axioms ratFuncDerivative_algebraMap
+#print axioms kaehler_annihilates_ratFunc_fin
+#print axioms kaehler_annihilates_ratFunc_inf
+#print axioms differentDivisor_ratFunc_eq_zero
+#print axioms infinityEinftySharp_ratFunc
+#print axioms fullDivisorDegree_different_add_infinitySharp_ratFunc
+#print axioms mason_classical_ratFunc
