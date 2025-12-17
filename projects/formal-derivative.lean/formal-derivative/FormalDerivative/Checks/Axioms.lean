@@ -479,3 +479,8 @@ open FormalDerivative
 #print axioms infinityEinftySharp_ratFunc
 #print axioms fullDivisorDegree_different_add_infinitySharp_ratFunc
 #print axioms mason_classical_ratFunc
+/-! ## Fitting 理想基础设施（T13） -/
+
+#print axioms det_submatrix_smul_quotient_eq_zero
+#print axioms fittingIdealZero_le_annihilator
+#print axioms fittingIdealZero_le_annihilator_of_equiv
