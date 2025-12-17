@@ -92,6 +92,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzTangency
 import FormalDerivativeSchanuel.Positive.CarlitzLogAdd
 import FormalDerivativeSchanuel.Positive.CarlitzBall
 import FormalDerivativeSchanuel.Positive.CarlitzBallScaling
+import FormalDerivativeSchanuel.Positive.CarlitzComposeFormal
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -948,3 +949,19 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_theta_mul_of_nonpos
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_add
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEval_zero
+
+/-! ## 形式复合逆 log_C ∘ e_C = X -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzSeriesG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.rescale_theta_expCarlitzSeriesG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.pow_G_card_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_G_card_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_subst_G_eq_sum
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.subst_theta_add_pow_logCarlitzSeries
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.thetaG_pow_ne_self
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.subst_exp_log_rescale_theta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.derivative_expCarlitzSeriesG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.constantCoeff_subst_exp_log
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_one_subst_exp_log
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.subst_exp_log_eq_X
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.subst_log_exp_eq_X
