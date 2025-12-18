@@ -93,6 +93,8 @@ import FormalDerivativeSchanuel.Positive.CarlitzLogAdd
 import FormalDerivativeSchanuel.Positive.CarlitzBall
 import FormalDerivativeSchanuel.Positive.CarlitzBallScaling
 import FormalDerivativeSchanuel.Positive.CarlitzComposeFormal
+import FormalDerivativeSchanuel.Positive.CarlitzTsumFiber
+import FormalDerivativeSchanuel.Positive.CarlitzComposeEval
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -965,3 +967,11 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_one_subst_exp_log
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.subst_exp_log_eq_X
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.subst_log_exp_eq_X
+
+/-! ## 解析求值准备：对角重排与复合系数 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_prod_eq_tsum_fibers
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_expCarlitzSeriesG_pow_pow_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_expCarlitzSeriesG_pow_pow_eq_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_subst_exp_log_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.sum_range_coeff_exp_log
