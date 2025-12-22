@@ -484,3 +484,9 @@ open FormalDerivative
 #print axioms det_submatrix_smul_quotient_eq_zero
 #print axioms fittingIdealZero_le_annihilator
 #print axioms fittingIdealZero_le_annihilator_of_equiv
+/-! ## 乘法表呈现的 Fitting 零化（T14） -/
+
+#print axioms kaehler_D_eq_sum
+#print axioms mulPresentationEval_range_eq_top
+#print axioms eval_mulRelationVector
+#print axioms fittingIdealZero_mulPresentation_le_annihilator
