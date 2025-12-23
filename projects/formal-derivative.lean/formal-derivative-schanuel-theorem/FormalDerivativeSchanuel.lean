@@ -131,3 +131,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzBallScaling
 import FormalDerivativeSchanuel.Positive.CarlitzComposeFormal
 import FormalDerivativeSchanuel.Positive.CarlitzTsumFiber
 import FormalDerivativeSchanuel.Positive.CarlitzComposeEval
+import FormalDerivativeSchanuel.Positive.CarlitzComposeAnalytic

@@ -95,6 +95,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzBallScaling
 import FormalDerivativeSchanuel.Positive.CarlitzComposeFormal
 import FormalDerivativeSchanuel.Positive.CarlitzTsumFiber
 import FormalDerivativeSchanuel.Positive.CarlitzComposeEval
+import FormalDerivativeSchanuel.Positive.CarlitzComposeAnalytic
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -975,3 +976,16 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_expCarlitzSeriesG_pow_pow_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_subst_exp_log_pow
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.sum_range_coeff_exp_log
+
+/-! ## 解析复合逆：闭球上的左逆与右逆 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_zero_of_valuation_tendsto_filter
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.composeTerm
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_composeTerm
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.v_composeTerm_le
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_composeTerm
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_pow_card_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.pow_mul_inv_carlitzLGen
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEvalG_eq_self
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEvalG_eq_self_ball
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_logCarlitzEval
