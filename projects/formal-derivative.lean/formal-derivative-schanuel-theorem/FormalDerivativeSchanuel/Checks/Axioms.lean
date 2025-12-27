@@ -96,6 +96,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzComposeFormal
 import FormalDerivativeSchanuel.Positive.CarlitzTsumFiber
 import FormalDerivativeSchanuel.Positive.CarlitzComposeEval
 import FormalDerivativeSchanuel.Positive.CarlitzComposeAnalytic
+import FormalDerivativeSchanuel.Positive.CarlitzPeriodLog
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -989,3 +990,19 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEvalG_eq_self
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logCarlitzEval_expCarlitzEvalG_eq_self_ball
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_logCarlitzEval
+
+/-! ## 周期–对数恒等式 `π̃ = θ·log_C θ`（q = 2） -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.card_zmod_two
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaG_zmod_two_eq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLProd
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLGen_zmod_two_eq_prod
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzProd_eq_carlitzLProd
+#print axioms FormalDerivativeSchanuel.Positive.Omega.omegaPart_eq_carlitzLGen
+#print axioms FormalDerivativeSchanuel.Positive.Omega.inv_uInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.inv_mul_pow_eq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.partialPeriod_eq_theta_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.sum_range_theta_pow_eq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.summable_logCarlitzEval_thetaInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_sum_range_theta_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_eq_thetaInf_mul_logCarlitzEval
