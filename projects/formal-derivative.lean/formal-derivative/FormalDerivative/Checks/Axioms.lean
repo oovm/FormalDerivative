@@ -490,3 +490,8 @@ open FormalDerivative
 #print axioms mulPresentationEval_range_eq_top
 #print axioms eval_mulRelationVector
 #print axioms fittingIdealZero_mulPresentation_le_annihilator
+/-! ## Dedekind 导数值：余不同 / 单原素不同（T15） -/
+
+#print axioms minpoly_derivative_mem_traceDual
+#print axioms minpoly_derivative_mem_differentIdeal_inv
+#print axioms minpoly_derivative_mem_differentIdeal_of_adjoin
