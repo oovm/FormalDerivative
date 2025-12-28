@@ -97,6 +97,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzTsumFiber
 import FormalDerivativeSchanuel.Positive.CarlitzComposeEval
 import FormalDerivativeSchanuel.Positive.CarlitzComposeAnalytic
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodLog
+import FormalDerivativeSchanuel.Positive.CarlitzPeriodIdentify
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1006,3 +1007,10 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.summable_logCarlitzEval_thetaInf
 #print axioms FormalDerivativeSchanuel.Positive.Omega.tendsto_sum_range_theta_pow
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_eq_thetaInf_mul_logCarlitzEval
+
+/-! ## 周期识别 `e_C(π̃) = 0` -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEvalG_zmod_two_eq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEvalG_zmod_two_theta_mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEvalG_zmod_two_log_theta
+#print axioms FormalDerivativeSchanuel.Positive.Omega.periodIdentification
