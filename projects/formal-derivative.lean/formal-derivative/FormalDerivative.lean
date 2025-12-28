@@ -64,6 +64,7 @@ import FormalDerivative.Algebra.FunctionFieldInfinityKaehlerTrace
 import FormalDerivative.Algebra.FunctionFieldClassicalRatFunc
 import FormalDerivative.Algebra.FittingMinors
 import FormalDerivative.Algebra.FunctionFieldKaehlerFitting
+import FormalDerivative.Algebra.FunctionFieldDedekindDifferent
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound
