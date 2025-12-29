@@ -1137,3 +1137,10 @@ open FormalDerivativeRiemann
 -- r=3,m=3 恒等式基础件（逻辑块 S3）
 #print axioms Kummer.kummerChar_scale_prod_three
 #print axioms Kummer.poly_eq_zero_of_three_roots
+
+-- r=3,m=3 分裂三次的 Jacobi 恒等式（逻辑块 S4）
+#print axioms Kummer.kummerChar_pow_three
+#print axioms Kummer.kummerChar_neg_one_eq_one_of_pow_three
+#print axioms Kummer.AQ_one_split_cubic_eq_sum
+#print axioms Kummer.one_add_AQ_one_split_cubic_eq_jacobi
+#print axioms Kummer.norm_one_add_AQ_one_split_cubic
