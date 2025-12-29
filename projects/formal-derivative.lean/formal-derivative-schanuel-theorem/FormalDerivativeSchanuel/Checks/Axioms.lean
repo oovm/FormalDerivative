@@ -1014,3 +1014,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEvalG_zmod_two_theta_mul
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEvalG_zmod_two_log_theta
 #print axioms FormalDerivativeSchanuel.Positive.Omega.periodIdentification
+#print axioms FormalDerivativeSchanuel.Positive.Omega.partialPeriodKernelLimit
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_mem_ker_unconditional
