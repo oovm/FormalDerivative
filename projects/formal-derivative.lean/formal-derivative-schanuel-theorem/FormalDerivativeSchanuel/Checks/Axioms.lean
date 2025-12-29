@@ -98,6 +98,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzComposeEval
 import FormalDerivativeSchanuel.Positive.CarlitzComposeAnalytic
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodLog
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodIdentify
+import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstance
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1016,3 +1017,20 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.periodIdentification
 #print axioms FormalDerivativeSchanuel.Positive.Omega.partialPeriodKernelLimit
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzLattice_mem_ker_unconditional
+
+/-! ## 二元实例：对数点与代数指数值 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_uInf_eq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_one_add_uInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.one_add_uInf_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.v_uInf_div_one_add_uInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_mem_ball
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_div_one_add_mem_ball
+#print axioms FormalDerivativeSchanuel.Positive.Omega.logTheta₁
+#print axioms FormalDerivativeSchanuel.Positive.Omega.logTheta₂
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_logTheta₁
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_logTheta₂
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_mem_adjoin
+#print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_div_one_add_mem_adjoin
+#print axioms FormalDerivativeSchanuel.Positive.Omega.logTheta₁_mem_ball
+#print axioms FormalDerivativeSchanuel.Positive.Omega.logTheta₂_mem_ball

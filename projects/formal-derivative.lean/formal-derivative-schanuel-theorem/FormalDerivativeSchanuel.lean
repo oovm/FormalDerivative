@@ -134,3 +134,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzComposeEval
 import FormalDerivativeSchanuel.Positive.CarlitzComposeAnalytic
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodLog
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodIdentify
+import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstance
