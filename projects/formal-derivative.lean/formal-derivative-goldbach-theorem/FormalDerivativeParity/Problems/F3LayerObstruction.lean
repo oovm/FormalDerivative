@@ -162,4 +162,55 @@ theorem monomial_layer_no_pair (hpar : DiscrParityInterface)
     linear_combination hv
   exact monomial_layer_obstruction hpar hh hme hodd hU hU0 hP
 
+/-! ## $h=9^t$ 的算术实例化 -/
+
+/-- $9^t=4s+1$（对 $t$ 归纳）。 -/
+theorem nine_pow_eq_four_mul_add_one (t : ℕ) : ∃ s : ℕ, 9 ^ t = 4 * s + 1 := by
+  induction t with
+  | zero => exact ⟨0, by norm_num⟩
+  | succ t ih =>
+    obtain ⟨s, hs⟩ := ih
+    exact ⟨9 * s + 2, by rw [pow_succ, hs]; ring⟩
+
+/-- $9^t$ 为奇数。 -/
+theorem odd_nine_pow (t : ℕ) : Odd (9 ^ t) := by
+  have h9 : Odd 9 := ⟨4, by norm_num⟩
+  exact h9.pow
+
+/-- $h=9^t$ 满足单项式层障碍的三条奇偶前提：$h$ 奇、$3h-1$ 偶、
+$(3h-1)(3h-2)/2$ 奇。 -/
+theorem parity_nine_pow (t : ℕ) :
+    Odd (9 ^ t) ∧ Even (3 * 9 ^ t - 1) ∧
+      Odd ((3 * 9 ^ t - 1) * ((3 * 9 ^ t - 1) - 1) / 2) := by
+  obtain ⟨s, hs⟩ := nine_pow_eq_four_mul_add_one t
+  have hodd : Odd (9 ^ t) := odd_nine_pow t
+  have hthree : Odd (3 * 9 ^ t) := by
+    have h : Odd (9 ^ t * 3) := hodd.mul (show Odd 3 from ⟨1, by norm_num⟩)
+    simpa [mul_comm] using h
+  have heven : Even (3 * 9 ^ t - 1) := Nat.Odd.sub_odd hthree odd_one
+  have hmain : Odd ((3 * 9 ^ t - 1) * ((3 * 9 ^ t - 1) - 1) / 2) := by
+    have hm : 3 * 9 ^ t - 1 = 12 * s + 2 := by rw [hs]; omega
+    rw [hm]
+    have hm2 : 12 * s + 2 - 1 = 12 * s + 1 := by omega
+    rw [hm2]
+    rw [show (12 * s + 2) * (12 * s + 1) / 2 = (6 * s + 1) * (12 * s + 1) from by
+      have h : 12 * s + 2 = 2 * (6 * s + 1) := by ring
+      rw [h, Nat.mul_assoc]
+      exact Nat.mul_div_right _ (by norm_num)]
+    exact (show Odd (6 * s + 1) from ⟨3 * s, by ring⟩).mul
+      (show Odd (12 * s + 1) from ⟨6 * s, by ring⟩)
+  exact ⟨hodd, heven, hmain⟩
+
+/-- **$h=9^t$ 的单项式层双端障碍**：在判别式奇偶接口下，目标族
+$H=T^{9^t}-T+1$、初选层 $A=T^{3\cdot9^t-1}$ 中不存在扰动使两端同时不可约。 -/
+theorem no_pair_on_nine_pow (hpar : DiscrParityInterface) (t : ℕ)
+    {U : (ZMod 3)[X]} (hU : U.natDegree < 9 ^ t)
+    (hP : Irreducible (X ^ (3 * 9 ^ t - 1) + U ^ 3))
+    (hPd : 1 < (X ^ (3 * 9 ^ t - 1) + U ^ 3).natDegree)
+    (hQ : Irreducible ((X ^ (9 ^ t) - X + 1) ^ 3 - (X ^ (3 * 9 ^ t - 1) + U ^ 3)))
+    (hQd : 1 < ((X ^ (9 ^ t) - X + 1) ^ 3 - (X ^ (3 * 9 ^ t - 1) + U ^ 3)).natDegree) :
+    False := by
+  obtain ⟨hodd, heven, hodd2⟩ := parity_nine_pow t
+  exact monomial_layer_no_pair hpar (by positivity) hodd heven hodd2 hU hP hPd hQ hQd
+
 end FormalDerivativeParity
