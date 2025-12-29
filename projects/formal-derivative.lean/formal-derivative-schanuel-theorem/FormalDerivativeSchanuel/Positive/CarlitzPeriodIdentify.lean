@@ -75,6 +75,19 @@ theorem periodIdentification : PeriodIdentification := by
       + (OmegaGen.thetaG (ZMod 2)) ^ 2 = 0 from by
     rw [pow_two, CharTwo.add_self_eq_zero]]
 
+/-! ## 无条件推论 -/
+
+/-- **无条件部分周期求值趋零**：`e_C(π_N) → 0`。
+
+此前登记的 `PartialPeriodKernelLimit` 现由 `periodIdentification` 无条件推出。 -/
+theorem partialPeriodKernelLimit : PartialPeriodKernelLimit :=
+  partialPeriodKernelLimit_of_periodIdentification periodIdentification
+
+/-- **无条件周期格入核**：整个 `A`-格 `π̃·F₂[θ]` 落在 `e_C` 的核中。 -/
+theorem carlitzLattice_mem_ker_unconditional :
+    ∀ x ∈ carlitzLattice, expCarlitzEval x = 0 :=
+  carlitzLattice_mem_ker periodIdentification
+
 end Omega
 end Positive
 end FormalDerivativeSchanuel

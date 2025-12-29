@@ -12,9 +12,9 @@ import FormalDerivativeSchanuel.Positive.CarlitzEvalFuncEq
 * 无条件：`carlitzLattice` 对加法与 `θ`-乘法封闭（`F₂[θ]`-子模），
   故核包含一个与 `A` 同构的格。
 
-`PeriodIdentification` 是 Carlitz–Wade 的经典定理。其无条件证明需要把 `e_C` 实现为
-格 `π̃A` 的指数函数（整函数、Weierstrass 乘积展开），按 25 号"第一版允许有文献依据的
-外部数学输入"登记为 `def : Prop`，本文件只做条件性证明，不含 `sorry`/`axiom`。
+`PeriodIdentification` 是 Carlitz–Wade 的经典定理。其无条件证明见后续块
+`CarlitzPeriodIdentify.lean`（由 `π̃ = θ·log_C θ` 与函数方程得到）；本文件保留
+条件形式作为接口，并证明格本身的 `F₂[θ]`-子模结构，不含 `sorry`/`axiom`。
 -/
 
 set_option linter.unusedSectionVars false
