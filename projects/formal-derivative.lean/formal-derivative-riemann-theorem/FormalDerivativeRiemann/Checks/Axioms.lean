@@ -1144,3 +1144,9 @@ open FormalDerivativeRiemann
 #print axioms Kummer.AQ_one_split_cubic_eq_sum
 #print axioms Kummer.one_add_AQ_one_split_cubic_eq_jacobi
 #print axioms Kummer.norm_one_add_AQ_one_split_cubic
+
+-- r=3,m=3 的 Vandermonde 求值双射（逻辑块 S5a）
+#print axioms Kummer.kummerChar_cube_eq_one
+#print axioms Kummer.kummerChar_scale_prod_finset
+#print axioms Kummer.kummerChar_ne_one
+#print axioms Kummer.sum_degreeLT_split_eq_zero
