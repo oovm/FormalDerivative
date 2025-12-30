@@ -99,6 +99,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzComposeAnalytic
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodLog
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodIdentify
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstance
+import FormalDerivativeSchanuel.Positive.CarlitzModulePoly
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1034,3 +1035,16 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.uInf_div_one_add_mem_adjoin
 #print axioms FormalDerivativeSchanuel.Positive.Omega.logTheta₁_mem_ball
 #print axioms FormalDerivativeSchanuel.Positive.Omega.logTheta₂_mem_ball
+
+/-! ## Carlitz 模多项式与指数交织 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzThetaPoly
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzThetaIter
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPoly
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzThetaPoly_eval
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_theta_pow_mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_algebraMap_mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPoly_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPoly_add
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPoly_monomial
+#print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_aeval_mul
