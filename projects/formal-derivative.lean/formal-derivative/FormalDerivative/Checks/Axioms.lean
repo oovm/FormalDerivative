@@ -495,3 +495,7 @@ open FormalDerivative
 #print axioms minpoly_derivative_mem_traceDual
 #print axioms minpoly_derivative_mem_differentIdeal_inv
 #print axioms minpoly_derivative_mem_differentIdeal_of_adjoin
+/-! ## 倒数图 Dedekind 导数值（T16） -/
+
+#print axioms infinity_minpoly_derivative_mem_traceDual
+#print axioms infinity_minpoly_derivative_mem_infinityDifferentIdeal_inv
