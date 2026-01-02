@@ -101,6 +101,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzPeriodIdentify
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstance
 import FormalDerivativeSchanuel.Positive.CarlitzModulePoly
 import FormalDerivativeSchanuel.Positive.CarlitzModuleTop
+import FormalDerivativeSchanuel.Positive.CarlitzModulePolyTop
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1065,3 +1066,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.HasTopTerm.pow
 #print axioms FormalDerivativeSchanuel.Positive.Omega.iterEval
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_iterEval
+
+/-! ## `C_A(u)` 的顶项 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.eval_carlitzPoly
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportLe_finset_sum
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_eval_carlitzPoly
