@@ -100,6 +100,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzPeriodLog
 import FormalDerivativeSchanuel.Positive.CarlitzPeriodIdentify
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstance
 import FormalDerivativeSchanuel.Positive.CarlitzModulePoly
+import FormalDerivativeSchanuel.Positive.CarlitzModuleTop
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1048,3 +1049,19 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPoly_add
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPoly_monomial
 #print axioms FormalDerivativeSchanuel.Positive.Omega.expCarlitzEval_aeval_mul
+
+/-! ## 顶项与支撑上界 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasSupportLe
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasTopTerm
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_uInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_one
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasSupportLe.mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasTopTerm.mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasSupportLe.add
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasTopTerm.add
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportLe_thetaInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasTopTerm.theta_mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasTopTerm.pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.iterEval
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_iterEval
