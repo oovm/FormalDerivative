@@ -51,6 +51,7 @@ import FormalDerivativeParity.Problems.F3WindowRuleParts
 import FormalDerivativeParity.Problems.F3WindowRule
 import FormalDerivativeParity.Problems.F3TargetLayer
 import FormalDerivativeParity.Problems.F3LayerObstruction
+import FormalDerivativeParity.Problems.F3TargetDisc
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
