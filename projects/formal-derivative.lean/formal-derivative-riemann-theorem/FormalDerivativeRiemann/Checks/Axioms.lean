@@ -1150,3 +1150,10 @@ open FormalDerivativeRiemann
 #print axioms Kummer.kummerChar_scale_prod_finset
 #print axioms Kummer.kummerChar_ne_one
 #print axioms Kummer.sum_degreeLT_split_eq_zero
+
+-- r=3,m=3 的缩放轨道分解（逻辑块 S5b-1）
+#print axioms Kummer.sigmaMonicEquiv
+#print axioms Kummer.scaleMap_injective
+#print axioms Kummer.scaleMap_surjective
+#print axioms Kummer.scaleEquiv
+#print axioms Kummer.sum_scale_orbit
