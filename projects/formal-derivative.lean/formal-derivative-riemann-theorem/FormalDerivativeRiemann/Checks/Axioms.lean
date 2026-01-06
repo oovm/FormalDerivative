@@ -1157,3 +1157,8 @@ open FormalDerivativeRiemann
 #print axioms Kummer.scaleMap_surjective
 #print axioms Kummer.scaleEquiv
 #print axioms Kummer.sum_scale_orbit
+
+-- r=3,m=3 的 A_0+A_1+A_2=0（逻辑块 S5b-2）
+#print axioms Kummer.sigmaMonicEquiv_snd
+#print axioms Kummer.sum_MonicLt3_eq_AQ
+#print axioms Kummer.AQ_zero_add_one_add_two_split

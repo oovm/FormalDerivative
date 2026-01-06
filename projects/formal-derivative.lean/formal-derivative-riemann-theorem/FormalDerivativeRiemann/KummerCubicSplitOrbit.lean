@@ -147,5 +147,100 @@ theorem sum_scale_orbit {s : Finset k} (hs : s.card = 3)
   rw [Nat.cast_sub hpos]
   norm_num
 
+/-- `sigmaMonicEquiv` 的第二分量就是原多项式。 -/
+@[simp] theorem sigmaMonicEquiv_snd (n : Fin 3)
+    (g : {g : k[X] // g ∈ monicFinsetQ (k := k) (n : ℕ)}) :
+    (sigmaMonicEquiv (k := k) ⟨n, g⟩).1.2 = g.1 := rfl
+
+/-- `MonicLt3` 上的和等于 `A_0 + A_1 + A_2`。 -/
+theorem sum_MonicLt3_eq_AQ {s : Finset k}
+    (φ : MulChar kˣ ℂ) (hφ3 : φ ^ 3 = 1) :
+    (∑ g : MonicLt3 k, kummerChar φ (∏ a ∈ s, g.1.2.eval a))
+      = AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 0
+        + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 1
+        + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 2 := by
+  classical
+  rw [← Fintype.sum_equiv (sigmaMonicEquiv (k := k))
+    (fun p : (Σ n : Fin 3, {g : k[X] // g ∈ monicFinsetQ (k := k) (n : ℕ)}) =>
+      kummerChar φ (∏ a ∈ s, (sigmaMonicEquiv p).1.2.eval a))
+    (fun g : MonicLt3 k => kummerChar φ (∏ a ∈ s, g.1.2.eval a)) (fun p => rfl)]
+  rw [Fintype.sum_sigma]
+  rw [Fin.sum_univ_three]
+  simp only [sigmaMonicEquiv_snd]
+  have hAQ (n : ℕ) :
+      (∑ g : {g : k[X] // g ∈ monicFinsetQ (k := k) n},
+          kummerChar φ (∏ a ∈ s, g.1.eval a))
+        = AQ (kummerRes φ (∏ a ∈ s, (X - C a))) n := by
+    rw [← Finset.sum_subtype (monicFinsetQ (k := k) n) (fun g => Iff.rfl)
+      (fun g => kummerChar φ (∏ a ∈ s, g.eval a))]
+    rw [AQ]
+    refine Finset.sum_congr rfl (fun g hg => ?_)
+    obtain ⟨hgm, hgd⟩ := mem_monicFinsetQ.mp hg
+    unfold kummerRes
+    rw [kummerChar_resultant_prod (s := s) (φ := φ)
+      (D := ∏ a ∈ s, (X - C a)) rfl hgm]
+    have hsign : kummerChar φ ((-1 : k) ^ (g.natDegree * s.card)) = 1 := by
+      rw [map_pow, kummerChar_neg_one_eq_one_of_pow_three hφ3, one_pow]
+    rw [hsign, one_mul, ← map_prod]
+  simp only [Fin.val_zero, Fin.val_one, Fin.val_two]
+  rw [hAQ 0, hAQ 1, hAQ 2]
+
+/-- **`A_0 + A_1 + A_2 = 0`**（分裂三次）。 -/
+theorem AQ_zero_add_one_add_two_split {s : Finset k} (hs : s.card = 3)
+    (φ : MulChar kˣ ℂ) (hφ1 : φ ≠ 1) (hφ3 : φ ^ 3 = 1) :
+    AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 0
+      + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 1
+      + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 2 = 0 := by
+  classical
+  let F : Polynomial.degreeLT k 3 → ℂ :=
+    fun f => kummerChar φ (∏ a ∈ s, f.1.eval a)
+  have htotal : (∑ f : Polynomial.degreeLT k 3, F f) = 0 :=
+    sum_degreeLT_split_eq_zero hs φ hφ1
+  have hF0 : F 0 = 0 := by
+    dsimp only [F]
+    have hsne : s.Nonempty := Finset.card_pos.mp (by omega)
+    obtain ⟨a₀, ha₀⟩ := hsne
+    have hprod : (∏ a ∈ s, (0 : k[X]).eval a) = 0 := by
+      rw [Finset.prod_eq_zero ha₀]
+      simp
+    change kummerChar φ (∏ a ∈ s, (0 : k[X]).eval a) = 0
+    rw [hprod, kummerChar_zero]
+  have hsplit : (∑ f : Polynomial.degreeLT k 3, F f)
+      = F 0 + ∑ f : {f : Polynomial.degreeLT k 3 // f.1 ≠ 0}, F f.1 := by
+    rw [← Finset.sum_erase_add (Finset.univ) F
+      (Finset.mem_univ (0 : Polynomial.degreeLT k 3))]
+    rw [add_comm]
+    congr 1
+    exact Finset.sum_subtype (Finset.univ.erase (0 : Polynomial.degreeLT k 3))
+      (fun f => by simp) F
+  have hnonzero : (∑ f : {f : Polynomial.degreeLT k 3 // f.1 ≠ 0}, F f.1) = 0 := by
+    have h := htotal
+    rw [hsplit, hF0, zero_add] at h
+    exact h
+  have horbit := sum_scale_orbit (k := k) hs φ hφ3
+  have hM := sum_MonicLt3_eq_AQ (k := k) (s := s) φ hφ3
+  have hq : (Fintype.card k - 1 : ℂ) ≠ 0 := by
+    have h2 : 1 < Fintype.card k := Fintype.one_lt_card
+    have hcast : ((Fintype.card k - 1 : ℕ) : ℂ) = (Fintype.card k : ℂ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ Fintype.card k)]
+      norm_num
+    rw [← hcast]
+    exact_mod_cast (by omega : (Fintype.card k - 1 : ℕ) ≠ 0)
+  have hmul : (Fintype.card k - 1 : ℂ) *
+      (AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 0
+        + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 1
+        + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 2) = 0 := by
+    calc (Fintype.card k - 1 : ℂ) *
+          (AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 0
+            + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 1
+            + AQ (kummerRes φ (∏ a ∈ s, (X - C a))) 2)
+        = (Fintype.card k - 1 : ℂ) *
+            ∑ g : MonicLt3 k, kummerChar φ (∏ a ∈ s, g.1.2.eval a) := by
+          rw [hM]
+      _ = ∑ f : {f : Polynomial.degreeLT k 3 // f.1 ≠ 0}, F f.1 := by
+          rw [← horbit]
+      _ = 0 := hnonzero
+  exact (mul_eq_zero.mp hmul).resolve_left hq
+
 end Kummer
 end FormalDerivativeRiemann
