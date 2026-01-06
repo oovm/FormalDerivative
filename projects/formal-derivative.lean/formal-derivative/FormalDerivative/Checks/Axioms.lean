@@ -499,3 +499,8 @@ open FormalDerivative
 
 #print axioms infinity_minpoly_derivative_mem_traceDual
 #print axioms infinity_minpoly_derivative_mem_infinityDifferentIdeal_inv
+/-! ## 导数 × conductor 零化 Kähler（T17） -/
+
+#print axioms conductor_mul_minpoly_deriv_annihilates_kaehler
+#print axioms forall_conductor_mul_minpoly_deriv_annihilates_kaehler
+#print axioms kaehler_annihilates_of_conductor_eq_top
