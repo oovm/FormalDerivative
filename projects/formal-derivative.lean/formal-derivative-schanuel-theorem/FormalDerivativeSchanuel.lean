@@ -138,3 +138,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstance
 import FormalDerivativeSchanuel.Positive.CarlitzModulePoly
 import FormalDerivativeSchanuel.Positive.CarlitzModuleTop
 import FormalDerivativeSchanuel.Positive.CarlitzModulePolyTop
+import FormalDerivativeSchanuel.Positive.ThetaTranscendental

@@ -102,6 +102,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstance
 import FormalDerivativeSchanuel.Positive.CarlitzModulePoly
 import FormalDerivativeSchanuel.Positive.CarlitzModuleTop
 import FormalDerivativeSchanuel.Positive.CarlitzModulePolyTop
+import FormalDerivativeSchanuel.Positive.ThetaTranscendental
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1072,3 +1073,18 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.eval_carlitzPoly
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportLe_finset_sum
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_eval_carlitzPoly
+
+/-! ## θ 在 F₂ 上超越 -/
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasSupportGe
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasBottomTerm
+#print axioms FormalDerivativeSchanuel.Positive.Omega.thetaInf_pow_eq_single
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasBottomTerm_theta_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasSupportGe.mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasBottomTerm.mul
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasSupportGe.add
+#print axioms FormalDerivativeSchanuel.Positive.Omega.HasBottomTerm.add
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportGe_finset_sum
+#print axioms FormalDerivativeSchanuel.Positive.Omega.aeval_theta_sum
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasBottomTerm_aeval_theta
+#print axioms FormalDerivativeSchanuel.Positive.Omega.transcendental_thetaInf
