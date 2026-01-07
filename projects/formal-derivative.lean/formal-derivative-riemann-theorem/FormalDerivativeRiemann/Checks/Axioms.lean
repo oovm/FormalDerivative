@@ -1162,3 +1162,8 @@ open FormalDerivativeRiemann
 #print axioms Kummer.sigmaMonicEquiv_snd
 #print axioms Kummer.sum_MonicLt3_eq_AQ
 #print axioms Kummer.AQ_zero_add_one_add_two_split
+
+-- r=3,m=3 的仿射 L 因子（逻辑块 S5c-1）
+#print axioms Kummer.norm_one_add_AQ_one_split_cubic_finset
+#print axioms Kummer.LaffSplit_factor
+#print axioms Kummer.LaffSplit_root
