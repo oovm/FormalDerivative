@@ -103,6 +103,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzModulePoly
 import FormalDerivativeSchanuel.Positive.CarlitzModuleTop
 import FormalDerivativeSchanuel.Positive.CarlitzModulePolyTop
 import FormalDerivativeSchanuel.Positive.ThetaTranscendental
+import FormalDerivativeSchanuel.Positive.CarlitzBinaryIndependent
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1088,3 +1089,18 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.aeval_theta_sum
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hasBottomTerm_aeval_theta
 #print axioms FormalDerivativeSchanuel.Positive.Omega.transcendental_thetaInf
+
+#print axioms FormalDerivativeSchanuel.Positive.Omega.wInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.one_add_thetaInf_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.wInf_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.wInf_eq
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_one_add_thetaInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportLe_one_add_theta_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasTopTerm_thetaInf_pow
+#print axioms FormalDerivativeSchanuel.Positive.Omega.iterEvalAt
+#print axioms FormalDerivativeSchanuel.Positive.Omega.iterEvalAt_succ
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportLe_shift_iterEvalAt_wInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.algebraMap_coeff_mul_eval_iter
+#print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportLe_shift_carlitzPoly_wInf
+#print axioms FormalDerivativeSchanuel.Positive.Omega.aeval_thetaInf_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzBinary_linearIndependent
