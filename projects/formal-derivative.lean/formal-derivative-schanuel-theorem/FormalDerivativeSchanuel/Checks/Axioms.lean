@@ -1104,3 +1104,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.hasSupportLe_shift_carlitzPoly_wInf
 #print axioms FormalDerivativeSchanuel.Positive.Omega.aeval_thetaInf_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzBinary_linearIndependent
+#print axioms FormalDerivativeSchanuel.Positive.Omega.exists_denom_ne_zero_of_mem_adjoin
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzBinary_linearIndependent_adjoin

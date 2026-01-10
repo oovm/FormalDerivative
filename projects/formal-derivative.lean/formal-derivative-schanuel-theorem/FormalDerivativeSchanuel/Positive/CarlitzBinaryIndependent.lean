@@ -249,6 +249,78 @@ theorem carlitzBinary_linearIndependent (A B : Polynomial (ZMod 2))
         omega)] at hcoeff
       simp at hcoeff
 
+/-! ## 提升到 `k = F₂(θ)` -/
+
+/-- `k = F₂(θ)` 的元素可写成 `r(θ)/s(θ)`，且分母多项式可取非零。 -/
+theorem exists_denom_ne_zero_of_mem_adjoin {c : KInf}
+    (hc : c ∈ IntermediateField.adjoin (ZMod 2) ({thetaInf} : Set KInf)) :
+    ∃ r s : Polynomial (ZMod 2), s ≠ 0 ∧
+      c = Polynomial.aeval thetaInf r / Polynomial.aeval thetaInf s := by
+  obtain ⟨r, s, hrs⟩ :=
+    (IntermediateField.mem_adjoin_simple_iff (F := ZMod 2) (α := thetaInf) c).mp hc
+  by_cases hs : s = 0
+  · exact ⟨0, 1, one_ne_zero, by rw [hrs, hs]; simp⟩
+  · exact ⟨r, s, hs, hrs⟩
+
+/-- **二元实例在 `k = F₂(θ)` 上的线性无关**。 -/
+theorem carlitzBinary_linearIndependent_adjoin
+    (c₁ c₂ : KInf)
+    (h₁ : c₁ ∈ IntermediateField.adjoin (ZMod 2) ({thetaInf} : Set KInf))
+    (h₂ : c₂ ∈ IntermediateField.adjoin (ZMod 2) ({thetaInf} : Set KInf))
+    (h : c₁ * logTheta₁ + c₂ * logTheta₂ = 0) :
+    c₁ = 0 ∧ c₂ = 0 := by
+  obtain ⟨r₁, s₁, hs₁, hc₁⟩ := exists_denom_ne_zero_of_mem_adjoin h₁
+  obtain ⟨r₂, s₂, hs₂, hc₂⟩ := exists_denom_ne_zero_of_mem_adjoin h₂
+  have hs₁θ : Polynomial.aeval thetaInf s₁ ≠ 0 := aeval_thetaInf_ne_zero hs₁
+  have hs₂θ : Polynomial.aeval thetaInf s₂ ≠ 0 := aeval_thetaInf_ne_zero hs₂
+  -- 清分母：乘 `s₁(θ)·s₂(θ)`
+  have h' : Polynomial.aeval thetaInf (r₁ * s₂) * logTheta₁
+      + Polynomial.aeval thetaInf (r₂ * s₁) * logTheta₂ = 0 := by
+    rw [hc₁, hc₂] at h
+    have hmul := congrArg
+      (fun t => (Polynomial.aeval thetaInf s₁ * Polynomial.aeval thetaInf s₂) * t) h
+    rw [mul_add, mul_zero] at hmul
+    have e1 : (Polynomial.aeval thetaInf s₁ * Polynomial.aeval thetaInf s₂)
+          * (Polynomial.aeval thetaInf r₁ / Polynomial.aeval thetaInf s₁ * logTheta₁)
+        = Polynomial.aeval thetaInf (r₁ * s₂) * logTheta₁ := by
+      rw [map_mul]
+      calc Polynomial.aeval thetaInf s₁ * Polynomial.aeval thetaInf s₂
+            * (Polynomial.aeval thetaInf r₁ / Polynomial.aeval thetaInf s₁ * logTheta₁)
+          = Polynomial.aeval thetaInf s₂
+              * (Polynomial.aeval thetaInf s₁
+                * (Polynomial.aeval thetaInf r₁ / Polynomial.aeval thetaInf s₁))
+              * logTheta₁ := by ring
+        _ = Polynomial.aeval thetaInf s₂ * Polynomial.aeval thetaInf r₁ * logTheta₁ := by
+              rw [mul_div_cancel₀ _ hs₁θ]
+        _ = Polynomial.aeval thetaInf r₁ * Polynomial.aeval thetaInf s₂ * logTheta₁ := by
+              ring
+    have e2 : (Polynomial.aeval thetaInf s₁ * Polynomial.aeval thetaInf s₂)
+          * (Polynomial.aeval thetaInf r₂ / Polynomial.aeval thetaInf s₂ * logTheta₂)
+        = Polynomial.aeval thetaInf (r₂ * s₁) * logTheta₂ := by
+      rw [map_mul]
+      calc Polynomial.aeval thetaInf s₁ * Polynomial.aeval thetaInf s₂
+            * (Polynomial.aeval thetaInf r₂ / Polynomial.aeval thetaInf s₂ * logTheta₂)
+          = Polynomial.aeval thetaInf s₁
+              * (Polynomial.aeval thetaInf s₂
+                * (Polynomial.aeval thetaInf r₂ / Polynomial.aeval thetaInf s₂))
+              * logTheta₂ := by ring
+        _ = Polynomial.aeval thetaInf s₁ * Polynomial.aeval thetaInf r₂ * logTheta₂ := by
+              rw [mul_div_cancel₀ _ hs₂θ]
+        _ = Polynomial.aeval thetaInf r₂ * Polynomial.aeval thetaInf s₁ * logTheta₂ := by
+              ring
+    rw [e1, e2] at hmul
+    exact hmul
+  obtain ⟨hA, hB⟩ := carlitzBinary_linearIndependent (r₁ * s₂) (r₂ * s₁) h'
+  have hr₁ : r₁ = 0 := by
+    rcases mul_eq_zero.mp hA with h | h
+    · exact h
+    · exact absurd h hs₂
+  have hr₂ : r₂ = 0 := by
+    rcases mul_eq_zero.mp hB with h | h
+    · exact h
+    · exact absurd h hs₁
+  exact ⟨by rw [hc₁, hr₁]; simp, by rw [hc₂, hr₂]; simp⟩
+
 end Omega
 end Positive
 end FormalDerivativeSchanuel
