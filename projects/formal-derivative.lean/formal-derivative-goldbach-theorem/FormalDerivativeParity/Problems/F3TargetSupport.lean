@@ -71,4 +71,21 @@ theorem target_layer_Q_coeff_three_mul_add_two (H J U : (ZMod 3)[X]) (i : ℕ) :
   have h := coeff_three_k_add_two (A := H - U) (B := 0) (K := -J) i
   simpa using h
 
+/-- **$T^3$ 子环因子通道**：若 $B(T^3)=B^3$ 整除 $P=U^3+X^2J^3$，则 $B\mid U$ 且 $B\mid J$。
+
+这是三进制坐标的直接推论：$B^3(U^3+X^2J^3)$ 的商作立方分解后，与
+$U^3+X\cdot0^3+X^2J^3$ 比较三个坐标块即得。 -/
+theorem cube_dvd_target_of_cube_dvd {B U J : (ZMod 3)[X]}
+    (h : B ^ 3 ∣ U ^ 3 + X ^ 2 * J ^ 3) : B ∣ U ∧ B ∣ J := by
+  obtain ⟨Q, hQ⟩ := h
+  obtain ⟨Q0, Q1, Q2, hQdec⟩ := exists_cube_decomposition Q
+  have hEq : (B * Q0) ^ 3 + X * (B * Q1) ^ 3 + X ^ 2 * (B * Q2) ^ 3 =
+      U ^ 3 + X * (0 : (ZMod 3)[X]) ^ 3 + X ^ 2 * J ^ 3 := by
+    have hleft : (B * Q0) ^ 3 + X * (B * Q1) ^ 3 + X ^ 2 * (B * Q2) ^ 3 =
+        B ^ 3 * (Q0 ^ 3 + X * Q1 ^ 3 + X ^ 2 * Q2 ^ 3) := by ring
+    rw [hleft, ← hQdec, ← hQ]
+    ring
+  have huniq := cube_decomposition_unique hEq
+  exact ⟨⟨Q0, huniq.1.symm⟩, ⟨Q2, huniq.2.2.symm⟩⟩
+
 end FormalDerivativeParity
