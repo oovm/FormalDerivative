@@ -1167,3 +1167,14 @@ open FormalDerivativeRiemann
 #print axioms Kummer.norm_one_add_AQ_one_split_cubic_finset
 #print axioms Kummer.LaffSplit_factor
 #print axioms Kummer.LaffSplit_root
+
+-- 二次 L 因子的 zeta 闭式（逻辑块 S5c-2a）
+#print axioms Kummer.BQ_quadratic_of_AQ_zero
+#print axioms Kummer.coeff_LserQuad
+#print axioms Kummer.LserQuad_mul_BserK
+#print axioms Kummer.LserQuad
+#print axioms Kummer.BserK
+#print axioms Kummer.derivative_LKserQuad
+#print axioms Kummer.SKderivG_eq_quad
+#print axioms Kummer.derivative_ZratQuad
+#print axioms Kummer.ZKserG_eq_ratio_quad
