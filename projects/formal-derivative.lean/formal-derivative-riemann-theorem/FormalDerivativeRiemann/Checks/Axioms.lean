@@ -1178,3 +1178,14 @@ open FormalDerivativeRiemann
 #print axioms Kummer.SKderivG_eq_quad
 #print axioms Kummer.derivative_ZratQuad
 #print axioms Kummer.ZKserG_eq_ratio_quad
+
+-- r=3 分裂三次的 zeta 闭式与临界线（逻辑块 S5c-2b）
+#print axioms Kummer.AQ_split_cubic_eq_zero
+#print axioms Kummer.ZKserG_split_cubic_eq_ratio
+#print axioms Kummer.coe_LaffSplit_eq_LserQuad
+#print axioms Kummer.coe_LKpolyQuad
+#print axioms Kummer.ZKserG_split_cubic_eq_poly
+#print axioms Kummer.LKpolyQuad_eval_zero_normSq
+#print axioms Kummer.zetaFunQuad_eq_zero_iff
+#print axioms Kummer.zetaFunQuad_zero_RH
+#print axioms Kummer.zetaFunQuad_critical_line
