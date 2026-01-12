@@ -88,4 +88,15 @@ theorem cube_dvd_target_of_cube_dvd {B U J : (ZMod 3)[X]}
   have huniq := cube_decomposition_unique hEq
   exact ⟨⟨Q0, huniq.1.symm⟩, ⟨Q2, huniq.2.2.symm⟩⟩
 
+/-- **平方表示的显式分解**：若 $J^3=B^6J_1$、$U^3=-J_1A^6$，则
+$$P=U^3+T^2J^3=J_1\,(TB^3-A^3)(TB^3+A^3).$$
+这正是「$-U/J$ 在 $\mathbb F_3(T^3)$ 中是平方 $\Rightarrow$ $P$ 可约」的代数核：
+取 $-U/J=(A^3/B^3)^2$ 即得两条假设。 -/
+theorem target_layer_factor_of_square {A B U J J1 : (ZMod 3)[X]}
+    (hJ : J ^ 3 = B ^ 6 * J1) (hU : U ^ 3 = - J1 * A ^ 6) :
+    U ^ 3 + X ^ 2 * J ^ 3 =
+      J1 * (X * B ^ 3 - A ^ 3) * (X * B ^ 3 + A ^ 3) := by
+  rw [hJ, hU]
+  ring
+
 end FormalDerivativeParity
