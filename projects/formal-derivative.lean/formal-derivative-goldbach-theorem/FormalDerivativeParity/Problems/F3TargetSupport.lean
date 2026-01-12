@@ -99,4 +99,63 @@ theorem target_layer_factor_of_square {A B U J J1 : (ZMod 3)[X]}
   rw [hJ, hU]
   ring
 
+/-- $TB^3-A^3$ 在奇指数 $1+3\deg B$ 处系数非零。 -/
+theorem coeff_X_mul_cube_sub_cube {A B : (ZMod 3)[X]} (hB : B ≠ 0) :
+    (X * B ^ 3 - A ^ 3).coeff (1 + 3 * B.natDegree) ≠ 0 := by
+  have hB3 : (B ^ 3 : (ZMod 3)[X]) ≠ 0 := pow_ne_zero 3 hB
+  rw [coeff_sub, show X * B ^ 3 = X ^ 1 * B ^ 3 from by ring,
+    show 1 + 3 * B.natDegree = 3 * B.natDegree + 1 from by omega,
+    Polynomial.coeff_X_pow_mul]
+  have hA : (A ^ 3).coeff (3 * B.natDegree + 1) = 0 := by
+    refine coeff_cube_eq_zero ?_
+    omega
+  rw [hA, sub_zero, ← natDegree_pow, coeff_natDegree]
+  exact leadingCoeff_ne_zero.mpr hB3
+
+/-- $TB^3+A^3$ 在奇指数 $1+3\deg B$ 处系数非零。 -/
+theorem coeff_X_mul_cube_add_cube {A B : (ZMod 3)[X]} (hB : B ≠ 0) :
+    (X * B ^ 3 + A ^ 3).coeff (1 + 3 * B.natDegree) ≠ 0 := by
+  have hB3 : (B ^ 3 : (ZMod 3)[X]) ≠ 0 := pow_ne_zero 3 hB
+  rw [coeff_add, show X * B ^ 3 = X ^ 1 * B ^ 3 from by ring,
+    show 1 + 3 * B.natDegree = 3 * B.natDegree + 1 from by omega,
+    Polynomial.coeff_X_pow_mul]
+  have hA : (A ^ 3).coeff (3 * B.natDegree + 1) = 0 := by
+    refine coeff_cube_eq_zero ?_
+    omega
+  rw [hA, add_zero, ← natDegree_pow, coeff_natDegree]
+  exact leadingCoeff_ne_zero.mpr hB3
+
+/-- $TB^3-A^3$ 不是单位（$B\ne0$）。 -/
+theorem not_isUnit_X_mul_cube_sub {A B : (ZMod 3)[X]} (hB : B ≠ 0) :
+    ¬ IsUnit (X * B ^ 3 - A ^ 3) := by
+  intro hu
+  have hdeg : (X * B ^ 3 - A ^ 3).degree = 0 := (isUnit_iff_degree_eq_zero).mp hu
+  have hnat : (X * B ^ 3 - A ^ 3).natDegree = 0 := natDegree_eq_of_degree_eq_some hdeg
+  have hle := le_natDegree_of_ne_zero (coeff_X_mul_cube_sub_cube (A := A) (B := B) hB)
+  omega
+
+/-- $TB^3+A^3$ 不是单位（$B\ne0$）。 -/
+theorem not_isUnit_X_mul_cube_add {A B : (ZMod 3)[X]} (hB : B ≠ 0) :
+    ¬ IsUnit (X * B ^ 3 + A ^ 3) := by
+  intro hu
+  have hdeg : (X * B ^ 3 + A ^ 3).degree = 0 := (isUnit_iff_degree_eq_zero).mp hu
+  have hnat : (X * B ^ 3 + A ^ 3).natDegree = 0 := natDegree_eq_of_degree_eq_some hdeg
+  have hle := le_natDegree_of_ne_zero (coeff_X_mul_cube_add_cube (A := A) (B := B) hB)
+  omega
+
+/-- **平方表示导致可约**：若 $J^3=B^6J_1$、$U^3=-J_1A^6$ 且 $B\ne0$，则
+$P=U^3+T^2J^3$ 不可约必假。 -/
+theorem not_irreducible_of_square_representation {A B U J J1 : (ZMod 3)[X]}
+    (hB : B ≠ 0) (hJ : J ^ 3 = B ^ 6 * J1) (hU : U ^ 3 = - J1 * A ^ 6) :
+    ¬ Irreducible (U ^ 3 + X ^ 2 * J ^ 3) := by
+  intro hirr
+  have hfac : U ^ 3 + X ^ 2 * J ^ 3 =
+      (X * B ^ 3 - A ^ 3) * (J1 * (X * B ^ 3 + A ^ 3)) := by
+    rw [target_layer_factor_of_square hJ hU]
+    ring
+  rcases hirr.isUnit_or_isUnit hfac with hu | hu
+  · exact not_isUnit_X_mul_cube_sub (A := A) (B := B) hB hu
+  · exact not_isUnit_X_mul_cube_add (A := A) (B := B) hB
+      (isUnit_of_mul_isUnit_right hu)
+
 end FormalDerivativeParity
