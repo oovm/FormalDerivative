@@ -158,4 +158,36 @@ theorem not_irreducible_of_square_representation {A B U J J1 : (ZMod 3)[X]}
   · exact not_isUnit_X_mul_cube_add (A := A) (B := B) hB
       (isUnit_of_mul_isUnit_right hu)
 
+/-- **公共因子导致可约**：若非常数 $B$ 同时整除 $U,J$，则
+$P=U^3+T^2J^3=B\cdot\bigl(B^2((U/B)^3+T^2(J/B)^3)\bigr)$ 是非平凡分解。 -/
+theorem not_irreducible_of_common_factor {B U J : (ZMod 3)[X]}
+    (hB : B ≠ 0) (hBdeg : 0 < B.natDegree) (hBU : B ∣ U) (hBJ : B ∣ J) :
+    ¬ Irreducible (U ^ 3 + X ^ 2 * J ^ 3) := by
+  obtain ⟨U1, hU⟩ := hBU
+  obtain ⟨J1, hJ⟩ := hBJ
+  have hfac : U ^ 3 + X ^ 2 * J ^ 3 =
+      B * (B ^ 2 * (U1 ^ 3 + X ^ 2 * J1 ^ 3)) := by
+    rw [hU, hJ]
+    ring
+  intro hirr
+  rcases hirr.isUnit_or_isUnit hfac with hu | hu
+  · have hdegpos : 0 < B.degree := by
+      rw [← natDegree_pos_iff_degree_pos]
+      exact hBdeg
+    have hdeg0 : B.degree = 0 := (isUnit_iff_degree_eq_zero).mp hu
+    exact absurd hdeg0 (ne_of_gt hdegpos)
+  · rcases eq_or_ne (U1 ^ 3 + X ^ 2 * J1 ^ 3) 0 with hzero | hne
+    · rw [hzero, mul_zero] at hu
+      exact hu.ne_zero rfl
+    · have hdeg0 : (B ^ 2 * (U1 ^ 3 + X ^ 2 * J1 ^ 3)).degree = 0 :=
+        (isUnit_iff_degree_eq_zero).mp hu
+      have hnat0 : (B ^ 2 * (U1 ^ 3 + X ^ 2 * J1 ^ 3)).natDegree = 0 :=
+        natDegree_eq_of_degree_eq_some hdeg0
+      have hB2 : (B ^ 2 : (ZMod 3)[X]) ≠ 0 := pow_ne_zero 2 hB
+      have hdegprod : (B ^ 2 * (U1 ^ 3 + X ^ 2 * J1 ^ 3)).natDegree =
+          (B ^ 2).natDegree + (U1 ^ 3 + X ^ 2 * J1 ^ 3).natDegree :=
+        natDegree_mul hB2 hne
+      have hB2deg : (B ^ 2).natDegree = 2 * B.natDegree := by rw [natDegree_pow]
+      omega
+
 end FormalDerivativeParity
