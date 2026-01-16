@@ -88,6 +88,20 @@ theorem cube_dvd_target_of_cube_dvd {B U J : (ZMod 3)[X]}
   have huniq := cube_decomposition_unique hEq
   exact ⟨⟨Q0, huniq.1.symm⟩, ⟨Q2, huniq.2.2.symm⟩⟩
 
+/-- 反向：$B\mid U$、$B\mid J$ $\Rightarrow$ $B^3\mid P$。 -/
+theorem cube_dvd_target_of_dvd {B U J : (ZMod 3)[X]} (hU : B ∣ U) (hJ : B ∣ J) :
+    B ^ 3 ∣ U ^ 3 + X ^ 2 * J ^ 3 := by
+  obtain ⟨U1, hU⟩ := hU
+  obtain ⟨J1, hJ⟩ := hJ
+  refine ⟨U1 ^ 3 + X ^ 2 * J1 ^ 3, ?_⟩
+  rw [hU, hJ]
+  ring
+
+/-- **$T^3$ 子环因子的精确对应**：$B^3\mid P$ 当且仅当 $B$ 同时整除 $U,J$。 -/
+theorem cube_dvd_target_iff {B U J : (ZMod 3)[X]} :
+    B ^ 3 ∣ U ^ 3 + X ^ 2 * J ^ 3 ↔ B ∣ U ∧ B ∣ J :=
+  ⟨cube_dvd_target_of_cube_dvd, fun h => cube_dvd_target_of_dvd h.1 h.2⟩
+
 /-- **平方表示的显式分解**：若 $J^3=B^6J_1$、$U^3=-J_1A^6$，则
 $$P=U^3+T^2J^3=J_1\,(TB^3-A^3)(TB^3+A^3).$$
 这正是「$-U/J$ 在 $\mathbb F_3(T^3)$ 中是平方 $\Rightarrow$ $P$ 可约」的代数核：
