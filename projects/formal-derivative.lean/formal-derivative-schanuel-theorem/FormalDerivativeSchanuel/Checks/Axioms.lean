@@ -1117,3 +1117,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.two_le_trdeg_adjoin_pair
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzSchanuelBinaryOfAlgebraicValues
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzBinary_trdeg_two_of_criterion
+#print axioms FormalDerivativeSchanuel.Positive.Omega.trdeg_adjoin_le_adjoin_of_subset
+#print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzSchanuelBinary_conclusion_of_trdeg_two

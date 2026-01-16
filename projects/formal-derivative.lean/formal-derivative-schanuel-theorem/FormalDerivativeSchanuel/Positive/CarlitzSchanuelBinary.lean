@@ -118,6 +118,28 @@ theorem carlitzBinary_trdeg_two_of_criterion (h : CarlitzLogCriterion) :
   · rw [expCarlitzEval_logTheta₂]
     exact uInf_div_one_add_mem_adjoin
 
+/-- **生成域对扩张的单调性**：`s ⊆ t` ⇒ `trdeg k(s) ≤ trdeg k(t)`。 -/
+theorem trdeg_adjoin_le_adjoin_of_subset {s t : Set KInf} (hst : s ⊆ t) :
+    Algebra.trdeg KAdjoin ↥(IntermediateField.adjoin KAdjoin s)
+      ≤ Algebra.trdeg KAdjoin ↥(IntermediateField.adjoin KAdjoin t) := by
+  have hle : IntermediateField.adjoin KAdjoin s ≤ IntermediateField.adjoin KAdjoin t := by
+    rw [IntermediateField.adjoin_le_iff]
+    exact fun x hx => IntermediateField.subset_adjoin _ _ (hst hx)
+  exact trdeg_le_of_injective (IntermediateField.inclusion hle)
+    (IntermediateField.inclusion_injective hle)
+
+/-- **约化**：若两个 `z` 已经代数独立（生成域超越次数 ≥ 2），则二元 Schanuel 不等式成立。 -/
+theorem carlitzSchanuelBinary_conclusion_of_trdeg_two {z₁ z₂ : KInf}
+    (h : 2 ≤ Algebra.trdeg KAdjoin
+      ↥(IntermediateField.adjoin KAdjoin ({z₁, z₂} : Set KInf))) :
+    2 ≤ Algebra.trdeg KAdjoin
+      ↥(IntermediateField.adjoin KAdjoin
+        ({z₁, z₂, expCarlitzEval z₁, expCarlitzEval z₂} : Set KInf)) := by
+  refine h.trans (trdeg_adjoin_le_adjoin_of_subset ?_)
+  intro x hx
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢
+  tauto
+
 end Omega
 end Positive
 end FormalDerivativeSchanuel
