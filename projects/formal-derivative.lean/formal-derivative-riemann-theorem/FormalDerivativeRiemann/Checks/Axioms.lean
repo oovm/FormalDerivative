@@ -1189,3 +1189,9 @@ open FormalDerivativeRiemann
 #print axioms Kummer.zetaFunQuad_eq_zero_iff
 #print axioms Kummer.zetaFunQuad_zero_RH
 #print axioms Kummer.zetaFunQuad_critical_line
+
+-- 范数特征正交性（逻辑块 S5d-0）
+#print axioms Kummer.kummerNormChar
+#print axioms Kummer.kummerNormChar_apply_unit
+#print axioms Kummer.kummerNormChar_ne_one
+#print axioms Kummer.sum_kummerNormChar_eq_zero
