@@ -143,3 +143,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzBinaryIndependent
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryAlgebraicIndependent
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinary
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixed
+import FormalDerivativeSchanuel.Positive.CarlitzModulePolyG
