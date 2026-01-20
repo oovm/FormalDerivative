@@ -1200,3 +1200,12 @@ open FormalDerivativeRiemann
 #print axioms Kummer.kummerNormChar_apply
 #print axioms Kummer.sum_degreeLT_resultant_cubic_eq_zero
 #print axioms Kummer.AQ_cubic_irreducible_eq_zero
+
+-- 一般三次的 A_0+A_1+A_2=0（逻辑块 S5d-2a）
+#print axioms Kummer.kummerChar_resultant_comm_monic
+#print axioms Kummer.kummerChar_resultant_scale
+#print axioms Kummer.sum_MonicLt3_eq_AQ_gen
+#print axioms Kummer.sum_scale_orbit_resultant
+#print axioms Kummer.AQ_zero_add_one_add_two_of_sum_zero
+#print axioms Kummer.sum_degreeLT_resultant_cubic_eq_zero_of_irreducible
+#print axioms Kummer.AQ_zero_add_one_add_two_cubic_irreducible
