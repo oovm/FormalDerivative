@@ -107,6 +107,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzBinaryIndependent
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryAlgebraicIndependent
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinary
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixed
+import FormalDerivativeSchanuel.Positive.CarlitzModulePolyG
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1125,3 +1126,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzPeriod_not_mem_KAdjoin
 #print axioms FormalDerivativeSchanuel.Positive.Omega.linearIndependent_carlitzPeriod_add_one
 #print axioms FormalDerivativeSchanuel.Positive.Omega.carlitzSchanuelBinary_period_add_one
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzThetaPolyG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzThetaIterG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPolyG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_thetaG_pow_mul
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzPolyG_add
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.expCarlitzEvalG_aeval_mul
