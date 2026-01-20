@@ -142,3 +142,4 @@ import FormalDerivativeSchanuel.Positive.ThetaTranscendental
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryIndependent
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryAlgebraicIndependent
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinary
+import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixed
