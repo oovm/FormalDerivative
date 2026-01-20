@@ -207,5 +207,24 @@ theorem AQ_cubic_irreducible_eq_zero {D : k[X]} (hD : D.Monic) (hirr : Irreducib
   rw [hchange, Fintype.sum_prod_type, Finset.sum_congr rfl (fun r _ => hinner r),
     ← Finset.mul_sum, hS, mul_zero]
 
+/-- **不可约三次的 `degreeLT` 结式和为零**（`K = F_{q³}` 实例化）。 -/
+theorem sum_degreeLT_resultant_cubic_eq_zero_of_irreducible {p : ℕ} [Fact p.Prime]
+    [CharP k p] {D : k[X]} (hD : D.Monic) (hirr : Irreducible D)
+    (hdeg : D.natDegree = 3) (φ : MulChar kˣ ℂ) (hφ1 : φ ≠ 1) :
+    (∑ r : Polynomial.degreeLT k 3,
+        kummerChar φ (Polynomial.resultant D r.1)) = 0 := by
+  classical
+  haveI : Fintype (FiniteField.Extension k p 3) := Fintype.ofFinite _
+  haveI : DecidableEq (FiniteField.Extension k p 3) := Classical.decEq _
+  have hcard : Fintype.card (FiniteField.Extension k p 3) = Fintype.card k ^ 3 := by
+    rw [Fintype.card_eq_nat_card, FiniteField.natCard_extension, Nat.card_eq_fintype_card]
+  obtain ⟨a, b, c, -, -, -, hfac⟩ :=
+    exists_roots_cubic (k := k) (K := FiniteField.Extension k p 3) hcard hD hirr hdeg
+  have ha : Polynomial.aeval a D = 0 := by
+    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map, hfac]
+    simp
+  exact sum_degreeLT_resultant_cubic_eq_zero (K := FiniteField.Extension k p 3)
+    hD hirr hdeg hcard a ha φ hφ1
+
 end Kummer
 end FormalDerivativeRiemann
