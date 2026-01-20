@@ -1195,3 +1195,8 @@ open FormalDerivativeRiemann
 #print axioms Kummer.kummerNormChar_apply_unit
 #print axioms Kummer.kummerNormChar_ne_one
 #print axioms Kummer.sum_kummerNormChar_eq_zero
+
+-- 不可约三次的 Euler 系数消失（逻辑块 S5d-1）
+#print axioms Kummer.kummerNormChar_apply
+#print axioms Kummer.sum_degreeLT_resultant_cubic_eq_zero
+#print axioms Kummer.AQ_cubic_irreducible_eq_zero
