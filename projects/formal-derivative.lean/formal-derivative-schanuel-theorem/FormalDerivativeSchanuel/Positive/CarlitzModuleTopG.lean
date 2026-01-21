@@ -184,6 +184,14 @@ theorem HasTopG.const_mul {x : LaurentSeries F} {M : ℤ} (hx : HasTopG x M) {c 
   · rw [hC, HahnSeries.coeff_single_mul, sub_zero]
     exact mul_ne_zero hc hx.2
 
+/-- **标量乘保持支撑上界**。 -/
+theorem HasSupportLeG.const_mul {x : LaurentSeries F} {M : ℤ} (hx : HasSupportLeG x M)
+    (c : F) : HasSupportLeG (algebraMap F (LaurentSeries F) c * x) M := by
+  have hC : algebraMap F (LaurentSeries F) c = single (0 : ℤ) c := by
+    rw [LaurentSeries.algebraMap_apply, HahnSeries.C_apply]
+  intro k hk
+  rw [hC, HahnSeries.coeff_single_mul, sub_zero, hx k hk, mul_zero]
+
 /-! ## `C_{θ^n}(u)` 的顶项 -/
 
 /-- `C_{θ^n}` 在 `u` 处的值。 -/

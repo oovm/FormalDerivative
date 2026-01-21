@@ -109,6 +109,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinary
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixed
 import FormalDerivativeSchanuel.Positive.CarlitzModulePolyG
 import FormalDerivativeSchanuel.Positive.CarlitzModuleTopG
+import FormalDerivativeSchanuel.Positive.CarlitzModulePolyTopG
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1141,3 +1142,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.HasTopG.const_mul
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.iterEvalG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasTopG_iterEvalG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.HasSupportLeG.const_mul
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eval_carlitzPolyG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasSupportLeG_finset_sum
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasTopG_eval_carlitzPolyG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.wG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.one_add_thetaG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasTopG_one_add_thetaG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasSupportLeG_shift_iterEvalAt_wG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasSupportLeG_shift_carlitzPolyG_wG
