@@ -1218,3 +1218,15 @@ open FormalDerivativeRiemann
 #print axioms Kummer.AQ_one_map_eq_BQ_three
 #print axioms Kummer.BQ_three_cubic_irreducible
 #print axioms Kummer.norm_one_add_AQ_one_cubic_irreducible
+
+-- 不可约三次的 zeta 闭式与临界线（逻辑块 S5d-3）
+#print axioms Kummer.quad_factor_of_sum_zero
+#print axioms Kummer.quad_factor_root
+#print axioms Kummer.LKpolyCubic_factor
+#print axioms Kummer.LKpolyCubic_eval_zero_normSq
+#print axioms Kummer.coe_LKpolyCubic
+#print axioms Kummer.ZKserG_cubic_irreducible_eq_ratio
+#print axioms Kummer.ZKserG_cubic_irreducible_eq_poly
+#print axioms Kummer.zetaFunCubic_eq_zero_iff
+#print axioms Kummer.zetaFunCubic_zero_RH
+#print axioms Kummer.zetaFunCubic_critical_line
