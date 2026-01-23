@@ -1209,3 +1209,12 @@ open FormalDerivativeRiemann
 #print axioms Kummer.AQ_zero_add_one_add_two_of_sum_zero
 #print axioms Kummer.sum_degreeLT_resultant_cubic_eq_zero_of_irreducible
 #print axioms Kummer.AQ_zero_add_one_add_two_cubic_irreducible
+
+-- 不可约三次的模长 ‖1+A_1‖=√q（逻辑块 S5d-2b）
+#print axioms Kummer.kummerNormCharUnit
+#print axioms Kummer.kummerChar_kummerNormCharUnit
+#print axioms Kummer.kummerNormCharUnit_pow_three
+#print axioms Kummer.kummerNormCharUnit_ne_one
+#print axioms Kummer.AQ_one_map_eq_BQ_three
+#print axioms Kummer.BQ_three_cubic_irreducible
+#print axioms Kummer.norm_one_add_AQ_one_cubic_irreducible
