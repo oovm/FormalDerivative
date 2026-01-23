@@ -1230,3 +1230,11 @@ open FormalDerivativeRiemann
 #print axioms Kummer.zetaFunCubic_eq_zero_iff
 #print axioms Kummer.zetaFunCubic_zero_RH
 #print axioms Kummer.zetaFunCubic_critical_line
+-- 三次 L 因子的幂和机器与 zeta 闭式（逻辑块 S6a）
+#print axioms Kummer.BQ_cubic_of_AQ_zero
+#print axioms Kummer.coeff_LserCubic
+#print axioms Kummer.LserCubic_mul_BserK
+#print axioms Kummer.derivative_LKserCubic
+#print axioms Kummer.SKderivG_eq_cubic
+#print axioms Kummer.derivative_ZratCubic
+#print axioms Kummer.ZKserG_eq_ratio_cubic
