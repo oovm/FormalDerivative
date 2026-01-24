@@ -1238,3 +1238,8 @@ open FormalDerivativeRiemann
 #print axioms Kummer.SKderivG_eq_cubic
 #print axioms Kummer.derivative_ZratCubic
 #print axioms Kummer.ZKserG_eq_ratio_cubic
+
+-- 三次 L 因子的临界线装配（逻辑块 S6b）
+#print axioms cubicLp_root_normSq_of_prod
+#print axioms cubicLp_root_normSq_of_leading
+#print axioms cubicLp_critical_line
