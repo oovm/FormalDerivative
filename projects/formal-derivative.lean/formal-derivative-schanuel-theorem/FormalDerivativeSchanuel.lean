@@ -148,3 +148,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzModuleTopG
 import FormalDerivativeSchanuel.Positive.CarlitzModulePolyTopG
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinaryG
+import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedG
