@@ -109,6 +109,27 @@ theorem carlitzSchanuel_conclusion_of_trdeg_G {n : ℕ} {z : Fin n → LaurentSe
   intro x hx
   exact Or.inl hx
 
+/-! ## 与二元目标的衔接 -/
+
+/-- `Fin 2` 向量的值域是二元集。 -/
+theorem range_fin_two_vec (z₁ z₂ : LaurentSeries F) :
+    Set.range (![z₁, z₂] : Fin 2 → LaurentSeries F) = {z₁, z₂} := by
+  ext x
+  simp [Set.mem_range, Fin.exists_fin_two] <;> tauto
+
+/-- **二元目标由 `n` 元目标推出**。 -/
+theorem carlitzSchanuelBinaryG_of_CarlitzSchanuelG (h : CarlitzSchanuelG F) :
+    CarlitzSchanuelBinaryG F := by
+  intro z₁ z₂ hlin
+  have h2 := h 2 ![z₁, z₂] hlin
+  have hset : ({z₁, z₂, expCarlitzEvalG F z₁, expCarlitzEvalG F z₂} :
+        Set (LaurentSeries F))
+      = Set.range (![z₁, z₂] : Fin 2 → LaurentSeries F)
+        ∪ Set.range (fun i => expCarlitzEvalG F (![z₁, z₂] i)) := by
+    ext x
+    simp [Set.mem_range, Fin.exists_fin_two] <;> tauto
+  rwa [hset]
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
