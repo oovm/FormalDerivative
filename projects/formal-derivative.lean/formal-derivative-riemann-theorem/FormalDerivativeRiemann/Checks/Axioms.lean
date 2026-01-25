@@ -1243,3 +1243,14 @@ open FormalDerivativeRiemann
 #print axioms cubicLp_root_normSq_of_prod
 #print axioms cubicLp_root_normSq_of_leading
 #print axioms cubicLp_critical_line
+
+-- 分裂四次模的首项系数（逻辑块 S6c）
+#print axioms Kummer.mulChar_prod
+#print axioms Kummer.mulChar_inv_apply_eq_inv
+#print axioms Kummer.sum_hyperplane_prod_mulChar
+#print axioms Kummer.sum_mul_psi_eq_inv_mul_gaussSum
+#print axioms Kummer.sum_psi_neg_mul_char
+#print axioms Kummer.sum_psi_gauss_prod_quartic
+#print axioms Kummer.AQ_split_eq_cubic
+#print axioms Kummer.norm_AQ_three_split_quartic
+#print axioms Kummer.cubicLp_root_normSq_split_quartic
