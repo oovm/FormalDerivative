@@ -1199,3 +1199,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzSchanuelG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelOfAlgebraicValues_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuel_conclusion_of_trdeg_G
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.range_fin_two_vec
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelBinaryG_of_CarlitzSchanuelG
