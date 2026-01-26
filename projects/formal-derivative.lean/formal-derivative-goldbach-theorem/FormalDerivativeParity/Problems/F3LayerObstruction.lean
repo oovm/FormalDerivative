@@ -69,6 +69,36 @@ theorem discr_eq_one_of_derivative_monomial {m : ℕ} (hm : 0 < m) (hme : Even m
 def DiscrParityInterface : Prop :=
   ∀ (P : (ZMod 3)[X]), P.Monic → Irreducible P → Even P.natDegree → ¬ IsSquare P.discr
 
+/-- **判别式接口的二次切片**：首项非零的二次式若不可约，则其判别式非平方。
+这是接口在最小偶次数上的无条件实例；一般次数的 Frobenius–Vandermonde 链接仍待补。 -/
+theorem irreducible_quadratic_discrim_not_sq {a b c : ZMod 3} (ha : a ≠ 0)
+    (hirr : Irreducible (C a * X ^ 2 + C b * X + C c)) :
+    ∀ s : ZMod 3, discrim a b c ≠ s ^ 2 := by
+  haveI : NeZero (2 : ZMod 3) := ⟨by decide⟩
+  intro s hs
+  have hsq : discrim a b c = s * s := by rw [hs, sq]
+  obtain ⟨x, hx⟩ := exists_quadratic_eq_zero (K := ZMod 3) ha ⟨s, hsq⟩
+  have hP : (C a * X ^ 2 + C b * X + C c).eval x = 0 := by
+    simpa [eval_add, eval_mul, eval_pow, pow_two, mul_assoc] using hx
+  have hdvd : (X - C x) ∣ (C a * X ^ 2 + C b * X + C c) :=
+    (dvd_iff_isRoot).mpr hP
+  have hdegP : (C a * X ^ 2 + C b * X + C c).natDegree = 2 := by
+    compute_degree!
+  have hxunit : ¬ IsUnit (X - C x : (ZMod 3)[X]) := by
+    intro hu
+    have hdeg := (isUnit_iff_degree_eq_zero (R := ZMod 3)).mp hu
+    rw [degree_X_sub_C] at hdeg
+    exact one_ne_zero hdeg
+  obtain ⟨Q, hQ⟩ := hdvd
+  have hQunit : IsUnit Q := (hirr.isUnit_or_isUnit hQ).resolve_left hxunit
+  have hQdeg : Q.natDegree = 0 := by
+    have hd := (isUnit_iff_degree_eq_zero (R := ZMod 3)).mp hQunit
+    exact natDegree_eq_of_degree_eq_some hd
+  have hdeg1 : (C a * X ^ 2 + C b * X + C c).natDegree = 1 := by
+    rw [hQ, natDegree_mul (X_sub_C_ne_zero x) (IsUnit.ne_zero hQunit),
+      natDegree_X_sub_C, hQdeg]
+  omega
+
 /-- **单端障碍（接口下）**：首一偶次 $m$、$P'=-T^{m-1}$、$P(0)=-1$、
 $m(m-1)/2$ 奇 $\Rightarrow$ $P$ 不可能不可约。 -/
 theorem no_irreducible_of_derivative_monomial (hpar : DiscrParityInterface)
