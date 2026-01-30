@@ -99,6 +99,13 @@ theorem irreducible_quadratic_discrim_not_sq {a b c : ZMod 3} (ha : a ≠ 0)
       natDegree_X_sub_C, hQdeg]
   omega
 
+/-- 二次切片（可约方向）：首项非零、判别式为平方 $\Rightarrow$ 二次式可约。 -/
+theorem not_irreducible_quadratic_of_discrim_eq_sq {a b c : ZMod 3} (ha : a ≠ 0)
+    {s : ZMod 3} (hs : discrim a b c = s ^ 2) :
+    ¬ Irreducible (C a * X ^ 2 + C b * X + C c) := by
+  intro hirr
+  exact irreducible_quadratic_discrim_not_sq ha hirr s hs
+
 /-- **单端障碍（接口下）**：首一偶次 $m$、$P'=-T^{m-1}$、$P(0)=-1$、
 $m(m-1)/2$ 奇 $\Rightarrow$ $P$ 不可能不可约。 -/
 theorem no_irreducible_of_derivative_monomial (hpar : DiscrParityInterface)
