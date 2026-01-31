@@ -106,6 +106,33 @@ theorem not_irreducible_quadratic_of_discrim_eq_sq {a b c : ZMod 3} (ha : a ≠ 
   intro hirr
   exact irreducible_quadratic_discrim_not_sq ha hirr s hs
 
+/-- 二次式的 `Polynomial.discr` 等于 `discrim`（首一情形）。 -/
+theorem discr_quadratic_eq {b c : ZMod 3} :
+    (X ^ 2 + C b * X + C c).discr = discrim 1 b c := by
+  rw [discr_of_degree_eq_two (f := X ^ 2 + C b * X + C c) (by compute_degree!)]
+  simp [discrim]
+
+/-- **接口的二次实例（精确形式）**：首一二次式不可约 $\Rightarrow$ 判别式非平方。 -/
+theorem irreducible_monic_quadratic_discr_not_square {b c : ZMod 3}
+    (hirr : Irreducible (X ^ 2 + C b * X + C c)) :
+    ¬ IsSquare (X ^ 2 + C b * X + C c).discr := by
+  intro hs
+  obtain ⟨s, hs'⟩ := (isSquare_iff_exists_sq _).mp hs
+  rw [discr_quadratic_eq] at hs'
+  have hirr' : Irreducible (C (1 : ZMod 3) * X ^ 2 + C b * X + C c) := by
+    simpa using hirr
+  exact irreducible_quadratic_discrim_not_sq (a := 1) (b := b) (c := c)
+    one_ne_zero hirr' s hs'
+
+/-- **判别式接口在次数 $2$ 上的完整实例**：与 `DiscrParityInterface` 的陈述一致。 -/
+theorem discr_parity_degree_two (P : (ZMod 3)[X]) (hmon : P.Monic)
+    (hirr : Irreducible P) (hdeg : P.natDegree = 2) :
+    ¬ IsSquare P.discr := by
+  have hP : P = X ^ 2 + C (P.coeff 1) * X + C (P.coeff 0) :=
+    monic_deg_two_eq hmon hdeg
+  rw [hP] at hirr ⊢
+  exact irreducible_monic_quadratic_discr_not_square hirr
+
 /-- **单端障碍（接口下）**：首一偶次 $m$、$P'=-T^{m-1}$、$P(0)=-1$、
 $m(m-1)/2$ 奇 $\Rightarrow$ $P$ 不可能不可约。 -/
 theorem no_irreducible_of_derivative_monomial (hpar : DiscrParityInterface)
