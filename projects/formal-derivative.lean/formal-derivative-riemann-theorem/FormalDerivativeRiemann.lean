@@ -165,6 +165,7 @@ import FormalDerivativeRiemann.CubicLFactorRH
 import FormalDerivativeRiemann.KummerQuarticHyperplane
 import FormalDerivativeRiemann.KummerQuarticSplitLead
 import FormalDerivativeRiemann.KummerQuarticSplitZeta
+import FormalDerivativeRiemann.KummerSplitLeadGen
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
