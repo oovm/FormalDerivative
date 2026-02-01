@@ -1258,3 +1258,12 @@ open FormalDerivativeRiemann
 -- 分裂四次的 Euler 系数消失与三次 L zeta 闭式（逻辑块 S6d）
 #print axioms Kummer.AQ_quartic_split_eq_zero
 #print axioms Kummer.ZKserG_eq_ratio_cubic_split_quartic
+
+-- 分裂任意次数模的首项系数（逻辑块 S6e）
+#print axioms Kummer.sum_psi_gauss_prod_gen
+#print axioms Kummer.AQ_split_eq_gen
+#print axioms Kummer.inv_mul_pow_sqrt_mul_sqrt
+#print axioms Kummer.norm_AQ_leading_split_gen
+#print axioms Kummer.kummerChar_pow_eq_self_of_mod
+#print axioms Kummer.norm_AQ_leading_split_cubic
+#print axioms normSq_eq_inv_of_split_prod
