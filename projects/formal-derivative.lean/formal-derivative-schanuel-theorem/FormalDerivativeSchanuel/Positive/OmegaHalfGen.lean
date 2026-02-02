@@ -101,9 +101,26 @@ theorem mulCardHom_le_iff (g g' : ℚ) : mulCardHom F g ≤ mulCardHom F g' ↔ 
   · intro h
     nlinarith
 
+/-- 指数嵌入 `ℤ ↪o ℚ`。 -/
+noncomputable def intToRatEmb : ℤ ↪o ℚ :=
+  OrderEmbedding.ofMapLEIff intToRatHomG (fun g g' => intToRatHomG_le_iff g g')
+
 /-- 系数层嵌入 `k∞ = F((u)) → KQ = F((u^{1/q}))`。 -/
-noncomputable def embedQ : LaurentSeries F →+* KQ F :=
-  HahnSeries.embDomainRingHom intToRatHomG intToRatHomG_injective intToRatHomG_le_iff
+noncomputable def embedQ : LaurentSeries F →+* KQ F where
+  toFun := HahnSeries.embDomain intToRatEmb
+  map_one' := HahnSeries.embDomain_one _ (map_zero intToRatHomG)
+  map_mul' := HahnSeries.embDomain_mul _ (map_add intToRatHomG)
+  map_zero' := HahnSeries.embDomain_zero
+  map_add' := HahnSeries.embDomain_add _
+
+theorem embedQ_apply (x : LaurentSeries F) :
+    embedQ F x = HahnSeries.embDomain intToRatEmb x := rfl
+
+/-- `embedQ` 在非整点处系数为零。 -/
+theorem embedQ_coeff_eq_zero_of_notMem {x : LaurentSeries F} {γ : ℚ}
+    (hγ : γ ∉ Set.range (intToRatHomG)) : (embedQ F x).coeff γ = 0 := by
+  rw [embedQ_apply]
+  exact HahnSeries.embDomain_of_notMem_range hγ
 
 /-- `u^{1/q}`。 -/
 noncomputable def uRootQ : KQ F := HahnSeries.single (1 / (Fintype.card F : ℚ)) 1
@@ -118,8 +135,8 @@ noncomputable def frobInvQ : KQ F →+* KQ F :=
 
 /-- `embedQ u = u`（值群从 `ℤ` 到 `ℚ`）。 -/
 theorem embedQ_uG : embedQ F (uG F) = HahnSeries.single (1 : ℚ) 1 := by
-  rw [uG]
-  simp [embedQ, HahnSeries.embDomainRingHom, HahnSeries.embDomain_single, intToRatHomG]
+  rw [uG, embedQ_apply, HahnSeries.embDomain_single]
+  congr 1
 
 /-- **`frobQ` 的系数公式**：`(frobQ x).coeff γ = x.coeff (γ/q)`。 -/
 theorem frobQ_coeff (x : KQ F) (γ : ℚ) : (frobQ F x).coeff γ = x.coeff (γ / (Fintype.card F : ℚ)) := by

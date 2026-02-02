@@ -1217,3 +1217,12 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobK_uG_pow
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.one_sub_C_uG_pow_mul_map_frobK
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_twist_G
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_coeff_eq_of_tendsto
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasNonnegSupport_omegaPolyG_coeff
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaCoeffG_coeff_eq_zero_of_neg
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_uG_pow_mul
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_twist_G_int
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_frobK_coeff_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobK_omegaCoeffG_twist
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.embedQ_frobK
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobInvQ_embedQ_omegaCoeffG
