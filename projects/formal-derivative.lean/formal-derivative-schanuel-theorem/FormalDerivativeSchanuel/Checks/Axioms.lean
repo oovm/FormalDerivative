@@ -116,6 +116,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelG
 import FormalDerivativeSchanuel.Positive.OmegaHalfGen
 import FormalDerivativeSchanuel.Positive.OmegaTwistGen
+import FormalDerivativeSchanuel.Positive.OmegaHasseGen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1226,3 +1227,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobK_omegaCoeffG_twist
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.embedQ_frobK
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobInvQ_embedQ_omegaCoeffG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaSeriesG_twist
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasse_twist_G
