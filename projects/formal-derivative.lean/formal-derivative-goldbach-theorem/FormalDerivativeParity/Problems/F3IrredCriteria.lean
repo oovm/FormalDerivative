@@ -136,6 +136,33 @@ theorem monic_deg_three_eq {K : Type*} [Field K] {q : K[X]} (hq : q.Monic)
   · have h0 : q.coeff (k + 4) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
     rw [h0]; simp [Polynomial.coeff_X_pow]
 
+/-- **四次式不可约判据**：首一、次数 4、无一次因子、无二次因子。 -/
+theorem irreducible_of_deg4 {K : Type*} [Field K] {p : K[X]} (hp : p.Monic)
+    (hdeg : p.natDegree = 4)
+    (hlin : ∀ a : K, ¬ (X - C a) ∣ p)
+    (hquad : ∀ b c : K, ¬ (X ^ 2 + C b * X + C c) ∣ p) :
+    Irreducible p := by
+  have hp0 : p ≠ 0 := hp.ne_zero
+  have hpu : ¬ IsUnit p := by
+    intro hu
+    have h0 : p.degree = 0 := (isUnit_iff_degree_eq_zero (R := K)).mp hu
+    have h1 : p.natDegree = 0 := natDegree_eq_of_degree_eq_some h0
+    omega
+  rw [Polynomial.irreducible_iff_lt_natDegree_lt hp0 hpu]
+  intro q hqmon hqdeg hdvd
+  rw [Finset.mem_Ioc, hdeg] at hqdeg
+  norm_num at hqdeg
+  have h2 : q.natDegree = 1 ∨ q.natDegree = 2 := by omega
+  rcases h2 with h1 | h2
+  · have hq : q = X - C (-(q.coeff 0)) := by
+      rw [monic_deg_one_eq hqmon h1]; simp
+    rw [hq] at hdvd
+    exact hlin (-(q.coeff 0)) hdvd
+  · have hq : q = X ^ 2 + C (q.coeff 1) * X + C (q.coeff 0) :=
+      monic_deg_two_eq hqmon h2
+    rw [hq] at hdvd
+    exact hquad (q.coeff 1) (q.coeff 0) hdvd
+
 /-- **五次式不可约判据**：首一、次数 5、无一次因子、无二次因子。 -/
 theorem irreducible_of_deg5 {K : Type*} [Field K] {p : K[X]} (hp : p.Monic)
     (hdeg : p.natDegree = 5)
