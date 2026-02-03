@@ -1267,3 +1267,12 @@ open FormalDerivativeRiemann
 #print axioms Kummer.kummerChar_pow_eq_self_of_mod
 #print axioms Kummer.norm_AQ_leading_split_cubic
 #print axioms normSq_eq_inv_of_split_prod
+
+-- 任意次数 L 因子的 zeta 闭式（逻辑块 S6f）
+#print axioms Kummer.coeff_LpolyGenR
+#print axioms Kummer.coeff_LserGenR
+#print axioms Kummer.LserGenR_mul_BserK
+#print axioms Kummer.derivative_LKserGenR
+#print axioms Kummer.derivative_ZratGenR
+#print axioms Kummer.ZKserG_eq_ratio_gen
+#print axioms Kummer.ZKserG_eq_ratio_split_gen
