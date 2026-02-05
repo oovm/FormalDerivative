@@ -153,3 +153,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzSchanuelG
 import FormalDerivativeSchanuel.Positive.OmegaHalfGen
 import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 import FormalDerivativeSchanuel.Positive.OmegaHasseGen
+import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
