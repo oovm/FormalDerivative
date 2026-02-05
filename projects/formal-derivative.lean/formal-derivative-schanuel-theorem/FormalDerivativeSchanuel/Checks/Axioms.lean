@@ -117,6 +117,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzSchanuelG
 import FormalDerivativeSchanuel.Positive.OmegaHalfGen
 import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 import FormalDerivativeSchanuel.Positive.OmegaHasseGen
+import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1229,3 +1230,11 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobInvQ_embedQ_omegaCoeffG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.omegaSeriesG_twist
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasse_twist_G
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaSeriesG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logBetaSeriesG_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logBetaSeriesG_not_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.coeff_logBetaSeriesG_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaSeriesG_one
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG_uG_sq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG_uG_mul_wG
