@@ -56,10 +56,50 @@ theorem coeff_logBetaSeriesG_zero (β : LaurentSeries F) :
       pow_pos (by have := two_le_card F; omega) k
     omega
 
+/-- `β = 0` 给出零级数。 -/
+theorem logBetaSeriesG_zero : logBetaSeriesG F 0 = 0 := by
+  apply PowerSeries.ext
+  intro n
+  rw [logBetaSeriesG, PowerSeries.coeff_rescale]
+  rcases eq_or_ne n 0 with rfl | hn
+  · rw [coeff_logCarlitzSeries_zero]
+    simp
+  · simp [hn]
+
+/-- 一次项系数为 `β`（`L_0 = 1`）。 -/
+theorem coeff_logBetaSeriesG_one (β : LaurentSeries F) :
+    PowerSeries.coeff 1 (logBetaSeriesG F β) = β := by
+  rw [show (1 : ℕ) = Fintype.card F ^ 0 from (pow_zero _).symm,
+    coeff_logBetaSeriesG_pow, carlitzLGen_zero, inv_one, pow_zero, pow_one, mul_one]
+
 /-- `β = 1` 退回 Carlitz 对数级数。 -/
 theorem logBetaSeriesG_one : logBetaSeriesG F 1 = logCarlitzSeries F := by
   rw [logBetaSeriesG, PowerSeries.rescale_one]
   rfl
+
+section Additive
+
+variable (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+
+/-- **`L_β` 对 `β` 加性**：`(β+γ)^{q^k} = β^{q^k} + γ^{q^k}`（`q` 是 `p` 的幂，
+特征 `p` 下 Frobenius 加性），故 `L_{β+γ} = L_β + L_γ`。 -/
+theorem logBetaSeriesG_add (hcard : Fintype.card F = p ^ f) (β γ : LaurentSeries F) :
+    logBetaSeriesG F (β + γ) = logBetaSeriesG F β + logBetaSeriesG F γ := by
+  apply PowerSeries.ext
+  intro n
+  by_cases hn : ∃ k, n = Fintype.card F ^ k
+  · obtain ⟨k, rfl⟩ := hn
+    rw [coeff_logBetaSeriesG_pow, map_add, coeff_logBetaSeriesG_pow,
+      coeff_logBetaSeriesG_pow, ← add_mul]
+    congr 1
+    rw [show Fintype.card F ^ k = p ^ (f * k) from by rw [hcard, pow_mul],
+      add_pow_char_pow]
+  · rw [coeff_logBetaSeriesG_not_pow F (β + γ) n (fun k hk => hn ⟨k, hk⟩),
+      map_add,
+      coeff_logBetaSeriesG_not_pow F β n (fun k hk => hn ⟨k, hk⟩),
+      coeff_logBetaSeriesG_not_pow F γ n (fun k hk => hn ⟨k, hk⟩), add_zero]
+
+end Additive
 
 /-- **`L_β` 在对数求值意义下的值**：`logBetaEvalG β = log_C(β·θ)`。 -/
 noncomputable def logBetaEvalG (β : LaurentSeries F) : LaurentSeries F :=
