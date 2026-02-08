@@ -53,4 +53,14 @@ theorem Q42_no_root : ∀ a : ZMod 3, Q42.eval a ≠ 0 := by
     simp [Q42, Polynomial.eval_add, Polynomial.eval_pow]
     decide
 
+/-- 无根 $\Rightarrow$ 无一次因子（候选一）。 -/
+theorem Q41_no_linear : ∀ a : ZMod 3, ¬ (X - C a) ∣ Q41 := by
+  intro a hdvd
+  exact Q41_no_root a ((dvd_iff_isRoot).mp hdvd)
+
+/-- 无根 $\Rightarrow$ 无一次因子（候选二）。 -/
+theorem Q42_no_linear : ∀ a : ZMod 3, ¬ (X - C a) ∣ Q42 := by
+  intro a hdvd
+  exact Q42_no_root a ((dvd_iff_isRoot).mp hdvd)
+
 end FormalDerivativeParity
