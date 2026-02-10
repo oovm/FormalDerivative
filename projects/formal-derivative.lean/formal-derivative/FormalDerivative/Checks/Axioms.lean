@@ -504,3 +504,20 @@ open FormalDerivative
 #print axioms conductor_mul_minpoly_deriv_annihilates_kaehler
 #print axioms forall_conductor_mul_minpoly_deriv_annihilates_kaehler
 #print axioms kaehler_annihilates_of_conductor_eq_top
+/-! ## 整基 + 迹对偶基：无条件 Kähler 零化（T18/T19） -/
+
+#print axioms dualBase_pairing
+#print axioms mul_dualBase_eq_sum
+#print axioms sum_basis_mul_dualBase_eq_one
+#print axioms delta_mul_dualBase_mem
+#print axioms kaehler_annihilates_differentIdeal
+#print axioms hann_fin_unconditional
+#print axioms infinityDualBase_pairing
+#print axioms infinitySum_basis_mul_dualBase_eq_one
+#print axioms infinityDelta_mul_dualBase_mem
+#print axioms infinityKaehler_annihilates_differentIdeal
+#print axioms hann_inf_unconditional
+/-! ## 无条件锐 Mason（T20） -/
+
+#print axioms mason_sharp_unconditional
+#print axioms mason_classical_unconditional
