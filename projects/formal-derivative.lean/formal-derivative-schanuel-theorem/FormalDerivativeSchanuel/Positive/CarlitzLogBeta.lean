@@ -77,6 +77,15 @@ theorem logBetaSeriesG_one : logBetaSeriesG F 1 = logCarlitzSeries F := by
   rw [logBetaSeriesG, PowerSeries.rescale_one]
   rfl
 
+/-- **代入形式**：`L_β = log_C(β·X)`（幂级数代入）。 -/
+theorem logBetaSeriesG_eq_subst (β : LaurentSeries F) :
+    logBetaSeriesG F β
+      = PowerSeries.subst (PowerSeries.C β * PowerSeries.X) (logCarlitzSeries F) := by
+  rw [logBetaSeriesG, PowerSeries.rescale_eq_subst]
+  congr 1
+  rw [Algebra.smul_def]
+  rfl
+
 section Additive
 
 variable (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
