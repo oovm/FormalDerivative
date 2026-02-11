@@ -1291,3 +1291,13 @@ open FormalDerivativeRiemann
 #print axioms Kummer.eval_eq_prod_alphaFamK
 #print axioms Kummer.LpolyGenR_root_normSq_of_split_upper
 #print axioms Kummer.LpolyGenR_critical_line_of_split_upper
+
+-- 幂和桥与分裂覆盖根上界（逻辑块 S6h）
+#print axioms Kummer.LpolyK_eq_prod
+#print axioms Kummer.LserGenR_eq_Lprod_roots
+#print axioms Kummer.Pser_roots_eq_K
+#print axioms Kummer.sum_pow_roots_K
+#print axioms Kummer.sum_pow_alphaFamK
+#print axioms Kummer.norm_alphaFamK_le_sqrt_of_powerSum_bound
+#print axioms Kummer.LpolyGenR_root_normSq_of_powerSum_bound_split
+#print axioms Kummer.LpolyGenR_critical_line_of_powerSum_bound_split

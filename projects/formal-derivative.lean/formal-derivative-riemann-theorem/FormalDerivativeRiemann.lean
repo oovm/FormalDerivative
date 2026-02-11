@@ -168,6 +168,7 @@ import FormalDerivativeRiemann.KummerQuarticSplitZeta
 import FormalDerivativeRiemann.KummerSplitLeadGen
 import FormalDerivativeRiemann.KummerGenLSeries
 import FormalDerivativeRiemann.KummerSplitRHGen
+import FormalDerivativeRiemann.KummerPowerSumBound
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
 import FormalDerivativeRiemann.HasseWeilGen
