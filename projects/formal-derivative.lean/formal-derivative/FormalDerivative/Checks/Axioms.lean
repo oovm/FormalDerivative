@@ -521,3 +521,11 @@ open FormalDerivative
 
 #print axioms mason_sharp_unconditional
 #print axioms mason_classical_unconditional
+/-! ## hdeg 归约与有理函数域无条件回归（T21） -/
+
+#print axioms mason_classical_ratFunc_unconditional
+#print axioms fullDivisorDegree_embDomain_inr
+#print axioms fullDivisorDegree_infinityPrincipalDivisorFinsupp_functionFieldXInv
+#print axioms hdeg_of_riemannHurwitz
+#print axioms fullDivisorDegree_different_add_infinitySharp_eq_iff
+#print axioms hdeg_of_riemannHurwitz_split
