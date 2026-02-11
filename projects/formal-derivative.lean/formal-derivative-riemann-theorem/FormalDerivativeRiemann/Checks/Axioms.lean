@@ -1276,3 +1276,18 @@ open FormalDerivativeRiemann
 #print axioms Kummer.derivative_ZratGenR
 #print axioms Kummer.ZKserG_eq_ratio_gen
 #print axioms Kummer.ZKserG_eq_ratio_split_gen
+
+-- Kummer 扭 L 的逆序多项式与分裂覆盖条件 RH（逻辑块 S6g）
+#print axioms Kummer.RpolyK
+#print axioms Kummer.coeff_RpolyK
+#print axioms Kummer.natDegree_RpolyK
+#print axioms Kummer.monic_RpolyK
+#print axioms Kummer.reverse_RpolyK
+#print axioms Kummer.reverse_RpolyK_eq_prod
+#print axioms Kummer.LpolyK_eval_eq_prod
+#print axioms Kummer.roots_prod_eq_K
+#print axioms Kummer.norm_roots_prod_K
+#print axioms Kummer.prod_norm_alphaFamK
+#print axioms Kummer.eval_eq_prod_alphaFamK
+#print axioms Kummer.LpolyGenR_root_normSq_of_split_upper
+#print axioms Kummer.LpolyGenR_critical_line_of_split_upper
