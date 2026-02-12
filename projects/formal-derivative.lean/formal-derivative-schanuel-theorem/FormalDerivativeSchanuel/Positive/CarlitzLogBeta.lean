@@ -14,10 +14,12 @@ import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
 
 本块交付：
 
-* 定义 `logBetaSeriesG β`（`rescale` 形式）；
-* 系数：`[t^{q^k}] L_β = β^{q^k}/L_k`，非 `q` 幂次项为零，常数项为零；
-* `β = 1` 退回 `logCarlitzSeries`；
-* 对数求值意义下的值 `logBetaEvalG β = log_C(β·θ)`。
+* 定义 `logBetaSeriesG β`（`rescale` 形式）与代入形式 `L_β = subst (CβX) log_C`；
+* 系数：`[t^{q^k}] L_β = β^{q^k}/L_k`，非 `q` 幂次项为零，常数项为零，一次项为 `β`；
+* `β = 0` 给零级数，`β = 1` 退回 `logCarlitzSeries`；
+* `β ↦ L_β` 对加法线性（特征 `p` 下 Frobenius 加性）；
+* 对数求值意义下的值 `logBetaEvalG β = log_C(β·θ)`，二元实例
+  `L_{u²}(θ) = λ₁`、`L_{uw}(θ) = λ₂`。
 
 `L_β` 是 Papanikolas 短证明（`L_β` 级数 / 下降 / ABP 提升）的起点：
 `L_β(θ) = log_C(βθ)`，故对 `α = e_C(λ)` 取 `β = α/θ` 得 `L_β(θ) = λ`。
@@ -109,6 +111,29 @@ theorem logBetaSeriesG_add (hcard : Fintype.card F = p ^ f) (β γ : LaurentSeri
       coeff_logBetaSeriesG_not_pow F γ n (fun k hk => hn ⟨k, hk⟩), add_zero]
 
 end Additive
+
+section FunctionalEquationKernel
+
+variable (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+
+/-- **`L_β` 的代入核**：`G_β = θX + β^{q−1}·X^q`（函数方程
+`L_β(θt + β^{q−1}t^q) = θ·L_β(t)` 的自变量）。 -/
+noncomputable def thetaAddPowBeta (β : LaurentSeries F) : PowerSeries (LaurentSeries F) :=
+  PowerSeries.C (thetaG F) * PowerSeries.X
+    + PowerSeries.C (β ^ (Fintype.card F - 1)) * PowerSeries.X ^ Fintype.card F
+
+/-- `G_β` 可代入（常数项为零）。 -/
+theorem hasSubst_thetaAddPowBeta (β : LaurentSeries F) :
+    PowerSeries.HasSubst (thetaAddPowBeta F β) := by
+  refine PowerSeries.HasSubst.of_constantCoeff_zero' ?_
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, thetaAddPowBeta, map_add,
+    PowerSeries.coeff_C_mul, PowerSeries.coeff_X, PowerSeries.coeff_C_mul,
+    PowerSeries.coeff_X_pow]
+  have hq0 : Fintype.card F ≠ 0 := by have := two_le_card F; omega
+  have hq1 : Fintype.card F ≠ 1 := by have := two_le_card F; omega
+  simp [hq1, Ne.symm hq0]
+
+end FunctionalEquationKernel
 
 /-- **`L_β` 在对数求值意义下的值**：`logBetaEvalG β = log_C(β·θ)`。 -/
 noncomputable def logBetaEvalG (β : LaurentSeries F) : LaurentSeries F :=
