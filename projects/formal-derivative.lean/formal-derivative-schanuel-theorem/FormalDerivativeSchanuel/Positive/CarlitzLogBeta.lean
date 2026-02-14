@@ -133,6 +133,73 @@ theorem hasSubst_thetaAddPowBeta (β : LaurentSeries F) :
   have hq1 : Fintype.card F ≠ 1 := by have := two_le_card F; omega
   simp [hq1, Ne.symm hq0]
 
+/-- **`L_β` 的函数方程**：`L_β(θt + β^{q−1}t^q) = θ·L_β(t)`，
+即 `subst (θX + β^{q−1}X^q) L_β = C θ · L_β`。
+
+证明走复合链：`L_β = subst (CβX) L`，故
+`subst G_β L_β = subst (subst G_β (CβX)) L = subst (C(βθ)X + C(β^q)X^q) L`；
+另一侧 `Cθ·L_β = subst (CβX) (Cθ·L) = subst (CβX) (subst G L) = subst (subst (CβX) G) L`，
+而 `subst (CβX) G = C(βθ)X + C(β^q)X^q`（`G = θX + X^q`，换元后取 `q` 次幂）。 -/
+theorem subst_thetaAddPowBeta_logBetaSeriesG (hcard : Fintype.card F = p ^ f)
+    (β : LaurentSeries F) :
+    PowerSeries.subst (thetaAddPowBeta F β) (logBetaSeriesG F β)
+      = PowerSeries.C (thetaG F) * logBetaSeriesG F β := by
+  have hB : PowerSeries.HasSubst (PowerSeries.C β * PowerSeries.X) := by
+    have h : (PowerSeries.C β * PowerSeries.X : PowerSeries (LaurentSeries F))
+        = β • PowerSeries.X := by
+      rw [Algebra.smul_def]
+      rfl
+    rw [h]
+    exact PowerSeries.HasSubst.smul_X' β
+  have hG : PowerSeries.HasSubst
+      (PowerSeries.C (thetaG F) * PowerSeries.X + PowerSeries.X ^ Fintype.card F) :=
+    hasSubst_G F
+  have hGβ : PowerSeries.HasSubst (thetaAddPowBeta F β) := hasSubst_thetaAddPowBeta F β
+  have hL : PowerSeries.subst (thetaAddPowBeta F β) (PowerSeries.C β * PowerSeries.X)
+      = PowerSeries.C (β * thetaG F) * PowerSeries.X
+        + PowerSeries.C (β ^ Fintype.card F) * PowerSeries.X ^ Fintype.card F := by
+    rw [PowerSeries.subst_mul hGβ, PowerSeries.subst_C, PowerSeries.subst_X hGβ,
+      thetaAddPowBeta, mul_add]
+    congr 1
+    · rw [← mul_assoc]
+      congr 1
+      change MvPowerSeries.C β * MvPowerSeries.C (thetaG F) = MvPowerSeries.C (β * thetaG F)
+      rw [← map_mul (MvPowerSeries.C)]
+    · rw [← mul_assoc]
+      congr 1
+      rw [map_pow (PowerSeries.C), map_pow (PowerSeries.C)]
+      change MvPowerSeries.C β * MvPowerSeries.C β ^ (Fintype.card F - 1)
+        = MvPowerSeries.C β ^ Fintype.card F
+      rw [← pow_succ', Nat.sub_add_cancel (by have := two_le_card F; omega)]
+  have hR : PowerSeries.subst (PowerSeries.C β * PowerSeries.X)
+        (PowerSeries.C (thetaG F) * PowerSeries.X + PowerSeries.X ^ Fintype.card F)
+      = PowerSeries.C (β * thetaG F) * PowerSeries.X
+        + PowerSeries.C (β ^ Fintype.card F) * PowerSeries.X ^ Fintype.card F := by
+    rw [PowerSeries.subst_add hB, PowerSeries.subst_mul hB, PowerSeries.subst_C,
+      PowerSeries.subst_X hB, PowerSeries.subst_pow hB, PowerSeries.subst_X hB]
+    congr 1
+    · rw [← mul_assoc]
+      congr 1
+      change MvPowerSeries.C (thetaG F) * MvPowerSeries.C β = MvPowerSeries.C (β * thetaG F)
+      rw [← map_mul (MvPowerSeries.C), mul_comm]
+    · change (PowerSeries.C β * PowerSeries.X) ^ Fintype.card F
+        = PowerSeries.C (β ^ Fintype.card F) * PowerSeries.X ^ Fintype.card F
+      change (MvPowerSeries.C β * MvPowerSeries.X ()) ^ Fintype.card F
+        = MvPowerSeries.C (β ^ Fintype.card F) * MvPowerSeries.X () ^ Fintype.card F
+      rw [mul_pow, ← map_pow (MvPowerSeries.C)]
+  rw [logBetaSeriesG_eq_subst]
+  rw [PowerSeries.subst_comp_subst_apply hB hGβ]
+  have hmul' : PowerSeries.C (thetaG F)
+        * PowerSeries.subst (PowerSeries.C β * PowerSeries.X) (logCarlitzSeries F)
+      = PowerSeries.subst (PowerSeries.C β * PowerSeries.X)
+          (PowerSeries.C (thetaG F) * logCarlitzSeries F) := by
+    rw [PowerSeries.subst_mul hB, PowerSeries.subst_C]
+    rfl
+  rw [hmul']
+  rw [← subst_theta_add_pow_logCarlitzSeries F p f hcard]
+  rw [PowerSeries.subst_comp_subst_apply hG hB]
+  rw [hL, hR]
+
 end FunctionalEquationKernel
 
 /-- **`L_β` 在对数求值意义下的值**：`logBetaEvalG β = log_C(β·θ)`。 -/
