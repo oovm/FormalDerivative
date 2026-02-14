@@ -1244,3 +1244,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaSeriesG_eq_subst
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.thetaAddPowBeta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasSubst_thetaAddPowBeta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.subst_thetaAddPowBeta_logBetaSeriesG
