@@ -172,6 +172,53 @@ theorem carlitzSchanuelBinary_periodG_add_one_G
   exact hpair.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
     (IntermediateField.inclusion_injective hle))
 
+/-- **加常数混合族的一般化归**：对任意 `z, c`，若 `z` 与 `e_C(c)` 在 `k` 上代数独立，
+则 `(z, z+c)` 的四元素生成域 trdeg ≥ 2。
+
+关键：`e_C(c) = e_C(z+c) − e_C(z)`（`e_C` 加性），故 `k(z, e_C c)` 落入四元素生成域；
+对 `z = π̃`、`c = 1` 即上一条混合实例。 -/
+theorem carlitzSchanuelBinary_add_const_G (hcard : Fintype.card F = p ^ f)
+    (z c : LaurentSeries F)
+    (hind : AlgebraicIndependent (KAdjoinG F) ![z, expCarlitzEvalG F c]) :
+    2 ≤ Algebra.trdeg (KAdjoinG F)
+      ↥(IntermediateField.adjoin (KAdjoinG F)
+        ({z, z + c, expCarlitzEvalG F z, expCarlitzEvalG F (z + c)} :
+          Set (LaurentSeries F))) := by
+  have hpair := two_le_trdeg_adjoin_pair_G F hind
+  have hle : IntermediateField.adjoin (KAdjoinG F)
+        ({z, expCarlitzEvalG F c} : Set (LaurentSeries F))
+      ≤ IntermediateField.adjoin (KAdjoinG F)
+        ({z, z + c, expCarlitzEvalG F z, expCarlitzEvalG F (z + c)} :
+          Set (LaurentSeries F)) := by
+    rw [IntermediateField.adjoin_le_iff]
+    intro x hx
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact IntermediateField.subset_adjoin _ _ (by simp)
+    · have heq : expCarlitzEvalG F (z + c)
+          = expCarlitzEvalG F z + expCarlitzEvalG F c :=
+        expCarlitzEvalG_add F p f hcard z c
+      have h1 : expCarlitzEvalG F (z + c) ∈
+          IntermediateField.adjoin (KAdjoinG F)
+            ({z, z + c, expCarlitzEvalG F z, expCarlitzEvalG F (z + c)} :
+              Set (LaurentSeries F)) :=
+        IntermediateField.subset_adjoin _ _
+          (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)
+      have h2 : expCarlitzEvalG F z ∈
+          IntermediateField.adjoin (KAdjoinG F)
+            ({z, z + c, expCarlitzEvalG F z, expCarlitzEvalG F (z + c)} :
+              Set (LaurentSeries F)) :=
+        IntermediateField.subset_adjoin _ _
+          (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)
+      have hdiff : expCarlitzEvalG F c
+          = expCarlitzEvalG F (z + c) - expCarlitzEvalG F z := by
+        rw [heq]
+        ring
+      rw [hdiff]
+      exact sub_mem h1 h2
+  exact hpair.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
+    (IntermediateField.inclusion_injective hle))
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
