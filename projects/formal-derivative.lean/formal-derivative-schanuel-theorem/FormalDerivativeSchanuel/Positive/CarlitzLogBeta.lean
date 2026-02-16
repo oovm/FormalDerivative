@@ -1,5 +1,6 @@
 import FormalDerivativeSchanuel.Positive.CarlitzLogGen
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
+import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 
 /-!
 # `L_β` 级数：Papanikolas 短证明的第一层（25 号 · 判据无条件化）
@@ -199,6 +200,71 @@ theorem subst_thetaAddPowBeta_logBetaSeriesG (hcard : Fintype.card F = p ^ f)
   rw [← subst_theta_add_pow_logCarlitzSeries F p f hcard]
   rw [PowerSeries.subst_comp_subst_apply hG hB]
   rw [hL, hR]
+
+/-- `frobK θ = θ^q`。 -/
+theorem frobK_thetaG : frobK F (thetaG F) = (thetaG F) ^ Fintype.card F := by
+  rw [show (thetaG F) ^ Fintype.card F
+      = HahnSeries.single (-(Fintype.card F : ℤ)) (1 : F) from
+    thetaG_pow_eq_single (Fintype.card F)]
+  rw [thetaG_eq_single]
+  rw [show frobK F (HahnSeries.single (-1 : ℤ) (1 : F))
+      = HahnSeries.single (mulIntHom F (-1)) (1 : F) by
+    rw [frobK_apply]
+    exact HahnSeries.embDomain_single]
+  congr 1
+  simp only [mulIntHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
+  ring_nf
+
+/-- **`σ`-扭转的代入核**：`G_β` 在 `frobK`（`u ↦ u^q`）下的像为
+`θ^q·X + (frobK β)^{q−1}·X^q`。 -/
+theorem map_frobK_thetaAddPowBeta (β : LaurentSeries F) :
+    (thetaAddPowBeta F β).map (frobK F)
+      = PowerSeries.C ((thetaG F) ^ Fintype.card F) * PowerSeries.X
+        + PowerSeries.C ((frobK F β) ^ (Fintype.card F - 1))
+            * PowerSeries.X ^ Fintype.card F := by
+  change MvPowerSeries.map (frobK F) (thetaAddPowBeta F β)
+      = PowerSeries.C ((thetaG F) ^ Fintype.card F) * PowerSeries.X
+        + PowerSeries.C ((frobK F β) ^ (Fintype.card F - 1))
+            * PowerSeries.X ^ Fintype.card F
+  rw [thetaAddPowBeta, map_add]
+  congr 1
+  · rw [map_mul]
+    change (MvPowerSeries.map (frobK F)) (MvPowerSeries.C (thetaG F))
+        * (MvPowerSeries.map (frobK F)) (MvPowerSeries.X ())
+      = PowerSeries.C ((thetaG F) ^ Fintype.card F) * PowerSeries.X
+    rw [MvPowerSeries.map_C, MvPowerSeries.map_X, frobK_thetaG F]
+    rfl
+  · rw [map_mul]
+    change (MvPowerSeries.map (frobK F)) (MvPowerSeries.C (β ^ (Fintype.card F - 1)))
+        * (MvPowerSeries.map (frobK F)) (MvPowerSeries.X () ^ Fintype.card F)
+      = PowerSeries.C ((frobK F β) ^ (Fintype.card F - 1)) * PowerSeries.X ^ Fintype.card F
+    rw [MvPowerSeries.map_C, map_pow (frobK F),
+      map_pow (MvPowerSeries.map (frobK F)), MvPowerSeries.map_X]
+    rfl
+
+/-- **`L_β` 的 `σ`-扭转函数方程**：对函数方程施加系数 Frobenius
+`frobK : u ↦ u^q`，得
+`subst (G_β.map frobK) (L_β.map frobK) = C(θ^q) · (L_β.map frobK)`。 -/
+theorem map_frobK_subst_thetaAddPowBeta_logBetaSeriesG (hcard : Fintype.card F = p ^ f)
+    (β : LaurentSeries F) :
+    PowerSeries.subst ((thetaAddPowBeta F β).map (frobK F))
+        ((logBetaSeriesG F β).map (frobK F))
+      = PowerSeries.C ((thetaG F) ^ Fintype.card F)
+        * (logBetaSeriesG F β).map (frobK F) := by
+  change PowerSeries.subst (MvPowerSeries.map (frobK F) (thetaAddPowBeta F β))
+      (PowerSeries.map (frobK F) (logBetaSeriesG F β))
+    = PowerSeries.C ((thetaG F) ^ Fintype.card F)
+      * PowerSeries.map (frobK F) (logBetaSeriesG F β)
+  rw [← PowerSeries.map_subst (hasSubst_thetaAddPowBeta F β) (h := frobK F)
+    (f := logBetaSeriesG F β)]
+  rw [subst_thetaAddPowBeta_logBetaSeriesG F p f hcard β]
+  rw [map_mul]
+  change (MvPowerSeries.map (frobK F)) (MvPowerSeries.C (thetaG F))
+      * (MvPowerSeries.map (frobK F)) (logBetaSeriesG F β)
+    = PowerSeries.C ((thetaG F) ^ Fintype.card F)
+      * (PowerSeries.map (frobK F)) (logBetaSeriesG F β)
+  rw [MvPowerSeries.map_C, frobK_thetaG F]
+  rfl
 
 end FunctionalEquationKernel
 
