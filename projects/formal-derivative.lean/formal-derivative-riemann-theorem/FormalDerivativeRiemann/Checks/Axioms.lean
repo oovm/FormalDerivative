@@ -1307,3 +1307,7 @@ open FormalDerivativeRiemann
 #print axioms Kummer.resultant_C_mul_eq
 #print axioms Kummer.sum_degreeLT_resultant_eq_zero_of_pow
 #print axioms Kummer.AQ_eq_zero_of_monic_of_mod
+
+-- 任意首一四次模的三次 L zeta 闭式（逻辑块 S7b）
+#print axioms Kummer.ZKserG_eq_ratio_monic_of_mod
+#print axioms Kummer.ZKserG_eq_ratio_monic_quartic
