@@ -529,3 +529,12 @@ open FormalDerivative
 #print axioms hdeg_of_riemannHurwitz
 #print axioms fullDivisorDegree_different_add_infinitySharp_eq_iff
 #print axioms hdeg_of_riemannHurwitz_split
+/-! ## 判别式控制余不同（T22） -/
+
+#print axioms traceCoeff_spec
+#print axioms discA_spec
+#print axioms discA_ne_zero
+#print axioms disc_mul_dualBase_mem
+#print axioms traceDual_expansion
+#print axioms disc_mul_traceDual_le
+#print axioms disc_mul_codifferent_le
