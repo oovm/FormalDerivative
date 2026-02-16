@@ -1301,3 +1301,9 @@ open FormalDerivativeRiemann
 #print axioms Kummer.norm_alphaFamK_le_sqrt_of_powerSum_bound
 #print axioms Kummer.LpolyGenR_root_normSq_of_powerSum_bound_split
 #print axioms Kummer.LpolyGenR_critical_line_of_powerSum_bound_split
+
+-- 任意首一 D 的 Euler 系数消失（逻辑块 S7a）
+#print axioms Kummer.scaleLT
+#print axioms Kummer.resultant_C_mul_eq
+#print axioms Kummer.sum_degreeLT_resultant_eq_zero_of_pow
+#print axioms Kummer.AQ_eq_zero_of_monic_of_mod
