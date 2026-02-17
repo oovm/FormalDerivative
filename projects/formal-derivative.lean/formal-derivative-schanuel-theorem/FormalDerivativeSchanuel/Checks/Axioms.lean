@@ -114,6 +114,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinaryG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelG
+import FormalDerivativeSchanuel.Positive.CarlitzSchanuelOneG
 import FormalDerivativeSchanuel.Positive.OmegaHalfGen
 import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 import FormalDerivativeSchanuel.Positive.OmegaHasseGen
@@ -1206,6 +1207,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuel_conclusion_of_trdeg_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.range_fin_two_vec
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelBinaryG_of_CarlitzSchanuelG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzSchanuelOneG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.range_fin_one_vec
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelOneOfAlgebraicValue_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.KQ
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.embedQ
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobQ
