@@ -1212,6 +1212,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzSchanuelOneG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.range_fin_one_vec
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelOneOfAlgebraicValue_G
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelOneG_of_CarlitzSchanuelG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.KQ
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.embedQ
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobQ

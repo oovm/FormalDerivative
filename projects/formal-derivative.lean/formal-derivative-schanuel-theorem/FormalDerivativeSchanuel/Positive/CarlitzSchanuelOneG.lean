@@ -37,6 +37,29 @@ theorem range_fin_one_vec (z : LaurentSeries F) :
   ext w
   simp [Set.mem_range, Fin.exists_fin_one] <;> tauto
 
+/-- **`n = 1` 目标由 `n` 元目标推出**：`Fin 1` 的值域为单元集，
+故 `{z, e_C z} = range ![z] ∪ range (e_C ∘ ![z])`。 -/
+theorem carlitzSchanuelOneG_of_CarlitzSchanuelG (h : CarlitzSchanuelG F) :
+    CarlitzSchanuelOneG F := by
+  intro z hz
+  have hlin : LinearIndependent (KAdjoinG F) (![z] : Fin 1 → LaurentSeries F) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg
+    have hg' : (g 0 : LaurentSeries F) * z = 0 := by
+      simpa [Fin.sum_univ_one, IntermediateField.smul_def, smul_eq_mul] using hg
+    intro i
+    fin_cases i
+    exact Subtype.ext ((mul_eq_zero.mp hg').resolve_right hz)
+  have h1 := h 1 (![z] : Fin 1 → LaurentSeries F) hlin
+  have hset : ({z, expCarlitzEvalG F z} : Set (LaurentSeries F))
+      = Set.range (![z] : Fin 1 → LaurentSeries F)
+        ∪ Set.range (fun i : Fin 1 => expCarlitzEvalG F (![z] i)) := by
+    rw [range_fin_one_vec F z]
+    ext w
+    simp [Set.mem_range, Fin.exists_fin_one] <;> tauto
+  rw [hset]
+  exact h1
+
 /-- **`n = 1` 代数值情形**：`e_C(z) ∈ k`、`z ≠ 0` 时 `trdeg_k k(z, e_C z) ≥ 1`。 -/
 theorem carlitzSchanuelOneOfAlgebraicValue_G (h : CarlitzLogCriterionG F)
     {z : LaurentSeries F} (hz : z ≠ 0) (he : expCarlitzEvalG F z ∈ KAdjoinG F) :
