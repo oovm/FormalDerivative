@@ -1311,3 +1311,6 @@ open FormalDerivativeRiemann
 -- 任意首一四次模的三次 L zeta 闭式（逻辑块 S7b）
 #print axioms Kummer.ZKserG_eq_ratio_monic_of_mod
 #print axioms Kummer.ZKserG_eq_ratio_monic_quartic
+
+-- Kummer 扭特征的 Euler 系数塔对齐（逻辑块 S7c-1）
+#print axioms Kummer.BQ_tower_eq_gen_kummer
