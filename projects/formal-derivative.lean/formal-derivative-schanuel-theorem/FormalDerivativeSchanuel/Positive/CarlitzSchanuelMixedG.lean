@@ -219,6 +219,26 @@ theorem carlitzSchanuelBinary_add_const_G (hcard : Fintype.card F = p ^ f)
   exact hpair.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
     (IntermediateField.inclusion_injective hle))
 
+/-- **对数侧混合实例 `(λ₁, λ₁+1)`**：若 `λ₁` 与 `e_C 1` 在 `k` 上代数独立，
+则四元素生成域 trdeg ≥ 2。 -/
+theorem carlitzSchanuelBinary_lamG₁_add_one_G (hcard : Fintype.card F = p ^ f)
+    (hind : AlgebraicIndependent (KAdjoinG F) ![lamG₁ F, expCarlitzEvalG F 1]) :
+    2 ≤ Algebra.trdeg (KAdjoinG F)
+      ↥(IntermediateField.adjoin (KAdjoinG F)
+        ({lamG₁ F, lamG₁ F + 1, expCarlitzEvalG F (lamG₁ F),
+          expCarlitzEvalG F (lamG₁ F + 1)} : Set (LaurentSeries F))) :=
+  carlitzSchanuelBinary_add_const_G F p f hcard (lamG₁ F) 1 hind
+
+/-- **对数侧混合实例 `(λ₂, λ₂+1)`**：若 `λ₂` 与 `e_C 1` 在 `k` 上代数独立，
+则四元素生成域 trdeg ≥ 2。 -/
+theorem carlitzSchanuelBinary_lamG₂_add_one_G (hcard : Fintype.card F = p ^ f)
+    (hind : AlgebraicIndependent (KAdjoinG F) ![lamG₂ F, expCarlitzEvalG F 1]) :
+    2 ≤ Algebra.trdeg (KAdjoinG F)
+      ↥(IntermediateField.adjoin (KAdjoinG F)
+        ({lamG₂ F, lamG₂ F + 1, expCarlitzEvalG F (lamG₂ F),
+          expCarlitzEvalG F (lamG₂ F + 1)} : Set (LaurentSeries F))) :=
+  carlitzSchanuelBinary_add_const_G F p f hcard (lamG₂ F) 1 hind
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
