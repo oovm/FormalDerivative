@@ -1,5 +1,6 @@
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedG
+import FormalDerivativeSchanuel.Positive.CarlitzTangency
 
 /-!
 # 一般素数幂 `q`：`n` 元加常数混合族（25 号 · 「验收按所有 q」）
@@ -64,6 +65,55 @@ theorem carlitzSchanuel_add_const_G (hcard : Fintype.card F = p ^ f)
         rw [hws j, hw0, expCarlitzEvalG_add F p f hcard z (c j), ← he j]
         ring
       rw [Fin.cons_succ, heq]
+      exact sub_mem h1 h2
+  exact hpair.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
+    (IntermediateField.inclusion_injective hle))
+
+/-- **一般指数差族的 trdeg 化归**：族 `w : Fin (m+1) → k∞` 的「指数差族」
+`(w 0, e_C(w_1 − w_0), …, e_C(w_m − w_0))` 若在 `k` 上代数独立，则
+`k(w, e_C w)` 的超越次数 ≥ `m+1`。
+
+证明：`e_C(w_i − w_0) = e_C(w_i) − e_C(w_0)`（加性与 `e_C(−z) = −e_C(z)`），
+故指数差族落入 `k(w, e_C w)` 的生成域。加常数族（`w_i = z + c_i`）与周期混合
+（`w = (π̃, π̃+c)`）都是它的特例。 -/
+theorem carlitzSchanuel_of_exp_diff_G (hcard : Fintype.card F = p ^ f)
+    (m : ℕ) (w : Fin (m + 1) → LaurentSeries F)
+    (hind : AlgebraicIndependent (KAdjoinG F)
+      (Fin.cons (w 0) (fun i : Fin m =>
+        expCarlitzEvalG F (w (Fin.succ i) - w 0)) : Fin (m + 1) → LaurentSeries F)) :
+    ((m + 1 : ℕ) : Cardinal) ≤ Algebra.trdeg (KAdjoinG F)
+      ↥(IntermediateField.adjoin (KAdjoinG F)
+        (Set.range w ∪ Set.range (fun i : Fin (m + 1) => expCarlitzEvalG F (w i)))) := by
+  have hpair := card_le_trdeg_adjoin_range_G F
+    (z := (Fin.cons (w 0) (fun i : Fin m =>
+      expCarlitzEvalG F (w (Fin.succ i) - w 0)) : Fin (m + 1) → LaurentSeries F)) hind
+  have hle : IntermediateField.adjoin (KAdjoinG F)
+        (Set.range (Fin.cons (w 0) (fun i : Fin m =>
+          expCarlitzEvalG F (w (Fin.succ i) - w 0)) : Fin (m + 1) → LaurentSeries F))
+      ≤ IntermediateField.adjoin (KAdjoinG F)
+          (Set.range w ∪ Set.range (fun i : Fin (m + 1) => expCarlitzEvalG F (w i))) := by
+    rw [IntermediateField.adjoin_le_iff]
+    intro x hx
+    obtain ⟨i, rfl⟩ := hx
+    refine Fin.cases ?_ ?_ i
+    · rw [Fin.cons_zero]
+      exact IntermediateField.subset_adjoin _ _ (Or.inl (Set.mem_range_self 0))
+    · intro j
+      rw [Fin.cons_succ]
+      have h1 : expCarlitzEvalG F (w (Fin.succ j)) ∈
+          IntermediateField.adjoin (KAdjoinG F)
+            (Set.range w ∪ Set.range (fun i : Fin (m + 1) => expCarlitzEvalG F (w i))) :=
+        IntermediateField.subset_adjoin _ _ (Or.inr (Set.mem_range_self _))
+      have h2 : expCarlitzEvalG F (w 0) ∈
+          IntermediateField.adjoin (KAdjoinG F)
+            (Set.range w ∪ Set.range (fun i : Fin (m + 1) => expCarlitzEvalG F (w i))) :=
+        IntermediateField.subset_adjoin _ _ (Or.inr (Set.mem_range_self _))
+      have hneg : expCarlitzEvalG F (-(w 0)) = -expCarlitzEvalG F (w 0) :=
+        expCarlitzEvalG_neg F p f hcard (w 0)
+      have heq : expCarlitzEvalG F (w (Fin.succ j) - w 0)
+          = expCarlitzEvalG F (w (Fin.succ j)) - expCarlitzEvalG F (w 0) := by
+        rw [sub_eq_add_neg, expCarlitzEvalG_add F p f hcard, hneg, sub_eq_add_neg]
+      rw [heq]
       exact sub_mem h1 h2
   exact hpair.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
     (IntermediateField.inclusion_injective hle))
