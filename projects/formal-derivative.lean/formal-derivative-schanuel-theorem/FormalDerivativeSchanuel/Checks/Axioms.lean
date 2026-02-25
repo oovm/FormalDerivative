@@ -1206,6 +1206,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelBinary_lamG₂_add_one_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuel_add_const_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuel_of_exp_diff_G
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelBinary_of_exp_diff_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.card_le_trdeg_adjoin_range_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzSchanuelG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelOfAlgebraicValues_G

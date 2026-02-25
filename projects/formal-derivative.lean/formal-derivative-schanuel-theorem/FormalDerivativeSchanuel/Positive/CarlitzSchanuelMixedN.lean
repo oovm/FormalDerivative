@@ -118,6 +118,49 @@ theorem carlitzSchanuel_of_exp_diff_G (hcard : Fintype.card F = p ^ f)
   exact hpair.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
     (IntermediateField.inclusion_injective hle))
 
+/-- **二元「指数差」化归**：对任意 `z, y`，若 `z` 与 `e_C(y − z)` 在 `k` 上代数独立，
+则 `k(z, y, e_C z, e_C y)` 的超越次数 ≥ 2。
+
+这是二元加常数族 `carlitzSchanuelBinary_add_const_G` 的严格推广（`c = y − z` 不受限制），
+证明只用 `e_C(y − z) = e_C(y) − e_C(z)`。 -/
+theorem carlitzSchanuelBinary_of_exp_diff_G (hcard : Fintype.card F = p ^ f)
+    (z y : LaurentSeries F)
+    (hind : AlgebraicIndependent (KAdjoinG F) ![z, expCarlitzEvalG F (y - z)]) :
+    2 ≤ Algebra.trdeg (KAdjoinG F)
+      ↥(IntermediateField.adjoin (KAdjoinG F)
+        ({z, y, expCarlitzEvalG F z, expCarlitzEvalG F y} : Set (LaurentSeries F))) := by
+  have hpair := two_le_trdeg_adjoin_pair_G F hind
+  have hle : IntermediateField.adjoin (KAdjoinG F)
+        ({z, expCarlitzEvalG F (y - z)} : Set (LaurentSeries F))
+      ≤ IntermediateField.adjoin (KAdjoinG F)
+        ({z, y, expCarlitzEvalG F z, expCarlitzEvalG F y} :
+          Set (LaurentSeries F)) := by
+    rw [IntermediateField.adjoin_le_iff]
+    intro x hx
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact IntermediateField.subset_adjoin _ _ (by simp)
+    · have h1 : expCarlitzEvalG F y ∈
+          IntermediateField.adjoin (KAdjoinG F)
+            ({z, y, expCarlitzEvalG F z, expCarlitzEvalG F y} :
+              Set (LaurentSeries F)) :=
+        IntermediateField.subset_adjoin _ _
+          (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)
+      have h2 : expCarlitzEvalG F z ∈
+          IntermediateField.adjoin (KAdjoinG F)
+            ({z, y, expCarlitzEvalG F z, expCarlitzEvalG F y} :
+              Set (LaurentSeries F)) :=
+        IntermediateField.subset_adjoin _ _
+          (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)
+      have heq : expCarlitzEvalG F (y - z)
+          = expCarlitzEvalG F y - expCarlitzEvalG F z := by
+        rw [sub_eq_add_neg, expCarlitzEvalG_add F p f hcard,
+          expCarlitzEvalG_neg F p f hcard (z), sub_eq_add_neg]
+      rw [heq]
+      exact sub_mem h1 h2
+  exact hpair.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
+    (IntermediateField.inclusion_injective hle))
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
