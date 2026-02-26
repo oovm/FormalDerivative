@@ -1314,3 +1314,8 @@ open FormalDerivativeRiemann
 
 -- Kummer 扭特征的 Euler 系数塔对齐（逻辑块 S7c-1）
 #print axioms Kummer.BQ_tower_eq_gen_kummer
+
+-- 不可约四次首项系数的基变换下降（逻辑块 S7c-2）
+#print axioms Kummer.kummerNormXm
+#print axioms Kummer.Pser_map_pow_eq_Pser_roots_K
+#print axioms Kummer.norm_AQ_three_of_base_change_quartic
