@@ -538,3 +538,10 @@ open FormalDerivative
 #print axioms traceDual_expansion
 #print axioms disc_mul_traceDual_le
 #print axioms disc_mul_codifferent_le
+/-! ## 倒数图判别式控制余不同（T23） -/
+
+#print axioms infinityDiscA_spec
+#print axioms infinityDiscA_ne_zero
+#print axioms infinityDisc_mul_dualBase_mem
+#print axioms infinityTraceDual_expansion
+#print axioms infinityDisc_mul_codifferent_le

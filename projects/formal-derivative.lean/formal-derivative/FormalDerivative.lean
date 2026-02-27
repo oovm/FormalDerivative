@@ -70,6 +70,7 @@ import FormalDerivative.Algebra.FunctionFieldKaehlerConductor
 import FormalDerivative.Algebra.FunctionFieldMasonUnconditional
 import FormalDerivative.Algebra.FunctionFieldMasonRatFuncUnconditional
 import FormalDerivative.Algebra.FunctionFieldDiscriminant
+import FormalDerivative.Algebra.FunctionFieldInfinityDiscriminant
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound
