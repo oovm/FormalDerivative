@@ -93,6 +93,38 @@ theorem carlitzSchanuelOneOfAlgebraicValue_G (h : CarlitzLogCriterionG F)
   exact h1.trans (trdeg_le_of_injective (IntermediateField.inclusion hle)
     (IntermediateField.inclusion_injective hle))
 
+/-- **`n = 1` 目标的对数实例 `λ₁`**（条件于判据）：`e_C(λ₁) = u ∈ k` 且 `λ₁ ≠ 0`。 -/
+theorem carlitzSchanuelOne_lamG₁ (hf : 1 ≤ f)
+    (hcard : Fintype.card F = p ^ f) (h : CarlitzLogCriterionG F) :
+    1 ≤ Algebra.trdeg (KAdjoinG F)
+      ↥(IntermediateField.adjoin (KAdjoinG F)
+        ({lamG₁ F, expCarlitzEvalG F (lamG₁ F)} : Set (LaurentSeries F))) := by
+  have hz : lamG₁ F ≠ 0 := by
+    intro h0
+    have hu : uG F = 0 := by
+      rw [← expCarlitzEvalG_lamG₁ F p f hf hcard, h0, expCarlitzEvalG_zero]
+    exact uG_ne_zero F hu
+  have he : expCarlitzEvalG F (lamG₁ F) ∈ KAdjoinG F := by
+    rw [expCarlitzEvalG_lamG₁ F p f hf hcard]
+    exact uG_mem_adjoin F
+  exact carlitzSchanuelOneOfAlgebraicValue_G F (z := lamG₁ F) h hz he
+
+/-- **`n = 1` 目标的对数实例 `λ₂`**（条件于判据）：`e_C(λ₂) = w ∈ k` 且 `λ₂ ≠ 0`。 -/
+theorem carlitzSchanuelOne_lamG₂ (hf : 1 ≤ f)
+    (hcard : Fintype.card F = p ^ f) (h : CarlitzLogCriterionG F) :
+    1 ≤ Algebra.trdeg (KAdjoinG F)
+      ↥(IntermediateField.adjoin (KAdjoinG F)
+        ({lamG₂ F, expCarlitzEvalG F (lamG₂ F)} : Set (LaurentSeries F))) := by
+  have hz : lamG₂ F ≠ 0 := by
+    intro h0
+    have hw : wG (F := F) = 0 := by
+      rw [← expCarlitzEvalG_lamG₂ F p f hf hcard, h0, expCarlitzEvalG_zero]
+    exact wG_ne_zero (F := F) hw
+  have he : expCarlitzEvalG F (lamG₂ F) ∈ KAdjoinG F := by
+    rw [expCarlitzEvalG_lamG₂ F p f hf hcard]
+    exact wG_mem_adjoin F
+  exact carlitzSchanuelOneOfAlgebraicValue_G F (z := lamG₂ F) h hz he
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
