@@ -545,3 +545,7 @@ open FormalDerivative
 #print axioms infinityDisc_mul_dualBase_mem
 #print axioms infinityTraceDual_expansion
 #print axioms infinityDisc_mul_codifferent_le
+/-! ## 无条件 conductor 校正 Mason（T24） -/
+
+#print axioms mason_conductorized_full_general_unconditional
+#print axioms mason_conductorized_full_general_via_sharp
