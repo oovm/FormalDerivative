@@ -172,6 +172,48 @@ theorem not_irreducible_of_square_representation {A B U J J1 : (ZMod 3)[X]}
   · exact not_isUnit_X_mul_cube_add (A := A) (B := B) hB
       (isUnit_of_mul_isUnit_right hu)
 
+/-- $TA^3-B^3$ 型：$A^3-XB^3$ 不是单位（$B\ne0$）。 -/
+theorem not_isUnit_cube_sub_X_mul_cube {A B : (ZMod 3)[X]} (hB : B ≠ 0) :
+    ¬ IsUnit (A ^ 3 - X * B ^ 3) := by
+  intro hu
+  have hdeg : (A ^ 3 - X * B ^ 3).degree = 0 := (isUnit_iff_degree_eq_zero).mp hu
+  have hnat : (A ^ 3 - X * B ^ 3).natDegree = 0 := natDegree_eq_of_degree_eq_some hdeg
+  have hcoeff : (A ^ 3 - X * B ^ 3).coeff (1 + 3 * B.natDegree) ≠ 0 := by
+    rw [coeff_sub, show X * B ^ 3 = X ^ 1 * B ^ 3 from by ring,
+      show 1 + 3 * B.natDegree = 3 * B.natDegree + 1 from by omega,
+      Polynomial.coeff_X_pow_mul]
+    have hA : (A ^ 3).coeff (3 * B.natDegree + 1) = 0 := by
+      refine coeff_cube_eq_zero ?_
+      omega
+    rw [hA, zero_sub, ← natDegree_pow, coeff_natDegree]
+    exact neg_ne_zero.mpr (leadingCoeff_ne_zero.mpr (pow_ne_zero 3 hB))
+  have hle := le_natDegree_of_ne_zero hcoeff
+  omega
+
+/-- **第二端的平方表示分解**：若 $J^3=B^6J_1$、$W^3=J_1A^6$，则
+$$W^3-T^2J^3=J_1\,(A^3-TB^3)(A^3+TB^3).$$
+这是第一端 `target_layer_factor_of_square` 的镜像（层部反号）。 -/
+theorem second_end_factor_of_square {A B W J J1 : (ZMod 3)[X]}
+    (hJ : J ^ 3 = B ^ 6 * J1) (hW : W ^ 3 = J1 * A ^ 6) :
+    W ^ 3 - X ^ 2 * J ^ 3 = J1 * (A ^ 3 - X * B ^ 3) * (A ^ 3 + X * B ^ 3) := by
+  rw [hJ, hW]
+  ring
+
+/-- **第二端的平方表示导致可约**：若 $J^3=B^6J_1$、$W^3=J_1A^6$ 且 $B\ne0$，则
+$Q=W^3-T^2J^3$ 不可约必假。 -/
+theorem not_irreducible_of_square_representation_second {A B W J J1 : (ZMod 3)[X]}
+    (hB : B ≠ 0) (hJ : J ^ 3 = B ^ 6 * J1) (hW : W ^ 3 = J1 * A ^ 6) :
+    ¬ Irreducible (W ^ 3 - X ^ 2 * J ^ 3) := by
+  intro hirr
+  have hfac : W ^ 3 - X ^ 2 * J ^ 3 =
+      (A ^ 3 - X * B ^ 3) * (J1 * (X * B ^ 3 + A ^ 3)) := by
+    rw [second_end_factor_of_square hJ hW]
+    ring
+  rcases hirr.isUnit_or_isUnit hfac with hu | hu
+  · exact not_isUnit_cube_sub_X_mul_cube (A := A) (B := B) hB hu
+  · exact not_isUnit_X_mul_cube_add (A := A) (B := B) hB
+      (isUnit_of_mul_isUnit_right hu)
+
 /-- **公共因子导致可约**：若非常数 $B$ 同时整除 $U,J$，则
 $P=U^3+T^2J^3=B\cdot\bigl(B^2((U/B)^3+T^2(J/B)^3)\bigr)$ 是非平凡分解。 -/
 theorem not_irreducible_of_common_factor {B U J : (ZMod 3)[X]}
