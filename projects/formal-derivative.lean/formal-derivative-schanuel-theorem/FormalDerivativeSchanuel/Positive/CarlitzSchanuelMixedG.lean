@@ -31,6 +31,15 @@ variable (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
 noncomputable abbrev ThetaPolyAlgG : Subalgebra F (LaurentSeries F) :=
   Algebra.adjoin F ({thetaG F} : Set (LaurentSeries F))
 
+open scoped IntermediateField.algebraAdjoinAdjoin in
+/-- **超越性从多项式子代数提升到分式域**：`x` 在 `F[θ]` 上超越 ⇒ `x` 在 `k = F(θ)` 上超越。
+
+用 Mathlib 的 `Algebra.IsAlgebraic.transcendental_iff`：`k` 在 `F[θ]` 上代数。 -/
+theorem transcendental_KAdjoin_of_polyAlg {x : LaurentSeries F}
+    (htrans : Transcendental (ThetaPolyAlgG F) x) :
+    Transcendental (KAdjoinG F) x :=
+  (Algebra.IsAlgebraic.transcendental_iff (ThetaPolyAlgG F) (KAdjoinG F)).mp htrans
+
 /-! ## 从 `F[θ]`-超越到 `k`-外 -/
 
 /-- **桥接引理**：在多项式子代数 `F[θ]` 上超越的元素不属于 `k = F(θ)`。
@@ -80,6 +89,11 @@ theorem not_mem_KAdjoin_of_transcendental_G {x : LaurentSeries F}
       field_simp
       ring
     exact hpne (htrans _ hpzero)
+
+/-- **`ABPLiftingG` 下 `π̃` 在 `k = F(θ)` 上超越**：由 `F[θ]` 上的超越性经分式域提升。 -/
+theorem carlitzPeriodG_transcendental_KAdjoin (hABP : ABPLiftingG F) :
+    Transcendental (KAdjoinG F) (carlitzPeriodG F) :=
+  transcendental_KAdjoin_of_polyAlg F (carlitzPeriodG_transcendental_of_abpG F hABP)
 
 /-- `ABPLiftingG` 下 `π̃ = carlitzPeriodG ∉ k = F(θ)`。 -/
 theorem carlitzPeriodG_not_mem_KAdjoinG (hABP : ABPLiftingG F) :
