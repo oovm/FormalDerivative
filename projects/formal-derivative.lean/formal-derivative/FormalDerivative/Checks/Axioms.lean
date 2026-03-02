@@ -549,3 +549,12 @@ open FormalDerivative
 
 #print axioms mason_conductorized_full_general_unconditional
 #print axioms mason_conductorized_full_general_via_sharp
+/-! ## Riemann–Roch 空间基础设施（T25） -/
+
+#print axioms placeOrderFull_mul
+#print axioms placeOrderFull_algebraMap_const
+#print axioms fullDivisorDegree_nonneg
+#print axioms mem_riemannRochSpace_iff
+#print axioms riemannRochSpace_mono
+#print axioms one_mem_riemannRochSpace_iff
+#print axioms fullDivisorDegree_add_fullPrincipalDivisorDegree_nonneg_of_mem
