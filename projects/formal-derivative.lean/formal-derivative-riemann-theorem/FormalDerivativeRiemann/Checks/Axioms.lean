@@ -1319,3 +1319,10 @@ open FormalDerivativeRiemann
 #print axioms Kummer.kummerNormXm
 #print axioms Kummer.Pser_map_pow_eq_Pser_roots_K
 #print axioms Kummer.norm_AQ_three_of_base_change_quartic
+
+-- 不可约四次的首项系数与条件 RH（逻辑块 S7d）
+#print axioms Kummer.splits_quartic_map
+#print axioms Kummer.exists_roots_quartic
+#print axioms Kummer.norm_AQ_three_quartic_irreducible
+#print axioms Kummer.LpolyGenR_root_normSq_of_quartic_upper
+#print axioms Kummer.LpolyGenR_root_normSq_quartic_of_split_cert
