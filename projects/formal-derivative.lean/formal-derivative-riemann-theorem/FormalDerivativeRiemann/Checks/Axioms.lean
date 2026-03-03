@@ -1326,3 +1326,16 @@ open FormalDerivativeRiemann
 #print axioms Kummer.norm_AQ_three_quartic_irreducible
 #print axioms Kummer.LpolyGenR_root_normSq_of_quartic_upper
 #print axioms Kummer.LpolyGenR_root_normSq_quartic_of_split_cert
+
+-- 三次 Stepanov 基础设施：四分类与根计数归约（逻辑块 S8a）
+#print axioms omega3_sq_add
+#print axioms omega3_ne_one
+#print axioms norm_omega3
+#print axioms cube_root_trichotomy
+#print axioms zeta_ne_zero
+#print axioms zeta_sq_ne_one
+#print axioms zeta_sq_ne_self
+#print axioms sum_cubicChar_eq_rootCount
+#print axioms cubic_rootCount_partition
+#print axioms abs_cubic_sum_le
+#print axioms abs_cubicChar_sum_le_of_rootCount
