@@ -1,0 +1,139 @@
+import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
+
+/-!
+# `t`-级数在 `θ` 处的求值层（25 号 · 判据无条件化 · 下降层的基础）
+
+`L_β` 层已经定义 `L_β(t) = log_C(βt)`，并以 `logBetaEvalG β = log_C(βθ)` 登记其「值」。
+本块把这一步升级为真正的**级数求值**：对 `f ∈ k∞[[t]]` 定义
+
+`evalThetaG f = Σ_n [t^n]f · θ^n ∈ k∞`，
+
+并证明 `evalThetaG (L_β) = logBetaEvalG β`，即 `L_β` 级数在 `t = θ` 的求值确实是
+`log_C(βθ)`。这是 Papanikolas 短证明「下降层」里把函数关系专门化到 `t = θ` 的最小接口。
+
+* `evalThetaG` 的定义与线性（`zero`、`C`、`X`、`add`）；
+* 支撑重排：`L_β` 只在 `q` 幂次处有非零系数，`Σ_n` 沿 `n = q^k` 重排为 `Σ_k`；
+* **桥接** `evalThetaG_logBetaSeriesG`：`L_β(θ) = log_C(βθ)`（以及 `β = 1` 的
+  `logCarlitzSeries` 版本）；
+* 二元实例：`evalThetaG (L_{u²}) = λ₁`、`evalThetaG (L_{uw}) = λ₂`。
+
+注意：`evalThetaG` 在不可和时取 `0`，且**不是单射**（`t − θ` 的求值为零）；下降层所需的
+「点值关系提升为函数关系」不是求值层的推论，而是 ABP 提升判据的内容。
+-/
+
+set_option linter.unusedSectionVars false
+
+namespace FormalDerivativeSchanuel
+namespace Positive
+namespace OmegaGen
+
+variable (F : Type*) [Field F] [Fintype F]
+
+/-! ## 定义与基本运算 -/
+
+/-- `t`-级数在 `θ` 处的求值：`f(θ) = Σ_n [t^n]f · θ^n`（不可和时取 `0`）。 -/
+noncomputable def evalThetaG (f : PowerSeries (LaurentSeries F)) : LaurentSeries F :=
+  ∑' n : ℕ, PowerSeries.coeff n f * (thetaG F) ^ n
+
+@[simp]
+theorem evalThetaG_zero : evalThetaG F 0 = 0 := by
+  simp [evalThetaG]
+
+/-- 常值级数的求值。 -/
+theorem evalThetaG_C (a : LaurentSeries F) :
+    evalThetaG F (PowerSeries.C a) = a := by
+  rw [evalThetaG, tsum_eq_single 0]
+  · rw [PowerSeries.coeff_C, if_pos rfl, pow_zero, mul_one]
+  · intro b hb
+    rw [PowerSeries.coeff_C, if_neg hb, zero_mul]
+
+/-- `X` 的求值。 -/
+theorem evalThetaG_X : evalThetaG F (PowerSeries.X) = thetaG F := by
+  rw [evalThetaG, tsum_eq_single 1]
+  · rw [PowerSeries.coeff_X, if_pos rfl, one_mul, pow_one]
+  · intro b hb
+    rw [PowerSeries.coeff_X, if_neg hb, zero_mul]
+
+/-- 求值对加法线性（两项均可和时）。 -/
+theorem evalThetaG_add {f g : PowerSeries (LaurentSeries F)}
+    (hf : Summable fun n => PowerSeries.coeff n f * (thetaG F) ^ n)
+    (hg : Summable fun n => PowerSeries.coeff n g * (thetaG F) ^ n) :
+    evalThetaG F (f + g) = evalThetaG F f + evalThetaG F g := by
+  rw [evalThetaG, evalThetaG, evalThetaG, ← Summable.tsum_add hf hg]
+  refine tsum_congr fun n => ?_
+  rw [map_add, add_mul]
+
+/-! ## `L_β` 级数在 `θ` 处的求值 -/
+
+/-- **`L_β` 级数的求值桥接**：`Σ_n [t^n]L_β · θ^n = log_C(βθ)`。
+
+`L_β` 只在 `t^{q^k}` 处有非零系数 `β^{q^k}/L_k`，故左端沿 `k ↦ q^k` 重排：
+`Σ_k β^{q^k}θ^{q^k}/L_k = Σ_k (βθ)^{q^k}/L_k = log_C(βθ)`。
+不可和时两侧的 `tsum` 均取 `0`，等式仍成立。 -/
+theorem evalThetaG_logBetaSeriesG (β : LaurentSeries F) :
+    evalThetaG F (logBetaSeriesG F β) = logBetaEvalG F β := by
+  classical
+  set Fn : ℕ → LaurentSeries F :=
+    fun n => PowerSeries.coeff n (logBetaSeriesG F β) * (thetaG F) ^ n with hFn
+  set Gs : ℕ → LaurentSeries F :=
+    fun k => (β * thetaG F) ^ (Fintype.card F ^ k) * (carlitzLGen F k)⁻¹ with hGs
+  have he : Function.Injective fun k : ℕ => Fintype.card F ^ k :=
+    Nat.pow_right_injective (two_le_card F)
+  -- `Fn` 在 `q` 幂次处的值就是 `Gs`
+  have hFG : ∀ k, Fn (Fintype.card F ^ k) = Gs k := by
+    intro k
+    rw [hFn, hGs]
+    simp only [coeff_logBetaSeriesG_pow, mul_pow]
+    ring
+  -- `Fn` 在非 `q` 幂次处为零
+  have hF0 : ∀ n, (∀ k, n ≠ Fintype.card F ^ k) → Fn n = 0 := by
+    intro n hn
+    rw [hFn]
+    simp only [coeff_logBetaSeriesG_not_pow F β n hn, zero_mul]
+  -- `Fn` 是 `Gs` 沿 `k ↦ q^k` 的零延拓
+  have hFn_ext : Fn = Function.extend (fun k : ℕ => Fintype.card F ^ k) Gs 0 := by
+    funext n
+    by_cases hn : n ∈ Set.range fun k : ℕ => Fintype.card F ^ k
+    · obtain ⟨k, rfl⟩ := hn
+      rw [hFG k, Function.Injective.extend_apply he Gs (0 : ℕ → LaurentSeries F) k]
+    · have hnr : ∀ k, n ≠ Fintype.card F ^ k := fun k hk => hn ⟨k, hk.symm⟩
+      rw [hF0 n hnr,
+        Function.extend_apply' (f := fun k : ℕ => Fintype.card F ^ k) Gs
+          (0 : ℕ → LaurentSeries F) n
+          (by rintro ⟨k, hk⟩; exact hn ⟨k, hk⟩)]
+      simp
+  -- 重排后的 `HasSum` 等价
+  have hsum_iff : ∀ a, HasSum Fn a ↔ HasSum Gs a := by
+    intro a
+    rw [hFn_ext]
+    exact hasSum_extend_zero he
+  -- 主等式：两种情形（可和 / 不可和时两侧 `tsum` 均为零）
+  have hmain : (∑' n, Fn n) = ∑' k, Gs k := by
+    by_cases hs : Summable Gs
+    · exact ((hsum_iff _).mpr hs.hasSum).tsum_eq
+    · have hnf : ¬ Summable Fn := fun h => hs ((hsum_iff _).mp h.hasSum).summable
+      rw [tsum_eq_zero_of_not_summable hnf, tsum_eq_zero_of_not_summable hs]
+  have hL : evalThetaG F (logBetaSeriesG F β) = ∑' n, Fn n := rfl
+  have hR : logBetaEvalG F β = ∑' k, Gs k := rfl
+  rw [hL, hR, hmain]
+
+/-- `β = 1` 的桥接：Carlitz 对数级数在 `θ` 处的求值就是 `log_C(θ)`。 -/
+theorem evalThetaG_logCarlitzSeries :
+    evalThetaG F (logCarlitzSeries F) = logCarlitzEval F (thetaG F) := by
+  rw [← logBetaSeriesG_one, evalThetaG_logBetaSeriesG, logBetaEvalG, one_mul]
+
+/-! ## 二元实例的级数值 -/
+
+/-- `L_{u²}` 在 `θ` 处的求值就是 `λ₁`。 -/
+theorem evalThetaG_logBetaSeriesG_uG_sq :
+    evalThetaG F (logBetaSeriesG F ((uG F) ^ 2)) = lamG₁ F := by
+  rw [evalThetaG_logBetaSeriesG, logBetaEvalG_uG_sq]
+
+/-- `L_{uw}` 在 `θ` 处的求值就是 `λ₂`。 -/
+theorem evalThetaG_logBetaSeriesG_uG_mul_wG :
+    evalThetaG F (logBetaSeriesG F (uG F * wG (F := F))) = lamG₂ F := by
+  rw [evalThetaG_logBetaSeriesG, logBetaEvalG_uG_mul_wG]
+
+end OmegaGen
+end Positive
+end FormalDerivativeSchanuel
