@@ -73,6 +73,7 @@ import FormalDerivative.Algebra.FunctionFieldDiscriminant
 import FormalDerivative.Algebra.FunctionFieldInfinityDiscriminant
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRiemannRochSpace
+import FormalDerivative.Algebra.FunctionFieldTrueDegree
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound

@@ -558,3 +558,10 @@ open FormalDerivative
 #print axioms riemannRochSpace_mono
 #print axioms one_mem_riemannRochSpace_iff
 #print axioms fullDivisorDegree_add_fullPrincipalDivisorDegree_nonneg_of_mem
+/-! ## true 次数与负次数消失（T26） -/
+
+#print axioms truePlaceDegree_nonneg
+#print axioms trueDegreeOf_add
+#print axioms trueDegreeOf_nonneg
+#print axioms trueDegreeOf_trueDivisorFinsupp
+#print axioms riemannRochSpace_eq_bot_of_trueDegreeOf_neg
