@@ -1274,5 +1274,10 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_mul
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_logBetaSeriesG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_logCarlitzSeries
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.hasSum_iff_hasSum_pow_card
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_eq_tsum_pow_card
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_iff_summable_pow_card
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_subst_thetaAddPowBeta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_subst_thetaAddPowBeta_eq
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_logBetaSeriesG_uG_sq
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_logBetaSeriesG_uG_mul_wG

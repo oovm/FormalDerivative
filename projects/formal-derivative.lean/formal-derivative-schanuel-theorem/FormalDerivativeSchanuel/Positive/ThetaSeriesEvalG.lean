@@ -88,64 +88,92 @@ theorem evalThetaG_mul {f g : PowerSeries (LaurentSeries F)}
   rw [← hn, pow_add]
   ring
 
+/-! ## `q` 幂次支撑的重排 -/
+
+/-- **`q` 幂次支撑的重排（`HasSum` 版）**：若 `f` 只在 `q` 幂次处可能非零，
+则沿 `k ↦ q^k` 重排不改变和。 -/
+theorem hasSum_iff_hasSum_pow_card {f : ℕ → LaurentSeries F} {a : LaurentSeries F}
+    (hf : ∀ n, (∀ k, n ≠ Fintype.card F ^ k) → f n = 0) :
+    HasSum f a ↔ HasSum (fun k => f (Fintype.card F ^ k)) a := by
+  classical
+  have he : Function.Injective fun k : ℕ => Fintype.card F ^ k :=
+    Nat.pow_right_injective (two_le_card F)
+  have hfext : f = Function.extend (fun k : ℕ => Fintype.card F ^ k)
+      (fun k => f (Fintype.card F ^ k)) 0 := by
+    funext n
+    by_cases hn : n ∈ Set.range fun k : ℕ => Fintype.card F ^ k
+    · obtain ⟨k, rfl⟩ := hn
+      rw [Function.Injective.extend_apply he _ (0 : ℕ → LaurentSeries F) k]
+    · have hnr : ∀ k, n ≠ Fintype.card F ^ k := fun k hk => hn ⟨k, hk.symm⟩
+      rw [hf n hnr,
+        Function.extend_apply' (f := fun k : ℕ => Fintype.card F ^ k) _
+          (0 : ℕ → LaurentSeries F) n (by rintro ⟨k, hk⟩; exact hn ⟨k, hk⟩)]
+      simp
+  have hmain : HasSum (Function.extend (fun k : ℕ => Fintype.card F ^ k)
+      (fun k => f (Fintype.card F ^ k)) (0 : ℕ → LaurentSeries F)) a
+      ↔ HasSum (fun k => f (Fintype.card F ^ k)) a :=
+    hasSum_extend_zero (f := fun k => f (Fintype.card F ^ k))
+      (g := fun k : ℕ => Fintype.card F ^ k) (a := a) he
+  have hsimp : (fun k : ℕ => Function.extend (fun k : ℕ => Fintype.card F ^ k)
+      (fun k => f (Fintype.card F ^ k)) (0 : ℕ → LaurentSeries F) (Fintype.card F ^ k))
+      = fun k => f (Fintype.card F ^ k) := by
+    funext k
+    exact Function.Injective.extend_apply he _ (0 : ℕ → LaurentSeries F) k
+  rw [hfext, hsimp]
+  exact hmain
+
+/-- `q` 幂次支撑的 `tsum` 重排（不可和时两侧均取 `0`）。 -/
+theorem tsum_eq_tsum_pow_card {f : ℕ → LaurentSeries F}
+    (hf : ∀ n, (∀ k, n ≠ Fintype.card F ^ k) → f n = 0) :
+    (∑' n, f n) = ∑' k, f (Fintype.card F ^ k) := by
+  by_cases hs : Summable fun k => f (Fintype.card F ^ k)
+  · exact ((hasSum_iff_hasSum_pow_card F hf).mpr hs.hasSum).tsum_eq
+  · have hnf : ¬ Summable f :=
+      fun h => hs ((hasSum_iff_hasSum_pow_card F hf).mp h.hasSum).summable
+    rw [tsum_eq_zero_of_not_summable hnf, tsum_eq_zero_of_not_summable hs]
+
+/-- `q` 幂次支撑家族的可和性重排。 -/
+theorem summable_iff_summable_pow_card {f : ℕ → LaurentSeries F}
+    (hf : ∀ n, (∀ k, n ≠ Fintype.card F ^ k) → f n = 0) :
+    Summable f ↔ Summable fun k => f (Fintype.card F ^ k) :=
+  ⟨fun h => ((hasSum_iff_hasSum_pow_card F hf).mp h.hasSum).summable,
+    fun h => ((hasSum_iff_hasSum_pow_card F hf).mpr h.hasSum).summable⟩
+
 /-! ## `L_β` 级数在 `θ` 处的求值 -/
 
 /-- **`L_β` 级数的求值桥接**：`Σ_n [t^n]L_β · θ^n = log_C(βθ)`。
 
 `L_β` 只在 `t^{q^k}` 处有非零系数 `β^{q^k}/L_k`，故左端沿 `k ↦ q^k` 重排：
-`Σ_k β^{q^k}θ^{q^k}/L_k = Σ_k (βθ)^{q^k}/L_k = log_C(βθ)`。
-不可和时两侧的 `tsum` 均取 `0`，等式仍成立。 -/
+`Σ_k β^{q^k}θ^{q^k}/L_k = Σ_k (βθ)^{q^k}/L_k = log_C(βθ)`。 -/
 theorem evalThetaG_logBetaSeriesG (β : LaurentSeries F) :
     evalThetaG F (logBetaSeriesG F β) = logBetaEvalG F β := by
-  classical
-  set Fn : ℕ → LaurentSeries F :=
-    fun n => PowerSeries.coeff n (logBetaSeriesG F β) * (thetaG F) ^ n with hFn
-  set Gs : ℕ → LaurentSeries F :=
-    fun k => (β * thetaG F) ^ (Fintype.card F ^ k) * (carlitzLGen F k)⁻¹ with hGs
-  have he : Function.Injective fun k : ℕ => Fintype.card F ^ k :=
-    Nat.pow_right_injective (two_le_card F)
-  -- `Fn` 在 `q` 幂次处的值就是 `Gs`
-  have hFG : ∀ k, Fn (Fintype.card F ^ k) = Gs k := by
-    intro k
-    rw [hFn, hGs]
-    simp only [coeff_logBetaSeriesG_pow, mul_pow]
+  rw [evalThetaG, logBetaEvalG, logCarlitzEval,
+    tsum_eq_tsum_pow_card F (f := fun n =>
+      PowerSeries.coeff n (logBetaSeriesG F β) * (thetaG F) ^ n) ?_]
+  · refine tsum_congr fun k => ?_
+    rw [coeff_logBetaSeriesG_pow, mul_pow]
     ring
-  -- `Fn` 在非 `q` 幂次处为零
-  have hF0 : ∀ n, (∀ k, n ≠ Fintype.card F ^ k) → Fn n = 0 := by
-    intro n hn
-    rw [hFn]
-    simp only [coeff_logBetaSeriesG_not_pow F β n hn, zero_mul]
-  -- `Fn` 是 `Gs` 沿 `k ↦ q^k` 的零延拓
-  have hFn_ext : Fn = Function.extend (fun k : ℕ => Fintype.card F ^ k) Gs 0 := by
-    funext n
-    by_cases hn : n ∈ Set.range fun k : ℕ => Fintype.card F ^ k
-    · obtain ⟨k, rfl⟩ := hn
-      rw [hFG k, Function.Injective.extend_apply he Gs (0 : ℕ → LaurentSeries F) k]
-    · have hnr : ∀ k, n ≠ Fintype.card F ^ k := fun k hk => hn ⟨k, hk.symm⟩
-      rw [hF0 n hnr,
-        Function.extend_apply' (f := fun k : ℕ => Fintype.card F ^ k) Gs
-          (0 : ℕ → LaurentSeries F) n
-          (by rintro ⟨k, hk⟩; exact hn ⟨k, hk⟩)]
-      simp
-  -- 重排后的 `HasSum` 等价
-  have hsum_iff : ∀ a, HasSum Fn a ↔ HasSum Gs a := by
-    intro a
-    rw [hFn_ext]
-    exact hasSum_extend_zero he
-  -- 主等式：两种情形（可和 / 不可和时两侧 `tsum` 均为零）
-  have hmain : (∑' n, Fn n) = ∑' k, Gs k := by
-    by_cases hs : Summable Gs
-    · exact ((hsum_iff _).mpr hs.hasSum).tsum_eq
-    · have hnf : ¬ Summable Fn := fun h => hs ((hsum_iff _).mp h.hasSum).summable
-      rw [tsum_eq_zero_of_not_summable hnf, tsum_eq_zero_of_not_summable hs]
-  have hL : evalThetaG F (logBetaSeriesG F β) = ∑' n, Fn n := rfl
-  have hR : logBetaEvalG F β = ∑' k, Gs k := rfl
-  rw [hL, hR, hmain]
+  · intro n hn
+    rw [coeff_logBetaSeriesG_not_pow F β n hn, zero_mul]
 
 /-- `β = 1` 的桥接：Carlitz 对数级数在 `θ` 处的求值就是 `log_C(θ)`。 -/
 theorem evalThetaG_logCarlitzSeries :
     evalThetaG F (logCarlitzSeries F) = logCarlitzEval F (thetaG F) := by
   rw [← logBetaSeriesG_one, evalThetaG_logBetaSeriesG, logBetaEvalG, one_mul]
+
+/-- **函数方程在求值层的体现**：`(L_β ∘ G_β)(θ) = θ·L_β(θ)`。 -/
+theorem evalThetaG_subst_thetaAddPowBeta (p f : ℕ) [Fact (Nat.Prime p)]
+    [CharP F p] (hcard : Fintype.card F = p ^ f) (β : LaurentSeries F) :
+    evalThetaG F (PowerSeries.subst (thetaAddPowBeta F β) (logBetaSeriesG F β))
+      = thetaG F * evalThetaG F (logBetaSeriesG F β) := by
+  rw [subst_thetaAddPowBeta_logBetaSeriesG F p f hcard β, evalThetaG_C_mul]
+
+/-- 函数方程求值层的数值形式：`(L_β ∘ G_β)(θ) = θ·log_C(βθ)`。 -/
+theorem evalThetaG_subst_thetaAddPowBeta_eq (p f : ℕ) [Fact (Nat.Prime p)]
+    [CharP F p] (hcard : Fintype.card F = p ^ f) (β : LaurentSeries F) :
+    evalThetaG F (PowerSeries.subst (thetaAddPowBeta F β) (logBetaSeriesG F β))
+      = thetaG F * logBetaEvalG F β := by
+  rw [evalThetaG_subst_thetaAddPowBeta F p f hcard β, evalThetaG_logBetaSeriesG]
 
 /-! ## 二元实例的级数值 -/
 
