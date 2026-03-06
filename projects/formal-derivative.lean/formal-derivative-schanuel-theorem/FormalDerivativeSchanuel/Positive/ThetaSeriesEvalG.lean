@@ -63,6 +63,31 @@ theorem evalThetaG_add {f g : PowerSeries (LaurentSeries F)}
   refine tsum_congr fun n => ?_
   rw [map_add, add_mul]
 
+/-- 求值与常系数乘法相容：`(a·f)(θ) = a·f(θ)`。 -/
+theorem evalThetaG_C_mul (a : LaurentSeries F) (f : PowerSeries (LaurentSeries F)) :
+    evalThetaG F (PowerSeries.C a * f) = a * evalThetaG F f := by
+  rw [evalThetaG, evalThetaG, ← tsum_mul_left]
+  refine tsum_congr fun n => ?_
+  rw [PowerSeries.coeff_C_mul]
+  ring
+
+/-- 求值对乘法相容（Cauchy 乘积；两层均可和时）。 -/
+theorem evalThetaG_mul {f g : PowerSeries (LaurentSeries F)}
+    (hf : Summable fun n => PowerSeries.coeff n f * (thetaG F) ^ n)
+    (hg : Summable fun n => PowerSeries.coeff n g * (thetaG F) ^ n)
+    (hfg : Summable fun p : ℕ × ℕ =>
+      (PowerSeries.coeff p.1 f * (thetaG F) ^ p.1)
+        * (PowerSeries.coeff p.2 g * (thetaG F) ^ p.2)) :
+    evalThetaG F (f * g) = evalThetaG F f * evalThetaG F g := by
+  rw [evalThetaG, evalThetaG, evalThetaG,
+    Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal hf hg hfg]
+  refine tsum_congr fun n => ?_
+  rw [PowerSeries.coeff_mul, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun p hp => ?_
+  have hn : p.1 + p.2 = n := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
+  rw [← hn, pow_add]
+  ring
+
 /-! ## `L_β` 级数在 `θ` 处的求值 -/
 
 /-- **`L_β` 级数的求值桥接**：`Σ_n [t^n]L_β · θ^n = log_C(βθ)`。
