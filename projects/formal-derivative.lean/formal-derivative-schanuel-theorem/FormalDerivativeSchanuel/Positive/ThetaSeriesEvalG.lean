@@ -139,6 +139,46 @@ theorem summable_iff_summable_pow_card {f : ℕ → LaurentSeries F}
   ⟨fun h => ((hasSum_iff_hasSum_pow_card F hf).mp h.hasSum).summable,
     fun h => ((hasSum_iff_hasSum_pow_card F hf).mpr h.hasSum).summable⟩
 
+/-! ## `L_β` 求值族的可和性 -/
+
+/-- `L_β` 求值族的可和性等价于 `log_C` 在 `βθ` 处级数的可和性。 -/
+theorem summable_evalThetaG_logBetaSeriesG_iff (β : LaurentSeries F) :
+    Summable (fun n => PowerSeries.coeff n (logBetaSeriesG F β) * (thetaG F) ^ n)
+      ↔ Summable (fun k =>
+        (β * thetaG F) ^ (Fintype.card F ^ k) * (carlitzLGen F k)⁻¹) := by
+  rw [summable_iff_summable_pow_card F (f := fun n =>
+    PowerSeries.coeff n (logBetaSeriesG F β) * (thetaG F) ^ n) ?_]
+  · have hfun : (fun k => PowerSeries.coeff (Fintype.card F ^ k) (logBetaSeriesG F β)
+        * (thetaG F) ^ (Fintype.card F ^ k))
+        = fun k => (β * thetaG F) ^ (Fintype.card F ^ k) * (carlitzLGen F k)⁻¹ := by
+      funext k
+      rw [coeff_logBetaSeriesG_pow, mul_pow]
+      ring
+    rw [hfun]
+  · intro n hn
+    rw [coeff_logBetaSeriesG_not_pow F β n hn, zero_mul]
+
+/-- 二元实例 `L_{u²}` 的求值族可和（`βθ = u`，`v(u) = exp(−1) ≤ exp 1`）。 -/
+theorem summable_evalThetaG_logBetaSeriesG_uG_sq :
+    Summable (fun n =>
+      PowerSeries.coeff n (logBetaSeriesG F ((uG F) ^ 2)) * (thetaG F) ^ n) := by
+  rw [summable_evalThetaG_logBetaSeriesG_iff]
+  have h : (uG F) ^ 2 * thetaG F = uG F := by
+    rw [pow_two, mul_assoc, mul_comm (uG F) (thetaG F), thetaG_mul_uG, mul_one]
+  rw [h]
+  exact summable_logCarlitzEval F (z := uG F) (m := -1) (v_uG_eq F) (by norm_num)
+
+/-- 二元实例 `L_{uw}` 的求值族可和（`βθ = w`，`v(w) = exp(−1) ≤ exp 1`）。 -/
+theorem summable_evalThetaG_logBetaSeriesG_uG_mul_wG :
+    Summable (fun n => PowerSeries.coeff n
+      (logBetaSeriesG F (uG F * wG (F := F))) * (thetaG F) ^ n) := by
+  rw [summable_evalThetaG_logBetaSeriesG_iff]
+  have h : uG F * wG (F := F) * thetaG F = wG (F := F) := by
+    rw [mul_assoc, mul_comm (wG (F := F)) (thetaG F), ← mul_assoc,
+      mul_comm (uG F) (thetaG F), thetaG_mul_uG, one_mul]
+  rw [h]
+  exact summable_logCarlitzEval F (z := wG (F := F)) (m := -1) (v_wG_eq F) (by norm_num)
+
 /-! ## `L_β` 级数在 `θ` 处的求值 -/
 
 /-- **`L_β` 级数的求值桥接**：`Σ_n [t^n]L_β · θ^n = log_C(βθ)`。
