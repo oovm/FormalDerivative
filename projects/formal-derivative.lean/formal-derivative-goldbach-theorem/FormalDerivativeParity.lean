@@ -57,6 +57,7 @@ import FormalDerivativeParity.Problems.F3RabinCriterion
 import FormalDerivativeParity.Problems.F3QuarticCandidates
 import FormalDerivativeParity.Problems.F3DesignerDecomposition
 import FormalDerivativeParity.Problems.F3DiscrParityCore
+import FormalDerivativeParity.Problems.F3DiscrVandermonde
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
