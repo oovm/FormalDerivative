@@ -22,6 +22,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 -/
 
 set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1000000
 
 namespace FormalDerivativeSchanuel
 namespace Positive
@@ -87,6 +88,96 @@ theorem evalThetaG_mul {f g : PowerSeries (LaurentSeries F)}
   have hn : p.1 + p.2 = n := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   rw [← hn, pow_add]
   ring
+
+/-! ## 求值与线性运算 -/
+
+/-- **乘以 `X^d` 的移位相容**：`(t^d·f)(θ) = θ^d·f(θ)`（`f(θ)` 可和时）。 -/
+theorem evalThetaG_X_pow_mul (d : ℕ) (f : PowerSeries (LaurentSeries F))
+    (hf : Summable fun n => PowerSeries.coeff n f * (thetaG F) ^ n) :
+    evalThetaG F (PowerSeries.X ^ d * f) = (thetaG F) ^ d * evalThetaG F f := by
+  rw [evalThetaG, evalThetaG]
+  set g : ℕ → LaurentSeries F :=
+    fun n => PowerSeries.coeff n (PowerSeries.X ^ d * f) * (thetaG F) ^ n with hg
+  -- `g` 在 `d` 以下为零
+  have hzero : ∀ i < d, g i = 0 := by
+    intro i hi
+    rw [hg]
+    simp only
+    rw [PowerSeries.coeff_X_pow_mul', if_neg (by omega), zero_mul]
+  -- 移位后的家族是 `c_m θ^m` 乘以 `θ^d`
+  have hshift_fun : (fun m => g (m + d))
+      = fun m => (PowerSeries.coeff m f * (thetaG F) ^ m) * (thetaG F) ^ d := by
+    funext m
+    rw [hg]
+    simp only
+    rw [PowerSeries.coeff_X_pow_mul, pow_add]
+    ring
+  have hshift_summable : Summable fun m => g (m + d) := by
+    rw [hshift_fun]
+    exact hf.mul_right _
+  have hshift_tsum : (∑' m, g (m + d))
+      = (∑' m, PowerSeries.coeff m f * (thetaG F) ^ m) * (thetaG F) ^ d := by
+    rw [hshift_fun]
+    exact Summable.tsum_mul_right _ hf
+  -- 用 `hasSum_nat_add_iff'` 还原
+  have hgsum : HasSum g ((∑' m, PowerSeries.coeff m f * (thetaG F) ^ m)
+      * (thetaG F) ^ d) := by
+    have hlhs : HasSum (fun n => g (n + d))
+        ((∑' m, PowerSeries.coeff m f * (thetaG F) ^ m) * (thetaG F) ^ d
+          - ∑ i ∈ Finset.range d, g i) := by
+      have hpartial : (∑ i ∈ Finset.range d, g i) = 0 := by
+        refine Finset.sum_eq_zero fun i hi => hzero i ?_
+        simpa using hi
+      rw [hpartial, sub_zero]
+      have hmain := hshift_summable.hasSum
+      rwa [hshift_tsum] at hmain
+    exact (hasSum_nat_add_iff' (G := LaurentSeries F)
+      (g := (∑' m, PowerSeries.coeff m f * (thetaG F) ^ m) * (thetaG F) ^ d)
+      (f := g) d).mp hlhs
+  change (∑' n, g n) = (thetaG F) ^ d * ∑' m,
+    PowerSeries.coeff m f * (thetaG F) ^ m
+  rw [hgsum.tsum_eq, mul_comm]
+
+/-- 有限和求值族的可和性。 -/
+theorem summable_finset_sum_evalThetaG {ι : Type*} (s : Finset ι)
+    (f : ι → PowerSeries (LaurentSeries F))
+    (hf : ∀ i ∈ s, Summable fun n =>
+      PowerSeries.coeff n (f i) * (thetaG F) ^ n) :
+    Summable fun n => PowerSeries.coeff n (∑ i ∈ s, f i) * (thetaG F) ^ n := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simpa using summable_zero (α := LaurentSeries F)
+  | insert a s ha ih =>
+    have ha' : Summable fun n =>
+        PowerSeries.coeff n (f a) * (thetaG F) ^ n :=
+      hf a (Finset.mem_insert_self a s)
+    have hs' : ∀ i ∈ s, Summable fun n =>
+        PowerSeries.coeff n (f i) * (thetaG F) ^ n :=
+      fun i hi => hf i (Finset.mem_insert_of_mem hi)
+    rw [Finset.sum_insert ha]
+    refine (ha'.add (ih hs')).congr fun n => ?_
+    rw [map_add, add_mul]
+
+/-- 求值对有限和线性。 -/
+theorem evalThetaG_finset_sum {ι : Type*} (s : Finset ι)
+    (f : ι → PowerSeries (LaurentSeries F))
+    (hf : ∀ i ∈ s, Summable fun n =>
+      PowerSeries.coeff n (f i) * (thetaG F) ^ n) :
+    evalThetaG F (∑ i ∈ s, f i) = ∑ i ∈ s, evalThetaG F (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [evalThetaG_zero]
+  | insert a s ha ih =>
+    have ha' : Summable fun n =>
+        PowerSeries.coeff n (f a) * (thetaG F) ^ n :=
+      hf a (Finset.mem_insert_self a s)
+    have hs' : ∀ i ∈ s, Summable fun n =>
+        PowerSeries.coeff n (f i) * (thetaG F) ^ n :=
+      fun i hi => hf i (Finset.mem_insert_of_mem hi)
+    rw [Finset.sum_insert ha, Finset.sum_insert ha]
+    rw [evalThetaG_add F ha' (summable_finset_sum_evalThetaG F s f hs')]
+    rw [ih hs']
 
 /-! ## `q` 幂次支撑的重排 -/
 
@@ -214,6 +305,30 @@ theorem evalThetaG_subst_thetaAddPowBeta_eq (p f : ℕ) [Fact (Nat.Prime p)]
     evalThetaG F (PowerSeries.subst (thetaAddPowBeta F β) (logBetaSeriesG F β))
       = thetaG F * logBetaEvalG F β := by
   rw [evalThetaG_subst_thetaAddPowBeta F p f hcard β, evalThetaG_logBetaSeriesG]
+
+/-! ## 函数层线性关系在 `θ` 处专门化 -/
+
+/-- **常系数线性关系专门化**：若 `Σ c_i·L_{β_i} = 0` 作为 `t`-级数恒成立，且各
+`L_{β_i}` 在 `θ` 处可和，则取值给出 `Σ c_i·log_C(β_iθ) = 0`。 -/
+theorem evalThetaG_linear_relation {m : ℕ}
+    (β : Fin m → LaurentSeries F) (c : Fin m → LaurentSeries F)
+    (hrel : (∑ i, PowerSeries.C (c i) * logBetaSeriesG F (β i)) = 0)
+    (hsum : ∀ i, Summable fun n =>
+      PowerSeries.coeff n (logBetaSeriesG F (β i)) * (thetaG F) ^ n) :
+    (∑ i, c i * logBetaEvalG F (β i)) = 0 := by
+  have hsum' : ∀ i, Summable fun n => PowerSeries.coeff n
+      (PowerSeries.C (c i) * logBetaSeriesG F (β i)) * (thetaG F) ^ n := by
+    intro i
+    refine ((hsum i).mul_left (c i)).congr fun n => ?_
+    rw [PowerSeries.coeff_C_mul]
+    ring
+  have h1 : evalThetaG F (∑ i, PowerSeries.C (c i) * logBetaSeriesG F (β i))
+      = ∑ i, c i * logBetaEvalG F (β i) := by
+    rw [evalThetaG_finset_sum F Finset.univ _ (fun i _ => hsum' i)]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [evalThetaG_C_mul, evalThetaG_logBetaSeriesG]
+  rw [hrel, evalThetaG_zero] at h1
+  exact h1.symm
 
 /-! ## 二元实例的级数值 -/
 
