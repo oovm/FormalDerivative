@@ -1339,3 +1339,21 @@ open FormalDerivativeRiemann
 #print axioms cubic_rootCount_partition
 #print axioms abs_cubic_sum_le
 #print axioms abs_cubicChar_sum_le_of_rootCount
+
+-- y³ = D(x) 的 Bombieri 基础模型（逻辑块 S8b-1）
+#print axioms cube_prod_identity
+#print axioms CFunc3.eval_mul_zeta
+#print axioms CFunc3.eval_normPoly_eq_prod
+#print axioms CFunc3.eval_normPoly_eq_zero
+#print axioms CFunc3.natDegree_cube
+#print axioms CFunc3.natDegree_D_mul_cube
+#print axioms CFunc3.natDegree_D_sq_mul_cube
+#print axioms CFunc3.cross_degree_lt
+#print axioms CFunc3.natDegree_add_eq_max_of_ne
+#print axioms CFunc3.natDegree_add_three_eq_max
+#print axioms CFunc3.natDegree_normPoly_le
+#print axioms CFunc3.poleOrder_le_of_deg_le
+#print axioms CFunc3.natDegree_cross
+#print axioms CFunc3.add_three_ne_zero_of_ne
+#print axioms CFunc3.normPoly_eq_zero_iff
+#print axioms CFunc3.fiberZeros_card_le_three
