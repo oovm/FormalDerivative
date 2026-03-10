@@ -179,6 +179,76 @@ theorem evalThetaG_finset_sum {ι : Type*} (s : Finset ι)
     rw [evalThetaG_add F ha' (summable_finset_sum_evalThetaG F s f hs')]
     rw [ih hs']
 
+/-- `X^d·f` 的求值族可和（由 `f` 的求值族可和）。 -/
+theorem summable_evalThetaG_X_pow_mul (d : ℕ) (f : PowerSeries (LaurentSeries F))
+    (hf : Summable fun n => PowerSeries.coeff n f * (thetaG F) ^ n) :
+    Summable fun n => PowerSeries.coeff n (PowerSeries.X ^ d * f) * (thetaG F) ^ n := by
+  rw [← summable_nat_add_iff d]
+  refine (hf.mul_right ((thetaG F) ^ d)).congr fun n => ?_
+  rw [PowerSeries.coeff_X_pow_mul, pow_add]
+  ring
+
+/-- 多项式作为幂级数的系数展开。 -/
+theorem coe_polynomial_eq_sum (p : Polynomial (LaurentSeries F)) :
+    ((p : PowerSeries (LaurentSeries F)))
+      = ∑ n ∈ p.support, PowerSeries.C (p.coeff n) * PowerSeries.X ^ n := by
+  conv_lhs => rw [← Polynomial.sum_C_mul_X_pow_eq p]
+  rw [← Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.sum_def, map_sum]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  simp [Polynomial.coeToPowerSeries.ringHom_apply]
+
+/-- 乘以多项式的求值族可和（由 `f` 的求值族可和）。 -/
+theorem summable_evalThetaG_coe_mul_polynomial (p : Polynomial (LaurentSeries F))
+    (f : PowerSeries (LaurentSeries F))
+    (hf : Summable fun n => PowerSeries.coeff n f * (thetaG F) ^ n) :
+    Summable fun n => PowerSeries.coeff n ((p : PowerSeries (LaurentSeries F)) * f)
+      * (thetaG F) ^ n := by
+  classical
+  have hprod : ((p : PowerSeries (LaurentSeries F)) * f)
+      = ∑ n ∈ p.support, PowerSeries.C (p.coeff n) * (PowerSeries.X ^ n * f) := by
+    rw [coe_polynomial_eq_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [mul_assoc]
+  have hterm : ∀ n ∈ p.support, Summable fun m => PowerSeries.coeff m
+      (PowerSeries.C (p.coeff n) * (PowerSeries.X ^ n * f)) * (thetaG F) ^ m := by
+    intro n _
+    refine ((summable_evalThetaG_X_pow_mul F n f hf).mul_left (p.coeff n)).congr
+      fun m => ?_
+    rw [PowerSeries.coeff_C_mul]
+    ring
+  rw [hprod]
+  exact summable_finset_sum_evalThetaG F p.support _ hterm
+
+/-- **乘以多项式级数的求值**：`(p(t)·f)(θ) = p(θ)·f(θ)`（`f(θ)` 可和时）。 -/
+theorem evalThetaG_coe_mul_polynomial (p : Polynomial (LaurentSeries F))
+    (f : PowerSeries (LaurentSeries F))
+    (hf : Summable fun n => PowerSeries.coeff n f * (thetaG F) ^ n) :
+    evalThetaG F ((p : PowerSeries (LaurentSeries F)) * f)
+      = p.eval (thetaG F) * evalThetaG F f := by
+  classical
+  have hprod : ((p : PowerSeries (LaurentSeries F)) * f)
+      = ∑ n ∈ p.support, PowerSeries.C (p.coeff n) * (PowerSeries.X ^ n * f) := by
+    rw [coe_polynomial_eq_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [mul_assoc]
+  have hterm : ∀ n ∈ p.support, Summable fun m => PowerSeries.coeff m
+      (PowerSeries.C (p.coeff n) * (PowerSeries.X ^ n * f)) * (thetaG F) ^ m := by
+    intro n _
+    refine ((summable_evalThetaG_X_pow_mul F n f hf).mul_left (p.coeff n)).congr
+      fun m => ?_
+    rw [PowerSeries.coeff_C_mul]
+    ring
+  rw [hprod, evalThetaG_finset_sum F p.support _ hterm]
+  have hterm_eval : ∀ n ∈ p.support,
+      evalThetaG F (PowerSeries.C (p.coeff n) * (PowerSeries.X ^ n * f))
+        = p.coeff n * ((thetaG F) ^ n * evalThetaG F f) := by
+    intro n _
+    rw [evalThetaG_C_mul, evalThetaG_X_pow_mul F n f hf]
+  rw [Finset.sum_congr rfl hterm_eval]
+  rw [Polynomial.eval_eq_sum, Polynomial.sum_def, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  ring
+
 /-! ## `q` 幂次支撑的重排 -/
 
 /-- **`q` 幂次支撑的重排（`HasSum` 版）**：若 `f` 只在 `q` 幂次处可能非零，
@@ -327,6 +397,27 @@ theorem evalThetaG_linear_relation {m : ℕ}
     rw [evalThetaG_finset_sum F Finset.univ _ (fun i _ => hsum' i)]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [evalThetaG_C_mul, evalThetaG_logBetaSeriesG]
+  rw [hrel, evalThetaG_zero] at h1
+  exact h1.symm
+
+/-- **多项式系数线性关系专门化**：若 `Σ p_i(t)·L_{β_i} = 0` 作为 `t`-级数恒成立，
+且各 `L_{β_i}` 在 `θ` 处可和，则取值给出 `Σ p_i(θ)·log_C(β_iθ) = 0`。 -/
+theorem evalThetaG_linear_relation_polynomial {m : ℕ}
+    (β : Fin m → LaurentSeries F) (p : Fin m → Polynomial (LaurentSeries F))
+    (hrel : (∑ i, (p i : PowerSeries (LaurentSeries F)) * logBetaSeriesG F (β i)) = 0)
+    (hsum : ∀ i, Summable fun n =>
+      PowerSeries.coeff n (logBetaSeriesG F (β i)) * (thetaG F) ^ n) :
+    (∑ i, (p i).eval (thetaG F) * logBetaEvalG F (β i)) = 0 := by
+  have hsum' : ∀ i, Summable fun n => PowerSeries.coeff n
+      ((p i : PowerSeries (LaurentSeries F)) * logBetaSeriesG F (β i))
+        * (thetaG F) ^ n :=
+    fun i => summable_evalThetaG_coe_mul_polynomial F (p i) _ (hsum i)
+  have h1 : evalThetaG F (∑ i, (p i : PowerSeries (LaurentSeries F))
+        * logBetaSeriesG F (β i))
+      = ∑ i, (p i).eval (thetaG F) * logBetaEvalG F (β i) := by
+    rw [evalThetaG_finset_sum F Finset.univ _ (fun i _ => hsum' i)]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [evalThetaG_coe_mul_polynomial F (p i) _ (hsum i), evalThetaG_logBetaSeriesG]
   rw [hrel, evalThetaG_zero] at h1
   exact h1.symm
 
