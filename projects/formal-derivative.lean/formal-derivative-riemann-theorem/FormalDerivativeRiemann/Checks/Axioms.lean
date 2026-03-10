@@ -1357,3 +1357,13 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.add_three_ne_zero_of_ne
 #print axioms CFunc3.normPoly_eq_zero_iff
 #print axioms CFunc3.fiberZeros_card_le_three
+
+-- y³ = D(x) 的函数运算与极点阶乘法上界（逻辑块 S8b-2a）
+#print axioms CFunc3.eval_add
+#print axioms CFunc3.eval_neg
+#print axioms CFunc3.eval_smul
+#print axioms CFunc3.eval_mul
+#print axioms CFunc3.normPoly_smul
+#print axioms CFunc3.normPoly_mul
+#print axioms CFunc3.poleOrder_smul_le
+#print axioms CFunc3.poleOrder_mul_le
