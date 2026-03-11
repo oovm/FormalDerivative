@@ -1380,3 +1380,7 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.natDegree_three_mul_D_sq_le
 #print axioms CFunc3.normPoly_add
 #print axioms CFunc3.poleOrder_add_le
+
+-- Frobenius 扭幂的曲线读数与极点阶上界（逻辑块 S8b-2c）
+#print axioms CFunc3.eval_powFrob
+#print axioms CFunc3.poleOrder_powFrob_le
