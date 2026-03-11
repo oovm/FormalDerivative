@@ -64,6 +64,7 @@ import FormalDerivativeRiemann.StepanovCurve
 import FormalDerivativeRiemann.StepanovCubicGeneral
 import FormalDerivativeRiemann.KummerCubicBombieriBase
 import FormalDerivativeRiemann.KummerCubicBombieriAlg
+import FormalDerivativeRiemann.KummerCubicBombieriFrob
 import FormalDerivativeRiemann.GeneralCubicL
 import FormalDerivativeRiemann.GeneralCubicNorm
 import FormalDerivativeRiemann.GeneralCubicZeta
