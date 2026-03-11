@@ -565,3 +565,12 @@ open FormalDerivative
 #print axioms trueDegreeOf_nonneg
 #print axioms trueDegreeOf_trueDivisorFinsupp
 #print axioms riemannRochSpace_eq_bot_of_trueDegreeOf_neg
+/-! ## RR 的 codim ≤ 1 步（T27） -/
+
+#print axioms codimPlaceOrderFull_pow
+#print axioms codimOrder_nonneg_iff_valuation_le_one
+#print axioms codimOrder_eq_zero_iff
+#print axioms codim_finrank_le_residue
+#print axioms finrank_quotient_le_placeDegree_inl
+#print axioms finrank_quotient_le_placeDegree_inr
+#print axioms riemannRochSpace_quotient_finrank_le
