@@ -1367,3 +1367,16 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.normPoly_mul
 #print axioms CFunc3.poleOrder_smul_le
 #print axioms CFunc3.poleOrder_mul_le
+
+-- 极点阶加法上界与分量次数下界（逻辑块 S8b-2b）
+#print axioms CFunc3.natDegree_cross_le
+#print axioms CFunc3.poleOrder_eq_max_of_ne
+#print axioms CFunc3.three_mul_natDegree_le_poleOrder
+#print axioms CFunc3.four_add_three_mul_natDegree_le_poleOrder
+#print axioms CFunc3.eight_add_three_mul_natDegree_le_poleOrder
+#print axioms CFunc3.natDegree_mul_three_le
+#print axioms CFunc3.natDegree_mul_four_le
+#print axioms CFunc3.natDegree_three_mul_D_le
+#print axioms CFunc3.natDegree_three_mul_D_sq_le
+#print axioms CFunc3.normPoly_add
+#print axioms CFunc3.poleOrder_add_le
