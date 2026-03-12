@@ -59,6 +59,7 @@ import FormalDerivativeParity.Problems.F3DesignerDecomposition
 import FormalDerivativeParity.Problems.F3DiscrParityCore
 import FormalDerivativeParity.Problems.F3DiscrVandermonde
 import FormalDerivativeParity.Problems.F3FrobeniusOrbit
+import FormalDerivativeParity.Problems.F3DiscrInterface
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
