@@ -121,6 +121,7 @@ import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 import FormalDerivativeSchanuel.Positive.OmegaHasseGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
+import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1293,3 +1294,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_subst_thetaAddPowBeta_eq
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_logBetaSeriesG_uG_sq
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.evalThetaG_logBetaSeriesG_uG_mul_wG
+#print axioms FormalDerivativeSchanuel.Kubota.twist
+#print axioms FormalDerivativeSchanuel.Kubota.twist_mul
+#print axioms FormalDerivativeSchanuel.Kubota.totalDegree_lin
+#print axioms FormalDerivativeSchanuel.Kubota.totalDegree_twist_le
+#print axioms FormalDerivativeSchanuel.Kubota.twist_inv_twist
+#print axioms FormalDerivativeSchanuel.Kubota.totalDegree_twist
