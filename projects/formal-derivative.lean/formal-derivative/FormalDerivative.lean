@@ -75,6 +75,7 @@ import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRiemannRochSpace
 import FormalDerivative.Algebra.FunctionFieldTrueDegree
 import FormalDerivative.Algebra.FunctionFieldRiemannRochCodim
+import FormalDerivative.Algebra.FunctionFieldResidueFinite
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
 import FormalDerivative.Algebra.FunctionFieldLocalBound

@@ -574,3 +574,8 @@ open FormalDerivative
 #print axioms finrank_quotient_le_placeDegree_inl
 #print axioms finrank_quotient_le_placeDegree_inr
 #print axioms riemannRochSpace_quotient_finrank_le
+/-! ## 剩余域在 F 上有限（T28） -/
+
+#print axioms residueFinite_inl
+#print axioms residueFinite_inr
+#print axioms riemannRochSpace_quotient_finrank_le'
