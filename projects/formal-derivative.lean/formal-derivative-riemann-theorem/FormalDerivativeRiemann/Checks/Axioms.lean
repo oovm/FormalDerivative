@@ -1384,3 +1384,14 @@ open FormalDerivativeRiemann
 -- Frobenius 扭幂的曲线读数与极点阶上界（逻辑块 S8b-2c）
 #print axioms CFunc3.eval_powFrob
 #print axioms CFunc3.poleOrder_powFrob_le
+
+-- y³ = D(x) 的极点阶参数空间（逻辑块 S8b-3a）
+#print axioms Param3.card_degreeLT
+#print axioms Param3.dims_sum
+#print axioms Param3.card_param3
+#print axioms Param3.mem_a
+#print axioms Param3.mem_b
+#print axioms Param3.mem_c
+#print axioms Param3.toCFunc_injective
+#print axioms Param3.poleOrder_toCFunc_le
+#print axioms Param3.toCFunc_ofCFunc
