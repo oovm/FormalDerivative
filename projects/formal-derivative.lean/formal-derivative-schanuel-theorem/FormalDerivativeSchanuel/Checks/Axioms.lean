@@ -1300,3 +1300,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.totalDegree_twist_le
 #print axioms FormalDerivativeSchanuel.Kubota.twist_inv_twist
 #print axioms FormalDerivativeSchanuel.Kubota.totalDegree_twist
+#print axioms FormalDerivativeSchanuel.Kubota.exists_eq_C_of_twist_eq_mul
+#print axioms FormalDerivativeSchanuel.Kubota.pderiv_twist
+#print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_add
+#print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_mul
+#print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_pow
+#print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_pderiv
