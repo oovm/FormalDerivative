@@ -1,4 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+import Mathlib.Algebra.MvPolynomial.PDeriv
 
 /-!
 # Kubota–Pellarin 扭转引理（第一层：次数比较与逆扭转）
@@ -259,6 +260,88 @@ theorem exists_eq_C_of_twist_eq_mul (σ : U ≃+* U) (A B : ι → U)
     rw [h] at htwdeg
     omega
   exact ⟨Q.coeff 0, (MvPolynomial.totalDegree_eq_zero_iff_eq_C).mp hdeg⟩
+
+/-! ## 偏导数闭合
+
+扭转把 `∂_i` 变成 `A_i·∂_i`：`∂_i (P^σ(AX+B)) = A_i·(∂_iP)^σ(AX+B)`。
+这是下降层的关键：若 `P` 是扭转特征向量 `twist P = c·P`，则每个 `∂_iP` 也是
+特征向量，特征值为 `c/A_i`。 -/
+
+/-- **偏导数与扭转的链式法则**：`∂_i (twist P) = A_i · twist (∂_i P)`。 -/
+theorem pderiv_twist (σ : U ≃+* U) (A B : ι → U) (P : MvPolynomial ι U) (i : ι) :
+    MvPolynomial.pderiv i (twist σ A B P)
+      = MvPolynomial.C (A i) * twist σ A B (MvPolynomial.pderiv i P) := by
+  classical
+  induction P using MvPolynomial.induction_on with
+  | C a =>
+      rw [twist_C, MvPolynomial.pderiv_C, MvPolynomial.pderiv_C, twist_zero, mul_zero]
+  | add p q hp hq =>
+      rw [twist_add, map_add, hp, hq, map_add, twist_add, mul_add]
+  | mul_X p j hp =>
+      rw [twist_mul, twist_X, MvPolynomial.pderiv_mul, hp, map_add,
+        MvPolynomial.pderiv_C_mul, MvPolynomial.pderiv_C, add_zero,
+        MvPolynomial.pderiv_X]
+      rw [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X, twist_add, twist_mul, twist_X,
+        twist_mul]
+      by_cases h : i = j
+      · subst h
+        simp only [Pi.single_eq_same, twist_one, mul_one]
+        ring
+      · have h' : j ≠ i := fun hji => h hji.symm
+        simp [Pi.single_eq_of_ne h']
+        ring
+
+/-! ## 特征向量的传播
+
+记 `IsEigenWith σ A B c P` 为 `twist P = c·P`。乘性、幂、偏导数都保持该性质，
+其中偏导数把特征值 `c` 变成 `c/A_i`。这是 Pellarin 下降算法「从任意特征多项式
+生成线性特征多项式」的第一步。 -/
+
+/-- 扭转的特征向量（特征值 `c`）。 -/
+def IsEigenWith (σ : U ≃+* U) (A B : ι → U) (c : U) (P : MvPolynomial ι U) : Prop :=
+  twist σ A B P = MvPolynomial.C c * P
+
+/-- 同特征值的特征向量之和。 -/
+theorem isEigenWith_add {σ : U ≃+* U} {A B : ι → U} {c : U} {P Q : MvPolynomial ι U}
+    (hP : IsEigenWith σ A B c P) (hQ : IsEigenWith σ A B c Q) :
+    IsEigenWith σ A B c (P + Q) := by
+  unfold IsEigenWith at *
+  rw [twist_add, hP, hQ, mul_add]
+
+/-- 特征向量之积，特征值相乘。 -/
+theorem isEigenWith_mul {σ : U ≃+* U} {A B : ι → U} {c d : U} {P Q : MvPolynomial ι U}
+    (hP : IsEigenWith σ A B c P) (hQ : IsEigenWith σ A B d Q) :
+    IsEigenWith σ A B (c * d) (P * Q) := by
+  unfold IsEigenWith at *
+  rw [twist_mul, hP, hQ]
+  calc MvPolynomial.C c * P * (MvPolynomial.C d * Q)
+      = (MvPolynomial.C c * MvPolynomial.C d) * (P * Q) := by ring
+    _ = MvPolynomial.C (c * d) * (P * Q) := by rw [MvPolynomial.C_mul]
+
+/-- 特征向量的幂，特征值取幂。 -/
+theorem isEigenWith_pow {σ : U ≃+* U} {A B : ι → U} {c : U} {P : MvPolynomial ι U}
+    (h : IsEigenWith σ A B c P) (n : ℕ) : IsEigenWith σ A B (c ^ n) (P ^ n) := by
+  unfold IsEigenWith at *
+  rw [twist_pow, h, mul_pow, MvPolynomial.C_pow]
+
+/-- **偏导数传播**：特征向量的偏导数仍是特征向量，特征值除以 `A_i`。 -/
+theorem isEigenWith_pderiv {σ : U ≃+* U} {A B : ι → U} {c : U} {P : MvPolynomial ι U}
+    (h : IsEigenWith σ A B c P) (i : ι) (hA : A i ≠ 0) :
+    IsEigenWith σ A B (c / A i) (MvPolynomial.pderiv i P) := by
+  unfold IsEigenWith at *
+  have h1 := pderiv_twist σ A B P i
+  rw [h, MvPolynomial.pderiv_C_mul] at h1
+  calc twist σ A B (MvPolynomial.pderiv i P)
+      = MvPolynomial.C ((A i)⁻¹) *
+          (MvPolynomial.C (A i) * twist σ A B (MvPolynomial.pderiv i P)) := by
+        rw [← mul_assoc, ← MvPolynomial.C_mul, inv_mul_cancel₀ hA, MvPolynomial.C_1,
+          one_mul]
+    _ = MvPolynomial.C ((A i)⁻¹) * (MvPolynomial.C c * MvPolynomial.pderiv i P) := by
+        rw [h1]
+    _ = MvPolynomial.C (c / A i) * MvPolynomial.pderiv i P := by
+        rw [← mul_assoc, ← MvPolynomial.C_mul]
+        congr 1
+        rw [div_eq_inv_mul, mul_comm]
 
 end Kubota
 end FormalDerivativeSchanuel
