@@ -1395,3 +1395,10 @@ open FormalDerivativeRiemann
 #print axioms Param3.toCFunc_injective
 #print axioms Param3.poleOrder_toCFunc_le
 #print axioms Param3.toCFunc_ofCFunc
+
+-- y³ = D(x) 的单项式基与极点阶（逻辑块 S8b-3b）
+#print axioms CFunc3.smonoWeight_strictMono
+#print axioms CFunc3.poleOrder_monoA
+#print axioms CFunc3.poleOrder_monoB
+#print axioms CFunc3.poleOrder_monoC
+#print axioms CFunc3.poleOrder_smono3
