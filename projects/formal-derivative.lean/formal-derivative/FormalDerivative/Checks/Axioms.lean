@@ -579,3 +579,8 @@ open FormalDerivative
 #print axioms residueFinite_inl
 #print axioms residueFinite_inr
 #print axioms riemannRochSpace_quotient_finrank_le'
+/-! ## Riemann 不等式（T29） -/
+
+#print axioms placeDegreeFull_eq_toNat_truePlaceDegree
+#print axioms trueDegreeOf_single
+#print axioms riemannInequality
