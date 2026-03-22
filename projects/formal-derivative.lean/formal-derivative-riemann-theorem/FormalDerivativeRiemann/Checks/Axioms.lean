@@ -1402,3 +1402,14 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.poleOrder_monoB
 #print axioms CFunc3.poleOrder_monoC
 #print axioms CFunc3.poleOrder_smono3
+
+-- 极点阶工具箱与单项式扭幂（逻辑块 S8b-3c1）
+#print axioms CFunc3.normPoly_neg
+#print axioms CFunc3.poleOrder_neg
+#print axioms CFunc3.poleOrder_zero
+#print axioms CFunc3.poleOrder_mul_eq
+#print axioms CFunc3.poleOrder_sum_le_of_forall_le
+#print axioms CFunc3.poleOrder_powFrob_monoA
+#print axioms CFunc3.poleOrder_powFrob_monoB
+#print axioms CFunc3.poleOrder_powFrob_monoC
+#print axioms CFunc3.poleOrder_powFrob_smono3
