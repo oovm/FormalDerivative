@@ -122,6 +122,7 @@ import FormalDerivativeSchanuel.Positive.OmegaHasseGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
 import FormalDerivativeSchanuel.Positive.KubotaTwist
+import FormalDerivativeSchanuel.Positive.KubotaDescent
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1306,3 +1307,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_mul
 #print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_pow
 #print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_pderiv
+#print axioms FormalDerivativeSchanuel.Kubota.pderiv_pow_charP
+#print axioms FormalDerivativeSchanuel.Kubota.expand_map_frobenius
+#print axioms FormalDerivativeSchanuel.Kubota.exists_expand_of_dvd
+#print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_pthRoot
+#print axioms FormalDerivativeSchanuel.Kubota.dvd_of_pderiv_eq_zero
+#print axioms FormalDerivativeSchanuel.Kubota.exists_eq_pow_of_forall_pderiv_eq_zero
