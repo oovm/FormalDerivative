@@ -63,6 +63,7 @@ import FormalDerivativeParity.Problems.F3DiscrInterface
 import FormalDerivativeParity.Problems.F3DiscrParityDischarge
 import FormalDerivativeParity.Problems.F3TargetLayerNecessary
 import FormalDerivativeParity.Problems.F3TargetSquarefree
+import FormalDerivativeParity.Problems.F3TargetAdmissible
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
