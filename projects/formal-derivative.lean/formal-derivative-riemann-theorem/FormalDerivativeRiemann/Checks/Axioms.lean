@@ -1413,3 +1413,8 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.poleOrder_powFrob_monoB
 #print axioms CFunc3.poleOrder_powFrob_monoC
 #print axioms CFunc3.poleOrder_powFrob_smono3
+
+-- δ 编码与辅助函数 W 的极点阶上界（逻辑块 S8b-3c2）
+#print axioms CFunc3.smonoWeight_le
+#print axioms CFunc3.poleOrder_delta_le
+#print axioms CFunc3.poleOrder_Wof_le
