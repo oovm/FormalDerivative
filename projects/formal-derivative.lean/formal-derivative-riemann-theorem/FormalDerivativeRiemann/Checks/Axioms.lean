@@ -1418,3 +1418,6 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.smonoWeight_le
 #print axioms CFunc3.poleOrder_delta_le
 #print axioms CFunc3.poleOrder_Wof_le
+
+-- 鸽巢碰撞（逻辑块 S8b-3d1）
+#print axioms CFunc3.exists_collision
