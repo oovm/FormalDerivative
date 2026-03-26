@@ -115,9 +115,10 @@ theorem dvd_of_pderiv_eq_zero {p : ℕ} [CharP U p] {P : MvPolynomial ι U}
     · exact h2
   exact hpi ((CharP.cast_eq_zero_iff U p (m i)).mp hzero)
 
-/-- **全偏导为零 ⇒ `p` 次幂**（完美域上）。 -/
-theorem exists_eq_pow_of_forall_pderiv_eq_zero {p : ℕ} [CharP U p] [PerfectField U]
-    [Fact p.Prime] {P : MvPolynomial ι U} (h : ∀ i, MvPolynomial.pderiv i P = 0) :
+/-- **指数可除 ⇒ `p` 次幂**（完美域上）：若 `P` 的每个指数各坐标都被 `p` 整除，
+则 `P` 是 `p` 次幂。 -/
+theorem exists_eq_pow_of_dvd_coeff {p : ℕ} [CharP U p] [PerfectField U] [Fact p.Prime]
+    {P : MvPolynomial ι U} (h : ∀ m ∈ P.support, ∀ i, p ∣ m i) :
     ∃ F, P = F ^ p := by
   classical
   refine ⟨∑ m ∈ P.support,
@@ -134,11 +135,17 @@ theorem exists_eq_pow_of_forall_pderiv_eq_zero {p : ℕ} [CharP U p] [PerfectFie
         have hmiss : p • (m.mapRange (fun n => n / p) (Nat.zero_div p)) = m := by
           ext j
           simp only [Finsupp.smul_apply, Finsupp.mapRange_apply, smul_eq_mul]
-          exact Nat.mul_div_cancel' (dvd_of_pderiv_eq_zero h hm j)
+          exact Nat.mul_div_cancel' (h m hm j)
         have hroot : ((frobeniusEquiv U p).symm (P.coeff m)) ^ p = P.coeff m := by
           have h1 := frobenius_apply_frobeniusEquiv_symm U p (P.coeff m)
           rwa [frobenius_def] at h1
         rw [hmiss, hroot]
+
+/-- **全偏导为零 ⇒ `p` 次幂**（完美域上）。 -/
+theorem exists_eq_pow_of_forall_pderiv_eq_zero {p : ℕ} [CharP U p] [PerfectField U]
+    [Fact p.Prime] {P : MvPolynomial ι U} (h : ∀ i, MvPolynomial.pderiv i P = 0) :
+    ∃ F, P = F ^ p :=
+  exists_eq_pow_of_dvd_coeff fun m hm i => dvd_of_pderiv_eq_zero h hm i
 
 end Kubota
 end FormalDerivativeSchanuel
