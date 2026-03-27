@@ -1421,3 +1421,10 @@ open FormalDerivativeRiemann
 
 -- 鸽巢碰撞（逻辑块 S8b-3d1）
 #print axioms CFunc3.exists_collision
+
+-- 严格支配引理（逻辑块 S8b-3d2）
+#print axioms CFunc3.two_mul_add_lt_gen
+#print axioms CFunc3.four_add_two_mul_add_lt_gen
+#print axioms CFunc3.eight_add_two_mul_add_lt_gen
+#print axioms CFunc3.cross_deg_lt_gen
+#print axioms CFunc3.poleOrder_add_of_gt
