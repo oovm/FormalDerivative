@@ -313,6 +313,52 @@ theorem poleOrder_add_of_gt (hD : D.natDegree = 4) {u v : CFunc3 D}
   rw [poleOrder, hnorm]
   exact Polynomial.natDegree_add_eq_left_of_natDegree_lt hT
 
+
+/-- **有限和的严格支配**：最高极点阶项唯一时，和的极点阶等于它。 -/
+theorem poleOrder_sum_eq_of_dominant (hD : D.natDegree = 4) {ι : Type*}
+    (s : Finset ι) (u : ι → CFunc3 D) {i₀ : ι}
+    (hi₀ : i₀ ∈ s)
+    (h : ∀ i ∈ s, i ≠ i₀ → poleOrder (u i) < poleOrder (u i₀)) :
+    poleOrder (∑ i ∈ s, u i) = poleOrder (u i₀) := by
+  classical
+  revert hi₀ h
+  induction s using Finset.induction_on with
+  | empty =>
+      intro hi₀ _
+      simp at hi₀
+  | insert a s ha ih =>
+      intro hi₀ h
+      rw [Finset.sum_insert ha]
+      by_cases hai : a = i₀
+      · subst hai
+        by_cases hs : s = ∅
+        · subst hs
+          simp
+        · have hpos : 0 < poleOrder (u a) := by
+            obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hs
+            have hlt := h i (by simp [hi]) (by rintro rfl; exact ha hi)
+            omega
+          have hT : poleOrder (∑ i ∈ s, u i) < poleOrder (u a) := by
+            have hle : poleOrder (∑ i ∈ s, u i) ≤ poleOrder (u a) - 1 := by
+              refine poleOrder_sum_le_of_forall_le hD s u (M := poleOrder (u a) - 1) ?_
+              intro i hi
+              have hlt := h i (by simp [hi]) (by rintro rfl; exact ha hi)
+              omega
+            omega
+          exact poleOrder_add_of_gt hD hT
+      · have hi₀s : i₀ ∈ s := by
+          rcases Finset.mem_insert.mp hi₀ with h' | h'
+          · exact absurd h'.symm hai
+          · exact h'
+        have ih' := ih hi₀s (fun i hi hii => h i (by simp [hi]) hii)
+        have hT_eq : poleOrder (∑ i ∈ s, u i) = poleOrder (u i₀) := ih'
+        have hdom : poleOrder (u a) < poleOrder (∑ i ∈ s, u i) := by
+          rw [hT_eq]
+          exact h a (by simp) hai
+        have hsum : poleOrder ((∑ i ∈ s, u i) + u a) = poleOrder (∑ i ∈ s, u i) :=
+          poleOrder_add_of_gt hD hdom
+        rw [add_comm, hsum, hT_eq]
+
 end CFunc3
 
 end FormalDerivativeRiemann
