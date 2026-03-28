@@ -1428,3 +1428,6 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.eight_add_two_mul_add_lt_gen
 #print axioms CFunc3.cross_deg_lt_gen
 #print axioms CFunc3.poleOrder_add_of_gt
+
+-- 有限和的严格支配（逻辑块 S8b-3d3a）
+#print axioms CFunc3.poleOrder_sum_eq_of_dominant
