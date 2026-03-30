@@ -58,6 +58,7 @@ theorem exists_collision (hD : D.natDegree = 4) (p : ℕ) [Fact p.Prime] [CharP 
     Param3.toCFunc_ofCFunc hD (p ^ j * n + m + 2) hP8
       (delta (D := D) p j n m b') (hle b')] at hcongr
 
+
 end CFunc3
 
 end FormalDerivativeRiemann

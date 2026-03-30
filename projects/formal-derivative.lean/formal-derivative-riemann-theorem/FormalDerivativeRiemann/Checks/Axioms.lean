@@ -1431,3 +1431,9 @@ open FormalDerivativeRiemann
 
 -- 有限和的严格支配（逻辑块 S8b-3d3a）
 #print axioms CFunc3.poleOrder_sum_eq_of_dominant
+
+-- 辅助函数的非零性（逻辑块 S8b-3d3b）
+#print axioms CFunc3.mul_zero_left
+#print axioms CFunc3.smono3_cases
+#print axioms CFunc3.powFrob_smono3_ne_zero
+#print axioms CFunc3.Wof_sub_ne_zero
