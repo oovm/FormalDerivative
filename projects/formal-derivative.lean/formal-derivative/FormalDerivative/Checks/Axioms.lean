@@ -584,3 +584,14 @@ open FormalDerivative
 #print axioms placeDegreeFull_eq_toNat_truePlaceDegree
 #print axioms trueDegreeOf_single
 #print axioms riemannInequality
+/-! ## Riemann–Roch 空间的有限维性（T30） -/
+
+#print axioms codim_quotient_finite
+#print axioms riemannRochSpace_quotient_finite_inl
+#print axioms riemannRochSpace_quotient_finite_inr
+#print axioms finitePlace_nonempty
+#print axioms placeDegree_pos
+#print axioms finiteDimensional_riemannRochSpace_zero
+#print axioms finiteDimensional_riemannRochSpace_single_inl
+#print axioms finiteDimensional_riemannRochSpace_single_inr
+#print axioms finiteDimensional_riemannRochSpace
