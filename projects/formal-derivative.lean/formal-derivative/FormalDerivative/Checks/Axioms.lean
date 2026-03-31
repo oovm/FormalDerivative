@@ -595,3 +595,6 @@ open FormalDerivative
 #print axioms finiteDimensional_riemannRochSpace_single_inl
 #print axioms finiteDimensional_riemannRochSpace_single_inr
 #print axioms finiteDimensional_riemannRochSpace
+/-! ## 无条件 Riemann 不等式（T31） -/
+
+#print axioms riemannInequality_unconditional
