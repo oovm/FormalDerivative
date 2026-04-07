@@ -1437,3 +1437,12 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.smono3_cases
 #print axioms CFunc3.powFrob_smono3_ne_zero
 #print axioms CFunc3.Wof_sub_ne_zero
+
+-- 辅助函数在曲线点消失（逻辑块 S8b-3d3c）
+#print axioms CFunc3.eval_zero'
+#print axioms CFunc3.eval_sub'
+#print axioms CFunc3.eval_sum
+#print axioms CFunc3.eval_Wof
+#print axioms CFunc3.eval_delta
+#print axioms CFunc3.eval_Wof_pow_eq
+#print axioms CFunc3.eval_Wof_eq_zero_of_delta_eq
