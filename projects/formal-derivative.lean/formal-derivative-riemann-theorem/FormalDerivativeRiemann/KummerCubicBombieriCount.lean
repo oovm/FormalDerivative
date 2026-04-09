@@ -204,4 +204,56 @@ theorem fiber_card (D : F[X]) (x : F) {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
         exact Finset.card_le_card hsub3
       exact Or.inr (Or.inr (by omega))
 
+
+/-- **三点 Vandermonde**：互异 `y₁, y₂, y₃` 上二次式取零 ⇒ 三个系数全零。 -/
+theorem vandermonde_cubic {y₁ y₂ y₃ a b c : F}
+    (h12 : y₁ ≠ y₂) (h13 : y₁ ≠ y₃) (h23 : y₂ ≠ y₃)
+    (h1 : a + y₁ * b + y₁ ^ 2 * c = 0)
+    (h2 : a + y₂ * b + y₂ ^ 2 * c = 0)
+    (h3 : a + y₃ * b + y₃ ^ 2 * c = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  have e12 : (y₁ - y₂) * (b + (y₁ + y₂) * c) = 0 := by
+    linear_combination h1 - h2
+  have e13 : (y₁ - y₃) * (b + (y₁ + y₃) * c) = 0 := by
+    linear_combination h1 - h3
+  have hb12 : b + (y₁ + y₂) * c = 0 := by
+    rcases mul_eq_zero.mp e12 with h | h
+    · exact absurd (sub_eq_zero.mp h) h12
+    · exact h
+  have hb13 : b + (y₁ + y₃) * c = 0 := by
+    rcases mul_eq_zero.mp e13 with h | h
+    · exact absurd (sub_eq_zero.mp h) h13
+    · exact h
+  have hc : c = 0 := by
+    have hdiff : (y₁ + y₂) * c = (y₁ + y₃) * c := by
+      linear_combination hb12 - hb13
+    have hzero : (y₂ - y₃) * c = 0 := by
+      linear_combination hdiff
+    rcases mul_eq_zero.mp hzero with h | h
+    · exact absurd (sub_eq_zero.mp h) h23
+    · exact h
+  have hb : b = 0 := by
+    rw [hc, mul_zero, add_zero] at hb12
+    exact hb12
+  have ha : a = 0 := by
+    have := h1
+    rw [hb, hc] at this
+    simpa using this
+  exact ⟨ha, hb, hc⟩
+
+/-- 纤维三点 + 辅助函数消失 ⇒ 三个分量在该 `x` 处全为零。 -/
+theorem components_eq_zero_of_three_points {D : F[X]} {W : CFunc3 D} {x : F} {y₁ y₂ y₃ : F}
+    (hd : y₁ ≠ y₂ ∧ y₁ ≠ y₃ ∧ y₂ ≠ y₃)
+    (h1 : y₁ ^ 3 = D.eval x) (h2 : y₂ ^ 3 = D.eval x) (h3 : y₃ ^ 3 = D.eval x)
+    (hv₁ : CFunc3.eval W x y₁ = 0) (hv₂ : CFunc3.eval W x y₂ = 0)
+    (hv₃ : CFunc3.eval W x y₃ = 0) :
+    W.A.eval x = 0 ∧ W.B.eval x = 0 ∧ W.C.eval x = 0 := by
+  have _ := h1
+  have _ := h2
+  have _ := h3
+  have e1 : W.A.eval x + y₁ * W.B.eval x + y₁ ^ 2 * W.C.eval x = 0 := hv₁
+  have e2 : W.A.eval x + y₂ * W.B.eval x + y₂ ^ 2 * W.C.eval x = 0 := hv₂
+  have e3 : W.A.eval x + y₃ * W.B.eval x + y₃ ^ 2 * W.C.eval x = 0 := hv₃
+  exact vandermonde_cubic hd.1 hd.2.1 hd.2.2 e1 e2 e3
+
 end FormalDerivativeRiemann
