@@ -368,6 +368,93 @@ theorem prod_lin_coeff_of_degree_eq [DecidableEq ι] (A B : ι → U) :
       degree_sum_smul_single e
     exact hEq (eq_of_le_of_degree_eq hle (by rw [hdeg, hdegE]))
 
+/-! ## `twist` 在单项式与最高次处的系数 -/
+
+/-- 单点求值形式：`(Σ e_i·e_i) j = Σ i, if i = j then e i else 0`。 -/
+theorem sum_smul_single_apply [DecidableEq ι] (e : ι → ℕ) (s : Finset ι) (j : ι) :
+    (∑ i ∈ s, e i • Finsupp.single i 1) j = ∑ i ∈ s, if i = j then e i else 0 := by
+  classical
+  have hterm : ∀ i, (e i • Finsupp.single i 1) j = if i = j then e i else 0 := by
+    intro i
+    rw [Finsupp.smul_single, smul_eq_mul, mul_one]
+    by_cases hij : i = j
+    · rw [if_pos hij, hij, Finsupp.single_eq_same]
+    · rw [if_neg hij, Finsupp.single_eq_of_ne (Ne.symm hij)]
+  induction s using Finset.induction with
+  | empty => simp
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha, Finsupp.add_apply, ih, hterm a]
+
+/-- 指数和的规范表示：`Σ i ∈ μ.support, μ i · e_i = μ`。 -/
+theorem sum_smul_single_eq_self [DecidableEq ι] (μ : ι →₀ ℕ) :
+    (∑ i ∈ μ.support, μ i • Finsupp.single i 1) = μ := by
+  classical
+  ext j
+  rw [sum_smul_single_apply, Finset.sum_ite_eq']
+  by_cases hj : j ∈ μ.support
+  · rw [if_pos hj]
+  · rw [if_neg hj, Finsupp.notMem_support_iff.mp hj]
+
+/-- 单项式的扭转：`twist(monomial μ d) = C(σ d) · ∏ (A_iX_i+B_i)^{μ_i}`。 -/
+theorem coeff_twist_monomial (σ : U ≃+* U) (A B : ι → U) (μ : ι →₀ ℕ) (d : U) :
+    twist σ A B (MvPolynomial.monomial μ d)
+      = MvPolynomial.C (σ d) * μ.prod (fun i e => lin A B i ^ e) := by
+  rw [twist, map_monomial, MvPolynomial.aeval_monomial, MvPolynomial.algebraMap_eq]
+  rfl
+
+/-- `∏ (A_iX_i+B_i)^{μ_i}` 的总次数 ≤ `μ` 的次数。 -/
+theorem totalDegree_prod_lin_le [DecidableEq ι] (A B : ι → U) (μ : ι →₀ ℕ) :
+    (μ.prod (fun i e => lin A B i ^ e)).totalDegree ≤ μ.degree := by
+  change (∏ i ∈ μ.support, lin A B i ^ μ i).totalDegree ≤ μ.degree
+  refine (MvPolynomial.totalDegree_finsetProd _ _).trans ?_
+  rw [Finsupp.degree_apply]
+  exact Finset.sum_le_sum fun i _ => totalDegree_lin_pow_le A B i (μ i)
+
+/-- **最高次系数公式**：若 `l` 的次数不小于 `P` 的所有指数次数，则
+`[X^l] P^σ(AX+B) = σ(P.coeff l)·∏A_i^{l_i}`。 -/
+theorem coeff_twist_of_degree_le [DecidableEq ι] (σ : U ≃+* U) (A B : ι → U)
+    (P : MvPolynomial ι U) {l : ι →₀ ℕ}
+    (hle : ∀ m ∈ P.support, m.degree ≤ l.degree) :
+    (twist σ A B P).coeff l = σ (P.coeff l) * ∏ i ∈ l.support, A i ^ (l i) := by
+  classical
+  conv_lhs => rw [MvPolynomial.as_sum P]
+  rw [twist_finset_sum, MvPolynomial.coeff_sum]
+  trans ∑ μ ∈ P.support,
+      σ (P.coeff μ) * (if μ = l then ∏ i ∈ l.support, A i ^ (l i) else 0)
+  · refine Finset.sum_congr rfl fun μ hμ => ?_
+    rw [coeff_twist_monomial, MvPolynomial.coeff_C_mul]
+    congr 1
+    by_cases hdeg : μ.degree = l.degree
+    · change (∏ i ∈ μ.support, lin A B i ^ μ i).coeff l
+        = if μ = l then ∏ i ∈ l.support, A i ^ l i else 0
+      rw [prod_lin_coeff_of_degree_eq A B μ.support μ l (by
+        rw [← Finsupp.degree_apply]
+        exact hdeg.symm)]
+      rw [sum_smul_single_eq_self]
+      by_cases hEq : μ = l
+      · rw [if_pos hEq, if_pos hEq.symm]
+        rw [hEq]
+      · rw [if_neg hEq, if_neg (fun h => hEq h.symm)]
+    · have hlt : μ.degree < l.degree := lt_of_le_of_ne (hle μ hμ) hdeg
+      have hzero : (μ.prod (fun i e => lin A B i ^ e)).coeff l = 0 := by
+        refine MvPolynomial.coeff_eq_zero_of_totalDegree_lt ?_
+        rw [← Finsupp.degree_apply]
+        exact lt_of_le_of_lt (totalDegree_prod_lin_le A B μ) hlt
+      rw [hzero, if_neg (fun h => hdeg (by rw [h]))]
+  · rw [Finset.sum_eq_single l]
+    · rw [if_pos rfl]
+    · intro μ _ hne
+      rw [if_neg hne, mul_zero]
+    · intro hnot
+      rw [if_pos rfl, MvPolynomial.notMem_support_iff.mp hnot, map_zero, zero_mul]
+
+/-- **`p` 次幂的系数**：`[X^{p·μ}] F^p = ([X^μ] F)^p`。 -/
+theorem coeff_pow_smul {p : ℕ} [CharP U p] [PerfectField U] [Fact p.Prime]
+    (F : MvPolynomial ι U) (μ : ι →₀ ℕ) :
+    (F ^ p).coeff (p • μ) = (F.coeff μ) ^ p := by
+  rw [← expand_map_frobenius F, MvPolynomial.coeff_expand_smul _ (Fact.out : p.Prime).ne_zero,
+    MvPolynomial.coeff_map, frobenius_def]
+
 end Kubota
 end FormalDerivativeSchanuel
 

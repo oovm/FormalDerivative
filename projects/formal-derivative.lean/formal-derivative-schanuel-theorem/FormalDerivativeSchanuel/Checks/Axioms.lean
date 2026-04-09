@@ -1326,3 +1326,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.support_prod_lin_le
 #print axioms FormalDerivativeSchanuel.Kubota.prod_lin_coeff_self
 #print axioms FormalDerivativeSchanuel.Kubota.prod_lin_coeff_of_degree_eq
+#print axioms FormalDerivativeSchanuel.Kubota.sum_smul_single_eq_self
+#print axioms FormalDerivativeSchanuel.Kubota.coeff_twist_monomial
+#print axioms FormalDerivativeSchanuel.Kubota.totalDegree_prod_lin_le
+#print axioms FormalDerivativeSchanuel.Kubota.coeff_twist_of_degree_le
+#print axioms FormalDerivativeSchanuel.Kubota.coeff_pow_smul
