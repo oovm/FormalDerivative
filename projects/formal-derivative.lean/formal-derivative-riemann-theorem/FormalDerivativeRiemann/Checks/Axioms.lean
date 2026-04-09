@@ -1456,3 +1456,7 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.mul_omega_sq_cube
 #print axioms FormalDerivativeRiemann.orbit_pairwise
 #print axioms FormalDerivativeRiemann.fiber_card
+
+-- Vandermonde 与三点消失（逻辑块 S8b-4b）
+#print axioms FormalDerivativeRiemann.vandermonde_cubic
+#print axioms FormalDerivativeRiemann.components_eq_zero_of_three_points
