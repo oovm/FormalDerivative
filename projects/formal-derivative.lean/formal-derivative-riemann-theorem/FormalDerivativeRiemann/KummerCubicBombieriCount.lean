@@ -1,0 +1,207 @@
+import FormalDerivativeRiemann.KummerCubicBombieriVanishing
+
+set_option maxHeartbeats 4000000
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/-!
+# `y³ = D(x)` 的点计数准备（逻辑块 S8b-4a）
+
+* `exists_primitiveCubeRoot`：`3 ∣ #F − 1` 时 `F` 含本原三次单位根 `ω`（`ω²+ω+1=0`）；
+* `omega_cube`、`mul_omega_cube`、`mul_omega_sq_cube`：`ω³ = 1` 与立方不变性；
+* 非零 `y` 的轨道 `{y, ωy, ω²y}` 三点互异；
+* **`fiber_card`**：对每个 `x`，纤维 `{y : y³ = D(x)}` 的基数只有 `0, 1, 3` 三种，
+  且等于 `3` 当且仅当纤维非空且 `D(x) ≠ 0`。
+-/
+
+namespace FormalDerivativeRiemann
+
+open Polynomial Finset
+open scoped BigOperators
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+/-- `3 ∣ #F − 1` 时 `F` 含本原三次单位根。 -/
+theorem exists_primitiveCubeRoot (h3 : 3 ∣ Fintype.card F - 1) :
+    ∃ ω : F, ω ^ 2 + ω + 1 = 0 := by
+  classical
+  obtain ⟨g, hg⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := Fˣ)
+  have hcard : Nat.card Fˣ = Fintype.card F - 1 := by
+    rw [Nat.card_eq_fintype_card, Fintype.card_units]
+  rw [hcard] at hg
+  have hpos : 0 < Fintype.card F - 1 := by
+    have := Fintype.one_lt_card (α := F)
+    omega
+  have h3pos : 0 < (Fintype.card F - 1) / 3 :=
+    Nat.div_pos (Nat.le_of_dvd hpos h3) (by norm_num)
+  have hmul : (Fintype.card F - 1) / 3 * 3 = Fintype.card F - 1 :=
+    Nat.div_mul_cancel h3
+  obtain ⟨ω, hω⟩ : ∃ ω : F, ω = (g : F) ^ ((Fintype.card F - 1) / 3) := ⟨_, rfl⟩
+  subst hω
+  refine ⟨(g : F) ^ ((Fintype.card F - 1) / 3), ?_⟩
+  have hz3 : ((g : F) ^ ((Fintype.card F - 1) / 3)) ^ 3 = 1 := by
+    rw [← pow_mul, hmul]
+    have hgu : ((g : F)) ^ orderOf g = 1 := by
+      have := pow_orderOf_eq_one g
+      rw [← Units.val_pow_eq_pow_val, this]
+      rfl
+    rwa [hg] at hgu
+  have hz1 : ((g : F) ^ ((Fintype.card F - 1) / 3)) ≠ 1 := by
+    intro h1
+    have hunit : g ^ ((Fintype.card F - 1) / 3) = 1 := by
+      apply Units.ext
+      simpa using h1
+    have hdvd : orderOf g ∣ (Fintype.card F - 1) / 3 :=
+      orderOf_dvd_iff_pow_eq_one.mpr hunit
+    rw [hg] at hdvd
+    have hlt : (Fintype.card F - 1) / 3 < Fintype.card F - 1 :=
+      Nat.div_lt_self hpos (by norm_num)
+    exact absurd hdvd (Nat.not_dvd_of_pos_of_lt h3pos hlt)
+  have hfac : (((g : F) ^ ((Fintype.card F - 1) / 3)) - 1)
+      * (((g : F) ^ ((Fintype.card F - 1) / 3)) ^ 2
+        + (g : F) ^ ((Fintype.card F - 1) / 3) + 1) = 0 := by
+    have hsub : ((g : F) ^ ((Fintype.card F - 1) / 3)) ^ 3 - 1 = 0 := by
+      rw [hz3]; ring
+    rwa [show ((g : F) ^ ((Fintype.card F - 1) / 3)) ^ 3 - 1
+        = (((g : F) ^ ((Fintype.card F - 1) / 3)) - 1)
+          * (((g : F) ^ ((Fintype.card F - 1) / 3)) ^ 2
+            + (g : F) ^ ((Fintype.card F - 1) / 3) + 1) by ring] at hsub
+  rcases mul_eq_zero.mp hfac with h | h
+  · exact absurd (sub_eq_zero.mp h) hz1
+  · exact h
+
+section Orbits
+
+variable {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+
+include hω
+
+/-- `ω³ = 1`。 -/
+theorem omega_cube : ω ^ 3 = 1 := by
+  have h : ω ^ 3 - 1 = (ω - 1) * (ω ^ 2 + ω + 1) := by ring
+  rw [hω, mul_zero] at h
+  exact sub_eq_zero.mp h
+
+/-- `ω ≠ 1`（需 `char ≠ 3`）。 -/
+theorem omega_ne_one (h3F : (3 : F) ≠ 0) : ω ≠ 1 := by
+  intro h
+  rw [h] at hω
+  norm_num at hω
+  exact h3F hω
+
+/-- `ω² ≠ 1`（需 `char ≠ 3`）。 -/
+theorem omega_sq_ne_one (h3F : (3 : F) ≠ 0) : ω ^ 2 ≠ 1 := by
+  intro h
+  have hcube := omega_cube hω
+  have h1 : ω = 1 := by
+    calc ω = ω * 1 := (mul_one ω).symm
+      _ = ω * ω ^ 2 := by rw [h]
+      _ = ω ^ 3 := by ring
+      _ = 1 := hcube
+  exact omega_ne_one hω h3F h1
+
+/-- `(ωy)³ = y³`。 -/
+theorem mul_omega_cube (y : F) : (ω * y) ^ 3 = y ^ 3 := by
+  rw [mul_pow, omega_cube hω, one_mul]
+
+/-- `(ω²y)³ = y³`。 -/
+theorem mul_omega_sq_cube (y : F) : (ω ^ 2 * y) ^ 3 = y ^ 3 := by
+  rw [mul_pow]
+  have h : (ω ^ 2) ^ 3 = 1 := by
+    rw [show (ω ^ 2) ^ 3 = (ω ^ 3) ^ 2 by ring, omega_cube hω, one_pow]
+  rw [h, one_mul]
+
+/-- 非零元的轨道三点互异：`y ≠ ωy`、`ωy ≠ ω²y`、`y ≠ ω²y`。 -/
+theorem orbit_pairwise (h3F : (3 : F) ≠ 0) {y : F} (hy : y ≠ 0) :
+    y ≠ ω * y ∧ ω * y ≠ ω ^ 2 * y ∧ y ≠ ω ^ 2 * y := by
+  have hω0 : ω ≠ 0 := by
+    intro h
+    have := omega_cube hω
+    rw [h] at this
+    norm_num at this
+  constructor
+  · intro h
+    exact omega_ne_one hω h3F (mul_right_cancel₀ hy (by rw [h.symm, one_mul]))
+  constructor
+  · intro h
+    have h1 : ω * y = ω * ω * y := by rw [h]; ring
+    have h2 : ω = ω * ω := mul_right_cancel₀ hy h1
+    have h3 : 1 = ω := by
+      have hc := congrArg (· * ω⁻¹) h2
+      rw [mul_inv_cancel₀ hω0] at hc
+      rwa [mul_assoc, mul_inv_cancel₀ hω0, mul_one] at hc
+    exact omega_ne_one hω h3F h3.symm
+  · intro h
+    exact omega_sq_ne_one hω h3F (mul_right_cancel₀ hy (by rw [h.symm, one_mul]))
+
+end Orbits
+
+/-- 纤维 `{y : y³ = D(x)}` 的基数只有 `0, 1, 3`；等于 `3` 当且仅当非空且 `D(x) ≠ 0`。 -/
+theorem fiber_card (D : F[X]) (x : F) {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (h3F : (3 : F) ≠ 0) :
+    let fib := Finset.univ.filter (fun y : F => y ^ 3 = D.eval x)
+    fib.card = 0 ∨ fib.card = 1 ∨ fib.card = 3 := by
+  classical
+  set fib := Finset.univ.filter (fun y : F => y ^ 3 = D.eval x) with hfib
+  -- 次数界：纤维 ≤ 3
+  have hle3 : fib.card ≤ 3 := by
+    have hfib_eq : fib = Finset.univ.filter
+        (fun y : F => (X ^ 3 - C (D.eval x) : F[X]).eval y = 0) := by
+      apply Finset.filter_congr
+      intro y _
+      simp [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_C, sub_eq_zero]
+    rw [hfib_eq]
+    have hp : (X ^ 3 - C (D.eval x) : F[X]) ≠ 0 := by
+      intro h0
+      have hcoeff := congrArg (fun p : F[X] => p.coeff 3) h0
+      simp at hcoeff
+    have hdeg : (X ^ 3 - C (D.eval x) : F[X]).natDegree ≤ 3 := by
+      have h := Polynomial.natDegree_sub_le (X ^ 3 : F[X]) (C (D.eval x))
+      have h1 : (X ^ 3 : F[X]).natDegree = 3 := Polynomial.natDegree_X_pow 3
+      have h2 : (C (D.eval x) : F[X]).natDegree ≤ 0 := by
+        rw [Polynomial.natDegree_C]
+      omega
+    exact (rootCount_le_natDegree (X ^ 3 - C (D.eval x)) hp).trans hdeg
+  by_cases hempty : fib = ∅
+  · exact Or.inl (by rw [hempty]; rfl)
+  · have hne : fib.Nonempty := Finset.nonempty_iff_ne_empty.mpr hempty
+    by_cases h0 : (0 : F) ∈ fib
+    · have hsingle : fib = {0} := by
+        apply Finset.eq_singleton_iff_unique_mem.mpr
+        refine ⟨h0, ?_⟩
+        intro y hy
+        have hy3 : y ^ 3 = D.eval x := (Finset.mem_filter.mp hy).2
+        have h03 : (0 : F) ^ 3 = D.eval x := (Finset.mem_filter.mp h0).2
+        have hy0 : y ^ 3 = 0 := by rw [hy3, ← h03, zero_pow (by norm_num : (3 : ℕ) ≠ 0)]
+        exact eq_zero_of_pow_eq_zero hy0
+      exact Or.inr (Or.inl (by rw [hsingle]; rfl))
+    · obtain ⟨y, hy⟩ := hne
+      have hy3 : y ^ 3 = D.eval x := (Finset.mem_filter.mp hy).2
+      have hy0 : y ≠ 0 := by
+        intro h
+        exact h0 (by rw [← h]; exact hy)
+      have hpw := orbit_pairwise hω h3F hy0
+      have hy1 : y ∉ ({ω * y, ω ^ 2 * y} : Finset F) := by
+        rw [Finset.mem_insert, Finset.mem_singleton]
+        exact not_or.mpr ⟨hpw.1, hpw.2.2⟩
+      have hy2 : ω * y ∉ ({ω ^ 2 * y} : Finset F) := by
+        rw [Finset.mem_singleton]
+        exact hpw.2.1
+      have hcard : ({y, ω * y, ω ^ 2 * y} : Finset F).card = 3 := by
+        rw [Finset.card_insert_of_notMem hy1, Finset.card_insert_of_notMem hy2,
+          Finset.card_singleton]
+      have hsub3 : ({y, ω * y, ω ^ 2 * y} : Finset F) ⊆ fib := by
+        intro w hw
+        rw [Finset.mem_insert, Finset.mem_insert, Finset.mem_singleton] at hw
+        rcases hw with rfl | rfl | rfl
+        · exact hy
+        · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+            by rw [mul_omega_cube hω, hy3]⟩
+        · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+            by rw [mul_omega_sq_cube hω, hy3]⟩
+      have hge3 : 3 ≤ fib.card := by
+        rw [← hcard]
+        exact Finset.card_le_card hsub3
+      exact Or.inr (Or.inr (by omega))
+
+end FormalDerivativeRiemann

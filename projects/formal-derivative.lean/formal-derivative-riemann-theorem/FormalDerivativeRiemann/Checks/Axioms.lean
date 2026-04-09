@@ -1446,3 +1446,13 @@ open FormalDerivativeRiemann
 #print axioms CFunc3.eval_delta
 #print axioms CFunc3.eval_Wof_pow_eq
 #print axioms CFunc3.eval_Wof_eq_zero_of_delta_eq
+
+-- 点计数准备（逻辑块 S8b-4a）
+#print axioms FormalDerivativeRiemann.exists_primitiveCubeRoot
+#print axioms FormalDerivativeRiemann.omega_cube
+#print axioms FormalDerivativeRiemann.omega_ne_one
+#print axioms FormalDerivativeRiemann.omega_sq_ne_one
+#print axioms FormalDerivativeRiemann.mul_omega_cube
+#print axioms FormalDerivativeRiemann.mul_omega_sq_cube
+#print axioms FormalDerivativeRiemann.orbit_pairwise
+#print axioms FormalDerivativeRiemann.fiber_card
