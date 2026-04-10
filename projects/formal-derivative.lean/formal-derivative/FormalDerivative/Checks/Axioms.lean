@@ -598,3 +598,9 @@ open FormalDerivative
 /-! ## 无条件 Riemann 不等式（T31） -/
 
 #print axioms riemannInequality_unconditional
+/-! ## 判别式–不同桥（T32） -/
+
+#print axioms discA_mem_differentIdeal
+#print axioms differentExponent_le_multiplicity_span_discA
+#print axioms multiplicity_span_discA_eq_ramificationIndex_mul
+#print axioms differentExponent_le_ramificationIndex_mul_multiplicity_discA
