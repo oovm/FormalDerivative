@@ -125,6 +125,7 @@ import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaDescent
 import FormalDerivativeSchanuel.Positive.KubotaLinearize
 import FormalDerivativeSchanuel.Positive.KubotaProp12
+import FormalDerivativeSchanuel.Positive.KubotaEliminate
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1331,3 +1332,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.totalDegree_prod_lin_le
 #print axioms FormalDerivativeSchanuel.Kubota.coeff_twist_of_degree_le
 #print axioms FormalDerivativeSchanuel.Kubota.coeff_pow_smul
+#print axioms FormalDerivativeSchanuel.Kubota.coeff_lin_single
+#print axioms FormalDerivativeSchanuel.Kubota.twist_linear
+#print axioms FormalDerivativeSchanuel.Kubota.coeff_twist_linear_eq
+#print axioms FormalDerivativeSchanuel.Kubota.coeff_pow_single_one
+#print axioms FormalDerivativeSchanuel.Kubota.coeff_eigen_linear
