@@ -1460,3 +1460,7 @@ open FormalDerivativeRiemann
 -- Vandermonde 与三点消失（逻辑块 S8b-4b）
 #print axioms FormalDerivativeRiemann.vandermonde_cubic
 #print axioms FormalDerivativeRiemann.components_eq_zero_of_three_points
+
+-- 点计数装配（逻辑块 S8b-4c）
+#print axioms FormalDerivativeRiemann.fiber_card_eq_one_imp
+#print axioms FormalDerivativeRiemann.pointCount_le
