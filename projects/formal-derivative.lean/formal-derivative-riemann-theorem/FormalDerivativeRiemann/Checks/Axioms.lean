@@ -1464,3 +1464,11 @@ open FormalDerivativeRiemann
 -- 点计数装配（逻辑块 S8b-4c）
 #print axioms FormalDerivativeRiemann.fiber_card_eq_one_imp
 #print axioms FormalDerivativeRiemann.pointCount_le
+
+-- 参数选取的算术（逻辑块 S8b-5a）
+#print axioms FormalDerivativeRiemann.prime_mod_three_eq_one_ge_seven
+#print axioms FormalDerivativeRiemann.three_dvd_pow_sub_one
+#print axioms FormalDerivativeRiemann.pow_three_k_ge_eight
+#print axioms FormalDerivativeRiemann.pow_three_k_lt_succ
+#print axioms FormalDerivativeRiemann.collision_params
+#print axioms FormalDerivativeRiemann.poleOrder_bound_arith
