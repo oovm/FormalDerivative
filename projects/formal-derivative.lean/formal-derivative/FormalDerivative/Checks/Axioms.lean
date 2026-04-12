@@ -604,3 +604,10 @@ open FormalDerivative
 #print axioms differentExponent_le_multiplicity_span_discA
 #print axioms multiplicity_span_discA_eq_ramificationIndex_mul
 #print axioms differentExponent_le_ramificationIndex_mul_multiplicity_discA
+/-! ## 倒数图判别式–不同桥（T33） -/
+
+#print axioms infinityDifferentIdeal_ne_bot'
+#print axioms infinityDiscA_mem_infinityDifferentIdeal
+#print axioms infinityDifferentExponent_le_multiplicity_span_infinityDiscA
+#print axioms multiplicity_span_infinityDiscA_eq_ramificationIndex_mul
+#print axioms infinityDifferentExponent_le_ramificationIndex_mul_multiplicity
