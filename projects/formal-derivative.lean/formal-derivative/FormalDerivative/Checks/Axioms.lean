@@ -611,3 +611,9 @@ open FormalDerivative
 #print axioms infinityDifferentExponent_le_multiplicity_span_infinityDiscA
 #print axioms multiplicity_span_infinityDiscA_eq_ramificationIndex_mul
 #print axioms infinityDifferentExponent_le_ramificationIndex_mul_multiplicity
+/-! ## 分歧除子的位置和与全局局部界（T34） -/
+
+#print axioms differentExponentFinsupp
+#print axioms differentDivisor_eq_embDomain
+#print axioms fullDivisorDegree_differentDivisor_eq
+#print axioms fullDivisorDegree_differentDivisor_le
