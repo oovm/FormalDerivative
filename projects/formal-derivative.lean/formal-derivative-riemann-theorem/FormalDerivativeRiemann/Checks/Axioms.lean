@@ -1472,3 +1472,6 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.pow_three_k_lt_succ
 #print axioms FormalDerivativeRiemann.collision_params
 #print axioms FormalDerivativeRiemann.poleOrder_bound_arith
+
+-- 主上界（逻辑块 S8b-5b）
+#print axioms FormalDerivativeRiemann.pointCount_le_sqrt
