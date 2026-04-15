@@ -70,6 +70,7 @@ import FormalDerivativeParity.Problems.F3CubicCRT
 import FormalDerivativeParity.Problems.F3TemplateImpossible
 import FormalDerivativeParity.Problems.F3TemplateDensity
 import FormalDerivativeParity.Problems.F3T9Goldbach
+import FormalDerivativeParity.Problems.F3H3Templates
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
