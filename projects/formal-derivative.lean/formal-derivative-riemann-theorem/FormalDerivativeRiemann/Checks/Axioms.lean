@@ -1475,3 +1475,6 @@ open FormalDerivativeRiemann
 
 -- 主上界（逻辑块 S8b-5b）
 #print axioms FormalDerivativeRiemann.pointCount_le_sqrt
+
+-- 三次扭曲准备（逻辑块 S8b-5c1）
+#print axioms FormalDerivativeRiemann.three_dvd_card_sub_one
