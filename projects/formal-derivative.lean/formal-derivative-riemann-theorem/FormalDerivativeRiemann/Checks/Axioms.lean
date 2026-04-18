@@ -1478,3 +1478,7 @@ open FormalDerivativeRiemann
 
 -- 三次扭曲准备（逻辑块 S8b-5c1）
 #print axioms FormalDerivativeRiemann.three_dvd_card_sub_one
+
+-- 立方类基础（逻辑块 S8b-5c2a）
+#print axioms FormalDerivativeRiemann.omega_ne_zero
+#print axioms FormalDerivativeRiemann.omega_pairwise
