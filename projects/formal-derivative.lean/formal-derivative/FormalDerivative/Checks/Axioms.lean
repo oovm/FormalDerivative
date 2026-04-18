@@ -617,3 +617,8 @@ open FormalDerivative
 #print axioms differentDivisor_eq_embDomain
 #print axioms fullDivisorDegree_differentDivisor_eq
 #print axioms fullDivisorDegree_differentDivisor_le
+/-! ## 单原素范数–判别式桥（T35） -/
+
+#print axioms map_relNorm_differentIdeal_eq_span_norm
+#print axioms map_relNorm_differentIdeal_eq_span_discr
+#print axioms relNorm_differentIdeal_eq_span_discA_powerBasis
