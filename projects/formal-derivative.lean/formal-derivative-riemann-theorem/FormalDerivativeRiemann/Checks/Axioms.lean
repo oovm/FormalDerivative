@@ -1482,3 +1482,7 @@ open FormalDerivativeRiemann
 -- 立方类基础（逻辑块 S8b-5c2a）
 #print axioms FormalDerivativeRiemann.omega_ne_zero
 #print axioms FormalDerivativeRiemann.omega_pairwise
+
+-- 立方纤维与平方非立方（逻辑块 S8b-5c2b1）
+#print axioms FormalDerivativeRiemann.fiber_cube_card_le
+#print axioms FormalDerivativeRiemann.not_cube_sq
