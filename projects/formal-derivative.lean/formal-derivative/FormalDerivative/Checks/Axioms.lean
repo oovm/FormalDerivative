@@ -622,3 +622,8 @@ open FormalDerivative
 #print axioms map_relNorm_differentIdeal_eq_span_norm
 #print axioms map_relNorm_differentIdeal_eq_span_discr
 #print axioms relNorm_differentIdeal_eq_span_discA_powerBasis
+/-! ## 倒数图单原素范数–判别式桥（T36） -/
+
+#print axioms map_relNorm_infinityDifferentIdeal_eq_span_norm
+#print axioms map_relNorm_infinityDifferentIdeal_eq_span_discr
+#print axioms relNorm_infinityDifferentIdeal_eq_span_infinityDiscA_powerBasis
