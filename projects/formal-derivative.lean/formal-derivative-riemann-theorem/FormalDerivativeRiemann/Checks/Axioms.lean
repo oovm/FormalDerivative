@@ -1486,3 +1486,11 @@ open FormalDerivativeRiemann
 -- 立方纤维与平方非立方（逻辑块 S8b-5c2b1）
 #print axioms FormalDerivativeRiemann.fiber_cube_card_le
 #print axioms FormalDerivativeRiemann.not_cube_sq
+
+-- 立方类覆盖与三分类（逻辑块 S8b-5c2b2）
+#print axioms FormalDerivativeRiemann.card_le_three_mul_cubes
+#print axioms FormalDerivativeRiemann.cubes_disjoint
+#print axioms FormalDerivativeRiemann.cubesMul_card
+#print axioms FormalDerivativeRiemann.cubes_cover
+#print axioms FormalDerivativeRiemann.cube_trichotomy
+#print axioms FormalDerivativeRiemann.cube_trichotomy_excl
