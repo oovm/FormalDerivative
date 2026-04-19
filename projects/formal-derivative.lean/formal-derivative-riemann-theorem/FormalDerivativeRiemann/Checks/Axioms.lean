@@ -1494,3 +1494,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.cubes_cover
 #print axioms FormalDerivativeRiemann.cube_trichotomy
 #print axioms FormalDerivativeRiemann.cube_trichotomy_excl
+
+-- 三扭曲逐点纤维和（逻辑块 S8b-5c3）
+#print axioms FormalDerivativeRiemann.fiber_three_of_nonempty
+#print axioms FormalDerivativeRiemann.cube_div_of_cube_mul
+#print axioms FormalDerivativeRiemann.cube_of_fourth
+#print axioms FormalDerivativeRiemann.fiber_eq_zero_twist
+#print axioms FormalDerivativeRiemann.not_cube_inv
+#print axioms FormalDerivativeRiemann.fiber_twist_sum
