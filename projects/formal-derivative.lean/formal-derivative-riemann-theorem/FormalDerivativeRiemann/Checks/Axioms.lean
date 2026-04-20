@@ -1502,3 +1502,7 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.fiber_eq_zero_twist
 #print axioms FormalDerivativeRiemann.not_cube_inv
 #print axioms FormalDerivativeRiemann.fiber_twist_sum
+
+-- 三扭曲点计数总和（逻辑块 S8b-5c3b）
+#print axioms FormalDerivativeRiemann.pointCount_twist_eq_sum
+#print axioms FormalDerivativeRiemann.sum_pointCount_twists
