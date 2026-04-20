@@ -1506,3 +1506,7 @@ open FormalDerivativeRiemann
 -- 三扭曲点计数总和（逻辑块 S8b-5c3b）
 #print axioms FormalDerivativeRiemann.pointCount_twist_eq_sum
 #print axioms FormalDerivativeRiemann.sum_pointCount_twists
+
+-- 三扭曲曲线上下界（逻辑块 S8b-5c4）
+#print axioms FormalDerivativeRiemann.pointCount_twist_le_sqrt
+#print axioms FormalDerivativeRiemann.pointCount_twist_ge_sqrt
