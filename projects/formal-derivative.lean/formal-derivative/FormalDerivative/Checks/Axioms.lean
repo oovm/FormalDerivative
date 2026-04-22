@@ -627,3 +627,9 @@ open FormalDerivative
 #print axioms map_relNorm_infinityDifferentIdeal_eq_span_norm
 #print axioms map_relNorm_infinityDifferentIdeal_eq_span_discr
 #print axioms relNorm_infinityDifferentIdeal_eq_span_infinityDiscA_powerBasis
+/-! ## 相对范数的素理想分解指数公式（T37） -/
+
+#print axioms functionFieldPrimesOverFintype
+#print axioms emultiplicity_relNorm_eq_sum
+#print axioms multiplicity_relNorm_eq_sum
+#print axioms multiplicity_relNorm_differentIdeal_eq_sum
