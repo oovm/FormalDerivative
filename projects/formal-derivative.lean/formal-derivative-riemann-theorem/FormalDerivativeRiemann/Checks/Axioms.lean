@@ -1510,3 +1510,11 @@ open FormalDerivativeRiemann
 -- 三扭曲曲线上下界（逻辑块 S8b-5c4）
 #print axioms FormalDerivativeRiemann.pointCount_twist_le_sqrt
 #print axioms FormalDerivativeRiemann.pointCount_twist_ge_sqrt
+
+-- 立方类与 h 次幂根计数桥（逻辑块 S8c-1）
+#print axioms FormalDerivativeRiemann.card_cubes_eq
+#print axioms FormalDerivativeRiemann.card_pow_eq_rootCount
+#print axioms FormalDerivativeRiemann.cube_iff_pow_eq_one
+#print axioms FormalDerivativeRiemann.fiber_card_eq_zero_of_pow_ne_one
+#print axioms FormalDerivativeRiemann.fiber_card_eq_three_of_pow_eq_one
+#print axioms FormalDerivativeRiemann.curve_twist_card_eq
