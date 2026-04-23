@@ -1518,3 +1518,6 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.fiber_card_eq_zero_of_pow_ne_one
 #print axioms FormalDerivativeRiemann.fiber_card_eq_three_of_pow_eq_one
 #print axioms FormalDerivativeRiemann.curve_twist_card_eq
+
+-- 三次特征和平方根界（逻辑块 S8c-2）
+#print axioms FormalDerivativeRiemann.cubicChar_sum_le_sqrt

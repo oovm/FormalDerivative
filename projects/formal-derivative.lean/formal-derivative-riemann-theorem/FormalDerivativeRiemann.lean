@@ -82,6 +82,7 @@ import FormalDerivativeRiemann.KummerCubicFiberSum
 import FormalDerivativeRiemann.KummerCubicTwistTotal
 import FormalDerivativeRiemann.KummerCubicTwistBound
 import FormalDerivativeRiemann.KummerCubicPowBridge
+import FormalDerivativeRiemann.KummerCubicCharSum
 import FormalDerivativeRiemann.GeneralCubicL
 import FormalDerivativeRiemann.GeneralCubicNorm
 import FormalDerivativeRiemann.GeneralCubicZeta
