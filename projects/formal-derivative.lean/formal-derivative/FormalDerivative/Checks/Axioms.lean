@@ -633,3 +633,6 @@ open FormalDerivative
 #print axioms emultiplicity_relNorm_eq_sum
 #print axioms multiplicity_relNorm_eq_sum
 #print axioms multiplicity_relNorm_differentIdeal_eq_sum
+/-! ## 单原素情形判别式重数 = different 次数（T38） -/
+
+#print axioms multiplicity_discA_eq_sum
