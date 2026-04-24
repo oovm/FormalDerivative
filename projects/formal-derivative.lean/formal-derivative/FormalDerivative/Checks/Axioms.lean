@@ -636,3 +636,8 @@ open FormalDerivative
 /-! ## 单原素情形判别式重数 = different 次数（T38） -/
 
 #print axioms multiplicity_discA_eq_sum
+/-! ## 多项式次数按素因子分解（T39） -/
+
+#print axioms multiset_sum_map_eq_sum_toFinset_count
+#print axioms natDegree_eq_sum_multiplicity_natDegree
+#print axioms natDegree_eq_sum_multiplicity_natDegree_int
