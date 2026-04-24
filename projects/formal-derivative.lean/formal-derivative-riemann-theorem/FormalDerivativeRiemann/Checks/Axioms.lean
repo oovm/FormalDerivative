@@ -1521,3 +1521,9 @@ open FormalDerivativeRiemann
 
 -- 三次特征和平方根界（逻辑块 S8c-2）
 #print axioms FormalDerivativeRiemann.cubicChar_sum_le_sqrt
+
+-- 三次乘法特征对齐（逻辑块 S9a）
+#print axioms FormalDerivativeRiemann.omega3_cube
+#print axioms FormalDerivativeRiemann.omega3_sq_ne_one
+#print axioms FormalDerivativeRiemann.complex_cube_root_trichotomy
+#print axioms FormalDerivativeRiemann.mulChar_eq_cubicChar
