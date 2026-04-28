@@ -1527,3 +1527,7 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.omega3_sq_ne_one
 #print axioms FormalDerivativeRiemann.complex_cube_root_trichotomy
 #print axioms FormalDerivativeRiemann.mulChar_eq_cubicChar
+
+-- Euler 系数平方根界（逻辑块 S9b）
+#print axioms FormalDerivativeRiemann.Kummer.sqrt_pow_card
+#print axioms FormalDerivativeRiemann.Kummer.BQ_le_sqrt
