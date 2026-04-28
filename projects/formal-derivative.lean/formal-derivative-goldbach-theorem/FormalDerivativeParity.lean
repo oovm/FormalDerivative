@@ -71,6 +71,11 @@ import FormalDerivativeParity.Problems.F3TemplateImpossible
 import FormalDerivativeParity.Problems.F3TemplateDensity
 import FormalDerivativeParity.Problems.F3T9Goldbach
 import FormalDerivativeParity.Problems.F3H3Templates
+import FormalDerivativeParity.Problems.F3H3CoverTemplates
+import FormalDerivativeParity.Problems.F3H3CoverA0
+import FormalDerivativeParity.Problems.F3H3CoverA1
+import FormalDerivativeParity.Problems.F3H3CoverA2
+import FormalDerivativeParity.Problems.F3H3WindowCover
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
