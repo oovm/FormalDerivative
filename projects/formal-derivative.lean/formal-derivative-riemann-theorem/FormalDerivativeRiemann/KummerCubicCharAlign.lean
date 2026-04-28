@@ -21,12 +21,6 @@ open scoped BigOperators
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
-section Align
-
-variable {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (h3F : (3 : F) ≠ 0)
-
-include hω h3F
-
 /-- `omega3³ = 1`。 -/
 theorem omega3_cube : omega3 ^ 3 = 1 := by
   have h : (omega3 - 1) * (omega3 ^ 2 + omega3 + 1) = 0 := by
@@ -67,8 +61,14 @@ theorem complex_cube_root_trichotomy {y : ℂ} (hy : y ^ 3 = 1) :
       rw [hy']
       linear_combination -omega3_sq_add
 
+section Align
+
+variable {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (h3F : (3 : F) ≠ 0)
+
+include hω h3F
+
 /-- **对齐**：非平凡三次复特征 `ψ` 等于 `cubicChar h (g^h) omega3`。 -/
-theorem mulChar_eq_cubicChar {ψ : MulChar F ℂ} (hψ3 : ∀ a : F, ψ a ^ 3 = 1)
+theorem mulChar_eq_cubicChar {ψ : MulChar F ℂ} (hψ3 : ∀ a : F, a ≠ 0 → ψ a ^ 3 = 1)
     {g : Fˣ} (hg : ψ (g : F) = omega3)
     {h : ℕ} (hh : 0 < h) (h3h : 3 * h = Fintype.card F - 1) :
     ∀ a : F, ψ a = cubicChar h ((g ^ h : Fˣ) : F) omega3 a := by
@@ -79,7 +79,7 @@ theorem mulChar_eq_cubicChar {ψ : MulChar F ℂ} (hψ3 : ∀ a : F, ψ a ^ 3 = 
     have hval : (g : F) = (u : F) ^ 3 := by
       rw [← hu, Units.val_pow_eq_pow_val]
     have h1 : ψ (g : F) = 1 := by
-      rw [hval, map_pow, hψ3]
+      rw [hval, map_pow, hψ3 (u : F) (Units.ne_zero u)]
     rw [h1] at hg
     exact omega3_ne_one hg.symm
   -- `ζ = g^h` 的基本性质
@@ -149,7 +149,7 @@ theorem mulChar_eq_cubicChar {ψ : MulChar F ℂ} (hψ3 : ∀ a : F, ψ a ^ 3 = 
           rw [hu] at h
           simpa [Units.val_pow_eq_pow_val] using h.symm
         have hψ : ψ a = 1 := by
-          rw [hval, map_pow, hψ3]
+          rw [hval, map_pow, hψ3 (c : F) (Units.ne_zero c)]
         have hone : ((c : Fˣ) ^ 3) ^ h = 1 := by
           rw [← pow_mul]
           apply Units.ext
@@ -174,7 +174,7 @@ theorem mulChar_eq_cubicChar {ψ : MulChar F ℂ} (hψ3 : ∀ a : F, ψ a ^ 3 = 
           rw [hu] at h
           simpa [Units.val_mul, Units.val_pow_eq_pow_val] using h.symm
         have hψ : ψ a = omega3 := by
-          rw [hval, map_mul, map_pow, hg, hψ3]
+          rw [hval, map_mul, map_pow, hg, hψ3 (c : F) (Units.ne_zero c)]
           ring
         have hone : ((c : Fˣ) ^ 3) ^ h = 1 := by
           rw [← pow_mul]
@@ -198,7 +198,7 @@ theorem mulChar_eq_cubicChar {ψ : MulChar F ℂ} (hψ3 : ∀ a : F, ψ a ^ 3 = 
         rw [hu] at h
         simpa [Units.val_mul, Units.val_pow_eq_pow_val] using h.symm
       have hψ : ψ a = omega3 ^ 2 := by
-        rw [hval, map_mul, map_pow, map_pow, hg, hψ3]
+        rw [hval, map_mul, map_pow, map_pow, hg, hψ3 (c : F) (Units.ne_zero c)]
         ring
       have hone : ((c : Fˣ) ^ 3) ^ h = 1 := by
         rw [← pow_mul]
