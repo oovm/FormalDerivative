@@ -1531,3 +1531,7 @@ open FormalDerivativeRiemann
 -- Euler 系数平方根界（逻辑块 S9b）
 #print axioms FormalDerivativeRiemann.Kummer.sqrt_pow_card
 #print axioms FormalDerivativeRiemann.Kummer.BQ_le_sqrt
+
+-- 四次 Kummer L 的 RH 装配（逻辑块 S9c）
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_of_BQ
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_quartic_of_BQ
