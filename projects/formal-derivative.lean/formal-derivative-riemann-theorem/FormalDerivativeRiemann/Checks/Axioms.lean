@@ -1535,3 +1535,7 @@ open FormalDerivativeRiemann
 -- 四次 Kummer L 的 RH 装配（逻辑块 S9c）
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_of_BQ
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_quartic_of_BQ
+
+-- 四次 Kummer L 的 RH（任意基域，经 6 次扩域塔）（逻辑块 S10）
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_general
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_quartic_general
