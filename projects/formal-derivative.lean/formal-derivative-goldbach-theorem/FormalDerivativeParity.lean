@@ -76,6 +76,7 @@ import FormalDerivativeParity.Problems.F3H3CoverA0
 import FormalDerivativeParity.Problems.F3H3CoverA1
 import FormalDerivativeParity.Problems.F3H3CoverA2
 import FormalDerivativeParity.Problems.F3H3WindowCover
+import FormalDerivativeParity.Problems.PermZeroSumFixed
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
