@@ -1539,3 +1539,6 @@ open FormalDerivativeRiemann
 -- 四次 Kummer L 的 RH（任意基域，经 6 次扩域塔）（逻辑块 S10）
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_general
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_quartic_general
+
+-- 混合 (1,3) 型四次的首项系数（逻辑块 S11）
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_linear_cubic

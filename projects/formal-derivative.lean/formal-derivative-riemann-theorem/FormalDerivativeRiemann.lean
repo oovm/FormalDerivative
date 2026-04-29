@@ -87,6 +87,7 @@ import FormalDerivativeRiemann.KummerCubicCharAlign
 import FormalDerivativeRiemann.KummerCubicBQBound
 import FormalDerivativeRiemann.KummerCubicRHAssembly
 import FormalDerivativeRiemann.KummerCubicRHGeneralQ
+import FormalDerivativeRiemann.KummerQuarticMixedLead
 import FormalDerivativeRiemann.GeneralCubicL
 import FormalDerivativeRiemann.GeneralCubicNorm
 import FormalDerivativeRiemann.GeneralCubicZeta
