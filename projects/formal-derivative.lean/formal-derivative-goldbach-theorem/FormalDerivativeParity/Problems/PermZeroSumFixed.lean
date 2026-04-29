@@ -57,4 +57,61 @@ theorem fixed_zeroSum_eq_zero_of_isCycle {d : ℕ} (π : Equiv.Perm (Fin d))
     funext i
     simp [hxconst i, hc]
 
+/-- **非传递置换给出非零不变零和向量**：若 $\pi$ 有两个不同的循环类，则零和空间上存在
+非零的 $\pi$-不变向量。构造：取两个不同类的加权指示向量
+$|C_j|\cdot\mathbf 1_{C_i}-|C_i|\cdot\mathbf 1_{C_j}$。 -/
+theorem exists_fixed_zeroSum_of_not_transitive {d : ℕ} (π : Equiv.Perm (Fin d))
+    (h : ∃ i j : Fin d, ¬ π.SameCycle i j) :
+    ∃ x : Fin d → ℚ, (∑ i, x i = 0) ∧ (∀ i, x (π i) = x i) ∧ x ≠ 0 := by
+  classical
+  obtain ⟨i, j, hij⟩ := h
+  have hji : ¬ π.SameCycle j i := fun h' => hij h'.symm
+  let C : Fin d → Finset (Fin d) := fun a => Finset.univ.filter fun k => π.SameCycle a k
+  have hmem : ∀ a k, k ∈ C a ↔ π.SameCycle a k := by
+    intro a k
+    simp [C]
+  have hdisj : Disjoint (C i) (C j) := by
+    rw [Finset.disjoint_left]
+    intro k hki hkj
+    exact hij ((hmem i k).mp hki |>.trans ((hmem j k).mp hkj).symm)
+  let x : Fin d → ℚ := fun k =>
+    if π.SameCycle i k then ((C j).card : ℚ)
+    else if π.SameCycle j k then -((C i).card : ℚ) else 0
+  have hx_apply : ∀ k, x (π k) = x k := by
+    intro k
+    have hi : π.SameCycle i (π k) ↔ π.SameCycle i k := Equiv.Perm.sameCycle_apply_right
+    have hj : π.SameCycle j (π k) ↔ π.SameCycle j k := Equiv.Perm.sameCycle_apply_right
+    simp only [x, hi, hj]
+  have hx_sum : (∑ k, x k) = 0 := by
+    have hsplit : ∀ k, x k = (if k ∈ C i then ((C j).card : ℚ) else 0) +
+        (if k ∈ C j then -((C i).card : ℚ) else 0) := by
+      intro k
+      by_cases hki : k ∈ C i
+      · have hknot : k ∉ C j := Finset.disjoint_left.mp hdisj hki
+        have hs_i : π.SameCycle i k := (hmem i k).mp hki
+        have hn_j : ¬ π.SameCycle j k := (hmem j k).not.mp hknot
+        simp [x, hs_i, hki, hknot]
+      · by_cases hkj : k ∈ C j
+        · have hs_j : π.SameCycle j k := (hmem j k).mp hkj
+          have hn_i : ¬ π.SameCycle i k := (hmem i k).not.mp hki
+          simp [x, hs_j, hn_i, hki, hkj]
+        · have hn_i : ¬ π.SameCycle i k := (hmem i k).not.mp hki
+          have hn_j : ¬ π.SameCycle j k := (hmem j k).not.mp hkj
+          simp [x, hn_i, hn_j, hki, hkj]
+    rw [Finset.sum_congr rfl fun k _ => hsplit k, Finset.sum_add_distrib]
+    rw [Finset.sum_ite_mem, Finset.sum_ite_mem]
+    simp [Finset.sum_const, nsmul_eq_mul]
+    ring
+  refine ⟨x, hx_sum, hx_apply, ?_⟩
+  intro hx0
+  have hxi : x i = ((C j).card : ℚ) := by
+    have hii : π.SameCycle i i := (Equiv.Perm.SameCycle.equivalence π).refl i
+    simp [x, hii]
+  have hcard : (0 : ℚ) < ((C j).card : ℚ) := by
+    have hpos : 0 < (C j).card :=
+      Finset.card_pos.mpr ⟨j, (hmem j j).mpr ((Equiv.Perm.SameCycle.equivalence π).refl j)⟩
+    exact_mod_cast hpos
+  rw [hx0] at hxi
+  exact (ne_of_gt hcard) hxi.symm
+
 end FormalDerivativeParity
