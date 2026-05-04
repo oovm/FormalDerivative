@@ -1542,3 +1542,9 @@ open FormalDerivativeRiemann
 
 -- 混合 (1,3) 型四次的首项系数（逻辑块 S11）
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_linear_cubic
+
+-- 二次分裂与剩余混合四次的首项系数（逻辑块 S12）
+#print axioms FormalDerivativeRiemann.Kummer.splits_quadratic_map
+#print axioms FormalDerivativeRiemann.Kummer.exists_roots_quadratic
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_linear_linear_quadratic
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_quadratic_quadratic
