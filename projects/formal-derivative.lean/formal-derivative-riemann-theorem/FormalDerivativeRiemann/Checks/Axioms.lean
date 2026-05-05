@@ -1548,3 +1548,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.exists_roots_quadratic
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_linear_linear_quadratic
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_quadratic_quadratic
+
+-- 四次 Kummer L 的无条件 RH（按分裂类型）（逻辑块 S13）
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_irreducible_RH
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_split_RH
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_linear_cubic_RH
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_linear_linear_quadratic_RH
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_quadratic_quadratic_RH
