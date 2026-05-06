@@ -1555,3 +1555,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_linear_cubic_RH
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_linear_linear_quadratic_RH
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_quadratic_quadratic_RH
+
+-- 平方自由首一四次的因式分类与统一首项系数（逻辑块 S14）
+#print axioms FormalDerivativeRiemann.Kummer.not_sq_dvd_of_squarefree
+#print axioms FormalDerivativeRiemann.Kummer.not_isRoot_of_squarefree_of_mul_dvd
+#print axioms FormalDerivativeRiemann.Kummer.false_of_no_root_of_linear_dvd
+#print axioms FormalDerivativeRiemann.Kummer.injective_of_squarefree_prod
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_squarefree
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_squarefree_RH
