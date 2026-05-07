@@ -135,5 +135,141 @@ theorem coeff_eigen_linear [CharP U p] [PerfectField U] [Fact p.Prime]
   rw [hLc, coeff_pow_single_one b i (Fact.out : p.Prime).two_le, add_zero] at h
   exact h
 
+/-! ## 最高单项式与线性部分的高次消失 -/
+
+theorem totalDegree_C_mul_X_le (f : ι → U) (i : ι) :
+    (MvPolynomial.C (f i) * MvPolynomial.X i).totalDegree ≤ 1 := by
+  rw [MvPolynomial.C_mul_X_eq_monomial]
+  refine (MvPolynomial.totalDegree_monomial_le _ _).trans ?_
+  simp
+
+/-- 线性组合 `Σ C(f i)·lin_i` 在次数 ≥ 2 的单项式处系数为零。 -/
+theorem coeff_sum_C_mul_lin_eq_zero [Fintype ι] (A B : ι → U) (f : ι → U) {m : ι →₀ ℕ}
+    (hm : 2 ≤ m.degree) :
+    (∑ i, MvPolynomial.C (f i) * lin A B i).coeff m = 0 := by
+  classical
+  rw [MvPolynomial.coeff_sum]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  rw [MvPolynomial.coeff_C_mul,
+    MvPolynomial.coeff_eq_zero_of_totalDegree_lt (f := lin A B i) (d := m) ?_, mul_zero]
+  rw [← Finsupp.degree_apply]
+  exact lt_of_le_of_lt (totalDegree_lin_le A B i) (by omega)
+
+/-- 线性组合 `Σ C(f i)·X_i` 在次数 ≥ 2 的单项式处系数为零。 -/
+theorem coeff_sum_C_mul_X_eq_zero [Fintype ι] (f : ι → U) {m : ι →₀ ℕ}
+    (hm : 2 ≤ m.degree) :
+    (∑ i, MvPolynomial.C (f i) * MvPolynomial.X i).coeff m = 0 := by
+  classical
+  rw [MvPolynomial.coeff_sum]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  rw [MvPolynomial.coeff_C_mul,
+    MvPolynomial.coeff_eq_zero_of_totalDegree_lt (f := MvPolynomial.X i) (d := m) ?_, mul_zero]
+  rw [← Finsupp.degree_apply, MvPolynomial.totalDegree_X]
+  omega
+
+theorem degree_smul (p : ℕ) (m : ι →₀ ℕ) : (p • m).degree = p * m.degree := by
+  rw [map_nsmul]
+  rfl
+
+/-- 非常数多项式有最高次单项式（次数最大且非零）。 -/
+theorem exists_top_monomial_of_ne_const (b : MvPolynomial ι U)
+    (hb : ∃ m ∈ b.support, m ≠ 0) :
+    ∃ l ∈ b.support, l ≠ 0 ∧ ∀ m ∈ b.support, m.degree ≤ l.degree := by
+  classical
+  obtain ⟨m₀, hm₀, hmne₀⟩ := hb
+  obtain ⟨l, hlmem, hlmax⟩ := Finset.exists_max_image b.support
+    (fun m => Finsupp.degree m) ⟨m₀, hm₀⟩
+  refine ⟨l, hlmem, ?_, hlmax⟩
+  intro h0
+  have hmd : 0 < m₀.degree := by
+    rcases Nat.eq_zero_or_pos m₀.degree with h | h
+    · exact absurd ((Finsupp.degree_eq_zero_iff m₀).mp h) hmne₀
+    · exact h
+  have := hlmax m₀ hm₀
+  rw [h0] at this
+  simp only [map_zero] at this
+  omega
+
+/-! ## 消元步：`B ∈ U` -/
+
+/-- **命题 1.2 的消元步**：若 `Σc_iX_i + B^p` 是特征向量（特征值 `Q`）且某 `c_i ≠ 0`，
+则在「无特征向量」假设下 `B` 必为常数。 -/
+theorem pow_part_mem_C [CharP U p] [PerfectField U] [Fact p.Prime]
+    [Fintype ι] [DecidableEq ι] (σ : U ≃+* U) (A B : ι → U) (hA : ∀ i, A i ≠ 0)
+    {c : ι → U} {b : MvPolynomial ι U} {Q : U}
+    (hG : twist σ A B ((∑ i, MvPolynomial.C (c i) * MvPolynomial.X i) + b ^ p)
+      = MvPolynomial.C Q * ((∑ i, MvPolynomial.C (c i) * MvPolynomial.X i) + b ^ p))
+    (hnoeig : ∀ (i : ι) (m : ι →₀ ℕ), m ≠ 0 →
+      ∀ x : U, σ x = ((∏ j ∈ m.support, A j ^ (m j)) ^ p / A i) * x → x = 0)
+    (hsome : ∃ i, c i ≠ 0) : ∃ c0 : U, b = MvPolynomial.C c0 := by
+  classical
+  by_contra hbconst
+  have hb : ∃ m ∈ b.support, m ≠ 0 := by
+    by_contra h
+    push_neg at h
+    apply hbconst
+    refine ⟨b.coeff 0, ?_⟩
+    ext m
+    rw [MvPolynomial.coeff_C]
+    by_cases hm : m = 0
+    · simp [hm]
+    · rw [if_neg (fun h0 => hm h0.symm)]
+      by_contra hcoeff
+      exact hm (h m (MvPolynomial.mem_support_iff.mpr hcoeff))
+  obtain ⟨l, hlmem, hlne, hlmax⟩ := exists_top_monomial_of_ne_const b hb
+  have hPne : (∏ j ∈ l.support, A j ^ (l j)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun j _ => pow_ne_zero _ (hA j)
+  have hbb : b.coeff l ≠ 0 := MvPolynomial.mem_support_iff.mp hlmem
+  have hci : ∀ i, σ (c i) * A i = Q * c i := fun i => coeff_eigen_linear σ A B hG i
+  have hQne : Q ≠ 0 := by
+    obtain ⟨i, hi⟩ := hsome
+    intro hQ
+    apply hi
+    have h := hci i
+    rw [hQ, zero_mul] at h
+    exact σ.injective (by simpa only [map_zero] using (mul_eq_zero.mp h).resolve_right (hA i))
+  have hdeg2 : 2 ≤ (p • l).degree := by
+    rw [degree_smul]
+    have hl1 : 1 ≤ l.degree := by
+      rcases Nat.eq_zero_or_pos l.degree with h | h
+      · exact absurd ((Finsupp.degree_eq_zero_iff l).mp h) hlne
+      · exact h
+    have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
+    calc 2 = 2 * 1 := (mul_one 2).symm
+      _ ≤ p * l.degree := Nat.mul_le_mul hp2 hl1
+  have hLHS : (twist σ A B ((∑ i, MvPolynomial.C (c i) * MvPolynomial.X i) + b ^ p)).coeff
+        (p • l) = (σ (b.coeff l)) ^ p * (∏ j ∈ l.support, A j ^ (l j)) ^ p := by
+    rw [twist_add, twist_pow, twist_linear, MvPolynomial.coeff_add,
+      coeff_sum_C_mul_lin_eq_zero A B (fun i => σ (c i)) hdeg2, zero_add,
+      coeff_pow_smul, coeff_twist_of_degree_le σ A B b hlmax, mul_pow]
+  have hRHS : (MvPolynomial.C Q * ((∑ i, MvPolynomial.C (c i) * MvPolynomial.X i) + b ^ p)).coeff
+        (p • l) = Q * (b.coeff l) ^ p := by
+    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_add,
+      coeff_sum_C_mul_X_eq_zero c hdeg2, zero_add, coeff_pow_smul]
+  have hkey : (σ (b.coeff l)) ^ p * (∏ j ∈ l.support, A j ^ (l j)) ^ p
+      = Q * (b.coeff l) ^ p := by
+    have h := congrArg (fun P : MvPolynomial ι U => P.coeff (p • l)) hG
+    rw [hLHS, hRHS] at h
+    exact h
+  have hall : ∀ i, c i = 0 := by
+    intro i
+    have hr : σ (c i / (b.coeff l) ^ p)
+        = ((∏ j ∈ l.support, A j ^ (l j)) ^ p / A i) * (c i / (b.coeff l) ^ p) := by
+      have hPpow : (∏ j ∈ l.support, A j ^ (l j)) ^ p ≠ 0 := pow_ne_zero _ hPne
+      have hσbb : (σ (b.coeff l)) ^ p
+          = Q * (b.coeff l) ^ p / (∏ j ∈ l.support, A j ^ (l j)) ^ p := by
+        rw [eq_div_iff hPpow]
+        exact hkey
+      have h1 : σ (c i / (b.coeff l) ^ p) = σ (c i) / (σ (b.coeff l)) ^ p := by
+        rw [map_div₀, map_pow]
+      rw [h1, (eq_div_iff (hA i)).mpr (hci i), hσbb]
+      field_simp [hQne, hA i, hbb, hPne] <;> ring
+    have hz := hnoeig i l hlne (c i / (b.coeff l) ^ p) hr
+    rcases div_eq_zero_iff.mp hz with h | h
+    · exact h
+    · exact absurd h (pow_ne_zero _ hbb)
+  obtain ⟨i, hi⟩ := hsome
+  exact hi (hall i)
+
 end Kubota
 end FormalDerivativeSchanuel
