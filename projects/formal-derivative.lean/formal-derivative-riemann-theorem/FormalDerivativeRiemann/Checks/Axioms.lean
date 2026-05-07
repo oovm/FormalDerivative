@@ -1563,3 +1563,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.injective_of_squarefree_prod
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_three_quartic_squarefree
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_quartic_squarefree_RH
+
+-- 分裂任意次数模的首项系数（全部剩余类）（逻辑块 S15）
+#print axioms FormalDerivativeRiemann.Kummer.inv_mul_pow_sqrt
+#print axioms FormalDerivativeRiemann.Kummer.sum_psi_gauss_prod_gen_sq
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_split_cubic_d2
+#print axioms FormalDerivativeRiemann.Kummer.sum_psi_gauss_prod_gen_cube
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_split_cubic_d0
