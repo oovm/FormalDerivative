@@ -1570,3 +1570,14 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_split_cubic_d2
 #print axioms FormalDerivativeRiemann.Kummer.sum_psi_gauss_prod_gen_cube
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_split_cubic_d0
+
+-- 任意次数 d ≡ 1,2 (mod 3) 的基变换下降（逻辑块 S16）
+#print axioms FormalDerivativeRiemann.Kummer.sum_degreeLT_resultant_eq_zero_of_pow_sq
+#print axioms FormalDerivativeRiemann.Kummer.AQ_eq_zero_of_monic_of_mod_sq
+#print axioms FormalDerivativeRiemann.Kummer.Pser_map_pow_eq_Pser_roots_K_gen
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_cubic_core
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_cubic_d1
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_cubic_d2
+#print axioms FormalDerivativeRiemann.Kummer.exists_roots_of_squarefree
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_squarefree_cubic_d1
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_squarefree_cubic_d2
