@@ -69,21 +69,21 @@ theorem resonance_or_fixed_relation {p : ℕ} [CharP U p] [PerfectField U] [Fact
   field_simp [hj, hs, hA j]
   linear_combination (a ^ p) * hci j - c j * hc
 
-/-- 若整数阶在扭转下不变且在非零乘积下可加，非零阶的乘子的正次幂没有非零特征向量。 -/
-theorem no_eigen_positive_power_of_order (σ : U ≃+* U) (v : U → ℤ)
+/-- 有理数值阶允许完美闭包中的反复取 p 次根；若扭转保阶，非零阶乘子的正次幂无非零特征向量。 -/
+theorem no_eigen_positive_power_of_order (σ : U ≃+* U) (v : U → ℚ)
     (hv : ∀ x y : U, x ≠ 0 → y ≠ 0 → v (x*y) = v x + v y)
     (hσ : ∀ x, v (σ x) = v x) {a : U} (ha : a ≠ 0) (hva : v a ≠ 0)
     {n : ℕ} (hn : n ≠ 0) {x : U} (hx : σ x = a ^ n * x) : x = 0 := by
   by_contra h
   have h1 := hv 1 1 one_ne_zero one_ne_zero
   simp only [one_mul] at h1
-  have hp (m : ℕ) : v (a ^ m) = (m : ℤ) * v a := by
+  have hp (m : ℕ) : v (a ^ m) = (m : ℚ) * v a := by
     induction m with
-    | zero => simp; omega
+    | zero => simp; linarith
     | succ m ih => rw [pow_succ, hv _ _ (pow_ne_zero _ ha) ha, ih, Nat.cast_succ]; ring
   have he := congrArg v hx
   rw [hσ, hv _ _ (pow_ne_zero _ ha) h, hp] at he
-  have hz : (n : ℤ) * v a = 0 := by omega
+  have hz : (n : ℚ) * v a = 0 := by linarith
   exact (mul_ne_zero (by exact_mod_cast hn) hva) hz
 
 /-- 同权时只需排除正整数次幂的特征向量；输出的固定系数至少有一个为一。 -/
