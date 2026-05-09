@@ -1581,3 +1581,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.exists_roots_of_squarefree
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_squarefree_cubic_d1
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_squarefree_cubic_d2
+
+-- 任意次数（3 ∤ d）三次 Kummer L 的 RH 装配（逻辑块 S17）
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_of_upper
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_RH
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_RH
