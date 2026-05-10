@@ -1586,3 +1586,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_of_upper
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_RH
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_RH
+
+-- Bombieri 基础模型的任意次数推广（逻辑块 S18）
+#print axioms FormalDerivativeRiemann.CFunc3.natDegree_D_mul_cube_gen
+#print axioms FormalDerivativeRiemann.CFunc3.natDegree_D_sq_mul_cube_gen
+#print axioms FormalDerivativeRiemann.CFunc3.cross_degree_lt_gen
+#print axioms FormalDerivativeRiemann.CFunc3.natDegree_normPoly_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_le_of_deg_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.natDegree_cross_gen
+#print axioms FormalDerivativeRiemann.CFunc3.normPoly_eq_zero_iff_gen
