@@ -1595,3 +1595,18 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_le_of_deg_le_gen
 #print axioms FormalDerivativeRiemann.CFunc3.natDegree_cross_gen
 #print axioms FormalDerivativeRiemann.CFunc3.normPoly_eq_zero_iff_gen
+
+-- 极点阶参数空间的任意次数推广（逻辑块 S19）
+#print axioms FormalDerivativeRiemann.CFunc3.natDegree_cross_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_eq_max_of_ne_gen
+#print axioms FormalDerivativeRiemann.CFunc3.three_mul_natDegree_le_poleOrder_gen
+#print axioms FormalDerivativeRiemann.CFunc3.d_add_three_mul_natDegree_le_poleOrder_gen
+#print axioms FormalDerivativeRiemann.CFunc3.two_d_add_three_mul_natDegree_le_poleOrder_gen
+#print axioms FormalDerivativeRiemann.Param3Gen.dims_sum_gen
+#print axioms FormalDerivativeRiemann.Param3Gen.card_param3Gen
+#print axioms FormalDerivativeRiemann.Param3Gen.mem_a
+#print axioms FormalDerivativeRiemann.Param3Gen.mem_b
+#print axioms FormalDerivativeRiemann.Param3Gen.mem_c
+#print axioms FormalDerivativeRiemann.Param3Gen.toCFunc_ofCFunc
+#print axioms FormalDerivativeRiemann.Param3Gen.toCFunc_injective
+#print axioms FormalDerivativeRiemann.Param3Gen.poleOrder_toCFunc_le
