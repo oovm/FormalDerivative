@@ -338,5 +338,106 @@ theorem det_tauV_succ (n : ℕ) : LinearMap.det (tauV n) = ((n + 1 : ℕ) : ℚ)
   push_cast
   ring
 
+/-! ### 任意全循环的共轭归约 -/
+
+/-- 置换前复合线性映射：$(\pi\cdot x)_k = x(\pi^{-1}k)$。 -/
+def permLM (e : Equiv.Perm (Fin (m + 1))) :
+    (Fin (m + 1) → ℚ) →ₗ[ℚ] (Fin (m + 1) → ℚ) where
+  toFun x := fun k => x (e.symm k)
+  map_add' x y := by ext k; rfl
+  map_smul' c x := by ext k; rfl
+
+@[simp] lemma permLM_apply (e : Equiv.Perm (Fin (m + 1)))
+    (x : Fin (m + 1) → ℚ) (k : Fin (m + 1)) :
+    permLM m e x k = x (e.symm k) := rfl
+
+lemma permLM_mul (e₁ e₂ : Equiv.Perm (Fin (m + 1))) :
+    permLM m (e₁ * e₂) = (permLM m e₁).comp (permLM m e₂) := rfl
+
+lemma sumLM_permLM (e : Equiv.Perm (Fin (m + 1))) (x : Fin (m + 1) → ℚ) :
+    sumLM m (permLM m e x) = sumLM m x := by
+  simp only [sumLM_apply, permLM_apply]
+  exact Equiv.sum_comp e.symm x
+
+/-- 任意置换在零和子空间上的作用。 -/
+def sigmaOf (π : Equiv.Perm (Fin (m + 1))) : zeroSum m →ₗ[ℚ] zeroSum m where
+  toFun x := ⟨permLM m π x.1, by
+    show sumLM m (permLM m π x.1) = 0
+    rw [sumLM_permLM]
+    exact x.2⟩
+  map_add' x y := by
+    ext k
+    simp [permLM]
+  map_smul' c x := by
+    ext k
+    simp [permLM]
+
+/-- 任意置换对应的 $1-\sigma$。 -/
+def tauOf (π : Equiv.Perm (Fin (m + 1))) : zeroSum m →ₗ[ℚ] zeroSum m :=
+  LinearMap.id - sigmaOf m π
+
+/-- 标准旋转对应的 `sigmaOf` 就是 `sigmaV`。 -/
+lemma sigmaOf_finRotate : sigmaOf m (finRotate (m + 1)) = sigmaV m := rfl
+
+/-- 标准旋转对应的 `tauOf` 就是 `tauV`。 -/
+lemma tauOf_finRotate : tauOf m (finRotate (m + 1)) = tauV m := rfl
+
+/-- 置换在零和子空间上的线性等价。 -/
+def permSubEquiv (e : Equiv.Perm (Fin (m + 1))) : zeroSum m ≃ₗ[ℚ] zeroSum m where
+  toFun := sigmaOf m e
+  invFun := sigmaOf m e⁻¹
+  left_inv x := by
+    ext k
+    show x.1 (e.symm ((e⁻¹).symm k)) = x.1 k
+    rw [show (e⁻¹).symm = e from rfl]
+    simp
+  right_inv x := by
+    ext k
+    show x.1 ((e⁻¹).symm (e.symm k)) = x.1 k
+    rw [show (e⁻¹).symm = e from rfl]
+    simp
+  map_add' := (sigmaOf m e).map_add
+  map_smul' := (sigmaOf m e).map_smul
+
+@[simp] lemma sigmaOf_apply (π : Equiv.Perm (Fin (m + 1))) (x : zeroSum m) (k : Fin (m + 1)) :
+    (sigmaOf m π x).1 k = x.1 (π.symm k) := rfl
+
+@[simp] lemma permSubEquiv_apply (e : Equiv.Perm (Fin (m + 1))) (x : zeroSum m) :
+    permSubEquiv m e x = sigmaOf m e x := rfl
+
+@[simp] lemma permSubEquiv_symm_apply (e : Equiv.Perm (Fin (m + 1))) (x : zeroSum m) :
+    (permSubEquiv m e).symm x = sigmaOf m e⁻¹ x := rfl
+
+/-- 共轭置换对应的 $1-\sigma$ 共轭。 -/
+lemma tauOf_conj (c ρ : Equiv.Perm (Fin (m + 1))) :
+    tauOf m (c * ρ * c⁻¹) =
+      (permSubEquiv m c).toLinearMap ∘ₗ tauOf m ρ ∘ₗ
+        (permSubEquiv m c).symm.toLinearMap := by
+  ext x k
+  show (tauOf m (c * ρ * c⁻¹) x).1 k =
+    ((permSubEquiv m c) (tauOf m ρ ((permSubEquiv m c).symm x))).1 k
+  rw [permSubEquiv_symm_apply]
+  simp only [tauOf, LinearMap.sub_apply, LinearMap.id_apply, Submodule.coe_sub, Pi.sub_apply,
+    sigmaOf_apply, permSubEquiv_apply]
+  rw [show (c * ρ * c⁻¹).symm k = c (ρ.symm (c.symm k)) from rfl]
+  rw [show (c⁻¹).symm = c from rfl]
+  simp
+
+/-- **任意全循环的精确值**：$d=m+1\ge2$，$\pi$ 为覆盖全部点的单循环，则
+$\det(1-\sigma_\pi\mid V_d)=d$。 -/
+theorem det_tauOf_of_isCycle {m : ℕ} (hm : 0 < m)
+    (π : Equiv.Perm (Fin (m + 1))) (hcyc : π.IsCycle)
+    (hsup : π.support = Finset.univ) :
+    LinearMap.det (tauOf m π) = (m : ℚ) + 1 := by
+  classical
+  have h2 : 2 ≤ m + 1 := by omega
+  have hρ : (finRotate (m + 1)).IsCycle := isCycle_finRotate_of_le h2
+  have hsupp : (finRotate (m + 1)).support = Finset.univ := support_finRotate_of_le h2
+  have hcard : #(finRotate (m + 1)).support = #π.support := by
+    rw [hsupp, hsup]
+  obtain ⟨c, hc⟩ := isConj_iff.mp (hρ.isConj hcyc hcard)
+  rw [← hc, tauOf_conj, LinearMap.det_conj]
+  exact det_tauV m
+
 end PermZeroSumDet
 end FormalDerivativeParity
