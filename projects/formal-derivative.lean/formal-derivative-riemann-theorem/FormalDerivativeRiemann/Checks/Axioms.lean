@@ -1610,3 +1610,15 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Param3Gen.toCFunc_ofCFunc
 #print axioms FormalDerivativeRiemann.Param3Gen.toCFunc_injective
 #print axioms FormalDerivativeRiemann.Param3Gen.poleOrder_toCFunc_le
+
+-- 单项式基的任意次数推广（逻辑块 S20）
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_monoB_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_monoC_gen
+#print axioms FormalDerivativeRiemann.CFunc3.goodWeight_of_le
+#print axioms FormalDerivativeRiemann.CFunc3.goodWeight_infinite
+#print axioms FormalDerivativeRiemann.CFunc3.smonoWeightGen_strictMono
+#print axioms FormalDerivativeRiemann.CFunc3.smonoWeightGen_good
+#print axioms FormalDerivativeRiemann.CFunc3.smonoWeightGen_le
+#print axioms FormalDerivativeRiemann.CFunc3.smonoWeightGen_lt
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_smono3Gen
+#print axioms FormalDerivativeRiemann.CFunc3.smono3Gen_cases
