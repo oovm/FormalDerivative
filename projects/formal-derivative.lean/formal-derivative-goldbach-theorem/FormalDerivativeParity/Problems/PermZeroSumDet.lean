@@ -1,5 +1,6 @@
 import Mathlib
 import FormalDerivativeParity.Problems.PermZeroSumFixed
+import FormalDerivativeParity.Problems.PermZeroSumCriterion
 
 /-!
 # 零和空间上循环移位的行列式
@@ -463,6 +464,22 @@ theorem det_tauOf_eq_zero_of_not_transitive {m : ℕ}
   intro hker
   have hbot : y ∈ (⊥ : Submodule ℚ (zeroSum m)) := hker ▸ hmem
   exact hyne (by simpa using hbot)
+
+/-- **$J$ 的完整公式**：$d=m+1\ge2$ 时，
+$\det(1-\sigma_\pi\mid V_d)=d$ 当且仅当 $\pi$ 传递（覆盖全部点的单循环），否则为 $0$。 -/
+theorem det_tauOf_eq_ite {m : ℕ} (hm : 0 < m) (π : Equiv.Perm (Fin (m + 1))) :
+    LinearMap.det (tauOf m π) =
+      if (∀ i j : Fin (m + 1), π.SameCycle i j) then (m : ℚ) + 1 else 0 := by
+  classical
+  by_cases h : ∀ i j : Fin (m + 1), π.SameCycle i j
+  · rw [if_pos h]
+    obtain ⟨hcyc, hsup⟩ :=
+      FormalDerivativeParity.isCycle_support_of_forall_sameCycle (by omega) π h
+    exact det_tauOf_of_isCycle hm π hcyc hsup
+  · rw [if_neg h]
+    apply det_tauOf_eq_zero_of_not_transitive
+    push Not at h
+    exact h
 
 end PermZeroSumDet
 end FormalDerivativeParity
