@@ -1,4 +1,5 @@
 import Mathlib
+import FormalDerivativeParity.Problems.PermZeroSumFixed
 
 /-!
 # 零和空间上循环移位的行列式
@@ -438,6 +439,30 @@ theorem det_tauOf_of_isCycle {m : ℕ} (hm : 0 < m)
   obtain ⟨c, hc⟩ := isConj_iff.mp (hρ.isConj hcyc hcard)
   rw [← hc, tauOf_conj, LinearMap.det_conj]
   exact det_tauV m
+
+/-- **非传递置换的行列式为零**：若 $\pi$ 有两个不同的循环类，则 $\det(1-\sigma_\pi\mid V_d)=0$。 -/
+theorem det_tauOf_eq_zero_of_not_transitive {m : ℕ}
+    (π : Equiv.Perm (Fin (m + 1)))
+    (h : ∃ i j : Fin (m + 1), ¬ π.SameCycle i j) :
+    LinearMap.det (tauOf m π) = 0 := by
+  classical
+  rw [LinearMap.det_eq_zero_iff_ker_ne_bot]
+  obtain ⟨x, hsum, hinv, hne⟩ :=
+    FormalDerivativeParity.exists_fixed_zeroSum_of_not_transitive (d := m + 1) π h
+  let y : zeroSum m := ⟨x, by
+    show sumLM m x = 0
+    rw [sumLM_apply]
+    exact hsum⟩
+  have hyne : y ≠ 0 := fun hy => hne (congrArg Subtype.val hy)
+  have hmem : y ∈ LinearMap.ker (tauOf m π) := by
+    rw [LinearMap.mem_ker, tauOf, LinearMap.sub_apply, LinearMap.id_apply, sub_eq_zero]
+    ext k
+    show x k = x (π.symm k)
+    have hk := hinv (π.symm k)
+    simpa using hk
+  intro hker
+  have hbot : y ∈ (⊥ : Submodule ℚ (zeroSum m)) := hker ▸ hmem
+  exact hyne (by simpa using hbot)
 
 end PermZeroSumDet
 end FormalDerivativeParity
