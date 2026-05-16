@@ -1627,3 +1627,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.CFunc3.natDegree_three_mul_D_le_gen
 #print axioms FormalDerivativeRiemann.CFunc3.natDegree_three_mul_D_sq_le_gen
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_le_gen
+
+-- 极点和与 δ/W 编码的任意次数推广（逻辑块 S22）
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_add_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_sum_le_of_forall_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_delta_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_Wof_le_gen
