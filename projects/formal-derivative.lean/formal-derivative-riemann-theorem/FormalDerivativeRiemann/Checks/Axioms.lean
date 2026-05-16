@@ -1622,3 +1622,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.CFunc3.smonoWeightGen_lt
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_smono3Gen
 #print axioms FormalDerivativeRiemann.CFunc3.smono3Gen_cases
+
+-- Frobenius 扭幂极点阶的任意次数推广（逻辑块 S21）
+#print axioms FormalDerivativeRiemann.CFunc3.natDegree_three_mul_D_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.natDegree_three_mul_D_sq_le_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_le_gen
