@@ -1633,3 +1633,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_sum_le_of_forall_le_gen
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_delta_le_gen
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_Wof_le_gen
+
+-- 严格支配引理的任意次数推广（逻辑块 S23）
+#print axioms FormalDerivativeRiemann.CFunc3.d_add_two_mul_add_lt_gen
+#print axioms FormalDerivativeRiemann.CFunc3.two_d_add_two_mul_add_lt_gen
+#print axioms FormalDerivativeRiemann.CFunc3.cross_deg_lt_gen_d
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_add_of_gt_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_sum_eq_of_dominant_gen
