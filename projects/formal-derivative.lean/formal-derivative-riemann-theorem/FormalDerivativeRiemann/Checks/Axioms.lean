@@ -1647,3 +1647,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_monoB_gen
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_monoC_gen
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_smono3Gen
+
+-- 辅助函数非零性的任意次数推广（逻辑块 S25）
+#print axioms FormalDerivativeRiemann.CFunc3.mul_zero_left_gen
+#print axioms FormalDerivativeRiemann.CFunc3.powFrob_smono3Gen_ne_zero
+#print axioms FormalDerivativeRiemann.CFunc3.WofGen_sub_ne_zero
