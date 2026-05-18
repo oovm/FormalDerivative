@@ -1640,3 +1640,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.CFunc3.cross_deg_lt_gen_d
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_add_of_gt_gen
 #print axioms FormalDerivativeRiemann.CFunc3.poleOrder_sum_eq_of_dominant_gen
+
+-- 单项式扭幂精确极点阶的任意次数推广（逻辑块 S24）
+#print axioms FormalDerivativeRiemann.CFunc3.arith_B_gen
+#print axioms FormalDerivativeRiemann.CFunc3.arith_C_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_monoB_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_monoC_gen
+#print axioms FormalDerivativeRiemann.CFunc3.poleOrder_powFrob_smono3Gen
