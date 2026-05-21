@@ -1667,3 +1667,10 @@ open FormalDerivativeRiemann
 
 -- 点计数上界的任意次数推广（逻辑块 S28）
 #print axioms FormalDerivativeRiemann.CFunc3.pointCount_le_gen
+
+-- 参数选取与主上界的任意次数推广（逻辑块 S29）
+#print axioms FormalDerivativeRiemann.three_le_of_prime_mod_three
+#print axioms FormalDerivativeRiemann.pow_three_k_ge_two_d
+#print axioms FormalDerivativeRiemann.collision_params_gen
+#print axioms FormalDerivativeRiemann.poleOrder_bound_arith_gen
+#print axioms FormalDerivativeRiemann.pointCount_le_sqrt_gen
