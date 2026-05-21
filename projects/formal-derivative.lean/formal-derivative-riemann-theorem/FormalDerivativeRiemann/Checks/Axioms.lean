@@ -1664,3 +1664,6 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.CFunc3.eval_deltaGen
 #print axioms FormalDerivativeRiemann.CFunc3.eval_WofGen_pow_eq
 #print axioms FormalDerivativeRiemann.CFunc3.eval_WofGen_eq_zero_of_deltaGen_eq
+
+-- 点计数上界的任意次数推广（逻辑块 S28）
+#print axioms FormalDerivativeRiemann.CFunc3.pointCount_le_gen
