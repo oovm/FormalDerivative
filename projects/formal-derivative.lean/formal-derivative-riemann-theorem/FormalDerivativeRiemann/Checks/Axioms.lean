@@ -1655,3 +1655,12 @@ open FormalDerivativeRiemann
 
 -- 鸽巢碰撞的任意次数推广（逻辑块 S26）
 #print axioms FormalDerivativeRiemann.CFunc3.exists_collision_gen
+
+-- Frobenius 全点消失的任意次数推广（逻辑块 S27）
+#print axioms FormalDerivativeRiemann.CFunc3.eval_zero_gen
+#print axioms FormalDerivativeRiemann.CFunc3.eval_sub_gen
+#print axioms FormalDerivativeRiemann.CFunc3.eval_sum_gen
+#print axioms FormalDerivativeRiemann.CFunc3.eval_WofGen
+#print axioms FormalDerivativeRiemann.CFunc3.eval_deltaGen
+#print axioms FormalDerivativeRiemann.CFunc3.eval_WofGen_pow_eq
+#print axioms FormalDerivativeRiemann.CFunc3.eval_WofGen_eq_zero_of_deltaGen_eq
