@@ -1674,3 +1674,6 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.collision_params_gen
 #print axioms FormalDerivativeRiemann.poleOrder_bound_arith_gen
 #print axioms FormalDerivativeRiemann.pointCount_le_sqrt_gen
+
+-- 三扭曲曲线单侧上界的任意次数推广（逻辑块 S30）
+#print axioms FormalDerivativeRiemann.pointCount_twist_le_sqrt_gen
