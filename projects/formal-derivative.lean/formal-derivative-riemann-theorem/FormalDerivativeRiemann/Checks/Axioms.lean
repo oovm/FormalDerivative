@@ -1677,3 +1677,6 @@ open FormalDerivativeRiemann
 
 -- 三扭曲曲线单侧上界的任意次数推广（逻辑块 S30）
 #print axioms FormalDerivativeRiemann.pointCount_twist_le_sqrt_gen
+
+-- 三次特征和平方根界的任意次数推广（逻辑块 S31）
+#print axioms FormalDerivativeRiemann.cubicChar_sum_le_sqrt_gen
