@@ -1680,3 +1680,6 @@ open FormalDerivativeRiemann
 
 -- 三次特征和平方根界的任意次数推广（逻辑块 S31）
 #print axioms FormalDerivativeRiemann.cubicChar_sum_le_sqrt_gen
+
+-- Euler 系数平方根界的任意次数推广（逻辑块 S32）
+#print axioms FormalDerivativeRiemann.Kummer.BQ_le_sqrt_gen
