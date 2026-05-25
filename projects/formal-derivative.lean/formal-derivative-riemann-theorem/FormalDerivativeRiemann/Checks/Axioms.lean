@@ -1687,3 +1687,7 @@ open FormalDerivativeRiemann
 -- 任意次数 Kummer L 的 RH（BQ 界形式，逻辑块 S33）
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_of_BQ
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_of_BQ
+
+-- 任意次数 Kummer L 的 RH（任意基域，逻辑块 S34）
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_general
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_general
