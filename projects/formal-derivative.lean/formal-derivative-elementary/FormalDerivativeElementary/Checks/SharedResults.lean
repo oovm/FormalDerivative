@@ -1,0 +1,123 @@
+import FormalDerivative.Foundation.Factorization
+import FormalDerivative.Instances.PrimeCount
+import FormalDerivative.Instances.RealLog
+import FormalDerivative.Instances.ArithmeticDerivative
+import FormalDerivative.Instances.WeightedWitness
+import FormalDerivative.Algebra.Differentiation
+import FormalDerivative.Algebra.PositiveCharacteristic
+import FormalDerivative.Relations.AdditionCandidateInstances
+import FormalDerivative.ArithmeticFunction.ConvolutionDerivation
+import FormalDerivative.ArithmeticFunction.Mangoldt
+import FormalDerivativeElementary.ArithmeticFunction.LogDerivativeSupport
+import FormalDerivativeElementary.ArithmeticFunction.Selberg
+import FormalDerivativeElementary.ArithmeticFunction.TruncatedSum
+import FormalDerivativeElementary.Relations.FreeLogExample
+
+open FormalDerivative
+
+#print axioms factorizationLog_natPos_eq_primeExtension
+#print axioms monicFactorizationLog_apply_irreducible
+#print axioms derivationLog_mul
+#print axioms polynomialLogDeriv_mul
+#print axioms polynomialLogDeriv_spec
+#print axioms arithmeticDerivativeRat_prime
+#print axioms arithmeticDerivativeRat_defect_one_one
+#print axioms polynomial_compatibleRelation_iff_add_kernel
+#print axioms polynomial_compatibleRelation_iff_add_C
+#print axioms polynomial_compatibleRelation_iff_expand_charP
+#print axioms polynomial_derivative_eval_zero_iff
+#print axioms polynomial_compatibleRelation_and_const_iff_eq
+#print axioms arithmeticDerivative_compatibleRelation_not_functional
+#print axioms factorization_pow_dvd
+#print axioms natPos_pow_factorization_dvd
+#print axioms monicPolynomial_pow_factorization_dvd
+#print axioms wronskian_add_identity
+#print axioms wronskian_add_identity_of_derivation
+#print axioms wronskian_add_identity'
+#print axioms wronskian_add_identity_of_derivation'
+#print axioms factorization_mem_support_iff
+#print axioms natPos_mem_support_factorization
+#print axioms monicPolynomial_mem_support_factorization
+#print axioms IsDerivation.map_pow_succ
+#print axioms pow_pred_dvd_derivation
+#print axioms polynomial_pow_pred_dvd_derivative
+#print axioms pow_sub_dvd_iterate_derivation
+#print axioms polynomial_pow_sub_dvd_iterate_derivative
+#print axioms polynomial_derivative_X_pow_char
+#print axioms polynomial_exists_nonconstant_derivative_zero
+#print axioms polynomial_derivative_eq_zero_iff_expand
+#print axioms polynomial_wronskian_X_pow_one_char
+#print axioms weightedArithmeticDerivative_prime
+#print axioms weightedArithmeticDerivative_prime_pow
+#print axioms weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat
+#print axioms prime_pow_pred_dvd_weightedArithmeticDerivative
+#print axioms prime_pow_pred_dvd_wronskian_left
+#print axioms prime_pow_pred_dvd_wronskian_right
+#print axioms prime_pow_pred_dvd_wronskian_add
+#print axioms prime_pow_pred_dvd_wronskian_abc
+#print axioms natCast_dvd_le_natAbs
+#print axioms wronskian_natAbs_le
+#print axioms nat_radical_mul_prod_factorization
+#print axioms nat_div_radical_eq_prod_factorization
+#print axioms abc_div_radical_dvd_wronskian
+#print axioms abc_div_radical_le_wronskian_natAbs
+#print axioms abc_div_radical_le_weighted_bound
+#print axioms natAbs_weightedArithmeticDerivative_le
+#print axioms abc_le_radical_mul_weightedLogSize
+#print axioms polynomial_ofAdd_satisfies_contract
+#print axioms polynomial_compatibleRelation_not_functional
+#print axioms polynomial_compatibleRelation_not_preservesRightMul
+#print axioms polynomial_compatibleRelation_isZero_not_exact
+#print axioms polynomial_derivative_compatible
+#print axioms nat_arithmeticDerivativeRat_not_compatible
+#print axioms int_compatibleRelation_id_eq_ofAdd
+#print axioms arithmeticDerivative_compatibleRelation_not_classical
+#print axioms polynomial_derivative_compatibleRelation_classical
+#print axioms arithmeticDerivative_compatibleRelation_one_one_one
+#print axioms polynomial_derivative_compatibleRelation_total
+#print axioms weightedLogSize_const_one
+#print axioms arithmeticDerivativeNat_le_mul_sum_factorization
+#print axioms weightedLogSize_one
+#print axioms weightedLogSize_prime
+#print axioms weightedLogSize_mul
+#print axioms abc_le_radical_mul_weightedLogSize_mul
+#print axioms abc_le_radical_mul_sum_factorization
+#print axioms witness_balanced
+#print axioms witness_wronskian
+#print axioms witness_abc_bound
+#print axioms arithmeticDerivative_mul
+#print axioms arithmeticDerivative_int
+#print axioms convolutionDerivation_mul
+#print axioms mangoldt_convolution_zeta_prime_pow
+#print axioms mangoldt_convolution_zeta_one
+#print axioms mangoldt_convolution_zeta
+#print axioms generalizedMangoldt_convolution_zeta_mul_coprime
+#print axioms isPrimePow_of_generalizedMangoldt_ne_zero
+#print axioms sum_divisors_generalizedMangoldt
+#print axioms arithmeticDerivative_eq_mul_sum_mangoldt
+#print axioms arithmeticDerivative_prime_pow
+#print axioms primeCountLog_eq_primeExtension
+
+#print axioms logDerivative_zeta_moebius
+#print axioms logDerivative_zeta_moebius_apply_eq_zero
+#print axioms selberg_identity
+#print axioms sum_divisorsAntidiagonal_mul_coprime
+#print axioms convolutionDerivation_mul_apply_mul_coprime
+#print axioms logDerivative_eq_zero_of_not_isPrimePow
+#print axioms isPrimePow_of_logDerivative_ne_zero
+#print axioms logDerivative_zeta_moebius_isPrimePow
+#print axioms sum_Ioc_ofLog_eq_sum_mangoldt_mul_div
+#print axioms sum_Ioc_ofLog_eq_sum_mangoldt_filter_mul_div
+#print axioms FreeLogExample.derivation_relation
+#print axioms FreeLogExample.relationIdeal_stable
+#print axioms FreeLogExample.genX_mul_genY_eq_one_in_quotient
+#print axioms FreeLogExample.freeToLaurent_relation
+#print axioms FreeLogExample.quotient_one_ne_zero
+#print axioms FreeLogExample.quotientToLaurent_quotientDeriv
+#print axioms FreeLogExample.quotientDeriv_genX_ne_zero
+#print axioms FreeLogExample.relation_identifies_distinct
+#print axioms FreeLogExample.comparisonMap_not_injective
+#print axioms FreeLogExample.relationIdeal_stable_iterate
+#print axioms FreeLogExample.quotientDividedDeriv_mul
+#print axioms FreeLogExample.quotientHasseSchmidt_one_apply
+#print axioms FreeLogExample.quotientDividedDeriv_genX_ne_zero

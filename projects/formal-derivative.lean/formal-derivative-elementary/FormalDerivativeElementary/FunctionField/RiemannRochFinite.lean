@@ -1,4 +1,4 @@
-import FormalDerivative.Algebra.FunctionFieldRiemannInequality
+import FormalDerivativeElementary.FunctionField.RiemannInequality
 import Mathlib.RingTheory.Finiteness.Finsupp
 import Mathlib.RingTheory.Polynomial.Basic
 

@@ -1,4 +1,4 @@
-import FormalDerivative.Algebra.FunctionFieldTrueDegree
+import FormalDerivativeElementary.FunctionField.TrueDegree
 import FormalDerivative.Algebra.FunctionFieldDerivativeOrder
 import FormalDerivative.Algebra.FunctionFieldInfinityChart
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal

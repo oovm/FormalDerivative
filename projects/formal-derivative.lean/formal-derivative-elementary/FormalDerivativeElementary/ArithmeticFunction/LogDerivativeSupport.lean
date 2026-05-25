@@ -2,7 +2,7 @@ import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 import Mathlib.Tactic.Ring
 
-import FormalDerivative.ArithmeticFunction.LogDerivative
+import FormalDerivativeElementary.ArithmeticFunction.LogDerivative
 
 /-!
 # 对数导数的素数幂支撑

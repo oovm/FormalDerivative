@@ -1,4 +1,4 @@
-import FormalDerivative.Algebra.FunctionFieldRiemannRochCodim
+import FormalDerivativeElementary.FunctionField.RiemannRochCodim
 import Mathlib.RingTheory.Jacobson.Ring
 
 /-!

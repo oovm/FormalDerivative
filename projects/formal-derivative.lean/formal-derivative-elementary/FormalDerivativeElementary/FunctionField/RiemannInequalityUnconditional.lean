@@ -1,5 +1,5 @@
-import FormalDerivative.Algebra.FunctionFieldRiemannRochFinite
-import FormalDerivative.Algebra.FunctionFieldRiemannInequality
+import FormalDerivativeElementary.FunctionField.RiemannRochFinite
+import FormalDerivativeElementary.FunctionField.RiemannInequality
 
 /-!
 # 无条件 Riemann 不等式
