@@ -1683,3 +1683,7 @@ open FormalDerivativeRiemann
 
 -- Euler 系数平方根界的任意次数推广（逻辑块 S32）
 #print axioms FormalDerivativeRiemann.Kummer.BQ_le_sqrt_gen
+
+-- 任意次数 Kummer L 的 RH（BQ 界形式，逻辑块 S33）
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_of_BQ
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_of_BQ
