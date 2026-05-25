@@ -1,0 +1,45 @@
+import FormalDerivativeElementary.FunctionField.RiemannRochSpace
+import FormalDerivativeElementary.FunctionField.TrueDegree
+import FormalDerivativeElementary.FunctionField.RiemannRochCodim
+import FormalDerivativeElementary.FunctionField.ResidueFinite
+import FormalDerivativeElementary.FunctionField.RiemannInequality
+import FormalDerivativeElementary.FunctionField.RiemannRochFinite
+import FormalDerivativeElementary.FunctionField.RiemannInequalityUnconditional
+
+open FormalDerivative
+
+#print axioms placeOrderFull_mul
+#print axioms placeOrderFull_algebraMap_const
+#print axioms fullDivisorDegree_nonneg
+#print axioms mem_riemannRochSpace_iff
+#print axioms riemannRochSpace_mono
+#print axioms one_mem_riemannRochSpace_iff
+#print axioms fullDivisorDegree_add_fullPrincipalDivisorDegree_nonneg_of_mem
+#print axioms truePlaceDegree_nonneg
+#print axioms trueDegreeOf_add
+#print axioms trueDegreeOf_nonneg
+#print axioms trueDegreeOf_trueDivisorFinsupp
+#print axioms riemannRochSpace_eq_bot_of_trueDegreeOf_neg
+#print axioms codimPlaceOrderFull_pow
+#print axioms codimOrder_nonneg_iff_valuation_le_one
+#print axioms codimOrder_eq_zero_iff
+#print axioms codim_finrank_le_residue
+#print axioms finrank_quotient_le_placeDegree_inl
+#print axioms finrank_quotient_le_placeDegree_inr
+#print axioms riemannRochSpace_quotient_finrank_le
+#print axioms residueFinite_inl
+#print axioms residueFinite_inr
+#print axioms riemannRochSpace_quotient_finrank_le'
+#print axioms placeDegreeFull_eq_toNat_truePlaceDegree
+#print axioms trueDegreeOf_single
+#print axioms riemannInequality
+#print axioms codim_quotient_finite
+#print axioms riemannRochSpace_quotient_finite_inl
+#print axioms riemannRochSpace_quotient_finite_inr
+#print axioms finitePlace_nonempty
+#print axioms placeDegree_pos
+#print axioms finiteDimensional_riemannRochSpace_zero
+#print axioms finiteDimensional_riemannRochSpace_single_inl
+#print axioms finiteDimensional_riemannRochSpace_single_inr
+#print axioms finiteDimensional_riemannRochSpace
+#print axioms riemannInequality_unconditional

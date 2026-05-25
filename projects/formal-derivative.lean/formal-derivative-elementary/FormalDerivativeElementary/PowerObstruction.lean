@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Tactic
 
 import FormalDerivativeElementary.EulerMultiplicity
+import FormalDerivative.Foundation.Factorization
 
 /-!
 # 幂障碍

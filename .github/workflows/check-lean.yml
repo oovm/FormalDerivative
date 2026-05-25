@@ -80,7 +80,7 @@ jobs:
         shell: pwsh
         run: |
           $target = (Resolve-Path projects/formal-derivative.lean/formal-derivative/.lake/packages).Path
-          foreach ($name in @('formal-derivative-goldbach-theorem', 'formal-derivative-elementary', 'formal-derivative-schanuel-theorem')) {
+          foreach ($name in @('formal-derivative-goldbach-theorem', 'formal-derivative-elementary', 'formal-derivative-schanuel-theorem', 'formal-derivative-fermat-theorem')) {
             $dir = "projects/formal-derivative.lean/$name"
             New-Item -ItemType Directory -Force "$dir/.lake" | Out-Null
             New-Item -ItemType Junction -Path "$dir/.lake/packages" -Target $target | Out-Null
@@ -89,7 +89,7 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          for name in formal-derivative-goldbach-theorem formal-derivative-elementary formal-derivative-schanuel-theorem; do
+          for name in formal-derivative-goldbach-theorem formal-derivative-elementary formal-derivative-schanuel-theorem formal-derivative-fermat-theorem; do
             dir="projects/formal-derivative.lean/$name"
             mkdir -p "$dir/.lake"
             cp -al projects/formal-derivative.lean/formal-derivative/.lake/packages "$dir/.lake/packages"
@@ -102,6 +102,10 @@ jobs:
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-elementary
         run: lake build
+      - name: Audit function field theorems
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative-fermat-theorem
+        run: lake build FormalDerivativeFermat.Checks.FunctionField
       - name: Build Schanuel
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-schanuel-theorem

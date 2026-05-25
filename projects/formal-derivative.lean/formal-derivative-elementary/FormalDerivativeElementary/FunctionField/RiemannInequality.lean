@@ -1,4 +1,4 @@
-import FormalDerivative.Algebra.FunctionFieldResidueFinite
+import FormalDerivativeElementary.FunctionField.ResidueFinite
 import FormalDerivative.Algebra.FunctionFieldComplete
 
 /-!

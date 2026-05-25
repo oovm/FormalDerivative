@@ -1,6 +1,6 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
-import FormalDerivative.ArithmeticFunction.LogDerivative
+import FormalDerivativeElementary.ArithmeticFunction.LogDerivative
 import FormalDerivative.ArithmeticFunction.Mangoldt
 
 /-!

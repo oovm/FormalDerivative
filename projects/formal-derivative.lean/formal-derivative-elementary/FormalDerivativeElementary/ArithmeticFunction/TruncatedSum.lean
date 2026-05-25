@@ -2,7 +2,7 @@ import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 import Mathlib.Tactic.Ring
 
-import FormalDerivative.ArithmeticFunction.LogDerivative
+import FormalDerivativeElementary.ArithmeticFunction.LogDerivative
 import FormalDerivative.ArithmeticFunction.Mangoldt
 
 /-!

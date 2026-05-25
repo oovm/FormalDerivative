@@ -1,26 +1,8 @@
 # formal-derivative
 
-通用形式导数核心包。
+`import FormalDerivative` 引入形式 F₁ 的乘法对象、广义对数、幺半群代数上的权导子、Leibniz 律、迭代与高阶结构，以及加法关系、稳定理想和商导子。默认入口只包含陈述这些结构所需的模块。
 
-以广义对数形式映射 `ℓ` 为主体，提供：
-
-| 模块 | 内容 |
-|------|------|
-| `FormalDerivative.Foundation.LogMap` | 对数形式映射的定义与基本性质 |
-| `FormalDerivative.Foundation.PrimeMonoid` | 正整数定义域与素数索引 |
-| `FormalDerivative.Foundation.UniversalLog` | 整数有限支撑的万有值域 |
-| `FormalDerivative.Foundation.F1` | 一元域乘法对象、待定加法规格与加法完成 |
-| `FormalDerivative.Instances.Valuation` | 素数赋值 `v_p` |
-| `FormalDerivative.Instances.PrimeCount` | 素因子计数 `Ω` |
-| `FormalDerivative.Instances.RealLog` | 正实数上的实对数 |
-| `FormalDerivative.Instances.ArithmeticDerivative` | `D n = n * w n` 特化 |
-| `FormalDerivative.Algebra.*` | 幺半群代数上的权导子、Euler 导子、迭代与高阶结构 |
-| `FormalDerivative.Relations.*` | 加法补充、稳定理想与商导子 |
-| `FormalDerivative.ArithmeticFunction.*` | 卷积导子、形式对数导数、Mangoldt |
-
-模块按层次组织：`Foundation` 与 `Instances` 建立定义，`Algebra`、`Relations`、
-`ArithmeticFunction` 在其上构造。实对数等较重模块不进入默认门面 `FormalDerivative.lean`，
-需要时显式导入。
+基础定理、一般推论及算例从同级包 `FormalDerivativeElementary` 导入。卷积对数导数、Selberg 恒等式、截断求和、自由对数的 Laurent 实例和 Riemann–Roch 空间推论现由该包导出。具体权重与尚在迁移的函数域模块可按模块名显式导入。
 
 ## 构建
 
