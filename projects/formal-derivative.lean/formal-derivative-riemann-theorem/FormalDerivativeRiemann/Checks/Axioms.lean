@@ -1691,3 +1691,9 @@ open FormalDerivativeRiemann
 -- 任意次数 Kummer L 的 RH（任意基域，逻辑块 S34）
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_general
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_general
+
+-- 任意次数、任意特征的 Bombieri 主上界（逻辑块 S35）
+#print axioms FormalDerivativeRiemann.three_dvd_pow_two_mul_sub_one
+#print axioms FormalDerivativeRiemann.collision_params_gen_r
+#print axioms FormalDerivativeRiemann.poleOrder_bound_arith_gen_r
+#print axioms FormalDerivativeRiemann.pointCount_le_sqrt_gen_r
