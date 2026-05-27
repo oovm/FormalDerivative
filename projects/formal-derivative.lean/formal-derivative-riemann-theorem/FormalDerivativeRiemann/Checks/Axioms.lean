@@ -1697,3 +1697,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.collision_params_gen_r
 #print axioms FormalDerivativeRiemann.poleOrder_bound_arith_gen_r
 #print axioms FormalDerivativeRiemann.pointCount_le_sqrt_gen_r
+
+-- 通用特征和装配（逻辑块 S36）
+#print axioms FormalDerivativeRiemann.pointCount_twist_le_sqrt_gen_r
+#print axioms FormalDerivativeRiemann.cubicChar_sum_le_of_twist_bound
+#print axioms FormalDerivativeRiemann.cubicChar_sum_le_sqrt_gen_r
