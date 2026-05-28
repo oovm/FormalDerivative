@@ -1702,3 +1702,6 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.pointCount_twist_le_sqrt_gen_r
 #print axioms FormalDerivativeRiemann.cubicChar_sum_le_of_twist_bound
 #print axioms FormalDerivativeRiemann.cubicChar_sum_le_sqrt_gen_r
+
+-- Euler 系数界的任意参数版本（逻辑块 S37）
+#print axioms FormalDerivativeRiemann.Kummer.BQ_le_sqrt_gen_r
