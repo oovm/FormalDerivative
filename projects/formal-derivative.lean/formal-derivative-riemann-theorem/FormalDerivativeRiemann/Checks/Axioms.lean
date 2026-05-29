@@ -1705,3 +1705,8 @@ open FormalDerivativeRiemann
 
 -- Euler 系数界的任意参数版本（逻辑块 S37）
 #print axioms FormalDerivativeRiemann.Kummer.BQ_le_sqrt_gen_r
+
+-- 任意次数 Kummer L 的 RH（完全无参数限制，逻辑块 S38）
+#print axioms FormalDerivativeRiemann.Kummer.le_two_pow_self
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_all
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_all
