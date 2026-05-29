@@ -1710,3 +1710,6 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.le_two_pow_self
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_cubic_squarefree_all
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_cubic_squarefree_all
+
+-- 任意首一 d≡2 模的 zeta 闭式（逻辑块 S39）
+#print axioms FormalDerivativeRiemann.Kummer.ZKserG_eq_ratio_monic_of_mod_sq
