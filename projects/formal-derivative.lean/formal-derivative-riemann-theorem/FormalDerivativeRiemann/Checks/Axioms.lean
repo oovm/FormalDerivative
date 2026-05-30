@@ -1713,3 +1713,8 @@ open FormalDerivativeRiemann
 
 -- 任意首一 d≡2 模的 zeta 闭式（逻辑块 S39）
 #print axioms FormalDerivativeRiemann.Kummer.ZKserG_eq_ratio_monic_of_mod_sq
+
+-- 三次 Kummer 曲线的 ζ 函数 RH（逻辑块 S40）
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummerZetaFun_eq_zero_iff
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummer_zeta_zero_RH
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummer_zeta_critical_line
