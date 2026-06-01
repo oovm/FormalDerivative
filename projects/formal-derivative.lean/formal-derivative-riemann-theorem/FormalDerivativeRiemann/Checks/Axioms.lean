@@ -1728,3 +1728,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.g_add_le_of
 #print axioms FormalDerivativeRiemann.sum_divs
 #print axioms FormalDerivativeRiemann.dims_sum_M
+
+-- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
+#print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
+#print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
+#print axioms FormalDerivativeRiemann.Kummer.cube_surjective_of_not_dvd
+#print axioms FormalDerivativeRiemann.Kummer.card_cube_fiber_eq_one
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_three_eq_card
+#print axioms FormalDerivativeRiemann.Kummer.not_dvd_card_units_of_card_mod_three_two
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_three_odd_layer
