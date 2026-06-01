@@ -1,0 +1,9 @@
+import FormalDerivativeElementary.PrimeMultiplicity
+import FormalDerivativeElementary.PolynomialContent
+
+#print axioms FormalDerivativeElementary.primeIdealWeight_mul
+#print axioms FormalDerivativeElementary.primeIdealDerivation_mul_single
+#print axioms FormalDerivativeElementary.primeIdealSquarefreeOperator_single
+#print axioms FormalDerivativeElementary.multiplicity_contentIdeal_mul
+#print axioms FormalDerivativeElementary.primeIdealWeight_contentIdeal_mul
+#print axioms FormalDerivativeElementary.contentIdeal_mul_eq_mul
