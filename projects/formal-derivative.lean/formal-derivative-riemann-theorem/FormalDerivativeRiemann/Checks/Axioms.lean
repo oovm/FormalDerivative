@@ -1718,3 +1718,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummerZetaFun_eq_zero_iff
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummer_zeta_zero_RH
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummer_zeta_critical_line
+
+-- 一般 m 参数空间的剩余类置换（逻辑块 S41）
+#print axioms FormalDerivativeRiemann.residue_inj_of_le
+#print axioms FormalDerivativeRiemann.residue_inj
+#print axioms FormalDerivativeRiemann.sum_residues
