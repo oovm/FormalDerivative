@@ -1,6 +1,7 @@
 /-
 根模块：Schanuel 方向的 Ax 配对面。
 -/
+import FormalDerivativeSchanuel.FieldTrdeg
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
 import FormalDerivativeSchanuel.DifferentialForms
@@ -151,6 +152,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinaryG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedN
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelG
+import FormalDerivativeSchanuel.Positive.CarlitzSchanuelCInf
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelOneG
 import FormalDerivativeSchanuel.Positive.OmegaHalfGen
 import FormalDerivativeSchanuel.Positive.OmegaTwistGen

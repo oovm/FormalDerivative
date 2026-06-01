@@ -1,3 +1,4 @@
+import FormalDerivativeSchanuel.FieldTrdeg
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
 import FormalDerivativeSchanuel.DifferentialForms
@@ -115,6 +116,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinaryG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedN
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelG
+import FormalDerivativeSchanuel.Positive.CarlitzSchanuelCInf
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelOneG
 import FormalDerivativeSchanuel.Positive.OmegaHalfGen
 import FormalDerivativeSchanuel.Positive.OmegaTwistGen
@@ -207,6 +209,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.AxN1Rational.rational_bridge
 #print axioms FormalDerivativeSchanuel.AxN1Algebraic.deriv_eval₂
 #print axioms FormalDerivativeSchanuel.AxN1Algebraic.x_transcendental_over_Cy
+#print axioms FormalDerivativeSchanuel.fin_card_le_trdeg_adjoin_range
+#print axioms FormalDerivativeSchanuel.le_trdeg_adjoin_of_subset
+
 #print axioms FormalDerivativeSchanuel.AxN1Algebraic.algebraicIndependent_pair
 #print axioms FormalDerivativeSchanuel.AxN2Forms.deriv_evalAt_pairingForm
 #print axioms FormalDerivativeSchanuel.AxN2Forms.kaehler_eq_zero_of_eval_eq_zero
@@ -1218,6 +1223,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelBinary_of_exp_diff_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.card_le_trdeg_adjoin_range_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzSchanuelG
+#print axioms FormalDerivativeSchanuel.Positive.carlitzSchanuelOver_of_algebraicIndependent
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelG_iff_over
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuelOfAlgebraicValues_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.carlitzSchanuel_conclusion_of_trdeg_G
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.range_fin_two_vec
