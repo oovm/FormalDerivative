@@ -1741,3 +1741,7 @@ open FormalDerivativeRiemann
 -- Kummer 点数的同构与塔层搬运（逻辑块 S44）
 #print axioms FormalDerivativeRiemann.Kummer.NaffK_map_ringEquiv
 #print axioms FormalDerivativeRiemann.Kummer.NaffK_tower_eq_gen
+
+-- 非分裂底域的偶数层误差（逻辑块 S45）
+#print axioms FormalDerivativeRiemann.Kummer.three_dvd_sq_sub_one_of_mod_two
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_three_even_layer
