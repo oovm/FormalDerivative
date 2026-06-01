@@ -1737,3 +1737,7 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.NaffK_three_eq_card
 #print axioms FormalDerivativeRiemann.Kummer.not_dvd_card_units_of_card_mod_three_two
 #print axioms FormalDerivativeRiemann.Kummer.NaffK_three_odd_layer
+
+-- Kummer 点数的同构与塔层搬运（逻辑块 S44）
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_map_ringEquiv
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_tower_eq_gen
