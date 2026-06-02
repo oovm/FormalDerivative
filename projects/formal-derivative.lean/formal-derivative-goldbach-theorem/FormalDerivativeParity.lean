@@ -80,6 +80,7 @@ import FormalDerivativeParity.Problems.PermZeroSumFixed
 import FormalDerivativeParity.Problems.PermZeroSumCriterion
 import FormalDerivativeParity.Problems.PermZeroSumDet
 import FormalDerivativeParity.Problems.F3T12Goldbach
+import FormalDerivativeParity.Problems.F3TraceHighEnd
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
