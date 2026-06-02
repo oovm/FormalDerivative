@@ -353,3 +353,5 @@ open FormalDerivativeParity
 #print axioms derivative_family_Q
 #print axioms no_sq_dvd_family_P
 #print axioms no_sq_dvd_family_Q
+#print axioms trace_eq_sum_frobenius_pow
+#print axioms degree_eq_of_trace_one
