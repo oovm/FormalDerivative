@@ -361,3 +361,5 @@ open FormalDerivativeParity
 #print axioms cube_window_of_valid_highEnd
 #print axioms minpoly_nextCoeff_of_trace_one
 #print axioms cube_window_of_trace_one_hit
+#print axioms trace_surjective_zmod3
+#print axioms exists_trace_one
