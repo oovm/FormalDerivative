@@ -1763,3 +1763,7 @@ open FormalDerivativeRiemann
 -- 非分裂底域的偶数层 Newton 幂和（逻辑块 S49）
 #print axioms FormalDerivativeRiemann.Kummer.AQ_vanishing_three_square
 #print axioms FormalDerivativeRiemann.Kummer.even_layer_eq_neg_sum_pow_roots
+
+-- 非分裂底域候选 ζ 分子的 RH（逻辑块 S50）
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNum_zero_RH
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNum_critical_line
