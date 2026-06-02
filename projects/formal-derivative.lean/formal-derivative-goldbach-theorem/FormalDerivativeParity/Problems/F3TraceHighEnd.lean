@@ -24,6 +24,7 @@ noncomputable section
 namespace FormalDerivativeParity
 
 open Polynomial
+open scoped IntermediateField
 
 set_option linter.style.haveILetI false in
 
@@ -227,5 +228,32 @@ theorem cube_window_of_valid_highEnd (H Q : (ZMod 3)[X]) (h : ℕ)
       Qp.natDegree = 3 * h ∧ P + Qp = H ^ 3 := by
   obtain ⟨hPm, hPdeg⟩ := P_monic_degree_sub_one H Q h hH hdeg hh hQm hQdeg hQnext
   exact ⟨H ^ 3 - Q, Q, hP, hQ, hPdeg, hQdeg, by abel⟩
+
+/-- **迹为 1 则次首项为 $-1$**：$n=3^k$、$\operatorname{Tr}(\beta)=1$ 时 $(\minpoly\beta).\text{nextCoeff}=-1$。
+用 `trace_eq_finrank_mul_minpoly_nextCoeff` 与塔式 $\operatorname{finrank}_{\mathbb F_3(\beta)}\mathbb F_{3^n}=1$。 -/
+theorem minpoly_nextCoeff_of_trace_one {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k)
+    (β : FiniteField.Extension (ZMod 3) 3 n)
+    (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1) :
+    (minpoly (ZMod 3) β).nextCoeff = -1 := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hn0 : 0 < n := by rw [hn]; exact pow_pos (by norm_num) k
+  haveI : NeZero n := ⟨Nat.ne_of_gt hn0⟩
+  haveI : Fintype (FiniteField.Extension (ZMod 3) 3 n) := Fintype.ofFinite _
+  have hdeg := degree_eq_of_trace_one hk hn β htr
+  have hfin : Module.finrank ((ZMod 3)⟮β⟯) (FiniteField.Extension (ZMod 3) 3 n) = 1 := by
+    have hKL : Module.finrank (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) = n := by
+      have := FiniteField.finrank_zmod_extension (k := ZMod 3) (p := 3) (n := n)
+      simpa using this
+    have hKS : Module.finrank (ZMod 3) ((ZMod 3)⟮β⟯) = n := by
+      rw [IntermediateField.adjoin.finrank (IsIntegral.of_finite (ZMod 3) β), hdeg]
+    have hmul := Module.finrank_mul_finrank (F := ZMod 3) (K := (ZMod 3)⟮β⟯)
+      (A := FiniteField.Extension (ZMod 3) 3 n)
+    rw [hKS, hKL] at hmul
+    exact Nat.eq_of_mul_eq_mul_left hn0 (hmul.trans (Nat.mul_one n).symm)
+  have htr2 := trace_eq_finrank_mul_minpoly_nextCoeff (K := ZMod 3)
+      (L := FiniteField.Extension (ZMod 3) 3 n) β
+  rw [htr, hfin] at htr2
+  simp only [Nat.cast_one, one_mul] at htr2
+  exact neg_eq_iff_eq_neg.mp htr2.symm
 
 end FormalDerivativeParity
