@@ -1755,3 +1755,7 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.NaffK_example_Two
 #print axioms FormalDerivativeRiemann.Kummer.curve_pointCount_example_Two
 #print axioms FormalDerivativeRiemann.Kummer.curve_pointCount_example_Four
+
+-- 非分裂底域的扭特征群（逻辑块 S48）
+#print axioms FormalDerivativeRiemann.Kummer.Xm_three_eq_one_of_card_mod_two
+#print axioms FormalDerivativeRiemann.Kummer.sK_three_eq_empty_of_card_mod_two
