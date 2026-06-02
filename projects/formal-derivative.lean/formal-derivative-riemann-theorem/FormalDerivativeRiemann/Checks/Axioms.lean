@@ -1759,3 +1759,7 @@ open FormalDerivativeRiemann
 -- 非分裂底域的扭特征群（逻辑块 S48）
 #print axioms FormalDerivativeRiemann.Kummer.Xm_three_eq_one_of_card_mod_two
 #print axioms FormalDerivativeRiemann.Kummer.sK_three_eq_empty_of_card_mod_two
+
+-- 非分裂底域的偶数层 Newton 幂和（逻辑块 S49）
+#print axioms FormalDerivativeRiemann.Kummer.AQ_vanishing_three_square
+#print axioms FormalDerivativeRiemann.Kummer.even_layer_eq_neg_sum_pow_roots
