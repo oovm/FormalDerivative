@@ -357,3 +357,5 @@ open FormalDerivativeParity
 #print axioms degree_eq_of_trace_one
 #print axioms cube_nextCoeff_eq_zero
 #print axioms P_monic_degree_sub_one
+#print axioms minpoly_monic_irreducible_of_trace_one
+#print axioms cube_window_of_valid_highEnd
