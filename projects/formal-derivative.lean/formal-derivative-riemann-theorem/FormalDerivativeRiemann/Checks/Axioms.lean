@@ -1772,3 +1772,6 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.norm_alphaFamK_le_sqrt_all
 #print axioms FormalDerivativeRiemann.Kummer.norm_alphaFamK_sq_le_q
 #print axioms FormalDerivativeRiemann.Kummer.even_layer_abs_error_le
+
+-- F_q2 上三次特征的 Frobenius 幂关系（逻辑块 S52）
+#print axioms FormalDerivativeRiemann.Kummer.Xm_pow_card_eq_sq
