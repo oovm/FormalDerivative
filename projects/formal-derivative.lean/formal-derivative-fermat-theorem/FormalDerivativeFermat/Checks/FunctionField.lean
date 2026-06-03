@@ -58,6 +58,7 @@ import FormalDerivative.Algebra.FunctionFieldDifferentRelNorm
 import FormalDerivative.Algebra.FunctionFieldRelNormFactorization
 import FormalDerivative.Algebra.FunctionFieldDiscriminantExponent
 import FormalDerivative.Algebra.FunctionFieldPolynomialDegree
+import FormalDerivative.Algebra.FunctionFieldRelNormDegree
 import FormalDerivative.Algebra.FunctionFieldInfinityDiscriminant
 import FormalDerivative.Algebra.FunctionFieldInfinityDifferentDiscriminantBridge
 import FormalDerivative.Algebra.FunctionFieldInfinityDifferentRelNorm
@@ -545,3 +546,8 @@ open FormalDerivative
 #print axioms multiset_sum_map_eq_sum_toFinset_count
 #print axioms natDegree_eq_sum_multiplicity_natDegree
 #print axioms natDegree_eq_sum_multiplicity_natDegree_int
+/-! ## 相对范数次数 = different 除子次数（T40） -/
+
+#print axioms placeDegree_eq_inertiaDeg_mul_natDegree
+#print axioms natDegree_relNorm_eq_sum_multiplicity
+#print axioms exists_natDegree_relNorm_differentIdeal
