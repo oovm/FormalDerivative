@@ -1,0 +1,4 @@
+import FormalDerivativeElementary.DifferenceBound
+
+#print axioms FormalDerivativeElementary.card_eq_sum_residueFiberCard
+#print axioms FormalDerivativeElementary.residuePairCount_ge_balanced

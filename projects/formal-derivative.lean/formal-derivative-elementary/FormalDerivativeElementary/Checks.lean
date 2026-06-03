@@ -6,3 +6,4 @@ import FormalDerivativeElementary.Checks.Axioms
 import FormalDerivativeElementary.Checks.SharedResults
 import FormalDerivativeElementary.Checks.FunctionField
 import FormalDerivativeElementary.Checks.CrossDomain
+import FormalDerivativeElementary.Checks.DifferenceBound
