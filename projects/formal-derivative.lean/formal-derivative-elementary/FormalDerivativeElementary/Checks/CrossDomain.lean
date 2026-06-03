@@ -1,5 +1,6 @@
 import FormalDerivativeElementary.PrimeMultiplicity
 import FormalDerivativeElementary.PolynomialContent
+import FormalDerivativeElementary.SquarefreePairs
 
 #print axioms FormalDerivativeElementary.primeIdealWeight_mul
 #print axioms FormalDerivativeElementary.primeIdealDerivation_mul_single
@@ -7,3 +8,7 @@ import FormalDerivativeElementary.PolynomialContent
 #print axioms FormalDerivativeElementary.multiplicity_contentIdeal_mul
 #print axioms FormalDerivativeElementary.primeIdealWeight_contentIdeal_mul
 #print axioms FormalDerivativeElementary.contentIdeal_mul_eq_mul
+#print axioms FormalDerivativeElementary.card_squarefreePairLocal
+#print axioms FormalDerivativeElementary.card_quotient_prime_sq
+#print axioms FormalDerivativeElementary.multiplicity_span_lt_two_iff_not_mem_sq
+#print axioms FormalDerivativeElementary.card_squarefreePairWindow
