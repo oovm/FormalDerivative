@@ -367,3 +367,4 @@ open FormalDerivativeParity
 #print axioms trace_frobenius_three
 #print axioms card_traceOneSet
 #print axioms card_highEndSet
+#print axioms mem_highEndSet_iff
