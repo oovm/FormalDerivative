@@ -13,7 +13,9 @@ import Mathlib
   完全分裂为 $3$-Frobenius 轨道（根互异、恰 $n$ 个）；
 * `card_highEndSet`：**高次端计数**——合法高次端集合（迹 $1$ 元素的极小多项式全体）
   基数为 $3^{n-1}/n$，因为 $\beta\mapsto\minpoly\beta$ 在迹 $1$ 集上恰好 $n$-对-$1$；
-* `mem_highEndSet_iff`：**候选集刻画**——该集合恰为次首项 $-1$ 的首一不可约 $n$ 次式全体。
+* `mem_highEndSet_iff`：**候选集刻画**——该集合恰为次首项 $-1$ 的首一不可约 $n$ 次式全体；
+* `cubeGoldbachTarget` / `cubeHit` / `cubeGoldbach_of_hit` / `cubeHit_iff_polyForm`：
+  形式目标与开放核心「命中」的命名命题及归约链。
 -/
 
 noncomputable section
@@ -414,5 +416,40 @@ theorem mem_highEndSet_iff {n k : ℕ} [NeZero n] (hk : 0 < k) (hn : n = 3 ^ k)
       rw [hfin, hmin, hQnext] at h2
       simpa using h2
     exact Finset.mem_image.mpr ⟨γ, by simpa [traceOneSet] using htr, hmin⟩
+
+/-- **立方族强哥德巴赫（形式目标）**：每个首一 $n/3$ 次 $H$ 的 $H^3$ 都有
+$(n-1,n)$ 双不可约表示。 -/
+def cubeGoldbachTarget (n : ℕ) : Prop :=
+  ∀ H : (ZMod 3)[X], H.Monic → H.natDegree = n / 3 →
+    ∃ P Q : (ZMod 3)[X], Irreducible P ∧ Irreducible Q ∧
+      P.natDegree = n - 1 ∧ Q.natDegree = n ∧ P + Q = H ^ 3
+
+/-- **命中命题（开放核心）**：每个首一 $n/3$ 次 $H$ 都容许某个迹 $1$ 元素
+$\beta\in\mathbb F_{3^n}$ 使 $H^3-\minpoly\beta$ 不可约。 -/
+def cubeHit (n : ℕ) [NeZero n] : Prop :=
+  ∀ H : (ZMod 3)[X], H.Monic → H.natDegree = n / 3 →
+    ∃ β ∈ traceOneSet n, Irreducible (H ^ 3 - minpoly (ZMod 3) β)
+
+/-- **命中 ⟹ 目标**：$n=3^k$（$k\ge1$）时 $\text{cubeHit}\,n$ 推出立方族强哥德巴赫。 -/
+theorem cubeGoldbach_of_hit {n k : ℕ} [NeZero n] (hk : 0 < k) (hn : n = 3 ^ k)
+    (h : cubeHit n) : cubeGoldbachTarget n := by
+  intro H hH hdeg
+  obtain ⟨β, hβ, hP⟩ := h H hH hdeg
+  exact cube_window_of_trace_one_hit hk hn H hH hdeg β (by simpa [traceOneSet] using hβ) hP
+
+/-- **命中的纯多项式形**：$\text{cubeHit}\,n$ 等价于「每个首一 $n/3$ 次 $H$ 都容许
+$\text{highEndSet}\,n$ 中某 $Q$ 使 $H^3-Q$ 不可约」。候选恰有 $3^{n-1}/n$ 个。 -/
+theorem cubeHit_iff_polyForm {n : ℕ} [NeZero n] :
+    cubeHit n ↔
+      ∀ H : (ZMod 3)[X], H.Monic → H.natDegree = n / 3 →
+        ∃ Q ∈ highEndSet n, Irreducible (H ^ 3 - Q) := by
+  constructor
+  · intro h H hH hdeg
+    obtain ⟨β, hβ, hP⟩ := h H hH hdeg
+    exact ⟨minpoly (ZMod 3) β, Finset.mem_image.mpr ⟨β, hβ, rfl⟩, hP⟩
+  · intro h H hH hdeg
+    obtain ⟨Q, hQ, hP⟩ := h H hH hdeg
+    obtain ⟨β, hβ, rfl⟩ := Finset.mem_image.mp hQ
+    exact ⟨β, hβ, hP⟩
 
 end FormalDerivativeParity
