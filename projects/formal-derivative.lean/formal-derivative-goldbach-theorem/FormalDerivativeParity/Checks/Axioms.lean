@@ -370,3 +370,5 @@ open FormalDerivativeParity
 #print axioms mem_highEndSet_iff
 #print axioms cubeGoldbach_of_hit
 #print axioms cubeHit_iff_polyForm
+#print axioms isSquare_iff_norm_eq_one
+#print axioms cubeHit_of_F3HitSieve
