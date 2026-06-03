@@ -368,3 +368,5 @@ open FormalDerivativeParity
 #print axioms card_traceOneSet
 #print axioms card_highEndSet
 #print axioms mem_highEndSet_iff
+#print axioms cubeGoldbach_of_hit
+#print axioms cubeHit_iff_polyForm
