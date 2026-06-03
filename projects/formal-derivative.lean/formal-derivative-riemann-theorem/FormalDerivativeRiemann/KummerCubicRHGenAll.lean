@@ -38,14 +38,15 @@ theorem le_two_pow_self : ∀ r : ℕ, r ≤ 2 ^ r
       rw [pow_succ]
       nlinarith
 
-/-- **任意次数 Kummer L 的 RH（完全无参数限制）**：零点 `‖u‖² = q⁻¹`。 -/
-theorem LpolyGenR_root_normSq_cubic_squarefree_all {D : F[X]} {d : ℕ}
+/-- **任意次数 Kummer L 的逐根上界（完全无参数限制）**：
+`‖alphaFamK φ D d i‖ ≤ √q`。 -/
+theorem norm_alphaFamK_le_sqrt_all {D : F[X]} {d : ℕ}
     (p : ℕ) [Fact p.Prime] [CharP F p]
     (hD : D.Monic) (hdeg : D.natDegree = d) (hd2 : 2 ≤ d) (hdmod : d % 3 ≠ 0)
-    (hp3 : p % 3 ≠ 0) (hsf : Squarefree D)
+    (hp3 : p % 3 ≠ 0)
     {φ : Xm F 3} (hφ1 : φ.1 ≠ 1)
-    {u : ℂ} (hu : (LpolyGenR φ D d).eval u = 0) :
-    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+    (i : Fin (RpolyK φ D d).roots.toList.length) :
+    ‖alphaFamK φ D d i‖ ≤ Real.sqrt (Fintype.card F) := by
   classical
   have hφ3 : φ.1 ^ 3 = 1 := by simpa [kummerSubgroup] using φ.2
   have hDpos : 0 < D.natDegree := by
@@ -184,17 +185,26 @@ theorem LpolyGenR_root_normSq_cubic_squarefree_all {D : F[X]} {d : ℕ}
     intro m hm
     have h := hS m hm
     rwa [hcardK, Nat.cast_pow] at h
-  have hup : ∀ i, ‖alphaFamK φ D d i‖ ≤ Real.sqrt (Fintype.card F) := by
-    intro i
-    have h := norm_le_sqrt_of_powerSum_bound
-      (α := fun i => (alphaFamK φ D d i) ^ (2 * r))
-      (C := ((3 * d * p ^ r + 1 + d : ℕ) : ℝ))
-      (Q := ((Fintype.card F : ℝ) ^ (2 * r)))
-      (by positivity) (by positivity) hS' i
-    rw [norm_pow] at h
-    rw [sqrt_pow_card (Fintype.card F : ℝ) (by positivity) (2 * r)] at h
-    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (Real.sqrt_nonneg _)
-      (by omega : (2 * r) ≠ 0)).mp h
+  have h := norm_le_sqrt_of_powerSum_bound
+    (α := fun i => (alphaFamK φ D d i) ^ (2 * r))
+    (C := ((3 * d * p ^ r + 1 + d : ℕ) : ℝ))
+    (Q := ((Fintype.card F : ℝ) ^ (2 * r)))
+    (by positivity) (by positivity) hS' i
+  rw [norm_pow] at h
+  rw [sqrt_pow_card (Fintype.card F : ℝ) (by positivity) (2 * r)] at h
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (Real.sqrt_nonneg _)
+    (by omega : (2 * r) ≠ 0)).mp h
+
+/-- **任意次数 Kummer L 的 RH（完全无参数限制）**：零点 `‖u‖² = q⁻¹`。 -/
+theorem LpolyGenR_root_normSq_cubic_squarefree_all {D : F[X]} {d : ℕ}
+    (p : ℕ) [Fact p.Prime] [CharP F p]
+    (hD : D.Monic) (hdeg : D.natDegree = d) (hd2 : 2 ≤ d) (hdmod : d % 3 ≠ 0)
+    (hp3 : p % 3 ≠ 0) (hsf : Squarefree D)
+    {φ : Xm F 3} (hφ1 : φ.1 ≠ 1)
+    {u : ℂ} (hu : (LpolyGenR φ D d).eval u = 0) :
+    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+  have hup : ∀ i, ‖alphaFamK φ D d i‖ ≤ Real.sqrt (Fintype.card F) :=
+    norm_alphaFamK_le_sqrt_all p hD hdeg hd2 hdmod hp3 hφ1
   exact LpolyGenR_root_normSq_cubic_squarefree_RH p hD hdeg hd2 hdmod hsf hφ1 hup hu
 
 /-- **临界线形式（完全无参数限制）**：`u = q^{-s}` 为零点 ⇒ `Re s = 1/2`。 -/
