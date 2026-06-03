@@ -1767,3 +1767,8 @@ open FormalDerivativeRiemann
 -- 非分裂底域候选 ζ 分子的 RH（逻辑块 S50）
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNum_zero_RH
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNum_critical_line
+
+-- 非分裂底域偶数层 Weil 误差界（逻辑块 S51）
+#print axioms FormalDerivativeRiemann.Kummer.norm_alphaFamK_le_sqrt_all
+#print axioms FormalDerivativeRiemann.Kummer.norm_alphaFamK_sq_le_q
+#print axioms FormalDerivativeRiemann.Kummer.even_layer_abs_error_le
