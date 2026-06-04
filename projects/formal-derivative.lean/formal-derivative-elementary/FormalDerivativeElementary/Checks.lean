@@ -7,3 +7,4 @@ import FormalDerivativeElementary.Checks.SharedResults
 import FormalDerivativeElementary.Checks.FunctionField
 import FormalDerivativeElementary.Checks.CrossDomain
 import FormalDerivativeElementary.Checks.DifferenceBound
+import FormalDerivativeElementary.Checks.DifferenceValuation
