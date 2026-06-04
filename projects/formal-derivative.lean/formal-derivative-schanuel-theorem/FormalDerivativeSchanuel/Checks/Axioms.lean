@@ -131,6 +131,7 @@ import FormalDerivativeSchanuel.Positive.KubotaLinearize
 import FormalDerivativeSchanuel.Positive.KubotaProp12
 import FormalDerivativeSchanuel.Positive.KubotaEliminate
 import FormalDerivativeSchanuel.Positive.KubotaNormalize
+import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1356,3 +1357,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.resonance_or_fixed_relation
 #print axioms FormalDerivativeSchanuel.Kubota.no_eigen_positive_power_of_order
 #print axioms FormalDerivativeSchanuel.Kubota.fixed_relation_of_common_weight
+#print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_linear_of_relation
+#print axioms FormalDerivativeSchanuel.Kubota.fixed_relation_of_linear_difference
