@@ -163,3 +163,4 @@ import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
 import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaNormalize
+import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
