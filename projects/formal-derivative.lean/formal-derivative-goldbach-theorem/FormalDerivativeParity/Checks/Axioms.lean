@@ -372,3 +372,5 @@ open FormalDerivativeParity
 #print axioms cubeHit_iff_polyForm
 #print axioms isSquare_iff_norm_eq_one
 #print axioms cubeHit_of_F3HitSieve
+#print axioms psi_sum_eq_ite
+#print axioms sum_chiTilde_eq_zero
