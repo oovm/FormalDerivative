@@ -1,0 +1,3 @@
+import FormalDerivativeElementary.DifferenceEquality
+
+#print axioms FormalDerivativeElementary.residuePairCountAt_int_range
