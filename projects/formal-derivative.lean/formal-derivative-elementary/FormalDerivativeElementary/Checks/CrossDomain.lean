@@ -3,6 +3,7 @@ import FormalDerivativeElementary.PolynomialContent
 import FormalDerivativeElementary.SquarefreePairs
 import FormalDerivativeElementary.SquarefreePairsExamples
 import FormalDerivativeElementary.ContentExamples
+import FormalDerivativeElementary.PolynomialFiniteQuotients
 
 #print axioms FormalDerivativeElementary.primeIdealWeight_mul
 #print axioms FormalDerivativeElementary.primeIdealDerivation_mul_single
@@ -20,3 +21,5 @@ import FormalDerivativeElementary.ContentExamples
 #print axioms FormalDerivativeElementary.int_card_squarefreePairLocal_two_one
 #print axioms FormalDerivativeElementary.numberField_card_squarefreePairLocal_eq
 #print axioms FormalDerivativeElementary.gaussian_card_squarefreePairLocal_two_one
+#print axioms FormalDerivativeElementary.polynomial_hasFiniteQuotients
+#print axioms FormalDerivativeElementary.f2_card_squarefreePairLocal_X_one
