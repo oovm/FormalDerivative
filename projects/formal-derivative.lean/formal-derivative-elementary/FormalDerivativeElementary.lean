@@ -4,6 +4,7 @@
 import FormalDerivativeElementary.Factorization
 import FormalDerivativeElementary.PrimeMultiplicity
 import FormalDerivativeElementary.PolynomialContent
+import FormalDerivativeElementary.ContentExamples
 import FormalDerivativeElementary.SquarefreePairs
 import FormalDerivativeElementary.SquarefreePairsExamples
 import FormalDerivativeElementary.DifferenceBound
