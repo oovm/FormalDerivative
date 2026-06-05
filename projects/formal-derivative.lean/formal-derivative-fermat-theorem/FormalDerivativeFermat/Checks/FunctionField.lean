@@ -62,6 +62,7 @@ import FormalDerivative.Algebra.FunctionFieldRelNormDegree
 import FormalDerivative.Algebra.FunctionFieldInfinityDiscriminant
 import FormalDerivative.Algebra.FunctionFieldInfinityDifferentDiscriminantBridge
 import FormalDerivative.Algebra.FunctionFieldInfinityDifferentRelNorm
+import FormalDerivative.Algebra.FunctionFieldInfinityRelNormDegree
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -551,3 +552,9 @@ open FormalDerivative
 #print axioms placeDegree_eq_inertiaDeg_mul_natDegree
 #print axioms natDegree_relNorm_eq_sum_multiplicity
 #print axioms exists_natDegree_relNorm_differentIdeal
+/-! ## 倒数图相对范数次数 = different 除子次数（T40∞） -/
+
+#print axioms degY_relNorm_eq_sum_infinityMultiplicity
+#print axioms exists_degY_relNorm_infinityDifferentIdeal_eq_infinityDivisorDegree
+#print axioms exists_degY_relNorm_infinityDifferentIdeal_eq_fullDivisorDegree_embDomain_inr
+#print axioms exists_natDegree_pullback_relNorm_infinityDifferentIdeal
