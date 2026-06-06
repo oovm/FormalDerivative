@@ -1,0 +1,229 @@
+import FormalDerivativeParity.Problems.F3QuadraticGauss
+import Mathlib
+
+set_option linter.style.haveILetI false
+
+/-!
+# 二次高斯和的模长：$G\,G' = 3^n$（路线 i 核心计数）
+
+承接 `F3QuadraticGauss`。本模块证明固定三元域 $\mathbb F_{3^n}$ 上
+二次高斯和 $G=\sum_\gamma \psi(\operatorname{Tr}\gamma)\,\tilde\chi(\gamma)$
+与其翻转 $G'=\sum_\gamma \psi(-\operatorname{Tr}\gamma)\,\tilde\chi(\gamma)$
+的乘积恰为 $3^n$（即 $|G|^2 = 3^n$）。
+
+证明完全初等：
+
+1. 乘积展开为二重和 $\sum_{x,y}\tilde\chi(xy)\,\psi(\operatorname{Tr}(x-y))$；
+2. 对每个 $y$ 作代换 $x = y z$（$y\ne0$ 时是双射；$y=0$ 时两边皆 $0$，
+   右端用到 $\sum_z\tilde\chi(z)=0$），得 $\sum_{y,z}\tilde\chi(z)\,
+   \psi(\operatorname{Tr}(y(z-1)))$；
+3. 交换求和并用**迹配对非退化**（`traceForm_nondegenerate`，有限域扩张可分）：
+   $\sum_y \psi(\operatorname{Tr}(u y)) = 3^n\,[u=0]$；
+4. 只剩 $z=1$ 一项：$G\,G' = \tilde\chi(1)\cdot 3^n = 3^n$。
+
+由此立得 $G^2 = \tilde\chi(-1)\cdot 3^n = -3^n$（下一块）。
+-/
+
+noncomputable section
+
+namespace FormalDerivativeParity
+
+/-- 迹配对非退化：$u\ne0$ 时存在 $w$ 使 $\operatorname{Tr}(uw)\ne0$。 -/
+private lemma exists_trace_mul_ne_zero {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (u : FiniteField.Extension (ZMod 3) 3 n) (hu : u ≠ 0) :
+    ∃ w : FiniteField.Extension (ZMod 3) 3 n,
+      Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * w) ≠ 0 := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  by_contra! hf
+  exact hu ((traceForm_nondegenerate (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)).1 u
+    (by simpa [Algebra.traceForm_apply] using hf))
+
+/-- 域 $\mathbb F_{3^n}$ 的势。 -/
+private lemma card_extension_zmod3 {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] :
+    Fintype.card (FiniteField.Extension (ZMod 3) 3 n) = 3 ^ n := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have h3 : Nat.card (ZMod 3) = 3 := by
+    rw [Nat.card_eq_fintype_card, ZMod.card]
+  rw [← Nat.card_eq_fintype_card, FiniteField.natCard_extension, h3]
+
+/-- 加法特征沿迹的求和（$u=0$）：$\sum_y \psi(\operatorname{Tr}(0\cdot y)) = 3^n$。 -/
+private lemma sum_psi_trace_mul_zero {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] :
+    ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (0 * y)) =
+      (3 ^ n : ℂ) := by
+  classical
+  have hfun : (fun y => psi (Algebra.trace (ZMod 3)
+      (FiniteField.Extension (ZMod 3) 3 n) (0 * y))) = fun _ => (1 : ℂ) := by
+    funext y
+    rw [zero_mul, map_zero, psi_zero]
+  rw [hfun, Finset.sum_const, nsmul_eq_mul, mul_one]
+  norm_cast
+  exact card_extension_zmod3 (n := n)
+
+/-- 加法特征沿迹的求和（$u\ne0$）：$\sum_y \psi(\operatorname{Tr}(u y)) = 0$。 -/
+private lemma sum_psi_trace_mul_ne {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (u : FiniteField.Extension (ZMod 3) 3 n) (hu : u ≠ 0) :
+    ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * y)) = 0 := by
+  classical
+  obtain ⟨w, hw⟩ := exists_trace_mul_ne_zero u hu
+  set c := psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * w)) with hc
+  have hc1 : c ≠ (1 : ℂ) := psi_ne_one hw
+  have hshift : ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * (y + w))) =
+      ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * y)) := by
+    set e : Equiv (FiniteField.Extension (ZMod 3) 3 n)
+        (FiniteField.Extension (ZMod 3) 3 n) :=
+      { toFun := fun y => y + w,
+        invFun := fun y => y - w,
+        left_inv := fun y => add_sub_cancel_right y w,
+        right_inv := fun y => sub_add_cancel y w }
+    simpa [e] using (Equiv.sum_comp e (fun y =>
+      psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * y))))
+  have hkey : ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * (y + w))) =
+      (∑ y : FiniteField.Extension (ZMod 3) 3 n,
+          psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * y))) * c := by
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro y _
+    rw [mul_add, map_add, ← psi_add]
+  have hS : (∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * y))) * c =
+      ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * y)) := by
+    rw [← hkey, hshift]
+  have h2 : (∑ y : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * y))) *
+        (c - 1) = 0 := by
+    rw [mul_sub, mul_one, hS, sub_self]
+  exact (mul_eq_zero.mp h2).resolve_right (sub_ne_zero.mpr hc1)
+
+/-- 二次高斯和 $G=\sum_\gamma \psi(\operatorname{Tr}\gamma)\,\tilde\chi(\gamma)$。 -/
+def gaussSum {n : ℕ} [NeZero n] [Fintype (FiniteField.Extension (ZMod 3) 3 n)] : ℂ :=
+  ∑ γ : FiniteField.Extension (ZMod 3) 3 n,
+    psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) γ) * chiTilde γ
+
+/-- 翻转高斯和 $G'=\sum_\gamma \psi(-\operatorname{Tr}\gamma)\,\tilde\chi(\gamma)$。 -/
+def gaussSumFlip {n : ℕ} [NeZero n] [Fintype (FiniteField.Extension (ZMod 3) 3 n)] : ℂ :=
+  ∑ γ : FiniteField.Extension (ZMod 3) 3 n,
+    psi (-Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) γ) * chiTilde γ
+
+/-- **高斯和模长**：$G\,G' = 3^n$。 -/
+theorem gaussSum_mul_flip {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (hn : 0 < n) :
+    (gaussSum (n := n)) * (gaussSumFlip (n := n)) = (3 ^ n : ℂ) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  calc (gaussSum (n := n)) * (gaussSumFlip (n := n))
+      = ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+          ∑ x : FiniteField.Extension (ZMod 3) 3 n,
+            psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (x - y)) *
+              chiTilde (x * y) := by
+        unfold gaussSum gaussSumFlip
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro y _
+        rw [Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro x _
+        rw [show (psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) x) *
+              chiTilde x) *
+              (psi (-Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) y) *
+              chiTilde y) =
+            (psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) x) *
+              psi (-Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) y)) *
+              (chiTilde x * chiTilde y) from by ring,
+          ← psi_add, ← chiTilde_mul]
+        congr 1
+        · rw [← sub_eq_add_neg, ← map_sub (Algebra.trace (ZMod 3)
+            (FiniteField.Extension (ZMod 3) 3 n))]
+      _ = ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+          ∑ z : FiniteField.Extension (ZMod 3) 3 n,
+            chiTilde z * psi (Algebra.trace (ZMod 3)
+              (FiniteField.Extension (ZMod 3) 3 n) (y * (z - 1))) := by
+        apply Finset.sum_congr rfl
+        intro y _
+        rcases eq_or_ne y 0 with rfl | hy
+        · rw [Finset.sum_eq_zero (fun x _ => by
+              rw [sub_zero, mul_zero, chiTilde_zero, mul_zero]),
+            Finset.sum_congr rfl (fun z _ => by
+              rw [zero_mul, map_zero, psi_zero, mul_one]),
+            sum_chiTilde_eq_zero hn]
+        · have h1 : ∑ x : FiniteField.Extension (ZMod 3) 3 n,
+              psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (x - y)) *
+                chiTilde (x * y) =
+              ∑ z : FiniteField.Extension (ZMod 3) 3 n,
+                psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (y * z - y)) *
+                  chiTilde ((y * z) * y) := by
+            set e : Equiv (FiniteField.Extension (ZMod 3) 3 n)
+                (FiniteField.Extension (ZMod 3) 3 n) :=
+              { toFun := fun z => y * z,
+                invFun := fun x => y⁻¹ * x,
+                left_inv := fun z => by
+                  show y⁻¹ * (y * z) = z
+                  field_simp,
+                right_inv := fun x => by
+                  show y * (y⁻¹ * x) = x
+                  field_simp }
+            simpa [e] using (Equiv.sum_comp e (fun x =>
+              psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (x - y)) *
+                chiTilde (x * y))).symm
+          have h2 : ∑ z : FiniteField.Extension (ZMod 3) 3 n,
+                psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (y * z - y)) *
+                  chiTilde ((y * z) * y) =
+              ∑ z : FiniteField.Extension (ZMod 3) 3 n,
+                chiTilde z * psi (Algebra.trace (ZMod 3)
+                  (FiniteField.Extension (ZMod 3) 3 n) (y * (z - 1))) := by
+            apply Finset.sum_congr rfl
+            intro z _
+            have hs : y * z - y = y * (z - 1) := by rw [mul_sub, mul_one]
+            have hp : (y * z) * y = z * (y * y) := by ring
+            rw [hs, hp, chiTilde_mul, chiTilde_mul, chiTilde_sq y hy, mul_one, mul_comm]
+          rw [h1, h2]
+      _ = ∑ z : FiniteField.Extension (ZMod 3) 3 n, chiTilde z *
+          ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+            psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (y * (z - 1))) := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro z _
+        rw [← Finset.mul_sum]
+      _ = ∑ z : FiniteField.Extension (ZMod 3) 3 n, chiTilde z *
+          (if z = (1 : FiniteField.Extension (ZMod 3) 3 n) then (3 ^ n : ℂ) else 0) := by
+        apply Finset.sum_congr rfl
+        intro z _
+        have hcomm : ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+              psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (y * (z - 1))) =
+            ∑ y : FiniteField.Extension (ZMod 3) 3 n,
+              psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) ((z - 1) * y)) := by
+          apply Finset.sum_congr rfl
+          intro y _
+          rw [mul_comm]
+        rw [hcomm]
+        rcases eq_or_ne (z - 1) 0 with hz | hz
+        · have hz1 : z = (1 : FiniteField.Extension (ZMod 3) 3 n) :=
+            sub_eq_zero.mp hz
+          rw [hz, sum_psi_trace_mul_zero, if_pos hz1]
+        · rw [sum_psi_trace_mul_ne (z - 1) hz,
+            if_neg (fun h => hz (sub_eq_zero.mpr h)), mul_zero]
+      _ = chiTilde (1 : FiniteField.Extension (ZMod 3) 3 n) * (3 ^ n : ℂ) := by
+        have hmul (z : FiniteField.Extension (ZMod 3) 3 n) :
+            chiTilde z *
+              (if z = (1 : FiniteField.Extension (ZMod 3) 3 n) then (3 ^ n : ℂ) else 0) =
+              (if z = (1 : FiniteField.Extension (ZMod 3) 3 n)
+                then chiTilde z * (3 ^ n : ℂ) else 0) := by
+          rw [mul_ite, mul_zero]
+        rw [Finset.sum_congr rfl (fun z _ => hmul z),
+          Finset.sum_ite_eq' Finset.univ (1 : FiniteField.Extension (ZMod 3) 3 n)
+            (fun z => chiTilde z * (3 ^ n : ℂ))]
+        simp
+      _ = (3 ^ n : ℂ) := by
+        rw [chiTilde_one, one_mul]
+
+end FormalDerivativeParity

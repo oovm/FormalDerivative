@@ -374,3 +374,4 @@ open FormalDerivativeParity
 #print axioms cubeHit_of_F3HitSieve
 #print axioms psi_sum_eq_ite
 #print axioms sum_chiTilde_eq_zero
+#print axioms gaussSum_mul_flip
