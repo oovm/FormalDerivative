@@ -75,9 +75,24 @@ private lemma psi_two : psi 2 = omega3 ^ 2 := by
   unfold psi
   rw [show (2 : ZMod 3).val = 2 from by decide]
 
-private lemma psi_add (a b : ZMod 3) : psi (a + b) = psi a * psi b := by
+lemma psi_add (a b : ZMod 3) : psi (a + b) = psi a * psi b := by
   unfold psi
   rw [ZMod.val_add, ← pow_add, omega3_pow_modEq]
+
+/-- $\psi(a)\ne1$ 当且仅当 $a\ne0$（非平凡加法特征）。 -/
+lemma psi_ne_one {a : ZMod 3} (ha : a ≠ 0) : psi a ≠ (1 : ℂ) := by
+  have hvals : a = 1 ∨ a = 2 := by
+    have key : ∀ x : ZMod 3, x ≠ 0 → x = 1 ∨ x = 2 := by decide
+    exact key a ha
+  rcases hvals with rfl | rfl
+  · intro h
+    rw [psi_one] at h
+    exact omega3_ne_one h
+  · intro h
+    rw [psi_two] at h
+    have h2 := congrArg (· * omega3) h
+    rw [← pow_succ (n := 2), omega3_pow_three, one_mul] at h2
+    exact omega3_ne_one h2.symm
 
 /-- $\omega^2+\omega+1=0$。 -/
 private lemma omega3_sq_add_omega3_add_one : omega3 ^ 2 + omega3 + 1 = (0 : ℂ) := by
@@ -154,13 +169,13 @@ private lemma eta_mul (a b : ZMod 3) : eta (a * b) = eta a * eta b := by
 def chiTilde {n : ℕ} [NeZero n] (γ : FiniteField.Extension (ZMod 3) 3 n) : ℂ :=
   eta (Algebra.norm (ZMod 3) γ)
 
-private lemma chiTilde_mul {n : ℕ} [NeZero n]
+lemma chiTilde_mul {n : ℕ} [NeZero n]
     (x y : FiniteField.Extension (ZMod 3) 3 n) :
     chiTilde (x * y) = chiTilde x * chiTilde y := by
   unfold chiTilde
   rw [map_mul (Algebra.norm (ZMod 3)), eta_mul]
 
-private lemma chiTilde_ne_zero {n : ℕ} [NeZero n]
+lemma chiTilde_ne_zero {n : ℕ} [NeZero n]
     (γ : FiniteField.Extension (ZMod 3) 3 n) (hγ : γ ≠ 0) :
     chiTilde γ ≠ 0 := by
   unfold chiTilde
@@ -177,6 +192,37 @@ private lemma chiTilde_ne_zero {n : ℕ} [NeZero n]
     exact key _ hn
   rcases hvals with h | h <;>
     simp [h, eta, show (1 : ZMod 3) ≠ 2 by decide, show (2 : ZMod 3) ≠ 1 by decide]
+
+/-- $\tilde\chi(0)=0$。 -/
+lemma chiTilde_zero {n : ℕ} [NeZero n] :
+    chiTilde (0 : FiniteField.Extension (ZMod 3) 3 n) = (0 : ℂ) := by
+  unfold chiTilde
+  rw [Algebra.norm_zero, eta_zero]
+
+/-- $\tilde\chi(1)=1$。 -/
+lemma chiTilde_one {n : ℕ} [NeZero n] :
+    chiTilde (1 : FiniteField.Extension (ZMod 3) 3 n) = (1 : ℂ) := by
+  unfold chiTilde
+  rw [map_one, eta_one]
+
+/-- 非零元素上二次特征取 $\pm1$：$\tilde\chi(\gamma)^2=1$。 -/
+lemma chiTilde_sq {n : ℕ} [NeZero n]
+    (γ : FiniteField.Extension (ZMod 3) 3 n) (hγ : γ ≠ 0) :
+    chiTilde γ * chiTilde γ = (1 : ℂ) := by
+  unfold chiTilde
+  have hvals : Algebra.norm (ZMod 3) γ = 1 ∨ Algebra.norm (ZMod 3) γ = 2 := by
+    have key : ∀ x : ZMod 3, x ≠ 0 → x = 1 ∨ x = 2 := by decide
+    refine key _ ?_
+    intro hz
+    have h1 : chiTilde γ = (0 : ℂ) := by
+      unfold chiTilde
+      rw [hz, eta_zero]
+    exact chiTilde_ne_zero γ hγ h1
+  rcases hvals with h | h
+  · rw [h, eta_one]
+    ring
+  · rw [h, eta_two]
+    ring
 
 /-- 非平凡二次特征和为零：$\sum_{\gamma}\tilde\chi(\gamma)=0$。 -/
 theorem sum_chiTilde_eq_zero {n : ℕ} [NeZero n] [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
