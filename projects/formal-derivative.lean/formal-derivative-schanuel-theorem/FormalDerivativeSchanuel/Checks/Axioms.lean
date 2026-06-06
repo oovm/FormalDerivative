@@ -134,6 +134,7 @@ import FormalDerivativeSchanuel.Positive.KubotaEliminate
 import FormalDerivativeSchanuel.Positive.KubotaNormalize
 import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
 import FormalDerivativeSchanuel.Positive.KubotaEvaluation
+import FormalDerivativeSchanuel.Positive.RatFuncDegreeEigen
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1274,6 +1275,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.ratFuncCoeffFrob_theta
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.coeffRootEquiv_pow
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.coeffRootEquiv_theta_pow
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.ratFuncCoeffFrob_intDegree
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG_uG_sq
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG_uG_mul_wG
@@ -1368,3 +1370,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.fixed_relation_of_linear_difference
 #print axioms FormalDerivativeSchanuel.Kubota.aeval_twist_eq_eval₂
 #print axioms FormalDerivativeSchanuel.Kubota.aeval_twist_eq_zero_of_eval₂_eq_zero
+#print axioms FormalDerivativeSchanuel.Kubota.no_eigen_positive_power_of_intDegree
+#print axioms FormalDerivativeSchanuel.Kubota.intDegree_inv_X_sub_C
