@@ -97,4 +97,42 @@ theorem primeIdealSquarefreeOperator_single_of_le_one (v : HeightOneSpectrum R)
     rcases h' with h' | h' <;> simp [primeIdealWeight, h']
   rcases hweight with h' | h' <;> simp [h']
 
+/-- 若 `I+J=⊤`，任一素位不能同时整除 `I` 和 `J`，故至少一个权重为零。 -/
+theorem primeIdealWeight_eq_zero_or_eq_zero_of_isCoprime
+    (v : HeightOneSpectrum R) {I J : Ideal R} (hcop : IsCoprime I J) :
+    primeIdealWeight v I = 0 ∨ primeIdealWeight v J = 0 := by
+  by_cases hI : I = ⊥
+  · left
+    simp [primeIdealWeight, hI]
+  by_cases hJ : J = ⊥
+  · right
+    simp [primeIdealWeight, hJ]
+  have hnot : ¬(v.asIdeal ∣ I ∧ v.asIdeal ∣ J) := by
+    rintro ⟨hIdvd, hJdvd⟩
+    have hIle : I ≤ v.asIdeal := Ideal.dvd_iff_le.mp hIdvd
+    have hJle : J ≤ v.asIdeal := Ideal.dvd_iff_le.mp hJdvd
+    have htop : I ⊔ J ≤ v.asIdeal := sup_le hIle hJle
+    rw [hcop.sup_eq] at htop
+    exact v.isPrime.ne_top (top_le_iff.mp htop)
+  rw [not_and_or] at hnot
+  rcases hnot with hnot | hnot
+  · left
+    have hnm : ¬v.asIdeal ∣ I := hnot
+    unfold primeIdealWeight
+    rw [multiplicity_eq_zero_of_not_dvd hnm]
+    simp
+  · right
+    have hnm : ¬v.asIdeal ∣ J := hnot
+    unfold primeIdealWeight
+    rw [multiplicity_eq_zero_of_not_dvd hnm]
+    simp
+
+/-- **E2 的加法关系后果。** 互素两端的二阶乘积律中，交叉权重
+`2 e_I e_J` 逐素位消失；这正是相差一（更一般地 `I+J=⊤`）提供的简化。 -/
+theorem primeIdealWeight_mul_eq_of_isCoprime
+    (v : HeightOneSpectrum R) {I J : Ideal R} (hcop : IsCoprime I J) :
+    primeIdealWeight v I * primeIdealWeight v J = 0 := by
+  rcases primeIdealWeight_eq_zero_or_eq_zero_of_isCoprime v hcop with h | h <;>
+    rw [h] <;> ring
+
 end FormalDerivativeElementary
