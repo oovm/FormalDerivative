@@ -99,6 +99,17 @@ theorem int_card_squarefreePairLocal_two_two :
     natCard_quotient_intTwo]
   norm_num
 
+/-- 删除 `h∉P²` 条件的整数对照：`h=4∈(2)²` 时两个禁类重合，
+`Z/4` 中好类有 `3` 个而非 `2` 个。 -/
+theorem int_card_squarefreePairLocal_two_four :
+    Nat.card (SquarefreePairLocal intTwoSpectrum.asIdeal 4) = 3 := by
+  have h4 : (4 : ℤ) ∈ intTwoSpectrum.asIdeal ^ 2 := by
+    rw [intTwoSpectrum_asIdeal, Ideal.span_singleton_pow]
+    exact Ideal.mem_span_singleton.mpr ⟨1, by norm_num⟩
+  rw [card_squarefreePairLocal_eq_sq_sub_one_of_mem_sq intTwoSpectrum h4,
+    natCard_quotient_intTwo]
+  norm_num
+
 end Integers
 
 section NumberField
