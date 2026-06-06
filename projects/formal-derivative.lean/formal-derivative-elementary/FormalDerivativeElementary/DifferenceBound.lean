@@ -3,6 +3,7 @@ import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.NormNum
 
 /-!
 # 差积问题的分层组合下界
@@ -131,5 +132,11 @@ theorem residuePairCount_ge_balanced (Q : ℕ) (hQ : 0 < Q)
         simp [balancedPairLowerBound, Finset.sum_range_succ]
       rw [hrec]
       omega
+
+/-- 四点、剩余类基数二时的逐层下界：第一层为 `1`，第二层为 `1`，
+更高层为 `0`，总和为二。 -/
+theorem balancedPairLowerBound_two_four :
+    balancedPairLowerBound 2 4 = 2 := by
+  norm_num [balancedPairLowerBound, Finset.sum_range_succ]
 
 end FormalDerivativeElementary
