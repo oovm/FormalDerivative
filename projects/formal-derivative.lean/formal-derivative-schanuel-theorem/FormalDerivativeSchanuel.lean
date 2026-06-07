@@ -148,6 +148,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzModulePolyG
 import FormalDerivativeSchanuel.Positive.CarlitzModuleTopG
 import FormalDerivativeSchanuel.Positive.CarlitzModulePolyTopG
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
+import FormalDerivativeSchanuel.Positive.CarlitzThetaNonzero
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinaryG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedG
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelMixedN
@@ -167,3 +168,4 @@ import FormalDerivativeSchanuel.Positive.KubotaNormalize
 import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
 import FormalDerivativeSchanuel.Positive.KubotaEvaluation
 import FormalDerivativeSchanuel.Positive.RatFuncDegreeEigen
+import FormalDerivativeSchanuel.Positive.PellarinKubotaInstance
