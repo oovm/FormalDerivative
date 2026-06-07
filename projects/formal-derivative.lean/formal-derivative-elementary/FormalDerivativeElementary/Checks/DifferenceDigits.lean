@@ -1,0 +1,7 @@
+import FormalDerivativeElementary.DifferenceDigits
+
+#print axioms FormalDerivativeElementary.digitPoint_sub_mem_pow_iff
+#print axioms FormalDerivativeElementary.digitPoint_injective
+#print axioms FormalDerivativeElementary.residuePairCountAt_digitPoint
+#print axioms FormalDerivativeElementary.exists_injective_digitPoint_balanced
+#print axioms FormalDerivativeElementary.multiplicity_differenceProduct_digitPoint_eq_balanced_sum
