@@ -226,4 +226,142 @@ theorem gaussSum_mul_flip {n : ℕ} [NeZero n]
       _ = (3 ^ n : ℂ) := by
         rw [chiTilde_one, one_mul]
 
+/-- $\sum_{i<n}3^i=(3^n-1)/2$。 -/
+private lemma sum_pow_three' (n : ℕ) :
+    (∑ i ∈ Finset.range n, (3 : ℕ) ^ i) = (3 ^ n - 1) / 2 := by
+  have key : ∀ m : ℕ, (∑ i ∈ Finset.range m, (3 : ℕ) ^ i) * 2 + 1 = 3 ^ m := by
+    intro m
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+        rw [Finset.sum_range_succ, Nat.add_mul, pow_succ]
+        generalize (∑ i ∈ Finset.range m, (3 : ℕ) ^ i) = S at ih ⊢
+        generalize (3 : ℕ) ^ m = P at ih ⊢
+        omega
+  have h := key n
+  rw [Nat.mul_comm] at h
+  generalize (∑ i ∈ Finset.range n, (3 : ℕ) ^ i) = S at h ⊢
+  generalize (3 : ℕ) ^ n = P at h ⊢
+  exact (Nat.div_eq_of_eq_mul_left (by norm_num : (0 : ℕ) < 2) (by omega)).symm
+
+/-- $G' = \tilde\chi(-1)\,G$（变量替换 $\gamma=-\delta$）。 -/
+theorem gaussSumFlip_eq_chiTilde_neg {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] :
+    (gaussSumFlip (n := n)) =
+      chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) * gaussSum (n := n) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  calc (gaussSumFlip (n := n))
+      = ∑ δ : FiniteField.Extension (ZMod 3) 3 n,
+          psi (-Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (-δ)) *
+            chiTilde (-δ) := by
+        unfold gaussSumFlip
+        set e : Equiv (FiniteField.Extension (ZMod 3) 3 n)
+            (FiniteField.Extension (ZMod 3) 3 n) :=
+          { toFun := Neg.neg,
+            invFun := Neg.neg,
+            left_inv := fun _ => neg_neg _,
+            right_inv := fun _ => neg_neg _ }
+        simpa [e] using (Equiv.sum_comp e (fun γ =>
+          psi (-Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) γ) *
+            chiTilde γ)).symm
+      _ = ∑ δ : FiniteField.Extension (ZMod 3) 3 n,
+          psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) δ) *
+            (chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) * chiTilde δ) := by
+        apply Finset.sum_congr rfl
+        intro δ _
+        rw [map_neg, neg_neg,
+          show (-δ : FiniteField.Extension (ZMod 3) 3 n) =
+            (-1 : FiniteField.Extension (ZMod 3) 3 n) * δ from by ring, chiTilde_mul]
+      _ = chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) * gaussSum (n := n) := by
+        unfold gaussSum
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro δ _
+        rw [mul_left_comm]
+
+/-- **高斯和平方**：$G^2 = \tilde\chi(-1)\cdot 3^n$。 -/
+theorem gaussSum_sq {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (hn : 0 < n) :
+    (gaussSum (n := n)) * gaussSum (n := n) =
+      chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) * (3 ^ n : ℂ) := by
+  classical
+  have hflip := gaussSumFlip_eq_chiTilde_neg (n := n)
+  have h1 : chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) *
+      ((gaussSum (n := n)) * gaussSum (n := n)) = (3 ^ n : ℂ) := by
+    rw [← mul_assoc, ← hflip, mul_comm (gaussSumFlip (n := n)), gaussSum_mul_flip hn]
+  have hsq : chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) *
+      chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) = (1 : ℂ) :=
+    chiTilde_sq (-1) (neg_ne_zero.mpr one_ne_zero)
+  calc (gaussSum (n := n)) * gaussSum (n := n)
+      = chiTilde (-1) * (chiTilde (-1) * (gaussSum (n := n) * gaussSum (n := n))) := by
+        rw [← mul_assoc, hsq, one_mul]
+    _ = chiTilde (-1) * (3 ^ n : ℂ) := by rw [h1]
+
+/-- $n$ 为奇数（如 $n=3^k$）时 $\tilde\chi(-1) = -1$。 -/
+lemma chiTilde_neg_one_of_odd {n : ℕ} [NeZero n] (hodd : Odd n) :
+    chiTilde (-1 : FiniteField.Extension (ZMod 3) 3 n) = (-1 : ℂ) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  unfold chiTilde
+  have h2 := FiniteField.algebraMap_norm_eq_pow_sum (K := ZMod 3)
+    (L := FiniteField.Extension (ZMod 3) 3 n) (-1 : FiniteField.Extension (ZMod 3) 3 n)
+  have hfr : Module.finrank (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) = n := by
+    have := FiniteField.finrank_zmod_extension (k := ZMod 3) (p := 3) (n := n)
+    simpa using this
+  have h3card : Nat.card (ZMod 3) = 3 := by
+    rw [Nat.card_eq_fintype_card, ZMod.card]
+  rw [hfr, h3card, sum_pow_three'] at h2
+  obtain ⟨m, rfl⟩ := hodd
+  have hdvd : 2 ∣ 3 ^ (2 * m + 1) - 1 := by
+    have h1 : 3 ^ (2 * m + 1) % 2 = 1 := by
+      have hm : (3 : ℕ) ≡ 1 [MOD 2] := by decide
+      have h2 := Nat.ModEq.pow (2 * m + 1) hm
+      rw [one_pow, Nat.ModEq] at h2
+      rwa [Nat.mod_eq_of_lt (by norm_num : 1 < 2)] at h2
+    omega
+  have hM2 : 2 * ((3 ^ (2 * m + 1) - 1) / 2) = 3 ^ (2 * m + 1) - 1 :=
+    Nat.mul_div_cancel' hdvd
+  have h9 : ((3 : ℕ) ^ 2) ^ m ≡ 1 [MOD 4] := by
+    have h1 : (3 : ℕ) ^ 2 ≡ 1 [MOD 4] := by decide
+    convert Nat.ModEq.pow m h1 using 1
+    rw [one_pow]
+  have hmod : (3 : ℕ) ^ (2 * m + 1) % 4 = 3 := by
+    rw [Nat.ModEq] at h9
+    have heq : (3 : ℕ) ^ (2 * m + 1) = (3 ^ 2) ^ m * 3 := by
+      rw [pow_add, pow_mul, pow_one]
+    rw [heq, Nat.mul_mod, h9, show (1 : ℕ) % 4 = 1 from by decide,
+      show (3 : ℕ) % 4 = 3 from by decide]
+  have hpos : 0 < 3 ^ (2 * m + 1) := pow_pos (by norm_num) _
+  have hmod2 : (3 ^ (2 * m + 1) - 1) % 4 = 2 := by
+    omega
+  have hodd_exp : ((3 ^ (2 * m + 1) - 1) / 2) % 2 = 1 := by
+    omega
+  obtain ⟨t, ht⟩ : ∃ u, (3 ^ (2 * m + 1) - 1) / 2 = 2 * u + 1 := by
+    refine ⟨(3 ^ (2 * m + 1) - 1) / 2 / 2, ?_⟩
+    have h := Nat.div_add_mod ((3 ^ (2 * m + 1) - 1) / 2) 2
+    omega
+  have hpow : ((-1 : FiniteField.Extension (ZMod 3) 3 (2 * m + 1))) ^
+      ((3 ^ (2 * m + 1) - 1) / 2) = (-1 : FiniteField.Extension (ZMod 3) 3 (2 * m + 1)) := by
+    rw [ht, pow_add, pow_mul, pow_one]
+    simp
+  have hnorm : Algebra.norm (ZMod 3) (-1 : FiniteField.Extension (ZMod 3) 3 (2 * m + 1)) =
+      (-1 : ZMod 3) := by
+    refine (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 (2 * m + 1))).injective ?_
+    rw [h2, hpow]
+    exact ((algebraMap (ZMod 3)
+      (FiniteField.Extension (ZMod 3) 3 (2 * m + 1))).map_neg 1).symm
+  have hneg12 : ((-1 : ZMod 3) = (2 : ZMod 3)) := by
+    rw [neg_eq_iff_add_eq_zero]
+    have h : ((1 : ZMod 3) + 2 = (3 : ZMod 3)) := by norm_cast
+    rw [h]
+    simpa using (ZMod.natCast_self 3)
+  rw [hnorm, hneg12, eta_two]
+
+/-- $n$ 为奇数时 $G^2 = -3^n$。 -/
+theorem gaussSum_sq_neg {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (hn : 0 < n) (hodd : Odd n) :
+    (gaussSum (n := n)) * gaussSum (n := n) = (-(3 ^ n) : ℂ) := by
+  rw [gaussSum_sq hn, chiTilde_neg_one_of_odd hodd]
+  ring
+
 end FormalDerivativeParity
