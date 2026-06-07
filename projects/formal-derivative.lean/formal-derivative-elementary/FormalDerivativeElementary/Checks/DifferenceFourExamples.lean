@@ -1,0 +1,5 @@
+import FormalDerivativeElementary.DifferenceFourExamples
+
+#print axioms FormalDerivativeElementary.exists_four_point_difference_valuation_two
+#print axioms FormalDerivativeElementary.f2_exists_four_point_difference_valuation_two
+#print axioms FormalDerivativeElementary.gaussian_exists_four_point_difference_valuation_two
