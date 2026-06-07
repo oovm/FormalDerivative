@@ -11,3 +11,4 @@ import FormalDerivativeElementary.Checks.DifferenceValuation
 import FormalDerivativeElementary.Checks.DifferenceEquality
 import FormalDerivativeElementary.Checks.DifferenceFactorial
 import FormalDerivativeElementary.Checks.DifferenceDigits
+import FormalDerivativeElementary.Checks.DifferenceFourExamples
