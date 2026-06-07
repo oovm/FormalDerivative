@@ -226,4 +226,12 @@ theorem multiplicity_differenceProduct_int_range_eq_balanced_sum
   intro k hk
   exact residuePairCountAt_int_range p hp n k (Finset.mem_Ico.mp hk).1
 
+/-- 四点 `0,1,2,3` 在素位 `(2)` 上的差积重数为 `2`。 -/
+theorem multiplicity_differenceProduct_int_range_four :
+    multiplicity (intPrimeSpectrum 2 Nat.prime_two).asIdeal
+      (Ideal.span {differenceProduct (range 4) (fun i => (i : ℤ))}) = 2 := by
+  rw [multiplicity_differenceProduct_int_range_eq_legendre 2 4 2 Nat.prime_two
+    (Nat.log_lt_of_lt_pow (by norm_num) (by norm_num))]
+  norm_num [Finset.sum_range_succ, Finset.sum_Ico_eq_sum_range]
+
 end FormalDerivativeElementary
