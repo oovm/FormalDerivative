@@ -153,7 +153,7 @@ private lemma eta_one : eta 1 = (1 : ℂ) := by
   unfold eta
   rw [if_pos rfl]
 
-private lemma eta_two : eta 2 = (-1 : ℂ) := by
+lemma eta_two : eta 2 = (-1 : ℂ) := by
   unfold eta
   rw [if_neg (by decide : ¬((2 : ZMod 3) = 1)), if_pos rfl]
 
