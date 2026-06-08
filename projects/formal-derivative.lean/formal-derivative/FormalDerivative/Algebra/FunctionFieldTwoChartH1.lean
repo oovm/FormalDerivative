@@ -802,6 +802,11 @@ theorem twoChartH1_moduleFinite : Module.Finite F (twoChartH1 F K) := by
       (twoChartB01 F K).toSubmodule).mkQ), by rw [← Finset.coe_image]⟩
   exact Module.Finite.of_fg_top hfg
 
+/-- 一般函数域上 `H¹` 的有限维向量空间实例。 -/
+noncomputable instance twoChartH1FiniteDimensional :
+    FiniteDimensional F (twoChartH1 F K) :=
+  Module.Finite.of_fg_top (twoChartH1_moduleFinite F K).fg_top
+
 end Finite
 
 /-- 两图 Čech 模型的 Euler 特征 `finrank H0 - finrank H1`。 -/
