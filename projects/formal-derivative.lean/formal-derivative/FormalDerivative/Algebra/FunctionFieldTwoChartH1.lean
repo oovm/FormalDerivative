@@ -347,6 +347,166 @@ theorem twoChartBInf_le_B01 : twoChartBInf F K ≤ twoChartB01 F K := by
     ((mem_twoChartBInf F K).mp hz)
   exact ⟨n, (mem_twoChartB0 F K).mpr hn⟩
 
+/-! ## `B0` 元素在无穷远图表的极点阶数 -/
+
+/-- 在 `K` 中 `X * Y = 1`。 -/
+theorem twoChart_functionFieldX_mul_inv :
+    functionFieldX F K * functionFieldXInv F K = 1 :=
+  mul_inv_cancel₀ (functionFieldX_ne_zero F K)
+
+/-- `X⁻¹` 的幂就是 `Y` 的幂。 -/
+theorem twoChart_functionFieldXInv_pow_eq_inv (n : ℕ) :
+    functionFieldXInv F K ^ n = (functionFieldX F K ^ n)⁻¹ := by
+  rw [functionFieldXInv, inv_pow]
+
+/-- `X^n * Y^n = 1`。 -/
+theorem twoChart_functionFieldX_pow_mul_XInv_pow (n : ℕ) :
+    functionFieldX F K ^ n * functionFieldXInv F K ^ n = 1 := by
+  rw [← mul_pow, twoChart_functionFieldX_mul_inv, one_pow]
+
+/-- `Y^n * X^n = 1`。 -/
+theorem twoChart_functionFieldXInv_pow_mul_X_pow (n : ℕ) :
+    functionFieldXInv F K ^ n * functionFieldX F K ^ n = 1 := by
+  rw [mul_comm, twoChart_functionFieldX_pow_mul_XInv_pow F K n]
+
+/-- 固定 `b` 与极点界 `N` 时，可能贡献非零 H1 类的低次项
+`Y^k * b`，`k < N`。 -/
+noncomputable def twoChartLowPowers (b : K) (N : ℕ) : Finset K := by
+  classical
+  exact (Finset.range N).image fun k => functionFieldXInv F K ^ k * b
+
+/-- 若 `b ∈ B0`，则存在统一的 `N`，使 `Y^N * b ∈ B∞`。
+
+这里 `N` 可取 `b` 的某个 `F[X]`-首一整方程所有系数次数的最大值。注意不能对
+`B0` 的所有元素取同一个 `N`：例如 `X^m` 的极点阶数随 `m` 增长。 -/
+theorem exists_pow_functionFieldXInv_mul_mem_BInf_of_mem_B0 {b : K}
+    (hb : b ∈ twoChartB0 F K) :
+    ∃ N : ℕ, functionFieldXInv F K ^ N * b ∈ twoChartBInf F K := by
+  classical
+  obtain ⟨p, hpm, hp0⟩ := (mem_twoChartB0 F K).mp hb
+  let d : ℕ := p.natDegree
+  let N : ℕ := p.support.sup fun i => (p.coeff i).natDegree
+  have hN : ∀ i : ℕ, (p.coeff i).natDegree ≤ N := by
+    intro i
+    by_cases hi : i ∈ p.support
+    · exact Finset.le_sup (f := fun j => (p.coeff j).natDegree) hi
+    · rw [Finsupp.notMem_support_iff.mp hi]
+      simp
+  let A := infinityPolynomials F K
+  let e : Polynomial F ≃ₐ[F] A := infinityPolynomialsAlgEquiv F K
+  let M : ℕ → ℕ := fun i => N * (d - i)
+  let q : A[X] :=
+    ∑ i ∈ p.support, Polynomial.C (e ((p.coeff i).reflect (M i))) * Polynomial.X ^ i
+  have hcoeff_mul_X : ∀ i : ℕ,
+      algebraMap A K (e ((p.coeff i).reflect (M i))) * functionFieldX F K ^ M i =
+        algebraMap F[X] K (p.coeff i) := by
+    intro i
+    have hdeg : (p.coeff i).natDegree ≤ M i := by
+      by_cases hid : i = d
+      · subst i
+        rw [show p.coeff d = 1 by simpa [d] using hpm.coeff_natDegree]
+        simp [M]
+      · by_cases hi : i ∈ p.support
+        · have hidlt : i < d :=
+            (Polynomial.le_natDegree_of_mem_supp i hi).lt_of_ne hid
+          have hdi : 0 < d - i := Nat.sub_pos_of_lt hidlt
+          have hfactor : N ≤ M i := by
+            simpa [M, Nat.mul_comm] using Nat.le_mul_of_pos_left N hdi
+          exact (hN i).trans hfactor
+        · rw [Finsupp.notMem_support_iff.mp hi]
+          simp
+    letI : Invertible (functionFieldX F K) :=
+      invertibleOfNonzero (functionFieldX_ne_zero F K)
+    have hinv : ⅟(functionFieldX F K) = functionFieldXInv F K := by
+      rw [invOf_eq_inv]
+      rfl
+    have hr := Polynomial.eval₂_reflect_mul_pow (algebraMap F K)
+      (functionFieldX F K) (M i) (p.coeff i) hdeg
+    rw [hinv, eval₂_functionFieldX F K (p.coeff i)] at hr
+    change (e ((p.coeff i).reflect (M i)) : K) * functionFieldX F K ^ M i = _
+    rw [show e = infinityPolynomialsAlgEquiv F K from rfl,
+      twoChart_infinityPolynomialsAlgEquiv_apply_coe F K]
+    exact hr
+  have hMN : ∀ i ∈ p.support, N * i + M i = N * d := by
+    intro i hi
+    have hid : i ≤ d := Polynomial.le_natDegree_of_mem_supp i hi
+    rw [show M i = N * (d - i) from rfl, ← Nat.mul_add,
+      Nat.add_comm i (d - i), Nat.sub_add_cancel hid]
+  have hXYpow : ∀ m : ℕ, functionFieldX F K ^ m * functionFieldXInv F K ^ m = 1 := by
+    intro m
+    rw [← mul_pow, twoChart_functionFieldX_mul_inv, one_pow]
+  have hC : ∀ i : ℕ,
+      algebraMap A K (e ((p.coeff i).reflect (M i))) =
+        algebraMap F[X] K (p.coeff i) * functionFieldXInv F K ^ M i := by
+    intro i
+    calc
+      algebraMap A K (e ((p.coeff i).reflect (M i))) =
+          algebraMap A K (e ((p.coeff i).reflect (M i))) *
+            (functionFieldX F K ^ M i * functionFieldXInv F K ^ M i) := by
+        rw [hXYpow, mul_one]
+      _ = (algebraMap A K (e ((p.coeff i).reflect (M i))) *
+            functionFieldX F K ^ M i) * functionFieldXInv F K ^ M i := by ring
+      _ = algebraMap F[X] K (p.coeff i) * functionFieldXInv F K ^ M i := by
+        rw [hcoeff_mul_X i]
+  have hqroot : Polynomial.eval₂ (algebraMap A K) (functionFieldXInv F K ^ N * b) q = 0 := by
+    have hsum : Polynomial.eval₂ (algebraMap A K) (functionFieldXInv F K ^ N * b) q =
+        functionFieldXInv F K ^ (N * d) *
+          Polynomial.eval₂ (algebraMap F[X] K) b p := by
+      rw [show q = ∑ i ∈ p.support,
+          Polynomial.C (e ((p.coeff i).reflect (M i))) * Polynomial.X ^ i from rfl]
+      rw [Polynomial.eval₂_finsetSum]
+      simp only [Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_X_pow]
+      calc
+        ∑ i ∈ p.support,
+            algebraMap A K (e ((p.coeff i).reflect (M i))) *
+              (functionFieldXInv F K ^ N * b) ^ i =
+            ∑ i ∈ p.support, functionFieldXInv F K ^ (N * d) *
+              (algebraMap F[X] K (p.coeff i) * b ^ i) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [mul_pow, ← pow_mul, hC i]
+          have hpow : functionFieldXInv F K ^ (N * i) *
+                functionFieldXInv F K ^ M i =
+              functionFieldXInv F K ^ (N * d) := by
+            rw [← pow_add, hMN i hi]
+          calc
+            algebraMap F[X] K (p.coeff i) * functionFieldXInv F K ^ M i *
+                (functionFieldXInv F K ^ (N * i) * b ^ i) =
+              (functionFieldXInv F K ^ (N * i) * functionFieldXInv F K ^ M i) *
+                (algebraMap F[X] K (p.coeff i) * b ^ i) := by ring
+            _ = functionFieldXInv F K ^ (N * d) *
+                (algebraMap F[X] K (p.coeff i) * b ^ i) := by rw [hpow]
+        _ = functionFieldXInv F K ^ (N * d) *
+            Polynomial.eval₂ (algebraMap F[X] K) b p := by
+          rw [← Finset.mul_sum]
+          congr 1
+    rw [hsum, hp0, mul_zero]
+  have hqdeg : q.natDegree ≤ d := by
+    rw [show q = ∑ i ∈ p.support,
+        Polynomial.C (e ((p.coeff i).reflect (M i))) * Polynomial.X ^ i from rfl]
+    refine Polynomial.natDegree_sum_le_of_forall_le _ _ ?_
+    intro i hi
+    exact (Polynomial.natDegree_C_mul_X_pow_le _ i).trans
+      (Polynomial.le_natDegree_of_mem_supp i hi)
+  have hd_support : d ∈ p.support := by
+    rw [Polynomial.mem_support_iff, hpm.coeff_natDegree]
+    exact one_ne_zero
+  have hqcoeff : q.coeff d = 1 := by
+    rw [show q = ∑ i ∈ p.support,
+        Polynomial.C (e ((p.coeff i).reflect (M i))) * Polynomial.X ^ i from rfl]
+    rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single d]
+    · have hdcoeff : p.coeff d = 1 := by simpa [d] using hpm.coeff_natDegree
+      rw [show M d = 0 by simp [M], hdcoeff, Polynomial.reflect_one, pow_zero, map_one]
+      change (Polynomial.C (1 : A) * Polynomial.X ^ d).coeff d = 1
+      simp
+    · intro i hi hid
+      simp [Ne.symm hid]
+    · intro hd
+      exact (hd hd_support).elim
+  have hqm : q.Monic :=
+    Polynomial.monic_of_natDegree_le_of_coeff_eq_one d hqdeg hqcoeff
+  exact ⟨N, (mem_twoChartBInf F K).mpr ⟨q, hqm, hqroot⟩⟩
+
 /-- 两图之和 `B0 + B∞`，作为 `K` 的 `F`-子模。 -/
 noncomputable def twoChartSum : Submodule F K :=
   (twoChartB0 F K).toSubmodule + (twoChartBInf F K).toSubmodule
@@ -356,6 +516,127 @@ theorem twoChartSum_le_B01 : twoChartSum F K ≤ (twoChartB01 F K).toSubmodule :
   · exact twoChartB0_le_B01 F K
   · exact twoChartBInf_le_B01 F K
 
+/-- `B0` 中的 `b` 除以 `X^n` 后，必可写成 `B0`、`B∞` 与有限低次负幂项之和。
+
+更精确地：若 `n < N`，则 `Y^n*b` 本身是低次生成元；若 `N ≤ n`，写成
+`Y^(n-N)*(Y^N*b)` 后属于 `B∞`。 -/
+theorem powXInv_mul_mem_sum_add_span_lowPowers {b : K} {N n : ℕ}
+    (hN : functionFieldXInv F K ^ N * b ∈ twoChartBInf F K) :
+    functionFieldXInv F K ^ n * b ∈
+      twoChartSum F K ⊔ Submodule.span F (twoChartLowPowers F K b N) := by
+  by_cases hn : n < N
+  · exact Submodule.mem_sup_right (Submodule.subset_span (by
+      classical
+      exact Finset.mem_image.mpr ⟨n, Finset.mem_range.mpr hn, rfl⟩))
+  · have hnN : N ≤ n := Nat.le_of_not_gt hn
+    have hsplit : n = (n - N) + N := (Nat.sub_add_cancel hnN).symm
+    have hmem : functionFieldXInv F K ^ n * b ∈ twoChartBInf F K := by
+      rw [hsplit, pow_add, mul_assoc]
+      exact (twoChartBInf F K).mul_mem
+        (twoChartXInvPow_mem_BInf F K (n - N)) hN
+    exact Submodule.mem_sup_left (Submodule.mem_sup_right hmem)
+
+/-- 多项式系数与 `b∈B0` 相乘后，其 `X^n` 分母只产生有限个低次负幂类。 -/
+theorem powXInv_mul_polynomial_mul_mem_sum_add_span_lowPowers
+    {q : F[X]} {b : K} {N n : ℕ} (hb : b ∈ twoChartB0 F K)
+    (hN : functionFieldXInv F K ^ N * b ∈ twoChartBInf F K) :
+    functionFieldXInv F K ^ n * (algebraMap F[X] K q * b) ∈
+      twoChartSum F K ⊔ Submodule.span F (twoChartLowPowers F K b N) := by
+  haveI := twoChart_f_polynomial_k_tower F K
+  rw [q.as_sum_support_C_mul_X_pow, map_sum, Finset.sum_mul, Finset.mul_sum]
+  refine Submodule.sum_mem _ ?_
+  intro i hi
+  have hmap : algebraMap F[X] K (Polynomial.C (q.coeff i) * Polynomial.X ^ i) =
+      algebraMap F K (q.coeff i) * functionFieldX F K ^ i := by
+    rw [map_mul, map_pow, twoChart_algebraMap_X]
+    congr 1
+    exact (IsScalarTower.algebraMap_apply F F[X] K (q.coeff i)).symm
+  rw [hmap]
+  by_cases hin : i ≤ n
+  · have hnsplit : n = (n - i) + i := (Nat.sub_add_cancel hin).symm
+    have hterm : functionFieldXInv F K ^ (n - i) * b ∈
+        twoChartSum F K ⊔ Submodule.span F (twoChartLowPowers F K b N) :=
+      powXInv_mul_mem_sum_add_span_lowPowers F K hN
+    have heq : functionFieldXInv F K ^ n *
+          (algebraMap F K (q.coeff i) * functionFieldX F K ^ i * b) =
+        q.coeff i • (functionFieldXInv F K ^ (n - i) * b) := by
+      have hYn : functionFieldXInv F K ^ n =
+          functionFieldXInv F K ^ (n - i) * functionFieldXInv F K ^ i := by
+        rw [← pow_add]
+        exact congrArg _ (Nat.sub_add_cancel hin).symm
+      rw [hYn, Algebra.smul_def]
+      calc
+        functionFieldXInv F K ^ (n - i) * functionFieldXInv F K ^ i *
+            (algebraMap F K (q.coeff i) * functionFieldX F K ^ i * b) =
+          algebraMap F K (q.coeff i) *
+            (functionFieldXInv F K ^ (n - i) * b) *
+              (functionFieldXInv F K ^ i * functionFieldX F K ^ i) := by ring
+        _ = algebraMap F K (q.coeff i) *
+            (functionFieldXInv F K ^ (n - i) * b) := by
+          rw [twoChart_functionFieldXInv_pow_mul_X_pow]
+          ring
+    rw [heq]
+    exact Submodule.smul_mem _ _ hterm
+  · have hni : n < i := Nat.lt_of_not_ge hin
+    have hisplit : i = (i - n) + n := (Nat.sub_add_cancel (Nat.le_of_lt hni)).symm
+    have hb0 : functionFieldX F K ^ (i - n) * b ∈ twoChartB0 F K :=
+      (twoChartB0 F K).mul_mem
+        (functionFieldX_pow_mem_twoChartB0 F K (i - n)) hb
+    have hterm : functionFieldX F K ^ (i - n) * b ∈
+        twoChartSum F K ⊔ Submodule.span F (twoChartLowPowers F K b N) :=
+      Submodule.mem_sup_left (Submodule.mem_sup_left hb0)
+    have heq : functionFieldXInv F K ^ n *
+          (algebraMap F K (q.coeff i) * functionFieldX F K ^ i * b) =
+        q.coeff i • (functionFieldX F K ^ (i - n) * b) := by
+      have hXi : functionFieldX F K ^ i =
+          functionFieldX F K ^ (i - n) * functionFieldX F K ^ n := by
+        rw [← pow_add]
+        exact congrArg _ (Nat.sub_add_cancel (Nat.le_of_lt hni)).symm
+      rw [hXi, Algebra.smul_def]
+      calc
+        functionFieldXInv F K ^ n *
+            (algebraMap F K (q.coeff i) *
+              (functionFieldX F K ^ (i - n) * functionFieldX F K ^ n) * b) =
+          algebraMap F K (q.coeff i) * (functionFieldX F K ^ (i - n) * b) *
+            (functionFieldX F K ^ n * functionFieldXInv F K ^ n) := by ring
+        _ = algebraMap F K (q.coeff i) *
+            (functionFieldX F K ^ (i - n) * b) := by
+          rw [twoChart_functionFieldX_pow_mul_XInv_pow]
+          ring
+    rw [heq]
+    exact Submodule.smul_mem _ _ hterm
+
+/-- 对每个 `b ∈ B0` 选取一个极点界 `N_b`。 -/
+noncomputable def twoChartPoleBound (b : ringOfIntegers F K) : ℕ :=
+  Classical.choose (exists_pow_functionFieldXInv_mul_mem_BInf_of_mem_B0 F K b.2)
+
+theorem twoChartPoleBound_spec (b : ringOfIntegers F K) :
+    functionFieldXInv F K ^ twoChartPoleBound F K b * (b : K) ∈
+      twoChartBInf F K :=
+  Classical.choose_spec (exists_pow_functionFieldXInv_mul_mem_BInf_of_mem_B0 F K b.2)
+
+/-- 由有限个整数环生成元的低次负幂组成的有限集。 -/
+noncomputable def twoChartH1Generators (s : Finset (ringOfIntegers F K)) : Finset K := by
+  classical
+  exact s.biUnion fun b => twoChartLowPowers F K (b : K) (twoChartPoleBound F K b)
+
+theorem twoChartLowPowers_subset_B01 (b : ringOfIntegers F K) (N : ℕ) :
+    (twoChartLowPowers F K (b : K) N : Set K) ⊆
+      (twoChartB01 F K : Set K) := by
+  intro x hx
+  classical
+  obtain ⟨k, _, rfl⟩ := Finset.mem_image.mp hx
+  refine ⟨k, ?_⟩
+  rw [← mul_assoc, twoChart_functionFieldX_pow_mul_XInv_pow F K k, one_mul]
+  exact b.2
+
+theorem twoChartH1Generators_subset_B01 (s : Finset (ringOfIntegers F K)) :
+    (twoChartH1Generators F K s : Set K) ⊆ (twoChartB01 F K : Set K) := by
+  intro x hx
+  classical
+  obtain ⟨b, hb, hxb⟩ := Finset.mem_biUnion.mp hx
+  exact twoChartLowPowers_subset_B01 F K b _ hxb
+
 /-- `H0 = B0 ∩ B∞`。 -/
 noncomputable def twoChartH0 : Submodule F K :=
   (twoChartB0 F K).toSubmodule ⊓ (twoChartBInf F K).toSubmodule
@@ -364,6 +645,164 @@ noncomputable def twoChartH0 : Submodule F K :=
 noncomputable abbrev twoChartH1 : Type _ :=
   (twoChartB01 F K).toSubmodule ⧸
     ((twoChartSum F K).submoduleOf (twoChartB01 F K).toSubmodule)
+
+section Finite
+
+/-- 整数环在 `F[X]` 上有限，这是一般函数域的标准有限性定理。 -/
+theorem twoChart_ringOfIntegers_moduleFinite :
+    Module.Finite F[X] (ringOfIntegers F K) :=
+  IsIntegralClosure.finite F[X] F⟮X⟯ K (ringOfIntegers F K)
+
+/-- 任意 `z ∈ B01` 都属于 `B0+B∞` 与有限低次项生成的 F-子模之和。 -/
+theorem twoChartB01_le_sum_sup_span_generators
+    (s : Finset (ringOfIntegers F K))
+    (hs : Submodule.span F[X] (s : Set (ringOfIntegers F K)) = ⊤) :
+    (twoChartB01 F K).toSubmodule ≤
+      twoChartSum F K ⊔ Submodule.span F (twoChartH1Generators F K s : Set K) := by
+  classical
+  intro z hz
+  obtain ⟨n, hn⟩ := (mem_twoChartB01_iff F K).mp hz
+  have hn0 : IsIntegral F[X] (functionFieldX F K ^ n * z) :=
+    (mem_twoChartB0 F K).mp hn
+  let b : ringOfIntegers F K := ⟨functionFieldX F K ^ n * z, hn0⟩
+  have hb_span : b ∈ Submodule.span F[X] (s : Set (ringOfIntegers F K)) := by
+    rw [hs]
+    exact Submodule.mem_top
+  obtain ⟨c, hcsub, hcsum⟩ := Submodule.mem_span_finset.mp (show
+      b ∈ Submodule.span F[X] (↑s : Set (ringOfIntegers F K)) from hb_span)
+  have hbK : (b : K) = ∑ x ∈ s, algebraMap F[X] K (c x) * (x : K) := by
+    have h := congrArg (algebraMap (ringOfIntegers F K) K) hcsum
+    rw [map_sum] at h
+    refine h.symm.trans ?_
+    apply Finset.sum_congr rfl
+    intro x hx
+    rw [Algebra.smul_def, map_mul,
+      ← IsScalarTower.algebraMap_apply F[X] (ringOfIntegers F K) K]
+    rfl
+  have hbdef : (b : K) = functionFieldX F K ^ n * z := rfl
+  have hz_eq : z = functionFieldXInv F K ^ n * (b : K) := by
+    have hXn : functionFieldX F K ^ n ≠ 0 :=
+      pow_ne_zero n (functionFieldX_ne_zero F K)
+    rw [hbdef, twoChart_functionFieldXInv_pow_eq_inv]
+    field_simp [hXn]
+  rw [hz_eq, hbK, Finset.mul_sum]
+  refine Submodule.sum_mem _ ?_
+  intro x hx
+  have hdecomp := powXInv_mul_polynomial_mul_mem_sum_add_span_lowPowers F K
+    x.2 (twoChartPoleBound_spec F K x) (q := c x) (n := n)
+  have hmono : Submodule.span F (twoChartLowPowers F K (x : K)
+      (twoChartPoleBound F K x) : Set K) ≤
+      Submodule.span F (twoChartH1Generators F K s : Set K) := by
+    apply Submodule.span_mono
+    intro y hy
+    exact Finset.mem_coe.mpr (Finset.mem_biUnion.mpr
+      ⟨x, hx, Finset.mem_coe.mp hy⟩)
+  exact sup_le_sup_left hmono (twoChartSum F K) hdecomp
+
+/-- 有限生成元的商模像张成整个 `H1`。 -/
+theorem twoChartH1_span_image_generators
+    (s : Finset (ringOfIntegers F K))
+    (hs : Submodule.span F[X] (s : Set (ringOfIntegers F K)) = ⊤) :
+    ∃ G : Finset (twoChartB01 F K).toSubmodule,
+      Submodule.map (twoChartB01 F K).toSubmodule.subtype
+          (Submodule.span F (G : Set (twoChartB01 F K))) =
+        Submodule.span F (twoChartH1Generators F K s : Set K) ∧
+      G.card ≤ (twoChartH1Generators F K s).card ∧
+      (⊤ : Submodule F (twoChartH1 F K)) =
+        Submodule.span F (((twoChartSum F K).submoduleOf
+          (twoChartB01 F K).toSubmodule).mkQ '' (G : Set _)) := by
+  classical
+  let D : Submodule F (twoChartB01 F K).toSubmodule :=
+    (twoChartSum F K).submoduleOf (twoChartB01 F K).toSubmodule
+  let G : Finset (twoChartB01 F K).toSubmodule :=
+    (twoChartH1Generators F K s).attach.image fun x =>
+      ⟨x.1, twoChartH1Generators_subset_B01 F K s x.2⟩
+  have hGval : ∀ z : (twoChartB01 F K).toSubmodule, z ∈ G →
+      (z : K) ∈ twoChartH1Generators F K s := by
+    intro z hz
+    obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp hz
+    exact x.2
+  have hspanG : Submodule.map (twoChartB01 F K).toSubmodule.subtype
+      (Submodule.span F (G : Set (twoChartB01 F K))) =
+      Submodule.span F (twoChartH1Generators F K s : Set K) := by
+    rw [Submodule.map_span]
+    congr 1
+    ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      exact hGval w hw
+    · intro hz
+      let z0 : (twoChartB01 F K).toSubmodule :=
+        ⟨z, twoChartH1Generators_subset_B01 F K s hz⟩
+      have hzG : z0 ∈ G := by
+        refine Finset.mem_image.mpr ⟨⟨z, hz⟩, Finset.mem_attach _ _, ?_⟩
+        rfl
+      exact ⟨z0, hzG, rfl⟩
+  have hcover : (⊤ : Submodule F (twoChartB01 F K).toSubmodule) ≤
+      D ⊔ Submodule.span F (G : Set (twoChartB01 F K)) := by
+    intro z _
+    have hzK : (z : K) ∈ twoChartSum F K ⊔
+        Submodule.span F (twoChartH1Generators F K s : Set K) :=
+      twoChartB01_le_sum_sup_span_generators F K s hs z.2
+    rw [Submodule.mem_sup] at hzK
+    obtain ⟨u, hu, v, hv, huv⟩ := hzK
+    have hu01 : u ∈ twoChartB01 F K := twoChartSum_le_B01 F K hu
+    have hspanB01 : Submodule.span F (twoChartH1Generators F K s : Set K) ≤
+        (twoChartB01 F K).toSubmodule := by
+      rw [Submodule.span_le]
+      intro w hw
+      exact twoChartH1Generators_subset_B01 F K s hw
+    have hv01 : v ∈ twoChartB01 F K := hspanB01 hv
+    have hz_decomp : z = (⟨u, hu01⟩ + ⟨v, hv01⟩ :
+        (twoChartB01 F K).toSubmodule) := by
+      apply Subtype.ext
+      exact huv.symm
+    rw [hz_decomp]
+    exact Submodule.add_mem_sup hu (by
+      have hv' : (⟨v, hv01⟩ : (twoChartB01 F K).toSubmodule) ∈
+          Submodule.span F (G : Set (twoChartB01 F K)) := by
+        have hmapv : v ∈ Submodule.map (twoChartB01 F K).toSubmodule.subtype
+            (Submodule.span F (G : Set (twoChartB01 F K))) := by
+          rw [hspanG]
+          exact hv
+        obtain ⟨w, hw, hwv⟩ := Submodule.mem_map.mp hmapv
+        convert hw using 1
+        exact Subtype.ext hwv.symm
+      exact hv')
+  let π : (twoChartB01 F K).toSubmodule →ₗ[F] twoChartH1 F K := D.mkQ
+  have hπsurj : Function.Surjective π := D.mkQ_surjective
+  have hmap_span : Submodule.map π (Submodule.span F (G : Set _)) =
+      Submodule.span F (π '' (G : Set _)) := Submodule.map_span π _
+  have htop : (⊤ : Submodule F (twoChartH1 F K)) =
+      Submodule.span F (π '' (G : Set _)) := by
+    rw [← LinearMap.range_eq_top.mpr hπsurj, ← Submodule.map_top]
+    rw [show (⊤ : Submodule F (twoChartB01 F K).toSubmodule) =
+        D ⊔ Submodule.span F (G : Set _) from (top_le_iff.mp hcover).symm]
+    rw [Submodule.map_sup, hmap_span]
+    have hD : Submodule.map π D = ⊥ := by
+      rw [eq_bot_iff]
+      intro y hy
+      obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy
+      exact Submodule.Quotient.mk_eq_zero D |>.mpr hx
+    rw [hD, bot_sup_eq]
+  have hGcard : G.card ≤ (twoChartH1Generators F K s).card := by
+    dsimp [G]
+    exact Finset.card_image_le.trans (by simp)
+  exact ⟨G, hspanG, hGcard, htop⟩
+
+/-- 一般函数域上两图 Čech 模型的 `H1` 是有限维 F-向量空间。 -/
+theorem twoChartH1_moduleFinite : Module.Finite F (twoChartH1 F K) := by
+  classical
+  haveI hfin := twoChart_ringOfIntegers_moduleFinite F K
+  obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := F[X]) (M := ringOfIntegers F K)
+  obtain ⟨G, -, -, htop⟩ := twoChartH1_span_image_generators F K s hs
+  have hfg : (⊤ : Submodule F (twoChartH1 F K)).FG := by
+    rw [htop]
+    exact ⟨G.image (((twoChartSum F K).submoduleOf
+      (twoChartB01 F K).toSubmodule).mkQ), by rw [← Finset.coe_image]⟩
+  exact Module.Finite.of_fg_top hfg
+
+end Finite
 
 /-- 两图 Čech 模型的 Euler 特征 `finrank H0 - finrank H1`。 -/
 noncomputable def twoChartChi : ℤ :=

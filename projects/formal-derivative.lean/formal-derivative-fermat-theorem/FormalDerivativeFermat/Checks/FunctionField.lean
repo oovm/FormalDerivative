@@ -572,6 +572,7 @@ open FormalDerivative
 #print axioms twoChartH1_ratFunc_finrank
 #print axioms twoChartChi_ratFunc
 #print axioms twoChartArithmeticGenus_ratFunc
+#print axioms twoChartH1_moduleFinite
 /-! ## 理想商维数与范数次数（T44） -/
 
 #print axioms finrank_quotient_primePow
