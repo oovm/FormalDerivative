@@ -1279,6 +1279,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.coeffRootEquiv_pow
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.coeffRootEquiv_theta_pow
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.ratFuncCoeffFrob_intDegree
+#print axioms FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist.ratFuncRootEquiv_intDegree
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG_uG_sq
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.logBetaEvalG_uG_mul_wG
@@ -1377,3 +1378,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.no_eigen_positive_power_of_intDegree
 #print axioms FormalDerivativeSchanuel.Kubota.intDegree_inv_X_sub_C
 #print axioms FormalDerivativeSchanuel.Positive.PellarinKubotaInstance.no_eigen_weight_positive_power
+#print axioms FormalDerivativeSchanuel.Positive.PellarinKubotaInstance.no_eigen_closedWeight_positive_power
