@@ -18,6 +18,8 @@ open RatFunc
 open FormalDerivativeSchanuel.Kubota
 open CarlitzCoeffTwist
 
+open FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist
+
 variable (F : Type*) [Field F]
 
 /-- 外层函数域 `F(θ)(t)`。 -/
@@ -48,6 +50,41 @@ theorem no_eigen_weight_positive_power (q : ℕ) [NeZero q] {n : ℕ} (hn : n �
   exact no_eigen_positive_power_of_intDegree (ratFuncCoeffFrob F q)
     (ratFuncCoeffFrob_intDegree F q) (weight_ne_zero F)
     (by rw [intDegree_weight]; norm_num) hn hx
+
+/-- 系数代数闭包上的函数域 `U(t)`。 -/
+abbrev ClosedFunctionField := RatFunc (CoeffAlgebraicClosure F)
+
+/-- `θ` 在 `U` 中的像。 -/
+noncomputable def thetaClosed : CoeffAlgebraicClosure F :=
+  algebraMap (ThetaField F) (CoeffAlgebraicClosure F) (theta F)
+
+/-- `U(t)` 中的 Pellarin 权重。 -/
+noncomputable def closedWeight : ClosedFunctionField F :=
+  (RatFunc.X - RatFunc.C (thetaClosed F))⁻¹
+
+theorem closedWeight_ne_zero : closedWeight F ≠ 0 := by
+  apply inv_ne_zero
+  intro h
+  have hdeg : intDegree (RatFunc.X - RatFunc.C (thetaClosed F) : ClosedFunctionField F) = 1 :=
+    intDegree_X_sub_C (thetaClosed F)
+  rw [h, intDegree_zero] at hdeg
+  norm_num at hdeg
+
+theorem intDegree_closedWeight : intDegree (closedWeight F) = -1 :=
+  intDegree_inv_X_sub_C (thetaClosed F)
+
+/-- 取根自同构下，Pellarin 权重的正幂无非零特征向量。 -/
+theorem no_eigen_closedWeight_positive_power
+    (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    {n : ℕ} (hn : n ≠ 0) {x : ClosedFunctionField F}
+    (hx : ratFuncRootEquiv F p f x = closedWeight F ^ n * x) : x = 0 := by
+  exact no_eigen_positive_power_of_intDegree
+    (K := CoeffAlgebraicClosure F)
+    (σ := ratFuncRootEquiv F p f)
+    (hσ := ratFuncRootEquiv_intDegree F p f)
+    (a := closedWeight F)
+    (closedWeight_ne_zero F)
+    (by rw [intDegree_closedWeight]; norm_num) hn hx
 
 end PellarinKubotaInstance
 end Positive
