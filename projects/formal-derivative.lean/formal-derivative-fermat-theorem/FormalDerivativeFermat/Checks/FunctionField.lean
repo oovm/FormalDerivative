@@ -65,6 +65,7 @@ import FormalDerivative.Algebra.FunctionFieldInfinityDifferentRelNorm
 import FormalDerivative.Algebra.FunctionFieldInfinityRelNormDegree
 import FormalDerivative.Algebra.FunctionFieldLatticeIndex
 import FormalDerivative.Algebra.FunctionFieldTwoChartH1
+import FormalDerivative.Algebra.FunctionFieldIdealQuotientDegree
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -571,3 +572,9 @@ open FormalDerivative
 #print axioms twoChartH1_ratFunc_finrank
 #print axioms twoChartChi_ratFunc
 #print axioms twoChartArithmeticGenus_ratFunc
+/-! ## 理想商维数与范数次数（T44） -/
+
+#print axioms finrank_quotient_primePow
+#print axioms finrank_quotient_eq_sum_multiplicity
+#print axioms finrank_quotient_eq_natDegree_relNorm
+#print axioms finrank_differentIdeal_quotient_eq_fullDivisorDegree
