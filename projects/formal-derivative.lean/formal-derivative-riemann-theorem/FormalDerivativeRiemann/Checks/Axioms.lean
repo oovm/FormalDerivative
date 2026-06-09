@@ -1781,3 +1781,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.irreducible_map_ringEquiv_iff
 #print axioms FormalDerivativeRiemann.Kummer.image_map_monicFinsetQ
 #print axioms FormalDerivativeRiemann.Kummer.image_map_irrMonicFinsetQ
+
+-- Frobenius 协变与 AQ 不变性（逻辑块 S54）
+#print axioms FormalDerivativeRiemann.Kummer.kummerChar_pow_apply
+#print axioms FormalDerivativeRiemann.Kummer.kummerRes_map_ringEquiv_pow
+#print axioms FormalDerivativeRiemann.Kummer.AQ_eq_of_map_ringEquiv_pow
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_eq_of_AQ_pow
