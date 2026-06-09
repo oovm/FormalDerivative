@@ -1,3 +1,6 @@
-import FormalDerivativeSylvester.PerfectPolynomials
+import FormalDerivativeSylvester
 
 #print axioms FormalDerivativeSylvester.oddPerfect_exists_square_root
+#print axioms FormalDerivativeSylvester.polynomialPrimeDerivation_mul_single
+#print axioms FormalDerivativeSylvester.oddPerfect_multiplicity_even
+#print axioms FormalDerivativeSylvester.no_oddPerfect_primePow

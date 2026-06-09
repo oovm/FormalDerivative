@@ -1,5 +1,6 @@
 import FormalDerivativeSylvester.PerfectPolynomials
 import FormalDerivativeSylvester.PolynomialDerivation
+import FormalDerivativeSylvester.OnePrime
 
 /-!
 # Sylvester 函数域专题
