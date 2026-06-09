@@ -1,0 +1,3 @@
+import FormalDerivativeSylvester.PerfectPolynomials
+
+#print axioms FormalDerivativeSylvester.oddPerfect_exists_square_root
