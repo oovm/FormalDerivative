@@ -235,6 +235,7 @@ import FormalDerivativeRiemann.KummerCubicNonSplitWeil
 import FormalDerivativeRiemann.KummerCubicFrobChar
 import FormalDerivativeRiemann.KummerFrobFinset
 import FormalDerivativeRiemann.KummerFrobAQ
+import FormalDerivativeRiemann.KummerCubicFrobL
 import FormalDerivativeRiemann.KummerGenLSeries
 import FormalDerivativeRiemann.KummerSplitRHGen
 import FormalDerivativeRiemann.KummerPowerSumBound
