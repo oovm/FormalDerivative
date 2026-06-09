@@ -1,0 +1,23 @@
+name = "formalDerivativeSylvester"
+version = "0.1.0"
+packagesDir = "../formal-derivative/.lake/packages"
+defaultTargets = ["FormalDerivativeSylvester", "FormalDerivativeSylvester.Checks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "formalDerivative"
+path = "../formal-derivative"
+
+[[require]]
+name = "formalDerivativeElementary"
+path = "../formal-derivative-elementary"
+
+[[lean_lib]]
+name = "FormalDerivativeSylvester"
+
+[[lean_lib]]
+name = "FormalDerivativeSylvester.Checks"
