@@ -67,6 +67,7 @@ import FormalDerivative.Algebra.FunctionFieldLatticeIndex
 import FormalDerivative.Algebra.FunctionFieldTwoChartH1
 import FormalDerivative.Algebra.FunctionFieldIdealQuotientDegree
 import FormalDerivative.Algebra.FunctionFieldDiscriminantDegree
+import FormalDerivative.Algebra.FunctionFieldInfinityIdealQuotientDegree
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -585,3 +586,9 @@ open FormalDerivative
 #print axioms finrank_differentInverse_quotient_eq_differentIdeal_quotient
 #print axioms finrank_differentIdeal_quotient_eq_natDegree_discA
 #print axioms natDegree_discA_eq_fullDivisorDegree_differentDivisor
+/-! ## 无穷图一般商维数与判别式次数（T45∞） -/
+
+#print axioms infinity_finrank_quotient_eq_degY_relNorm
+#print axioms infinity_finrank_differentInverse_quotient_eq_differentIdeal_quotient
+#print axioms infinity_finrank_differentIdeal_quotient_eq_degY_discA
+#print axioms natCast_degY_infinityDiscA_eq_infinityDivisorDegree
