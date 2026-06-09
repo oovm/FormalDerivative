@@ -69,6 +69,7 @@ import FormalDerivative.Algebra.FunctionFieldIdealQuotientDegree
 import FormalDerivative.Algebra.FunctionFieldDiscriminantDegree
 import FormalDerivative.Algebra.FunctionFieldInfinityIdealQuotientDegree
 import FormalDerivative.Algebra.FunctionFieldTwoChartEuler
+import FormalDerivative.Algebra.FunctionFieldInfinityZeroPart
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -596,3 +597,7 @@ open FormalDerivative
 /-! ## 对角 Laurent 模型的 Euler 公式 -/
 
 #print axioms TwoChartMonomial.diagonal_chi
+/-! ## 无穷远 `Y=0` 支撑筛选 -/
+
+#print axioms infinityEinftySharp_eq_differentZeroPart_sub
+#print axioms infinityDivisorDegree_principalZeroPart
