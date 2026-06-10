@@ -1798,3 +1798,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNumSingle_zero_RH
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNumSingle_critical_line
 #print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNum_eq_sq_single
+
+-- 非分裂底域实际逐层 zeta 的 ODE（逻辑块 S57a）
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplitLayer_odd
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplitLayer_even
+#print axioms FormalDerivativeRiemann.Kummer.derivative_cubicNonSplitSSer
+#print axioms FormalDerivativeRiemann.Kummer.hasSubst_cubicNonSplitSSer
+#print axioms FormalDerivativeRiemann.Kummer.constantCoeff_cubicNonSplitSSer
+#print axioms FormalDerivativeRiemann.Kummer.constantCoeff_cubicNonSplitZeta
+#print axioms FormalDerivativeRiemann.Kummer.derivative_cubicNonSplitZeta
