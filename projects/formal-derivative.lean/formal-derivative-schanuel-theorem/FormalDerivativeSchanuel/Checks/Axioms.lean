@@ -1388,3 +1388,6 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_interpolationExponent_lt
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_interpolationTermAt_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_interpolationTermAt
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.interpolationDenomAt_theta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.interpolationTermAt_theta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.pellarinLAt_theta
