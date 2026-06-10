@@ -1793,3 +1793,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.map_frobK2_map
 #print axioms FormalDerivativeRiemann.Kummer.AQ_eq_sq_of_nonSplit
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_eq_sq_of_nonSplit
+
+-- 非分裂底域的单因子候选分子（逻辑块 S56）
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNumSingle_zero_RH
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNumSingle_critical_line
+#print axioms FormalDerivativeRiemann.Kummer.cubicKummerEvenNum_eq_sq_single
