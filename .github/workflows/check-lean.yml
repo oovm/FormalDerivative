@@ -80,7 +80,7 @@ jobs:
         shell: pwsh
         run: |
           $target = (Resolve-Path projects/formal-derivative.lean/formal-derivative/.lake/packages).Path
-          foreach ($name in @('formal-derivative-goldbach-theorem', 'formal-derivative-elementary', 'formal-derivative-schanuel-theorem', 'formal-derivative-fermat-theorem')) {
+          foreach ($name in @('formal-derivative-goldbach-theorem', 'formal-derivative-elementary', 'formal-derivative-schanuel-theorem', 'formal-derivative-fermat-theorem', 'formal-derivative-sylvester-theorem')) {
             $dir = "projects/formal-derivative.lean/$name"
             New-Item -ItemType Directory -Force "$dir/.lake" | Out-Null
             New-Item -ItemType Junction -Path "$dir/.lake/packages" -Target $target | Out-Null
@@ -89,7 +89,7 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          for name in formal-derivative-goldbach-theorem formal-derivative-elementary formal-derivative-schanuel-theorem formal-derivative-fermat-theorem; do
+          for name in formal-derivative-goldbach-theorem formal-derivative-elementary formal-derivative-schanuel-theorem formal-derivative-fermat-theorem formal-derivative-sylvester-theorem; do
             dir="projects/formal-derivative.lean/$name"
             mkdir -p "$dir/.lake"
             cp -al projects/formal-derivative.lean/formal-derivative/.lake/packages "$dir/.lake/packages"
@@ -114,3 +114,7 @@ jobs:
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-collatz-theorem
         run: lake build
+      - name: Build Sylvester and audit axioms
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative-sylvester-theorem
+        run: lake build FormalDerivativeSylvester.Checks
