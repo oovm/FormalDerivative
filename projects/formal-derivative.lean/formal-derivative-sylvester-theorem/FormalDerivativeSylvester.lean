@@ -2,6 +2,9 @@ import FormalDerivativeSylvester.PerfectPolynomials
 import FormalDerivativeSylvester.PolynomialDerivation
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
+import FormalDerivativeSylvester.TwoPrimes
+import FormalDerivativeSylvester.TwoPrimeEquations
+import FormalDerivativeSylvester.TwoPrimeContradiction
 
 /-!
 # Sylvester 函数域专题
