@@ -5,3 +5,7 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.oddPerfect_multiplicity_even
 #print axioms FormalDerivativeSylvester.no_oddPerfect_primePow
 #print axioms FormalDerivativeSylvester.oddPerfect_exists_two_distinct_primes
+#print axioms FormalDerivativeSylvester.monicDivisorSum_two_pow
+#print axioms FormalDerivativeSylvester.geomSum_P_eq_Q_pow
+#print axioms FormalDerivativeSylvester.no_oddPerfect_two_pow
+#print axioms FormalDerivativeSylvester.oddPerfect_exists_three_distinct_primes
