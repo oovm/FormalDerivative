@@ -1396,6 +1396,14 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.interpolationDenomAt_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.interpolationTermAt_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.pellarinLAt_theta
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.theta_exponent_lt_card_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.neg_one_weight_lt_card
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_interpolationTermAt_uG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_interpolationTermAt_wG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.pellarinLAt_theta_uG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.pellarinLAt_theta_wG
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.lamG₁_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.lamG₂_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.PellarinDiff.alpha_pow_succ_of_root
 #print axioms FormalDerivativeSchanuel.Positive.PellarinDiff.alpha_denom_succ
 #print axioms FormalDerivativeSchanuel.Positive.PellarinDiff.alpha_term_succ_of_roots
