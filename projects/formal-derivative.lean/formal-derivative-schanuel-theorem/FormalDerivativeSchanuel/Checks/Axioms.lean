@@ -1377,6 +1377,13 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.fixed_relation_of_linear_difference
 #print axioms FormalDerivativeSchanuel.Kubota.aeval_twist_eq_eval₂
 #print axioms FormalDerivativeSchanuel.Kubota.aeval_twist_eq_zero_of_eval₂_eq_zero
+#print axioms FormalDerivativeSchanuel.Kubota.monomialValue
+#print axioms FormalDerivativeSchanuel.Kubota.eval₂_id_eq_sum_support
+#print axioms FormalDerivativeSchanuel.Kubota.aeval_eq_eval₂_id
+#print axioms FormalDerivativeSchanuel.Kubota.exists_monomial_linear_relation
+#print axioms FormalDerivativeSchanuel.Kubota.sum_support_C_mul_monomialPolynomial
+#print axioms FormalDerivativeSchanuel.Kubota.eval₂_id_sum_support_eq_zero
+#print axioms FormalDerivativeSchanuel.Kubota.exists_formal_monomial_family
 #print axioms FormalDerivativeSchanuel.Kubota.no_eigen_positive_power_of_intDegree
 #print axioms FormalDerivativeSchanuel.Kubota.intDegree_inv_X_sub_C
 #print axioms FormalDerivativeSchanuel.Kubota.intDegree_add_eq_left_of_gt
