@@ -199,6 +199,120 @@ theorem sqrtFiveExample_contentIdeal :
     · exact htwo_content
     · exact halpha_content
 
+/-- 蓝图指定的多项式 `F=2+(1+√-5)X`。 -/
+noncomputable def sqrtFivePolynomial : Polynomial (ℤ√(-5)) :=
+  C 2 + C (1 + sqrtMinusFive) * X
+
+/-- `F²=4+4αX+α²X²`。 -/
+theorem sqrtFivePolynomial_sq :
+    sqrtFivePolynomial ^ 2 =
+      C 4 + C (4 * (1 + sqrtMinusFive)) * X +
+        C ((1 + sqrtMinusFive) ^ 2) * X ^ 2 := by
+  rw [sqrtFivePolynomial]
+  calc
+    (C 2 + C (1 + sqrtMinusFive) * X) ^ 2 =
+        C 2 ^ 2 + 2 * (C 2 * C (1 + sqrtMinusFive)) * X +
+          (C (1 + sqrtMinusFive) * X) ^ 2 := by ring
+    _ = C 4 + C (4 * (1 + sqrtMinusFive)) * X +
+        C ((1 + sqrtMinusFive) ^ 2) * X ^ 2 := by
+      have h22 : C (2 : ℤ√(-5)) ^ 2 = C 4 := by
+        rw [← map_pow]
+        norm_num
+      have hcross : 2 * (C 2 * C (1 + sqrtMinusFive)) =
+          C (4 * (1 + sqrtMinusFive)) := by
+        change C (2 : ℤ√(-5)) * (C 2 * C (1 + sqrtMinusFive)) = _
+        rw [← map_mul, ← map_mul]
+        congr 1
+      have hC : C ((1 + sqrtMinusFive) ^ 2) =
+          (C (1 + sqrtMinusFive) : Polynomial (ℤ√(-5))) ^ 2 :=
+        map_pow C (1 + sqrtMinusFive) 2
+      rw [h22, hcross, mul_pow, hC]
+
+@[simp] theorem sqrtFivePolynomial_sq_coeff_zero :
+    (sqrtFivePolynomial ^ 2).coeff 0 = 4 := by
+  rw [sqrtFivePolynomial_sq, coeff_add, coeff_add, coeff_C,
+    coeff_C_mul_X, coeff_C_mul_X_pow]
+  norm_num
+
+@[simp] theorem sqrtFivePolynomial_sq_coeff_one :
+    (sqrtFivePolynomial ^ 2).coeff 1 = 4 * (1 + sqrtMinusFive) := by
+  rw [sqrtFivePolynomial_sq, coeff_add, coeff_add, coeff_C,
+    coeff_C_mul_X, coeff_C_mul_X_pow]
+  norm_num
+
+@[simp] theorem sqrtFivePolynomial_sq_coeff_two :
+    (sqrtFivePolynomial ^ 2).coeff 2 = (1 + sqrtMinusFive) ^ 2 := by
+  rw [sqrtFivePolynomial_sq, coeff_add, coeff_add, coeff_C,
+    coeff_C_mul_X, coeff_C_mul_X_pow]
+  norm_num
+
+theorem sqrtFivePolynomial_sq_coeff_ge_three {n : ℕ} (hn : 3 ≤ n) :
+    (sqrtFivePolynomial ^ 2).coeff n = 0 := by
+  rw [sqrtFivePolynomial_sq, coeff_add, coeff_add, coeff_C,
+    coeff_C_mul_X, coeff_C_mul_X_pow]
+  have hn0 : n ≠ 0 := by omega
+  have hn1 : n ≠ 1 := by omega
+  have hn2 : n ≠ 2 := by omega
+  simp [hn0, hn1, hn2]
+
+/-- `α²=2(α-3)`，所以平方的三个系数都属于 `(2)`。 -/
+private theorem sqrtFive_alpha_sq_eq_two_mul :
+    (1 + sqrtMinusFive) ^ 2 = 2 * ((1 + sqrtMinusFive) - 3) := by
+  apply Zsqrtd.ext <;> norm_num [sqrtMinusFive, pow_two] <;> ring
+
+/-- 明确的环系数组合：`4(3+√-5)+α²√-5=2`。 -/
+private theorem sqrtFive_two_combination :
+    4 * (3 + sqrtMinusFive) + (1 + sqrtMinusFive) ^ 2 * sqrtMinusFive = 2 := by
+  apply Zsqrtd.ext <;> norm_num [sqrtMinusFive, pow_two] <;> ring
+
+/-- **直接核对 `F²` 的系数生成 `(2)`。** 此证明不调用内容理想乘法律。 -/
+theorem sqrtFiveExample_sq_contentIdeal :
+    (sqrtFivePolynomial ^ 2).contentIdeal = Ideal.span {2} := by
+  have h4 : (4 : ℤ√(-5)) ∈ (sqrtFivePolynomial ^ 2).contentIdeal := by
+    rw [← sqrtFivePolynomial_sq_coeff_zero]
+    exact Polynomial.coeff_mem_contentIdeal _ 0
+  have h4α : (4 * (1 + sqrtMinusFive)) ∈
+      (sqrtFivePolynomial ^ 2).contentIdeal := by
+    rw [← sqrtFivePolynomial_sq_coeff_one]
+    exact Polynomial.coeff_mem_contentIdeal _ 1
+  have halphaSq : (1 + sqrtMinusFive) ^ 2 ∈
+      (sqrtFivePolynomial ^ 2).contentIdeal := by
+    rw [← sqrtFivePolynomial_sq_coeff_two]
+    exact Polynomial.coeff_mem_contentIdeal _ 2
+  apply le_antisymm
+  · rw [contentIdeal_def, Ideal.span_le]
+    intro x hx
+    rw [Finset.mem_coe, Polynomial.mem_coeffs_iff] at hx
+    obtain ⟨n, _, rfl⟩ := hx
+    by_cases hn0 : n = 0
+    · subst n
+      rw [sqrtFivePolynomial_sq_coeff_zero]
+      exact Ideal.mem_span_singleton.mpr ⟨2, by norm_num⟩
+    · by_cases hn1 : n = 1
+      · subst n
+        rw [sqrtFivePolynomial_sq_coeff_one]
+        exact Ideal.mem_span_singleton.mpr ⟨2 * (1 + sqrtMinusFive), by ring⟩
+      · by_cases hn2 : n = 2
+        · subst n
+          rw [sqrtFivePolynomial_sq_coeff_two, sqrtFive_alpha_sq_eq_two_mul]
+          exact Ideal.mem_span_singleton.mpr ⟨(1 + sqrtMinusFive) - 3, rfl⟩
+        · rw [sqrtFivePolynomial_sq_coeff_ge_three (by omega)]
+          exact Ideal.zero_mem _
+  · rw [Ideal.span_singleton_le_iff_mem]
+    have hleft : 4 * (3 + sqrtMinusFive) ∈
+        (sqrtFivePolynomial ^ 2).contentIdeal :=
+      Ideal.mul_mem_right _ _ h4
+    have hright : (1 + sqrtMinusFive) ^ 2 * sqrtMinusFive ∈
+        (sqrtFivePolynomial ^ 2).contentIdeal :=
+      Ideal.mul_mem_right _ _ halphaSq
+    have hsum := (sqrtFivePolynomial ^ 2).contentIdeal.add_mem hleft hright
+    rwa [sqrtFive_two_combination] at hsum
+
+/-- 直接系数核对与 `c(F)²=(2)` 的目标完全一致。 -/
+theorem sqrtFiveExample_sq_contentIdeal_eq_sq :
+    (sqrtFivePolynomial ^ 2).contentIdeal = sqrtFiveContent ^ 2 := by
+  rw [sqrtFiveExample_sq_contentIdeal, sqrtFiveContent_sq]
+
 end SqrtMinusFive
 
 end FormalDerivativeElementary
