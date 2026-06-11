@@ -1,4 +1,4 @@
-import FormalDerivativeElementary.SquarefreePairs
+import FormalDerivativeElementary.SquarefreePairsExamples
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Ideal.MonicSpan
 import Mathlib.RingTheory.Polynomial.Quotient
@@ -73,6 +73,43 @@ theorem f2_card_squarefreePairLocal_X_one :
     polynomial_hasFiniteQuotients (ZMod 2)
   rw [card_squarefreePairLocal_eq, f2NatCard_quotient_X,
     ite_eq_right one_not_mem_f2XSpectrum_sq]
+  norm_num
+
+/-- `X ∈ (X)`。 -/
+theorem X_mem_f2XSpectrum : Polynomial.X ∈ f2XSpectrum.asIdeal := by
+  rw [f2XSpectrum_asIdeal]
+  exact Ideal.mem_span_singleton.mpr ⟨1, by ring⟩
+
+/-- `X ∉ (X)²`，否则比较一次系数即得 `1=0`。 -/
+theorem X_not_mem_f2XSpectrum_sq : Polynomial.X ∉ f2XSpectrum.asIdeal ^ 2 := by
+  rw [f2XSpectrum_asIdeal, Ideal.span_singleton_pow]
+  intro h
+  have hdvd : Polynomial.X ^ 2 ∣ Polynomial.X := Ideal.mem_span_singleton.mp h
+  have hcoeff := Polynomial.X_pow_dvd_iff.mp hdvd 1 (by norm_num)
+  simp at hcoeff
+
+/-- `X² ∈ (X)²`。 -/
+theorem X_sq_mem_f2XSpectrum_sq : Polynomial.X ^ 2 ∈ f2XSpectrum.asIdeal ^ 2 := by
+  rw [f2XSpectrum_asIdeal, Ideal.span_singleton_pow]
+  exact Ideal.mem_span_singleton.mpr ⟨1, by ring⟩
+
+/-- `h=X∈(X)\(X)²`：坏类不同，好类有 `2` 个。 -/
+theorem f2_card_squarefreePairLocal_X :
+    Nat.card (SquarefreePairLocal f2XSpectrum.asIdeal Polynomial.X) = 2 := by
+  letI : Ring.HasFiniteQuotients (ZMod 2)[X] :=
+    polynomial_hasFiniteQuotients (ZMod 2)
+  rw [card_squarefreePairLocal_eq_sq_sub_two_of_mem_not_mem_sq
+    f2XSpectrum X_mem_f2XSpectrum X_not_mem_f2XSpectrum_sq,
+    f2NatCard_quotient_X]
+  norm_num
+
+/-- `h=X²∈(X)²`：坏类重合，好类有 `3` 个。 -/
+theorem f2_card_squarefreePairLocal_X_sq :
+    Nat.card (SquarefreePairLocal f2XSpectrum.asIdeal (Polynomial.X ^ 2)) = 3 := by
+  letI : Ring.HasFiniteQuotients (ZMod 2)[X] :=
+    polynomial_hasFiniteQuotients (ZMod 2)
+  rw [card_squarefreePairLocal_eq_sq_sub_one_of_mem_sq
+    f2XSpectrum X_sq_mem_f2XSpectrum_sq, f2NatCard_quotient_X]
   norm_num
 
 end F2Example
