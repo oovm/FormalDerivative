@@ -110,6 +110,12 @@ theorem int_card_squarefreePairLocal_two_four :
     natCard_quotient_intTwo]
   norm_num
 
+/-- 若强行沿用“两个坏类不同”的 `Q²-2` 公式，`h=4` 会得到错误的 `2`。 -/
+theorem int_card_squarefreePairLocal_two_four_ne_two :
+    Nat.card (SquarefreePairLocal intTwoSpectrum.asIdeal 4) ≠ 2 := by
+  rw [int_card_squarefreePairLocal_two_four]
+  norm_num
+
 end Integers
 
 section NumberField

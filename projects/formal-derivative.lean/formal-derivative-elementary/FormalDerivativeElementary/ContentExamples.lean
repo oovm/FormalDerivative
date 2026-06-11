@@ -78,6 +78,38 @@ theorem f2ContentWitness_sq_coeff_two :
     Polynomial.coeff_C_mul_X_pow]
   simp
 
+/-- `T` 与 `T+1` 两个系数都属于内容理想。 -/
+theorem f2ContentWitness_coeff_zero_mem :
+    Polynomial.X ∈ f2ContentWitness.contentIdeal := by
+  have hcoeff : f2ContentWitness.coeff 0 = Polynomial.X := by
+    rw [f2ContentWitness, Polynomial.coeff_add, Polynomial.coeff_C,
+      Polynomial.coeff_C_mul_X]
+    simp
+  rw [← hcoeff]
+  exact Polynomial.coeff_mem_contentIdeal _ 0
+
+theorem f2ContentWitness_coeff_one_mem :
+    Polynomial.X + 1 ∈ f2ContentWitness.contentIdeal := by
+  have hcoeff : f2ContentWitness.coeff 1 = Polynomial.X + 1 := by
+    rw [f2ContentWitness, Polynomial.coeff_add, Polynomial.coeff_C,
+      Polynomial.coeff_C_mul_X]
+    simp
+  rw [← hcoeff]
+  exact Polynomial.coeff_mem_contentIdeal _ 1
+
+/-- `(T,T+1)=⊤`，所以起手式的内容理想为单位理想。 -/
+theorem f2ContentWitness_contentIdeal : f2ContentWitness.contentIdeal = ⊤ := by
+  rw [Ideal.eq_top_iff_one]
+  have hsub := f2ContentWitness.contentIdeal.sub_mem
+    f2ContentWitness_coeff_one_mem f2ContentWitness_coeff_zero_mem
+  have heq : (Polynomial.X + 1) - Polynomial.X = (1 : Polynomial (ZMod 2)) := by ring
+  rwa [heq] at hsub
+
+/-- 手算平方的内容理想也为 `⊤`。 -/
+theorem f2ContentWitness_sq_contentIdeal : (f2ContentWitness ^ 2).contentIdeal = ⊤ := by
+  rw [pow_two, contentIdeal_mul_eq_mul, f2ContentWitness_contentIdeal]
+  simp
+
 /-- 整数手算多项式 `2+3X`。 -/
 noncomputable def intContentWitness : Polynomial ℤ :=
   Polynomial.C 2 + Polynomial.C 3 * Polynomial.X
