@@ -1390,6 +1390,14 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.intDegree_add_eq_max_of_ne
 #print axioms FormalDerivativeSchanuel.Kubota.weight_equation_dichotomy
 #print axioms FormalDerivativeSchanuel.Kubota.weight_equation_degree_zero
+#print axioms FormalDerivativeSchanuel.Kubota.iterWeightProd
+#print axioms FormalDerivativeSchanuel.Kubota.iterWeightProd_succ
+#print axioms FormalDerivativeSchanuel.Kubota.iterate_map_mul
+#print axioms FormalDerivativeSchanuel.Kubota.iterate_map_add
+#print axioms FormalDerivativeSchanuel.Kubota.iterate_map_ne_zero
+#print axioms FormalDerivativeSchanuel.Kubota.iterate_weight_equation
+#print axioms FormalDerivativeSchanuel.Kubota.iterWeightProd_eq_inv_prod
+#print axioms FormalDerivativeSchanuel.Kubota.iterate_weight_equation_of_reciprocals
 #print axioms FormalDerivativeSchanuel.Positive.PellarinKubotaInstance.no_eigen_weight_positive_power
 #print axioms FormalDerivativeSchanuel.Positive.PellarinKubotaInstance.no_eigen_closedWeight_positive_power
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.valuation_sub_of_distinct

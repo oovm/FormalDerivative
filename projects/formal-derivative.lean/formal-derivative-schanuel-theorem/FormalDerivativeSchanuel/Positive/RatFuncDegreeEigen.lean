@@ -140,5 +140,122 @@ theorem weight_equation_degree_zero
     (fun h => hR h.1)
   exact ⟨hu0, hdu.trans hdR⟩
 
+/-! ## 非齐次方程的有限迭代 -/
+
+variable {U : Type*} [Field U]
+
+/-- 前向权重乘积 `Q_n=∏_{j<n} σ^j(a)`。 -/
+noncomputable def iterWeightProd (σ : U ≃+* U) (a : U) (n : ℕ) : U :=
+  ∏ j ∈ Finset.range n, σ^[j] a
+
+@[simp]
+theorem iterWeightProd_zero (σ : U ≃+* U) (a : U) : iterWeightProd σ a 0 = 1 := by
+  simp [iterWeightProd]
+
+theorem iterWeightProd_succ (σ : U ≃+* U) (a : U) (n : ℕ) :
+    iterWeightProd σ a (n + 1) = iterWeightProd σ a n * σ^[n] a := by
+  rw [iterWeightProd, Finset.prod_range_succ, iterWeightProd]
+
+theorem iterate_map_mul (σ : U ≃+* U) (n : ℕ) (x y : U) :
+    σ^[n] (x * y) = σ^[n] x * σ^[n] y := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp only [Function.iterate_succ_apply']
+      rw [ih, map_mul]
+
+theorem iterate_map_add (σ : U ≃+* U) (n : ℕ) (x y : U) :
+    σ^[n] (x + y) = σ^[n] x + σ^[n] y := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp only [Function.iterate_succ_apply']
+      rw [ih, map_add]
+
+theorem iterate_map_ne_zero (σ : U ≃+* U) (n : ℕ) {x : U} (hx : x ≠ 0) :
+    σ^[n] x ≠ 0 := by
+  induction n with
+  | zero => exact hx
+  | succ n ih =>
+      simp only [Function.iterate_succ_apply']
+      exact (map_ne_zero σ).mpr ih
+
+/-- **有限迭代公式**：`u=Q_n⁻¹σ^n(u)+∑_{j<n}Q_{j+1}⁻¹σ^j(R)`。 -/
+theorem iterate_weight_equation (σ : U ≃+* U) {a u R : U} (ha : a ≠ 0)
+    (hu : a * u = σ u + R) (n : ℕ) :
+    u = (iterWeightProd σ a n)⁻¹ * σ^[n] u
+      + ∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R := by
+  have hσne (j : ℕ) : σ^[j] a ≠ 0 := iterate_map_ne_zero σ j ha
+  have hQne (n : ℕ) : iterWeightProd σ a n ≠ 0 := by
+    exact Finset.prod_ne_zero_iff.mpr fun j hj => hσne j
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      have hn := congrArg (fun x => σ^[n] x) hu
+      rw [iterate_map_mul, iterate_map_add] at hn
+      have hcomm : σ^[n] (σ u) = σ^[n + 1] u :=
+        (Function.iterate_succ_apply σ n u).symm
+      have hstep :
+          (iterWeightProd σ a n)⁻¹ * σ^[n] u
+            = (iterWeightProd σ a (n + 1))⁻¹ * σ^[n + 1] u
+              + (iterWeightProd σ a (n + 1))⁻¹ * σ^[n] R := by
+        have hq : iterWeightProd σ a n =
+            iterWeightProd σ a (n + 1) * (σ^[n] a)⁻¹ := by
+          rw [iterWeightProd_succ]
+          field_simp [hσne n]
+        rw [hq]
+        field_simp [hQne n, hσne n]
+        rw [hn, hcomm]
+      calc
+        u = (iterWeightProd σ a n)⁻¹ * σ^[n] u
+            + ∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R := ih
+        _ = (iterWeightProd σ a (n + 1))⁻¹ * σ^[n + 1] u
+            + (iterWeightProd σ a (n + 1))⁻¹ * σ^[n] R
+            + ∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R := by
+          rw [hstep]
+        _ = (iterWeightProd σ a (n + 1))⁻¹ * σ^[n + 1] u
+            + ((∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R)
+              + (iterWeightProd σ a (n + 1))⁻¹ * σ^[n] R) := by ring
+        _ = (iterWeightProd σ a (n + 1))⁻¹ * σ^[n + 1] u
+            + ∑ j ∈ Finset.range (n + 1),
+              (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R := by
+          rw [Finset.sum_range_succ]
+
+/-- 若第 `j` 个扭转权重为 `c_j⁻¹`，则前向权重乘积为 `(∏_{j<n}c_j)⁻¹`。 -/
+theorem iterWeightProd_eq_inv_prod (σ : U ≃+* U) {a : U} (c : ℕ → U)
+    (hc : ∀ j, σ^[j] a = (c j)⁻¹) (_hc0 : ∀ j, c j ≠ 0) (n : ℕ) :
+    iterWeightProd σ a n = (∏ j ∈ Finset.range n, c j)⁻¹ := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [iterWeightProd_succ, ih, hc n, Finset.prod_range_succ, mul_inv_rev]
+      ring
+
+/-- **无逆元的迭代公式**：当 `σ^j(a)=c_j⁻¹` 时，
+`u=(∏_{j<n}c_j)σ^n(u)+∑_{j<n}(∏_{j≤k}c_k)σ^j(R)`。 -/
+theorem iterate_weight_equation_of_reciprocals
+    (σ : U ≃+* U) {a u R : U} (c : ℕ → U)
+    (hc : ∀ j, σ^[j] a = (c j)⁻¹) (hc0 : ∀ j, c j ≠ 0)
+    (hu : a * u = σ u + R) (n : ℕ) :
+    u = (∏ j ∈ Finset.range n, c j) * σ^[n] u
+      + ∑ j ∈ Finset.range n, (∏ k ∈ Finset.range (j + 1), c k) * σ^[j] R := by
+  have h0 := hc 0
+  simp only [Function.iterate_zero_apply] at h0
+  have ha : a ≠ 0 := by
+    rw [h0]
+    exact inv_ne_zero (hc0 0)
+  have hQ := iterWeightProd_eq_inv_prod σ c hc hc0
+  calc
+    u = (iterWeightProd σ a n)⁻¹ * σ^[n] u
+        + ∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R :=
+      iterate_weight_equation σ ha hu n
+    _ = (∏ j ∈ Finset.range n, c j) * σ^[n] u
+        + ∑ j ∈ Finset.range n, (∏ k ∈ Finset.range (j + 1), c k) * σ^[j] R := by
+      congr 1
+      · rw [hQ n, inv_inv]
+      · apply Finset.sum_congr rfl
+        intro j hj
+        rw [hQ (j + 1), inv_inv]
+
 end Kubota
 end FormalDerivativeSchanuel
