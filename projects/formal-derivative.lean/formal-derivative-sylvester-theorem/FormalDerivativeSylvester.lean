@@ -6,6 +6,7 @@ import FormalDerivativeSylvester.TwoPrimes
 import FormalDerivativeSylvester.TwoPrimeEquations
 import FormalDerivativeSylvester.TwoPrimeContradiction
 import FormalDerivativeSylvester.ThreePrimes
+import FormalDerivativeSylvester.IdealNorm
 
 /-!
 # Sylvester 函数域专题
