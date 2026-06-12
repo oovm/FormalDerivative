@@ -141,14 +141,6 @@ theorem f2_multiplicity_differenceProduct_explicitFourPoints :
     exact ⟨(Polynomial.X + 1) ^ 2, by ring⟩
   · exact f2_not_X_pow_three_dvd_differenceProduct
 
-/-- 高斯整数中的虚数单位 `i = ⟨0,1⟩`。 -/
-def gaussianImaginaryI : GaussianInt := ⟨0, 1⟩
-
-/-- `1+i` 的坐标形式。 -/
-theorem gaussianOneAddI_eq_one_add_I :
-    gaussianOneAddI = 1 + gaussianImaginaryI := by
-  ext <;> simp [gaussianOneAddI, gaussianImaginaryI]
-
 /-- 高斯整数中最初指定的四个点 `0,1,i,1+i`。 -/
 def gaussianExplicitFourPoints : Fin 4 → GaussianInt :=
   ![0, 1, gaussianImaginaryI, gaussianOneAddI]
