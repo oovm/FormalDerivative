@@ -9,3 +9,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.geomSum_P_eq_Q_pow
 #print axioms FormalDerivativeSylvester.no_oddPerfect_two_pow
 #print axioms FormalDerivativeSylvester.oddPerfect_exists_three_distinct_primes
+#print axioms FormalDerivativeSylvester.prime_dvd_absNorm_of_ne_top
+#print axioms FormalDerivativeSylvester.idealNormDivisorSum_modEq_one
+#print axioms FormalDerivativeSylvester.no_normPerfect_ideal_char_two
