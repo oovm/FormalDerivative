@@ -1807,3 +1807,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.constantCoeff_cubicNonSplitSSer
 #print axioms FormalDerivativeRiemann.Kummer.constantCoeff_cubicNonSplitZeta
 #print axioms FormalDerivativeRiemann.Kummer.derivative_cubicNonSplitZeta
+
+-- 偶替换 L 因子与 Frobenius 不变的 BQ（逻辑块 S57b）
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplitLEven_eq_coe
+#print axioms FormalDerivativeRiemann.Kummer.eval_cubicNonSplitLEven
+#print axioms FormalDerivativeRiemann.Kummer.BQ_eq_sq_of_nonSplit
+#print axioms FormalDerivativeRiemann.Kummer.derivative_cubicNonSplitLEven
