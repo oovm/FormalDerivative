@@ -1813,3 +1813,16 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.eval_cubicNonSplitLEven
 #print axioms FormalDerivativeRiemann.Kummer.BQ_eq_sq_of_nonSplit
 #print axioms FormalDerivativeRiemann.Kummer.derivative_cubicNonSplitLEven
+
+-- 逐层系数对齐、真实 ζ 识别与非分裂 ζ-RH（逻辑块 S57c）
+#print axioms FormalDerivativeRiemann.Kummer.coeff_two_X_Bsubst_sq
+#print axioms FormalDerivativeRiemann.Kummer.erase_one_Xm_three_eq_pair
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplitDeriv_eq_ratLogDeriv
+#print axioms FormalDerivativeRiemann.Kummer.derivative_cubicNonSplitZetaRat
+#print axioms FormalDerivativeRiemann.Kummer.constantCoeff_cubicNonSplitZetaRat
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplitZeta_eq_rat
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplitZeta_eq_poly
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplitZetaFun_eq_zero_iff
+#print axioms FormalDerivativeRiemann.Kummer.exists_nontrivial_Xm_three_square
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplit_zeta_zero_RH
+#print axioms FormalDerivativeRiemann.Kummer.cubicNonSplit_zeta_critical_line
