@@ -33,6 +33,25 @@ theorem numberField_multiplicity_differenceProduct_ge_balanced
     Fintype.ofFinite _
   exact multiplicity_differenceProduct_ge_balanced v s a hcard hne hB
 
+/-- 任意数域整数环上，无需调用者提供截断的统一下界。 -/
+theorem numberField_multiplicity_differenceProduct_ge_balanced_of_ne
+    (K : Type*) [Field K] [NumberField K]
+    (v : HeightOneSpectrum (𝓞 K))
+    {ι : Type*} [LinearOrder ι] (s : Finset ι) (a : ι → 𝓞 K) {n : ℕ}
+    (hcard : s.card = n)
+    (hne : ∀ ij ∈ indexPairs s, pairDifference a ij ≠ 0) :
+    balancedDifferenceLowerBound (Nat.card (𝓞 K ⧸ v.asIdeal)) n
+        (pairDifferenceMultiplicityBound v s a) ≤
+      multiplicity v.asIdeal (Ideal.span {differenceProduct s a}) := by
+  haveI hfinite0 : Finite (𝓞 K ⧸ v.asIdeal) :=
+    Ring.HasFiniteQuotients.finiteQuotient v.ne_bot
+  haveI hfintype0 : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
+  haveI hfinite : ∀ k, Finite (𝓞 K ⧸ v.asIdeal ^ k) := fun k =>
+    Ring.HasFiniteQuotients.finiteQuotient (pow_ne_zero k v.ne_bot)
+  haveI hfintype : ∀ k, Fintype (𝓞 K ⧸ v.asIdeal ^ k) := fun k =>
+    Fintype.ofFinite _
+  exact multiplicity_differenceProduct_ge_balanced_of_ne v s a hcard hne
+
 /-- 任意数域整数环的任意指定素位上，都存在全局互异的 `n` 个点，
 使差积重数在 `Ico 1 n` 的所有层同时达到 balanced 下界。 -/
 theorem numberField_exists_injective_differenceProduct_balanced_sum
