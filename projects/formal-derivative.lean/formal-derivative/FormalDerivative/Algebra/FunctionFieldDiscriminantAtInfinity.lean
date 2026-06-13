@@ -55,8 +55,36 @@ theorem aeval_XInv_reverse_discA_ne_zero
   exact (algebraMap F F⟮X⟯).injective.ne
     (Polynomial.leadingCoeff_ne_zero.mpr (discA_ne_zero F K ι b))
 
+/-- `Y` 不整除 `reverse(disc₀)`，故其在 `(Y)` 的重数为零。 -/
+theorem multiplicity_chartX_span_reverse_discA_eq_zero
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Module.Basis ι F[X] (ringOfIntegers F K)) :
+    multiplicity (Ideal.span {infinityChartX F K})
+      (Ideal.span {((infinityPolynomialsAlgEquiv F K (discA F K ι b).reverse :
+        ↥(infinityPolynomials F K)))}) = 0 := by
+  classical
+  have hconst : (discA F K ι b).reverse.coeff 0 ≠ 0 := by
+    rw [Polynomial.coeff_zero_reverse]
+    exact Polynomial.leadingCoeff_ne_zero.mpr (discA_ne_zero F K ι b)
+  have hnotX : ¬ (Polynomial.X : F[X]) ∣ (discA F K ι b).reverse := by
+    rw [Polynomial.X_dvd_iff]
+    exact hconst
+  have hnotY : ¬ infinityChartX F K ∣
+      infinityPolynomialsAlgEquiv F K (discA F K ι b).reverse := by
+    intro hdvd
+    apply hnotX
+    obtain ⟨q, hq⟩ := hdvd
+    refine ⟨(infinityPolynomialsAlgEquiv F K).symm q, ?_⟩
+    apply (infinityPolynomialsAlgEquiv F K).injective
+    rw [map_mul, AlgEquiv.apply_symm_apply]
+    exact hq
+  exact multiplicity_eq_zero_of_not_dvd (by
+    rw [Ideal.span_singleton_dvd_span_singleton_iff_dvd]
+    exact hnotY)
+
 #print axioms aeval_XInv_reverse_mul_pow
 #print axioms aeval_XInv_reverse_discA_ne_zero
+#print axioms multiplicity_chartX_span_reverse_discA_eq_zero
 
 end
 
