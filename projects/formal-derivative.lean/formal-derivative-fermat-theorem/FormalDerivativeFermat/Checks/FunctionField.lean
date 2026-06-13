@@ -71,6 +71,9 @@ import FormalDerivative.Algebra.FunctionFieldInfinityIdealQuotientDegree
 import FormalDerivative.Algebra.FunctionFieldTwoChartEuler
 import FormalDerivative.Algebra.FunctionFieldInfinityZeroPart
 import FormalDerivative.Algebra.FunctionFieldTwoChartSmith
+import FormalDerivative.Algebra.FunctionFieldDiscriminantAtInfinity
+import FormalDerivative.Algebra.FunctionFieldTwoChartTraceChange
+import FormalDerivative.Algebra.FunctionFieldInfinityRelNormFactorization
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -606,3 +609,9 @@ open FormalDerivative
 
 #print axioms TwoChartSmith.laurentToRatFunc_injective
 #print axioms TwoChartSmith.mem_range_laurentToRatFunc_iff
+/-! ## 判别式反射、迹坐标识别与 `Y=0` 范数分解 -/
+
+#print axioms aeval_XInv_reverse_discA_ne_zero
+#print axioms trace_infinityChart_eq
+#print axioms infinityMultiplicity_relNorm_differentIdeal_infinityChartX_eq_sum
+#print axioms int_infinityMultiplicity_relNorm_differentIdeal_chartX_eq_degree_zeroPart

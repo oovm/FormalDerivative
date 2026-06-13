@@ -1729,6 +1729,14 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.sum_divs
 #print axioms FormalDerivativeRiemann.dims_sum_M
 
+-- 任意 m 的结式范数（逻辑块 S58）
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_kummerPolyY
+#print axioms FormalDerivativeRiemann.Kummer.normM_mul_of_ne_zero
+#print axioms FormalDerivativeRiemann.Kummer.normM_C_mul_of_ne_zero
+#print axioms FormalDerivativeRiemann.Kummer.map_kummerPolyY_eval
+#print axioms FormalDerivativeRiemann.Kummer.eval_normM
+#print axioms FormalDerivativeRiemann.Kummer.normM_C
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
