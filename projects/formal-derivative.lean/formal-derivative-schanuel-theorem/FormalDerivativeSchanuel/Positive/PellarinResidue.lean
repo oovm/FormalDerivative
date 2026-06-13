@@ -127,6 +127,34 @@ theorem tsum_firstPoleResidueSeries_eq_pow
   rw [hlhs, ← htsum]
   exact congrArg (fun n => logCarlitzEval F β ^ n) hcard.symm
 
+/-- 对数值非零时，第一极点的留数和非零。 -/
+theorem tsum_firstPoleResidueSeries_ne_zero
+    (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (hcard : Fintype.card F = p ^ f) {β : LaurentSeries F} {m : ℤ}
+    (hm : Valued.v β = WithZero.exp m) (hm1 : m ≤ 1)
+    (hlog : logCarlitzEval F β ≠ 0) :
+    (∑' k, firstPoleResidueSeries F β k) ≠ 0 := by
+  rw [tsum_firstPoleResidueSeries_eq_pow F p f hcard hm hm1]
+  exact pow_ne_zero _ hlog
+
+/-- `λ₁^q` 非零。 -/
+theorem firstPoleResidue_uG_ne_zero
+    (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (hf : 1 ≤ f) (hcard : Fintype.card F = p ^ f) :
+    (∑' k, firstPoleResidueSeries F (uG F) k) ≠ 0 := by
+  apply tsum_firstPoleResidueSeries_ne_zero F p f hcard
+    (m := -1) (v_uG_eq F) (by norm_num)
+  exact lamG₁_ne_zero F p f hf hcard
+
+/-- `λ₂^q` 非零。 -/
+theorem firstPoleResidue_wG_ne_zero
+    (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (hf : 1 ≤ f) (hcard : Fintype.card F = p ^ f) :
+    (∑' k, firstPoleResidueSeries F (wG (F := F)) k) ≠ 0 := by
+  apply tsum_firstPoleResidueSeries_ne_zero F p f hcard
+    (m := -1) (v_wG_eq F) (by norm_num)
+  exact lamG₂_ne_zero F p f hf hcard
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
