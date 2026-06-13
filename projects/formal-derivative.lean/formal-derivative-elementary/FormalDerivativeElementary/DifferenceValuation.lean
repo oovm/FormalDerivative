@@ -258,6 +258,32 @@ theorem primeIdealWeight_differenceProduct_eq_sum_layers
 def balancedDifferenceLowerBound (Q n B : ℕ) : ℕ :=
   ∑ k ∈ Ico 1 B, balancedPairLowerBound (Q ^ k) n
 
+/-- 所有点对差重数的统一有限截断：最大值加一。 -/
+noncomputable def pairDifferenceMultiplicityBound (v : HeightOneSpectrum R)
+    {ι : Type*} [LinearOrder ι] (s : Finset ι) (a : ι → R) : ℕ :=
+  (indexPairs s).sup (fun ij => multiplicity v.asIdeal (Ideal.span {pairDifference a ij})) + 1
+
+/-- 每个点对差的重数都严格小于上述统一截断。 -/
+theorem multiplicity_pairDifference_lt_bound (v : HeightOneSpectrum R)
+    {ι : Type*} [LinearOrder ι] {s : Finset ι} {a : ι → R}
+    (ij : ι × ι) (hij : ij ∈ indexPairs s) :
+    multiplicity v.asIdeal (Ideal.span {pairDifference a ij}) <
+      pairDifferenceMultiplicityBound v s a := by
+  unfold pairDifferenceMultiplicityBound
+  exact Nat.lt_succ_of_le (Finset.le_sup (f := fun ij =>
+    multiplicity v.asIdeal (Ideal.span {pairDifference a ij})) hij)
+
+/-- 任意点对差非零的点组都有精确的逐层有限和，无需调用者另给截断 `B`。 -/
+theorem multiplicity_differenceProduct_eq_sum_layers_of_ne
+    {ι : Type*} [LinearOrder ι] (v : HeightOneSpectrum R)
+    {s : Finset ι} {a : ι → R}
+    (h : ∀ ij ∈ indexPairs s, pairDifference a ij ≠ 0) :
+    multiplicity v.asIdeal (Ideal.span {differenceProduct s a}) =
+      ∑ k ∈ Ico 1 (pairDifferenceMultiplicityBound v s a),
+        residuePairCountAt v k s a :=
+  multiplicity_differenceProduct_eq_sum_layers v h
+    (fun ij hij => multiplicity_pairDifference_lt_bound v ij hij)
+
 /-- **E3 的差积重数下界。** 在每一对差的重数都小于 `B` 时，
 `v_P(Δ)` 至少为 `∑_{1≤k<B}∑_{j<n}⌊j/Q^k⌋`。 -/
 theorem multiplicity_differenceProduct_ge_balanced
@@ -276,5 +302,20 @@ theorem multiplicity_differenceProduct_ge_balanced
     balancedDifferenceLowerBound]
   exact Finset.sum_le_sum fun k hk =>
     residuePairCountAt_ge_balanced v k (Finset.mem_Ico.mp hk).1 s a hcard
+
+/-- **E3 任意互异点组的统一最佳下界。** 截断由点组自动给出，无需额外 `hB`。 -/
+theorem multiplicity_differenceProduct_ge_balanced_of_ne
+    [Ring.HasFiniteQuotients R]
+    (v : HeightOneSpectrum R) [Fintype (R ⧸ v.asIdeal)]
+    [∀ k, Fintype (R ⧸ v.asIdeal ^ k)]
+    {ι : Type*} [LinearOrder ι]
+    (s : Finset ι) (a : ι → R) {n : ℕ}
+    (hcard : s.card = n)
+    (hne : ∀ ij ∈ indexPairs s, pairDifference a ij ≠ 0) :
+    balancedDifferenceLowerBound (Nat.card (R ⧸ v.asIdeal)) n
+        (pairDifferenceMultiplicityBound v s a) ≤
+      multiplicity v.asIdeal (Ideal.span {differenceProduct s a}) :=
+  multiplicity_differenceProduct_ge_balanced v s a hcard hne
+    (fun ij hij => multiplicity_pairDifference_lt_bound v ij hij)
 
 end FormalDerivativeElementary
