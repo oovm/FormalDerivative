@@ -99,6 +99,30 @@ theorem mason_classical_of_smith
     (twoChartArithmeticGenus F K)
     (canonicalDegree_eq_two_mul_genus_sub_two_of_smith F K r S d₀ δ hr hχ hd₀ hδ hdisc)
 
+/-- `K=F(X)` 上新亏格定义的典范次数回归：两边都是 `−2`。 -/
+theorem canonicalDegree_ratFunc :
+    fullDivisorDegree F (RatFunc F) (differentDivisor F (RatFunc F) +
+      (infinityEinftySharp F (RatFunc F)).embDomain Function.Embedding.inr) =
+      2 * twoChartArithmeticGenus F (RatFunc F) - 2 := by
+  rw [fullDivisorDegree_different_add_infinitySharp_ratFunc F,
+    twoChartArithmeticGenus_ratFunc]
+
+/-- `K=F(X)` 上的无条件经典 Mason 回归，使用独立两图算术亏格。 -/
+theorem mason_classical_ratFunc_of_twoChartGenus {a b c W : RatFunc F}
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : a + b = c)
+    (hW : W = c * ratFuncDerivative (F := F) a -
+      a * ratFuncDerivative (F := F) c)
+    (hW0 : W ≠ 0) :
+    2 - 2 * twoChartArithmeticGenus F (RatFunc F) ≤
+      minOrderDegree F (RatFunc F) a b c + spreadSupportDegree F (RatFunc F) a b c := by
+  have hmain := mason_classical_unconditional F (RatFunc F)
+    (ratFuncDerivative (F := F)) (ratFuncDerivative_isDerivation F)
+    (ratFuncDerivative_algebraMap F) ha hb hc hab hW hW0
+    (twoChartArithmeticGenus F (RatFunc F)) (canonicalDegree_ratFunc F)
+  exact hmain
+
+#print axioms canonicalDegree_ratFunc
+#print axioms mason_classical_ratFunc_of_twoChartGenus
 #print axioms canonicalDegree_eq_two_mul_genus_sub_two_of_smith
 #print axioms mason_classical_of_smith
 
