@@ -74,6 +74,7 @@ import FormalDerivative.Algebra.FunctionFieldTwoChartSmith
 import FormalDerivative.Algebra.FunctionFieldDiscriminantAtInfinity
 import FormalDerivative.Algebra.FunctionFieldTwoChartTraceChange
 import FormalDerivative.Algebra.FunctionFieldInfinityRelNormFactorization
+import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -615,3 +616,9 @@ open FormalDerivative
 #print axioms trace_infinityChart_eq
 #print axioms infinityMultiplicity_relNorm_differentIdeal_infinityChartX_eq_sum
 #print axioms int_infinityMultiplicity_relNorm_differentIdeal_chartX_eq_degree_zeroPart
+/-! ## 典范次数装配与有理函数域新亏格回归 -/
+
+#print axioms canonicalDegree_eq_two_mul_genus_sub_two_of_smith
+#print axioms mason_classical_of_smith
+#print axioms canonicalDegree_ratFunc
+#print axioms mason_classical_ratFunc_of_twoChartGenus
