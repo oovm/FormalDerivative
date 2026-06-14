@@ -1737,6 +1737,13 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.eval_normM
 #print axioms FormalDerivativeRiemann.Kummer.normM_C
 
+-- 与单位群阶互素的一般幂映射（逻辑块 S59）
+#print axioms FormalDerivativeRiemann.Kummer.pow_unit_eq_one_of_coprime
+#print axioms FormalDerivativeRiemann.Kummer.pow_injective_of_coprime
+#print axioms FormalDerivativeRiemann.Kummer.pow_surjective_of_coprime
+#print axioms FormalDerivativeRiemann.Kummer.card_pow_fiber_eq_one
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_m_eq_card_of_coprime
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
