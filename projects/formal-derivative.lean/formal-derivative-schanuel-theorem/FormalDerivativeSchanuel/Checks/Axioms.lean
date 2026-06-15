@@ -124,6 +124,7 @@ import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 import FormalDerivativeSchanuel.Positive.OmegaHasseGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist
+import FormalDerivativeSchanuel.Positive.ValuationExtension
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
 import FormalDerivativeSchanuel.Positive.PellarinConvergence
@@ -1439,3 +1440,6 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.firstPoleResidue_uG_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.firstPoleResidue_wG_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobK_thetaG_pow_card
+#print axioms FormalDerivativeSchanuel.Positive.valuationImageIdeal_ne_top
+#print axioms FormalDerivativeSchanuel.Positive.exists_valuationSubring_extension
+#print axioms FormalDerivativeSchanuel.Positive.hasExtension_valuation_comap
