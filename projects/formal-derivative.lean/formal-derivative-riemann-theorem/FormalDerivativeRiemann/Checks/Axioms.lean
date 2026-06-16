@@ -1754,6 +1754,15 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_mulMColumn_le
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_mulM_le
 
+-- 一般 m 的参数空间维数与预算保持（逻辑块 S62）
+#print axioms FormalDerivativeRiemann.Kummer.card_degreeLT_of_fin
+#print axioms FormalDerivativeRiemann.Kummer.card_ParamM
+#print axioms FormalDerivativeRiemann.Kummer.sum_fin_column_budgets
+#print axioms FormalDerivativeRiemann.Kummer.card_ParamM_eq
+#print axioms FormalDerivativeRiemann.Kummer.mem_columnSpace_of_weight
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_cfuncMOfParam_le
+#print axioms FormalDerivativeRiemann.Kummer.mem_param_mulMColumn
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
