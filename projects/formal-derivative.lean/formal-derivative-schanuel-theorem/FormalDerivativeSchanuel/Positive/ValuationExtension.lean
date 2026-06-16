@@ -1,5 +1,9 @@
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.Valuation.Extension
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.Topology.Algebra.Valued.ValuedField
+import Mathlib.RingTheory.LaurentSeries
+import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinaryG
 
 /-!
 # 任意域扩张上的赋值环延拓
@@ -121,6 +125,119 @@ theorem hasExtension_valuation_comap (v : Valuation K Γ)
     change v x ≤ 1 ↔ W.valuation (algebraMap K L x) ≤ 1
     rw [W.valuation_le_one_iff, ← W.mem_comap, hW]
     exact v.mem_valuationSubring_iff x)⟩
+
+/-- 为代数闭包选择的一个延拓赋值环。 -/
+noncomputable def algebraicClosureValuationSubring (v : Valuation K Γ) :
+    ValuationSubring (AlgebraicClosure K) :=
+  (exists_valuationSubring_extension (K := K) (L := AlgebraicClosure K) v).choose
+
+theorem algebraicClosureValuationSubring_comap (v : Valuation K Γ) :
+    (algebraicClosureValuationSubring v).comap (algebraMap K (AlgebraicClosure K))
+      = v.valuationSubring :=
+  (exists_valuationSubring_extension (K := K) (L := AlgebraicClosure K) v).choose_spec
+
+/-- 代数闭包上的具体延拓赋值。 -/
+noncomputable def algebraicClosureValuation (v : Valuation K Γ) :
+    Valuation (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+  (algebraicClosureValuationSubring v).valuation
+
+theorem hasExtension_algebraicClosureValuation (v : Valuation K Γ) :
+    v.HasExtension ((algebraicClosureValuation v).comap
+      (algebraMap K (AlgebraicClosure K))) :=
+  hasExtension_valuation_comap v (algebraicClosureValuationSubring_comap v)
+
+section Completion
+
+/-- 代数闭包及其所选赋值上的完备化。 -/
+noncomputable def CInfCompletion (v : Valuation K Γ) :=
+  letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  UniformSpace.Completion (AlgebraicClosure K)
+
+noncomputable instance (v : Valuation K Γ) : Field (CInfCompletion v) := by
+  unfold CInfCompletion
+  letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  infer_instance
+
+noncomputable instance (v : Valuation K Γ) :
+    Valued (CInfCompletion v) (algebraicClosureValuationSubring v).ValueGroup := by
+  unfold CInfCompletion
+  letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  infer_instance
+
+/-- 从基域经代数闭包到完备化的结构映射。 -/
+noncomputable def cInfBaseMap (v : Valuation K Γ) : K →+* CInfCompletion v := by
+  unfold CInfCompletion
+  letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  exact (UniformSpace.Completion.coeRingHom : AlgebraicClosure K →+* _).comp
+    (algebraMap K (AlgebraicClosure K))
+
+theorem cInfBaseMap_injective (v : Valuation K Γ) : Function.Injective (cInfBaseMap v) := by
+  exact RingHom.injective (cInfBaseMap v)
+
+noncomputable instance (v : Valuation K Γ) : Algebra K (CInfCompletion v) :=
+  RingHom.toAlgebra (cInfBaseMap v)
+
+theorem algebraMap_eq_cInfBaseMap (v : Valuation K Γ) :
+    algebraMap K (CInfCompletion v) = cInfBaseMap v := rfl
+
+/-- 现有 `k∞=LaurentSeries F` 上的一个具体 `C∞` 候选域。 -/
+noncomputable def carlitzCInf (F : Type u) [Field F] [Fintype F] :=
+  CInfCompletion (Valued.v : Valuation (LaurentSeries F) (WithZero (Multiplicative ℤ)))
+
+noncomputable instance carlitzCInf_field (F : Type u) [Field F] [Fintype F] :
+    Field (carlitzCInf F) := by
+  unfold carlitzCInf
+  infer_instance
+
+noncomputable instance carlitzCInf_algebra (F : Type u) [Field F] [Fintype F] :
+    Algebra (LaurentSeries F) (carlitzCInf F) := by
+  unfold carlitzCInf
+  infer_instance
+
+/-- 基域到完备化的映射保持所选延拓赋值的限制（值群中的严格不等式等价）。 -/
+theorem cInfBaseMap_valuation_le_one_iff (v : Valuation K Γ) (x : K) :
+    v x ≤ 1 ↔ Valued.v (cInfBaseMap v x) ≤ 1 := by
+  let _ : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  rw [show Valued.v (cInfBaseMap v x) = algebraicClosureValuation v (algebraMap K _ x) from
+    Valued.extensionValuation_apply_coe (algebraMap K (AlgebraicClosure K) x)]
+  have hequiv :=
+    (hasExtension_valuation_comap v (algebraicClosureValuationSubring_comap v)).val_isEquiv_comap
+  exact (Valuation.isEquiv_iff_val_le_one).mp hequiv
+
+noncomputable instance fCInfAlgebra (F : Type u) [Field F] [Fintype F] :
+    Algebra F (carlitzCInf F) :=
+  RingHom.toAlgebra ((cInfBaseMap (Valued.v :
+    Valuation (LaurentSeries F) (WithZero (Multiplicative ℤ)))).comp
+      (algebraMap F (LaurentSeries F)))
+
+/-- `k=F(θ)` 在完整值域中的像。 -/
+noncomputable def kCInf (F : Type u) [Field F] [Fintype F] :
+    IntermediateField F (carlitzCInf F) :=
+  IntermediateField.map
+    (AlgHom.mk' (cInfBaseMap (Valued.v :
+      Valuation (LaurentSeries F) (WithZero (Multiplicative ℤ)))) (fun c x => by
+      change cInfBaseMap _ ((algebraMap F (LaurentSeries F)) c * x)
+        = (cInfBaseMap _ ((algebraMap F (LaurentSeries F)) c)) * cInfBaseMap _ x
+      rw [map_mul]
+      rfl))
+    (OmegaGen.KAdjoinG F)
+
+/-- **完整 `C∞` 上的 Carlitz–Schanuel 目标形状**：基域是 `k=F(θ)` 的像，
+`z` 与 `e(z)` 均在完备化值域中，不要求指数值属于 `k` 或 `k̄`。 -/
+def CarlitzSchanuelCInfTarget (F : Type u) [Field F] [Fintype F]
+    (e : carlitzCInf F → carlitzCInf F) : Prop :=
+  ∀ (n : ℕ) (z : Fin n → carlitzCInf F),
+    LinearIndependent (kCInf F) z →
+    (n : Cardinal) ≤ Algebra.trdeg (kCInf F)
+      ↥(IntermediateField.adjoin (kCInf F)
+        (Set.range z ∪ Set.range (fun i => e (z i))))
+
+end Completion
 
 end Positive
 end FormalDerivativeSchanuel
