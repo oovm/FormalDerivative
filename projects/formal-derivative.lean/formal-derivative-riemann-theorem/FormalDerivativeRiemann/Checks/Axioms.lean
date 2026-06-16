@@ -1750,6 +1750,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.natDegree_Dpow_mul_mul_le
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_conv_le
 
+-- 一般 m 的循环卷积乘法与权重次可加性（逻辑块 S61）
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_mulMColumn_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_mulM_le
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
