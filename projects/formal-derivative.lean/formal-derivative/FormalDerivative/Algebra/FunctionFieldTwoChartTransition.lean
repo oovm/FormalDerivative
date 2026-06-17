@@ -108,6 +108,30 @@ theorem powXInv_mul_algebraMap_polynomial_mem_infinityPolynomials
       congrArg (fun t : K => t * functionFieldXInv F K ^ n) hrefl
     _ = functionFieldXInv F K ^ n * algebraMap F[X] K r := by ring
 
+/-- 反射多项式的精确求值公式。 -/
+theorem powXInv_mul_aeval_reflect_eq
+    {n : ℕ} {r : Polynomial F} (hr : r.natDegree ≤ n) :
+    Polynomial.aeval (functionFieldXInv F K) (r.reflect n) =
+      functionFieldXInv F K ^ n * algebraMap F[X] K r := by
+  letI : Invertible (functionFieldX F K) :=
+    invertibleOfNonzero (functionFieldX_ne_zero F K)
+  have hinv : ⅟(functionFieldX F K) = functionFieldXInv F K := by
+    rw [invOf_eq_inv]
+    rfl
+  have hrefl := Polynomial.eval₂_reflect_mul_pow (algebraMap F K)
+    (functionFieldX F K) n r hr
+  rw [hinv, eval₂_functionFieldX F K r] at hrefl
+  calc
+    Polynomial.aeval (functionFieldXInv F K) (r.reflect n) =
+        Polynomial.aeval (functionFieldXInv F K) (r.reflect n) *
+          (functionFieldX F K ^ n * functionFieldXInv F K ^ n) := by
+      rw [twoChart_functionFieldX_pow_mul_XInv_pow, mul_one]
+    _ = (Polynomial.aeval (functionFieldXInv F K) (r.reflect n) *
+          functionFieldX F K ^ n) * functionFieldXInv F K ^ n := by ring
+    _ = algebraMap F[X] K r * functionFieldXInv F K ^ n :=
+      congrArg (fun t : K => t * functionFieldXInv F K ^ n) hrefl
+    _ = functionFieldXInv F K ^ n * algebraMap F[X] K r := by ring
+
 /-- 对有限图整基的每个坐标乘以 `Y^n`；余式次数条件保证系数进入 `F[Y]`。 -/
 theorem powXInv_mul_sum_basis_mod_mem_C
     {n : ℕ} (p : ι → Polynomial F)
@@ -618,6 +642,47 @@ theorem powY_twoChartBInf_basis_mem_C (j : ι) :
   rw [hterm]
   exact Submodule.smul_mem _ y (twoChartBasis_mem_C F K ι b0 i)
 
+/-- `P` 的第 `j` 列在 `K` 中正是 `Y^N bInf_j` 关于 `b0` 的坐标。 -/
+theorem twoChartTransitionP_column_K (j : ι) :
+    ∑ i, algebraMap ↥(infinityPolynomials F K) K (twoChartTransitionP F K ι b0 bInf i j) *
+        (b0 i : K) =
+      functionFieldXInv F K ^ twoChartTransitionN F K ι b0 bInf * (bInf j : K) := by
+  let n : ℕ := twoChartBInfDenominator F K ι bInf j
+  let N : ℕ := twoChartTransitionN F K ι b0 bInf
+  let m : ℕ := N + n
+  have hdeg : ∀ i, (twoChartBInfXCoordinates F K ι b0 bInf j i).natDegree ≤ m := fun i =>
+    (le_twoChartBInfCoordinateDegreeBound F K ι b0 bInf i j).trans (Nat.le_add_right N n)
+  have hYbn : functionFieldXInv F K ^ N * (bInf j : K) =
+      functionFieldXInv F K ^ m *
+        (functionFieldX F K ^ n * (bInf j : K)) := by
+    rw [show m = N + n from rfl, pow_add]
+    calc
+      functionFieldXInv F K ^ N * (bInf j : K) =
+          functionFieldXInv F K ^ N *
+            (functionFieldXInv F K ^ n * functionFieldX F K ^ n) * (bInf j : K) := by
+        rw [twoChart_functionFieldXInv_pow_mul_X_pow, mul_one]
+      _ = functionFieldXInv F K ^ N * functionFieldXInv F K ^ n *
+            (functionFieldX F K ^ n * (bInf j : K)) := by ring
+  rw [hYbn, twoChartBInfXCoordinate_sum F K ι b0 bInf j, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  change algebraMap ↥(infinityPolynomials F K) K
+      (infinityPolynomialsAlgEquiv F K
+        ((twoChartBInfXCoordinates F K ι b0 bInf j i).reflect m)) * (b0 i : K) = _
+  have heval := twoChart_infinityPolynomialsAlgEquiv_apply_coe F K
+    ((twoChartBInfXCoordinates F K ι b0 bInf j i).reflect m)
+  calc
+    algebraMap ↥(infinityPolynomials F K) K
+          (infinityPolynomialsAlgEquiv F K
+            ((twoChartBInfXCoordinates F K ι b0 bInf j i).reflect m)) * (b0 i : K) =
+        (functionFieldXInv F K ^ m *
+          algebraMap F[X] K (twoChartBInfXCoordinates F K ι b0 bInf j i)) * (b0 i : K) :=
+      congrArg (fun t : K => t * (b0 i : K))
+        (heval.trans (powXInv_mul_aeval_reflect_eq F K (hdeg i)))
+    _ = functionFieldXInv F K ^ m *
+          (algebraMap F[X] K (twoChartBInfXCoordinates F K ι b0 bInf j i) *
+            (b0 i : K)) := mul_assoc _ _ _
+
 /-- **统一包含**：`Y^N B∞ ≤ C`。 -/
 theorem powY_mul_twoChartBInf_le_C
     (bInf : Module.Basis ι ↥(infinityPolynomials F K) (InfinityIntegers F K)) :
@@ -634,9 +699,12 @@ theorem powY_mul_twoChartBInf_le_C
   refine Submodule.sum_mem _ fun j hj => ?_
   rw [Algebra.smul_def, map_mul]
   rw [mul_left_comm]
-  exact Submodule.smul_mem _
-    (algebraMap ↥(infinityPolynomials F K) K (bInf.repr zA j))
+  exact (twoChartC F K ι b0).smul_mem (bInf.repr zA j)
     (powY_twoChartBInf_basis_mem_C F K ι b0 bInf j)
+
+#print axioms powY_twoChartBInf_basis_mem_C
+#print axioms twoChartTransitionP_column_K
+#print axioms powY_mul_twoChartBInf_le_C
 
 end InfinityIntegerBasis
 
