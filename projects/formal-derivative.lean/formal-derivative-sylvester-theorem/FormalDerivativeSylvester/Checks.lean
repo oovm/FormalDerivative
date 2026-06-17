@@ -17,3 +17,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.monicDivisorSum_primePow
 #print axioms FormalDerivativeSylvester.monicDivisorSum_mul_of_isCoprime
 #print axioms FormalDerivativeSylvester.even_card_minimalDegreePrimes
+#print axioms FormalDerivativeSylvester.not_dvd_sum_geomSum_pow_odd
