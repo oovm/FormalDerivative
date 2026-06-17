@@ -364,4 +364,57 @@ theorem gaussSum_sq_neg {n : ℕ} [NeZero n]
   rw [gaussSum_sq hn, chiTilde_neg_one_of_odd hodd]
   ring
 
+/-- **缩放引理**：$u\ne0$ 时 $\sum_\gamma \psi(\operatorname{Tr}(u\gamma))\,\tilde\chi(\gamma)
+= \tilde\chi(u)\,G$。 -/
+theorem gaussSum_scale {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (u : FiniteField.Extension (ZMod 3) 3 n) (hu : u ≠ 0) :
+    ∑ γ : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * γ)) *
+          chiTilde γ =
+      chiTilde u * gaussSum (n := n) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  set e : Equiv (FiniteField.Extension (ZMod 3) 3 n)
+      (FiniteField.Extension (ZMod 3) 3 n) :=
+    { toFun := fun z => u⁻¹ * z,
+      invFun := fun z => u * z,
+      left_inv := fun z => by field_simp,
+      right_inv := fun z => by field_simp }
+  have h1 : u * u⁻¹ = (1 : FiniteField.Extension (ZMod 3) 3 n) := by field_simp
+  have h2 : chiTilde (u * u⁻¹) = (1 : ℂ) := by rw [h1, chiTilde_one]
+  have hchi : chiTilde (u⁻¹ : FiniteField.Extension (ZMod 3) 3 n) = chiTilde u := by
+    refine mul_left_cancel₀ (chiTilde_ne_zero u hu) ?_
+    rw [← chiTilde_mul, h2, ← chiTilde_sq u hu]
+  calc ∑ γ : FiniteField.Extension (ZMod 3) 3 n,
+        psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * γ)) *
+          chiTilde γ
+      = ∑ z : FiniteField.Extension (ZMod 3) 3 n,
+          psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) z) *
+            chiTilde (u⁻¹ * z) := by
+        rw [← Equiv.sum_comp e (fun γ =>
+          psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (u * γ)) *
+            chiTilde γ)]
+        apply Finset.sum_congr rfl
+        intro z _
+        change psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
+            (u * (u⁻¹ * z))) * chiTilde (u⁻¹ * z) =
+          psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) z) *
+            chiTilde (u⁻¹ * z)
+        have huz : u * (u⁻¹ * z) = z := by
+          rw [← mul_assoc, mul_inv_cancel₀ hu, one_mul]
+        rw [huz]
+      _ = ∑ z : FiniteField.Extension (ZMod 3) 3 n,
+          psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) z) *
+            (chiTilde u * chiTilde z) := by
+        apply Finset.sum_congr rfl
+        intro z _
+        rw [chiTilde_mul, hchi]
+      _ = chiTilde u * gaussSum (n := n) := by
+        unfold gaussSum
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro z _
+        rw [mul_left_comm]
+
 end FormalDerivativeParity
