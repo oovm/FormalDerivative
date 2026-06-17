@@ -84,5 +84,39 @@ theorem normM_C (m : ℕ) (D : F[X]) (a : F[X]) :
   rw [resultant_C_right]
   simp
 
+/-- 单项 `Y^j` 的范数：`Res(Y^m-D,Y^j)=(-1)^{(m+1)j}D^j`。 -/
+theorem normM_X_pow (m : ℕ) (hm : 0 < m) (D : F[X]) (j : ℕ) :
+    normM m D (Polynomial.X ^ j) = (-1 : F[X]) ^ (m * j) * (-D) ^ j := by
+  unfold normM
+  rw [natDegree_X_pow]
+  have hf : (kummerPolyY m D).natDegree ≤ m := (natDegree_kummerPolyY m hm D).le
+  rw [resultant_X_pow_right _ _ _ hf]
+  have hcoeff : (kummerPolyY m D).coeff 0 = -D := by
+    rw [kummerPolyY, coeff_sub, coeff_X_pow, if_neg (by omega), coeff_C]
+    simp
+  rw [hcoeff]
+
+/-- **单列范数的精确次数**：`c≠0,D≠0` 时为 `j·degD+m·deg c`。 -/
+theorem natDegree_normM_C_mul_X_pow (m : ℕ) (hm : 0 < m) {D c : F[X]}
+    (hD : D ≠ 0) (hc : c ≠ 0) (j : ℕ) :
+    (normM m D (Polynomial.C c * Polynomial.X ^ j)).natDegree
+      = j * D.natDegree + m * c.natDegree := by
+  rw [normM_C_mul_of_ne_zero m D hc, normM_X_pow m hm D j]
+  have hsign : (-1 : F[X]) ^ (m * j) ≠ 0 := by
+    have hu : IsUnit (-1 : F[X]) := isUnit_neg_one
+    exact (hu.pow (m * j)).ne_zero
+  have hnegD : -D ≠ 0 := neg_ne_zero.mpr hD
+  have hDj : (-D) ^ j ≠ 0 := pow_ne_zero j hnegD
+  have hcM : c ^ m ≠ 0 := pow_ne_zero m hc
+  have hsignDeg : ((-1 : F[X]) ^ (m * j)).natDegree = 0 := by
+    exact Polynomial.natDegree_eq_zero_of_isUnit (IsUnit.pow _ isUnit_neg_one)
+  have hDjdeg : ((-D) ^ j).natDegree = j * (-D).natDegree :=
+    Polynomial.natDegree_pow (-D) j
+  have hcdeg : (c ^ m).natDegree = m * c.natDegree := Polynomial.natDegree_pow c m
+  have hdeg1 : ((-1 : F[X]) ^ (m * j) * (-D) ^ j).natDegree = j * D.natDegree := by
+    rw [natDegree_mul hsign hDj, hsignDeg, hDjdeg, natDegree_neg, zero_add]
+  rw [natDegree_mul hcM (mul_ne_zero hsign hDj), hcdeg, hdeg1]
+  ring
+
 end Kummer
 end FormalDerivativeRiemann

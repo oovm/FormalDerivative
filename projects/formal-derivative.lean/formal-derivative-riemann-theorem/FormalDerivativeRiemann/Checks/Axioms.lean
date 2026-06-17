@@ -1736,6 +1736,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.map_kummerPolyY_eval
 #print axioms FormalDerivativeRiemann.Kummer.eval_normM
 #print axioms FormalDerivativeRiemann.Kummer.normM_C
+#print axioms FormalDerivativeRiemann.Kummer.normM_X_pow
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_C_mul_X_pow
 
 -- 与单位群阶互素的一般幂映射（逻辑块 S59）
 #print axioms FormalDerivativeRiemann.Kummer.pow_unit_eq_one_of_coprime
