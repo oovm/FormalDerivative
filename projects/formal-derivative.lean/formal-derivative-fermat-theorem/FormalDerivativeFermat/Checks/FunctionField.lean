@@ -75,6 +75,11 @@ import FormalDerivative.Algebra.FunctionFieldDiscriminantAtInfinity
 import FormalDerivative.Algebra.FunctionFieldTwoChartTraceChange
 import FormalDerivative.Algebra.FunctionFieldInfinityRelNormFactorization
 import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
+import FormalDerivative.Algebra.FunctionFieldTwoChartEulerReplacement
+import FormalDerivative.Algebra.FunctionFieldTwoChartEulerIndex
+import FormalDerivative.Algebra.FunctionFieldTwoChartTransition
+import FormalDerivative.Algebra.FunctionFieldTwoChartEulerBase
+import FormalDerivative.Algebra.FunctionFieldLaurentIntegralClosure
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -622,3 +627,11 @@ open FormalDerivative
 #print axioms mason_classical_of_smith
 #print axioms canonicalDegree_ratFunc
 #print axioms mason_classical_ratFunc_of_twoChartGenus
+/-! ## 实际两图格替换、基准 Euler 与公共 Laurent 开集 -/
+
+#print axioms TwoChartEulerReplacement.chi_sub_chi_eq_finrank_quotient
+#print axioms twoChart_chi_C
+#print axioms powY_twoChartBInf_basis_mem_C
+#print axioms twoChartTransitionP_column_K
+#print axioms twoChartB01_eq_integralClosure_laurent
+#print axioms twoChartB01_eq_BInfLocalized
