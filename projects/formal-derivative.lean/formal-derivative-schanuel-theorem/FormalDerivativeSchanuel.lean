@@ -166,6 +166,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
 import FormalDerivativeSchanuel.Positive.PellarinConvergence
 import FormalDerivativeSchanuel.Positive.PellarinFunctionalEquation
 import FormalDerivativeSchanuel.Positive.PellarinResidue
+import FormalDerivativeSchanuel.Positive.PellarinPoles
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
 import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaNormalize

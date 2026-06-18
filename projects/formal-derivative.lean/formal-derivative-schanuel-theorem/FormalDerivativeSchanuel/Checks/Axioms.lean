@@ -130,6 +130,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
 import FormalDerivativeSchanuel.Positive.PellarinConvergence
 import FormalDerivativeSchanuel.Positive.PellarinFunctionalEquation
 import FormalDerivativeSchanuel.Positive.PellarinResidue
+import FormalDerivativeSchanuel.Positive.PellarinPoles
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
 import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaDescent
@@ -1439,6 +1440,15 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_firstPoleResidueSeries_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.firstPoleResidue_uG_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.firstPoleResidue_wG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.poleTail_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.polePrefix_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.residue_term_at_pole_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_poleResidueSeries
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_poleResidueSeries_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_poleResidueTerm_eq
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_poleResidueTerm_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_poleResidueTerm_uG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_poleResidueTerm_wG_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobK_thetaG_pow_card
 #print axioms FormalDerivativeSchanuel.Positive.valuationImageIdeal_ne_top
 #print axioms FormalDerivativeSchanuel.Positive.exists_valuationSubring_extension
