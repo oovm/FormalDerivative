@@ -230,6 +230,7 @@ import FormalDerivativeRiemann.KummerWeightGen
 import FormalDerivativeRiemann.KummerMulGen
 import FormalDerivativeRiemann.KummerParamGen
 import FormalDerivativeRiemann.KummerNormEisensteinGen
+import FormalDerivativeRiemann.KummerCFuncMEvalGen
 import FormalDerivativeRiemann.KummerCubicNonSplit
 import FormalDerivativeRiemann.KummerPointTowerGen
 import FormalDerivativeRiemann.KummerCubicEvenLayer
