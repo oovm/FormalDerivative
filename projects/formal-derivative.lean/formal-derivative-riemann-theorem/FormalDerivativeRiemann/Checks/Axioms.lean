@@ -1765,6 +1765,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_cfuncMOfParam_le
 #print axioms FormalDerivativeRiemann.Kummer.mem_param_mulMColumn
 
+-- 一般 m 的 Eisenstein 不可约性与范数非零判据（逻辑块 S64）
+#print axioms FormalDerivativeRiemann.Kummer.monic_kummerPolyY
+#print axioms FormalDerivativeRiemann.Kummer.irreducible_kummerPolyY_of_prime_dvd_not_sq
+#print axioms FormalDerivativeRiemann.Kummer.normM_ne_zero_of_natDegree_lt
+#print axioms FormalDerivativeRiemann.Kummer.normM_ne_zero_of_squarefree
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
