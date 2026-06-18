@@ -1771,6 +1771,20 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.normM_ne_zero_of_natDegree_lt
 #print axioms FormalDerivativeRiemann.Kummer.normM_ne_zero_of_squarefree
 
+-- 一般 m 的分量表示、曲线求值与卷积乘法（逻辑块 S65）
+#print axioms FormalDerivativeRiemann.Kummer.coeff_cfuncMPoly
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_cfuncMPoly_lt
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMPoly_eq_zero_iff
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMPoly_ne_zero
+#print axioms FormalDerivativeRiemann.Kummer.normM_cfuncM_ne_zero_of_squarefree
+#print axioms FormalDerivativeRiemann.Kummer.map_cfuncMPoly_eval
+#print axioms FormalDerivativeRiemann.Kummer.eval_map_cfuncMPoly
+#print axioms FormalDerivativeRiemann.Kummer.eval_normM_eq_zero_of_cfuncMEval_eq_zero
+#print axioms FormalDerivativeRiemann.Kummer.filter_mod_eq_kummerPairIdx
+#print axioms FormalDerivativeRiemann.Kummer.eval_conv_term
+#print axioms FormalDerivativeRiemann.Kummer.eval_mulMColumn_mul_pow
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_mulM
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
