@@ -55,6 +55,42 @@ theorem exists_four_primes_of_card_primeSupport_eq_four
   intro X hX
   exact (hmem X).mp (mem_primeSupport.mpr hX)
 
+/-- 奇条件排除 `X` 与 `X+1` 的整除；每个支撑素因子的次数严格大于一。 -/
+theorem one_lt_natDegree_of_oddPerfect_prime
+    (hF0 : F ≠ 0) (hPerfect : OddPerfectPolynomial F hF0)
+    {P : F2Poly} (hPmem : P ∈ normalizedFactors F) : 1 < P.natDegree := by
+  have hPM : P.Monic := (Polynomial.mem_normalizedFactors_iff hF0).mp hPmem |>.2.1
+  have hPirr : Irreducible P := (Polynomial.mem_normalizedFactors_iff hF0).mp hPmem |>.1
+  have hPdvd : P ∣ F := dvd_of_mem_normalizedFactors hPmem
+  have hpos : 0 < P.natDegree := by
+    by_contra h
+    have hP0 : P.natDegree = 0 := by omega
+    have hP1 : P = 1 := hPM.natDegree_eq_zero.mp hP0
+    exact hPirr.not_isUnit (hP1 ▸ isUnit_one)
+  by_contra hnot
+  have hdeg1 : P.natDegree = 1 := by omega
+  have hPab : P = X + C (P.coeff 0) := hPM.eq_X_add_C hdeg1
+  let b : ZMod 2 := P.coeff 0
+  have hb : b = 0 ∨ b = 1 := by
+    have hv := b.val_lt
+    have hbval : b.val = 0 ∨ b.val = 1 := by omega
+    rcases hbval with hb0 | hb1
+    · left
+      rw [← ZMod.natCast_zmod_val b, hb0]
+      rfl
+    · right
+      rw [← ZMod.natCast_zmod_val b, hb1]
+      rfl
+  rcases hb with hb0 | hb1
+  · have hc0 : P.coeff 0 = 0 := by exact_mod_cast hb0
+    have hP0 : P = X := by rw [hPab, hc0, C_0, add_zero]
+    have hPX : (X : F2Poly) ∣ F := hP0 ▸ hPdvd
+    exact hPerfect.odd.1 hPX
+  · have hc1 : P.coeff 0 = 1 := by exact_mod_cast hb1
+    have hP1 : P = X + 1 := by rw [hPab, hc1, C_1]
+    have hPX1 : (X + 1 : F2Poly) ∣ F := hP1 ▸ hPdvd
+    exact hPerfect.odd.2 hPX1
+
 /-- 奇完全候选的每个支撑素数的重数是正偶数，故可写成 `2*(a+1)`。 -/
 theorem exists_positive_even_exponent
     (hF0 : F ≠ 0) (hPerfect : OddPerfectPolynomial F hF0)
