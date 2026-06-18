@@ -20,3 +20,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.not_dvd_sum_geomSum_pow_odd
 #print axioms FormalDerivativeSylvester.exists_four_primes_of_card_primeSupport_eq_four
 #print axioms FormalDerivativeSylvester.exists_positive_even_exponent
+#print axioms FormalDerivativeSylvester.one_lt_natDegree_of_oddPerfect_prime
