@@ -18,3 +18,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.monicDivisorSum_mul_of_isCoprime
 #print axioms FormalDerivativeSylvester.even_card_minimalDegreePrimes
 #print axioms FormalDerivativeSylvester.not_dvd_sum_geomSum_pow_odd
+#print axioms FormalDerivativeSylvester.exists_four_primes_of_card_primeSupport_eq_four
+#print axioms FormalDerivativeSylvester.exists_positive_even_exponent
