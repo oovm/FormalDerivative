@@ -10,6 +10,7 @@ import FormalDerivativeSylvester.TwoPrimeEquations
 import FormalDerivativeSylvester.TwoPrimeContradiction
 import FormalDerivativeSylvester.ThreePrimes
 import FormalDerivativeSylvester.MinimalDegreePrimes
+import FormalDerivativeSylvester.FourPrimeSupport
 import FormalDerivativeSylvester.IdealNorm
 import FormalDerivativeSylvester.ThreePrimeSum
 
