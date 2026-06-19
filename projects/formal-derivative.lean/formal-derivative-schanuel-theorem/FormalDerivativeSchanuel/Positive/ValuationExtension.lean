@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.Valuation.Extension
+import Mathlib.RingTheory.Valuation.Algebraic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Topology.Algebra.Valued.ValuedField
 import Mathlib.RingTheory.LaurentSeries
@@ -142,9 +143,139 @@ noncomputable def algebraicClosureValuation (v : Valuation K Γ) :
   (algebraicClosureValuationSubring v).valuation
 
 theorem hasExtension_algebraicClosureValuation (v : Valuation K Γ) :
-    v.HasExtension ((algebraicClosureValuation v).comap
-      (algebraMap K (AlgebraicClosure K))) :=
-  hasExtension_valuation_comap v (algebraicClosureValuationSubring_comap v)
+    v.HasExtension (algebraicClosureValuation v) := by
+  refine ⟨?_⟩
+  exact (hasExtension_valuation_comap v (algebraicClosureValuationSubring_comap v)).val_isEquiv_comap
+
+section AlgebraicContinuity
+
+variable {Δ : Type*} [LinearOrderedCommGroupWithZero Δ]
+
+/-- 对任意目标值群阈值 `γ < 1`，存在非零 `r : K` 与正整数 `n`，使
+`w(r) = γ₀^n`。这是代数元赋值定理的直接改写。 -/
+theorem exists_base_value_pow_eq_of_isAlgebraic
+    (_v : Valuation K Γ) (w : Valuation L Δ) {x : L} (hx : IsAlgebraic K x) :
+    ∃ (n : ℕ) (r : K), 0 < n ∧ w x ^ n = w (algebraMap K L r) := by
+  obtain ⟨n, r, hn, _, hr⟩ := w.exists_map_pow_eq_map_algebraMap_of_isAlgebraic hx
+  exact ⟨n, r, hn, hr⟩
+
+/-- 代数扩张上的赋值在零处连续：每个小于 `1` 的目标单位邻域，都包含某个
+基域赋值邻域的像。
+
+证明将目标单位写成 `w(a)/w(b)`，再分别把 `w(a)`、`w(b)` 的某个正幂实现为
+基域元素的赋值。合并指数后，`γ^N` 本身是某个基域元素 `r` 的赋值；
+取 `δ=v(r)`，并用赋值等价保持严格不等式及 `γ^N≤γ`。 -/
+theorem exists_baseValuation_lt_of_extension_unit_of_lt_one
+    (v : Valuation K Γ) (w : Valuation L Δ) [v.HasExtension w] [Algebra.IsAlgebraic K L]
+    (γ : (MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ))ˣ)
+    (hγ : (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) < 1) :
+    ∃ (r : K), r ≠ 0 ∧ ∀ z : K, v z < v r →
+      w (algebraMap K L z) <
+        MonoidWithZeroHom.ValueGroup₀.embedding (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) := by
+  obtain ⟨a, b, ha, hb, hab⟩ := w.exists_div_eq_of_unit γ
+  have ha0 : w a ≠ 0 := ne_of_gt ha
+  have hb0 : w b ≠ 0 := ne_of_gt hb
+  obtain ⟨na, ra, hna, hra⟩ :=
+    exists_base_value_pow_eq_of_isAlgebraic v w (Algebra.IsAlgebraic.isAlgebraic a)
+  obtain ⟨nb, rb, hnb, hrb⟩ :=
+    exists_base_value_pow_eq_of_isAlgebraic v w (Algebra.IsAlgebraic.isAlgebraic b)
+  have hra0 : w (algebraMap K L ra) ≠ 0 := by rw [← hra]; exact pow_ne_zero na ha0
+  have hrb0 : w (algebraMap K L rb) ≠ 0 := by rw [← hrb]; exact pow_ne_zero nb hb0
+  have hra_ne : ra ≠ 0 := by
+    intro h
+    subst ra
+    simp at hra0
+  have hrb_ne : rb ≠ 0 := by
+    intro h
+    subst rb
+    simp at hrb0
+  let N := na * nb
+  let r : K := ra ^ nb / rb ^ na
+  have hr_ne : r ≠ 0 := div_ne_zero (pow_ne_zero nb hra_ne) (pow_ne_zero na hrb_ne)
+  have hN : N ≠ 0 := Nat.mul_ne_zero hna.ne' hnb.ne'
+  have hγpos : (0 : Δ) <
+      MonoidWithZeroHom.ValueGroup₀.embedding
+        (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) := by
+    have h := MonoidWithZeroHom.ValueGroup₀.embedding_strictMono
+      (f := (w : L →*₀ Δ)) (a := 0) (b := γ) (Units.zero_lt γ)
+    simpa using h
+  have hγΔ1 : MonoidWithZeroHom.ValueGroup₀.embedding
+      (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) < 1 := by
+    have h := MonoidWithZeroHom.ValueGroup₀.embedding_strictMono
+      (f := (w : L →*₀ Δ)) hγ
+    simpa using h
+  have habΔ : w a / w b = MonoidWithZeroHom.ValueGroup₀.embedding
+      (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) := by
+    rw [← w.embedding_restrict a, ← w.embedding_restrict b, ← map_div₀]
+    exact congrArg _ hab
+  have hrval : w (algebraMap K L r) =
+      (MonoidWithZeroHom.ValueGroup₀.embedding
+        (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ))) ^ N := by
+    simp only [r, map_div₀, map_pow]
+    rw [← hra, ← hrb, ← habΔ, div_pow]
+    rw [← pow_mul, ← pow_mul]
+    congr 2
+    exact mul_comm nb na
+  refine ⟨r, hr_ne, fun z hz => ?_⟩
+  have hzr : w (algebraMap K L z) < w (algebraMap K L r) := by
+    have hequiv := Valuation.HasExtension.val_isEquiv_comap (vR := v) (vA := w)
+    exact (Valuation.IsEquiv.lt_iff_lt hequiv).mp hz
+  rw [hrval] at hzr
+  exact lt_of_lt_of_le hzr (pow_le_of_le_one hγpos.le hγΔ1.le hN)
+
+/-- 任意目标单位阈值的基域邻域版本。`γ≥1` 时取 `r=1`，由 `w(z)≤1`
+或直接利用赋值等价即可。 -/
+theorem exists_baseValuation_lt_of_extension_unit
+    (v : Valuation K Γ) (w : Valuation L Δ) [v.HasExtension w] [Algebra.IsAlgebraic K L]
+    (γ : (MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ))ˣ) :
+    ∃ (r : K), r ≠ 0 ∧ ∀ z : K, v z < v r →
+      w (algebraMap K L z) <
+        MonoidWithZeroHom.ValueGroup₀.embedding (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) := by
+  by_cases hγ : (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) < 1
+  · exact exists_baseValuation_lt_of_extension_unit_of_lt_one v w γ hγ
+  · refine ⟨1, one_ne_zero, fun z hz => ?_⟩
+    have hz1 : v z < 1 := by simpa using hz
+    have hzmap : w (algebraMap K L z) < 1 :=
+      (Valuation.HasExtension.val_map_lt_one_iff v w z).mpr hz1
+    have hγ1 : 1 ≤ (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) := le_of_not_gt hγ
+    have hγΔ : (1 : Δ) ≤ MonoidWithZeroHom.ValueGroup₀.embedding
+        (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) := by
+      have h := MonoidWithZeroHom.ValueGroup₀.embedding_strictMono
+        (f := (w : L →*₀ Δ)).monotone hγ1
+      simpa using h
+    exact lt_of_lt_of_le hzmap hγΔ
+
+/-- 基域到代数闭包的 `algebraMap` 在零处连续。 -/
+theorem continuousAt_algebraMap_zero_of_isAlgebraic
+    [Valued K Γ] [Valued L Δ]
+    [Valuation.HasExtension (Valued.v : Valuation K Γ) (Valued.v : Valuation L Δ)]
+    [Algebra.IsAlgebraic K L] :
+    ContinuousAt (algebraMap K L) 0 := by
+  rw [ContinuousAt, map_zero]
+  apply (Filter.HasBasis.tendsto_iff (f := algebraMap K L)
+    (Valued.hasBasis_nhds_zero K Γ) (Valued.hasBasis_nhds_zero L Δ)).mpr
+  intro γ _
+  obtain ⟨r, hr, hcontrol⟩ :=
+    exists_baseValuation_lt_of_extension_unit (Valued.v : Valuation K Γ) Valued.v γ
+  refine ⟨Units.mk0 (Valued.v.restrict r) ?_, trivial, fun z hz => ?_⟩
+  · simpa using hr
+  simp only [Set.mem_ofPred_eq] at hz ⊢
+  rw [Valuation.restrict_lt_iff_lt_embedding] at hz ⊢
+  change Valued.v z < MonoidWithZeroHom.ValueGroup₀.embedding
+    (Units.val (Units.mk0 (Valued.v.restrict r) _)) at hz
+  simp only [Units.val_mk0, Valuation.embedding_restrict] at hz
+  exact hcontrol z hz
+
+/-- 基域到代数闭包的 `algebraMap` 全局连续。 -/
+theorem continuous_algebraMap_of_isAlgebraic
+    [Valued K Γ] [Valued L Δ]
+    [Valuation.HasExtension (Valued.v : Valuation K Γ) (Valued.v : Valuation L Δ)]
+    [Algebra.IsAlgebraic K L] :
+    Continuous (algebraMap K L) :=
+  continuous_of_continuousAt_zero (algebraMap K L)
+    continuousAt_algebraMap_zero_of_isAlgebraic
+
+end AlgebraicContinuity
 
 section Completion
 
@@ -177,6 +308,20 @@ noncomputable def cInfBaseMap (v : Valuation K Γ) : K →+* CInfCompletion v :=
 
 theorem cInfBaseMap_injective (v : Valuation K Γ) : Function.Injective (cInfBaseMap v) := by
   exact RingHom.injective (cInfBaseMap v)
+
+/-- 赋值基域到所选完备化的结构映射连续。 -/
+theorem continuous_cInfBaseMap_valued [Valued K Γ] :
+    Continuous (cInfBaseMap (Valued.v : Valuation K Γ)) := by
+  let v : Valuation K Γ := Valued.v
+  unfold cInfBaseMap CInfCompletion
+  letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  have hext := hasExtension_algebraicClosureValuation v
+  have hmap : Continuous (algebraMap K (AlgebraicClosure K)) := by
+    let _ : v.HasExtension (algebraicClosureValuation v) := hext
+    exact continuous_algebraMap_of_isAlgebraic (K := K) (L := AlgebraicClosure K)
+      (Γ := Γ) (Δ := (algebraicClosureValuationSubring v).ValueGroup)
+  exact UniformSpace.Completion.continuous_coe (AlgebraicClosure K) |>.comp hmap
 
 noncomputable instance (v : Valuation K Γ) : Algebra K (CInfCompletion v) :=
   RingHom.toAlgebra (cInfBaseMap v)
