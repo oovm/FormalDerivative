@@ -156,6 +156,26 @@ theorem finrank_primaryComponent_pi (k : Type*) [Field k] [Algebra k R]
 
 end General
 
+section ChartY
+
+variable (b : Module.Basis ι (InfinityPolynomialRing F K) (InfinityIntegerRing F K))
+
+/-- `A/(Y^e)` 的 `F`-维数为 `e`。 -/
+theorem finrank_quotient_chartX_pow (e : ℕ) :
+    Module.finrank F (InfinityPolynomialRing F K ⧸
+      Ideal.span {infinityChartX F K ^ e}) = e := by
+  rw [infinity_finrank_quotient_span_singleton F K
+    (infinityChartX F K ^ e) (pow_ne_zero e (infinityChartX_ne_zero F K))]
+  exact degY_pow F K (infinityChartX F K) e |>.trans (by
+    have hY : degY F K (infinityChartX F K) = 1 := by
+      unfold degY infinityChartX
+      simp
+    rw [hY, mul_one])
+
+#print axioms finrank_quotient_chartX_pow
+
+end ChartY
+
 end
 
 end FormalDerivative
