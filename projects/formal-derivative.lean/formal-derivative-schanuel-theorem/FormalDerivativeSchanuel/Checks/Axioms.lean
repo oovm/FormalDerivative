@@ -125,6 +125,7 @@ import FormalDerivativeSchanuel.Positive.OmegaHasseGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist
 import FormalDerivativeSchanuel.Positive.ValuationExtension
+import FormalDerivativeSchanuel.Positive.CarlitzCInfExp
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
 import FormalDerivativeSchanuel.Positive.PellarinConvergence
@@ -1464,3 +1465,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.cInfBaseMap_injective
 #print axioms FormalDerivativeSchanuel.Positive.cInfBaseMap_valuation_le_one_iff
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzSchanuelCInfTarget
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_carlitzCInfExpTerm
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfBaseMap_expCarlitzEvalG
