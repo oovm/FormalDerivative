@@ -5,6 +5,7 @@ import FormalDerivativeSylvester.PrimePowerSum
 import FormalDerivativeSylvester.CoprimeSum
 import FormalDerivativeSylvester.GeneralEuler
 import FormalDerivativeSylvester.ExponentConservation
+import FormalDerivativeSylvester.DegreeEquations
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
