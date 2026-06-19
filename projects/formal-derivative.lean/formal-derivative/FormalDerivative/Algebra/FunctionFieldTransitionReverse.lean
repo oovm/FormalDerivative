@@ -74,8 +74,8 @@ noncomputable def twoChartReverseIntegral (i : ι) : InfinityIntegers F K :=
     functionFieldXInv_pow_reverseL_mul_b0_mem_BInf F K b0 i⟩
 
 /-- 反向过渡矩阵 `Q`：第 `i` 列是 `Y^L b0_i` 在 `bInf` 下的坐标。 -/
-noncomputable def twoChartTransitionQ (j i : ι) : ↥(infinityPolynomials F K) :=
-  bInf.repr (twoChartReverseIntegral F K b0 i) j
+noncomputable def twoChartTransitionQ : Matrix ι ι ↥(infinityPolynomials F K) :=
+  fun j i => bInf.repr (twoChartReverseIntegral F K b0 i) j
 
 /-- `Q` 的列代入公式。 -/
 theorem twoChartTransitionQ_column_K (i : ι) :
