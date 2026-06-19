@@ -96,8 +96,24 @@ theorem idealNormDivisorSum_modEq_one {I : Ideal R} (hI0 : I ≠ ⊥) (hI : I �
       exact (hnot (Finset.mem_univ oneD)).elim
   exact (ZMod.natCast_eq_natCast_iff _ _ p).mp (by simpa using hcast)
 
-/-- **正特征范数版不存在完全理想。** 若 `Σ(I)=2 NI` 且 `p=2`，
-左边模二为一，右边为零。 -/
+/-- **任意正特征下的范数版排除。** 若 `Σ(I)=2 NI`，左边模 `p` 为一，
+而 `p∣NI` 使右边模 `p` 为零。 -/
+theorem no_normPerfect_ideal (p : ℕ) [Fact p.Prime] [CharP R p]
+    (I : Ideal R) (hI0 : I ≠ ⊥) (hI : I ≠ ⊤)
+    (hperfect : idealNormDivisorSum I hI0 = 2 * Ideal.absNorm I) : False := by
+  have hsum : ((idealNormDivisorSum I hI0 : ℕ) : ZMod p) = 1 := by
+    have h := idealNormDivisorSum_modEq_one (R := R) p hI0 hI
+    simpa using (ZMod.natCast_eq_natCast_iff _ _ _).mpr h
+  have hN : ((Ideal.absNorm I : ℕ) : ZMod p) = 0 := by
+    exact (ZMod.natCast_eq_zero_iff _ p).mpr
+      (prime_dvd_absNorm_of_ne_top p hI0 hI)
+  have hzero : ((idealNormDivisorSum I hI0 : ℕ) : ZMod p) = 0 := by
+    rw [hperfect]
+    push_cast
+    rw [hN, mul_zero]
+  exact zero_ne_one (hzero.symm.trans hsum)
+
+/-- **正特征范数版不存在完全理想。** `p=2` 是任意正特征定理的特例。 -/
 theorem no_normPerfect_ideal_char_two [CharP R 2]
     (I : Ideal R) (hI0 : I ≠ ⊥) (hI : I ≠ ⊤)
     (hperfect : idealNormDivisorSum I hI0 = 2 * Ideal.absNorm I) : False := by
