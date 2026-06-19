@@ -1464,6 +1464,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.continuous_cInfBaseMap_valued
 #print axioms FormalDerivativeSchanuel.Positive.cInfBaseMap_injective
 #print axioms FormalDerivativeSchanuel.Positive.cInfBaseMap_valuation_le_one_iff
+#print axioms FormalDerivativeSchanuel.Positive.exists_cInf_valuation_eq_algebraicClosure
+#print axioms FormalDerivativeSchanuel.Positive.exists_cInf_pow_eq_baseValuation
 #print axioms FormalDerivativeSchanuel.Positive.CarlitzSchanuelCInfTarget
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_carlitzCInfExpTerm
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfBaseMap_expCarlitzEvalG

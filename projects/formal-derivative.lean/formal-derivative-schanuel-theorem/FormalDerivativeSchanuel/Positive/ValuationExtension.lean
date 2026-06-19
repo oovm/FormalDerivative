@@ -354,6 +354,30 @@ theorem cInfBaseMap_valuation_le_one_iff (v : Valuation K Γ) (x : K) :
     (hasExtension_valuation_comap v (algebraicClosureValuationSubring_comap v)).val_isEquiv_comap
   exact (Valuation.isEquiv_iff_val_le_one).mp hequiv
 
+/-- 完备化中每个元素的赋值都由代数闭包中的某个元素实现。 -/
+theorem exists_cInf_valuation_eq_algebraicClosure (v : Valuation K Γ) (z : CInfCompletion v) :
+    ∃ a : AlgebraicClosure K,
+      Valued.v z = algebraicClosureValuation v a := by
+  unfold CInfCompletion at z ⊢
+  let _ : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  exact Valued.exists_coe_eq_v z
+
+/-- 完备化值群的代数挠性：每个 `w(z)` 的某个正幂等于基域元素的赋值。 -/
+theorem exists_cInf_pow_eq_baseValuation (v : Valuation K Γ)
+    (z : CInfCompletion v) :
+    ∃ (N : ℕ) (r : K), 0 < N ∧
+      Valued.v z ^ N = Valued.v (cInfBaseMap v r) := by
+  obtain ⟨a, ha⟩ := exists_cInf_valuation_eq_algebraicClosure v z
+  obtain ⟨N, r, hN, hr⟩ := exists_base_value_pow_eq_of_isAlgebraic v
+    (algebraicClosureValuation v) (Algebra.IsAlgebraic.isAlgebraic a)
+  refine ⟨N, r, hN, ?_⟩
+  rw [ha, hr]
+  unfold cInfBaseMap CInfCompletion
+  let _ : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  exact (Valued.extensionValuation_apply_coe (algebraMap K (AlgebraicClosure K) r)).symm
+
 noncomputable instance fCInfAlgebra (F : Type u) [Field F] [Fintype F] :
     Algebra F (carlitzCInf F) :=
   RingHom.toAlgebra ((cInfBaseMap (Valued.v :
