@@ -1,0 +1,175 @@
+import FormalDerivativeSylvester.GeneralEuler
+
+/-!
+# 完全性的素位指数守恒
+
+若 `F = σ(F)` 且 `σ(F) = ∏ S(P_i,a_i)`，则对每个基素位 `X`，
+`∑_i multiplicity X (S(P_i,a_i)) = multiplicity X F`。
+在四素因子情形，基素数 `P` 不整除 `S(P,a)`，而其余三个局部和的
+`P` -重数分别记为 `a₂,a₃,a₄`；右边恰为 `P` 的原指数 `a`。
+-/
+
+namespace FormalDerivativeSylvester
+
+open Polynomial UniqueFactorizationMonoid
+
+noncomputable section
+
+variable {P Q R S : F2Poly}
+
+/-- 三个素幂乘积中 `P` 的重数，假定 `P` 与 `Q,R,S` 互异。 -/
+theorem multiplicity_P_three_pow
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (u v w : ℕ) :
+    multiplicity P (Q ^ u * R ^ v * S ^ w) = 0 := by
+  have hPprime := prime_of_irreducible hP
+  have hPnotQ : ¬P ∣ Q := by
+    intro h
+    exact hPQ (eq_of_monic_of_associated hPM hQM
+      ((hP.dvd_irreducible_iff_associated hQ).mp h))
+  have hPnotR : ¬P ∣ R := by
+    intro h
+    exact hPR (eq_of_monic_of_associated hPM hRM
+      ((hP.dvd_irreducible_iff_associated hR).mp h))
+  have hPnotS : ¬P ∣ S := by
+    intro h
+    exact hPS (eq_of_monic_of_associated hPM hSM
+      ((hP.dvd_irreducible_iff_associated hS).mp h))
+  have hPnotQu : ¬P ∣ Q ^ u := fun h => hPnotQ (hPprime.dvd_of_dvd_pow h)
+  have hPnotRv : ¬P ∣ R ^ v := fun h => hPnotR (hPprime.dvd_of_dvd_pow h)
+  have hPnotSw : ¬P ∣ S ^ w := fun h => hPnotS (hPprime.dvd_of_dvd_pow h)
+  have hPnotQRS : ¬P ∣ Q ^ u * R ^ v * S ^ w := by
+    intro h
+    rcases hPprime.dvd_or_dvd h with hQR | hS
+    · rcases hPprime.dvd_or_dvd hQR with hQ | hR
+      · exact hPnotQu hQ
+      · exact hPnotRv hR
+    · exact hPnotSw hS
+  exact multiplicity_eq_zero_of_not_dvd hPnotQRS
+
+/-- 四素幂候选中 `P` 的重数就是 `a`。 -/
+theorem multiplicity_P_four_pow
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (a b c d : ℕ) :
+    multiplicity P (P ^ a * Q ^ b * R ^ c * S ^ d) = a := by
+  have hPa0 : P ^ a ≠ 0 := pow_ne_zero a hP.ne_zero
+  have hQRS0 : Q ^ b * R ^ c * S ^ d ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (pow_ne_zero b hQ.ne_zero) (pow_ne_zero c hR.ne_zero))
+      (pow_ne_zero d hS.ne_zero)
+  rw [show P ^ a * Q ^ b * R ^ c * S ^ d = P ^ a * (Q ^ b * R ^ c * S ^ d) by ring,
+    polynomialMultiplicity_mul P hP hPa0 hQRS0,
+    multiplicity_pow_self_of_prime (prime_of_irreducible hP),
+    multiplicity_P_three_pow hP hPM hQ hQM hR hRM hS hSM hPQ hPR hPS b c d,
+    add_zero]
+
+/-- 因子和只依赖多项式本身，非零证明与乘积结合方式不影响结果。 -/
+theorem monicDivisorSum_congr_poly {A B : F2Poly} (hA0 : A ≠ 0) (hB0 : B ≠ 0)
+    (hAB : A = B) : monicDivisorSum A hA0 = monicDivisorSum B hB0 := by
+  subst B
+  rfl
+
+/-- 完全性在 `P` 素位给出的指数守恒：`a = v_P(S(Q,b))+v_P(S(R,c))+v_P(S(S,d))`。 -/
+theorem exponent_conservation_P_of_oddPerfect_four_pow
+    (a b c d : ℕ)
+    {hF : P ^ a * (Q ^ b * R ^ c * S ^ d) ≠ 0}
+    (hPerfect : OddPerfectPolynomial (P ^ a * (Q ^ b * R ^ c * S ^ d)) hF)
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S) :
+    a = multiplicity P (geomSum Q b) +
+      multiplicity P (geomSum R c) + multiplicity P (geomSum S d) := by
+  have hPa0 : P ^ a ≠ 0 := pow_ne_zero a hP.ne_zero
+  have hQb0 : Q ^ b ≠ 0 := pow_ne_zero b hQ.ne_zero
+  have hRc0 : R ^ c ≠ 0 := pow_ne_zero c hR.ne_zero
+  have hSd0 : S ^ d ≠ 0 := pow_ne_zero d hS.ne_zero
+  have hQR0 : Q ^ b * R ^ c ≠ 0 := mul_ne_zero hQb0 hRc0
+  have hQRS0 : Q ^ b * R ^ c * S ^ d ≠ 0 := mul_ne_zero hQR0 hSd0
+  have hPRcop : IsCoprime P (Q ^ b * R ^ c * S ^ d) := by
+    apply (prime_of_irreducible hP).coprime_iff_not_dvd.mpr
+    intro hdvd
+    rcases (prime_of_irreducible hP).dvd_or_dvd hdvd with hQR | hSpow
+    · rcases (prime_of_irreducible hP).dvd_or_dvd hQR with hQpow | hRpow
+      · exact hPQ (eq_of_monic_of_associated hPM hQM
+          ((hP.dvd_irreducible_iff_associated hQ).mp
+            ((prime_of_irreducible hP).dvd_of_dvd_pow hQpow)))
+      · exact hPR (eq_of_monic_of_associated hPM hRM
+          ((hP.dvd_irreducible_iff_associated hR).mp
+            ((prime_of_irreducible hP).dvd_of_dvd_pow hRpow)))
+    · exact hPS (eq_of_monic_of_associated hPM hSM
+        ((hP.dvd_irreducible_iff_associated hS).mp
+          ((prime_of_irreducible hP).dvd_of_dvd_pow hSpow)))
+  have hQRS0' : Q ^ b * (R ^ c * S ^ d) ≠ 0 :=
+    mul_ne_zero hQb0 (mul_ne_zero hRc0 hSd0)
+  have hQsum : monicDivisorSum (Q ^ b * (R ^ c * S ^ d)) hQRS0' =
+      geomSum Q b * (geomSum R c * geomSum S d) := by
+    have hQMcop : IsCoprime Q (R ^ c * S ^ d) := by
+      apply (prime_of_irreducible hQ).coprime_iff_not_dvd.mpr
+      intro hdvd
+      rcases (prime_of_irreducible hQ).dvd_or_dvd hdvd with hRpow | hSpow
+      · exact hQR (eq_of_monic_of_associated hQM hRM
+          ((hQ.dvd_irreducible_iff_associated hR).mp
+            ((prime_of_irreducible hQ).dvd_of_dvd_pow hRpow)))
+      · exact hQS (eq_of_monic_of_associated hQM hSM
+          ((hQ.dvd_irreducible_iff_associated hS).mp
+            ((prime_of_irreducible hQ).dvd_of_dvd_pow hSpow)))
+    have hRScop : IsCoprime R (S ^ d) := by
+      apply (prime_of_irreducible hR).coprime_iff_not_dvd.mpr
+      intro hdvd
+      exact hRS (eq_of_monic_of_associated hRM hSM
+        ((hR.dvd_irreducible_iff_associated hS).mp
+          ((prime_of_irreducible hR).dvd_of_dvd_pow hdvd)))
+    rw [monicDivisorSum_mul_of_isCoprime hQb0 (mul_ne_zero hRc0 hSd0) hQMcop.pow_left,
+      monicDivisorSum_primePow hQ hQM b hQb0,
+      monicDivisorSum_mul_of_isCoprime hRc0 hSd0 hRScop.pow_left,
+      monicDivisorSum_primePow hR hRM c hRc0,
+      monicDivisorSum_primePow hS hSM d hSd0]
+  have hQRS_eq : Q ^ b * R ^ c * S ^ d = Q ^ b * (R ^ c * S ^ d) := by ring
+  have hQsum_left : monicDivisorSum (Q ^ b * R ^ c * S ^ d) hQRS0 =
+      monicDivisorSum (Q ^ b * (R ^ c * S ^ d)) hQRS0' :=
+    monicDivisorSum_congr_poly hQRS0 hQRS0' hQRS_eq
+  have hsum : monicDivisorSum (P ^ a * (Q ^ b * R ^ c * S ^ d)) hF =
+      geomSum P a * (geomSum Q b * geomSum R c * geomSum S d) := by
+    rw [monicDivisorSum_primePow_mul hP hPM a hQRS0 hPRcop, hQsum_left, hQsum]
+    ring
+  have hperfect' : geomSum P a * (geomSum Q b * geomSum R c * geomSum S d) =
+      P ^ a * (Q ^ b * R ^ c * S ^ d) := by
+    rw [← hsum]
+    exact hPerfect.perfect
+  have hGPa0 : geomSum P a ≠ 0 := geomSum_ne_zero hP a
+  have hGQb0 : geomSum Q b ≠ 0 := geomSum_ne_zero hQ b
+  have hGRc0 : geomSum R c ≠ 0 := geomSum_ne_zero hR c
+  have hGSd0 : geomSum S d ≠ 0 := geomSum_ne_zero hS d
+  have hGQRS0 : geomSum Q b * geomSum R c * geomSum S d ≠ 0 :=
+    mul_ne_zero (mul_ne_zero hGQb0 hGRc0) hGSd0
+  have hmult := congrArg (multiplicity P) hperfect'
+  rw [polynomialMultiplicity_mul P hP hGPa0 hGQRS0,
+    polynomialMultiplicity_mul P hP (mul_ne_zero hGQb0 hGRc0) hGSd0,
+    polynomialMultiplicity_mul P hP hGQb0 hGRc0,
+    polynomialMultiplicity_mul P hP hPa0 hQRS0,
+    multiplicity_pow_self_of_prime (prime_of_irreducible hP),
+    multiplicity_P_three_pow hP hPM hQ hQM hR hRM hS hSM hPQ hPR hPS b c d,
+    add_zero, multiplicity_eq_zero_of_not_dvd (not_dvd_geomSum_self hP a), zero_add] at hmult
+  exact hmult.symm
+
+/-- 一般有限乘积的重数加法，用于逐条读取四个局部和。 -/
+theorem multiplicity_mul_three (X : F2Poly) (hX : Irreducible X)
+    {A B C : F2Poly} (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0) :
+    multiplicity X (A * B * C) =
+      multiplicity X A + multiplicity X B + multiplicity X C := by
+  rw [polynomialMultiplicity_mul X hX (mul_ne_zero hA hB) hC,
+    polynomialMultiplicity_mul X hX hA hB]
+
+end
+
+end FormalDerivativeSylvester
