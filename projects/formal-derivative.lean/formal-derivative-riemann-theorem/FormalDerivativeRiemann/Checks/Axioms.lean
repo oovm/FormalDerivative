@@ -1803,6 +1803,16 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_frobM_le_of_le
 #print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_frobM_le
 
+-- 单列 Frobenius 扭幂的精确范数次数（逻辑块 S68）
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMSingle_A_self
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMSingle_A_ne
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMPoly_cfuncMSingle
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMSingle_ne_zero
+#print axioms FormalDerivativeRiemann.Kummer.frobM_cfuncMSingle
+#print axioms FormalDerivativeRiemann.Kummer.normM_C_mul_X_pow_ne_zero
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_frobM_cfuncMSingle
+#print axioms FormalDerivativeRiemann.Kummer.normM_frobM_cfuncMSingle_ne_zero
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
