@@ -8,6 +8,7 @@ import FormalDerivativeSylvester.ExponentConservation
 import FormalDerivativeSylvester.DegreeEquations
 import FormalDerivativeSylvester.FourPrimeArithmetic
 import FormalDerivativeSylvester.DerivativeDegreeBounds
+import FormalDerivativeSylvester.SameDegreeReciprocity
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
