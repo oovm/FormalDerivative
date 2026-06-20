@@ -1813,6 +1813,13 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_frobM_cfuncMSingle
 #print axioms FormalDerivativeRiemann.Kummer.normM_frobM_cfuncMSingle_ne_zero
 
+-- 一般 m 的最大列权重范数上界（逻辑块 S69）
+#print axioms FormalDerivativeRiemann.Kummer.m_mul_natDegree_kummerPolyY_coeff_add_le
+#print axioms FormalDerivativeRiemann.Kummer.sylvester_g_entry_eq
+#print axioms FormalDerivativeRiemann.Kummer.sylvester_f_entry_eq
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le_max_weight
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le_of_all_weight
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
