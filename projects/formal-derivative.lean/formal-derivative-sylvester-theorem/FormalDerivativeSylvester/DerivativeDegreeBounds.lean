@@ -123,6 +123,56 @@ theorem natDegree_lt_paper_of_geomSum_two_eq_three_pow_odd_odd_even
   ring_nf at h ⊢
   omega
 
+/-- `a` 偶、`c` 奇时，`P^aR^c` 的导数只保留 `R` 项。 -/
+theorem derivative_two_pow_of_even_odd
+    {P R : F2Poly} {a c : ℕ} (ha : Even a) (hc : Odd c) :
+    derivative (P ^ a * R ^ c) =
+      P ^ a * R ^ (c - 1) * derivative R := by
+  have hda : derivative (P ^ a) = 0 := derivative_pow_of_even P ha
+  have hdc : derivative (R ^ c) = R ^ (c - 1) * derivative R :=
+    derivative_pow_of_odd R hc
+  rw [derivative_mul, hda, hdc]
+  ring
+
+/-- **Lemma 2.3(c) 的次数下界。** `a` 偶、`b=0`、`c` 奇时，
+`a deg P+(c-1)deg R < deg S`。 -/
+theorem natDegree_lt_of_geomSum_two_eq_two_pow_even_odd
+    {P R S : F2Poly} {a c : ℕ}
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hP : Irreducible P) (hR : Irreducible R)
+    (ha : Even a) (hc : Odd c)
+    (hEq : geomSum S 2 = P ^ a * R ^ c) :
+    a * P.natDegree + (c - 1) * R.natDegree < S.natDegree := by
+  have haEven := ha
+  have hcOdd := hc
+  obtain ⟨a0, haEq⟩ := ha
+  obtain ⟨c0, hcEq⟩ := hc
+  have hP0 : P ≠ 0 := hP.ne_zero
+  have hR0 : R ≠ 0 := hR.ne_zero
+  have hPa0 : P ^ a ≠ 0 := pow_ne_zero _ hP0
+  have hRc0 : R ^ (c - 1) ≠ 0 := pow_ne_zero _ hR0
+  have hderEq := congrArg derivative hEq
+  rw [derivative_geomSum_two, derivative_two_pow_of_even_odd haEven hcOdd] at hderEq
+  let H := derivative R
+  let A := P ^ a * R ^ (c - 1)
+  have hSder : derivative S = A * H := hderEq
+  have hSder0 : derivative S ≠ 0 := derivative_ne_zero_of_irreducible hS
+  have hH0 : H ≠ 0 := derivative_ne_zero_of_irreducible hR
+  have hA0 : A ≠ 0 := mul_ne_zero hPa0 hRc0
+  have hdeg : (derivative S).natDegree =
+      a * P.natDegree + (c - 1) * R.natDegree + H.natDegree := by
+    rw [hSder, show A * H = P ^ a * (R ^ (c - 1) * H) by ring,
+      natDegree_mul hPa0 (mul_ne_zero hRc0 hH0),
+      natDegree_mul hRc0 hH0, natDegree_pow, natDegree_pow]
+    omega
+  have hSpos := natDegree_pos_of_monic_irreducible hS hSM
+  have hlt : (derivative S).natDegree < S.natDegree :=
+    natDegree_derivative_lt (Nat.ne_of_gt hSpos)
+  rw [hcEq] at hdeg ⊢
+  have hc1 : 2 * c0 + 1 - 1 = 2 * c0 := by omega
+  rw [hc1] at hdeg ⊢
+  omega
+
 end
 
 end FormalDerivativeSylvester
