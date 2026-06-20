@@ -1820,6 +1820,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le_max_weight
 #print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le_of_all_weight
 
+-- 右乘单列的循环移位与精确权重（逻辑块 S70）
+#print axioms FormalDerivativeRiemann.Kummer.mulMColumn_single_eq_of_mod_eq
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_mulMColumn_single_eq
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_mulMColumn_single_eq
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
