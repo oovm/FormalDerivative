@@ -2,6 +2,9 @@ import FormalDerivativeElementary.SquarefreePairsExamples
 import Mathlib.Data.Nat.Count
 import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.PSeries
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.NumberTheory.PrimeCounting
 
 /-!
 # E2 的全局计数起点：整数区间上的有限素位筛
@@ -564,5 +567,352 @@ theorem intSquarefreePairWindowCount_div_N_error_lt
       exact (div_lt_div_iff_of_pos_right (show (0 : ℝ) < N by exact_mod_cast hN)).mpr hraw
 
 end CRT
+
+section Tail
+
+/-- 正整数 `x ∈ [1,N)` 中被 `d` 整除的点数恰为 `(N-1)/d`。 -/
+theorem card_positive_dvd_window (N d : ℕ) (hd : 0 < d) :
+    #{x ∈ Finset.Ico 1 N | d ∣ x} = (N - 1) / d := by
+  have h := Nat.Ioc_filter_dvd_card_eq_div (N - 1) d
+  rw [show Finset.Ioc 0 (N - 1) = Finset.Ico 1 N by
+    ext x
+    simp only [Finset.mem_Ioc, Finset.mem_Ico]
+    omega] at h
+  exact h
+
+/-- 平移后的 `x+1` 在 `x∈[0,N)` 中被 `d` 整除的点数恰为 `N/d`。 -/
+theorem card_succ_dvd_window (N d : ℕ) (hd : 0 < d) :
+    #{x ∈ range N | d ∣ x + 1} = N / d := by
+  simpa only [Nat.card_multiples] using Nat.card_multiples N d
+
+/-- 截断 `z` 之外、可能实际整除 `x` 的素数指标。 -/
+def intLargePrimeSquares (z N : ℕ) : Finset ℕ :=
+  (Finset.Ioc z N).filter Nat.Prime
+
+/-- 对固定 `N`，只需考虑 `p≤N` 的大素数；`p²>N` 不可能整除正的 `x<N`。 -/
+def intLargeBad (z N : ℕ) (p : ℕ) : Finset ℕ :=
+  (Finset.Ico 1 N).filter (fun x => p ^ 2 ∣ x ∨ p ^ 2 ∣ x + 1)
+
+/-- 至少一个大素数平方破坏 `x` 或 `x+1` 的点。 -/
+def intLargeBadUnion (z N : ℕ) : Finset ℕ :=
+  (intLargePrimeSquares z N).biUnion (intLargeBad z N)
+
+theorem card_intLargeBad_le (z N p : ℕ) (hp : p ∈ intLargePrimeSquares z N) :
+    #(intLargeBad z N p) ≤ (N - 1) / (p ^ 2) + N / (p ^ 2) := by
+  have hsub : intLargeBad z N p ⊆
+      (Finset.Ico 1 N).filter (fun x => p ^ 2 ∣ x) ∪
+        (Finset.range N).filter (fun x => p ^ 2 ∣ x + 1) := by
+    intro x hx
+    simp only [intLargeBad, Finset.mem_filter] at hx
+    rcases hx.2 with hx0 | hx1
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hx.1, hx0⟩)
+    · have hxN : x ∈ range N := by
+        simp only [Finset.mem_Ico] at hx
+        exact Finset.mem_range.mpr hx.1.2
+      exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hxN, hx1⟩)
+  have hpPrime : p.Prime := (Finset.mem_filter.mp hp).2
+  have hp2 : 0 < p ^ 2 := pow_pos hpPrime.pos 2
+  calc
+    #(intLargeBad z N p) ≤ #((Finset.Ico 1 N).filter (fun x => p ^ 2 ∣ x) ∪
+        (Finset.range N).filter (fun x => p ^ 2 ∣ x + 1)) := Finset.card_le_card hsub
+    _ ≤ #((Finset.Ico 1 N).filter (fun x => p ^ 2 ∣ x)) +
+        #((Finset.range N).filter (fun x => p ^ 2 ∣ x + 1)) := Finset.card_union_le _ _
+    _ = (N - 1) / (p ^ 2) + N / (p ^ 2) := by
+      rw [card_positive_dvd_window N (p ^ 2) hp2,
+        card_succ_dvd_window N (p ^ 2) hp2]
+
+/-- 大素数坏点的有限并集计数上界。 -/
+theorem card_intLargeBadUnion_le (z N : ℕ) :
+    #(intLargeBadUnion z N) ≤
+      ∑ p ∈ intLargePrimeSquares z N, ((N - 1) / (p ^ 2) + N / (p ^ 2)) := by
+  exact Finset.card_biUnion_le.trans (Finset.sum_le_sum fun p hp => card_intLargeBad_le z N p hp)
+
+/-- 用 `N/p²` 控制整除计数，并得到纯实数有限和。 -/
+theorem card_intLargeBadUnion_real_le (z N : ℕ) :
+    (#(intLargeBadUnion z N) : ℝ) ≤
+      2 * N * ∑ p ∈ intLargePrimeSquares z N, 1 / (p : ℝ) ^ 2 := by
+  have hsum := card_intLargeBadUnion_le z N
+  have hdiv (p : ℕ) : (((N - 1) / (p ^ 2) : ℕ) : ℝ) ≤ N / (p : ℝ) ^ 2 := by
+    have h₁ : (((N - 1) / (p ^ 2) : ℕ) : ℝ) ≤ ((N - 1 : ℕ) : ℝ) / ((p ^ 2 : ℕ) : ℝ) :=
+      Nat.cast_div_le
+    have h₂ : (((N - 1 : ℕ) : ℝ) / ((p ^ 2 : ℕ) : ℝ)) ≤ N / (p : ℝ) ^ 2 := by
+      rw [Nat.cast_pow]
+      gcongr
+      exact_mod_cast Nat.sub_le N 1
+    exact h₁.trans h₂
+  have hdiv' (p : ℕ) : ((N / (p ^ 2) : ℕ) : ℝ) ≤ N / (p : ℝ) ^ 2 := by
+    have h : ((N / (p ^ 2) : ℕ) : ℝ) ≤ (N : ℝ) / ((p ^ 2 : ℕ) : ℝ) :=
+      Nat.cast_div_le
+    simpa only [Nat.cast_pow] using h
+  calc
+    (#(intLargeBadUnion z N) : ℝ) ≤
+        ∑ p ∈ intLargePrimeSquares z N,
+          ((((N - 1) / (p ^ 2) : ℕ) : ℝ) + ((N / (p ^ 2) : ℕ) : ℝ)) := by
+      exact_mod_cast hsum
+    _ ≤ ∑ p ∈ intLargePrimeSquares z N, 2 * N / (p : ℝ) ^ 2 := by
+      apply Finset.sum_le_sum
+      intro p _hp
+      rw [mul_div_assoc]
+      linarith [hdiv p, hdiv' p]
+    _ = 2 * N * ∑ p ∈ intLargePrimeSquares z N, 1 / (p : ℝ) ^ 2 := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro p _hp
+      ring
+
+/-- 有限素数集合上的平方倒数和不超过全体整数区间 `(z,N]` 的和。 -/
+theorem sum_prime_sq_inv_le_Ioc (z N : ℕ) :
+    (∑ p ∈ intLargePrimeSquares z N, 1 / (p : ℝ) ^ 2) ≤
+      ∑ n ∈ Finset.Ioc z N, 1 / (n : ℝ) ^ 2 := by
+  apply Finset.sum_le_sum_of_subset_of_nonneg
+  · exact Finset.filter_subset _ _
+  · intro n _hn _hnot
+    positivity
+
+/-- 对 `0<z≤N`，尾和有初等上界 `1/z`。 -/
+theorem sum_Ioc_nat_sq_inv_le_inv (z N : ℕ) (hz : 0 < z) (hzn : z ≤ N) :
+    (∑ n ∈ Finset.Ioc z N, 1 / (n : ℝ) ^ 2) ≤ 1 / (z : ℝ) := by
+  have h := sum_Ioc_inv_sq_le_sub (α := ℝ) (Nat.ne_of_gt hz) hzn
+  have hsum : (∑ n ∈ Finset.Ioc z N, 1 / (n : ℝ) ^ 2) =
+      ∑ n ∈ Finset.Ioc z N, ((n : ℝ) ^ 2)⁻¹ := by
+    apply Finset.sum_congr rfl
+    intro n _hn
+    rw [one_div]
+  rw [hsum]
+  calc
+    (∑ i ∈ Finset.Ioc z N, ((i : ℝ) ^ 2)⁻¹) ≤ (z : ℝ)⁻¹ - (N : ℝ)⁻¹ := h
+    _ ≤ (z : ℝ)⁻¹ := by
+      have hN : 0 < N := lt_of_lt_of_le hz hzn
+      exact sub_le_self _ (inv_nonneg.mpr (Nat.cast_nonneg N))
+    _ = 1 / (z : ℝ) := by rw [one_div]
+
+theorem card_positive_dvd_window_ten_two :
+    #{x ∈ Finset.Ico 1 10 | 2 ∣ x} = 4 := by decide
+
+/-- 初等尾界 `2/z` 随截断增大趋于零。 -/
+theorem tendsto_two_div_nat_atTop_zero :
+    Filter.Tendsto (fun z : ℕ => 2 / (z : ℝ)) Filter.atTop (nhds 0) :=
+  tendsto_const_div_atTop_nhds_zero_nat 2
+
+/-- 一致归一化尾界：`x>0` 的大素数坏点数至多 `2N/z`。 -/
+theorem card_intLargeBadUnion_div_N_le (z N : ℕ) (hz : 0 < z) (hzn : z ≤ N)
+    (hN : 0 < N) :
+    (#(intLargeBadUnion z N) : ℝ) / N ≤ 2 / z := by
+  have hbad := card_intLargeBadUnion_real_le z N
+  have hsum := (sum_prime_sq_inv_le_Ioc z N).trans
+    (sum_Ioc_nat_sq_inv_le_inv z N hz hzn)
+  have hNreal : (0 : ℝ) < N := by exact_mod_cast hN
+  calc
+    (#(intLargeBadUnion z N) : ℝ) / N ≤
+        (2 * N * ∑ p ∈ intLargePrimeSquares z N, 1 / (p : ℝ) ^ 2) / N := by
+      gcongr
+    _ = 2 * ∑ p ∈ intLargePrimeSquares z N, 1 / (p : ℝ) ^ 2 := by
+      field_simp
+    _ ≤ 2 * (1 / (z : ℝ)) := by gcongr
+    _ = 2 / z := by ring
+
+/-- 固定截断 `z` 后，尾项归一化计数最终不超过 `2/z`。 -/
+theorem eventually_card_intLargeBadUnion_div_N_le (z : ℕ) (hz : 0 < z) :
+    ∀ᶠ N in Filter.atTop, (#(intLargeBadUnion z N) : ℝ) / N ≤ 2 / z := by
+  filter_upwards [Filter.Ici_mem_atTop z] with N hN
+  exact card_intLargeBadUnion_div_N_le z N hz hN (lt_of_lt_of_le hz hN)
+
+/-- `[0,N)` 中真实的相邻平方自由对（暂不删除 `x=0`）。 -/
+noncomputable def intSquarefreePairCount (N : ℕ) : ℕ :=
+  #{x ∈ range N | Squarefree x ∧ Squarefree (x + 1)}
+
+theorem squarefree_iff_prime_sq_not_dvd (n : ℕ) :
+    Squarefree n ↔ ∀ p : ℕ, p.Prime → ¬p ^ 2 ∣ n := by
+  rw [Nat.squarefree_iff_prime_squarefree]
+  constructor
+  · intro h p hp hdvd
+    exact h p hp ((pow_two p) ▸ hdvd)
+  · intro h p hp hdvd
+    exact h p hp ((pow_two p) ▸ hdvd)
+
+/-- 若 `d²∣n` 且 `n>0`，则 `d≤n`。 -/
+theorem le_of_sq_dvd_pos {d n : ℕ} (hd : 0 < d) (hn : 0 < n) (h : d ^ 2 ∣ n) :
+    d ≤ n := by
+  have hd2 : 0 < d ^ 2 := pow_pos hd 2
+  have hle : d ^ 2 ≤ n := Nat.le_of_dvd hn h
+  nlinarith
+
+/-- 非平方自由的正整数总有某个素数平方因子。 -/
+theorem exists_prime_sq_dvd_of_not_squarefree {n : ℕ} (hn : ¬Squarefree n) :
+    ∃ p : ℕ, p.Prime ∧ p ^ 2 ∣ n := by
+  have h := (squarefree_iff_prime_sq_not_dvd n).not.mp hn
+  simp only [not_forall, not_imp, not_not] at h
+  obtain ⟨p, hp, hpdvd⟩ := h
+  exact ⟨p, hp, hpdvd⟩
+
+/-- 满足小素数筛但不是真实平方自由对的点，必落入大素数坏点并集。 -/
+theorem int_windowGood_not_squarefree_mem_largeBadUnion
+    (z N x : ℕ) (hx1 : 1 ≤ x) (hxN : x < N)
+    (hsmall : IntSquarefreePairAvoids (primesBelow (z + 1)) x)
+    (hnotsf : ¬(Squarefree x ∧ Squarefree (x + 1))) :
+    x ∈ intLargeBadUnion z N := by
+  have hxIco : x ∈ Finset.Ico 1 N := Finset.mem_Ico.mpr ⟨hx1, hxN⟩
+  have hsmallDvd := intSquarefreePairAvoids_iff_dvd (primesBelow (z + 1)) x |>.mp hsmall
+  rcases not_and_or.mp hnotsf with hnx | hnx1
+  · obtain ⟨p, hpPrime, hpdvd⟩ := exists_prime_sq_dvd_of_not_squarefree hnx
+    have hp_le_x : p ≤ x := le_of_sq_dvd_pos hpPrime.pos (lt_of_lt_of_le Nat.zero_lt_one hx1) hpdvd
+    have hpN : p ≤ N := hp_le_x.trans (Nat.le_of_lt hxN)
+    have hp_not_small : p ∉ primesBelow (z + 1) := by
+      intro hpS
+      exact (hsmallDvd p hpS).1 hpdvd
+    have hzp : z < p := by
+      by_contra h
+      have hpS : p ∈ primesBelow (z + 1) :=
+        Nat.mem_primesBelow.mpr ⟨Nat.lt_succ_of_le (not_lt.mp h), hpPrime⟩
+      exact hp_not_small hpS
+    have hpLarge : p ∈ intLargePrimeSquares z N :=
+      Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨hzp, hpN⟩, hpPrime⟩
+    exact Finset.mem_biUnion.mpr ⟨p, hpLarge,
+      Finset.mem_filter.mpr ⟨hxIco, Or.inl hpdvd⟩⟩
+  · obtain ⟨p, hpPrime, hpdvd⟩ := exists_prime_sq_dvd_of_not_squarefree hnx1
+    have hx1pos : 0 < x + 1 := Nat.succ_pos x
+    have hp_le_x1 : p ≤ x + 1 := le_of_sq_dvd_pos hpPrime.pos hx1pos hpdvd
+    have hpN : p ≤ N := by omega
+    have hp_not_small : p ∉ primesBelow (z + 1) := by
+      intro hpS
+      exact (hsmallDvd p hpS).2 hpdvd
+    have hzp : z < p := by
+      by_contra h
+      have hpS : p ∈ primesBelow (z + 1) :=
+        Nat.mem_primesBelow.mpr ⟨Nat.lt_succ_of_le (not_lt.mp h), hpPrime⟩
+      exact hp_not_small hpS
+    have hpLarge : p ∈ intLargePrimeSquares z N :=
+      Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨hzp, hpN⟩, hpPrime⟩
+    exact Finset.mem_biUnion.mpr ⟨p, hpLarge,
+      Finset.mem_filter.mpr ⟨hxIco, Or.inr hpdvd⟩⟩
+
+/-- 真实平方自由对都通过有限小素数筛。 -/
+theorem squarefreePair_avoids_primesBelow (z x : ℕ)
+    (hsf : Squarefree x ∧ Squarefree (x + 1)) :
+    IntSquarefreePairAvoids (primesBelow (z + 1)) x := by
+  apply (intSquarefreePairAvoids_iff_dvd _ _).mpr
+  intro p hp
+  have hpPrime := Nat.prime_of_mem_primesBelow hp
+  exact ⟨squarefree_iff_prime_sq_not_dvd x |>.mp hsf.1 p hpPrime,
+    squarefree_iff_prime_sq_not_dvd (x + 1) |>.mp hsf.2 p hpPrime⟩
+
+/-- 真实对计数不超过有限筛计数。 -/
+theorem intSquarefreePairCount_le_window (z N : ℕ) :
+    intSquarefreePairCount N ≤ intSquarefreePairWindowCount (primesBelow (z + 1)) N := by
+  apply Finset.card_le_card
+  intro x hx
+  simp only [intSquarefreePairCount, Finset.mem_filter] at hx
+  exact Finset.mem_filter.mpr ⟨hx.1, squarefreePair_avoids_primesBelow z x hx.2⟩
+
+/-- 筛集合去掉真实对集合后，除 `0` 外都属于大素数坏点并集。 -/
+theorem int_window_sdiff_real_subset_insert_zero (z N : ℕ) :
+    (range N).filter (IntSquarefreePairAvoids (primesBelow (z + 1))) \
+      (range N).filter (fun x => Squarefree x ∧ Squarefree (x + 1)) ⊆
+      insert 0 (intLargeBadUnion z N) := by
+  intro x hx
+  simp only [Finset.mem_sdiff, Finset.mem_filter, Finset.mem_range] at hx
+  have hnotsf : ¬(Squarefree x ∧ Squarefree (x + 1)) := by
+    intro hsf
+    exact hx.2 ⟨hx.1.1, hsf⟩
+  by_cases hx0 : x = 0
+  · exact Finset.mem_insert.mpr (Or.inl hx0)
+  · apply Finset.mem_insert.mpr
+    right
+    exact int_windowGood_not_squarefree_mem_largeBadUnion z N x
+      (Nat.one_le_iff_ne_zero.mpr hx0) hx.1.1 hx.1.2 hnotsf
+
+/-- **有限筛与真实集合之间的单点加尾项误差。** -/
+theorem intWindowCount_sub_squarefreePairCount_le_add_one (z N : ℕ) :
+    intSquarefreePairWindowCount (primesBelow (z + 1)) N - intSquarefreePairCount N ≤
+      1 + #(intLargeBadUnion z N) := by
+  let W := (range N).filter (IntSquarefreePairAvoids (primesBelow (z + 1)))
+  let T := (range N).filter (fun x => Squarefree x ∧ Squarefree (x + 1))
+  have hTW : T ⊆ W := fun x hx => by
+    simp only [T, W, Finset.mem_filter] at hx ⊢
+    exact ⟨hx.1, squarefreePair_avoids_primesBelow z x hx.2⟩
+  have hcard : #W - #T = #(W \ T) := (Finset.card_sdiff_of_subset hTW).symm
+  have hsub := int_window_sdiff_real_subset_insert_zero z N
+  have hle : #(W \ T) ≤ #(insert 0 (intLargeBadUnion z N)) := Finset.card_le_card hsub
+  have hins : #(insert 0 (intLargeBadUnion z N)) ≤ 1 + #(intLargeBadUnion z N) := by
+    exact Nat.add_comm 1 _ ▸ Finset.card_insert_le _ _
+  change #W - #T ≤ 1 + #(intLargeBadUnion z N)
+  rw [hcard]
+  exact hle.trans hins
+
+/-- 小素数截断 `p≤z` 的 Euler 因子。 -/
+noncomputable def intSquarefreePairEulerFactor (z : ℕ) : ℝ :=
+  ∏ p ∈ primesBelow (z + 1), (1 - 2 / (p : ℝ) ^ 2)
+
+/-- 真实计数与有限窗口计数的归一化差至多 `(1+U)/N`。 -/
+theorem intWindowCount_div_N_sub_real_le (z N : ℕ) (hN : 0 < N) :
+    ((intSquarefreePairWindowCount (primesBelow (z + 1)) N : ℝ) / N -
+      (intSquarefreePairCount N : ℝ) / N) ≤ (1 + #(intLargeBadUnion z N) : ℝ) / N := by
+  have hCW : intSquarefreePairCount N ≤
+      intSquarefreePairWindowCount (primesBelow (z + 1)) N :=
+    intSquarefreePairCount_le_window z N
+  have hdiff := intWindowCount_sub_squarefreePairCount_le_add_one z N
+  have hsub : ((intSquarefreePairWindowCount (primesBelow (z + 1)) N -
+        intSquarefreePairCount N : ℕ) : ℝ) =
+      (intSquarefreePairWindowCount (primesBelow (z + 1)) N : ℝ) -
+        (intSquarefreePairCount N : ℝ) := Nat.cast_sub hCW
+  have hdiff' : ((intSquarefreePairWindowCount (primesBelow (z + 1)) N -
+        intSquarefreePairCount N : ℕ) : ℝ) ≤
+      (1 + #(intLargeBadUnion z N) : ℕ) := by
+    exact_mod_cast hdiff
+  rw [← sub_div, ← hsub]
+  have hcast : ((1 + #(intLargeBadUnion z N) : ℕ) : ℝ) =
+      1 + (#(intLargeBadUnion z N) : ℝ) := by simp
+  rw [hcast] at hdiff'
+  exact div_le_div_of_nonneg_right hdiff' (Nat.cast_nonneg N)
+
+/-- **密度证明的统一误差估计。** -/
+theorem intSquarefreePairCount_div_N_close_eulerFactor
+    (z N : ℕ) (hz : 0 < z) (hzn : z ≤ N) :
+    |(intSquarefreePairCount N : ℝ) / N - intSquarefreePairEulerFactor z| ≤
+      (2 * squarefreePairModulus (primesBelow (z + 1)) + 1 : ℝ) / N + 2 / z := by
+  let S := primesBelow (z + 1)
+  let M := squarefreePairModulus S
+  have hS : ∀ p ∈ S, p.Prime := fun p hp => Nat.prime_of_mem_primesBelow hp
+  have hN : 0 < N := lt_of_lt_of_le hz hzn
+  have hNreal : (0 : ℝ) < N := by exact_mod_cast hN
+  have hCW : intSquarefreePairCount N ≤ intSquarefreePairWindowCount S N :=
+    intSquarefreePairCount_le_window z N
+  have hwin := intSquarefreePairWindowCount_div_N_error_lt S hS hN
+  have heuler : (intSquarefreePairGoodCount S : ℝ) / M = intSquarefreePairEulerFactor z :=
+    intSquarefreePairGoodCount_div_modulus_eq_prod S hS
+  rw [← heuler]
+  have htri : |(intSquarefreePairCount N : ℝ) / N -
+        (intSquarefreePairGoodCount S : ℝ) / M| ≤
+      |(intSquarefreePairCount N : ℝ) / N -
+        (intSquarefreePairWindowCount S N : ℝ) / N| +
+      |(intSquarefreePairWindowCount S N : ℝ) / N -
+        (intSquarefreePairGoodCount S : ℝ) / M| := by
+    exact abs_sub_le _ _ _
+  have hfirst : |(intSquarefreePairCount N : ℝ) / N -
+        (intSquarefreePairWindowCount S N : ℝ) / N| ≤
+      (1 + #(intLargeBadUnion z N) : ℝ) / N := by
+    rw [abs_of_nonpos]
+    · have h := intWindowCount_div_N_sub_real_le z N hN
+      linarith
+    · rw [sub_nonpos]
+      exact div_le_div_of_nonneg_right (by exact_mod_cast hCW) (Nat.cast_nonneg N)
+  have htail := card_intLargeBadUnion_div_N_le z N hz hzn hN
+  have hone : (1 + (#(intLargeBadUnion z N) : ℝ)) / N ≤ 1 / N + 2 / z := by
+    rw [add_div]
+    have h := add_le_add_left htail (1 / N)
+    linarith
+  have hwin' : |(intSquarefreePairWindowCount S N : ℝ) / N -
+        (intSquarefreePairGoodCount S : ℝ) / M| ≤ 2 * M / N := by
+    exact le_of_lt hwin
+  calc
+    _ ≤ _ := htri
+    _ ≤ (1 + (#(intLargeBadUnion z N) : ℝ)) / N + 2 * M / N :=
+      add_le_add hfirst hwin'
+    _ ≤ (1 / N + 2 / z) + 2 * M / N := by linarith
+    _ = (2 * M + 1 : ℝ) / N + 2 / z := by
+      rw [add_div]
+      ring
+
+end Tail
 
 end FormalDerivativeElementary
