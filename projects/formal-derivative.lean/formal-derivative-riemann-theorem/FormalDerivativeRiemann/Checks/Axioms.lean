@@ -1836,6 +1836,17 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.WofMColumn_ne_zero_of_max_strictMono
 #print axioms FormalDerivativeRiemann.Kummer.WofMColumn_eq_frobM
 
+-- 一般 m 辅助函数的 Frobenius 恒等式与全点消失（逻辑块 S73）
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_zero
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_sub
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_columnSum
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_single_X_pow
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_WofM
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_deltaM
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_WofM_pow_eq
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_WofM_eq_zero_of_deltaM_eq_zero
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_WofM_sub_eq_zero_of_deltaM_eq
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
