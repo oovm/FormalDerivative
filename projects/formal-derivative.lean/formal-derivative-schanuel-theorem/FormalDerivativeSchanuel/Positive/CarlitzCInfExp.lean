@@ -298,6 +298,43 @@ theorem summable_cInfExpTerm (z : carlitzCInf F) : Summable (cInfExpTerm F z) :=
 noncomputable def cInfExp (z : carlitzCInf F) : carlitzCInf F :=
   ∑' n, cInfExpTerm F z n
 
+/-- 基域像上的 `cInfExp` 与旧 Carlitz 指数的映射一致。 -/
+theorem cInfExp_cInfBaseMap (z : LaurentSeries F) :
+    cInfExp F (cInfBaseMap (Valued.v : Valuation (LaurentSeries F) _) z) =
+      cInfBaseMap (Valued.v : Valuation (LaurentSeries F) _) (expCarlitzEvalG F z) := by
+  rw [cInfExp]
+  rw [cInfBaseMap_expCarlitzEvalG F z]
+  change (∑' n, cInfExpTerm F (cInfBaseMap _ z) n) = ∑' n, carlitzCInfExpTerm F z n
+  apply tsum_congr
+  intro n
+  simp only [cInfExpTerm, cInfBaseMap, map_mul, map_pow, carlitzCInfExpTerm]
+
+/-- `C∞` 上的 Carlitz 指数是 `F_p`-线性的加性映射。 -/
+theorem cInfExp_add (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (hcard : Fintype.card F = p ^ f) (z w : carlitzCInf F) :
+    cInfExp F (z + w) = cInfExp F z + cInfExp F w := by
+  haveI : CharP (carlitzCInf F) p :=
+    charP_of_injective_ringHom (cInfBaseMap_injective
+      (Valued.v : Valuation (LaurentSeries F) _)) p
+  unfold cInfExp
+  have hterm : (fun n => cInfExpTerm F (z + w) n) =
+      fun n => cInfExpTerm F z n + cInfExpTerm F w n := by
+    funext n
+    have hq : Fintype.card F ^ n = p ^ (f * n) := by rw [hcard, ← pow_mul]
+    simp only [cInfExpTerm]
+    rw [hq, add_pow_char_pow, mul_add]
+  rw [hterm]
+  exact (summable_cInfExpTerm F z).tsum_add (summable_cInfExpTerm F w)
+
+/-- `C∞` 上的 Carlitz 指数把零送到零。 -/
+@[simp]
+theorem cInfExp_zero : cInfExp F 0 = 0 := by
+  rw [cInfExp]
+  have hzero : cInfExpTerm F (0 : carlitzCInf F) = fun _ => 0 := by
+    funext n
+    simp [cInfExpTerm]
+  rw [hzero, tsum_zero]
+
 end Arbitrary
 
 end OmegaGen
