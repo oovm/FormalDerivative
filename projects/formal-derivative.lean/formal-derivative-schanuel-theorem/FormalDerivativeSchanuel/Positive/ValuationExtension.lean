@@ -166,7 +166,8 @@ theorem exists_base_value_pow_eq_of_isAlgebraic
 基域元素的赋值。合并指数后，`γ^N` 本身是某个基域元素 `r` 的赋值；
 取 `δ=v(r)`，并用赋值等价保持严格不等式及 `γ^N≤γ`。 -/
 theorem exists_baseValuation_lt_of_extension_unit_of_lt_one
-    (v : Valuation K Γ) (w : Valuation L Δ) [v.HasExtension w] [Algebra.IsAlgebraic K L]
+    (v : Valuation K Γ) (w : Valuation L Δ) [v.HasExtension w]
+    (halg : ∀ x : L, IsAlgebraic K x)
     (γ : (MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ))ˣ)
     (hγ : (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) < 1) :
     ∃ (r : K), r ≠ 0 ∧ ∀ z : K, v z < v r →
@@ -176,9 +177,9 @@ theorem exists_baseValuation_lt_of_extension_unit_of_lt_one
   have ha0 : w a ≠ 0 := ne_of_gt ha
   have hb0 : w b ≠ 0 := ne_of_gt hb
   obtain ⟨na, ra, hna, hra⟩ :=
-    exists_base_value_pow_eq_of_isAlgebraic v w (Algebra.IsAlgebraic.isAlgebraic a)
+    exists_base_value_pow_eq_of_isAlgebraic v w (halg a)
   obtain ⟨nb, rb, hnb, hrb⟩ :=
-    exists_base_value_pow_eq_of_isAlgebraic v w (Algebra.IsAlgebraic.isAlgebraic b)
+    exists_base_value_pow_eq_of_isAlgebraic v w (halg b)
   have hra0 : w (algebraMap K L ra) ≠ 0 := by rw [← hra]; exact pow_ne_zero na ha0
   have hrb0 : w (algebraMap K L rb) ≠ 0 := by rw [← hrb]; exact pow_ne_zero nb hb0
   have hra_ne : ra ≠ 0 := by
@@ -226,13 +227,14 @@ theorem exists_baseValuation_lt_of_extension_unit_of_lt_one
 /-- 任意目标单位阈值的基域邻域版本。`γ≥1` 时取 `r=1`，由 `w(z)≤1`
 或直接利用赋值等价即可。 -/
 theorem exists_baseValuation_lt_of_extension_unit
-    (v : Valuation K Γ) (w : Valuation L Δ) [v.HasExtension w] [Algebra.IsAlgebraic K L]
+    (v : Valuation K Γ) (w : Valuation L Δ) [v.HasExtension w]
+    (halg : ∀ x : L, IsAlgebraic K x)
     (γ : (MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ))ˣ) :
     ∃ (r : K), r ≠ 0 ∧ ∀ z : K, v z < v r →
       w (algebraMap K L z) <
         MonoidWithZeroHom.ValueGroup₀.embedding (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) := by
   by_cases hγ : (γ : MonoidWithZeroHom.ValueGroup₀ (w : L →*₀ Δ)) < 1
-  · exact exists_baseValuation_lt_of_extension_unit_of_lt_one v w γ hγ
+  · exact exists_baseValuation_lt_of_extension_unit_of_lt_one v w halg γ hγ
   · refine ⟨1, one_ne_zero, fun z hz => ?_⟩
     have hz1 : v z < 1 := by simpa using hz
     have hzmap : w (algebraMap K L z) < 1 :=
@@ -256,7 +258,8 @@ theorem continuousAt_algebraMap_zero_of_isAlgebraic
     (Valued.hasBasis_nhds_zero K Γ) (Valued.hasBasis_nhds_zero L Δ)).mpr
   intro γ _
   obtain ⟨r, hr, hcontrol⟩ :=
-    exists_baseValuation_lt_of_extension_unit (Valued.v : Valuation K Γ) Valued.v γ
+    exists_baseValuation_lt_of_extension_unit (Valued.v : Valuation K Γ) Valued.v
+      (fun x => Algebra.IsAlgebraic.isAlgebraic x) γ
   refine ⟨Units.mk0 (Valued.v.restrict r) ?_, trivial, fun z hz => ?_⟩
   · simpa using hr
   simp only [Set.mem_ofPred_eq] at hz ⊢
@@ -296,6 +299,18 @@ noncomputable instance (v : Valuation K Γ) :
   unfold CInfCompletion
   letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
     Valued.mk' (algebraicClosureValuation v)
+  infer_instance
+
+noncomputable instance (v : Valuation K Γ) : NonarchimedeanAddGroup (CInfCompletion v) := by
+  unfold CInfCompletion
+  letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  haveI : NonarchimedeanRing (AlgebraicClosure K) :=
+    (algebraicClosureValuation v).subgroups_basis.nonarchimedean
+  infer_instance
+
+noncomputable instance (v : Valuation K Γ) : CompleteSpace (CInfCompletion v) := by
+  unfold CInfCompletion
   infer_instance
 
 /-- 从基域经代数闭包到完备化的结构映射。 -/
@@ -353,6 +368,14 @@ theorem cInfBaseMap_valuation_le_one_iff (v : Valuation K Γ) (x : K) :
   have hequiv :=
     (hasExtension_valuation_comap v (algebraicClosureValuationSubring_comap v)).val_isEquiv_comap
   exact (Valuation.isEquiv_iff_val_le_one).mp hequiv
+
+/-- 基域赋值与完备化赋值沿 `cInfBaseMap` 构成赋值扩张。 -/
+theorem cInf_hasExtension_base (v : Valuation K Γ) :
+    v.HasExtension (Valued.v : Valuation (CInfCompletion v)
+      (algebraicClosureValuationSubring v).ValueGroup) := by
+  refine ⟨(Valuation.isEquiv_iff_val_le_one).mpr ?_⟩
+  intro x
+  exact cInfBaseMap_valuation_le_one_iff v x
 
 /-- 完备化中每个元素的赋值都由代数闭包中的某个元素实现。 -/
 theorem exists_cInf_valuation_eq_algebraicClosure (v : Valuation K Γ) (z : CInfCompletion v) :
