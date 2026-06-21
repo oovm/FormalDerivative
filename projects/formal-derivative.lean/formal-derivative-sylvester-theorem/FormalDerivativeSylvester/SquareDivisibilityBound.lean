@@ -1,4 +1,5 @@
 import FormalDerivativeSylvester.DerivativeDegreeBounds
+import FormalDerivativeSylvester.FourPrimeArithmetic
 
 /-!
 # 平方因子的次数排斥（Canaday 次数引理的弱形式）
@@ -86,6 +87,79 @@ theorem not_square_dvd_geomSum_two_mul_of_same_degree
     ¬ Q ^ 2 ∣ geomSum P (2 * n) :=
   not_square_dvd_geomSum_two_mul_of_natDegree_le
     hP hPM hQ hQM hPQ hdeg.le n hn
+
+/-- 若局部和写成三个同度互异素幂，则各指数至多一。 -/
+theorem exponent_le_one_of_geomSum_eq_three_pow_same_degree
+    {P Q R S : F2Poly} {n u v w : ℕ}
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hPQdeg : P.natDegree = Q.natDegree)
+    (hPRdeg : P.natDegree = R.natDegree)
+    (hPSdeg : P.natDegree = S.natDegree)
+    (hn : 0 < n)
+    (hEq : geomSum P (2 * n) = Q ^ u * R ^ v * S ^ w) :
+    u ≤ 1 ∧ v ≤ 1 ∧ w ≤ 1 := by
+  have hQbound : u ≤ 1 := by
+    by_contra hu
+    have hu2 : 2 ≤ u := by omega
+    have hQsq : Q ^ 2 ∣ Q ^ u := pow_dvd_pow Q hu2
+    have hQsqS : Q ^ 2 ∣ Q ^ u * R ^ v * S ^ w := by
+      rw [mul_assoc]
+      exact dvd_trans hQsq (dvd_mul_right (Q ^ u) (R ^ v * S ^ w))
+    rw [← hEq] at hQsqS
+    exact not_square_dvd_geomSum_two_mul_of_same_degree
+      hP hPM hQ hQM hPQ hPQdeg n hn hQsqS
+  have hRbound : v ≤ 1 := by
+    by_contra hv
+    have hv2 : 2 ≤ v := by omega
+    have hRsq : R ^ 2 ∣ R ^ v := pow_dvd_pow R hv2
+    have hRvSw : R ^ 2 ∣ R ^ v * S ^ w :=
+      dvd_trans hRsq (dvd_mul_right (R ^ v) (S ^ w))
+    have hRsqS : R ^ 2 ∣ Q ^ u * R ^ v * S ^ w := by
+      rw [mul_assoc]
+      exact dvd_trans hRvSw (dvd_mul_left (R ^ v * S ^ w) (Q ^ u))
+    rw [← hEq] at hRsqS
+    exact not_square_dvd_geomSum_two_mul_of_same_degree
+      hP hPM hR hRM hPR hPRdeg n hn hRsqS
+  have hSbound : w ≤ 1 := by
+    by_contra hw
+    have hw2 : 2 ≤ w := by omega
+    have hSsq : S ^ 2 ∣ S ^ w := pow_dvd_pow S hw2
+    have hRvSw : S ^ 2 ∣ R ^ v * S ^ w :=
+      dvd_trans hSsq (dvd_mul_left (S ^ w) (R ^ v))
+    have hSsqS : S ^ 2 ∣ Q ^ u * R ^ v * S ^ w := by
+      rw [mul_assoc]
+      exact dvd_trans hRvSw (dvd_mul_left (R ^ v * S ^ w) (Q ^ u))
+    rw [← hEq] at hSsqS
+    exact not_square_dvd_geomSum_two_mul_of_same_degree
+      hP hPM hS hSM hPS hPSdeg n hn hSsqS
+  exact ⟨hQbound, hRbound, hSbound⟩
+
+/-- 同度局部方程迫使原指数 `2n` 中的 `n=1`。 -/
+theorem exponent_n_eq_one_of_geomSum_eq_three_pow_same_degree
+    {P Q R S : F2Poly} {n u v w : ℕ}
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hPQdeg : P.natDegree = Q.natDegree)
+    (hPRdeg : P.natDegree = R.natDegree)
+    (hPSdeg : P.natDegree = S.natDegree)
+    (hn : 0 < n)
+    (hEq : geomSum P (2 * n) = Q ^ u * R ^ v * S ^ w) : n = 1 := by
+  obtain ⟨hu, hv, hw⟩ := exponent_le_one_of_geomSum_eq_three_pow_same_degree
+    hP hPM hQ hQM hR hRM hS hSM hPQ hPR hPS hPQdeg hPRdeg hPSdeg hn hEq
+  have hdeg := geomSum_eq_three_pow_natDegree hP hPM hQ hR hS hEq
+  have hδ : 0 < P.natDegree := natDegree_pos_of_monic_irreducible hP hPM
+  rw [← hPQdeg, ← hPRdeg, ← hPSdeg] at hdeg
+  have hdeg' : 2 * n * P.natDegree = (u + v + w) * P.natDegree := by
+    rw [Nat.add_mul, Nat.add_mul]
+    exact hdeg
+  exact exponent_eq_one_of_same_degree hδ hn hdeg' hu hv hw
 
 end
 
