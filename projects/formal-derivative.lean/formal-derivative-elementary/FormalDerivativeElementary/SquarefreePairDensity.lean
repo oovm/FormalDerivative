@@ -1076,6 +1076,29 @@ theorem abs_eulerProduct_sub_factor_le_two_div (z : ℕ) (hz : 0 < z) :
   have h := le_of_tendsto hlim hnonpos
   linarith
 
+/-- `z=10` 时截断恰好包含 `2,3,5,7`。 -/
+theorem primesBelow_eleven_eq : primesBelow 11 = {2, 3, 5, 7} := by decide
+
+/-- `z=10` 的 Euler 因子的精确有理值。 -/
+theorem intSquarefreePairEulerFactor_ten :
+    intSquarefreePairEulerFactor 10 = 1081 / 3150 := by
+  rw [intSquarefreePairEulerFactor, primesBelow_eleven_eq]
+  norm_num
+
+/-- 同一有限乘积的有理数形式，便于审计局部因子。 -/
+theorem intSquarefreePairEulerFactor_ten_exact :
+    intSquarefreePairEulerFactor 10 =
+      (1 / 2 : ℝ) * (7 / 9) * (23 / 25) * (47 / 49) := by
+  rw [intSquarefreePairEulerFactor, primesBelow_eleven_eq]
+  norm_num
+
+/-- 真实密度与 `z=10` 截断的严格有理尾界：误差不超过 `1/5`。 -/
+theorem abs_eulerProduct_sub_factor_ten_le :
+    |intSquarefreePairEulerProduct - intSquarefreePairEulerFactor 10| ≤ 1 / 5 := by
+  have h := abs_eulerProduct_sub_factor_le_two_div 10 (by norm_num)
+  norm_num at h ⊢
+  exact h
+
 end Density
 
 end FormalDerivativeElementary
