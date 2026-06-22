@@ -160,6 +160,7 @@ import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 import FormalDerivativeSchanuel.Positive.OmegaHasseGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist
+import FormalDerivativeSchanuel.Positive.FormalLaurentTwist
 import FormalDerivativeSchanuel.Positive.ValuationExtension
 import FormalDerivativeSchanuel.Positive.CarlitzCInfExp
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
