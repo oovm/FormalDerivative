@@ -915,4 +915,167 @@ theorem intSquarefreePairCount_div_N_close_eulerFactor
 
 end Tail
 
+section Density
+
+open scoped Topology
+
+theorem intEulerLocalFactor_nonneg {p : ℕ} (hp : p.Prime) :
+    0 ≤ 1 - 2 / (p : ℝ) ^ 2 := by
+  have hp2 : 2 ≤ p ^ 2 := by nlinarith [hp.two_le]
+  have hcast : (2 : ℝ) ≤ (p : ℝ) ^ 2 := by exact_mod_cast hp2
+  have hpPos : 0 < (p : ℝ) ^ 2 := by
+    exact sq_pos_of_ne_zero (by exact_mod_cast hp.ne_zero)
+  exact sub_nonneg.mpr ((div_le_one hpPos).mpr hcast)
+
+theorem intEulerLocalFactor_le_one {p : ℕ} (hp : p.Prime) :
+    1 - 2 / (p : ℝ) ^ 2 ≤ 1 := by
+  have hpPos : 0 < (p : ℝ) ^ 2 := by
+    exact sq_pos_of_ne_zero (by exact_mod_cast hp.ne_zero)
+  have htwo : 0 ≤ 2 / (p : ℝ) ^ 2 := by positivity
+  linarith
+
+theorem intEulerFactor_nonneg (z : ℕ) : 0 ≤ intSquarefreePairEulerFactor z := by
+  apply Finset.prod_nonneg
+  intro p hp
+  exact intEulerLocalFactor_nonneg (Nat.prime_of_mem_primesBelow hp)
+
+theorem intEulerFactor_le_one (z : ℕ) : intSquarefreePairEulerFactor z ≤ 1 := by
+  apply Finset.prod_le_one₀
+  · intro p hp
+    exact intEulerLocalFactor_nonneg (Nat.prime_of_mem_primesBelow hp)
+  · intro p hp
+    exact intEulerLocalFactor_le_one (Nat.prime_of_mem_primesBelow hp)
+
+theorem intEulerFactor_antitone : Antitone intSquarefreePairEulerFactor := by
+  intro z w hzw
+  apply Finset.prod_le_prod_of_subset_of_le_one₀
+    (Nat.primesBelow_mono (Nat.succ_le_succ hzw))
+  · intro p hp
+    exact intEulerLocalFactor_nonneg (Nat.prime_of_mem_primesBelow hp)
+  · intro p hp _hpnot
+    exact intEulerLocalFactor_le_one (Nat.prime_of_mem_primesBelow hp)
+
+/-- 无限 Euler 乘积定义为单调有限截断的下确界。 -/
+noncomputable def intSquarefreePairEulerProduct : ℝ :=
+  ⨅ z : ℕ, intSquarefreePairEulerFactor z
+
+theorem bddBelow_range_intEulerFactor :
+    BddBelow (Set.range intSquarefreePairEulerFactor) := by
+  refine ⟨0, ?_⟩
+  rintro x ⟨z, rfl⟩
+  exact intEulerFactor_nonneg z
+
+theorem tendsto_intEulerFactor_atTop :
+    Filter.Tendsto intSquarefreePairEulerFactor Filter.atTop
+      (nhds intSquarefreePairEulerProduct) :=
+  tendsto_atTop_ciInf intEulerFactor_antitone bddBelow_range_intEulerFactor
+
+theorem intEulerProduct_le_factor (z : ℕ) :
+    intSquarefreePairEulerProduct ≤ intSquarefreePairEulerFactor z :=
+  ciInf_le bddBelow_range_intEulerFactor z
+
+theorem abs_intEulerFactor_sub_product_le (z : ℕ) :
+    |intSquarefreePairEulerFactor z - intSquarefreePairEulerProduct| ≤
+      intSquarefreePairEulerFactor z - intSquarefreePairEulerProduct := by
+  rw [abs_of_nonneg (sub_nonneg.mpr (intEulerProduct_le_factor z))]
+
+/-- 固定 `z` 时，计数密度与 `E_z` 的误差最终不超过 `(2M_z+1)/N+2/z`。 -/
+theorem eventually_count_div_N_close_eulerFactor (z : ℕ) (hz : 0 < z) :
+    ∀ᶠ N in Filter.atTop,
+      |(intSquarefreePairCount N : ℝ) / N - intSquarefreePairEulerFactor z| ≤
+        (2 * squarefreePairModulus (primesBelow (z + 1)) + 1 : ℝ) / N + 2 / z := by
+  filter_upwards [Filter.eventually_ge_atTop z] with N hN
+  exact intSquarefreePairCount_div_N_close_eulerFactor z N hz hN
+
+/-- 计数序列与 Euler 乘积的差可被任意 `ε>0` 控制。 -/
+theorem eventually_count_div_N_close_eulerProduct
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ z : ℕ, 0 < z ∧ ∀ᶠ N in Filter.atTop,
+      |(intSquarefreePairCount N : ℝ) / N - intSquarefreePairEulerProduct| < ε := by
+  have hzlim := tendsto_intEulerFactor_atTop
+  obtain ⟨z₀, hz₀⟩ := Metric.tendsto_atTop.mp hzlim (ε / 4) (by positivity)
+  obtain ⟨z₁, hz₁⟩ := (tendsto_order.1 tendsto_two_div_nat_atTop_zero).2
+    (ε / 4) (by positivity) |>.exists_forall_of_atTop
+  let z := max z₀ (max z₁ 1)
+  have hz : 0 < z := by
+    have : 1 ≤ z := le_trans (le_max_right z₁ 1) (le_max_right z₀ (max z₁ 1))
+    omega
+  have hz' : z₀ ≤ z := le_max_left z₀ (max z₁ 1)
+  have hz₁' : z₁ ≤ z := le_trans (le_max_left z₁ 1) (le_max_right z₀ (max z₁ 1))
+  have hE : |intSquarefreePairEulerFactor z - intSquarefreePairEulerProduct| < ε / 4 := by
+    have h := hz₀ z hz'
+    simpa only [Real.dist_eq] using h
+  let M := squarefreePairModulus (primesBelow (z + 1))
+  have hMpos : 0 < M := squarefreePairModulus_pos
+    (fun p hp => Nat.prime_of_mem_primesBelow hp)
+  have hsmall : Filter.Tendsto (fun N : ℕ => (2 * (M : ℝ) + 1) / N)
+      Filter.atTop (nhds 0) := by
+    exact tendsto_const_div_atTop_nhds_zero_nat (2 * (M : ℝ) + 1)
+  obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.mp hsmall (ε / 4) (by positivity)
+  have hNevent : ∀ᶠ N : ℕ in Filter.atTop, (2 * (M : ℝ) + 1) / N < ε / 4 := by
+    filter_upwards [Filter.eventually_ge_atTop N₀] with N hN
+    have h := hN₀ N hN
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at h
+    exact h
+  refine ⟨z, hz, ?_⟩
+  filter_upwards [eventually_count_div_N_close_eulerFactor z hz, hNevent,
+    Filter.eventually_ge_atTop z] with N hclose hNsmall _hNz
+  have hzbound : (2 : ℝ) / z < ε / 4 := hz₁ z hz₁'
+  calc
+    |(intSquarefreePairCount N : ℝ) / N - intSquarefreePairEulerProduct| ≤
+        |(intSquarefreePairCount N : ℝ) / N - intSquarefreePairEulerFactor z| +
+          |intSquarefreePairEulerFactor z - intSquarefreePairEulerProduct| := abs_sub_le _ _ _
+    _ ≤ ((2 * (M : ℝ) + 1) / N + 2 / z) + (ε / 4) := by
+      exact add_le_add hclose (le_of_lt hE)
+    _ < ε := by linarith [hzbound, hNsmall]
+
+/-- **整数相邻平方自由对的自然密度存在。** -/
+theorem tendsto_intSquarefreePairCount_div_N :
+    Filter.Tendsto (fun N : ℕ => (intSquarefreePairCount N : ℝ) / N)
+      Filter.atTop (nhds intSquarefreePairEulerProduct) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨z, _hz, hevent⟩ := eventually_count_div_N_close_eulerProduct hε
+  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.mp hevent
+  refine ⟨N₀, fun N hN => ?_⟩
+  have h := hN₀ N hN
+  simpa only [Real.dist_eq] using h
+
+/-- 自然密度等于有限素因子 Euler 乘积的单调极限。 -/
+theorem intSquarefreePair_naturalDensity_eq_eulerProduct :
+    Filter.Tendsto (fun N : ℕ => (intSquarefreePairCount N : ℝ) / N)
+      Filter.atTop (nhds (⨅ z : ℕ, intSquarefreePairEulerFactor z)) :=
+  tendsto_intSquarefreePairCount_div_N
+
+/-- 密度与任意正截断的 Euler 因子之差不超过初等尾界 `2/z`。 -/
+theorem abs_eulerProduct_sub_factor_le_two_div (z : ℕ) (hz : 0 < z) :
+    |intSquarefreePairEulerProduct - intSquarefreePairEulerFactor z| ≤ 2 / z := by
+  let M := squarefreePairModulus (primesBelow (z + 1))
+  let F : ℕ → ℝ := fun N => (intSquarefreePairCount N : ℝ) / N
+  let G : ℕ → ℝ := fun N => (2 * (M : ℝ) + 1) / N + 2 / z
+  have hF : Filter.Tendsto F Filter.atTop (nhds intSquarefreePairEulerProduct) :=
+    tendsto_intSquarefreePairCount_div_N
+  have habs : Filter.Tendsto (fun N => |F N - intSquarefreePairEulerFactor z|)
+      Filter.atTop (nhds |intSquarefreePairEulerProduct - intSquarefreePairEulerFactor z|) :=
+    (hF.sub tendsto_const_nhds).abs
+  have hG : Filter.Tendsto G Filter.atTop (nhds (2 / z)) := by
+    dsimp [G]
+    simpa only [zero_add] using
+      (tendsto_const_div_atTop_nhds_zero_nat (2 * (M : ℝ) + 1)).add
+        (tendsto_const_nhds (x := 2 / (z : ℝ)))
+  have hevent : ∀ᶠ N in Filter.atTop,
+      |F N - intSquarefreePairEulerFactor z| ≤ G N :=
+    eventually_count_div_N_close_eulerFactor z hz
+  have hlim : Filter.Tendsto (fun N => |F N - intSquarefreePairEulerFactor z| - G N)
+      Filter.atTop (nhds (|intSquarefreePairEulerProduct - intSquarefreePairEulerFactor z| - 2 / z)) :=
+    habs.sub hG
+  have hnonpos : ∀ᶠ N in Filter.atTop,
+      |F N - intSquarefreePairEulerFactor z| - G N ≤ 0 := by
+    filter_upwards [hevent] with N hN
+    exact sub_nonpos.mpr hN
+  have h := le_of_tendsto hlim hnonpos
+  linarith
+
+end Density
+
 end FormalDerivativeElementary
