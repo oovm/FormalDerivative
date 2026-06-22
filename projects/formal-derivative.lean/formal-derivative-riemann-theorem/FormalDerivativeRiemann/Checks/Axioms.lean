@@ -1847,6 +1847,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_WofM_eq_zero_of_deltaM_eq_zero
 #print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_WofM_sub_eq_zero_of_deltaM_eq
 
+-- 非零辅助函数的仿射消失点数界（逻辑块 S74）
+#print axioms FormalDerivativeRiemann.Kummer.card_fiber_le_m
+#print axioms FormalDerivativeRiemann.Kummer.eval_normM_eq_zero_of_mem_vanishing
+#print axioms FormalDerivativeRiemann.Kummer.card_vanishing_le_mul_natDegree_normM
+#print axioms FormalDerivativeRiemann.Kummer.card_vanishing_le_normM_of_squarefree
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
