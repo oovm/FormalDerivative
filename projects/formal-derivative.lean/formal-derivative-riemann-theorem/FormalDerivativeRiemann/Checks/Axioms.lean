@@ -1860,6 +1860,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_deltaM_le
 #print axioms FormalDerivativeRiemann.Kummer.exists_collision_of_card_lt
 
+-- 一般 Kummer 单项式的权重分离（逻辑块 S76）
+#print axioms FormalDerivativeRiemann.Kummer.fin_eq_of_kummerWeight_X_pow_eq
+#print axioms FormalDerivativeRiemann.Kummer.a_eq_of_kummerWeight_X_pow_eq
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_X_pow_ne_of_pair_ne
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
