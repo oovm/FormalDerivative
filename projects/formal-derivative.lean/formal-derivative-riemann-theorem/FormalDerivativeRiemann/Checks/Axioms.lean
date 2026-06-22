@@ -1853,6 +1853,13 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.card_vanishing_le_mul_natDegree_normM
 #print axioms FormalDerivativeRiemann.Kummer.card_vanishing_le_normM_of_squarefree
 
+-- δ 的列权重界与有限碰撞（逻辑块 S75）
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_le_div_of_kummerWeight_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_sum_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_cfuncMSingle_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_deltaM_le
+#print axioms FormalDerivativeRiemann.Kummer.exists_collision_of_card_lt
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
