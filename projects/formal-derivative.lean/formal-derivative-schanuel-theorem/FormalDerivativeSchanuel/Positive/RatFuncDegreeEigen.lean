@@ -180,6 +180,36 @@ theorem iterate_map_ne_zero (σ : U ≃+* U) (n : ℕ) {x : U} (hx : x ≠ 0) :
       simp only [Function.iterate_succ_apply']
       exact (map_ne_zero σ).mpr ih
 
+/-- 若 `σ` 保持 `intDegree`，迭代也保持。 -/
+theorem intDegree_iterate {K : Type*} [Field K] (σ : RatFunc K ≃+* RatFunc K)
+    (hσ : ∀ x, intDegree (σ x) = intDegree x) (n : ℕ) (x : RatFunc K) :
+    intDegree (σ^[n] x) = intDegree x := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp only [Function.iterate_succ_apply']
+      rw [hσ, ih]
+
+/-- 权重乘积的次数为各次迭代次数之和。 -/
+theorem intDegree_iterWeightProd {K : Type*} [Field K] (σ : RatFunc K ≃+* RatFunc K)
+    (hσ : ∀ x, intDegree (σ x) = intDegree x) {a : RatFunc K} (ha : a ≠ 0) (n : ℕ) :
+    intDegree (iterWeightProd σ a n) = (n : ℤ) * intDegree a := by
+  induction n with
+  | zero => simp [iterWeightProd]
+  | succ n ih =>
+      rw [iterWeightProd_succ, intDegree_mul (by
+        exact Finset.prod_ne_zero_iff.mpr fun j hj => iterate_map_ne_zero σ j ha)
+        (iterate_map_ne_zero σ n ha), ih, intDegree_iterate σ hσ n a]
+      push_cast
+      ring
+
+/-- 权重乘积之逆的次数为 `-(n : ℤ) * intDegree a`。 -/
+theorem intDegree_iterWeightProd_inv {K : Type*} [Field K] (σ : RatFunc K ≃+* RatFunc K)
+    (hσ : ∀ x, intDegree (σ x) = intDegree x) {a : RatFunc K} (ha : a ≠ 0) (n : ℕ) :
+    intDegree (iterWeightProd σ a n)⁻¹ = -(n : ℤ) * intDegree a := by
+  rw [intDegree_inv, intDegree_iterWeightProd σ hσ ha n]
+  ring
+
 /-- **有限迭代公式**：`u=Q_n⁻¹σ^n(u)+∑_{j<n}Q_{j+1}⁻¹σ^j(R)`。 -/
 theorem iterate_weight_equation (σ : U ≃+* U) {a u R : U} (ha : a ≠ 0)
     (hu : a * u = σ u + R) (n : ℕ) :

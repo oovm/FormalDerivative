@@ -86,6 +86,26 @@ theorem no_eigen_closedWeight_positive_power
     (closedWeight_ne_zero F)
     (by rw [intDegree_closedWeight]; norm_num) hn hx
 
+/-- Pellarin 权重乘积 `Q_n` 的 `t`-次数为 `-n`。 -/
+theorem intDegree_closedIterWeightProd (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (n : ℕ) :
+    intDegree (Kubota.iterWeightProd (ratFuncRootEquiv F p f) (closedWeight F) n)
+      = -(n : ℤ) := by
+  rw [Kubota.intDegree_iterWeightProd (ratFuncRootEquiv F p f)
+    (ratFuncRootEquiv_intDegree F p f) (closedWeight_ne_zero F) n,
+    intDegree_closedWeight]
+  ring
+
+/-- 迭代余项中权重逆 `Q_n⁻¹` 的 `t`-次数为 `n`。 -/
+theorem intDegree_closedIterWeightProd_inv (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (n : ℕ) :
+    intDegree (Kubota.iterWeightProd (ratFuncRootEquiv F p f) (closedWeight F) n)⁻¹
+      = (n : ℤ) := by
+  rw [Kubota.intDegree_iterWeightProd_inv (ratFuncRootEquiv F p f)
+    (ratFuncRootEquiv_intDegree F p f) (closedWeight_ne_zero F) n,
+    intDegree_closedWeight]
+  ring
+
 end PellarinKubotaInstance
 end Positive
 end FormalDerivativeSchanuel
