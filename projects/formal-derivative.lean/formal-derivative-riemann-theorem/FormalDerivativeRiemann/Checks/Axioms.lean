@@ -1865,6 +1865,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.a_eq_of_kummerWeight_X_pow_eq
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_X_pow_ne_of_pair_ne
 
+-- 非零项中的唯一最高权重与一般 W 非零（逻辑块 S77）
+#print axioms FormalDerivativeRiemann.Kummer.exists_max_weight_index
+#print axioms FormalDerivativeRiemann.Kummer.exists_WofMColumn_ne_zero_of_pair_inj
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
