@@ -210,6 +210,50 @@ theorem intDegree_iterWeightProd_inv {K : Type*} [Field K] (σ : RatFunc K ≃+*
   rw [intDegree_inv, intDegree_iterWeightProd σ hσ ha n]
   ring
 
+/-- 若第 `j` 项次数至多 `j+1`，则前 `n` 项之和的次数至多 `n`。 -/
+theorem intDegree_sum_range_le {K : Type*} [Field K] (f : ℕ → RatFunc K)
+    (hf : ∀ j, intDegree (f j) ≤ (j + 1 : ℤ)) (n : ℕ) :
+    intDegree (∑ j ∈ Finset.range n, f j) ≤ (n : ℤ) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Finset.sum_range_succ]
+      by_cases hzero : ∑ j ∈ Finset.range n, f j + f n = 0
+      · rw [hzero, intDegree_zero]
+        exact Int.natCast_nonneg _
+      · exact le_trans (intDegree_add_le hzero) (by
+          exact max_le (le_trans ih (by push_cast; omega)) (by simpa using hf n))
+
+/-- Pellarin 迭代中第 `j` 个源项的次数：`Q_{j+1}⁻¹σ^j(R)`。 -/
+theorem intDegree_iterRemainderTerm {K : Type*} [Field K] (σ : RatFunc K ≃+* RatFunc K)
+    (hσ : ∀ x, intDegree (σ x) = intDegree x) {a R : RatFunc K} (ha : a ≠ 0)
+    (haDeg : intDegree a = -1) (hR : intDegree R = 0) (j : ℕ) :
+    intDegree ((iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R) ≤ ((j + 1 : ℕ) : ℤ) := by
+  by_cases hR0 : R = 0
+  · subst R
+    have hz : σ^[j] (0 : RatFunc K) = 0 := by
+      induction j with
+      | zero => rfl
+      | succ j ih => simp [Function.iterate_succ_apply', ih]
+    rw [hz, mul_zero, intDegree_zero]
+    positivity
+  · have hRj : σ^[j] R ≠ 0 := iterate_map_ne_zero σ j hR0
+    have hQ : iterWeightProd σ a (j + 1) ≠ 0 :=
+      Finset.prod_ne_zero_iff.mpr fun k hk => iterate_map_ne_zero σ k ha
+    rw [intDegree_mul (inv_ne_zero hQ) hRj,
+      intDegree_iterWeightProd_inv σ hσ ha (j + 1), intDegree_iterate σ hσ j R, hR, haDeg]
+    simp
+
+/-- 式 (8) 的有限余项和：`deg(Σ_{j<n}Q_{j+1}⁻¹σ^j R)≤n`。 -/
+theorem intDegree_iterRemainderSum_le {K : Type*} [Field K] (σ : RatFunc K ≃+* RatFunc K)
+    (hσ : ∀ x, intDegree (σ x) = intDegree x) {a R : RatFunc K} (ha : a ≠ 0)
+    (haDeg : intDegree a = -1) (hR : intDegree R = 0) (n : ℕ) :
+    intDegree (∑ j ∈ Finset.range n,
+      (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R) ≤ (n : ℤ) := by
+  apply intDegree_sum_range_le
+  intro j
+  exact intDegree_iterRemainderTerm σ hσ ha haDeg hR j
+
 /-- **有限迭代公式**：`u=Q_n⁻¹σ^n(u)+∑_{j<n}Q_{j+1}⁻¹σ^j(R)`。 -/
 theorem iterate_weight_equation (σ : U ≃+* U) {a u R : U} (ha : a ≠ 0)
     (hu : a * u = σ u + R) (n : ℕ) :
