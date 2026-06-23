@@ -82,8 +82,9 @@ theorem exists_sum_mulMColumn_ne_zero_of_weight_gap
     (c : ι → CFuncM m D) (j : ι → Fin m) (B : ι → F[X])
     (t : ℕ) (hc : ∀ i ∈ s, ∀ k : Fin m, kummerWeight d m k.val ((c i).A k) ≤ t)
     (k₀ : Fin m) (hk₀ : (c i₀).A k₀ ≠ 0) (hB₀ : B i₀ ≠ 0)
-    (hgap : ∀ i ∈ s, i ≠ i₀ → t + (j i).val * d + m * (B i).natDegree
-      < (j i₀).val * d + m * (B i₀).natDegree) :
+    (hgap : ∀ i ∈ s, i ≠ i₀ → c i ≠ 0 →
+      t + (j i).val * d + m * (B i).natDegree
+        < (j i₀).val * d + m * (B i₀).natDegree) :
     ∃ r : Fin m,
       (∑ i ∈ s, mulMColumn m D (c i).A (cfuncMSingle (D := D) (j i) (B i)).A r) ≠ 0 := by
   classical
@@ -108,9 +109,20 @@ theorem exists_sum_mulMColumn_ne_zero_of_weight_gap
     intro i hi hii
     by_cases hTi : T i = 0
     · rw [hTi, Polynomial.coeff_zero]
-    · have hw := kummerWeight_mulMColumn_single_le_of_ne_zero
+    · have hci : c i ≠ 0 := by
+        intro hc0
+        apply hTi
+        dsimp only [T]
+        have hzero : (c i).A = fun _ => 0 := by
+          rw [hc0]
+          funext k
+          exact CFuncM.zero_A k
+        unfold mulMColumn
+        rw [hzero]
+        simp only [zero_mul, mul_zero, Finset.sum_const_zero]
+      have hw := kummerWeight_mulMColumn_single_le_of_ne_zero
         hm hD0 hD (c i).A (hc i hi) hTi
-      have hgap_i := hgap i hi hii
+      have hgap_i := hgap i hi hii hci
       have hri : r.val * d + m * (T i).natDegree
           < r.val * d + m * N := by
         calc
