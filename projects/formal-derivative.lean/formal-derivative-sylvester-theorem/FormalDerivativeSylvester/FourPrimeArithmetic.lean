@@ -34,6 +34,23 @@ theorem exponent_eq_one_of_same_degree {n u v w δ : ℕ}
     exact sum_three_le_three_of_le_one hu hv hw
   exact eq_one_of_two_mul_pos_le_three hn hle
 
+/-- 正偶数可写成 `2*n`，其中 `n>0`。 -/
+theorem exists_pos_half_of_even_pos {a : ℕ} (heven : Even a) (hpos : 0 < a) :
+    ∃ n : ℕ, a = 2 * n ∧ 0 < n := by
+  obtain ⟨n, hn⟩ := heven
+  have hnpos : 0 < n := by omega
+  exact ⟨n, hn.trans (by omega), hnpos⟩
+
+/-- 若最大度目标 `S` 的次数严格大于源 `P` 的次数，且 `w≥2` 会触发
+Canaday 下界 `deg P>2deg S`，则 `w≤1`。 -/
+theorem exponent_le_one_of_degree_bound
+    {degP degS w : ℕ} (hPS : degP < degS)
+    (hcanaday : 2 ≤ w → degP > 2 * degS) : w ≤ 1 := by
+  by_contra hw
+  have hw2 : 2 ≤ w := by omega
+  have hbound := hcanaday hw2
+  omega
+
 end
 
 end FormalDerivativeSylvester
