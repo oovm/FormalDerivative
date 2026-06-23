@@ -123,6 +123,12 @@ theorem OddPerfectPolynomial.cast {F G : F2Poly} {hF : F ≠ 0} {hG : G ≠ 0}
   subst G
   exact hPerfect
 
+/-- 由 `P∣F` 得 `multiplicity P F > 0`。 -/
+theorem multiplicity_pos_of_prime_dvd {P F : F2Poly} (hP : Irreducible P)
+    (hF0 : F ≠ 0) (hPdvd : P ∣ F) : 0 < multiplicity P F := by
+  exact multiplicity_pos_of_dvd hPdvd
+    (FiniteMultiplicity.of_not_isUnit (prime_of_irreducible hP).not_isUnit hF0)
+
 /-- 因子和只依赖多项式本身，非零证明与乘积结合方式不影响结果。 -/
 theorem monicDivisorSum_congr_poly {A B : F2Poly} (hA0 : A ≠ 0) (hB0 : B ≠ 0)
     (hAB : A = B) : monicDivisorSum A hA0 = monicDivisorSum B hB0 := by
