@@ -254,6 +254,25 @@ theorem intDegree_iterRemainderSum_le {K : Type*} [Field K] (σ : RatFunc K ≃+
   intro j
   exact intDegree_iterRemainderTerm σ hσ ha haDeg hR j
 
+/-- 式 (8) 的首项次数：`deg(Q_n⁻¹σ^n u)=n+deg u`。 -/
+theorem intDegree_iterLeadingTerm {K : Type*} [Field K] (σ : RatFunc K ≃+* RatFunc K)
+    (hσ : ∀ x, intDegree (σ x) = intDegree x) {a u : RatFunc K}
+    (ha : a ≠ 0) (hu : u ≠ 0) (n : ℕ) :
+    intDegree ((iterWeightProd σ a n)⁻¹ * σ^[n] u) =
+      -(n : ℤ) * intDegree a + intDegree u := by
+  have hQ : iterWeightProd σ a n ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun j hj => iterate_map_ne_zero σ j ha
+  rw [intDegree_mul (inv_ne_zero hQ) (iterate_map_ne_zero σ n hu),
+    intDegree_iterWeightProd_inv σ hσ ha n, intDegree_iterate σ hσ n u]
+
+/-- Pellarin 首项的次数简化为 `n+deg u`。 -/
+theorem intDegree_iterLeadingTerm_pellarin {K : Type*} [Field K]
+    (σ : RatFunc K ≃+* RatFunc K) (hσ : ∀ x, intDegree (σ x) = intDegree x)
+    {a u : RatFunc K} (ha : a ≠ 0) (haDeg : intDegree a = -1) (hu : u ≠ 0) (n : ℕ) :
+    intDegree ((iterWeightProd σ a n)⁻¹ * σ^[n] u) = (n : ℤ) + intDegree u := by
+  rw [intDegree_iterLeadingTerm σ hσ ha hu n, haDeg]
+  ring
+
 /-- **有限迭代公式**：`u=Q_n⁻¹σ^n(u)+∑_{j<n}Q_{j+1}⁻¹σ^j(R)`。 -/
 theorem iterate_weight_equation (σ : U ≃+* U) {a u R : U} (ha : a ≠ 0)
     (hu : a * u = σ u + R) (n : ℕ) :
@@ -294,6 +313,76 @@ theorem iterate_weight_equation (σ : U ≃+* U) {a u R : U} (ha : a ≠ 0)
             + ∑ j ∈ Finset.range (n + 1),
               (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R := by
           rw [Finset.sum_range_succ]
+
+/-- 迭代公式与首项/余项次数界的打包形式。 -/
+theorem iterate_weight_equation_with_degree_bounds {K : Type*} [Field K]
+    (σ : RatFunc K ≃+* RatFunc K) (hσ : ∀ x, intDegree (σ x) = intDegree x)
+    {a u R : RatFunc K} (ha : a ≠ 0) (hu : u ≠ 0)
+    (haDeg : intDegree a = -1) (hR : intDegree R = 0)
+    (heq : a * u = σ u + R) (n : ℕ) :
+    u = (iterWeightProd σ a n)⁻¹ * σ^[n] u +
+      ∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R ∧
+    intDegree ((iterWeightProd σ a n)⁻¹ * σ^[n] u) = (n : ℤ) + intDegree u ∧
+    intDegree (∑ j ∈ Finset.range n,
+      (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R) ≤ (n : ℤ) := by
+  refine ⟨iterate_weight_equation σ ha heq n, ?_,
+    intDegree_iterRemainderSum_le σ hσ ha haDeg hR n⟩
+  rw [intDegree_iterLeadingTerm σ hσ ha hu n, haDeg]
+  ring
+
+/-- 若首项次数严格高于余项，则和的次数等于首项次数且非零。 -/
+theorem intDegree_leading_add_remainder {K : Type*} [Field K] {lead rem : RatFunc K}
+    (hlead : lead ≠ 0) (hle : intDegree rem < intDegree lead) :
+    lead + rem ≠ 0 ∧ intDegree (lead + rem) = intDegree lead := by
+  have hne : lead + rem ≠ 0 := by
+    intro h
+    have hrem : rem = -lead := by
+      exact eq_neg_of_add_eq_zero_right h
+    rw [hrem, intDegree_neg] at hle
+    exact (lt_self_iff_false _).mp hle
+  refine ⟨hne, ?_⟩
+  have hadd := intDegree_add_le hne
+  by_contra hneDeg
+  have hlt : intDegree (lead + rem) < intDegree lead :=
+    lt_of_le_of_ne (le_trans hadd (max_le (le_refl _) hle.le)) hneDeg
+  have hlead_eq : lead = (lead + rem) - rem := by ring
+  have hsubne : (lead + rem) + (-rem) ≠ 0 := by
+    have heq : (lead + rem) + (-rem) = lead := by ring
+    rw [heq]
+    exact hlead
+  have hdeg := intDegree_add_le (x := lead + rem) (y := -rem) hsubne
+  rw [intDegree_neg] at hdeg
+  have hmax : max (intDegree (lead + rem)) (intDegree rem) < intDegree lead :=
+    max_lt hlt hle
+  have hleaddeg : intDegree lead ≤ max (intDegree (lead + rem)) (intDegree rem) := by
+    have heq : (lead + rem) + (-rem) = lead := by abel
+    have hdeg' := intDegree_add_le (x := lead + rem) (y := -rem) hsubne
+    rw [heq, intDegree_neg] at hdeg'
+    exact hdeg'
+  exact (not_le_of_gt hmax) hleaddeg
+
+/-- 若 `deg u≥0`，迭代首项严格高于有限余项，故迭代式非零且次数为 `n+deg u`。 -/
+theorem iterate_leading_dominates_remainder {K : Type*} [Field K]
+    (σ : RatFunc K ≃+* RatFunc K) (hσ : ∀ x, intDegree (σ x) = intDegree x)
+    {a u R : RatFunc K} (ha : a ≠ 0) (hu : u ≠ 0)
+    (haDeg : intDegree a = -1) (hR : intDegree R = 0)
+    (huDeg : 0 < intDegree u) (n : ℕ) :
+    let lead := (iterWeightProd σ a n)⁻¹ * σ^[n] u
+    let rem := ∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R
+    lead + rem ≠ 0 ∧ intDegree (lead + rem) = (n : ℤ) + intDegree u := by
+  dsimp only
+  have hlead := intDegree_iterLeadingTerm_pellarin σ hσ ha haDeg hu n
+  have hrem := intDegree_iterRemainderSum_le σ hσ ha haDeg hR n
+  have hleadne : (iterWeightProd σ a n)⁻¹ * σ^[n] u ≠ 0 := by
+    exact mul_ne_zero (inv_ne_zero (Finset.prod_ne_zero_iff.mpr fun j hj =>
+      iterate_map_ne_zero σ j ha)) (iterate_map_ne_zero σ n hu)
+  have hlt : intDegree (∑ j ∈ Finset.range n,
+      (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R) <
+      intDegree ((iterWeightProd σ a n)⁻¹ * σ^[n] u) := by
+    rw [hlead]
+    linarith
+  obtain ⟨hne, hdeg⟩ := intDegree_leading_add_remainder hleadne hlt
+  exact ⟨hne, by rw [hdeg, hlead]⟩
 
 /-- 若第 `j` 个扭转权重为 `c_j⁻¹`，则前向权重乘积为 `(∏_{j<n}c_j)⁻¹`。 -/
 theorem iterWeightProd_eq_inv_prod (σ : U ≃+* U) {a : U} (c : ℕ → U)
