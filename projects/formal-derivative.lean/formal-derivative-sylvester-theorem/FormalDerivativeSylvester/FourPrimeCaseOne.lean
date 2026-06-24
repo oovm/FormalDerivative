@@ -1,5 +1,6 @@
 import FormalDerivativeSylvester.FourSquareCase
 import FormalDerivativeSylvester.ExponentConservation
+import FormalDerivativeSylvester.FourPrimeSupport
 
 set_option maxHeartbeats 6400000
 
@@ -256,6 +257,35 @@ theorem no_sameDegree_four_pow_oddPerfect_of_mem_normalizedFactors
     (dvd_of_mem_normalizedFactors hQmem)
     (dvd_of_mem_normalizedFactors hRmem)
     (dvd_of_mem_normalizedFactors hSmem)
+
+/-- 四支撑集合给出四素幂分解；指数为规范因子表中的重数。 -/
+theorem exists_four_pow_of_card_primeSupport_eq_four
+    {F : F2Poly} (hF0 : F ≠ 0) (hFM : F.Monic)
+    (hcard : (primeSupport F).card = 4) :
+    ∃ P Q R S : F2Poly, ∃ a b c d : ℕ,
+      F = P ^ a * (Q ^ b * R ^ c * S ^ d) ∧
+      P ≠ Q ∧ P ≠ R ∧ P ≠ S ∧ Q ≠ R ∧ Q ≠ S ∧ R ≠ S ∧
+      P.Monic ∧ Q.Monic ∧ R.Monic ∧ S.Monic ∧
+      Irreducible P ∧ Irreducible Q ∧ Irreducible R ∧ Irreducible S ∧
+      P ∈ normalizedFactors F ∧ Q ∈ normalizedFactors F ∧
+      R ∈ normalizedFactors F ∧ S ∈ normalizedFactors F := by
+  obtain ⟨P, Q, R, S, hPQ, hPR, hPS, hQR, hQS, hRS,
+    hPM, hQM, hRM, hSM, hPirr, hQirr, hRirr, hSirr,
+    hPdvd, hQdvd, hRdvd, hSdvd, hsupport⟩ :=
+    exists_four_primes_of_card_primeSupport_eq_four hF0 hcard
+  obtain ⟨a, b, c, d, hFpow⟩ :=
+    eq_four_pow_of_support_subset hPirr hPM hQirr hQM hRirr hRM hSirr hSM
+      hPQ hPR hPS hQR hQS hRS hF0 hFM hsupport
+  have hPmem : P ∈ normalizedFactors F :=
+    (Polynomial.mem_normalizedFactors_iff hF0).mpr ⟨hPirr, hPM, hPdvd⟩
+  have hQmem : Q ∈ normalizedFactors F :=
+    (Polynomial.mem_normalizedFactors_iff hF0).mpr ⟨hQirr, hQM, hQdvd⟩
+  have hRmem : R ∈ normalizedFactors F :=
+    (Polynomial.mem_normalizedFactors_iff hF0).mpr ⟨hRirr, hRM, hRdvd⟩
+  have hSmem : S ∈ normalizedFactors F :=
+    (Polynomial.mem_normalizedFactors_iff hF0).mpr ⟨hSirr, hSM, hSdvd⟩
+  exact ⟨P, Q, R, S, a, b, c, d, hFpow, hPQ, hPR, hPS, hQR, hQS, hRS,
+    hPM, hQM, hRM, hSM, hPirr, hQirr, hRirr, hSirr, hPmem, hQmem, hRmem, hSmem⟩
 
 end Main
 
