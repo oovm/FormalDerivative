@@ -384,6 +384,53 @@ theorem iterate_leading_dominates_remainder {K : Type*} [Field K]
   obtain ⟨hne, hdeg⟩ := intDegree_leading_add_remainder hleadne hlt
   exact ⟨hne, by rw [hdeg, hlead]⟩
 
+/-- **正次数分支排除**：`deg u>0` 时，Pellarin 型非齐次方程没有有理解。 -/
+theorem no_positive_degree_solution {K : Type*} [Field K]
+    (σ : RatFunc K ≃+* RatFunc K) (hσ : ∀ x, intDegree (σ x) = intDegree x)
+    {a u R : RatFunc K} (ha : a ≠ 0) (hu : u ≠ 0)
+    (haDeg : intDegree a = -1) (hR : intDegree R = 0)
+    (huDeg : 0 < intDegree u) (heq : a * u = σ u + R) : False := by
+  have hdom := iterate_leading_dominates_remainder σ hσ ha hu haDeg hR huDeg 1
+  have hiter := iterate_weight_equation σ ha heq 1
+  obtain ⟨_, hdeg⟩ := hdom
+  have huDegEq : intDegree u = 1 + intDegree u := by
+    nth_rewrite 1 [hiter]
+    exact hdeg
+  omega
+
+/-- **迭代顶项抵消的必要性**：若 `u` 是次数 `0` 的非零解且 `n>0`，
+则有限余项和不能低于 `n` 次，否则 `u=lead+rem` 会有 `n` 次。
+结合已有上界，余项和的次数恰为 `n`。 -/
+theorem iterate_remainder_degree_eq_of_solution {K : Type*} [Field K]
+    (σ : RatFunc K ≃+* RatFunc K) (hσ : ∀ x, intDegree (σ x) = intDegree x)
+    {a u R : RatFunc K} (ha : a ≠ 0) (hu : u ≠ 0)
+    (haDeg : intDegree a = -1) (hR : intDegree R = 0)
+    (huDeg : intDegree u = 0) (heq : a * u = σ u + R)
+    (n : ℕ) (hn : 0 < n) :
+    intDegree (∑ j ∈ Finset.range n,
+      (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R) = (n : ℤ) := by
+  let lead := (iterWeightProd σ a n)⁻¹ * σ^[n] u
+  let rem := ∑ j ∈ Finset.range n, (iterWeightProd σ a (j + 1))⁻¹ * σ^[j] R
+  have hlead : intDegree lead = (n : ℤ) + intDegree u :=
+    intDegree_iterLeadingTerm_pellarin σ hσ ha haDeg hu n
+  have hrem : intDegree rem ≤ (n : ℤ) :=
+    intDegree_iterRemainderSum_le σ hσ ha haDeg hR n
+  have hleadne : lead ≠ 0 := by
+    exact mul_ne_zero (inv_ne_zero (Finset.prod_ne_zero_iff.mpr fun j hj =>
+      iterate_map_ne_zero σ j ha)) (iterate_map_ne_zero σ n hu)
+  have hiter : u = lead + rem := iterate_weight_equation σ ha heq n
+  have hsumdeg : intDegree (lead + rem) = 0 := by rw [← hiter]; exact huDeg
+  by_contra hne
+  have hltn : intDegree rem < (n : ℤ) := lt_of_le_of_ne hrem hne
+  have hltlead : intDegree rem < intDegree lead := by
+    rw [hlead, huDeg]
+    simpa using hltn
+  have hdom := intDegree_leading_add_remainder hleadne hltlead
+  rw [hdom.2] at hsumdeg
+  rw [hlead, huDeg] at hsumdeg
+  have hn' : (0 : ℤ) < n := by exact_mod_cast hn
+  omega
+
 /-- 若第 `j` 个扭转权重为 `c_j⁻¹`，则前向权重乘积为 `(∏_{j<n}c_j)⁻¹`。 -/
 theorem iterWeightProd_eq_inv_prod (σ : U ≃+* U) {a : U} (c : ℕ → U)
     (hc : ∀ j, σ^[j] a = (c j)⁻¹) (_hc0 : ∀ j, c j ≠ 0) (n : ℕ) :
