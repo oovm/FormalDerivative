@@ -1,0 +1,10 @@
+import FormalDerivativeElementary.PolynomialSieve
+
+#print axioms FormalDerivativeElementary.card_polynomialDegreeLT
+#print axioms FormalDerivativeElementary.polynomialMulDegreeLT_injective
+#print axioms FormalDerivativeElementary.card_polynomialDvdFinset
+#print axioms FormalDerivativeElementary.card_polynomialSquareBad
+#print axioms FormalDerivativeElementary.card_polynomialSquareBad_biUnion_le
+#print axioms FormalDerivativeElementary.card_polynomialSquareBad_div_q_pow
+#print axioms FormalDerivativeElementary.card_polynomialDegreeFinset_le
+#print axioms FormalDerivativeElementary.card_polynomialLargeSquareBadUnion_div_le
