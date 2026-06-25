@@ -54,3 +54,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.eq_four_pow_of_support_subset
 #print axioms FormalDerivativeSylvester.exists_four_pow_of_card_primeSupport_eq_four
 #print axioms FormalDerivativeSylvester.no_sameDegree_four_support_oddPerfect
+#print axioms FormalDerivativeSylvester.exists_four_local_equations
