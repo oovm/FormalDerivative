@@ -298,6 +298,108 @@ theorem summable_cInfExpTerm (z : carlitzCInf F) : Summable (cInfExpTerm F z) :=
 noncomputable def cInfExp (z : carlitzCInf F) : carlitzCInf F :=
   ∑' n, cInfExpTerm F z n
 
+/-- q 次幂保持 `C∞` 中的可和性。 -/
+theorem summable_pow_prime_pow_cInf (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    {g : ℕ → carlitzCInf F} (hg : Summable g) (e : ℕ) :
+    Summable (fun n => g n ^ p ^ e) := by
+  have hg' : Tendsto g Filter.cofinite (nhds 0) :=
+    (NonarchimedeanAddGroup.summable_iff_tendsto_cofinite_zero g).mp hg
+  have hcont : Tendsto (fun x : carlitzCInf F => x ^ p ^ e) (nhds 0) (nhds 0) := by
+    have hc : Continuous (fun x : carlitzCInf F => x ^ p ^ e) := continuous_pow _
+    have := hc.tendsto (0 : carlitzCInf F)
+    rwa [zero_pow (pow_ne_zero e (Fact.out : p.Prime).ne_zero)] at this
+  exact (NonarchimedeanAddGroup.summable_iff_tendsto_cofinite_zero _).mpr (hcont.comp hg')
+
+/-- `C∞` 上 q 次幂与无条件求和交换。 -/
+theorem tsum_pow_prime_pow_cInf (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    {g : ℕ → carlitzCInf F} (hg : Summable g) (e : ℕ) :
+    (∑' n, g n) ^ p ^ e = ∑' n, g n ^ p ^ e := by
+  have hgq := summable_pow_prime_pow_cInf F p f hg e
+  have hpartial : ∀ N, (∑ n ∈ Finset.range N, g n) ^ p ^ e =
+      ∑ n ∈ Finset.range N, g n ^ p ^ e := by
+    intro N
+    induction N with
+    | zero =>
+        rw [Finset.sum_range_zero, Finset.sum_range_zero,
+          zero_pow (pow_ne_zero e (Fact.out : p.Prime).ne_zero)]
+    | succ N ih =>
+        rw [Finset.sum_range_succ, add_pow_char_pow, ih, Finset.sum_range_succ]
+  have hleft := hg.hasSum.tendsto_sum_nat
+  have hright := hgq.hasSum.tendsto_sum_nat
+  exact tendsto_nhds_unique (hleft.pow (p ^ e)) (hright.congr fun N => (hpartial N).symm)
+
+/-- `C∞` 上的 Carlitz 函数方程：`e_C(θz)=θe_C(z)+e_C(z)^q`。 -/
+theorem cInfExp_theta_mul (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (hcard : Fintype.card F = p ^ f) (z : carlitzCInf F) :
+    cInfExp F (cInfBaseMap (Valued.v : Valuation (LaurentSeries F) _) (thetaG F) * z)
+      = cInfBaseMap (Valued.v : Valuation (LaurentSeries F) _) (thetaG F) * cInfExp F z
+        + cInfExp F z ^ Fintype.card F := by
+  let v : Valuation (LaurentSeries F) (WithZero (Multiplicative ℤ)) := Valued.v
+  let θ : carlitzCInf F := cInfBaseMap v (thetaG F)
+  letI : IsTopologicalSemiring (carlitzCInf F) :=
+    (carlitzCInf_topologicalRing F).toIsTopologicalSemiring
+  have hsumθ := summable_cInfExpTerm F (θ * z)
+  have hsumz := summable_cInfExpTerm F z
+  have htail : Summable (fun n => cInfExpTerm F (θ * z) (n + 1)) :=
+    (summable_nat_add_iff 1).mpr hsumθ
+  have htailz : Summable (fun n => cInfExpTerm F z (n + 1)) :=
+    (summable_nat_add_iff 1).mpr hsumz
+  have hG : Summable (fun n => θ * cInfExpTerm F z (n + 1)) := htailz.mul_left θ
+  have hH : Summable (fun n => cInfExpTerm F z n ^ Fintype.card F) := by
+    have h := summable_pow_prime_pow_cInf F p f hsumz f
+    simpa [hcard] using h
+  have hterm : ∀ n, cInfExpTerm F (θ * z) (n + 1) =
+      θ * cInfExpTerm F z (n + 1) + cInfExpTerm F z n ^ Fintype.card F := by
+    intro n
+    have hbase := inv_carlitzDGen_succ_mul_theta_pow F n
+    have hm := congrArg (cInfBaseMap v) hbase
+    simp only [map_add, map_mul, map_pow, map_inv₀] at hm
+    simp only [cInfExpTerm, θ]
+    have hpow : (θ * z) ^ Fintype.card F ^ (n + 1) =
+        θ ^ Fintype.card F ^ (n + 1) * z ^ Fintype.card F ^ (n + 1) := mul_pow _ _ _
+    rw [hpow, ← mul_assoc]
+    simp only [map_inv₀]
+    rw [hm]
+    rw [add_mul, mul_assoc]
+    congr 1
+    simp only [cInfExpTerm, mul_pow, map_pow]
+    ring
+  have hsplitθ : cInfExp F (θ * z) = θ * z +
+      ∑' n, cInfExpTerm F (θ * z) (n + 1) := by
+    rw [cInfExp]
+    have hzero : cInfExpTerm F (θ * z) 0 = θ * z := by
+      simp [cInfExpTerm, CarlitzGen.carlitzDGen_zero, θ]
+    have hsplit := hsumθ.tsum_eq_zero_add
+    rw [hzero] at hsplit
+    exact hsplit
+  have hsplitz : cInfExp F z = z + ∑' n, cInfExpTerm F z (n + 1) := by
+    rw [cInfExp]
+    have hzero : cInfExpTerm F z 0 = z := by
+      simp [cInfExpTerm, CarlitzGen.carlitzDGen_zero]
+    have hsplit := hsumz.tsum_eq_zero_add
+    rw [hzero] at hsplit
+    exact hsplit
+  have hsplitq : cInfExp F z ^ Fintype.card F =
+      ∑' n, cInfExpTerm F z n ^ Fintype.card F := by
+    rw [hcard]
+    exact tsum_pow_prime_pow_cInf F p f hsumz f
+  rw [hsplitθ]
+  calc
+    θ * z + ∑' n, cInfExpTerm F (θ * z) (n + 1)
+        = θ * z + ∑' n, (θ * cInfExpTerm F z (n + 1) +
+            cInfExpTerm F z n ^ Fintype.card F) := by rw [tsum_congr hterm]
+    _ = θ * z + (θ * (∑' n, cInfExpTerm F z (n + 1)) +
+          ∑' n, cInfExpTerm F z n ^ Fintype.card F) := by
+        rw [hG.tsum_add hH]
+        exact congrArg (fun x : carlitzCInf F => θ * z +
+          (x + ∑' n, cInfExpTerm F z n ^ Fintype.card F)) (htailz.tsum_mul_left θ)
+    _ = θ * cInfExp F z + cInfExp F z ^ Fintype.card F := by
+        rw [hsplitz]
+        have hq : (z + ∑' n, cInfExpTerm F z (n + 1)) ^ Fintype.card F =
+            cInfExp F z ^ Fintype.card F := by rw [← hsplitz]
+        rw [hq, hsplitq]
+        ring
+
 /-- 基域像上的 `cInfExp` 与旧 Carlitz 指数的映射一致。 -/
 theorem cInfExp_cInfBaseMap (z : LaurentSeries F) :
     cInfExp F (cInfBaseMap (Valued.v : Valuation (LaurentSeries F) _) z) =
@@ -313,9 +415,7 @@ theorem cInfExp_cInfBaseMap (z : LaurentSeries F) :
 theorem cInfExp_add (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
     (hcard : Fintype.card F = p ^ f) (z w : carlitzCInf F) :
     cInfExp F (z + w) = cInfExp F z + cInfExp F w := by
-  haveI : CharP (carlitzCInf F) p :=
-    charP_of_injective_ringHom (cInfBaseMap_injective
-      (Valued.v : Valuation (LaurentSeries F) _)) p
+  haveI : CharP (carlitzCInf F) p := carlitzCInf_charP F p
   unfold cInfExp
   have hterm : (fun n => cInfExpTerm F (z + w) n) =
       fun n => cInfExpTerm F z n + cInfExpTerm F w n := by
