@@ -261,6 +261,18 @@ theorem coeffRootEquiv_const (f : ℕ) [Fintype F]
   rw [hq] at h
   exact h
 
+/-- `σ` 的不动点恰为满足 `d^q=d` 的系数。 -/
+theorem coeffRootEquiv_fixed_iff_pow_card (f : ℕ) (d : CoeffAlgebraicClosure F) :
+    coeffRootEquiv F p f d = d ↔ d ^ p ^ f = d := by
+  constructor
+  · intro hd
+    have h := coeffRootEquiv_pow_apply F p f d
+    rwa [hd] at h
+  · intro hd
+    have h := coeffRootEquiv_pow F p f d
+    rw [hd] at h
+    exact h
+
 /-- `σ(θ^q) = θ`。这里 `θ` 是嵌入 `U` 的系数域生成元。 -/
 theorem coeffRootEquiv_theta_pow (f : ℕ) :
     coeffRootEquiv F p f
