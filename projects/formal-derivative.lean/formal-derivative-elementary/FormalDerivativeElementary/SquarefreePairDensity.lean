@@ -570,6 +570,12 @@ end CRT
 
 section Tail
 
+/-- 通用有限并集计数接口：并集基数不超过各片基数之和。 -/
+theorem card_finset_biUnion_le_sum {α ι : Type*} [DecidableEq α]
+    (s : Finset ι) (B : ι → Finset α) :
+    #(s.biUnion B) ≤ ∑ i ∈ s, #(B i) :=
+  Finset.card_biUnion_le
+
 /-- 正整数 `x ∈ [1,N)` 中被 `d` 整除的点数恰为 `(N-1)/d`。 -/
 theorem card_positive_dvd_window (N d : ℕ) (hd : 0 < d) :
     #{x ∈ Finset.Ico 1 N | d ∣ x} = (N - 1) / d := by
@@ -625,7 +631,8 @@ theorem card_intLargeBad_le (z N p : ℕ) (hp : p ∈ intLargePrimeSquares z N) 
 theorem card_intLargeBadUnion_le (z N : ℕ) :
     #(intLargeBadUnion z N) ≤
       ∑ p ∈ intLargePrimeSquares z N, ((N - 1) / (p ^ 2) + N / (p ^ 2)) := by
-  exact Finset.card_biUnion_le.trans (Finset.sum_le_sum fun p hp => card_intLargeBad_le z N p hp)
+  exact (card_finset_biUnion_le_sum (intLargePrimeSquares z N) (intLargeBad z N)).trans
+    (Finset.sum_le_sum fun p hp => card_intLargeBad_le z N p hp)
 
 /-- 用 `N/p²` 控制整除计数，并得到纯实数有限和。 -/
 theorem card_intLargeBadUnion_real_le (z N : ℕ) :
