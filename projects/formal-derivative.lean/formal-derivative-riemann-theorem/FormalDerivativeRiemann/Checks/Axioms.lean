@@ -1880,6 +1880,13 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.collision_aux_point_bound
 #print axioms FormalDerivativeRiemann.Kummer.collision_aux_card_le
 
+-- 含全部 m 次单位根时的锐利纤维与点数界（逻辑块 S80）
+#print axioms FormalDerivativeRiemann.Kummer.kummerFiber
+#print axioms FormalDerivativeRiemann.Kummer.card_kummerFiber_eq_m_of_nonempty
+#print axioms FormalDerivativeRiemann.Kummer.card_kummerFiber_le_indicator
+#print axioms FormalDerivativeRiemann.Kummer.components_eq_zero_of_full_fiber
+#print axioms FormalDerivativeRiemann.Kummer.card_kummerAffineCurvePoints_le_weight_add_d
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
