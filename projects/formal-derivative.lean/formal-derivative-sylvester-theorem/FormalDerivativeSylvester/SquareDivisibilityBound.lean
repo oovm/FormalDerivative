@@ -188,6 +188,22 @@ theorem exponent_le_one_of_geomSum_eq_three_pow_degree_le
       hP hPM hS hSM hPS hPSdeg n hn hSsqS
   exact ⟨hQbound, hRbound, hSbound⟩
 
+/-- 只控制第三个目标素位：若其次数不小于源素数，则其指数至多一。 -/
+theorem exponent_third_le_one_of_geomSum_eq_three_pow_degree_le
+    {P X A B : F2Poly} {n u v w : ℕ}
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hX : Irreducible X) (hXM : X.Monic) (hPX : P ≠ X)
+    (hPXdeg : P.natDegree ≤ X.natDegree) (hn : 0 < n)
+    (hEq : geomSum P (2 * n) = A ^ u * B ^ v * X ^ w) : w ≤ 1 := by
+  by_contra hw
+  have hw2 : 2 ≤ w := by omega
+  have hXsq : X ^ 2 ∣ X ^ w := pow_dvd_pow X hw2
+  have hXsqG : X ^ 2 ∣ A ^ u * B ^ v * X ^ w :=
+    dvd_trans hXsq (dvd_mul_left (X ^ w) (A ^ u * B ^ v))
+  rw [← hEq] at hXsqG
+  exact not_square_dvd_geomSum_two_mul_of_natDegree_le
+    hP hPM hX hXM hPX hPXdeg n hn hXsqG
+
 /-- 二次局部和的三个右侧指数至多一。 -/
 theorem exponent_le_one_of_geomSum_two_eq_three_pow_same_degree
     {P Q R S : F2Poly} {u v w : ℕ}
