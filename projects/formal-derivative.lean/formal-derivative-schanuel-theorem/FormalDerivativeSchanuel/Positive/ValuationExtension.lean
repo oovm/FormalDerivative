@@ -313,6 +313,12 @@ noncomputable instance (v : Valuation K Γ) : CompleteSpace (CInfCompletion v) :
   unfold CInfCompletion
   infer_instance
 
+noncomputable instance (v : Valuation K Γ) : IsTopologicalRing (CInfCompletion v) := by
+  unfold CInfCompletion
+  letI : Valued (AlgebraicClosure K) (algebraicClosureValuationSubring v).ValueGroup :=
+    Valued.mk' (algebraicClosureValuation v)
+  infer_instance
+
 /-- 从基域经代数闭包到完备化的结构映射。 -/
 noncomputable def cInfBaseMap (v : Valuation K Γ) : K →+* CInfCompletion v := by
   unfold CInfCompletion
@@ -355,6 +361,16 @@ noncomputable instance carlitzCInf_field (F : Type u) [Field F] [Fintype F] :
 
 noncomputable instance carlitzCInf_algebra (F : Type u) [Field F] [Fintype F] :
     Algebra (LaurentSeries F) (carlitzCInf F) := by
+  unfold carlitzCInf
+  infer_instance
+
+noncomputable instance carlitzCInf_charP (F : Type u) [Field F] [Fintype F]
+    (p : ℕ) [CharP F p] : CharP (carlitzCInf F) p :=
+  charP_of_injective_ringHom (cInfBaseMap_injective
+    (Valued.v : Valuation (LaurentSeries F) _)) p
+
+noncomputable instance carlitzCInf_topologicalRing (F : Type u) [Field F] [Fintype F] :
+    IsTopologicalRing (carlitzCInf F) := by
   unfold carlitzCInf
   infer_instance
 
