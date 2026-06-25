@@ -116,7 +116,8 @@ theorem case2_c_d_eq_one
     (hEqQ : geomSum Q (2 * b) = P ^ a2 * R ^ c2 * S ^ d2)
     (hEqR : geomSum R (2 * c) = P ^ a3 * Q ^ b3 * S ^ d3)
     (hEqS : geomSum S (2 * d) = P ^ a4 * Q ^ b4 * R ^ c4) :
-    c = 1 ∧ d = 1 ∧ c1 + c2 + c4 = 2 ∧ d1 + d2 + d3 = 2 := by
+    c = 1 ∧ d = 1 ∧ c1 + c2 + c4 = 2 ∧ d1 + d2 + d3 = 2 ∧
+      c4 ≤ 1 ∧ d3 ≤ 1 := by
   have hbounds := case2_local_exponent_bounds
     hP hPM hQ hQM hR hRM hS hSM
     hPQ hPR hPS hQR hQS hRS hPQdeg hPRlt hRSdeg ha0 hb0 hc0 hd0 hEqP hEqQ hEqR hEqS
@@ -128,7 +129,7 @@ theorem case2_c_d_eq_one
   have hd : d = 1 := by omega
   have hcsum : c1 + c2 + c4 = 2 := by omega
   have hdsum : d1 + d2 + d3 = 2 := by omega
-  exact ⟨hc, hd, hcsum, hdsum⟩
+  exact ⟨hc, hd, hcsum, hdsum, c4le, d3le⟩
 
 end Conservation
 
