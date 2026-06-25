@@ -1891,6 +1891,22 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.collision_aux_sharp_card_le
 #print axioms FormalDerivativeRiemann.Kummer.exists_collision_and_card_le
 
+-- 矩形单项式族与碰撞指数化简（逻辑块 S83）
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_rect_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerBase_rect_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerRect_injOn
+#print axioms FormalDerivativeRiemann.Kummer.card_kummerRect
+#print axioms FormalDerivativeRiemann.Kummer.kummerCollision_exp_of_bounds
+#print axioms FormalDerivativeRiemann.Kummer.exists_collision_rect_and_card_le
+
+-- 矩形族参数尺度的算术（逻辑块 S84）
+#print axioms FormalDerivativeRiemann.Kummer.m_mul_div_add_succ_sub_eq
+#print axioms FormalDerivativeRiemann.Kummer.m_mul_div_add_succ_eq
+#print axioms FormalDerivativeRiemann.Kummer.le_mul_div_add_succ
+#print axioms FormalDerivativeRiemann.Kummer.kummerRectV_le_of_scale
+#print axioms FormalDerivativeRiemann.Kummer.pow_E_mul_pow_j_eq
+#print axioms FormalDerivativeRiemann.Kummer.pow_E_eq_pow_r_mul_pow_s
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
