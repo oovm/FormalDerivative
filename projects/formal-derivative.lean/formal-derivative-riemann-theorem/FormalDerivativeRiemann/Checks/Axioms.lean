@@ -1887,6 +1887,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.components_eq_zero_of_full_fiber
 #print axioms FormalDerivativeRiemann.Kummer.card_kummerAffineCurvePoints_le_weight_add_d
 
+-- 一般 m 的 Bombieri 主估计接口（逻辑块 S81–S82）
+#print axioms FormalDerivativeRiemann.Kummer.collision_aux_sharp_card_le
+#print axioms FormalDerivativeRiemann.Kummer.exists_collision_and_card_le
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
