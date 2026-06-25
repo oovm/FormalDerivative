@@ -287,6 +287,43 @@ theorem exists_four_pow_of_card_primeSupport_eq_four
   exact ⟨P, Q, R, S, a, b, c, d, hFpow, hPQ, hPR, hPS, hQR, hQS, hRS,
     hPM, hQM, hRM, hSM, hPirr, hQirr, hRirr, hSirr, hPmem, hQmem, hRmem, hSmem⟩
 
+/-- **Case 1 的实际候选入口。** 四互异素因子同度时，不存在奇完全多项式。 -/
+theorem no_sameDegree_four_support_oddPerfect
+    {F : F2Poly} (hF0 : F ≠ 0) (hPerfect : OddPerfectPolynomial F hF0)
+    (hcard : (primeSupport F).card = 4)
+    (hdeg : ∀ P ∈ primeSupport F, ∀ Q ∈ primeSupport F, P.natDegree = Q.natDegree) :
+    False := by
+  obtain ⟨P, Q, R, S, a, b, c, d, hFpow, hPQ, hPR, hPS, hQR, hQS, hRS,
+    hPM, hQM, hRM, hSM, hPirr, hQirr, hRirr, hSirr, hPmem, hQmem, hRmem, hSmem⟩ :=
+    exists_four_pow_of_card_primeSupport_eq_four hF0 hPerfect.monic hcard
+  have hPcomp : P ∈ primeSupport F := mem_primeSupport.mpr hPmem
+  have hQcomp : Q ∈ primeSupport F := mem_primeSupport.mpr hQmem
+  have hRcomp : R ∈ primeSupport F := mem_primeSupport.mpr hRmem
+  have hScomp : S ∈ primeSupport F := mem_primeSupport.mpr hSmem
+  have hPQdeg := hdeg P hPcomp Q hQcomp
+  have hPRdeg := hdeg P hPcomp R hRcomp
+  have hPSdeg := hdeg P hPcomp S hScomp
+  have hF0' : P ^ a * (Q ^ b * R ^ c * S ^ d) ≠ 0 := by
+    intro hz
+    exact hF0 (hFpow.trans hz)
+  have hPerfect' : OddPerfectPolynomial (P ^ a * (Q ^ b * R ^ c * S ^ d)) hF0' :=
+    hPerfect.cast hFpow
+  have hPmem' : P ∈ normalizedFactors (P ^ a * (Q ^ b * R ^ c * S ^ d)) := by
+    rw [← hFpow]
+    exact hPmem
+  have hQmem' : Q ∈ normalizedFactors (P ^ a * (Q ^ b * R ^ c * S ^ d)) := by
+    rw [← hFpow]
+    exact hQmem
+  have hRmem' : R ∈ normalizedFactors (P ^ a * (Q ^ b * R ^ c * S ^ d)) := by
+    rw [← hFpow]
+    exact hRmem
+  have hSmem' : S ∈ normalizedFactors (P ^ a * (Q ^ b * R ^ c * S ^ d)) := by
+    rw [← hFpow]
+    exact hSmem
+  exact no_sameDegree_four_pow_oddPerfect_of_mem_normalizedFactors hPerfect'
+    hPirr hPM hQirr hQM hRirr hRM hSirr hSM
+    hPQ hPR hPS hQR hQS hRS hPQdeg hPRdeg hPSdeg hPmem' hQmem' hRmem' hSmem'
+
 end Main
 
 end
