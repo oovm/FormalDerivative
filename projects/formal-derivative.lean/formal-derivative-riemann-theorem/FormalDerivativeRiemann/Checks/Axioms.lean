@@ -1907,6 +1907,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.pow_E_mul_pow_j_eq
 #print axioms FormalDerivativeRiemann.Kummer.pow_E_eq_pow_r_mul_pow_s
 
+-- 显式尺度的一般 Kummer 曲线平方根点界（逻辑块 S85）
+#print axioms FormalDerivativeRiemann.Kummer.g_le_mul_pred_of_two_mul_eq
+#print axioms FormalDerivativeRiemann.Kummer.g_le_kummerRectV_of_two_mul_eq
+#print axioms FormalDerivativeRiemann.Kummer.kummerPointCount_le_sqrt_gen_r
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
