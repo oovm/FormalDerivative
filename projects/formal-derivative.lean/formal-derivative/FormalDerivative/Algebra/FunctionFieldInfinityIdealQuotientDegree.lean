@@ -1,5 +1,6 @@
 import FormalDerivative.Algebra.FunctionFieldInfinityRelNormDegree
 import FormalDerivative.Algebra.FunctionFieldDiscriminantDegree
+import Mathlib.LinearAlgebra.DirectSum.Finite
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Algebra.Module.Submodule.Map
@@ -618,6 +619,34 @@ private theorem infinityLattice_finrank_eq (hdet : T.det ≠ 0)
       Module.finrank (InfinityPolynomialRing F K) M := by
   rw [hN, LinearMap.finrank_range_of_inj (infinityLatticeMap_injective F K b T hdet),
     Module.finrank_eq_card_basis b]
+
+/-- 非零行列式坐标矩阵给出的格商在 `F` 上有限维。
+这是 Smith 标准形分解的直接推论，包括行列式次数为 `0` 的情形。 -/
+theorem infinity_quotient_finiteDimensional_of_det_ne_zero
+    (N : Submodule (InfinityPolynomialRing F K) M)
+    (hN : N = Submodule.span (InfinityPolynomialRing F K) (Set.range c))
+    (hc : ∀ j, c j = ∑ i, T i j • b i) (hdet : T.det ≠ 0) :
+    FiniteDimensional F (M ⧸ N) := by
+  have hNrange : N = LinearMap.range (infinityLatticeMap F K b T) := by
+    rw [hN, infinityLatticeMap_range_eq_span F K b c T hc]
+  have hrank := infinityLattice_finrank_eq F K b T hdet N hNrange
+  classical
+  let d : ι → InfinityPolynomialRing F K := Submodule.smithNormalFormCoeffs b hrank
+  have hd0 : ∀ i, d i ≠ 0 := Submodule.smithNormalFormCoeffs_ne_zero b hrank
+  have hfin (i : ι) : Module.Finite F
+      (InfinityPolynomialRing F K ⧸
+        Ideal.span ({d i} : Set (InfinityPolynomialRing F K))) := by
+    have hbot : Ideal.span ({d i} : Set (InfinityPolynomialRing F K)) ≠ ⊥ := by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact hd0 i
+    exact infinityPolynomialQuotient_finiteDimensional F K hbot
+  haveI hfinI (i : ι) := hfin i
+  let e := N.quotientEquivDirectSum F b hrank
+  have hsum : Module.Finite F (DirectSum ι (fun i =>
+      InfinityPolynomialRing F K ⧸ Ideal.span ({Submodule.smithNormalFormCoeffs b hrank i} :
+        Set (InfinityPolynomialRing F K)))) := by
+    infer_instance
+  exact Module.Finite.equiv e.symm
 
 /-- 一般格指数公式：坐标矩阵 `T` 的行列式次数等于 `M/N` 的 `F`-维数。 -/
 theorem infinity_finrank_quotient_eq_degY_det

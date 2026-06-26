@@ -1,6 +1,7 @@
 import FormalDerivative.Algebra.FunctionFieldTwoChartEulerBase
 import FormalDerivative.Algebra.FunctionFieldTwoChartTraceChange
 import FormalDerivative.Algebra.FunctionFieldTransitionDet
+import FormalDerivative.Algebra.FunctionFieldInfinityIdealQuotientDegree
 
 /-!
 # 缩放无穷格的商维数
