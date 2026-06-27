@@ -1912,6 +1912,16 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.g_le_kummerRectV_of_two_mul_eq
 #print axioms FormalDerivativeRiemann.Kummer.kummerPointCount_le_sqrt_gen_r
 
+-- 矩形碰撞的显式充分条件与 Euler 周期塔（逻辑块 S86）
+#print axioms FormalDerivativeRiemann.Kummer.kummerCollision_aux
+#print axioms FormalDerivativeRiemann.Kummer.kummerCollision_rect_of_modEq_one
+#print axioms FormalDerivativeRiemann.Kummer.kummerPointCount_le_sqrt_gen_r_of_large
+#print axioms FormalDerivativeRiemann.Kummer.dvd_pow_sub_one_of_totient_dvd
+#print axioms FormalDerivativeRiemann.Kummer.exists_card_roots_eq_m_of_dvd_card_sub_one
+#print axioms FormalDerivativeRiemann.Kummer.exists_eq_mul_add_one_of_dvd_sub_one
+#print axioms FormalDerivativeRiemann.Kummer.kummerPointCount_le_sqrt_tower_gen
+#print axioms FormalDerivativeRiemann.Kummer.exists_tower_threshold
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
