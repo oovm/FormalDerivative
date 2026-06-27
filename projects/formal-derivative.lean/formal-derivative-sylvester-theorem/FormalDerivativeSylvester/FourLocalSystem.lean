@@ -75,6 +75,76 @@ theorem exists_four_local_equations
   exact ⟨b1, c1, d1, a2, c2, d2, a3, b3, d3, a4, b4, c4,
     hEqP, hEqQ, hEqR, hEqS⟩
 
+/-- 四个素位均整除候选时，四个原指数都是正偶数；返回它们的正半指数。 -/
+theorem exists_pos_half_exponents_of_four_dvd
+    {P Q R S : F2Poly} {A B C D : ℕ}
+    {hF : P ^ A * (Q ^ B * R ^ C * S ^ D) ≠ 0}
+    (hPerfect : OddPerfectPolynomial (P ^ A * (Q ^ B * R ^ C * S ^ D)) hF)
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S)
+    (hPdvd : P ∣ P ^ A * (Q ^ B * R ^ C * S ^ D))
+    (hQdvd : Q ∣ P ^ A * (Q ^ B * R ^ C * S ^ D))
+    (hRdvd : R ∣ P ^ A * (Q ^ B * R ^ C * S ^ D))
+    (hSdvd : S ∣ P ^ A * (Q ^ B * R ^ C * S ^ D)) :
+    ∃ a b c d : ℕ, A = 2 * a ∧ B = 2 * b ∧ C = 2 * c ∧ D = 2 * d ∧
+      0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d := by
+  have hPfin : FiniteMultiplicity P (P ^ A * (Q ^ B * R ^ C * S ^ D)) :=
+    FiniteMultiplicity.of_not_isUnit (prime_of_irreducible hP).not_isUnit hF
+  have hQfin : FiniteMultiplicity Q (P ^ A * (Q ^ B * R ^ C * S ^ D)) :=
+    FiniteMultiplicity.of_not_isUnit (prime_of_irreducible hQ).not_isUnit hF
+  have hRfin : FiniteMultiplicity R (P ^ A * (Q ^ B * R ^ C * S ^ D)) :=
+    FiniteMultiplicity.of_not_isUnit (prime_of_irreducible hR).not_isUnit hF
+  have hSfin : FiniteMultiplicity S (P ^ A * (Q ^ B * R ^ C * S ^ D)) :=
+    FiniteMultiplicity.of_not_isUnit (prime_of_irreducible hS).not_isUnit hF
+  have hmassoc : P ^ A * Q ^ B * R ^ C * S ^ D =
+      P ^ A * (Q ^ B * R ^ C * S ^ D) := by ring
+  have hApos : 0 < A := by
+    have hpos := multiplicity_pos_of_dvd hPdvd hPfin
+    rw [← hmassoc] at hpos
+    rwa [multiplicity_P_four_pow hP hPM hQ hQM hR hRM hS hSM
+      hPQ hPR hPS A B C D] at hpos
+  have hBpos : 0 < B := by
+    have hpos := multiplicity_pos_of_dvd hQdvd hQfin
+    rwa [multiplicity_Q_four_pow hP hPM hQ hQM hR hRM hS hSM
+      hPQ hPR hPS hQR hQS hRS A B C D] at hpos
+  have hCpos : 0 < C := by
+    have hpos := multiplicity_pos_of_dvd hRdvd hRfin
+    rwa [multiplicity_R_four_pow hP hPM hQ hQM hR hRM hS hSM
+      hPQ hPR hPS hQR hQS hRS A B C D] at hpos
+  have hDpos : 0 < D := by
+    have hpos := multiplicity_pos_of_dvd hSdvd hSfin
+    rwa [multiplicity_S_four_pow hP hPM hQ hQM hR hRM hS hSM
+      hPQ hPR hPS hQR hQS hRS A B C D] at hpos
+  have hAeven := oddPerfect_multiplicity_even hPerfect hP
+  rw [← hmassoc, multiplicity_P_four_pow hP hPM hQ hQM hR hRM hS hSM
+    hPQ hPR hPS A B C D] at hAeven
+  have hBeven := oddPerfect_multiplicity_even hPerfect hQ
+  rw [multiplicity_Q_four_pow hP hPM hQ hQM hR hRM hS hSM
+    hPQ hPR hPS hQR hQS hRS A B C D] at hBeven
+  have hCeven := oddPerfect_multiplicity_even hPerfect hR
+  rw [multiplicity_R_four_pow hP hPM hQ hQM hR hRM hS hSM
+    hPQ hPR hPS hQR hQS hRS A B C D] at hCeven
+  have hDeven := oddPerfect_multiplicity_even hPerfect hS
+  rw [multiplicity_S_four_pow hP hPM hQ hQM hR hRM hS hSM
+    hPQ hPR hPS hQR hQS hRS A B C D] at hDeven
+  obtain ⟨a, haA⟩ := hAeven
+  obtain ⟨b, hbB⟩ := hBeven
+  obtain ⟨c, hcC⟩ := hCeven
+  obtain ⟨d, hdD⟩ := hDeven
+  refine ⟨a, b, c, d, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+
 end
 
 end FormalDerivativeSylvester
