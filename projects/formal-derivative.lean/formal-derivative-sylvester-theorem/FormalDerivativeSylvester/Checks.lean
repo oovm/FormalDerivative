@@ -73,3 +73,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.four_exponent_conservation_of_local_eq
 #print axioms FormalDerivativeSylvester.four_natDegree_equations_of_local_eq
 #print axioms FormalDerivativeSylvester.case3_d_eq_one
+#print axioms FormalDerivativeSylvester.primeSupport_eq_of_card_four_and_mem
+#print axioms FormalDerivativeSylvester.case3_odd_c4_gap
+#print axioms FormalDerivativeSylvester.eq_succ_of_multiple_degree_gap
