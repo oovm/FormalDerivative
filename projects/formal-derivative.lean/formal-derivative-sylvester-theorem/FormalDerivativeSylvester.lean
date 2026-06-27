@@ -18,6 +18,7 @@ import FormalDerivativeSylvester.CaseTwoExponents
 import FormalDerivativeSylvester.CaseTwoLargeRow
 import FormalDerivativeSylvester.CaseTwo
 import FormalDerivativeSylvester.CaseThreeExponents
+import FormalDerivativeSylvester.CaseThreeArithmetic
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
