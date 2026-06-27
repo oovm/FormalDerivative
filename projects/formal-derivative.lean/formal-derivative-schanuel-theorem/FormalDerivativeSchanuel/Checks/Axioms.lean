@@ -131,6 +131,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
 import FormalDerivativeSchanuel.Positive.PellarinConvergence
 import FormalDerivativeSchanuel.Positive.PellarinFunctionalEquation
+import FormalDerivativeSchanuel.Positive.PellarinAtInfinity
 import FormalDerivativeSchanuel.Positive.PellarinResidue
 import FormalDerivativeSchanuel.Positive.PellarinPoles
 import FormalDerivativeSchanuel.Positive.ResidueLinearElimination
@@ -1504,3 +1505,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.FormalLaurent.t_sub_coeff_isUnit
 #print axioms FormalDerivativeSchanuel.Positive.FormalLaurent.t_sub_coeff_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.cInf_hasExtension_base
+#print axioms FormalDerivativeSchanuel.Positive.PellarinInfinity.summable_termInf
+#print axioms FormalDerivativeSchanuel.Positive.PellarinInfinity.v_twistMap
+#print axioms FormalDerivativeSchanuel.Positive.PellarinInfinity.continuous_twistMap
+#print axioms FormalDerivativeSchanuel.Positive.PellarinInfinity.pellarinLInf_eq_tsum
+#print axioms FormalDerivativeSchanuel.Positive.PellarinInfinity.mul_sub_twist_pellarinLInf
