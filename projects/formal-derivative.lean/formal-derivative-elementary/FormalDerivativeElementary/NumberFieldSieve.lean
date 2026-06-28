@@ -346,6 +346,98 @@ theorem numberField_absNorm_natCast (m : ℕ) :
   rw [Ideal.absNorm_span_natCast, numberFieldRank]
   exact congrArg (fun n => m ^ n) (Module.finrank_eq_card_chooseBasisIndex ℤ (𝓞 K))
 
+section GeneralIdeal
+
+/-- 整数乘以固定整基元素，送到 `𝓞_K ⧸ I` 的加法同态。 -/
+noncomputable def numberFieldBasisMultipleMap (I : Ideal (𝓞 K))
+    (i : Free.ChooseBasisIndex ℤ (𝓞 K)) : ℤ →+ (𝓞 K ⧸ I) :=
+  (Ideal.Quotient.mk I).toAddMonoidHom.comp
+    ((AddMonoidHom.mulRight (numberFieldBasis K i)).comp (Int.castAddHom (𝓞 K)))
+
+/-- 从坐标剩余向量到 `𝓞_K ⧸ I` 的加法同态。 -/
+noncomputable def numberFieldCoordinateQuotientMap (I : Ideal (𝓞 K)) (Q : ℕ)
+    (hQ : (Q : 𝓞 K) ∈ I) :
+    (Free.ChooseBasisIndex ℤ (𝓞 K) → ZMod Q) →+ (𝓞 K ⧸ I) :=
+  ∑ i, (ZMod.lift Q ⟨numberFieldBasisMultipleMap K I i, by
+    rw [numberFieldBasisMultipleMap, AddMonoidHom.comp_apply,
+      AddMonoidHom.comp_apply, AddMonoidHom.mulRight_apply]
+    have hQ' : (Int.castAddHom (𝓞 K) (Q : ℤ)) ∈ I := by simpa using hQ
+    exact (Ideal.Quotient.eq_zero_iff_mem).mpr (I.mul_mem_right _ hQ')⟩).comp
+      (Pi.evalAddMonoidHom (fun _ => ZMod Q) i)
+
+/-- 坐标剩余映射把整系数坐标向量送到对应的整基元素。 -/
+theorem numberFieldCoordinateQuotientMap_apply_int (I : Ideal (𝓞 K)) (Q : ℕ)
+    (hQ : (Q : 𝓞 K) ∈ I) (v : Free.ChooseBasisIndex ℤ (𝓞 K) → ℤ) :
+    numberFieldCoordinateQuotientMap K I Q hQ (fun i => (v i : ZMod Q)) =
+      Ideal.Quotient.mk I (numberFieldOfCoordinates K v) := by
+  rw [numberFieldCoordinateQuotientMap,
+    AddMonoidHom.finsetSum_apply _ Finset.univ,
+    numberFieldOfCoordinates, Basis.equivFun_symm_apply, map_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [AddMonoidHom.comp_apply, Pi.evalAddMonoidHom_apply, ZMod.lift_coe]
+  change numberFieldBasisMultipleMap K I i (v i) = Ideal.Quotient.mk I (v i • numberFieldBasis K i)
+  rw [numberFieldBasisMultipleMap, AddMonoidHom.comp_apply,
+    AddMonoidHom.comp_apply, AddMonoidHom.mulRight_apply]
+  exact congrArg (Ideal.Quotient.mk I) (zsmul_eq_mul (numberFieldBasis K i) (v i)).symm
+
+/-- `Q ∈ I` 保证坐标剩余映射定义良好；这里记录 `Q` 本身映到零。 -/
+theorem numberFieldCoordinateQuotientMap_natCast (I : Ideal (𝓞 K)) (Q : ℕ)
+    (hQ : (Q : 𝓞 K) ∈ I) :
+    numberFieldCoordinateQuotientMap K I Q hQ (fun _ => (Q : ZMod Q)) = 0 := by
+  rw [numberFieldCoordinateQuotientMap,
+    AddMonoidHom.finsetSum_apply _ Finset.univ]
+  apply Finset.sum_eq_zero
+  intro i hi
+  simp only [AddMonoidHom.comp_apply, Pi.evalAddMonoidHom_apply]
+  change (ZMod.lift Q ⟨numberFieldBasisMultipleMap K I i, _⟩) (Q : ZMod Q) = 0
+  rw [show (Q : ZMod Q) = ((Q : ℤ) : ZMod Q) by norm_cast, ZMod.lift_coe]
+  have hQ' : (Int.castAddHom (𝓞 K) (Q : ℤ)) ∈ I := by simpa using hQ
+  exact (Ideal.Quotient.eq_zero_iff_mem).mpr (I.mul_mem_right _ hQ')
+
+/-- 坐标剩余映射满射，因为每个整数环元素都有整基坐标。 -/
+theorem numberFieldCoordinateQuotientMap_surjective (I : Ideal (𝓞 K)) (Q : ℕ)
+    (hQ : (Q : 𝓞 K) ∈ I) :
+    Function.Surjective (numberFieldCoordinateQuotientMap K I Q hQ) := by
+  intro y
+  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
+  let v := (numberFieldBasis K).equivFun x
+  refine ⟨fun i => (v i : ZMod Q), ?_⟩
+  rw [numberFieldCoordinateQuotientMap_apply_int]
+  congr 1
+  exact (numberFieldBasis K).equivFun.symm_apply_apply x
+
+/-- 模 `Q` 坐标向量的总数为 `Q^r`。 -/
+theorem card_zmodCoordinateVectors (Q : ℕ) [NeZero Q] :
+    Fintype.card (Free.ChooseBasisIndex ℤ (𝓞 K) → ZMod Q) = Q ^ numberFieldRank K := by
+  rw [Fintype.card_fun, ZMod.card, numberFieldRank]
+
+/-- 满射坐标映射的核大小为 `Q^r / absNorm I`。 -/
+theorem card_numberFieldCoordinateQuotientMap_ker (I : Ideal (𝓞 K)) (hI : I ≠ ⊥)
+    (Q : ℕ) (hQ : Q = Ideal.absNorm I) (hQmem : (Q : 𝓞 K) ∈ I) :
+    Nat.card (numberFieldCoordinateQuotientMap K I Q hQmem).ker =
+      Q ^ numberFieldRank K / Ideal.absNorm I := by
+  have hnorm : Ideal.absNorm I = Submodule.cardQuot I := Ideal.absNorm_of_ne_bot hI
+  have hQpos : 0 < Q := by
+    rw [hQ, hnorm]
+    exact Ring.HasFiniteQuotients.cardQuot_pos I hI
+  haveI : NeZero Q := ⟨hQpos.ne'⟩
+  have hfinite : Finite (𝓞 K ⧸ I) := Ring.HasFiniteQuotients.finiteQuotient hI
+  letI : Fintype (𝓞 K ⧸ I) := Fintype.ofFinite _
+  have hsurj := numberFieldCoordinateQuotientMap_surjective K I Q hQmem
+  have hcard := AddSubgroup.card_ker_mul_card_of_surjective hsurj
+  rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
+    Nat.card_eq_fintype_card, card_zmodCoordinateVectors] at hcard
+  have hquot : Fintype.card (𝓞 K ⧸ I) = Ideal.absNorm I := by
+    rw [← Nat.card_eq_fintype_card, ← Submodule.cardQuot_apply, hnorm]
+  rw [hquot, ← hQ] at hcard
+  rw [Nat.mul_comm] at hcard
+  have hker : Fintype.card (numberFieldCoordinateQuotientMap K I Q hQmem).ker =
+      Q ^ numberFieldRank K / Q := Nat.eq_div_of_mul_eq_right hQpos.ne' hcard
+  rw [Nat.card_eq_fintype_card, hker, hQ]
+
+end GeneralIdeal
+
 end
 
 end FormalDerivativeElementary
