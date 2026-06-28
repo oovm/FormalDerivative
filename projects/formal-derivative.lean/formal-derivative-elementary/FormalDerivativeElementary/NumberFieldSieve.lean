@@ -436,6 +436,152 @@ theorem card_numberFieldCoordinateQuotientMap_ker (I : Ideal (𝓞 K)) (hI : I �
       Q ^ numberFieldRank K / Q := Nat.eq_div_of_mul_eq_right hQpos.ne' hcard
   rw [Nat.card_eq_fintype_card, hker, hQ]
 
+/-- `[0,N)` 中与固定 `r : ZMod Q` 同余的整数。 -/
+def numberFieldFixedResidueCoordinates (Q N : ℕ) (r : ZMod Q) : Finset ℤ :=
+  (Finset.Ico (0 : ℤ) N).filter (fun a => (a : ZMod Q) = r)
+
+/-- 固定模 `Q` 剩余的坐标至多落在 `N/Q+1` 个等差项中。 -/
+theorem card_numberFieldFixedResidueCoordinates_le (Q N : ℕ) [NeZero Q] (r : ZMod Q) :
+    (numberFieldFixedResidueCoordinates Q N r).card ≤ N / Q + 1 := by
+  have hsubset : numberFieldFixedResidueCoordinates Q N r ⊆
+      (Finset.range (N / Q + 1)).image (fun k : ℕ => (r.val + Q * k : ℤ)) := by
+    intro a ha
+    rw [numberFieldFixedResidueCoordinates, Finset.mem_filter] at ha
+    obtain ⟨hbox, hres⟩ := ha
+    have ha0 : 0 ≤ a := (Finset.mem_Ico.mp hbox).1
+    have haN : a < N := (Finset.mem_Ico.mp hbox).2
+    obtain ⟨n, rfl⟩ : ∃ n : ℕ, (n : ℤ) = a :=
+      ⟨a.toNat, Int.toNat_of_nonneg ha0⟩
+    have hnN : n < N := by exact_mod_cast haN
+    have hmod : n % Q = r.val := by
+      rw [← ZMod.val_natCast Q n]
+      congr 1
+      exact_mod_cast hres
+    have hdiv : n / Q ≤ N / Q := Nat.div_le_div_right (Nat.le_of_lt hnN)
+    rw [Finset.mem_image]
+    refine ⟨n / Q, Finset.mem_range.mpr (Nat.lt_succ_of_le hdiv), ?_⟩
+    have hdec := Nat.mod_add_div n Q
+    rw [hmod] at hdec
+    exact_mod_cast hdec
+  calc
+    (numberFieldFixedResidueCoordinates Q N r).card ≤
+        ((Finset.range (N / Q + 1)).image (fun k : ℕ => (r.val + Q * k : ℤ))).card :=
+      Finset.card_le_card hsubset
+    _ ≤ (Finset.range (N / Q + 1)).card := Finset.card_image_le
+    _ = N / Q + 1 := Finset.card_range _
+
+/-- 同一模 `Q` 剩余向量的方盒坐标至多有 `(N/Q+1)^r` 种。 -/
+theorem card_numberFieldCoordinateFiber_le (Q N : ℕ) [NeZero Q]
+    (c : Free.ChooseBasisIndex ℤ (𝓞 K) → ZMod Q)
+    (s : Finset (Free.ChooseBasisIndex ℤ (𝓞 K) → ℤ))
+    (hs : s ⊆ numberFieldCoordinateVectors K N) :
+    (s.filter (fun v => (fun i => (v i : ZMod Q)) = c)).card ≤
+      (N / Q + 1) ^ numberFieldRank K := by
+  have hsubset : s.filter (fun v => (fun i => (v i : ZMod Q)) = c) ⊆
+      Fintype.piFinset (fun i => numberFieldFixedResidueCoordinates Q N (c i)) := by
+    intro v hv
+    have hvs : v ∈ s := (Finset.mem_filter.mp hv).1
+    have hres : (fun i => (v i : ZMod Q)) = c := (Finset.mem_filter.mp hv).2
+    have hvbox := hs hvs
+    rw [numberFieldCoordinateVectors, Fintype.mem_piFinset] at hvbox
+    rw [Fintype.mem_piFinset]
+    intro i
+    exact Finset.mem_filter.mpr ⟨hvbox i, congrFun hres i⟩
+  calc
+    (s.filter (fun v => (fun i => (v i : ZMod Q)) = c)).card ≤
+        (Fintype.piFinset (fun i => numberFieldFixedResidueCoordinates Q N (c i))).card :=
+      Finset.card_le_card hsubset
+    _ = ∏ i, (numberFieldFixedResidueCoordinates Q N (c i)).card :=
+      Fintype.card_piFinset _
+    _ ≤ ∏ _i : Free.ChooseBasisIndex ℤ (𝓞 K), (N / Q + 1) := by
+      apply Finset.prod_le_prod
+      intro i hi
+      exact card_numberFieldFixedResidueCoordinates_le Q N (c i)
+    _ = (N / Q + 1) ^ numberFieldRank K := by
+      rw [Finset.prod_const, numberFieldRank]
+      rfl
+
+/-- 坐标方盒中属于任意理想 `I` 的元素。 -/
+def numberFieldIdealBox (I : Ideal (𝓞 K)) (N : ℕ) : Finset (𝓞 K) :=
+  (numberFieldCoordinateBox K N).filter (fun x => x ∈ I)
+
+/-- 坐标映射下、落入商映射核的剩余向量有限集。 -/
+def numberFieldCoordinateKernelFinset (I : Ideal (𝓞 K)) (Q : ℕ)
+    (hQmem : (Q : 𝓞 K) ∈ I) [NeZero Q] :
+    Finset (Free.ChooseBasisIndex ℤ (𝓞 K) → ZMod Q) :=
+  Finset.univ.filter (fun c => numberFieldCoordinateQuotientMap K I Q hQmem c = 0)
+
+/-- 核剩余类集合的基数等于坐标商同态的核基数。 -/
+theorem card_numberFieldCoordinateKernelFinset (I : Ideal (𝓞 K)) (Q : ℕ)
+    (hQmem : (Q : 𝓞 K) ∈ I) [NeZero Q] :
+    (numberFieldCoordinateKernelFinset K I Q hQmem).card =
+      Nat.card (numberFieldCoordinateQuotientMap K I Q hQmem).ker := by
+  rw [Nat.card_eq_fintype_card]
+  change (Finset.univ.filter (fun c =>
+    numberFieldCoordinateQuotientMap K I Q hQmem c = 0)).card = _
+  simp only [← AddMonoidHom.mem_ker]
+  exact (Fintype.card_subtype (fun c =>
+    c ∈ (numberFieldCoordinateQuotientMap K I Q hQmem).ker)).symm
+
+/-- **任意非零理想的显式坐标方盒格点上界。**
+
+取 `Q=absNorm I`。每个模 `Q` 核剩余类对应至多 `(N/Q+1)^r` 个坐标向量，
+核大小为 `Q^r/Q`。 -/
+theorem card_numberFieldIdealBox_le (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) (N : ℕ) :
+    (numberFieldIdealBox K I N).card ≤
+      (N / Ideal.absNorm I + 1) ^ numberFieldRank K *
+        (Ideal.absNorm I ^ numberFieldRank K / Ideal.absNorm I) := by
+  let Q := Ideal.absNorm I
+  have hnorm : Ideal.absNorm I = Submodule.cardQuot I := Ideal.absNorm_of_ne_bot hI
+  have hQpos : 0 < Q := by
+    dsimp [Q]
+    rw [hnorm]
+    exact Ring.HasFiniteQuotients.cardQuot_pos I hI
+  haveI : NeZero Q := ⟨hQpos.ne'⟩
+  have hQmem : (Q : 𝓞 K) ∈ I := Ideal.absNorm_mem I
+  let e := (numberFieldBasis K).equivFun
+  let s := (numberFieldIdealBox K I N).image e
+  have hscoord : s ⊆ numberFieldCoordinateVectors K N := by
+    intro v hv
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hv
+    have xbox := (Finset.mem_filter.mp hx).1
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp xbox
+    have hev : e (numberFieldOfCoordinates K u) = u :=
+      (numberFieldBasis K).equivFun.apply_symm_apply u
+    rw [hev]
+    exact hu
+  have hsmap : ∀ v ∈ s, (fun i => (v i : ZMod Q)) ∈
+      numberFieldCoordinateKernelFinset K I Q hQmem := by
+    intro v hv
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hv
+    have hxI := (Finset.mem_filter.mp hx).2
+    rw [numberFieldCoordinateKernelFinset, Finset.mem_filter]
+    simp only [Finset.mem_univ, true_and]
+    rw [numberFieldCoordinateQuotientMap_apply_int K I Q hQmem (e x)]
+    have hof : numberFieldOfCoordinates K (e x) = x :=
+      (numberFieldBasis K).equivFun.symm_apply_apply x
+    rw [hof]
+    exact (Ideal.Quotient.eq_zero_iff_mem).mpr hxI
+  have hfiber : ∀ c ∈ numberFieldCoordinateKernelFinset K I Q hQmem,
+      (s.filter (fun v => (fun i => (v i : ZMod Q)) = c)).card ≤
+        (N / Q + 1) ^ numberFieldRank K := by
+    intro c hc
+    exact card_numberFieldCoordinateFiber_le K Q N c s hscoord
+  have hcover := Finset.card_le_mul_card_image_of_maps_to hsmap
+    ((N / Q + 1) ^ numberFieldRank K) hfiber
+  have hscard : s.card = (numberFieldIdealBox K I N).card :=
+    Finset.card_image_of_injective _ e.injective
+  rw [← hscard]
+  calc
+    s.card ≤ (N / Q + 1) ^ numberFieldRank K *
+        (numberFieldCoordinateKernelFinset K I Q hQmem).card := hcover
+    _ = (N / Q + 1) ^ numberFieldRank K *
+        (Q ^ numberFieldRank K / Ideal.absNorm I) := by
+      rw [card_numberFieldCoordinateKernelFinset,
+        card_numberFieldCoordinateQuotientMap_ker K I hI Q rfl hQmem]
+    _ = (N / Ideal.absNorm I + 1) ^ numberFieldRank K *
+        (Ideal.absNorm I ^ numberFieldRank K / Ideal.absNorm I) := by rfl
+
 end GeneralIdeal
 
 end
