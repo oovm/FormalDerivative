@@ -582,6 +582,171 @@ theorem card_numberFieldIdealBox_le (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) (N : �
     _ = (N / Ideal.absNorm I + 1) ^ numberFieldRank K *
         (Ideal.absNorm I ^ numberFieldRank K / Ideal.absNorm I) := by rfl
 
+/-- 数域秩为正。 -/
+theorem numberFieldRank_pos : 0 < numberFieldRank K := by
+  rw [numberFieldRank, ← Module.finrank_eq_card_chooseBasisIndex ℤ (𝓞 K)]
+  exact Module.finrank_pos
+
+/-- 非零理想的核大小可写成 `Q^(r-1)`。 -/
+theorem numberField_absNorm_pow_div (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) :
+    Ideal.absNorm I ^ numberFieldRank K / Ideal.absNorm I =
+      Ideal.absNorm I ^ (numberFieldRank K - 1) := by
+  have hQpos : 0 < Ideal.absNorm I := by
+    rw [Ideal.absNorm_of_ne_bot hI]
+    exact Ring.HasFiniteQuotients.cardQuot_pos I hI
+  exact (Nat.pow_sub_one hQpos.ne' (numberFieldRank_pos K).ne').symm
+
+/-- 固定非零理想的归一化坐标盒上界；不声称 `Q` 随 `N` 增长时仍有统一误差。 -/
+theorem numberFieldIdealBox_ratio_le (I : Ideal (𝓞 K)) (hI : I ≠ ⊥)
+    (N : ℕ) (hN : 0 < N) :
+    ((numberFieldIdealBox K I N).card : ℝ) / (N : ℝ) ^ numberFieldRank K ≤
+      (1 / (Ideal.absNorm I : ℝ) + 1 / (N : ℝ)) ^ numberFieldRank K *
+        (Ideal.absNorm I : ℝ) ^ (numberFieldRank K - 1) := by
+  have hQpos : 0 < Ideal.absNorm I := by
+    rw [Ideal.absNorm_of_ne_bot hI]
+    exact Ring.HasFiniteQuotients.cardQuot_pos I hI
+  have hNreal : (0 : ℝ) < N := by exact_mod_cast hN
+  have hQreal : (0 : ℝ) < Ideal.absNorm I := by exact_mod_cast hQpos
+  have hcard := card_numberFieldIdealBox_le K I hI N
+  rw [numberField_absNorm_pow_div K I hI] at hcard
+  have hcard' : ((numberFieldIdealBox K I N).card : ℝ) ≤
+      ((N / Ideal.absNorm I + 1 : ℕ) : ℝ) ^ numberFieldRank K *
+        (Ideal.absNorm I : ℝ) ^ (numberFieldRank K - 1) := by
+    exact_mod_cast hcard
+  have hbase : (((N / Ideal.absNorm I + 1 : ℕ) : ℝ) / (N : ℝ)) ≤
+      1 / (Ideal.absNorm I : ℝ) + 1 / (N : ℝ) := by
+    have hdiv : ((N / Ideal.absNorm I : ℕ) : ℝ) ≤
+        (N : ℝ) / (Ideal.absNorm I : ℝ) := Nat.cast_div_le
+    rw [Nat.cast_add, Nat.cast_one]
+    calc
+      (((N / Ideal.absNorm I : ℕ) : ℝ) + 1) / (N : ℝ) ≤
+          ((N : ℝ) / (Ideal.absNorm I : ℝ) + 1) / (N : ℝ) := by gcongr
+      _ = 1 / (Ideal.absNorm I : ℝ) + 1 / (N : ℝ) := by field_simp
+  calc
+    ((numberFieldIdealBox K I N).card : ℝ) / (N : ℝ) ^ numberFieldRank K ≤
+        (((N / Ideal.absNorm I + 1 : ℕ) : ℝ) ^ numberFieldRank K *
+          (Ideal.absNorm I : ℝ) ^ (numberFieldRank K - 1)) /
+            (N : ℝ) ^ numberFieldRank K := by gcongr
+    _ = ((((N / Ideal.absNorm I + 1 : ℕ) : ℝ) / (N : ℝ)) ^ numberFieldRank K) *
+          (Ideal.absNorm I : ℝ) ^ (numberFieldRank K - 1) := by
+      rw [div_pow]
+      ring
+    _ ≤ (1 / (Ideal.absNorm I : ℝ) + 1 / (N : ℝ)) ^ numberFieldRank K *
+          (Ideal.absNorm I : ℝ) ^ (numberFieldRank K - 1) := by
+      gcongr
+
+/-- 有限个理想平方 `P_i²` 的坐标盒坏点并集。 -/
+def numberFieldIdealSquareBadUnion {ι : Type*} (s : Finset ι)
+    (P : ι → Ideal (𝓞 K)) (N : ℕ) : Finset (𝓞 K) :=
+  s.biUnion (fun i => numberFieldIdealBox K (P i ^ 2) N)
+
+/-- **按理想范数表达的有限平方坏点并集界。**
+
+`absNorm (P i²) = absNorm(P i)²`，因此这是后续素位范数尾和的直接有限输入；
+本定理不处理无限素位计数或级数收敛。 -/
+theorem card_numberFieldIdealSquareBadUnion_le {ι : Type*} (s : Finset ι)
+    (P : ι → Ideal (𝓞 K)) (N : ℕ) (hP : ∀ i ∈ s, P i ≠ ⊥) :
+    (numberFieldIdealSquareBadUnion K s P N).card ≤
+      ∑ i ∈ s, (N / (Ideal.absNorm (P i) ^ 2) + 1) ^ numberFieldRank K *
+        ((Ideal.absNorm (P i) ^ 2) ^ numberFieldRank K /
+          (Ideal.absNorm (P i) ^ 2)) := by
+  rw [numberFieldIdealSquareBadUnion]
+  calc
+    (s.biUnion (fun i => numberFieldIdealBox K (P i ^ 2) N)).card ≤
+        ∑ i ∈ s, (numberFieldIdealBox K (P i ^ 2) N).card :=
+      Finset.card_biUnion_le
+    _ ≤ ∑ i ∈ s, (N / Ideal.absNorm (P i ^ 2) + 1) ^ numberFieldRank K *
+        (Ideal.absNorm (P i ^ 2) ^ numberFieldRank K /
+          Ideal.absNorm (P i ^ 2)) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact card_numberFieldIdealBox_le K (P i ^ 2)
+        (pow_ne_zero 2 (hP i hi)) N
+    _ ≤ ∑ i ∈ s, (N / (Ideal.absNorm (P i) ^ 2) + 1) ^ numberFieldRank K *
+        ((Ideal.absNorm (P i) ^ 2) ^ numberFieldRank K /
+          (Ideal.absNorm (P i) ^ 2)) := by
+      apply le_of_eq
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [map_pow Ideal.absNorm (P i) 2]
+
+/-- 在活跃范围 `Q≤N` 内，固定理想的归一化计数有统一的 `2^r/Q` 上界。 -/
+theorem numberFieldIdealBox_ratio_le_two_pow_div (I : Ideal (𝓞 K)) (hI : I ≠ ⊥)
+    (N : ℕ) (hN : 0 < N) (hQN : Ideal.absNorm I ≤ N) :
+    ((numberFieldIdealBox K I N).card : ℝ) / (N : ℝ) ^ numberFieldRank K ≤
+      (2 : ℝ) ^ numberFieldRank K / (Ideal.absNorm I : ℝ) := by
+  have hQpos : 0 < Ideal.absNorm I := by
+    rw [Ideal.absNorm_of_ne_bot hI]
+    exact Ring.HasFiniteQuotients.cardQuot_pos I hI
+  have hNreal : (0 : ℝ) < N := by exact_mod_cast hN
+  have hQreal : (0 : ℝ) < Ideal.absNorm I := by exact_mod_cast hQpos
+  have hQNreal : (Ideal.absNorm I : ℝ) ≤ N := by exact_mod_cast hQN
+  have hinv : 1 / (N : ℝ) ≤ 1 / (Ideal.absNorm I : ℝ) :=
+    one_div_le_one_div_of_le hQreal hQNreal
+  have hbase : 1 / (Ideal.absNorm I : ℝ) + 1 / (N : ℝ) ≤
+      2 / (Ideal.absNorm I : ℝ) := by
+    rw [show (2 : ℝ) / (Ideal.absNorm I : ℝ) =
+      1 / (Ideal.absNorm I : ℝ) + 1 / (Ideal.absNorm I : ℝ) by ring]
+    exact add_le_add le_rfl hinv
+  calc
+    ((numberFieldIdealBox K I N).card : ℝ) / (N : ℝ) ^ numberFieldRank K ≤
+        (1 / (Ideal.absNorm I : ℝ) + 1 / (N : ℝ)) ^ numberFieldRank K *
+          (Ideal.absNorm I : ℝ) ^ (numberFieldRank K - 1) :=
+      numberFieldIdealBox_ratio_le K I hI N hN
+    _ ≤ (2 / (Ideal.absNorm I : ℝ)) ^ numberFieldRank K *
+          (Ideal.absNorm I : ℝ) ^ (numberFieldRank K - 1) := by
+      gcongr
+    _ = (2 : ℝ) ^ numberFieldRank K / (Ideal.absNorm I : ℝ) := by
+      rw [div_pow]
+      have hr : numberFieldRank K = (numberFieldRank K - 1) + 1 :=
+        (Nat.sub_add_cancel (numberFieldRank_pos K)).symm
+      nth_rewrite 2 [hr]
+      rw [pow_succ]
+      field_simp
+
+/-- **活跃素位平方的归一化有限并集界。**
+
+只对 `absNorm(P i)² ≤ N` 的项求和；更大的平方在相应坐标盒中未必为空，
+但此定理不处理它们，也不声称无限素位级数已经收敛。 -/
+theorem card_numberFieldIdealSquareBadUnion_ratio_le {ι : Type*} (s : Finset ι)
+    (P : ι → Ideal (𝓞 K)) (N : ℕ) (hN : 0 < N)
+    (hP : ∀ i ∈ s, P i ≠ ⊥)
+    (hactive : ∀ i ∈ s, Ideal.absNorm (P i) ^ 2 ≤ N) :
+    ((numberFieldIdealSquareBadUnion K s P N).card : ℝ) /
+        (N : ℝ) ^ numberFieldRank K ≤
+      ∑ i ∈ s, (2 : ℝ) ^ numberFieldRank K / (Ideal.absNorm (P i) ^ 2 : ℝ) := by
+  have hunion : (numberFieldIdealSquareBadUnion K s P N).card ≤
+      ∑ i ∈ s, (numberFieldIdealBox K (P i ^ 2) N).card := by
+    rw [numberFieldIdealSquareBadUnion]
+    exact Finset.card_biUnion_le
+  have hcast : ((numberFieldIdealSquareBadUnion K s P N).card : ℝ) ≤
+      ∑ i ∈ s, ((numberFieldIdealBox K (P i ^ 2) N).card : ℝ) := by
+    exact_mod_cast hunion
+  calc
+    ((numberFieldIdealSquareBadUnion K s P N).card : ℝ) /
+        (N : ℝ) ^ numberFieldRank K ≤
+        (∑ i ∈ s, ((numberFieldIdealBox K (P i ^ 2) N).card : ℝ)) /
+          (N : ℝ) ^ numberFieldRank K := by gcongr
+    _ = ∑ i ∈ s, ((numberFieldIdealBox K (P i ^ 2) N).card : ℝ) /
+          (N : ℝ) ^ numberFieldRank K := by
+      simp only [div_eq_mul_inv]
+      rw [Finset.sum_mul]
+    _ ≤ ∑ i ∈ s, (2 : ℝ) ^ numberFieldRank K /
+          (Ideal.absNorm (P i ^ 2) : ℝ) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have hI : P i ^ 2 ≠ ⊥ := pow_ne_zero 2 (hP i hi)
+      have hQ : Ideal.absNorm (P i ^ 2) ≤ N := by
+        rw [map_pow Ideal.absNorm (P i) 2]
+        exact hactive i hi
+      exact numberFieldIdealBox_ratio_le_two_pow_div K (P i ^ 2) hI N hN hQ
+    _ = ∑ i ∈ s, (2 : ℝ) ^ numberFieldRank K /
+          (Ideal.absNorm (P i) ^ 2 : ℝ) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [map_pow Ideal.absNorm (P i) 2]
+      norm_cast
+
 end GeneralIdeal
 
 end
