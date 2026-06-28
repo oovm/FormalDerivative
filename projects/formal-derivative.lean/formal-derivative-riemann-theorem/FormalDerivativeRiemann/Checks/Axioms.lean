@@ -1920,6 +1920,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.exists_card_roots_eq_m_of_dvd_card_sub_one
 #print axioms FormalDerivativeRiemann.Kummer.exists_eq_mul_add_one_of_dvd_sub_one
 #print axioms FormalDerivativeRiemann.Kummer.kummerPointCount_le_sqrt_tower_gen
+#print axioms FormalDerivativeRiemann.Kummer.kummerPointCount_le_sqrt_tower_multiple
+#print axioms FormalDerivativeRiemann.Kummer.g_le_pow_totient_mul_sub_two
 #print axioms FormalDerivativeRiemann.Kummer.exists_tower_threshold
 
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
