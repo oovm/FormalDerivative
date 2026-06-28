@@ -22,6 +22,7 @@ import FormalDerivativeSylvester.CaseTwoLargeRow
 import FormalDerivativeSylvester.CaseTwo
 import FormalDerivativeSylvester.CaseThreeExponents
 import FormalDerivativeSylvester.CaseThreeArithmetic
+import FormalDerivativeSylvester.CaseThreeA12a
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
