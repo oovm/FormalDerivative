@@ -81,3 +81,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_dvd_cube_fifth_of_sameDegree_odd
 #print axioms FormalDerivativeSylvester.sub_one_mul_geomSum_eq_pow_succ_sub_one
 #print axioms FormalDerivativeSylvester.no_case3A13a_a_one_of_local_eq
+#print axioms FormalDerivativeSylvester.a3_eq_zero_of_geomSum_P_eq_R
+#print axioms FormalDerivativeSylvester.b3_eq_zero_of_geomSum_Q_eq_R
