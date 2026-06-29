@@ -97,7 +97,7 @@ theorem mason_classical_ratFunc_unconditional
     {a b c W : F⟮X⟯} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : a + b = c)
     (hW : W = c * D a - a * D c) (hW0 : W ≠ 0) :
     2 ≤ minOrderDegree F F⟮X⟯ a b c + spreadSupportDegree F F⟮X⟯ a b c := by
-  have h := mason_classical_unconditional (F := F) (K := F⟮X⟯) D hD hDmap
+  have h := mason_classical_of_canonical_degree (F := F) (K := F⟮X⟯) D hD hDmap
     ha hb hc hab hW hW0 0
     (fullDivisorDegree_different_add_infinitySharp_ratFunc F)
   simpa using h

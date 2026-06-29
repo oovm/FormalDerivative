@@ -4,6 +4,7 @@ import FormalDerivative.Algebra.FunctionFieldDiscriminantDegree
 import FormalDerivative.Algebra.FunctionFieldInfinityZeroPart
 import FormalDerivative.Algebra.FunctionFieldTwoChartH1
 import FormalDerivative.Algebra.FunctionFieldTwoChartEulerFormula
+import FormalDerivative.Algebra.FunctionFieldDiscriminantSmithRelation
 
 /-!
 # 从 Smith 指数和 Euler 特征装配典范次数
@@ -15,13 +16,14 @@ import FormalDerivative.Algebra.FunctionFieldTwoChartEulerFormula
 
 namespace FormalDerivative
 
-open scoped Polynomial RatFunc nonZeroDivisors
+open scoped Polynomial RatFunc nonZeroDivisors IntermediateField.algebraAdjoinAdjoin
 open Polynomial FunctionField
 
 noncomputable section
 
 set_option maxHeartbeats 2000000
 set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency false
 
 variable (F K : Type*) [Field F] [Field K]
   [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
@@ -96,7 +98,7 @@ theorem mason_classical_of_smith
     (hdisc : d₀ + δ = 2 * S) :
     2 - 2 * twoChartArithmeticGenus F K ≤
       minOrderDegree F K a b c + spreadSupportDegree F K a b c := by
-  exact mason_classical_unconditional F K D hD hDmap ha hb hc hab hW hW0
+  exact mason_classical_of_canonical_degree F K D hD hDmap ha hb hc hab hW hW0
     (twoChartArithmeticGenus F K)
     (canonicalDegree_eq_two_mul_genus_sub_two_of_smith F K r S d₀ δ hr hχ hd₀ hδ hdisc)
 
@@ -137,10 +139,59 @@ theorem mason_classical_of_discriminant
     (hdisc : d₀ + δ = 2 * S) :
     2 - 2 * twoChartArithmeticGenus F K ≤
       minOrderDegree F K a b c + spreadSupportDegree F K a b c := by
-  exact mason_classical_unconditional F K D hD hDmap ha hb hc hab hW hW0
+  exact mason_classical_of_canonical_degree F K D hD hDmap ha hb hc hab hW hW0
     (twoChartArithmeticGenus F K)
     (canonicalDegree_eq_two_mul_genus_sub_two_of_discriminant F K
       b0 bInf d₀ δ S hd₀ hδ hS hdisc)
+
+/-- **无条件典范次数定理**：`deg(𝔇+E∞)=2g_a−2`。
+两张整基是可构造的坐标选择，不是额外几何假设。 -/
+theorem canonicalDegree_eq_two_mul_genus_sub_two
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b0 : Module.Basis ι F[X] (ringOfIntegers F K))
+    (bInf : Module.Basis ι ↥(infinityPolynomials F K) (InfinityIntegers F K)) :
+    fullDivisorDegree F K (differentDivisor F K +
+      (infinityEinftySharp F K).embDomain Function.Embedding.inr) =
+      2 * twoChartArithmeticGenus F K - 2 := by
+  let d₀ : ℤ := fullDivisorDegree F K (differentDivisor F K)
+  let δ : ℤ := infinityDivisorDegree F K (infinityDifferentZeroPart F K)
+  let S : ℤ := (degY F K (twoChartTransitionP F K ι b0 bInf).det : ℤ) -
+    (Fintype.card ι * twoChartTransitionN F K ι b0 bInf : ℤ)
+  exact canonicalDegree_eq_two_mul_genus_sub_two_of_discriminant F K
+    b0 bInf d₀ δ S rfl rfl rfl
+    (twoChart_discriminant_zeroPart_eq_two_mul_smithSum F K b0 bInf
+      d₀ δ S
+      (twoChart_discriminant_d0_eq_fullDivisorDegree F K b0).symm
+      rfl rfl)
+
+/-- **全函数域 abc 的最终经典形式**：无 `hdeg`、`hRH`、典范次数或整基参数。 -/
+theorem mason_classical_unconditional
+    (D : K → K) (hD : IsDerivation D)
+    (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
+    {a b c W : K} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : a + b = c)
+    (hW : W = c * D a - a * D c) (hW0 : W ≠ 0) :
+    2 - 2 * twoChartArithmeticGenus F K ≤
+      minOrderDegree F K a b c + spreadSupportDegree F K a b c := by
+  let r0 : ℕ := Module.finrank F[X] (ringOfIntegers F K)
+  let r : ℕ := Module.finrank F⟮X⟯ K
+  have hr0 : r0 = r := by
+    exact (IsFractionRing.finrank_eq F[X] F⟮X⟯ (ringOfIntegers F K) K).symm
+  let e0 : Fin r0 ≃ Fin r := finCongr hr0
+  let b0 := (Module.finBasis F[X] (ringOfIntegers F K)).reindex e0
+  have hrInf : Module.finrank ↥(infinityPolynomials F K) (InfinityIntegers F K) = r := by
+    have h := IsFractionRing.finrank_eq ↥(infinityPolynomials F K)
+      ↥(infinityChartField F K) (InfinityIntegers F K) K
+    have h' : Module.finrank ↥(infinityChartField F K) K = r :=
+      finrank_infinityChartField_eq F K
+    exact h.symm.trans h'
+  let e : Fin (Module.finrank ↥(infinityPolynomials F K) (InfinityIntegers F K)) ≃ Fin r :=
+    finCongr hrInf
+  let bInf0 := Module.finBasis ↥(infinityPolynomials F K) (InfinityIntegers F K)
+  let bInf : Module.Basis (Fin r) ↥(infinityPolynomials F K) (InfinityIntegers F K) :=
+    bInf0.reindex e
+  exact mason_classical_of_canonical_degree F K D hD hDmap ha hb hc hab hW hW0
+    (twoChartArithmeticGenus F K)
+    (canonicalDegree_eq_two_mul_genus_sub_two F K b0 bInf)
 
 /-- `K=F(X)` 上新亏格定义的典范次数回归：两边都是 `−2`。 -/
 theorem canonicalDegree_ratFunc :
@@ -158,11 +209,9 @@ theorem mason_classical_ratFunc_of_twoChartGenus {a b c W : RatFunc F}
     (hW0 : W ≠ 0) :
     2 - 2 * twoChartArithmeticGenus F (RatFunc F) ≤
       minOrderDegree F (RatFunc F) a b c + spreadSupportDegree F (RatFunc F) a b c := by
-  have hmain := mason_classical_unconditional F (RatFunc F)
+  exact mason_classical_unconditional F (RatFunc F)
     (ratFuncDerivative (F := F)) (ratFuncDerivative_isDerivation F)
     (ratFuncDerivative_algebraMap F) ha hb hc hab hW hW0
-    (twoChartArithmeticGenus F (RatFunc F)) (canonicalDegree_ratFunc F)
-  exact hmain
 
 #print axioms canonicalDegree_ratFunc
 #print axioms mason_classical_ratFunc_of_twoChartGenus
@@ -170,6 +219,8 @@ theorem mason_classical_ratFunc_of_twoChartGenus {a b c W : RatFunc F}
 #print axioms mason_classical_of_smith
 #print axioms canonicalDegree_eq_two_mul_genus_sub_two_of_discriminant
 #print axioms mason_classical_of_discriminant
+#print axioms canonicalDegree_eq_two_mul_genus_sub_two
+#print axioms mason_classical_unconditional
 
 end
 
