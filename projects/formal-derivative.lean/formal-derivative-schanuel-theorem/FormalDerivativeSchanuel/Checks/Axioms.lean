@@ -133,6 +133,7 @@ import FormalDerivativeSchanuel.Positive.PellarinConvergence
 import FormalDerivativeSchanuel.Positive.PellarinFunctionalEquation
 import FormalDerivativeSchanuel.Positive.PellarinAtInfinity
 import FormalDerivativeSchanuel.Positive.PellarinForwardIteration
+import FormalDerivativeSchanuel.Positive.PellarinOrbitIteration
 import FormalDerivativeSchanuel.Positive.PellarinResidue
 import FormalDerivativeSchanuel.Positive.PellarinPoles
 import FormalDerivativeSchanuel.Positive.ResidueLinearElimination
@@ -1513,3 +1514,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.PellarinInfinity.mul_sub_twist_pellarinLInf
 #print axioms FormalDerivativeSchanuel.Positive.PellarinForward.iterate_eq_sum_div
 #print axioms FormalDerivativeSchanuel.Positive.PellarinForward.iterate_linear_eq_sum
+#print axioms FormalDerivativeSchanuel.Positive.PellarinForward.iterate_mul_linear_eq_sum
+#print axioms FormalDerivativeSchanuel.Positive.PellarinOrbit.iterate_linear_eq_sum_orbit
