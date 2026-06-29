@@ -89,3 +89,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.false_of_geomSum_two_eq_three_pow_all_even
 #print axioms FormalDerivativeSylvester.case3A12a_arithmetic
 #print axioms FormalDerivativeSylvester.no_case3A12a_local_system
+#print axioms FormalDerivativeSylvester.case3A12b_even_c4_arithmetic
+#print axioms FormalDerivativeSylvester.no_case3A12b_local_system
+#print axioms FormalDerivativeSylvester.case3A13a_normalize
