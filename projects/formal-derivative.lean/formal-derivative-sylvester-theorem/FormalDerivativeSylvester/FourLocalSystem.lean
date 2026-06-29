@@ -10,7 +10,7 @@ import FormalDerivativeSylvester.FourPrimeCaseOne
 
 namespace FormalDerivativeSylvester
 
-open Polynomial
+open Polynomial UniqueFactorizationMonoid
 
 noncomputable section
 
@@ -144,6 +144,47 @@ theorem exists_pos_half_exponents_of_four_dvd
   · omega
   · omega
   · omega
+
+/-- 四支撑奇完全多项式的标准偶指数幂表示，四个半指数均为正。 -/
+theorem exists_even_four_pow_of_card
+    {F : F2Poly} (hF0 : F ≠ 0)
+    (hPerfect : OddPerfectPolynomial F hF0)
+    (hcard : (primeSupport F).card = 4) :
+    ∃ P Q R S : F2Poly, ∃ a b c d : ℕ,
+      F = P ^ (2 * a) * (Q ^ (2 * b) * R ^ (2 * c) * S ^ (2 * d)) ∧
+      0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧
+      P ≠ Q ∧ P ≠ R ∧ P ≠ S ∧ Q ≠ R ∧ Q ≠ S ∧ R ≠ S ∧
+      P.Monic ∧ Q.Monic ∧ R.Monic ∧ S.Monic ∧
+      Irreducible P ∧ Irreducible Q ∧ Irreducible R ∧ Irreducible S := by
+  obtain ⟨P, Q, R, S, A, B, C, D, hFpow, hPQ, hPR, hPS, hQR, hQS, hRS,
+    hPM, hQM, hRM, hSM, hPirr, hQirr, hRirr, hSirr,
+    hPmem, hQmem, hRmem, hSmem⟩ :=
+    exists_four_pow_of_card_primeSupport_eq_four hF0 hPerfect.monic hcard
+  have hG0 : P ^ A * (Q ^ B * R ^ C * S ^ D) ≠ 0 := by
+    intro hz
+    exact hF0 (hFpow.trans hz)
+  have hPerfectG : OddPerfectPolynomial (P ^ A * (Q ^ B * R ^ C * S ^ D)) hG0 :=
+    hPerfect.cast hFpow
+  have hPdvd : P ∣ P ^ A * (Q ^ B * R ^ C * S ^ D) := by
+    rw [← hFpow]
+    exact dvd_of_mem_normalizedFactors hPmem
+  have hQdvd : Q ∣ P ^ A * (Q ^ B * R ^ C * S ^ D) := by
+    rw [← hFpow]
+    exact dvd_of_mem_normalizedFactors hQmem
+  have hRdvd : R ∣ P ^ A * (Q ^ B * R ^ C * S ^ D) := by
+    rw [← hFpow]
+    exact dvd_of_mem_normalizedFactors hRmem
+  have hSdvd : S ∣ P ^ A * (Q ^ B * R ^ C * S ^ D) := by
+    rw [← hFpow]
+    exact dvd_of_mem_normalizedFactors hSmem
+  obtain ⟨a, b, c, d, hA, hB, hC, hD, ha0, hb0, hc0, hd0⟩ :=
+    exists_pos_half_exponents_of_four_dvd hPerfectG
+      hPirr hPM hQirr hQM hRirr hRM hSirr hSM
+      hPQ hPR hPS hQR hQS hRS hPdvd hQdvd hRdvd hSdvd
+  refine ⟨P, Q, R, S, a, b, c, d, ?_, ha0, hb0, hc0, hd0,
+    hPQ, hPR, hPS, hQR, hQS, hRS, hPM, hQM, hRM, hSM,
+    hPirr, hQirr, hRirr, hSirr⟩
+  rw [hFpow, hA, hB, hC, hD]
 
 end
 
