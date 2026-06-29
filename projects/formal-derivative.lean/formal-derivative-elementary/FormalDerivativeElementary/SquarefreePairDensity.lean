@@ -1108,4 +1108,49 @@ theorem abs_eulerProduct_sub_factor_ten_le :
 
 end Density
 
+section GeneralShift
+
+/-- 任意固定整数平移 `h` 后，`[0,N)` 中被 `d` 整除的点。 -/
+def intShiftedDvdWindow (N : ℕ) (h : ℤ) (d : ℕ) : Finset ℤ :=
+  (Finset.Ico (0 : ℤ) N).filter (fun x => (d : ℤ) ∣ x + h)
+
+/-- **任意固定平移的整除窗口粗计数**：至多 `N/d+1`。 -/
+theorem card_intShiftedDvdWindow_le (N : ℕ) (h : ℤ) (d : ℕ) (hd : 0 < d) :
+    (intShiftedDvdWindow N h d).card ≤ N / d + 1 := by
+  have hset : intShiftedDvdWindow N h d =
+      {x ∈ Finset.Ico (0 : ℤ) N | x ≡ -h [ZMOD (d : ℤ)]} := by
+    ext x
+    simp only [intShiftedDvdWindow, Finset.mem_filter]
+    have hmod : x ≡ -h [ZMOD (d : ℤ)] ↔ (d : ℤ) ∣ x + h := by
+      rw [Int.modEq_iff_dvd, show -h - x = -(x + h) by ring, Int.dvd_neg]
+    exact and_congr_right (fun _ => hmod.symm)
+  rw [hset]
+  have hdZ : 0 < (d : ℤ) := by exact_mod_cast hd
+  have hcard := Int.Ico_filter_modEq_card (0 : ℤ) (N : ℤ) hdZ (-h)
+  simp only [Int.cast_natCast, Int.cast_neg, Int.cast_zero, zero_sub,
+    sub_neg_eq_add, zero_add] at hcard
+  have hceil : ⌈((N : ℚ) + (h : ℚ)) / (d : ℚ)⌉ ≤
+      ⌈(N : ℚ) / (d : ℚ)⌉ + ⌈(h : ℚ) / (d : ℚ)⌉ := by
+    rw [add_div]
+    exact Int.ceil_add_le _ _
+  have hfloor : ⌈(N : ℚ) / (d : ℚ)⌉ ≤ ((N / d : ℕ) : ℤ) + 1 := by
+    have hc := Int.ceil_le_floor_add_one ((N : ℚ) / (d : ℚ))
+    rw [Rat.floor_natCast_div_natCast N d] at hc
+    exact hc
+  have hdiff : ⌈((N : ℚ) + (h : ℚ)) / (d : ℚ)⌉ -
+      ⌈(h : ℚ) / (d : ℚ)⌉ ≤ ((N / d : ℕ) : ℤ) + 1 := by
+    linarith
+  have hmax : max (⌈((N : ℚ) + (h : ℚ)) / (d : ℚ)⌉ -
+      ⌈(h : ℚ) / (d : ℚ)⌉) 0 ≤ ((N / d : ℕ) : ℤ) + 1 :=
+    max_le hdiff (by exact_mod_cast Nat.zero_le (N / d + 1))
+  have hcard' : ↑{x ∈ Finset.Ico (0 : ℤ) N | x ≡ -h [ZMOD (d : ℤ)]}.card =
+      max (⌈((N : ℚ) + (h : ℚ)) / (d : ℚ)⌉ - ⌈(h : ℚ) / (d : ℚ)⌉) 0 := hcard
+  have hz : ({x ∈ Finset.Ico (0 : ℤ) N | x ≡ -h [ZMOD (d : ℤ)]}.card : ℤ) ≤
+      ((N / d + 1 : ℕ) : ℤ) := by
+    rw [hcard']
+    simpa using hmax
+  exact_mod_cast hz
+
+end GeneralShift
+
 end FormalDerivativeElementary

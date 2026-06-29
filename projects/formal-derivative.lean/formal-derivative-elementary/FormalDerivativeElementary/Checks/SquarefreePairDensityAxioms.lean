@@ -28,3 +28,4 @@ import FormalDerivativeElementary.SquarefreePairDensity
 #print axioms FormalDerivativeElementary.intSquarefreePairEulerFactor_ten
 #print axioms FormalDerivativeElementary.intSquarefreePairEulerFactor_ten_exact
 #print axioms FormalDerivativeElementary.abs_eulerProduct_sub_factor_ten_le
+#print axioms FormalDerivativeElementary.card_intShiftedDvdWindow_le
