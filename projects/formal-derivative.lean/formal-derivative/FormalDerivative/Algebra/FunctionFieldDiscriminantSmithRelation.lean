@@ -398,16 +398,28 @@ theorem exists_twoChart_discriminant_degrees_and_smithSum_relation :
   exact twoChart_fullDivisorDegree_different_add_infinityZeroPart_eq_two_mul_smithSum
     F K b0 bInf
 
-/-- 供最终除子装配使用的 `hd₀`：`d₀=fullDivisorDegree differentDivisor`。 -/
+/-- 有限图次数桥：`d₀=fullDivisorDegree differentDivisor`（反向）。 -/
 theorem twoChart_discriminant_d0_eq_fullDivisorDegree :
     ((discA F K ι b0).natDegree : ℤ) = fullDivisorDegree F K (differentDivisor F K) :=
   natCast_natDegree_discA_eq_fullDivisorDegree_differentDivisor F K ι b0
 
-/-- 供最终除子装配使用的 `hδ`：`δ=infinityDifferentZeroPart` 的次数。 -/
+/-- 供 canonical 装配的 `hd₀`：`fullDivisorDegree differentDivisor = d₀`。 -/
+theorem twoChart_canonical_hd0 :
+    fullDivisorDegree F K (differentDivisor F K) =
+      ((discA F K ι b0).natDegree : ℤ) :=
+  (twoChart_discriminant_d0_eq_fullDivisorDegree F K b0).symm
+
+/-- 无穷图局部桥：`vY(disc∞)=δ∞⁰`。 -/
 theorem twoChart_discriminant_delta_eq_infinityZeroPart :
     (multiplicity Y (infinityDiscA F K ι bInf) : ℤ) =
       infinityDivisorDegree F K (infinityDifferentZeroPart F K) :=
   int_multiplicity_chartX_discA_eq_degree_zeroPart F K bInf
+
+/-- 供 canonical 装配的 `hδ`：`δ∞⁰=vY(disc∞)`。 -/
+theorem twoChart_canonical_hdelta :
+    infinityDivisorDegree F K (infinityDifferentZeroPart F K) =
+      (multiplicity Y (infinityDiscA F K ι bInf) : ℤ) :=
+  (twoChart_discriminant_delta_eq_infinityZeroPart F K bInf).symm
 
 /-- 供最终 Smith 和装配使用的 `hS`。 -/
 theorem twoChart_smithSum_eq_degY_detP_sub_card_mul_N :
@@ -422,6 +434,8 @@ theorem twoChart_smithSum_eq_degY_detP_sub_card_mul_N :
 #print axioms twoChart_natDegree_discA_add_infinityZeroPart_eq_two_mul_smithSum
 #print axioms twoChart_fullDivisorDegree_different_add_infinityZeroPart_eq_two_mul_smithSum
 #print axioms exists_twoChart_discriminant_degrees_and_smithSum_relation
+#print axioms twoChart_canonical_hd0
+#print axioms twoChart_canonical_hdelta
 
 end
 
