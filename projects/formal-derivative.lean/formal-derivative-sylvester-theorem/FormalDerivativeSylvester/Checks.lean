@@ -99,3 +99,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.case3A11_even_multiples_derivative_contradiction
 #print axioms FormalDerivativeSylvester.no_case3A11a_local_system
 #print axioms FormalDerivativeSylvester.no_case3A11b_local_system
+#print axioms FormalDerivativeSylvester.case3_P_Q_exponent_bounds
+#print axioms FormalDerivativeSylvester.case3_binary_triple_classification
+#print axioms FormalDerivativeSylvester.case3A_d3_eq_one
+#print axioms FormalDerivativeSylvester.case3B_d3_eq_zero
+#print axioms FormalDerivativeSylvester.case3_common_branch_data
