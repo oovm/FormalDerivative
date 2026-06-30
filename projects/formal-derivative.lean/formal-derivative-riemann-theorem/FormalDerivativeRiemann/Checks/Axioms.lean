@@ -1924,6 +1924,27 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.g_le_pow_totient_mul_sub_two
 #print axioms FormalDerivativeRiemann.Kummer.exists_tower_threshold
 
+-- 点数偏差的特征和反演与显式特征和界（逻辑块 S88）
+#print axioms FormalDerivativeRiemann.Kummer.kummerSsum
+#print axioms FormalDerivativeRiemann.Kummer.kummerFiber_card_char_sum
+#print axioms FormalDerivativeRiemann.Kummer.card_kummerAffine_eq_sum_fiber
+#print axioms FormalDerivativeRiemann.Kummer.kummerSsum_one
+#print axioms FormalDerivativeRiemann.Kummer.kummerAffine_card_eq_card_add_sum_nontrivial
+#print axioms FormalDerivativeRiemann.Kummer.kummerSsum_C_mul
+#print axioms FormalDerivativeRiemann.Kummer.norm_kummerChar_units
+#print axioms FormalDerivativeRiemann.Kummer.sum_mul_inv_kummerChar
+#print axioms FormalDerivativeRiemann.Kummer.sum_abs_deviation_le_two_mul_card_mul
+#print axioms FormalDerivativeRiemann.Kummer.norm_kummerSsum_le_of_twist_card_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerNatDegree_C_mul
+#print axioms FormalDerivativeRiemann.Kummer.kummerSsum_le_sqrt_of_tower_multiple
+
+-- 扩域范数特征与 BQ_n 的一致界（逻辑块 S89）
+#print axioms FormalDerivativeRiemann.Kummer.card_finExt_eq_pow
+#print axioms FormalDerivativeRiemann.Kummer.kummerNormCharUnit_ne_one_gen
+#print axioms FormalDerivativeRiemann.Kummer.kummerNormCharUnit_pow_gen
+#print axioms FormalDerivativeRiemann.Kummer.sqrt_pow_eq
+#print axioms FormalDerivativeRiemann.Kummer.BQ_kummerRes_le_sqrt_gen
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
