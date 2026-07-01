@@ -108,3 +108,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.case3B3ab_degree_parity_false
 #print axioms FormalDerivativeSylvester.no_case3B3a_local_system
 #print axioms FormalDerivativeSylvester.no_case3B3b_local_system
+#print axioms FormalDerivativeSylvester.case3B4_sameC_degree_parity_false
+#print axioms FormalDerivativeSylvester.no_case3B4_c00_local_system
+#print axioms FormalDerivativeSylvester.no_case3B4_c11_local_system
