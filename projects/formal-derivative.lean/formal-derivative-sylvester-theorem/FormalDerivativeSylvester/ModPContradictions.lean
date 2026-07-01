@@ -12,11 +12,42 @@ import Mathlib.Algebra.CharP.Two
 
 namespace FormalDerivativeSylvester
 
-open Polynomial
+open Polynomial UniqueFactorizationMonoid
 
 noncomputable section
 
 private theorem f2_two_eq_zero : (2 : F2Poly) = 0 := CharTwo.two_eq_zero
+
+/-- 奇完全候选的任一支撑素数在 `0` 处取值为 `1`。 -/
+theorem OddPerfectPolynomial.eval_zero_prime_eq_one
+    {F P : F2Poly} {hF : F ≠ 0} (hPerfect : OddPerfectPolynomial F hF)
+    (hPmem : P ∈ normalizedFactors F) : eval 0 P = 1 :=
+  eval_zero_eq_one_of_dvd_odd hPerfect.odd (dvd_of_mem_normalizedFactors hPmem)
+
+/-- 奇完全候选的任一支撑素数在 `1` 处取值为 `1`。 -/
+theorem OddAtZeroOne.eval_one_eq_one_of_dvd
+    {F D : F2Poly} (hOdd : OddAtZeroOne F) (hD : D ∣ F) : eval 1 D = 1 := by
+  have hevalF : eval 1 F ≠ 0 := by
+    intro hz
+    apply hOdd.2
+    have hroot : F.IsRoot 1 := hz
+    have hdvd : (X - C 1 : F2Poly) ∣ F := Polynomial.dvd_iff_isRoot.mpr hroot
+    simpa [CharTwo.sub_eq_add] using hdvd
+  obtain ⟨E, hFE⟩ := hD
+  rw [hFE, eval_mul] at hevalF
+  have hDne : eval 1 D ≠ 0 := by
+    intro hz
+    apply hevalF
+    rw [hz, zero_mul]
+  have hv := (eval 1 D).val_lt
+  have hval : (eval 1 D).val = 0 ∨ (eval 1 D).val = 1 := by omega
+  rcases hval with hval0 | hval1
+  · exfalso
+    apply hDne
+    rw [← ZMod.natCast_zmod_val (eval 1 D), hval0]
+    rfl
+  · rw [← ZMod.natCast_zmod_val (eval 1 D), hval1]
+    rfl
 
 /-- 若 `P∣Q³-1` 且 `P∣Q⁵-1`，则 `P∣Q²-1`。 -/
 theorem dvd_sq_sub_one_of_dvd_cube_and_fifth
