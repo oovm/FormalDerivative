@@ -111,3 +111,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.case3B4_sameC_degree_parity_false
 #print axioms FormalDerivativeSylvester.no_case3B4_c00_local_system
 #print axioms FormalDerivativeSylvester.no_case3B4_c11_local_system
+#print axioms FormalDerivativeSylvester.case3_even_c4_E_lt_two_delta
+#print axioms FormalDerivativeSylvester.no_case3B2a_local_system
