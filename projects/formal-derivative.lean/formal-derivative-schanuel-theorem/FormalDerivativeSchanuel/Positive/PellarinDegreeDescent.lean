@@ -87,6 +87,48 @@ theorem derive_relation (D : Derivation F K K) (t : K)
     Finset.sum_congr rfl fun i _ => hterm (d i) (y i) (hy i)] at hD
   simpa only [map_zero] using hD
 
+section PositiveCharacteristic
+
+variable (p : ℕ) [Fact p.Prime] [CharP F p] [PerfectField F]
+
+/-- 导数为零的多项式在 perfect 常数域上是 p 次幂。 -/
+theorem eq_pow_of_derivative_eq_zero {d : F[X]} (hd : derivative d = 0) :
+    ∃ e : F[X], d = e ^ p := by
+  let c : F[X] := contract p d
+  have hc : expand F p c = d := expand_contract' p hd
+  haveI : PerfectRing F p := PerfectField.toPerfectRing (K := F) p
+  have hsurj : Function.Surjective (frobenius F p) :=
+    (PerfectRing.bijective_frobenius (R := F) (p := p)).2
+  obtain ⟨e0, he0⟩ := Polynomial.map_surjective (frobenius F p) hsurj c
+  refine ⟨e0, ?_⟩
+  rw [← hc, ← he0, ← map_frobenius_expand, map_expand]
+
+/-- 对整关系取 p 次根：若所有系数都是 p 次幂，则得到低一根次数的关系。
+目标函数 `z_i` 必须满足 `z_i^p=y_i`；多项式仍在同一个 `t` 求值。 -/
+theorem derive_pow_root_relation [CharP K p] (t : K) (y z : ι → K)
+    (hy : ∀ i, z i ^ p = y i)
+    (d e : ι → F[X]) (d₀ e₀ : F[X])
+    (hd : ∀ i, d i = e i ^ p) (hd₀ : d₀ = e₀ ^ p)
+    (h : ∑ i, aeval t (d i) * y i + aeval t d₀ = 0) :
+    ∑ i, aeval t (e i) * z i + aeval t e₀ = 0 := by
+  have heval (e : F[X]) : aeval t (e ^ p) = aeval t e ^ p := map_pow _ e p
+  have hpow : (∑ i, aeval t (e i) * z i + aeval t e₀) ^ p = 0 := by
+    rw [add_pow_expChar]
+    have hsum : (∑ i, aeval t (e i) * z i) ^ p =
+        ∑ i, (aeval t (e i) * z i) ^ p := by
+      simpa only [pow_one] using sum_pow_char_pow (R := K) p 1 Finset.univ
+        (fun i => aeval t (e i) * z i)
+    rw [hsum]
+    have hpowterm (i : ι) : (aeval t (e i) * z i) ^ p = aeval t (d i) * y i := by
+      rw [mul_pow, hy i, ← heval (e i), ← hd i]
+    have hpowconst : aeval t e₀ ^ p = aeval t d₀ := by
+      rw [← heval e₀, ← hd₀]
+    rw [Finset.sum_congr rfl fun i _ => hpowterm i, hpowconst]
+    exact h
+  exact eq_zero_of_pow_eq_zero hpow
+
+end PositiveCharacteristic
+
 end PellarinDegreeDescent
 end Positive
 end FormalDerivativeSchanuel
