@@ -104,3 +104,7 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.case3A_d3_eq_one
 #print axioms FormalDerivativeSylvester.case3B_d3_eq_zero
 #print axioms FormalDerivativeSylvester.case3_common_branch_data
+#print axioms FormalDerivativeSylvester.three_natDegree_equations_of_local_eq
+#print axioms FormalDerivativeSylvester.case3B3ab_degree_parity_false
+#print axioms FormalDerivativeSylvester.no_case3B3a_local_system
+#print axioms FormalDerivativeSylvester.no_case3B3b_local_system

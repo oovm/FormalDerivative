@@ -110,6 +110,26 @@ theorem case3_common_branch_data
   exact ⟨hd, hdsum, hd3le, hbounds.1, hbounds.2.1, hbounds.2.2.1,
     hbounds.2.2.2.1, hbounds.2.2.2.2.1, hbounds.2.2.2.2.2⟩
 
+/-- 仅 P/Q/R 三行的次数方程，适用于不需要 S 行的奇偶矛盾。 -/
+theorem three_natDegree_equations_of_local_eq
+    {P Q R S : F2Poly} {a b c : ℕ}
+    {b1 c1 d1 a2 c2 d2 a3 b3 d3 : ℕ}
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic) (hS : Irreducible S)
+    (hPQdeg : P.natDegree = Q.natDegree)
+    (hEqP : geomSum P (2 * a) = Q ^ b1 * R ^ c1 * S ^ d1)
+    (hEqQ : geomSum Q (2 * b) = P ^ a2 * R ^ c2 * S ^ d2)
+    (hEqR : geomSum R (2 * c) = P ^ a3 * Q ^ b3 * S ^ d3) :
+    (2 * a) * P.natDegree = b1 * P.natDegree + c1 * R.natDegree + d1 * S.natDegree ∧
+      (2 * b) * P.natDegree = a2 * P.natDegree + c2 * R.natDegree + d2 * S.natDegree ∧
+      (2 * c) * R.natDegree = a3 * P.natDegree + b3 * P.natDegree + d3 * S.natDegree := by
+  have hdegP := geomSum_eq_three_pow_natDegree hP hPM hQ hR hS hEqP
+  have hdegQ := geomSum_eq_three_pow_natDegree hQ hQM hP hR hS hEqQ
+  have hdegR := geomSum_eq_three_pow_natDegree hR hRM hP hQ hS hEqR
+  rw [← hPQdeg] at hdegP hdegQ hdegR
+  exact ⟨hdegP, hdegQ, hdegR⟩
+
 end
 
 end FormalDerivativeSylvester
