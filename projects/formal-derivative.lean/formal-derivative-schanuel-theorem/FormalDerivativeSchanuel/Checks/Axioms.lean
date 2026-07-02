@@ -127,6 +127,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist
 import FormalDerivativeSchanuel.Positive.FormalLaurentTwist
 import FormalDerivativeSchanuel.Positive.ValuationExtension
 import FormalDerivativeSchanuel.Positive.CarlitzCInfExp
+import FormalDerivativeSchanuel.Positive.CarlitzCInfPerfect
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
 import FormalDerivativeSchanuel.Positive.PellarinConvergence
@@ -1503,6 +1504,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_pow_prime_pow_cInf
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_pow_prime_pow_cInf
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_theta_mul
+#print axioms FormalDerivativeSchanuel.Positive.Completion.completionPRoot_pow
+#print axioms FormalDerivativeSchanuel.Positive.Completion.carlitzCInfPRoot_pow
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_cInfBaseMap
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_add
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_zero
