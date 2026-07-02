@@ -130,3 +130,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_case3B1b_local_system
 #print axioms FormalDerivativeSylvester.no_case3B1c_local_system
 #print axioms FormalDerivativeSylvester.no_case3B1d_local_system
+#print axioms FormalDerivativeSylvester.case3A13a_exponent_arithmetic
+#print axioms FormalDerivativeSylvester.case3A13a_reduced_system
