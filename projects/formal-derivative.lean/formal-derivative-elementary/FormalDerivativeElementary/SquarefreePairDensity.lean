@@ -724,6 +724,14 @@ theorem eventually_card_intLargeBadUnion_div_N_le (z : ℕ) (hz : 0 < z) :
   filter_upwards [Filter.Ici_mem_atTop z] with N hN
   exact card_intLargeBadUnion_div_N_le z N hz hN (lt_of_lt_of_le hz hN)
 
+/-- **明文 limsup 形式的大素位尾项界**：`limsup_N count(N)/N ≤ 2/z`。 -/
+theorem limsup_card_intLargeBadUnion_div_N_le (z : ℕ) (hz : 0 < z) :
+    Filter.limsup (fun N : ℕ => (#(intLargeBadUnion z N) : ℝ) / N)
+      Filter.atTop ≤ 2 / z := by
+  apply Filter.limsup_le_of_le
+    (Filter.isCoboundedUnder_le_of_le Filter.atTop fun N => by positivity)
+  exact eventually_card_intLargeBadUnion_div_N_le z hz
+
 /-- `[0,N)` 中真实的相邻平方自由对（暂不删除 `x=0`）。 -/
 noncomputable def intSquarefreePairCount (N : ℕ) : ℕ :=
   #{x ∈ range N | Squarefree x ∧ Squarefree (x + 1)}
@@ -1110,6 +1118,8 @@ end Density
 
 section GeneralShift
 
+attribute [local instance] Classical.propDecidable
+
 /-- 任意固定整数平移 `h` 后，`[0,N)` 中被 `d` 整除的点。 -/
 def intShiftedDvdWindow (N : ℕ) (h : ℤ) (d : ℕ) : Finset ℤ :=
   (Finset.Ico (0 : ℤ) N).filter (fun x => (d : ℤ) ∣ x + h)
@@ -1150,6 +1160,337 @@ theorem card_intShiftedDvdWindow_le (N : ℕ) (h : ℤ) (d : ℕ) (hd : 0 < d) :
     rw [hcard']
     simpa using hmax
   exact_mod_cast hz
+
+/-- 固定 `h` 的大素位活跃集：只有 `p²≤N+|h|` 时才可能在 `x` 或 `x+h` 处整除。 -/
+def intShiftedActivePrimes (z N : ℕ) (h : ℤ) : Finset ℕ :=
+  (Finset.Ioc z (Nat.sqrt (N + h.natAbs))).filter Nat.Prime
+
+/-- 固定 `h` 的两端平方坏点集合；两个零元素单列，避免它们被任意素数整除。 -/
+def intShiftedBad (N : ℕ) (h : ℤ) (p : ℕ) : Finset ℤ :=
+  (Finset.Ico (1 : ℤ) N).filter (fun x => (p ^ 2 : ℤ) ∣ x) ∪
+    (Finset.Ico (0 : ℤ) N).filter
+      (fun x => x + h ≠ 0 ∧ (p ^ 2 : ℤ) ∣ x + h)
+
+/-- 两个可能的零元素例外：`x=0` 或 `x+h=0`。 -/
+def intShiftedZeroExceptions (N : ℕ) (h : ℤ) : Finset ℤ :=
+  (Finset.Ico (0 : ℤ) N).filter (fun x => x = 0 ∨ x + h = 0)
+
+/-- 例外点至多两个。 -/
+theorem card_intShiftedZeroExceptions_le_two (N : ℕ) (h : ℤ) :
+    (intShiftedZeroExceptions N h).card ≤ 2 := by
+  have hsub : intShiftedZeroExceptions N h ⊆ ({0, -h} : Finset ℤ) := by
+    intro x hx
+    rw [intShiftedZeroExceptions, Finset.mem_filter] at hx
+    rcases hx.2 with hx0 | hxh0
+    · simp [hx0]
+    · have hx : x = -h := by omega
+      simp [hx]
+  calc
+    (intShiftedZeroExceptions N h).card ≤ ({0, -h} : Finset ℤ).card :=
+      Finset.card_le_card hsub
+    _ ≤ 2 := by
+      by_cases h0 : 0 ∈ ({-h} : Finset ℤ)
+      · rw [Finset.insert_eq_of_mem h0]
+        simp
+      · rw [Finset.card_insert_of_notMem h0]
+        simp
+
+/-- 零例外与活跃大素数坏点的并集。 -/
+def intShiftedLargeBadUnion (z N : ℕ) (h : ℤ) : Finset ℤ :=
+  intShiftedZeroExceptions N h ∪
+    (intShiftedActivePrimes z N h).biUnion (intShiftedBad N h)
+
+/-- 非零整除端点给出 `p²≤N+|h|`；零端点已从活跃条件中剔除。 -/
+theorem square_le_add_natAbs_of_dvd_window {N : ℕ} {h x : ℤ}
+    (hx : x ∈ Finset.Ico (0 : ℤ) N) {p : ℕ} (hp : p.Prime)
+    (hd : ((p ^ 2 : ℤ) ∣ x ∧ x ≠ 0) ∨
+      ((p ^ 2 : ℤ) ∣ x + h ∧ x + h ≠ 0)) :
+    p ^ 2 ≤ N + h.natAbs := by
+  have hx0 : 0 ≤ x := (Finset.mem_Ico.mp hx).1
+  have hxN : x < N := (Finset.mem_Ico.mp hx).2
+  have hxabs : x.natAbs ≤ N := by
+    have hxabsEq : (x.natAbs : ℤ) = x := Int.natAbs_of_nonneg hx0
+    have hle : (x.natAbs : ℤ) ≤ N := by omega
+    exact_mod_cast hle
+  have hp2 : 0 < p ^ 2 := pow_pos hp.pos 2
+  have hpn : (p ^ 2 : ℤ).natAbs = p ^ 2 := Int.natAbs_natCast (p ^ 2)
+  rcases hd with ⟨hd, hxne⟩ | ⟨hd, hxhne⟩
+  · have hd' : (p ^ 2 : ℤ).natAbs ∣ x.natAbs := Int.natAbs_dvd_natAbs.mpr hd
+    have hxnatne : x.natAbs ≠ 0 := fun hzero => hxne (Int.natAbs_eq_zero.mp hzero)
+    have hle : (p ^ 2 : ℤ).natAbs ≤ x.natAbs := Nat.le_of_dvd
+      (Nat.pos_of_ne_zero hxnatne) hd'
+    rw [hpn] at hle
+    exact hle.trans (hxabs.trans (Nat.le_add_right N h.natAbs))
+  · have hd' : (p ^ 2 : ℤ).natAbs ∣ (x + h).natAbs := Int.natAbs_dvd_natAbs.mpr hd
+    have hxhnatne : (x + h).natAbs ≠ 0 := fun hzero =>
+      hxhne (Int.natAbs_eq_zero.mp hzero)
+    have hle : (p ^ 2 : ℤ).natAbs ≤ (x + h).natAbs := Nat.le_of_dvd
+      (Nat.pos_of_ne_zero hxhnatne) hd'
+    rw [hpn] at hle
+    have htri : (x + h).natAbs ≤ N + h.natAbs :=
+      (Int.natAbs_add_le x h).trans (Nat.add_le_add_right hxabs h.natAbs)
+    exact hle.trans htri
+
+/-- 一般平移的单片计数：两端各至多 `N/p²+1`。 -/
+theorem card_intShiftedBad_le (N : ℕ) (h : ℤ) (p : ℕ) (hp : p.Prime) :
+    (intShiftedBad N h p).card ≤ 2 * (N / p ^ 2 + 1) := by
+  have hsub : intShiftedBad N h p ⊆
+      intShiftedDvdWindow N 0 (p ^ 2) ∪ intShiftedDvdWindow N h (p ^ 2) := by
+    intro x hx
+    rw [intShiftedBad] at hx
+    rcases Finset.mem_union.mp hx with hx0 | hxh
+    · have hx0' := Finset.mem_filter.mp hx0
+      have hxIco := Finset.mem_Ico.mp hx0'.1
+      have hxbox : x ∈ Finset.Ico (0 : ℤ) N := Finset.mem_Ico.mpr ⟨by omega, hxIco.2⟩
+      exact Finset.mem_union_left _
+        (Finset.mem_filter.mpr ⟨hxbox, by simpa using hx0'.2⟩)
+    · have hxh' := Finset.mem_filter.mp hxh
+      exact Finset.mem_union_right _
+        (Finset.mem_filter.mpr ⟨hxh'.1, hxh'.2.2⟩)
+  have hp2 : 0 < p ^ 2 := pow_pos hp.pos 2
+  calc
+    (intShiftedBad N h p).card ≤
+        (intShiftedDvdWindow N 0 (p ^ 2) ∪ intShiftedDvdWindow N h (p ^ 2)).card :=
+      Finset.card_le_card hsub
+    _ ≤ (intShiftedDvdWindow N 0 (p ^ 2)).card +
+        (intShiftedDvdWindow N h (p ^ 2)).card := Finset.card_union_le _ _
+    _ ≤ (N / p ^ 2 + 1) + (N / p ^ 2 + 1) := by
+      gcongr <;> exact card_intShiftedDvdWindow_le N _ (p ^ 2) hp2
+    _ = 2 * (N / p ^ 2 + 1) := by ring
+
+/-- 活跃素数个数至多 `Nat.sqrt(N+|h|)`。 -/
+theorem card_intShiftedActivePrimes_le (z N : ℕ) (h : ℤ) :
+    (intShiftedActivePrimes z N h).card ≤ Nat.sqrt (N + h.natAbs) := by
+  exact (Finset.card_filter_le _ _).trans (by simp)
+
+/-- 有限并集的显式计数：主项 `2N∑1/p²` 加活跃素数个 `+2` 误差。 -/
+theorem card_intShiftedLargeBadUnion_real_le (z N : ℕ) (h : ℤ) :
+    ((intShiftedLargeBadUnion z N h).card : ℝ) ≤
+      2 * N * ∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2 +
+        2 * Nat.sqrt (N + h.natAbs) + 2 := by
+  have hcard : (intShiftedLargeBadUnion z N h).card ≤
+      2 + ∑ p ∈ intShiftedActivePrimes z N h, 2 * (N / p ^ 2 + 1) := by
+    calc
+      (intShiftedLargeBadUnion z N h).card ≤
+          (intShiftedZeroExceptions N h).card +
+            ((intShiftedActivePrimes z N h).biUnion (intShiftedBad N h)).card :=
+        Finset.card_union_le _ _
+      _ ≤ 2 + ∑ p ∈ intShiftedActivePrimes z N h, (intShiftedBad N h p).card := by
+        gcongr
+        · exact card_intShiftedZeroExceptions_le_two N h
+        · exact card_finset_biUnion_le_sum _ _
+      _ ≤ 2 + ∑ p ∈ intShiftedActivePrimes z N h, 2 * (N / p ^ 2 + 1) := by
+        gcongr with p hp
+        exact card_intShiftedBad_le N h p (Finset.mem_filter.mp hp).2
+  have hdiv (p : ℕ) : ((N / p ^ 2 : ℕ) : ℝ) ≤ N / (p : ℝ) ^ 2 := by
+    exact (Nat.cast_div_le (m := N) (n := p ^ 2)).trans_eq (by push_cast; ring)
+  calc
+    ((intShiftedLargeBadUnion z N h).card : ℝ) ≤
+        2 + ∑ p ∈ intShiftedActivePrimes z N h,
+          2 * (((N / p ^ 2 : ℕ) : ℝ) + 1) := by
+      exact_mod_cast hcard
+    _ ≤ 2 + ∑ p ∈ intShiftedActivePrimes z N h,
+        (2 * N / (p : ℝ) ^ 2 + 2) := by
+      gcongr with p hp
+      have hd := hdiv p
+      have hp2pos : (0 : ℝ) < (p : ℝ) ^ 2 := by
+        exact_mod_cast pow_pos (Finset.mem_filter.mp hp).2.pos 2
+      rw [mul_div_assoc]
+      linarith
+    _ = 2 + (∑ p ∈ intShiftedActivePrimes z N h, (2 * N / (p : ℝ) ^ 2) +
+        ∑ _p ∈ intShiftedActivePrimes z N h, (2 : ℝ)) := by
+      rw [Finset.sum_add_distrib]
+    _ = 2 + 2 * (N : ℝ) * ∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2 +
+        2 * (intShiftedActivePrimes z N h).card := by
+      rw [Finset.sum_const, nsmul_eq_mul]
+      have hmain : ∑ p ∈ intShiftedActivePrimes z N h, (2 * (N : ℝ) / (p : ℝ) ^ 2) =
+          2 * (N : ℝ) * ∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2 := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro p hp
+        rw [mul_div_assoc]
+        ring
+      rw [hmain]
+      ring_nf
+    _ ≤ 2 * N * ∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2 +
+        2 * Nat.sqrt (N + h.natAbs) + 2 := by
+      have hc := card_intShiftedActivePrimes_le z N h
+      have hc' : (2 * (intShiftedActivePrimes z N h).card : ℝ) ≤
+          2 * (Nat.sqrt (N + h.natAbs) : ℝ) := by exact_mod_cast Nat.mul_le_mul_left 2 hc
+      linarith
+
+/-- 活跃素数和不超过 `∑_{n>z}1/n²≤1/z`。 -/
+theorem sum_intShiftedActivePrimes_le_inv (z N : ℕ) (h : ℤ) (hz : 0 < z) :
+    (∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2) ≤ 1 / (z : ℝ) := by
+  have hsub : intShiftedActivePrimes z N h ⊆ Finset.Ioc z (Nat.sqrt (N + h.natAbs)) :=
+    Finset.filter_subset _ _
+  have hsum : (∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2) ≤
+      ∑ n ∈ Finset.Ioc z (Nat.sqrt (N + h.natAbs)), 1 / (n : ℝ) ^ 2 :=
+    Finset.sum_le_sum_of_subset_of_nonneg hsub (fun n _ _ => by positivity)
+  by_cases hzn : z ≤ Nat.sqrt (N + h.natAbs)
+  · exact hsum.trans (sum_Ioc_nat_sq_inv_le_inv z _ hz hzn)
+  · have hempty : Finset.Ioc z (Nat.sqrt (N + h.natAbs)) = ∅ :=
+      Finset.Ioc_eq_empty (by omega)
+    rw [hempty, Finset.sum_empty] at hsum
+    exact hsum.trans (by positivity)
+
+/-- 一般平移的归一化尾项显式上界。 -/
+theorem card_intShiftedLargeBadUnion_div_N_le (z N : ℕ) (h : ℤ)
+    (hz : 0 < z) (hN : 0 < N) :
+    ((intShiftedLargeBadUnion z N h).card : ℝ) / N ≤
+      2 / z + 2 * (Nat.sqrt (N + h.natAbs) : ℝ) / N + 2 / N := by
+  have hNreal : (0 : ℝ) < N := by exact_mod_cast hN
+  have hbad := card_intShiftedLargeBadUnion_real_le z N h
+  have hsum := sum_intShiftedActivePrimes_le_inv z N h hz
+  calc
+    _ ≤ (2 * (N : ℝ) * ∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2 +
+          2 * (Nat.sqrt (N + h.natAbs) : ℝ) + 2) / (N : ℝ) := by gcongr
+    _ = 2 * ∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2 +
+          2 * (Nat.sqrt (N + h.natAbs) : ℝ) / (N : ℝ) + 2 / (N : ℝ) := by
+      field_simp
+    _ ≤ 2 / (z : ℝ) + 2 * (Nat.sqrt (N + h.natAbs) : ℝ) / (N : ℝ) +
+        2 / (N : ℝ) := by
+      have htwo : 2 * ∑ p ∈ intShiftedActivePrimes z N h, 1 / (p : ℝ) ^ 2 ≤
+          2 / (z : ℝ) := by
+        calc
+          _ ≤ 2 * (1 / (z : ℝ)) := mul_le_mul_of_nonneg_left hsum (by norm_num)
+          _ = 2 / (z : ℝ) := by ring
+      linarith
+
+/-- 所有被截断外素数平方破坏的窗口点（不预先剔除零点）。 -/
+noncomputable def intShiftedLargeBadPoints (z N : ℕ) (h : ℤ) : Finset ℤ :=
+  (Finset.Ico (0 : ℤ) N).filter (fun x => ∃ p : ℕ,
+    z < p ∧ p.Prime ∧ ((p ^ 2 : ℤ) ∣ x ∨ (p ^ 2 : ℤ) ∣ x + h))
+
+/-- **覆盖引理**：真实的大素数坏点落入零例外或活跃素数并集。 -/
+theorem intShiftedLargeBadPoints_subset (z N : ℕ) (h : ℤ) :
+    intShiftedLargeBadPoints z N h ⊆ intShiftedLargeBadUnion z N h := by
+  intro x hx
+  rw [intShiftedLargeBadPoints, Finset.mem_filter] at hx
+  obtain ⟨p, hpz, hpprime, hdvd⟩ := hx.2
+  by_cases hxzero : x = 0
+  · exact Finset.mem_union_left _ (Finset.mem_filter.mpr
+      ⟨hx.1, Or.inl hxzero⟩)
+  · by_cases hxhz : x + h = 0
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr
+        ⟨hx.1, Or.inr hxhz⟩)
+    · have hpN : p ^ 2 ≤ N + h.natAbs :=
+        square_le_add_natAbs_of_dvd_window hx.1 hpprime (by
+          rcases hdvd with hd | hd
+          · exact Or.inl ⟨hd, hxzero⟩
+          · exact Or.inr ⟨hd, hxhz⟩)
+      have hpsqrt : p ≤ Nat.sqrt (N + h.natAbs) := by
+        rw [Nat.le_sqrt]
+        simpa [pow_two] using hpN
+      have hpactive : p ∈ intShiftedActivePrimes z N h := by
+        rw [intShiftedActivePrimes, Finset.mem_filter, Finset.mem_Ioc]
+        exact ⟨⟨hpz, hpsqrt⟩, hpprime⟩
+      have hbad : x ∈ intShiftedBad N h p := by
+        rw [intShiftedBad]
+        rcases hdvd with hd | hd
+        · exact Finset.mem_union_left _ (Finset.mem_filter.mpr
+            ⟨Finset.mem_Ico.mpr ⟨by
+              have hx0 := (Finset.mem_Ico.mp hx.1).1
+              omega, (Finset.mem_Ico.mp hx.1).2⟩, hd⟩)
+        · exact Finset.mem_union_right _ (Finset.mem_filter.mpr
+            ⟨hx.1, hxhz, hd⟩)
+      exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
+        ⟨p, hpactive, hbad⟩)
+
+/-- 真实大素数坏点的计数也满足同一显式上界。 -/
+theorem card_intShiftedLargeBadPoints_div_N_le (z N : ℕ) (h : ℤ)
+    (hz : 0 < z) (hN : 0 < N) :
+    ((intShiftedLargeBadPoints z N h).card : ℝ) / N ≤
+      2 / z + 2 * (Nat.sqrt (N + h.natAbs) : ℝ) / N + 2 / N := by
+  have hsub := intShiftedLargeBadPoints_subset z N h
+  have hcard : (intShiftedLargeBadPoints z N h).card ≤
+      (intShiftedLargeBadUnion z N h).card := Finset.card_le_card hsub
+  calc
+    _ ≤ ((intShiftedLargeBadUnion z N h).card : ℝ) / N := by gcongr
+    _ ≤ _ := card_intShiftedLargeBadUnion_div_N_le z N h hz hN
+
+/-- 固定 `A` 时 `√(N+A)/N→0`（`Nat.sqrt` 先由实平方根控制）。 -/
+theorem tendsto_natSquareRoot_add_div_atTop_zero (A : ℕ) :
+    Filter.Tendsto (fun N : ℕ => (Nat.sqrt (N + A) : ℝ) / N)
+      Filter.atTop (nhds 0) := by
+  have hsqrt : Filter.Tendsto (fun N : ℕ => (Real.sqrt (N : ℝ))⁻¹)
+      Filter.atTop (nhds 0) :=
+    tendsto_inv_atTop_zero.comp
+      (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)
+  have hmain : Filter.Tendsto
+      (fun N : ℕ => Real.sqrt 2 * (Real.sqrt (N : ℝ))⁻¹)
+      Filter.atTop (nhds 0) := by
+    simpa using hsqrt.const_mul (Real.sqrt 2)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    (g := fun _ : ℕ => (0 : ℝ))
+    (h := fun N : ℕ => Real.sqrt 2 * (Real.sqrt (N : ℝ))⁻¹)
+    tendsto_const_nhds hmain
+  · exact Filter.Eventually.of_forall fun N => by positivity
+  · filter_upwards [Filter.eventually_ge_atTop A,
+      Filter.eventually_gt_atTop 0] with N hNA hNpos
+    have hNreal : (0 : ℝ) < N := by exact_mod_cast hNpos
+    have hadd : N + A ≤ 2 * N := by omega
+    have hsqrtNat : (Nat.sqrt (N + A) : ℝ) ≤ Real.sqrt ((N + A : ℕ) : ℝ) :=
+      Real.nat_sqrt_le_real_sqrt
+    have hcastAdd : ((N + A : ℕ) : ℝ) = (N : ℝ) + (A : ℝ) := by push_cast; ring
+    rw [hcastAdd] at hsqrtNat
+    have hsqrtAdd : Real.sqrt ((N : ℝ) + (A : ℝ)) ≤
+        Real.sqrt (2 * (N : ℝ)) := Real.sqrt_le_sqrt (by exact_mod_cast hadd)
+    have hsqrtMul : Real.sqrt (2 * (N : ℝ)) =
+        Real.sqrt 2 * Real.sqrt (N : ℝ) := by
+      rw [Real.sqrt_mul (by norm_num)]
+    calc
+      (Nat.sqrt (N + A) : ℝ) / N ≤ Real.sqrt (N + A) / N := by gcongr
+      _ ≤ Real.sqrt (2 * (N : ℝ)) / N := by gcongr
+      _ = Real.sqrt 2 * (Real.sqrt (N : ℝ))⁻¹ := by
+        rw [hsqrtMul]
+        have hsqrtN : Real.sqrt (N : ℝ) ≠ 0 := by
+          rw [Ne, Real.sqrt_eq_zero']
+          exact not_le_of_gt hNreal
+        field_simp [hsqrtN]
+        rw [Real.sq_sqrt hNreal.le]
+
+/-- 固定 `h` 时，归一化的 `√(N+|h|)/N` 与 `2/N` 误差趋于零。 -/
+theorem tendsto_intShiftedError_atTop_zero (h : ℤ) :
+    Filter.Tendsto (fun N : ℕ =>
+      2 * (Nat.sqrt (N + h.natAbs) : ℝ) / N + 2 / N)
+      Filter.atTop (nhds 0) := by
+  have hsqrt : Filter.Tendsto (fun N : ℕ =>
+      2 * (Nat.sqrt (N + h.natAbs) : ℝ) / (N : ℝ)) Filter.atTop (nhds 0) := by
+    simpa [mul_div_assoc] using
+      (tendsto_natSquareRoot_add_div_atTop_zero h.natAbs).const_mul 2
+  have hinv := tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ)
+  simpa using hsqrt.add hinv
+
+/-- **任意固定平移的明文 limsup 尾项界**。 -/
+theorem limsup_card_intShiftedLargeBadPoints_div_N_le (z : ℕ) (h : ℤ)
+    (hz : 0 < z) :
+    Filter.limsup (fun N : ℕ =>
+      ((intShiftedLargeBadPoints z N h).card : ℝ) / (N : ℝ))
+      Filter.atTop ≤ (2 : ℝ) / (z : ℝ) := by
+  have hnonneg : ∀ N : ℕ, (0 : ℝ) ≤
+      ((intShiftedLargeBadPoints z N h).card : ℝ) / N := by
+    intro N
+    positivity
+  have hcob : Filter.IsCoboundedUnder (· ≤ ·) Filter.atTop
+      (fun N : ℕ => ((intShiftedLargeBadPoints z N h).card : ℝ) / N) :=
+    Filter.isCoboundedUnder_le_of_le Filter.atTop hnonneg
+  apply (le_of_forall_pos_le_add (α := ℝ))
+  intro ε hε
+  have herr := tendsto_intShiftedError_atTop_zero h
+  have heventually : ∀ᶠ N in Filter.atTop,
+      2 * (Nat.sqrt (N + h.natAbs) : ℝ) / N + 2 / N ≤ ε := by
+    obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.mp herr ε hε
+    filter_upwards [Filter.Ici_mem_atTop N₀] with N hN
+    have hdist := hN₀ N hN
+    have herrnng : 0 ≤ 2 * (Nat.sqrt (N + h.natAbs) : ℝ) / N + 2 / N := by positivity
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg herrnng] at hdist
+    exact hdist.le
+  have hupper : ∀ᶠ N in Filter.atTop,
+      ((intShiftedLargeBadPoints z N h).card : ℝ) / N ≤ 2 / z + ε := by
+    filter_upwards [heventually, Filter.eventually_gt_atTop 0] with N herrN hN
+    exact (card_intShiftedLargeBadPoints_div_N_le z N h hz hN).trans (by linarith)
+  exact Filter.limsup_le_of_le hcob hupper
 
 end GeneralShift
 
