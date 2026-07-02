@@ -123,3 +123,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.case3B2b_five_exponent_subcases
 #print axioms FormalDerivativeSylvester.case3B2b_subcase_degree_contradiction
 #print axioms FormalDerivativeSylvester.no_case3B2b_local_system
+#print axioms FormalDerivativeSylvester.four_support_degree_configuration
