@@ -140,6 +140,7 @@ import FormalDerivativeSchanuel.Positive.PellarinDegreeDescent
 import FormalDerivativeSchanuel.Positive.PellarinResidue
 import FormalDerivativeSchanuel.Positive.PellarinPoles
 import FormalDerivativeSchanuel.Positive.ResidueLinearElimination
+import FormalDerivativeSchanuel.Positive.PellarinResidueLinear
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
 import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaDescent
@@ -1528,3 +1529,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.PellarinDegreeDescent.derive_relation
 #print axioms FormalDerivativeSchanuel.Positive.PellarinDegreeDescent.eq_pow_of_derivative_eq_zero
 #print axioms FormalDerivativeSchanuel.Positive.PellarinDegreeDescent.derive_pow_root_relation
+#print axioms FormalDerivativeSchanuel.Positive.PellarinResidueLinear.pow_card_pow_eq_self
+#print axioms FormalDerivativeSchanuel.Positive.PellarinResidueLinear.eval_pow_card_eq
+#print axioms FormalDerivativeSchanuel.Positive.PellarinResidueLinear.eval_theta_pow_card_eq
+#print axioms FormalDerivativeSchanuel.Positive.PellarinResidueLinear.sum_residueTerm_eq
