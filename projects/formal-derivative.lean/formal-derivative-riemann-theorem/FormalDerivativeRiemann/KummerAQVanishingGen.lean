@@ -81,11 +81,11 @@ theorem resultant_C_mul_eq (D : k[X]) (hD : D.Monic) {c : k} (hc : c ≠ 0) (r :
 
 /-! ## 外层结式和为零 -/
 
-/-- **外层结式和为零**：`φ ≠ 1`、`φ^d = φ`（逐点）时
+/-- **外层结式和为零**：`φ^d ≠ 1` 时
 `Σ_{deg r < d} φ(Res(D,r)) = 0`。 -/
-theorem sum_degreeLT_resultant_eq_zero_of_pow {φ : MulChar kˣ ℂ} (hφ1 : φ ≠ 1)
+theorem sum_degreeLT_resultant_eq_zero_of_pow_ne_one {φ : MulChar kˣ ℂ}
     {D : k[X]} (hD : D.Monic) {d : ℕ} (hdeg : D.natDegree = d)
-    (hpow : ∀ x : k, kummerChar φ x ^ d = kummerChar φ x) :
+    (hφd : φ ^ d ≠ 1) :
     (∑ r : Polynomial.degreeLT k d, kummerChar φ (Polynomial.resultant D r.1)) = 0 := by
   classical
   set S : ℂ := ∑ r : Polynomial.degreeLT k d,
@@ -122,13 +122,13 @@ theorem sum_degreeLT_resultant_eq_zero_of_pow {φ : MulChar kˣ ℂ} (hφ1 : φ 
       _ = (∑ c : kˣ, kummerChar φ ((c : k) ^ d)) * S := (Finset.sum_mul _ _ _).symm
   -- 对 `c` 的特征和为零
   have hzero : (∑ c : kˣ, kummerChar φ ((c : k) ^ d)) = 0 := by
-    have hterm : ∀ c : kˣ, kummerChar φ ((c : k) ^ d) = φ c := by
+    have hterm : ∀ c : kˣ, kummerChar φ ((c : k) ^ d) = (φ ^ d) c := by
       intro c
-      have h := hpow (c : k)
-      rw [kummerChar_apply_unit] at h
       rw [map_pow, kummerChar_apply_unit]
-      exact h
-    rw [Finset.sum_congr rfl (fun c _ => hterm c), MulChar.sum_eq_zero_of_ne_one hφ1]
+      rw [MulChar.pow_apply' φ (by
+        intro hd0
+        exact hφd (by rw [hd0, pow_zero])) c]
+    rw [Finset.sum_congr rfl (fun c _ => hterm c), MulChar.sum_eq_zero_of_ne_one hφd]
   -- 合并：`(q−1)·S = 0`
   have hcard : (Fintype.card kˣ : ℂ) * S = 0 := by
     rw [← hconstSum, hdouble, hzero, zero_mul]
@@ -141,21 +141,19 @@ theorem sum_degreeLT_resultant_eq_zero_of_pow {φ : MulChar kˣ ℂ} (hφ1 : φ 
 
 /-! ## `AQ` 的消失 -/
 
-/-- **任意首一 `D` 的 Euler 系数消失**：`D` 首一、`deg D = d ≡ 1 (mod 3)`、
-`φ³ = 1` 非平凡，则 `A_n = 0`（`n ≥ d`）。 -/
-theorem AQ_eq_zero_of_monic_of_mod {φ : MulChar kˣ ℂ} (hφ1 : φ ≠ 1) (hφ3 : φ ^ 3 = 1)
-    {D : k[X]} (hD : D.Monic) {d : ℕ} (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
-    (hdmod : d % 3 = 1) {n : ℕ} (hn : d ≤ n) :
+/-- **任意首一 `D` 的 Euler 系数消失**：`D` 首一、`deg D = d`、
+`φ^d ≠ 1`，则 `A_n = 0`（`n ≥ d`）。 -/
+theorem AQ_eq_zero_of_monic_of_pow_ne_one {φ : MulChar kˣ ℂ} {d : ℕ} (hφd : φ ^ d ≠ 1)
+    {D : k[X]} (hD : D.Monic) (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
+    {n : ℕ} (hn : d ≤ n) :
     AQ (kummerRes φ D) n = 0 := by
   classical
-  have hpow : ∀ x : k, kummerChar φ x ^ d = kummerChar φ x :=
-    kummerChar_pow_eq_self_of_mod hφ3 hdmod
-  have hneg : kummerChar φ (-1 : k) = 1 := kummerChar_neg_one_eq_one_of_pow_three hφ3
-  -- 把 `kummerRes` 的结式换成 `Res(D, f)`
+  -- 把 `kummerRes` 的结式换成 `Res(D, f)`，保留与 `f` 无关的交换符号。
   have hAQ' : AQ (kummerRes φ D) n
-      = ∑ f ∈ monicFinsetQ (k := k) n,
-          kummerChar φ (Polynomial.resultant D f) := by
-    rw [AQ]
+      = kummerChar φ ((-1 : k) ^ (n * d))
+        * ∑ f ∈ monicFinsetQ (k := k) n,
+            kummerChar φ (Polynomial.resultant D f) := by
+    rw [AQ, Finset.mul_sum]
     refine Finset.sum_congr rfl (fun f hf => ?_)
     obtain ⟨hfm, hfd⟩ := mem_monicFinsetQ.mp hf
     have hres : Polynomial.resultant f D
@@ -172,8 +170,6 @@ theorem AQ_eq_zero_of_monic_of_mod {φ : MulChar kˣ ℂ} (hφ1 : φ ≠ 1) (hφ
       _ = kummerChar φ ((-1 : k) ^ (n * d) * Polynomial.resultant D f) := by rw [hres]
       _ = kummerChar φ ((-1 : k) ^ (n * d)) * kummerChar φ (Polynomial.resultant D f) :=
             map_mul _ _ _
-      _ = kummerChar φ (Polynomial.resultant D f) := by
-            rw [map_pow, hneg, one_pow, one_mul]
   rw [hAQ', sum_monicFinsetQ n]
   -- 参数化：`f = r + D·h`
   have hchange : (∑ f : {f : k[X] // f.Monic ∧ f.natDegree = n},
@@ -206,7 +202,31 @@ theorem AQ_eq_zero_of_monic_of_mod {φ : MulChar kˣ ℂ} (hφ1 : φ ≠ 1) (hφ
     simp only [Finset.sum_const, Finset.card_univ, card_monic_natDegree, nsmul_eq_mul,
       Nat.cast_pow]
   rw [hchange, Fintype.sum_prod_type, Finset.sum_congr rfl (fun r _ => hinner r),
-    ← Finset.mul_sum, sum_degreeLT_resultant_eq_zero_of_pow hφ1 hD hdeg hpow, mul_zero]
+    ← Finset.mul_sum, sum_degreeLT_resultant_eq_zero_of_pow_ne_one hD hdeg hφd,
+    mul_zero, mul_zero]
+
+/-- 三次同余情形：`d ≡ 1 (mod 3)` 时 `φ^d = φ`，故 `φ^d ≠ 1`。 -/
+theorem AQ_eq_zero_of_monic_of_mod {φ : MulChar kˣ ℂ} (hφ1 : φ ≠ 1) (hφ3 : φ ^ 3 = 1)
+    {D : k[X]} (hD : D.Monic) {d : ℕ} (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
+    (hdmod : d % 3 = 1) {n : ℕ} (hn : d ≤ n) :
+    AQ (kummerRes φ D) n = 0 := by
+  have hφd : φ ^ d ≠ 1 := by
+    have hd' : d = 3 * (d / 3) + 1 := by omega
+    have hφeq : φ ^ d = φ := by
+      rw [hd', pow_add, pow_mul, hφ3, one_pow, one_mul, pow_one]
+    intro h
+    exact hφ1 (hφeq.symm.trans h)
+  exact AQ_eq_zero_of_monic_of_pow_ne_one hφd hD hdeg hd1 hn
+
+/-- **一般互素阶的 Euler 系数消失**：`φ^m = 1`、`φ ≠ 1`、
+`Nat.Coprime m d` 且 `D` 首一 `deg D = d` 时，`A_n = 0`（`n ≥ d`）。 -/
+theorem AQ_eq_zero_of_monic_of_coprime {φ : MulChar kˣ ℂ} {m d : ℕ}
+    (hφm : φ ^ m = 1) (hφ1 : φ ≠ 1) (hco : Nat.Coprime m d)
+    {D : k[X]} (hD : D.Monic) (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
+    {n : ℕ} (hn : d ≤ n) :
+    AQ (kummerRes φ D) n = 0 :=
+  AQ_eq_zero_of_monic_of_pow_ne_one (pow_ne_one_of_coprime φ hφ1 hφm hco)
+    hD hdeg hd1 hn
 
 end Kummer
 end FormalDerivativeRiemann
