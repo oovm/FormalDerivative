@@ -381,3 +381,4 @@ open FormalDerivativeParity
 #print axioms gaussSum_scale
 #print axioms traceCharNormSum_zero
 #print axioms traceCharNormSum_eq
+#print axioms traceFiber_chiSum_eq

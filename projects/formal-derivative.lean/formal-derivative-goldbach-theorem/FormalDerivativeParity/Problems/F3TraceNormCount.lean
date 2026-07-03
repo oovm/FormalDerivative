@@ -119,4 +119,163 @@ theorem traceCharNormSum_eq {n : ℕ} [NeZero n]
     _ = psi (-v * Algebra.trace (ZMod 3) L u) *
           chiTilde (algebraMap (ZMod 3) L v) * gaussSum (n := n) := by ring
 
+/-- $\psi(-1)=\omega^2$、$\psi(-2)=\omega$。 -/
+private lemma psi_neg_one : psi (-1 : ZMod 3) = omega3 ^ 2 := by
+  rw [show (-1 : ZMod 3) = 2 by decide, psi_two]
+
+private lemma psi_neg_two : psi (-2 : ZMod 3) = omega3 := by
+  rw [show (-2 : ZMod 3) = 1 by decide, psi_one]
+
+/-- 迹纤维的示性函数：$3[\operatorname{Tr}\beta=t]
+=1+\psi(t-\operatorname{Tr}\beta)+\psi(2t-2\operatorname{Tr}\beta)$。 -/
+private lemma trace_indicator_three {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (t : ZMod 3) (β : FiniteField.Extension (ZMod 3) 3 n) :
+    (if Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = t
+      then (3 : ℂ) else 0) =
+      1 + psi (t - Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β) +
+        psi (2 * t - 2 * Algebra.trace (ZMod 3)
+          (FiniteField.Extension (ZMod 3) 3 n) β) := by
+  have horth := psi_sum_eq_ite (t - Algebra.trace (ZMod 3)
+    (FiniteField.Extension (ZMod 3) 3 n) β)
+  rw [sum_ZMod_three] at horth
+  rw [show (0 : ZMod 3) * (t - Algebra.trace (ZMod 3)
+      (FiniteField.Extension (ZMod 3) 3 n) β) = 0 by ring, psi_zero,
+    show (1 : ZMod 3) * (t - Algebra.trace (ZMod 3)
+      (FiniteField.Extension (ZMod 3) 3 n) β) =
+      t - Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β by simp,
+    show (2 : ZMod 3) * (t - Algebra.trace (ZMod 3)
+      (FiniteField.Extension (ZMod 3) 3 n) β) =
+      2 * t - 2 * Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β by ring] at horth
+  have hz : t - Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 0 ↔
+      Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = t := by
+    rw [sub_eq_zero]
+    exact eq_comm
+  have hite : (if Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = t
+        then (3 : ℂ) else 0) =
+      (if t - Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 0
+        then 3 else 0) := by
+    by_cases h : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = t
+    · rw [if_pos h, if_pos (hz.mpr h)]
+    · rw [if_neg h, if_neg (fun h0 => h (hz.mp h0))]
+  rw [hite, ← horth]
+
+/-- **迹纤维上的二次特征和**：
+$\sum_{\operatorname{Tr}\beta=t}\tilde\chi(u-\beta)$ 的闭式。
+
+$n$ 为奇数时 $\tilde\chi(2)=-1$，故两个非平凡加法特征项互为相反数，
+和为 $\frac{G}{3}\big(\psi(t-T)-\psi(2t-2T)\big)$（$T=\operatorname{Tr}u$）。 -/
+theorem traceFiber_chiSum_eq {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (hn : 0 < n)
+    (hodd : Odd n) (t : ZMod 3) (u : FiniteField.Extension (ZMod 3) 3 n) :
+    ∑ β ∈ (Finset.univ : Finset (FiniteField.Extension (ZMod 3) 3 n)).filter
+        (fun β => Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = t),
+        chiTilde (u - β) =
+      (gaussSum (n := n) / 3) *
+        (psi (t - Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) u) -
+          psi (2 * t - 2 * Algebra.trace (ZMod 3)
+            (FiniteField.Extension (ZMod 3) 3 n) u)) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  let L := FiniteField.Extension (ZMod 3) 3 n
+  let T := Algebra.trace (ZMod 3) L u
+  have hchi2 : chiTilde (algebraMap (ZMod 3) L (2 : ZMod 3)) = (-1 : ℂ) := by
+    unfold chiTilde
+    rw [Algebra.norm_algebraMap]
+    have hfr : Module.finrank (ZMod 3) L = n := by
+      have := FiniteField.finrank_zmod_extension (k := ZMod 3) (p := 3) (n := n)
+      simpa using this
+    rw [hfr]
+    obtain ⟨m, hm⟩ := hodd
+    rw [hm]
+    have hpow : (2 : ZMod 3) ^ (2 * m + 1) = 2 := by
+      rw [pow_add, pow_mul, pow_one, zmod3_two_sq, one_pow, one_mul]
+    rw [hpow, eta_two]
+  have hsum : (3 : ℂ) * ∑ β ∈ (Finset.univ : Finset L).filter
+        (fun β => Algebra.trace (ZMod 3) L β = t), chiTilde (u - β) =
+      traceCharNormSum 0 u + psi t * traceCharNormSum 1 u +
+        psi (2 * t) * traceCharNormSum 2 u := by
+    rw [Finset.sum_filter, Finset.mul_sum]
+    have hpoint : ∀ β ∈ (Finset.univ : Finset L),
+        3 * (if Algebra.trace (ZMod 3) L β = t then chiTilde (u - β) else 0) =
+          chiTilde (u - β) +
+            psi t * (psi (-1 * Algebra.trace (ZMod 3) L β) * chiTilde (u - β)) +
+            psi (2 * t) * (psi (-2 * Algebra.trace (ZMod 3) L β) * chiTilde (u - β)) := by
+      intro β _
+      have hleft : 3 * (if Algebra.trace (ZMod 3) L β = t then chiTilde (u - β) else 0) =
+          (if Algebra.trace (ZMod 3) L β = t then (3 : ℂ) else 0) * chiTilde (u - β) := by
+        split_ifs <;> simp
+      rw [hleft, trace_indicator_three t β]
+      rw [show t - Algebra.trace (ZMod 3) L β =
+          t + (-1 : ZMod 3) * Algebra.trace (ZMod 3) L β by ring,
+        show 2 * t - 2 * Algebra.trace (ZMod 3) L β =
+          2 * t + (-2 : ZMod 3) * Algebra.trace (ZMod 3) L β by ring,
+        psi_add, psi_add]
+      simp only [mul_add, add_mul]
+      ring
+    rw [Finset.sum_congr rfl hpoint]
+    simp_rw [Finset.sum_add_distrib]
+    rw [← Finset.mul_sum, ← Finset.mul_sum]
+    have hz0 : ∑ β : L, chiTilde (u - β) = traceCharNormSum 0 u := by
+      unfold traceCharNormSum
+      apply Finset.sum_congr rfl
+      intro β _
+      rw [show -(0 : ZMod 3) * Algebra.trace (ZMod 3) L β = 0 by ring, psi_zero, one_mul]
+    have hz1 : (∑ β : L, psi (-1 * Algebra.trace (ZMod 3) L β) * chiTilde (u - β)) =
+        traceCharNormSum 1 u := by
+      unfold traceCharNormSum
+      apply Finset.sum_congr rfl
+      intro β _
+      congr 2
+    have hz2 : (∑ β : L, psi (-2 * Algebra.trace (ZMod 3) L β) * chiTilde (u - β)) =
+        traceCharNormSum 2 u := by
+      unfold traceCharNormSum
+      apply Finset.sum_congr rfl
+      intro β _
+      rfl
+    rw [hz0, hz1, hz2]
+  rw [traceCharNormSum_zero hn,
+    traceCharNormSum_eq 1 zmod3_one_ne_zero u,
+    traceCharNormSum_eq 2 zmod3_two_ne_zero u] at hsum
+  have hp1 : psi t * psi (-T) = psi (t - T) := by
+    rw [← psi_add]
+    congr 1
+    ring
+  have hp2 : psi (2 * t) * psi T = psi (2 * t + T) := by
+    rw [← psi_add]
+  have hT : T = -2 * T := by rw [zmod3_neg_two_eq_one, one_mul]
+  rw [show algebraMap (ZMod 3) L (1 : ZMod 3) = 1 by simp, chiTilde_one,
+    show -1 * T = -T by ring, hchi2,
+    show -2 * T = T by rw [zmod3_neg_two_eq_one, one_mul]] at hsum
+  have he1 : psi t * (psi (-T) * 1 * (gaussSum (n := n))) =
+      psi (t - T) * (gaussSum (n := n)) := by
+    rw [mul_one, ← mul_assoc, hp1]
+  have he2 : psi (2 * t) * (psi T * (-1 : ℂ) * (gaussSum (n := n))) =
+      -psi (2 * t + T) * (gaussSum (n := n)) := by
+    calc psi (2 * t) * (psi T * (-1 : ℂ) * (gaussSum (n := n)))
+        = -(psi (2 * t) * psi T) * (gaussSum (n := n)) := by ring
+      _ = -psi (2 * t + T) * (gaussSum (n := n)) := by rw [hp2]
+  rw [he1, he2] at hsum
+  have hsecond : 2 * t + T = 2 * t - 2 * T := by
+    rw [zmod3_two_eq_neg_one]
+    ring
+  have hsum' : (3 : ℂ) * ∑ β ∈ (Finset.univ : Finset L).filter
+        (fun β => Algebra.trace (ZMod 3) L β = t), chiTilde (u - β) =
+      (psi (t - T) - psi (2 * t - 2 * T)) * (gaussSum (n := n)) := by
+    calc (3 : ℂ) * ∑ β ∈ (Finset.univ : Finset L).filter
+          (fun β => Algebra.trace (ZMod 3) L β = t), chiTilde (u - β)
+        = 0 + psi (t - T) * (gaussSum (n := n)) +
+            -psi (2 * t + T) * (gaussSum (n := n)) := hsum
+      _ = (psi (t - T) - psi (2 * t - 2 * T)) * (gaussSum (n := n)) := by
+          rw [hsecond]
+          ring
+  calc ∑ β ∈ (Finset.univ : Finset L).filter
+        (fun β => Algebra.trace (ZMod 3) L β = t), chiTilde (u - β)
+      = ((3 : ℂ) * ∑ β ∈ (Finset.univ : Finset L).filter
+          (fun β => Algebra.trace (ZMod 3) L β = t), chiTilde (u - β)) / 3 := by
+        field_simp
+    _ = ((psi (t - T) - psi (2 * t - 2 * T)) * (gaussSum (n := n))) / 3 := by
+        rw [hsum']
+    _ = ((gaussSum (n := n)) / 3) * (psi (t - T) - psi (2 * t - 2 * T)) := by ring
+
 end FormalDerivativeParity
