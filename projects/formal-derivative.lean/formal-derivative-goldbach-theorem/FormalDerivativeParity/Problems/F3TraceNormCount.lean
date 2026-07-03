@@ -27,6 +27,8 @@ noncomputable section
 
 namespace FormalDerivativeParity
 
+attribute [local instance] Classical.propDecidable
+
 /-- 基域标量穿过迹：$\operatorname{Tr}(v\gamma)=v\operatorname{Tr}\gamma$。 -/
 lemma trace_algebraMap_mul {n : ℕ} [NeZero n]
     (v : ZMod 3) (γ : FiniteField.Extension (ZMod 3) 3 n) :
@@ -277,5 +279,202 @@ theorem traceFiber_chiSum_eq {n : ℕ} [NeZero n]
     _ = ((psi (t - T) - psi (2 * t - 2 * T)) * (gaussSum (n := n))) / 3 := by
         rw [hsum']
     _ = ((gaussSum (n := n)) / 3) * (psi (t - T) - psi (2 * t - 2 * T)) := by ring
+
+/-- 迹 $t$ 纤维。 -/
+def traceFiberSet (n : ℕ) [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (t : ZMod 3) :
+    Finset (FiniteField.Extension (ZMod 3) 3 n) :=
+  Finset.univ.filter fun β =>
+    Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = t
+
+/-- 迹-范数联合纤维：$\operatorname{Tr}\beta=t$ 且 $N(u-\beta)=c$。 -/
+def traceNormFiberSet (n : ℕ) [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (t c : ZMod 3)
+    (u : FiniteField.Extension (ZMod 3) 3 n) :
+    Finset (FiniteField.Extension (ZMod 3) 3 n) :=
+  (traceFiberSet n t).filter fun β =>
+    Algebra.norm (ZMod 3) (u - β) = c
+
+/-- 非零参数的负迹特征和为零。 -/
+private lemma sum_psi_neg_trace_mul {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (v : ZMod 3) (hv : v ≠ 0) :
+    ∑ β : FiniteField.Extension (ZMod 3) 3 n,
+      psi (-v * Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β) = 0 := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  let L := FiniteField.Extension (ZMod 3) 3 n
+  have hvL : algebraMap (ZMod 3) L (-v) ≠ 0 := by
+    exact (map_eq_zero_iff _ (FaithfulSMul.algebraMap_injective (ZMod 3) L)).not.mpr
+      (neg_ne_zero.mpr hv)
+  have h := sum_psi_trace_mul_ne (algebraMap (ZMod 3) L (-v)) hvL
+  rw [← h]
+  apply Finset.sum_congr rfl
+  intro β _
+  rw [trace_algebraMap_mul]
+
+/-- 每个迹纤维的基数都是 $3^{n-1}$。 -/
+theorem card_traceFiberSet {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (hn : 0 < n) (t : ZMod 3) :
+    (traceFiberSet n t).card = 3 ^ (n - 1) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  let L := FiniteField.Extension (ZMod 3) 3 n
+  have hzero1 := sum_psi_neg_trace_mul (n := n) (1 : ZMod 3) zmod3_one_ne_zero
+  have hzero2 := sum_psi_neg_trace_mul (n := n) (2 : ZMod 3) zmod3_two_ne_zero
+  have hsum : (3 : ℂ) * ((traceFiberSet n t).card : ℂ) = (3 ^ n : ℂ) := by
+    have h : ∑ β : L, (if Algebra.trace (ZMod 3) L β = t then (3 : ℂ) else 0) =
+        ∑ β : L, (1 + psi (t - Algebra.trace (ZMod 3) L β) +
+          psi (2 * t - 2 * Algebra.trace (ZMod 3) L β)) :=
+      Finset.sum_congr rfl (fun β _ => trace_indicator_three t β)
+    have hlhs : ∑ β : L, (if Algebra.trace (ZMod 3) L β = t then (3 : ℂ) else 0) =
+        (3 : ℂ) * ((traceFiberSet n t).card : ℂ) := by
+      rw [traceFiberSet, Finset.card_filter]
+      push_cast
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro β _
+      split_ifs <;> norm_num
+    rw [hlhs] at h
+    rw [h, Finset.sum_add_distrib, Finset.sum_add_distrib]
+    have hs1 : ∑ β : L, psi (t - Algebra.trace (ZMod 3) L β) = 0 := by
+      rw [show (fun β => psi (t - Algebra.trace (ZMod 3) L β)) =
+          fun β => psi t * psi (-1 * Algebra.trace (ZMod 3) L β) by
+        funext β
+        rw [← psi_add]
+        congr 1
+        ring]
+      have hf : ∑ β : L, psi t * psi (-1 * Algebra.trace (ZMod 3) L β) =
+          psi t * ∑ β : L, psi (-1 * Algebra.trace (ZMod 3) L β) :=
+        (Finset.mul_sum ..).symm
+      rw [hf, hzero1, mul_zero]
+    have hs2 : ∑ β : L, psi (2 * t - 2 * Algebra.trace (ZMod 3) L β) = 0 := by
+      rw [show (fun β => psi (2 * t - 2 * Algebra.trace (ZMod 3) L β)) =
+          fun β => psi (2 * t) * psi (-2 * Algebra.trace (ZMod 3) L β) by
+        funext β
+        rw [← psi_add]
+        congr 1
+        ring]
+      have hf : ∑ β : L, psi (2 * t) * psi (-2 * Algebra.trace (ZMod 3) L β) =
+          psi (2 * t) * ∑ β : L, psi (-2 * Algebra.trace (ZMod 3) L β) :=
+        (Finset.mul_sum ..).symm
+      rw [hf, hzero2, mul_zero]
+    rw [hs1, hs2, add_zero, add_zero, Finset.sum_const, Finset.card_univ,
+      card_extension_zmod3, nsmul_eq_mul, mul_one]
+    norm_cast
+  have hpow : (3 ^ n : ℂ) = 3 * (3 ^ (n - 1) : ℂ) := by
+    have hnat : 3 ^ n = 3 * 3 ^ (n - 1) := by
+      conv_lhs => rw [← Nat.sub_add_cancel hn]
+      rw [pow_add, pow_one]
+      ring
+    norm_cast
+  have hc : ((traceFiberSet n t).card : ℂ) = (3 ^ (n - 1) : ℂ) :=
+    mul_left_cancel₀ (by norm_num) (hsum.trans hpow)
+  exact_mod_cast hc
+
+/-- 迹纤维上 $\tilde\chi(u-\beta)^2$ 的和：等于纤维大小减去 $u$（若 $u$ 在纤维中）。 -/
+theorem sum_chiTilde_sq_traceFiber {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (t : ZMod 3) (u : FiniteField.Extension (ZMod 3) 3 n) :
+    ∑ β ∈ traceFiberSet n t, chiTilde (u - β) ^ 2 =
+      ((traceFiberSet n t).card : ℂ) -
+        (if u ∈ traceFiberSet n t then (1 : ℂ) else 0) := by
+  classical
+  have hpoint : ∀ β : FiniteField.Extension (ZMod 3) 3 n,
+      chiTilde (u - β) ^ 2 = 1 - (if u - β = 0 then (1 : ℂ) else 0) := by
+    intro β
+    by_cases h : u - β = 0
+    · rw [h, chiTilde_zero]
+      simp
+    · rw [if_neg h, pow_two, chiTilde_sq (u - β) h]
+      ring
+  rw [Finset.sum_congr rfl (fun β _ => hpoint β), Finset.sum_sub_distrib,
+    Finset.sum_const, nsmul_eq_mul, mul_one]
+  congr 1
+  have hcond : ∀ β : FiniteField.Extension (ZMod 3) 3 n,
+      (if u - β = 0 then (1 : ℂ) else 0) = (if β = u then (1 : ℂ) else 0) := by
+    intro β
+    have hz : u - β = 0 ↔ β = u := by
+      rw [sub_eq_zero]
+      exact eq_comm
+    by_cases h : β = u
+    · rw [if_pos h, if_pos (hz.mpr h)]
+    · rw [if_neg h, if_neg (fun h0 => h (hz.mp h0))]
+  simp_rw [hcond]
+  by_cases hu : u ∈ traceFiberSet n t
+  · rw [if_pos hu, Finset.sum_ite_eq' (traceFiberSet n t) u (fun _ => (1 : ℂ)),
+      if_pos hu]
+  · rw [if_neg hu]
+    apply Finset.sum_eq_zero
+    intro β hβ
+    have hβu : β ≠ u := by
+      intro h
+      rw [h] at hβ
+      exact hu hβ
+    rw [if_neg hβu]
+
+/-- **范数类基数的精确特征公式**：$c\in\{1,2\}$ 时
+$$2N(t,u,c)=|F_t|-\mathbf1_{u\in F_t}+\eta(c)\sum_{\beta\in F_t}\tilde\chi(u-\beta).$$ -/
+theorem card_traceNormFiber_eq {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (hn : 0 < n)
+    (t c : ZMod 3) (hc : c = 1 ∨ c = 2)
+    (u : FiniteField.Extension (ZMod 3) 3 n) :
+    2 * ((traceNormFiberSet n t c u).card : ℂ) =
+      ((3 ^ (n - 1) : ℂ) - (if u ∈ traceFiberSet n t then (1 : ℂ) else 0)) +
+        eta c * ∑ β ∈ traceFiberSet n t, chiTilde (u - β) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have hpoint : ∀ β : FiniteField.Extension (ZMod 3) 3 n,
+      2 * (if Algebra.norm (ZMod 3) (u - β) = c then (1 : ℂ) else 0) =
+        chiTilde (u - β) ^ 2 + eta c * chiTilde (u - β) := by
+    intro β
+    have hN := zmod3_eq_zero_one_two (Algebra.norm (ZMod 3) (u - β))
+    rcases hc with rfl | rfl
+    · rcases hN with hN | hN | hN
+      · rw [chiTilde, hN, eta_zero]
+        simp [zmod3_zero_ne_one, zmod3_zero_ne_two]
+      · rw [chiTilde, hN, eta_one]
+        norm_num
+      · rw [chiTilde, hN, eta_two, eta_one, pow_two]
+        simp [zmod3_two_ne_one]
+    · rcases hN with hN | hN | hN
+      · rw [chiTilde, hN, eta_zero]
+        simp [zmod3_zero_ne_two]
+      · rw [chiTilde, hN, eta_one, eta_two, pow_two]
+        simp [zmod3_one_ne_two]
+      · rw [chiTilde, hN, eta_two]
+        norm_num
+  have hsum : 2 * ((traceNormFiberSet n t c u).card : ℂ) =
+      ∑ β ∈ traceFiberSet n t,
+        (chiTilde (u - β) ^ 2 + eta c * chiTilde (u - β)) := by
+    rw [traceNormFiberSet]
+    have hleft : ((traceFiberSet n t).filter fun β =>
+          Algebra.norm (ZMod 3) (u - β) = c).card =
+        ∑ β ∈ traceFiberSet n t,
+          (if Algebra.norm (ZMod 3) (u - β) = c then (1 : ℂ) else 0) := by
+      rw [Finset.card_filter]
+      push_cast
+      rw [Finset.sum_ite]
+    rw [hleft, Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun β _ => hpoint β)
+  rw [hsum, Finset.sum_add_distrib, ← Finset.mul_sum, sum_chiTilde_sq_traceFiber,
+    card_traceFiberSet hn]
+  push_cast
+  ring
+
+/-- 代入高斯和闭式后的完全显式版本（$n$ 奇）。 -/
+theorem card_traceNormFiber_closed {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)] (hn : 0 < n)
+    (hodd : Odd n) (t c : ZMod 3) (hc : c = 1 ∨ c = 2)
+    (u : FiniteField.Extension (ZMod 3) 3 n) :
+    2 * ((traceNormFiberSet n t c u).card : ℂ) =
+      ((3 ^ (n - 1) : ℂ) - (if u ∈ traceFiberSet n t then (1 : ℂ) else 0)) +
+        eta c * ((gaussSum (n := n)) / 3) *
+          (psi (t - Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) u) -
+           psi (2 * t - 2 * Algebra.trace (ZMod 3)
+             (FiniteField.Extension (ZMod 3) 3 n) u)) := by
+  rw [card_traceNormFiber_eq hn t c hc u]
+  have hchi := traceFiber_chiSum_eq hn hodd t u
+  exact congrArg (fun z : ℂ =>
+    ((3 ^ (n - 1) : ℂ) - (if u ∈ traceFiberSet n t then (1 : ℂ) else 0)) + eta c * z) hchi |>.trans (by ring)
 
 end FormalDerivativeParity

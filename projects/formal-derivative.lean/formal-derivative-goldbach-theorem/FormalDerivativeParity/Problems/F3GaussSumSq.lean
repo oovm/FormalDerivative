@@ -41,7 +41,7 @@ private lemma exists_trace_mul_ne_zero {n : ℕ} [NeZero n]
     (by simpa [Algebra.traceForm_apply] using hf))
 
 /-- 域 $\mathbb F_{3^n}$ 的势。 -/
-private lemma card_extension_zmod3 {n : ℕ} [NeZero n]
+lemma card_extension_zmod3 {n : ℕ} [NeZero n]
     [Fintype (FiniteField.Extension (ZMod 3) 3 n)] :
     Fintype.card (FiniteField.Extension (ZMod 3) 3 n) = 3 ^ n := by
   haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
