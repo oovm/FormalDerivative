@@ -1,5 +1,6 @@
 import FormalDerivativeSchanuel.Positive.PellarinPoles
 import FormalDerivativeSchanuel.Positive.ResidueLinearElimination
+import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
 
 /-!
 # 一般极点留数的线性组合
@@ -127,6 +128,28 @@ theorem exists_aeval_theta_ne_zero_of_exists_polynomial_ne_zero
   obtain ⟨i, hi⟩ := hne
   refine ⟨i, fun hzero => hi ?_⟩
   exact (transcendental_iff.mp ht) (d i) hzero
+
+/-- 多项式在 `θ` 处的值属于 `k=F(θ)`。 -/
+theorem aeval_theta_mem_adjoin (d : F[X]) :
+    aeval (thetaG F) d ∈
+      IntermediateField.adjoin F ({thetaG F} : Set (LaurentSeries F)) := by
+  induction d using Polynomial.induction_on' with
+  | add d₁ d₂ hd₁ hd₂ => rw [map_add]; exact add_mem hd₁ hd₂
+  | monomial j a =>
+      simp only [aeval_monomial]
+      exact mul_mem
+        (IntermediateField.algebraMap_mem _ a)
+        (pow_mem (IntermediateField.subset_adjoin F _ (Set.mem_singleton _)) j)
+
+/-- 极点消元输出的 `k`-系数向量非零，可直接用于 `k`-线性无关性。 -/
+theorem exists_aeval_theta_ne_zero_and_mem_adjoin (d : ι → F[X])
+    (hne : ∃ i, d i ≠ 0) :
+    ∃ i, aeval (thetaG F) (d i) ≠ 0 ∧
+      aeval (thetaG F) (d i) ∈
+        IntermediateField.adjoin F ({thetaG F} : Set (LaurentSeries F)) := by
+  obtain ⟨i, hi⟩ := exists_aeval_theta_ne_zero_of_exists_polynomial_ne_zero
+    F (transcendental_thetaG (F' := F)) d hne
+  exact ⟨i, hi, aeval_theta_mem_adjoin F (d i)⟩
 
 end PellarinResidueLinear
 end Positive
