@@ -101,6 +101,33 @@ theorem sum_residueTerm_eq (hcard : Fintype.card F = p ^ f)
   rw [tsum_mul_left, htsum]
   ring
 
+/-- **极点消元的最后一步**：若第 `n` 个极点的所有留数项之和为零，
+则点值 Carlitz 对数满足 `Σ d_i(θ) log_C β_i = 0`。
+这里的输入正是将来由亚纯函数留数定理提供的关系。 -/
+theorem sum_mul_log_eq_zero_of_pole_tsum_eq_zero (hcard : Fintype.card F = p ^ f)
+    (n : ℕ) (d : ι → F[X]) (β : ι → LaurentSeries F)
+    (hβ : ∀ i, ∃ m : ℤ, Valued.v (β i) = WithZero.exp m ∧ m ≤ 1)
+    (hsum : ∀ i, Summable (fun k => poleResidueTerm F n k (β i)))
+    (hres : ∑' k, ∑ i, aeval (thetaG F) (d i) ^ (Fintype.card F ^ n) *
+        poleResidueTerm F n k (β i) = 0) :
+    ∑ i, aeval (thetaG F) (d i) * logCarlitzEval F (β i) = 0 := by
+  rw [sum_residueTerm_eq F p f hcard n d β hβ hsum] at hres
+  have hpref : (-1 : LaurentSeries F) ^ n * (polePrefix F n)⁻¹ ≠ 0 :=
+    mul_ne_zero (pow_ne_zero _ (by norm_num))
+      (inv_ne_zero (polePrefix_ne_zero F n))
+  have hpow : (∑ i, aeval (thetaG F) (d i) * logCarlitzEval F (β i)) ^
+      (Fintype.card F ^ n) = 0 := (mul_eq_zero.mp hres).resolve_left hpref
+  exact eq_zero_of_pow_eq_zero hpow
+
+/-- 若至少一个多项式系数非零且 `θ` 超越，则至少一个点值系数非零。 -/
+theorem exists_aeval_theta_ne_zero_of_exists_polynomial_ne_zero
+    (ht : Transcendental F (thetaG F)) (d : ι → F[X])
+    (hne : ∃ i, d i ≠ 0) :
+    ∃ i, aeval (thetaG F) (d i) ≠ 0 := by
+  obtain ⟨i, hi⟩ := hne
+  refine ⟨i, fun hzero => hi ?_⟩
+  exact (transcendental_iff.mp ht) (d i) hzero
+
 end PellarinResidueLinear
 end Positive
 end FormalDerivativeSchanuel
