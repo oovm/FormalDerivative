@@ -77,6 +77,14 @@ lemma zmod3_two_sq : (2 : ZMod 3) ^ 2 = 1 := by decide
 
 lemma zmod3_two_eq_neg_one : (2 : ZMod 3) = -1 := by decide
 
+lemma zmod3_zero_ne_one : (0 : ZMod 3) ≠ 1 := by decide
+
+lemma zmod3_zero_ne_two : (0 : ZMod 3) ≠ 2 := by decide
+
+lemma zmod3_one_ne_two : (1 : ZMod 3) ≠ 2 := by decide
+
+lemma zmod3_two_ne_one : (2 : ZMod 3) ≠ 1 := by decide
+
 lemma psi_zero : psi 0 = 1 := by simp [psi, ZMod.val_zero]
 
 lemma psi_one : psi 1 = omega3 := by
@@ -157,11 +165,14 @@ lemma psi_sum_eq_ite (x : ZMod 3) :
 /-- $\mathbb F_3^\times$ 的二次特征：$\eta(1)=1,\ \eta(2)=-1,\ \eta(0)=0$。 -/
 def eta (a : ZMod 3) : ℂ := if a = 1 then 1 else if a = 2 then -1 else 0
 
-private lemma eta_zero : eta 0 = (0 : ℂ) := by
+lemma zmod3_eq_zero_one_two (x : ZMod 3) : x = 0 ∨ x = 1 ∨ x = 2 := by
+  fin_cases x <;> tauto
+
+lemma eta_zero : eta 0 = (0 : ℂ) := by
   unfold eta
   rw [if_neg (by decide : ¬((0 : ZMod 3) = 1)), if_neg (by decide : ¬((0 : ZMod 3) = 2))]
 
-private lemma eta_one : eta 1 = (1 : ℂ) := by
+lemma eta_one : eta 1 = (1 : ℂ) := by
   unfold eta
   rw [if_pos rfl]
 

@@ -382,3 +382,7 @@ open FormalDerivativeParity
 #print axioms traceCharNormSum_zero
 #print axioms traceCharNormSum_eq
 #print axioms traceFiber_chiSum_eq
+#print axioms card_traceFiberSet
+#print axioms sum_chiTilde_sq_traceFiber
+#print axioms card_traceNormFiber_eq
+#print axioms card_traceNormFiber_closed
