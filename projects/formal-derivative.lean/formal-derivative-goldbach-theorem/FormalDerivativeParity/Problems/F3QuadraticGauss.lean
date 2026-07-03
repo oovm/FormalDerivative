@@ -65,13 +65,25 @@ private lemma omega3_pow_mod {m n : ℕ} (h : m ≡ n [MOD 3]) : omega3 ^ m = om
 /-- $\mathbb F_3$ 的加法特征 $\psi(a)=\omega^{a}$。 -/
 def psi (a : ZMod 3) : ℂ := omega3 ^ a.val
 
+lemma zmod3_one_ne_zero : (1 : ZMod 3) ≠ 0 := by decide
+
+lemma zmod3_two_ne_zero : (2 : ZMod 3) ≠ 0 := by decide
+
+lemma zmod3_neg_one_eq_two : (-1 : ZMod 3) = 2 := by decide
+
+lemma zmod3_neg_two_eq_one : (-2 : ZMod 3) = 1 := by decide
+
+lemma zmod3_two_sq : (2 : ZMod 3) ^ 2 = 1 := by decide
+
+lemma zmod3_two_eq_neg_one : (2 : ZMod 3) = -1 := by decide
+
 lemma psi_zero : psi 0 = 1 := by simp [psi, ZMod.val_zero]
 
-private lemma psi_one : psi 1 = omega3 := by
+lemma psi_one : psi 1 = omega3 := by
   unfold psi
   rw [show (1 : ZMod 3).val = 1 from by decide, pow_one]
 
-private lemma psi_two : psi 2 = omega3 ^ 2 := by
+lemma psi_two : psi 2 = omega3 ^ 2 := by
   unfold psi
   rw [show (2 : ZMod 3).val = 2 from by decide]
 
@@ -100,7 +112,7 @@ private lemma omega3_sq_add_omega3_add_one : omega3 ^ 2 + omega3 + 1 = (0 : ℂ)
   rw [omega3_pow_three, sub_self] at h
   exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero_of_ne omega3_ne_one)
 
-private lemma sum_ZMod_three (f : ZMod 3 → ℂ) :
+lemma sum_ZMod_three (f : ZMod 3 → ℂ) :
     ∑ a : ZMod 3, f a = f 0 + f 1 + f 2 := by
   classical
   have hun : (Finset.univ : Finset (ZMod 3)) = ({0, 1, 2} : Finset (ZMod 3)) := by decide
