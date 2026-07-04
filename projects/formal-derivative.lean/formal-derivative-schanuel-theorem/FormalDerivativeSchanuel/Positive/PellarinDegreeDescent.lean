@@ -232,6 +232,55 @@ theorem aeval_injective_of_transcendental (t : K) (ht : Transcendental F t) :
     Function.Injective (aeval (R := F) t) :=
   transcendental_iff_injective.mp ht
 
+/-- 常数项为有理函数时的 `g=0` 下降。先用其多项式分母乘整个关系，
+再应用多项式常数项版本；因此输出仍可有公共分母，但变量系数保持非零。 -/
+theorem exists_zero_layer_relation_of_quotient_constant [CharP K p]
+    (D : Derivation F K K) (t : K) (htD : D t = 1)
+    (htinj : Function.Injective (aeval (R := F) t)) (y : ι → K)
+    (g : ℕ) (d : ι → F[X]) (r s : F[X]) (hs : s ≠ 0)
+    (h : ∑ i, aeval t (d i) * powLayer p g y i +
+        aeval t r / aeval t s = 0)
+    (hne : ∃ i, d i ≠ 0) :
+    ∃ (e : ι → F[X]) (e₀ : F[X]),
+      (∑ i, aeval t (e i) * y i + aeval t e₀ = 0) ∧ ∃ i, e i ≠ 0 := by
+  have hsT : aeval t s ≠ 0 := by
+    intro hzero
+    exact hs (htinj (by simpa using hzero))
+  have hmul : aeval t s * (∑ i, aeval t (d i) * powLayer p g y i) +
+      aeval t r = 0 := by
+    calc
+      aeval t s * (∑ i, aeval t (d i) * powLayer p g y i) + aeval t r =
+          aeval t s * (∑ i, aeval t (d i) * powLayer p g y i +
+            aeval t r / aeval t s) := by field_simp [hsT]
+      _ = 0 := by rw [h, mul_zero]
+  have hclear : ∑ i, aeval t (s * d i) * powLayer p g y i +
+      aeval t r = 0 := by
+    have hsum : aeval t s * (∑ i, aeval t (d i) * powLayer p g y i) =
+        ∑ i, aeval t (s * d i) * powLayer p g y i := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [map_mul]
+      ring
+    rw [hsum] at hmul
+    exact hmul
+  obtain ⟨i, hi⟩ := hne
+  have hne' : ∃ i, s * d i ≠ 0 := ⟨i, mul_ne_zero hs hi⟩
+  exact exists_zero_layer_relation_of_pow_layer_relation p D t htD htinj y g
+    (fun j => s * d j) r hclear hne'
+
+/-- 有理常数项且 `t` 超越时的直接调用形式。 -/
+theorem exists_zero_layer_relation_of_quotient_transcendental [CharP K p]
+    (D : Derivation F K K) (t : K) (htD : D t = 1) (ht : Transcendental F t)
+    (y : ι → K) (g : ℕ) (d : ι → F[X]) (r s : F[X]) (hs : s ≠ 0)
+    (h : ∑ i, aeval t (d i) * powLayer p g y i +
+        aeval t r / aeval t s = 0)
+    (hne : ∃ i, d i ≠ 0) :
+    ∃ (e : ι → F[X]) (e₀ : F[X]),
+      (∑ i, aeval t (e i) * y i + aeval t e₀ = 0) ∧ ∃ i, e i ≠ 0 :=
+  exists_zero_layer_relation_of_quotient_constant p D t htD
+    (aeval_injective_of_transcendental t ht) y g d r s hs h hne
+
 /-- 文献中 `g=0` 下降的常用调用形式：`t` 超越时无需额外单射前提。 -/
 theorem exists_zero_layer_relation_of_transcendental [CharP K p]
     (D : Derivation F K K) (t : K) (htD : D t = 1) (ht : Transcendental F t)
