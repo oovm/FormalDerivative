@@ -198,6 +198,119 @@ theorem eval_iterate_linear_eq_sum_closed
 
 end ClosedOrbit
 
+section InterpolationTerms
+
+/-- 轨道累计分母与 Pellarin 插值分母只差符号 `(-1)^h`。 -/
+theorem forward_denom_eq_neg_one_pow_mul_diff_denom
+    (q : ℕ) (θ t : U) (h : ℕ) :
+    PellarinForward.denom t (fun j => θ ^ (q ^ j)) h =
+      (-1 : U) ^ h * PellarinDiff.denom q θ t h := by
+  induction h with
+  | zero => simp [PellarinForward.denom_zero, PellarinDiff.denom_zero]
+  | succ h ih =>
+      rw [PellarinForward.denom_succ, PellarinDiff.denom_succ, ih, pow_succ]
+      have hθ : θ ^ (q ^ (h + 1)) = θ ^ (q ^ (h + 1)) := rfl
+      ring
+
+/-- `β^{q^h}/E_h` 正是第 `h` 个带符号插值项。 -/
+theorem pow_div_forward_denom_eq_term
+    (q : ℕ) (θ t β : U) (h : ℕ) :
+    β ^ (q ^ h) / PellarinForward.denom t (fun j => θ ^ (q ^ j)) h =
+      PellarinDiff.term q θ t β h := by
+  rw [forward_denom_eq_neg_one_pow_mul_diff_denom, PellarinDiff.term]
+  have hinv : ((-1 : U) ^ h)⁻¹ = (-1 : U) ^ h := by
+    have hsq : (-1 : U) ^ h * (-1 : U) ^ h = 1 := by
+      rw [← pow_add, show h + h = 2 * h by omega, pow_mul]
+      norm_num
+    exact inv_eq_of_mul_eq_one_right hsq
+  rw [div_eq_mul_inv, mul_inv, hinv]
+  ring
+
+/-- 可和时，`range k` 的插值部分和收敛到完整 `tsum`。 -/
+theorem tendsto_sum_range_tsum [TopologicalSpace U] [IsTopologicalRing U] [T2Space U]
+    {f : ℕ → U} (hf : Summable f) :
+    Filter.Tendsto (fun k => ∑ h ∈ Finset.range k, f h)
+      Filter.atTop (nhds (∑' h, f h)) :=
+  hf.hasSum.tendsto_sum_nat
+
+/-- 形式插值项的完整和就是已构造的 `pellarinLInf`。 -/
+theorem tsum_diff_term_eq_pellarinLInf (q : ℕ) (θ β : U) :
+    (∑' h, PellarinDiff.term q (PellarinInfinity.c θ)
+      (tFormal (U := U)) (PellarinInfinity.c β) h) =
+      PellarinInfinity.pellarinLInf q θ β := by
+  unfold PellarinInfinity.pellarinLInf
+  apply tsum_congr
+  intro h
+  exact (PellarinInfinity.termInf_eq_term q θ β h).symm
+
+end InterpolationTerms
+
+section ClosedInterpolation
+
+open CarlitzCoeffTwist
+open PellarinKubotaInstance
+
+variable (F : Type*) [Field F]
+variable (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+local notation "Ubar" => CoeffAlgebraicClosure F
+
+/-- 闭系数式 (8)：有限轨道和就是 Pellarin 插值项的 `range k` 部分和，
+剩余项单独保留，尚未声称其趋于零。 -/
+theorem eval_iterate_eq_pellarin_range_sum
+    (c : ClosedFunctionField F) (d β : ι → CoeffAlgebraicClosure F)
+    (hd : ∀ i, coeffRootEquiv F p f (d i) = d i)
+    (heq : c = (RatFunc.X - algebraMap _ _ (thetaClosed F)) *
+        ratFuncRootEquiv F p f c -
+      (RatFunc.X - algebraMap _ _ (thetaClosed F)) *
+        ∑ i, algebraMap _ _ (d i) *
+          ratFuncRootEquiv F p f (algebraMap _ _ (β i)))
+    (k : ℕ) :
+    ratFuncEvalFormal c =
+      ∑ i, HahnSeries.C (d i) *
+        ∑ h ∈ Finset.range k,
+          PellarinDiff.term (p ^ f) (HahnSeries.C (thetaClosed F)) tFormal
+            (HahnSeries.C (β i)) h
+      + ratFuncEvalFormal ((PellarinClosedOrbit.phi F p f)^[k] c) /
+        PellarinForward.denom tFormal
+          (fun h => HahnSeries.C (thetaClosed F ^ p ^ (f * h))) k := by
+  have hmain := eval_iterate_linear_eq_sum_closed F p f c d β hd heq k
+  rw [hmain]
+  have hpow (h : ℕ) : p ^ (f * h) = (p ^ f) ^ h := pow_mul p f h
+  have hterm (i : ι) (h : ℕ) :
+      HahnSeries.C (β i ^ p ^ (f * h)) /
+          PellarinForward.denom tFormal
+            (fun j => HahnSeries.C (thetaClosed F ^ p ^ (f * j))) h =
+        PellarinDiff.term (p ^ f) (HahnSeries.C (thetaClosed F)) tFormal
+          (HahnSeries.C (β i)) h := by
+    have hθpow (j : ℕ) : thetaClosed F ^ p ^ (f * j) =
+        thetaClosed F ^ ((p ^ f) ^ j) := by rw [hpow]
+    have hθC (j : ℕ) : (HahnSeries.C (thetaClosed F ^ p ^ (f * j)) : LaurentSeries Ubar) =
+        (HahnSeries.C (thetaClosed F) : LaurentSeries Ubar) ^ ((p ^ f) ^ j) := by
+      rw [hθpow, ← LaurentSeries.algebraMap_apply (Ubar)
+        (thetaClosed F ^ ((p ^ f) ^ j)), map_pow,
+        LaurentSeries.algebraMap_apply (Ubar)]
+    have hθfun : (fun j => HahnSeries.C (thetaClosed F ^ p ^ (f * j))) =
+        fun j => HahnSeries.C (thetaClosed F) ^ ((p ^ f) ^ j) := funext hθC
+    rw [hθfun]
+    have hβ : (HahnSeries.C (β i ^ p ^ (f * h)) : LaurentSeries Ubar) =
+        (HahnSeries.C (β i) : LaurentSeries Ubar) ^ ((p ^ f) ^ h) := by
+      rw [hpow, ← LaurentSeries.algebraMap_apply (Ubar) (β i ^ ((p ^ f) ^ h)),
+        map_pow, LaurentSeries.algebraMap_apply (Ubar)]
+    rw [hβ]
+    exact pow_div_forward_denom_eq_term (p ^ f)
+      (HahnSeries.C (thetaClosed F)) tFormal (HahnSeries.C (β i)) h
+  congr 1
+  · apply Finset.sum_congr rfl
+    intro i _
+    congr 1
+    apply Finset.sum_congr rfl
+    intro h _
+    exact hterm i h
+
+end ClosedInterpolation
+
 end PellarinFormalEval
 end Positive
 end FormalDerivativeSchanuel
