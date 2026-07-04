@@ -78,8 +78,27 @@ theorem ratFunc_fermat_height_false {n : ℕ} {u v : F⟮X⟯}
     mul_nonneg hcoeff hheight
   linarith
 
+/-- 若曲线的两图算术亏格低于费马曲线的亏格门槛，则不存在所设想的正次数坐标映射。
+
+这里仍把 `e ≥ 1` 与 `h(u,v)=n*e` 显式列为输入；`g_F=(n-1)(n-2)/2`
+对应的条件是 `2g_a-2 < n(n-3)`。 -/
+theorem fermat_no_positive_degree_of_low_genus (D : K → K) (hD : IsDerivation D)
+    (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
+    {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) {n : ℕ} (hn : 3 ≤ n)
+    (h : u ^ n + v ^ n = 1) (hW : D (u ^ n) ≠ 0) {e : ℤ}
+    (he : poleHeight F K u v = (n : ℤ) * e) (hepos : 1 ≤ e)
+    (hgen : 2 * twoChartArithmeticGenus F K - 2 < (n : ℤ) * (n - 3)) : False := by
+  have hbound := fermat_mapping_degree_bound F K D hD hDmap hu hv hn h hW he
+  have hnonneg : 0 ≤ (n : ℤ) * (n - 3) := by
+    have hn' : (3 : ℤ) ≤ n := by exact_mod_cast hn
+    nlinarith
+  have hmul : (n : ℤ) * (n - 3) ≤ (n : ℤ) * (n - 3) * e := by
+    nlinarith
+  linarith
+
 #print axioms ratFunc_fermat_height_false
 #print axioms fermat_mapping_degree_bound
+#print axioms fermat_no_positive_degree_of_low_genus
 
 end
 
