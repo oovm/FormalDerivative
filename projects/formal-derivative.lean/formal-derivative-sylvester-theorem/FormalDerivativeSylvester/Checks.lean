@@ -167,3 +167,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_case3A14b_hard_b_one_local_system
 #print axioms FormalDerivativeSylvester.no_case3A14b_hard_local_system
 #print axioms FormalDerivativeSylvester.no_case3A14b_local_system
+#print axioms FormalDerivativeSylvester.case3B4_mixedC_arithmetic
+#print axioms FormalDerivativeSylvester.case3B4_mixedC_s_row_reduction
+#print axioms FormalDerivativeSylvester.no_case3B4_mixedC_local_system
