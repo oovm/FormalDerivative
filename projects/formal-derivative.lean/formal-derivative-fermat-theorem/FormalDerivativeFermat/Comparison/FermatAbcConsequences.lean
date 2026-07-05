@@ -45,7 +45,7 @@ theorem minOrderDegree_nonpos (u v : K) : minOrderDegree F K u v 1 ≤ 0 := by
   exact mul_nonpos_of_nonpos_of_nonneg (divisorMin_apply_le_zero F K u v P)
     (Int.natCast_nonneg (placeDegreeFull F K P))
 
-/-- 极点高度非负。 -/
+/-- abc 最小阶高度非负。 -/
 theorem poleHeight_nonneg (u v : K) : 0 ≤ poleHeight F K u v := by
   exact neg_nonneg.mpr (minOrderDegree_nonpos F K u v)
 
