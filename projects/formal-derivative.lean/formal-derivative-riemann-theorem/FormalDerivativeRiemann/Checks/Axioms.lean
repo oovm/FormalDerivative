@@ -1952,6 +1952,17 @@ open FormalDerivativeRiemann
 -- 一般 m 的 Newton 逆根上界（逻辑块 S91）
 #print axioms FormalDerivativeRiemann.Kummer.norm_alphaFamK_le_sqrt_of_BQ_gen
 
+-- 一般互素次数分裂模型的首项系数（逻辑块 S92）
+#print axioms FormalDerivativeRiemann.Kummer.sum_psi_gauss_prod_coprime_gen
+#print axioms FormalDerivativeRiemann.Kummer.inv_pow_ne_one_of_pow_ne_one
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_split_coprime
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_split_coprime_of_BQ
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_critical_line_split_coprime_of_BQ
+#print axioms FormalDerivativeRiemann.Kummer.generalKummerZetaFun_eq_zero_iff
+#print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_zero_RH_split
+#print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_critical_line_split
+#print axioms FormalDerivativeRiemann.Kummer.ZKserG_eq_ratio_split_coprime
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
