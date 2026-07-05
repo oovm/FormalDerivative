@@ -9,7 +9,8 @@ import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
 
 `(n-3) h(u) ≤ 2*twoChartArithmeticGenus - 2`，
 
-其中 `h(u) = -minOrderDegree u v 1` 是极点高度的除子形式。
+其中 `h(u,v) = -minOrderDegree u v 1` 是 abc 最小阶高度。
+它与通常“极点正部除子次数”的逐点等同在费马关系下应另行证明；本文件不把该等同作为已验收结果。
 本文件只使用现有两图算术亏格；一般几何亏格与映射次数 `e` 的识别另属后续工作。
 -/
 
@@ -167,7 +168,8 @@ theorem minOrderDegree_pow_right {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) (n : �
   unfold minOrderDegree
   rw [divisorMin_pow_right F K hu hv n, fullDivisorDegree_nsmul]
 
-/-- 极点高度 `h(u,v)=-minOrderDegree u v 1`。 -/
+/-- abc 最小阶高度 `h(u,v)=-minOrderDegree u v 1`。
+它是通常极点次数的候选除子形式；与正部次数的等同需另证。 -/
 noncomputable def poleHeight (u v : K) : ℤ := -minOrderDegree F K u v 1
 
 /-- 幂次解的高度齐次性。 -/
@@ -190,7 +192,7 @@ theorem spreadDegree_pow_eq_three_mul_poleHeight {u v : K}
 /-- **特征零费马高度界（两图算术亏格形式）**。
 
 若 `D(u^n) ≠ 0`（特征零且 `u^n` 非常数时成立），则
-`(n-3) h(u,v) ≤ 2g_a-2`，其中 `h(u,v)` 是极点高度。 -/
+`(n-3) h(u,v) ≤ 2g_a-2`，其中 `h(u,v)=poleHeight u v` 是 abc 最小阶高度。 -/
 theorem fermat_height_bound (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
     {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) {n : ℕ} (hn : 3 ≤ n)
