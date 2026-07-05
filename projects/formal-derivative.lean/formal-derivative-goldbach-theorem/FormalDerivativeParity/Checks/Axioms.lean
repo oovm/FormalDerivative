@@ -386,3 +386,7 @@ open FormalDerivativeParity
 #print axioms sum_chiTilde_sq_traceFiber
 #print axioms card_traceNormFiber_eq
 #print axioms card_traceNormFiber_closed
+#print axioms exists_irreducible_dvd_natDegree_le_half
+#print axioms irreducible_iff_no_small_irreducible_factor
+#print axioms cubeHitAt_iff_no_small_factor
+#print axioms cubeHit_iff_no_small_factor
