@@ -10,7 +10,7 @@ import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
 `(n-3) h(u) ≤ 2*twoChartArithmeticGenus - 2`，
 
 其中 `h(u,v) = -minOrderDegree u v 1` 是 abc 最小阶高度。
-它与通常“极点正部除子次数”的逐点等同在费马关系下应另行证明；本文件不把该等同作为已验收结果。
+在 `FermatAbcConsequences` 中，费马关系将进一步证明它等于通常真实除子的负极部次数。
 本文件只使用现有两图算术亏格；一般几何亏格与映射次数 `e` 的识别另属后续工作。
 -/
 
@@ -169,7 +169,7 @@ theorem minOrderDegree_pow_right {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) (n : �
   rw [divisorMin_pow_right F K hu hv n, fullDivisorDegree_nsmul]
 
 /-- abc 最小阶高度 `h(u,v)=-minOrderDegree u v 1`。
-它是通常极点次数的候选除子形式；与正部次数的等同需另证。 -/
+在费马关系下它等于 `FermatAbcConsequences.poleDegree u`。 -/
 noncomputable def poleHeight (u v : K) : ℤ := -minOrderDegree F K u v 1
 
 /-- 幂次解的高度齐次性。 -/
