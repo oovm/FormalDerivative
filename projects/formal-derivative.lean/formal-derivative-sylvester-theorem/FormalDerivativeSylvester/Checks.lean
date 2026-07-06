@@ -170,3 +170,7 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.case3B4_mixedC_arithmetic
 #print axioms FormalDerivativeSylvester.case3B4_mixedC_s_row_reduction
 #print axioms FormalDerivativeSylvester.no_case3B4_mixedC_local_system
+#print axioms FormalDerivativeSylvester.case3A13b_exponent_classification
+#print axioms FormalDerivativeSylvester.case3A13b_two_delta_le_of_row
+#print axioms FormalDerivativeSylvester.case3A13b_oddPerfect_congr
+#print axioms FormalDerivativeSylvester.no_case3A13b_local_system
