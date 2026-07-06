@@ -1,5 +1,6 @@
 import FormalDerivativeParity.Problems.F3HitSieve
 import FormalDerivativeParity.Problems.F3TraceNormCount
+import FormalDerivativeParity.Problems.F3WindowRuleParts
 import Mathlib
 
 set_option linter.style.haveILetI false
@@ -223,5 +224,112 @@ theorem cubeHit_iff_no_small_factor {n k : ℕ} [NeZero n]
   · intro hno H hH hHdeg
     exact (cubeHitAt_iff_no_small_factor hk hn hnh H hH hHdeg).mpr
       (hno H hH hHdeg)
+
+/-- 合法高次端在底域点 $a$ 的取值等于 $a-\beta$ 的范数（$n$ 奇）。 -/
+theorem minpoly_eval_eq_norm_sub {n k : ℕ} [NeZero n]
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (β : FiniteField.Extension (ZMod 3) 3 n)
+    (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1)
+    (a : ZMod 3) :
+    (minpoly (ZMod 3) β).eval a = Algebra.norm (ZMod 3)
+      (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hn0 : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  have hfr : Module.finrank (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) = n := by
+    have := FiniteField.finrank_zmod_extension (k := ZMod 3) (p := 3) (n := n)
+    simpa using this
+  have h3card : Nat.card (ZMod 3) = 3 := by
+    rw [Nat.card_eq_fintype_card, ZMod.card]
+  have hsum : ∑ i ∈ Finset.range n, 3 ^ i = (3 ^ n - 1) / 2 :=
+    sum_pow_three' n
+  have hnorm := FiniteField.algebraMap_norm_eq_pow_sum (K := ZMod 3)
+    (L := FiniteField.Extension (ZMod 3) 3 n)
+    (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β)
+  rw [hfr, h3card, hsum] at hnorm
+  apply (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)).injective
+  rw [hnorm]
+  have hroots := map_minpoly_eq_prod_orbit hk hn β htr
+  have heval : algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
+      ((minpoly (ZMod 3) β).eval a) =
+      ∏ i ∈ Finset.range n,
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β ^ 3 ^ i) := by
+    rw [← Polynomial.eval₂_at_apply, ← eval_map, hroots]
+    simp [eval_prod, eval_sub, eval_X, eval_C, eval_pow]
+  rw [heval]
+  have hnpow : (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β) ^
+      ((3 ^ n - 1) / 2) =
+      ∏ i ∈ Finset.range n,
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β) ^ 3 ^ i := by
+    rw [← hsum, Finset.prod_pow_eq_pow_sum]
+  rw [hnpow]
+  have hfix : ∀ i : ℕ,
+      algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a ^ 3 ^ i =
+        algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a := by
+    intro i
+    induction i with
+    | zero =>
+        rw [show (3 : ℕ) ^ 0 = 1 from rfl, pow_one]
+    | succ i ih =>
+        calc algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a ^ 3 ^ (i + 1)
+            = (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a ^ 3 ^ i) ^ 3 := by
+              rw [pow_succ, pow_mul]
+          _ = algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a ^ 3 := by rw [ih]
+          _ = algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a := by
+              rw [← map_pow, zmod3_cube_self]
+  haveI : CharP (FiniteField.Extension (ZMod 3) 3 n) 3 :=
+    (Algebra.charP_iff (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) 3).mp
+      (ZMod.charP 3)
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [sub_pow_char_pow, hfix]
+
+/-- 低次端在 $a$ 处有根 iff $N(a-\beta)=H(a)^3$。 -/
+theorem cubeLowEnd_isRoot_iff_norm {n k : ℕ} [NeZero n]
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (β : FiniteField.Extension (ZMod 3) 3 n)
+    (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1)
+    (H : (ZMod 3)[X]) (a : ZMod 3) :
+    (H ^ 3 - minpoly (ZMod 3) β).IsRoot a ↔
+      Algebra.norm (ZMod 3)
+          (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β) =
+        H.eval a ^ 3 := by
+  rw [IsRoot.def, eval_sub, eval_pow]
+  rw [minpoly_eval_eq_norm_sub hk hn β htr a]
+  exact sub_eq_zero.trans eq_comm
+
+/-- 低次端被一次式 $X-a$ 整除 iff 同一范数方程成立。 -/
+theorem cubeLowEnd_X_sub_C_dvd_iff_norm {n k : ℕ} [NeZero n]
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (β : FiniteField.Extension (ZMod 3) 3 n)
+    (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1)
+    (H : (ZMod 3)[X]) (a : ZMod 3) :
+    X - C a ∣ H ^ 3 - minpoly (ZMod 3) β ↔
+      Algebra.norm (ZMod 3)
+          (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β) =
+        H.eval a ^ 3 := by
+  rw [dvd_iff_isRoot, cubeLowEnd_isRoot_iff_norm hk hn β htr H a]
+
+/-- **一次因子候选数**：固定 $a\in\mathbb F_3$，迹 $1$ 的合法高次端中
+使 $X-a\mid H^3-Q_\beta$ 的 $\beta$ 恰组成块16的迹-范数纤维，
+$c=H(a)^3$。 -/
+theorem card_linearFactorFiber {n k : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (H : (ZMod 3)[X]) (a : ZMod 3) :
+    ((traceOneSet n).filter fun β => X - C a ∣ H ^ 3 - minpoly (ZMod 3) β).card =
+      (traceNormFiberSet n 1 (H.eval a ^ 3)
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a)).card := by
+  have htrace : traceOneSet n = traceFiberSet n 1 := by
+    apply Finset.ext
+    intro β
+    simp [traceOneSet, traceFiberSet]
+  rw [htrace, traceNormFiberSet]
+  congr 1
+  apply Finset.filter_congr
+  intro β hβ
+  have hβone : β ∈ traceOneSet n := by rw [htrace]; exact hβ
+  have hβtr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1 :=
+    mem_traceOneSet β |>.mp hβone
+  exact cubeLowEnd_X_sub_C_dvd_iff_norm hk hn β hβtr H a
 
 end FormalDerivativeParity
