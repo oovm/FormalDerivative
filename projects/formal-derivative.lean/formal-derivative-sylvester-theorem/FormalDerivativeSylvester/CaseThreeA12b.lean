@@ -1,3 +1,4 @@
+import FormalDerivativeSylvester.CaseThreeA12a
 import FormalDerivativeSylvester.CaseThreeDerivativeGaps
 
 set_option maxHeartbeats 6400000
@@ -117,6 +118,97 @@ theorem no_case3A12b_local_system
       _ = (a4 + b4) * P.natDegree + c4 * R.natDegree := by rw [Nat.add_mul]
       _ = A * δ + c4 * R.natDegree := by simp [A, δ]
   exact case3A12b_even_c4_arithmetic hD hRSlt hSdeg hder
+
+/-- **3A12b 的完整二进制入口。** `d2=1` 时次数方程迫使 `d1=0,c1=1`；
+`d2=0,d1=1` 时交换 P/Q，并按 `c1=0/1` 归入 3A12a 或本文件的已证形状。 -/
+theorem no_case3A12b_binary_local_system
+    (hPerfect : OddPerfectPolynomial
+      (P ^ (2 * a) * (Q ^ (2 * b) * R ^ (2 * c) * S ^ (2 * d))) hF)
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S)
+    (hPQdeg : P.natDegree = Q.natDegree)
+    (hPRlt : P.natDegree < R.natDegree)
+    (hRSlt : R.natDegree < S.natDegree)
+    (ha0 : 0 < a) (hb0 : 0 < b) (hc0 : 0 < c) (hd0 : 0 < d)
+    (hE1 : geomSum P (2 * a) = Q * R ^ c1 * S ^ d1)
+    (hE2 : geomSum Q (2 * b) = P * R * S ^ d2)
+    (hE3 : geomSum R (2 * c) = P ^ a3 * Q ^ b3 * S)
+    (hE4 : geomSum S (2 * d) = P ^ a4 * Q ^ b4 * R ^ c4) : False := by
+  have hEqP : geomSum P (2 * a) = Q ^ 1 * R ^ c1 * S ^ d1 := by simpa using hE1
+  have hEqQ : geomSum Q (2 * b) = P ^ 1 * R ^ 1 * S ^ d2 := by simpa using hE2
+  have hEqR : geomSum R (2 * c) = P ^ a3 * Q ^ b3 * S ^ 1 := by simpa using hE3
+  obtain ⟨_hd, hdsum, _hd1, hd2le, _hd3le⟩ := case3_d_eq_one
+    hPerfect hP hPM hQ hQM hR hRM hS hSM
+    hPQ hPR hPS hQR hQS hRS hPQdeg hPRlt hRSlt
+    ha0 hb0 hc0 hd0 hEqP hEqQ hEqR
+  have hdsum' : d1 + d2 = 1 := by omega
+  have hc1le : c1 ≤ 1 := by
+    have hbound := exponent_le_one_of_geomSum_eq_three_pow_degree_le
+      hP hPM hQ hQM hR hRM hS hSM hPQ hPR hPS
+      hPQdeg.le hPRlt.le (hPRlt.le.trans hRSlt.le) ha0 hEqP
+    exact hbound.2.1
+  obtain ⟨hdegP, _hdegQ, _hdegR, _hdegS⟩ := four_natDegree_equations_of_local_eq
+    hP hPM hQ hQM hR hRM hS hSM hPQdeg hEqP hEqQ hEqR hE4
+  simp only [Nat.one_mul] at hdegP
+  by_cases hd2 : d2 = 1
+  · have hd1 : d1 = 0 := by omega
+    have hc1 : c1 = 1 := by
+      by_contra hne
+      have hc10 : c1 = 0 := by omega
+      rw [hc10, hd1] at hdegP
+      simp only [Nat.zero_mul, add_zero] at hdegP
+      have h2a : 2 * a = 1 := by
+        apply Nat.mul_right_cancel (natDegree_pos_of_monic_irreducible hP hPM)
+        simpa using hdegP
+      omega
+    subst c1
+    subst d1
+    subst d2
+    exact no_case3A12b_local_system
+      hPerfect hP hPM hQ hQM hR hRM hS hSM
+      hPQ hPR hPS hQR hQS hRS hPQdeg hPRlt hRSlt ha0 hb0 hc0 hd0
+      (by simpa using hE1) (by simpa using hE2) hE3 hE4
+  · have hd20 : d2 = 0 := by omega
+    have hd1 : d1 = 1 := by omega
+    subst d1
+    subst d2
+    let G := Q ^ (2 * b) * (P ^ (2 * a) * R ^ (2 * c) * S ^ (2 * d))
+    have hFG : P ^ (2 * a) * (Q ^ (2 * b) * R ^ (2 * c) * S ^ (2 * d)) = G := by
+      dsimp [G]
+      ring
+    have hG0 : G ≠ 0 := by rw [← hFG]; exact hF
+    have hPerfectG : OddPerfectPolynomial G hG0 := hPerfect.cast hFG
+    have hE3swap : geomSum R (2 * c) = Q ^ b3 * P ^ a3 * S := by
+      rw [hE3]
+      ring
+    have hE4swap : geomSum S (2 * d) = Q ^ b4 * P ^ a4 * R ^ c4 := by
+      rw [hE4]
+      ring
+    rcases Nat.lt_or_ge c1 1 with hc1lt | hc1ge
+    · have hc10 : c1 = 0 := by omega
+      subst c1
+      exact no_case3A12a_local_system
+        (P := Q) (Q := P) (a := b) (b := a) (c := c) (d := d)
+        (a3 := b3) (b3 := a3) (a4 := b4) (b4 := a4)
+        hPerfectG hQ hQM hP hPM hR hRM hS hSM
+        (fun h => hPQ h.symm) hQR hQS hPR hPS hRS
+        hPQdeg.symm (by rw [← hPQdeg]; exact hPRlt) hRSlt
+        hb0 ha0 hc0 hd0
+        (by simpa using hE2) (by simpa using hE1) hE3swap hE4swap
+    · have hc11 : c1 = 1 := by omega
+      subst c1
+      exact no_case3A12b_local_system
+        (P := Q) (Q := P) (a := b) (b := a) (c := c) (d := d)
+        (a3 := b3) (b3 := a3) (a4 := b4) (b4 := a4)
+        hPerfectG hQ hQM hP hPM hR hRM hS hSM
+        (fun h => hPQ h.symm) hQR hQS hPR hPS hRS
+        hPQdeg.symm (by rw [← hPQdeg]; exact hPRlt) hRSlt
+        hb0 ha0 hc0 hd0
+        (by simpa using hE2) (by simpa using hE1) hE3swap hE4swap
 
 end
 
