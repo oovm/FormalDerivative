@@ -227,7 +227,7 @@ theorem gaussSum_mul_flip {n : ℕ} [NeZero n]
         rw [chiTilde_one, one_mul]
 
 /-- $\sum_{i<n}3^i=(3^n-1)/2$。 -/
-private lemma sum_pow_three' (n : ℕ) :
+lemma sum_pow_three' (n : ℕ) :
     (∑ i ∈ Finset.range n, (3 : ℕ) ^ i) = (3 ^ n - 1) / 2 := by
   have key : ∀ m : ℕ, (∑ i ∈ Finset.range m, (3 : ℕ) ^ i) * 2 + 1 = 3 ^ m := by
     intro m
