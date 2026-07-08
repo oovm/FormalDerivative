@@ -177,3 +177,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_case3A12a_binary_local_system
 #print axioms FormalDerivativeSylvester.no_case3A12b_binary_local_system
 #print axioms FormalDerivativeSylvester.no_normOddPerfectIdeal
+#print axioms FormalDerivativeSylvester.prime_data_of_mem_primeSupport
+#print axioms FormalDerivativeSylvester.exists_even_four_pow_of_support
