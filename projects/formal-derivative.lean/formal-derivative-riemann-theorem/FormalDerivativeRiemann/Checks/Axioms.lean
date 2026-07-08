@@ -1980,6 +1980,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_critical_line
 #print axioms FormalDerivativeRiemann.Kummer.kummerCurveZeta_eq_rat_coprime
 
+-- 任意有限域底域的塔下降逆根上界（逻辑块 S96）
+#print axioms FormalDerivativeRiemann.Kummer.norm_alphaFamK_le_sqrt_allQ_coprime
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
