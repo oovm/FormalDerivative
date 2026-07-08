@@ -176,3 +176,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_case3A13b_local_system
 #print axioms FormalDerivativeSylvester.no_case3A12a_binary_local_system
 #print axioms FormalDerivativeSylvester.no_case3A12b_binary_local_system
+#print axioms FormalDerivativeSylvester.no_normOddPerfectIdeal

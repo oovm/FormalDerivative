@@ -51,6 +51,7 @@ import FormalDerivativeSylvester.MinimalDegreePrimes
 import FormalDerivativeSylvester.FourPrimeSupport
 import FormalDerivativeSylvester.FourSupportDegreeConfiguration
 import FormalDerivativeSylvester.IdealNorm
+import FormalDerivativeSylvester.FunctionFieldContract
 import FormalDerivativeSylvester.ThreePrimeSum
 
 /-!
