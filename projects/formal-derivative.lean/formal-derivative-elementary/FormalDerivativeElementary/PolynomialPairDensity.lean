@@ -235,6 +235,117 @@ theorem card_polynomialPairModulusQuotient (z : ℕ) :
       (Fintype.card F : ℕ) ^ (polynomialPairModulus F z).natDegree :=
   card_polynomialQuotient_span_of_ne_zero F _ (ne_zero_polynomialPairModulus F z)
 
+section DivisionFibers
+
+variable {M : F[X]} (hM : M.Monic) {D e : ℕ} (hD : M.natDegree = D)
+
+include hM hD
+
+theorem degree_lt_of_mem_degreeLT_D (r : Polynomial.degreeLT F D) :
+    (r : F[X]).degree < M.degree := by
+  by_cases hr0 : (r : F[X]) = 0
+  · rw [hr0, Polynomial.degree_zero]
+    rw [Polynomial.degree_eq_natDegree hM.ne_zero]
+    exact WithBot.bot_lt_coe M.natDegree
+  · have hrdeg : (r : F[X]).natDegree < D :=
+      (Polynomial.natDegree_lt_iff_degree_lt hr0).mpr (Polynomial.mem_degreeLT.mp r.2)
+    rw [Polynomial.degree_eq_natDegree hr0,
+      Polynomial.degree_eq_natDegree hM.ne_zero, hD]
+    exact WithBot.coe_lt_coe.mpr hrdeg
+
+/-- 首一多项式除法把次数 `<D+e` 的多项式分解为余数与次数 `<e` 的商。 -/
+def polynomialDivModEquiv (d : ℕ) (hd : d = D + e) :
+    Polynomial.degreeLT F d ≃ Polynomial.degreeLT F D × Polynomial.degreeLT F e where
+  toFun f :=
+    (⟨(f : F[X]) %ₘ M, by
+      rw [Polynomial.mem_degreeLT]
+      have hrem := Polynomial.degree_modByMonic_lt (f : F[X]) hM
+      rw [Polynomial.degree_eq_natDegree hM.ne_zero, hD] at hrem
+      exact hrem.trans_le (le_refl (D : WithBot ℕ))⟩,
+     ⟨(f : F[X]) /ₘ M, by
+      rw [Polynomial.mem_degreeLT]
+      by_cases hq : (f : F[X]) /ₘ M = 0
+      · rw [hq, Polynomial.degree_zero]
+        exact WithBot.bot_lt_coe e
+      · have hqdeg : ((f : F[X]) /ₘ M).natDegree =
+            (f : F[X]).natDegree - D := by
+          rw [Polynomial.natDegree_divByMonic (f : F[X]) hM, hD]
+        have hf0 : (f : F[X]) ≠ 0 := by
+          intro hf0
+          exact hq (by rw [hf0, Polynomial.zero_divByMonic])
+        have hfdeg : (f : F[X]).natDegree < d :=
+          (Polynomial.natDegree_lt_iff_degree_lt hf0).mpr
+            (Polynomial.mem_degreeLT.mp f.2)
+        have hfD : D ≤ (f : F[X]).natDegree := by
+          by_contra hltD
+          have hdegf : (f : F[X]).degree < M.degree := by
+            rw [Polynomial.degree_eq_natDegree hf0,
+              Polynomial.degree_eq_natDegree hM.ne_zero, hD]
+            exact WithBot.coe_lt_coe.mpr (lt_of_not_ge hltD)
+          exact hq ((Polynomial.divByMonic_eq_zero_iff hM).mpr hdegf)
+        have hqlt : ((f : F[X]) /ₘ M).natDegree < e := by
+          rw [hqdeg]
+          omega
+        exact (Polynomial.natDegree_lt_iff_degree_lt hq).mp hqlt⟩)
+  invFun rq :=
+    ⟨(rq.1 : F[X]) + M * (rq.2 : F[X]), by
+      rw [Polynomial.mem_degreeLT]
+      have hr : (rq.1 : F[X]).degree < M.degree :=
+        degree_lt_of_mem_degreeLT_D F hM hD rq.1
+      have hq : (M * (rq.2 : F[X])).degree < (D + e : ℕ) := by
+        by_cases hq0 : (rq.2 : F[X]) = 0
+        · rw [hq0, mul_zero, Polynomial.degree_zero]
+          exact WithBot.bot_lt_coe _
+        · have hqdeg : (rq.2 : F[X]).natDegree < e :=
+            (Polynomial.natDegree_lt_iff_degree_lt hq0).mpr
+              (Polynomial.mem_degreeLT.mp rq.2.2)
+          have hprod0 : M * (rq.2 : F[X]) ≠ 0 := mul_ne_zero hM.ne_zero hq0
+          rw [Polynomial.degree_eq_natDegree hprod0, Polynomial.natDegree_mul hM.ne_zero hq0, hD]
+          exact WithBot.coe_lt_coe.mpr (Nat.add_lt_add_left hqdeg D)
+      by_cases he0 : e = 0
+      · subst e
+        have hqzero : (rq.2 : F[X]) = 0 := by
+          by_contra hqne
+          have hqdeg : (rq.2 : F[X]).natDegree < 0 :=
+            (Polynomial.natDegree_lt_iff_degree_lt hqne).mpr
+              (Polynomial.mem_degreeLT.mp rq.2.2)
+          omega
+        rw [hqzero, mul_zero, add_zero]
+        exact hr.trans_le (by
+          rw [Polynomial.degree_eq_natDegree hM.ne_zero, hD, hd]
+          exact le_refl (D : WithBot ℕ))
+      · have hepos : 0 < e := Nat.pos_of_ne_zero he0
+        by_cases hq0 : (rq.2 : F[X]) = 0
+        · rw [hq0, mul_zero, add_zero]
+          exact hr.trans (by
+            rw [Polynomial.degree_eq_natDegree hM.ne_zero, hD, hd]
+            exact WithBot.coe_lt_coe.mpr (Nat.lt_add_of_pos_right hepos))
+        · have hq0ne : (rq.2 : F[X]) ≠ 0 := hq0
+          have hproddeg : M.degree ≤ (M * (rq.2 : F[X])).degree := by
+            rw [Polynomial.degree_eq_natDegree hM.ne_zero,
+              Polynomial.degree_eq_natDegree (mul_ne_zero hM.ne_zero hq0ne),
+              Polynomial.natDegree_mul hM.ne_zero hq0ne]
+            exact WithBot.coe_le_coe.mpr (Nat.le_add_right _ _)
+          have hadd : (rq.1 : F[X]).degree < (M * (rq.2 : F[X])).degree :=
+            lt_of_lt_of_le hr hproddeg
+          rw [Polynomial.degree_add_eq_right_of_degree_lt hadd]
+          exact hq.trans_le (by rw [hd])⟩
+  left_inv f := by
+    apply Subtype.ext
+    exact (Polynomial.modByMonic_add_div (f : F[X]) M)
+  right_inv rq := by
+    apply Prod.ext
+    · apply Subtype.ext
+      have hdecomp : ((rq.1 : F[X]) + M * (rq.2 : F[X])) %ₘ M = (rq.1 : F[X]) :=
+        (Polynomial.div_modByMonic_unique (rq.2 : F[X]) (rq.1 : F[X]) hM
+          ⟨rfl, degree_lt_of_mem_degreeLT_D F hM hD rq.1⟩).2
+      exact hdecomp
+    · apply Subtype.ext
+      exact (Polynomial.div_modByMonic_unique (rq.2 : F[X]) (rq.1 : F[X]) hM
+        ⟨rfl, degree_lt_of_mem_degreeLT_D F hM hD rq.1⟩).1
+
+end DivisionFibers
+
 end
 
 end FormalDerivativeElementary
