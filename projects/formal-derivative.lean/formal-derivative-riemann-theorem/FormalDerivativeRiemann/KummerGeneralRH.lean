@@ -22,6 +22,30 @@ open scoped BigOperators
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
+/-- 逐根上界与首项乘积达到上界时，所有逆根模长恰为 `√q`。 -/
+theorem LpolyGenR_root_normSq_of_norm_bounds {m d : ℕ} {D : F[X]}
+    (hd1 : 1 ≤ d) (hd2 : 2 ≤ d) {φ : Xm F m}
+    (hup : ∀ i, ‖alphaFamK φ D d i‖ ≤ Real.sqrt (Fintype.card F))
+    (hlead : ‖AQ (kummerRes φ.1 D) (d - 1)‖
+      = (Real.sqrt (Fintype.card F)) ^ (d - 1))
+    {u : ℂ} (hu : (LpolyGenR φ D d).eval u = 0) :
+    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+  classical
+  have hlen : (RpolyK φ D d).roots.toList.length = d - 1 := by
+    rw [Multiset.length_toList, card_roots_RpolyK φ D hd1]
+  haveI : Nonempty (Fin (RpolyK φ D d).roots.toList.length) :=
+    ⟨⟨0, by rw [hlen]; exact Nat.sub_pos_of_lt hd2⟩⟩
+  have hcardι : Fintype.card (Fin (RpolyK φ D d).roots.toList.length) = d - 1 := by
+    rw [Fintype.card_fin, hlen]
+  have hprod : ∏ i, ‖alphaFamK φ D d i‖
+      = (Real.sqrt (Fintype.card F)) ^ Fintype.card
+          (Fin (RpolyK φ D d).roots.toList.length) := by
+    rw [prod_norm_alphaFamK, norm_roots_prod_K φ D hd1, hcardι, hlead]
+  have hqpos : (0 : ℝ) < Fintype.card F := by exact_mod_cast Fintype.card_pos
+  refine normSq_eq_inv_of_split_prod hqpos (alphaFamK φ D d) hup hprod ?_
+  rw [← eval_eq_prod_alphaFamK φ D hd1 u]
+  exact hu
+
 /-- **任意平方自由首一 `D` 的一般 Kummer L 因子零点模长**。 -/
 theorem LpolyGenR_root_normSq_coprime_of_BQ
     {m d g Ag s t : ℕ} {D : F[X]}
@@ -41,27 +65,13 @@ theorem LpolyGenR_root_normSq_coprime_of_BQ
   have hφ1val : φ.1 ≠ 1 := fun h => hφ1 (Subtype.ext h)
   have hup := norm_alphaFamK_le_sqrt_of_BQ_gen p hDmonic hD hd1 hco hm hg hg1 hAg
     hcop hL hs ht hgpow hcard hφ1
-  have hlen : (RpolyK φ D d).roots.toList.length = d - 1 := by
-    rw [Multiset.length_toList, card_roots_RpolyK φ D hd1]
   have hd2 : 2 ≤ d := by
     by_contra h
     have hd1' : d = 1 := by omega
     rw [hd1', Nat.sub_self, mul_zero] at hg
     omega
-  haveI : Nonempty (Fin (RpolyK φ D d).roots.toList.length) :=
-    ⟨⟨0, by rw [hlen]; exact Nat.sub_pos_of_lt hd2⟩⟩
-  have hcardι : Fintype.card (Fin (RpolyK φ D d).roots.toList.length) = d - 1 := by
-    rw [Fintype.card_fin, hlen]
-  have hlead := norm_AQ_leading_of_squarefree_coprime p hDmonic hD hd1 hco
-    (by omega) hsf hφ1
-  have hprod : ∏ i, ‖alphaFamK φ D d i‖
-      = (Real.sqrt (Fintype.card F)) ^ Fintype.card
-          (Fin (RpolyK φ D d).roots.toList.length) := by
-    rw [prod_norm_alphaFamK, norm_roots_prod_K φ D hd1, hcardι, hlead]
-  have hqpos : (0 : ℝ) < Fintype.card F := by exact_mod_cast Fintype.card_pos
-  refine normSq_eq_inv_of_split_prod hqpos (alphaFamK φ D d) hup hprod ?_
-  rw [← eval_eq_prod_alphaFamK φ D hd1 u]
-  exact hu
+  exact LpolyGenR_root_normSq_of_norm_bounds hd1 hd2 hup
+    (norm_AQ_leading_of_squarefree_coprime p hDmonic hD hd1 hco (by omega) hsf hφ1) hu
 
 /-- **任意平方自由首一 `D` 的临界线形式**。 -/
 theorem LpolyGenR_critical_line_coprime_of_BQ

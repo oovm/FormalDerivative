@@ -154,5 +154,61 @@ theorem norm_alphaFamK_le_sqrt_allQ_coprime
   rw [norm_pow, hsqrtFN] at hi
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (Real.sqrt_nonneg _) hNpos.ne').mp hi
 
+/-- **任意有限域底域上的 Kummer L 因子零点模长**。 -/
+theorem LpolyGenR_root_normSq_allQ_coprime
+    {m d g Ag : ℕ} {D : F[X]}
+    (p : ℕ) [Fact p.Prime] [CharP F p]
+    (hDmonic : D.Monic) (hD : D.natDegree = d) (hsf : Squarefree D)
+    (hd1 : 1 ≤ d) (hco : Nat.Coprime m d) (hm : 2 ≤ m)
+    (hg : 2 * g = (m - 1) * (d - 1)) (hg1 : 1 ≤ g)
+    (hAg : 2 * Ag = m * (m - 1)) (hcop : Nat.Coprime p m)
+    {φ : Xm F m} (hφ1 : φ ≠ 1) {u : ℂ}
+    (hu : (LpolyGenR φ D d).eval u = 0) :
+    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+  have hd2 : 2 ≤ d := by
+    by_contra h
+    have hd1' : d = 1 := by omega
+    rw [hd1', Nat.sub_self, mul_zero] at hg
+    omega
+  exact LpolyGenR_root_normSq_of_norm_bounds hd1 hd2
+    (norm_alphaFamK_le_sqrt_allQ_coprime p hDmonic hD hd1 hco hm hg hg1 hAg hcop hφ1)
+    (norm_AQ_leading_of_squarefree_coprime p hDmonic hD hd1 hco (by omega) hsf hφ1) hu
+
+/-- **任意有限域底域上的 Kummer ζ 零点模长**。 -/
+theorem generalKummer_zeta_zero_RH_allQ
+    {m d g Ag : ℕ} {D : F[X]}
+    (p : ℕ) [Fact p.Prime] [CharP F p]
+    (hDmonic : D.Monic) (hD : D.natDegree = d) (hsf : Squarefree D)
+    (hd1 : 1 ≤ d) (hco : Nat.Coprime m d) (hm : 2 ≤ m)
+    (hg : 2 * g = (m - 1) * (d - 1)) (hg1 : 1 ≤ g)
+    (hAg : 2 * Ag = m * (m - 1)) (hcop : Nat.Coprime p m)
+    {u : ℂ} (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : generalKummerZetaFun (k := F) m d D u = 0) :
+    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+  have hprod := (generalKummerZetaFun_eq_zero_iff hu huq).mp hZ
+  obtain ⟨φ, hφs, hφ0⟩ := Finset.prod_eq_zero_iff.mp hprod
+  rw [sK, Finset.mem_erase] at hφs
+  obtain ⟨hne, -⟩ := hφs
+  have hφ1 : φ ≠ 1 := by
+    intro h
+    exact hne (Subtype.ext (congrArg Subtype.val h))
+  exact LpolyGenR_root_normSq_allQ_coprime p hDmonic hD hsf hd1 hco hm hg hg1 hAg
+    hcop hφ1 hφ0
+
+/-- **任意有限域底域上的 Kummer ζ 临界线**。 -/
+theorem generalKummer_zeta_critical_line_allQ
+    {m d g Ag : ℕ} {D : F[X]}
+    (p : ℕ) [Fact p.Prime] [CharP F p]
+    (hDmonic : D.Monic) (hD : D.natDegree = d) (hsf : Squarefree D)
+    (hd1 : 1 ≤ d) (hco : Nat.Coprime m d) (hm : 2 ≤ m)
+    (hg : 2 * g = (m - 1) * (d - 1)) (hg1 : 1 ≤ g)
+    (hAg : 2 * Ag = m * (m - 1)) (hcop : Nat.Coprime p m)
+    {u z : ℂ} (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : generalKummerZetaFun (k := F) m d D u = 0)
+    (hz : u = (Fintype.card F : ℂ) ^ (-z)) : z.re = 1 / 2 :=
+  critical_line_of_root_normSq (by exact_mod_cast Fintype.one_lt_card)
+    (generalKummer_zeta_zero_RH_allQ p hDmonic hD hsf hd1 hco hm hg hg1 hAg
+      hcop hu huq hZ) hz
+
 end Kummer
 end FormalDerivativeRiemann
