@@ -186,7 +186,7 @@ theorem fermat_poleDegree_bound (D : K → K) (hD : IsDerivation D)
     (h : u ^ n + v ^ n = 1) (hW : D (u ^ n) ≠ 0) :
     ((n : ℤ) - 3) * poleDegree F K u ≤
       2 * twoChartArithmeticGenus F K - 2 := by
-  have hbound := fermat_height_bound F K D hD hDmap hu hv hn h hW
+  have hbound := functionField_fermat_height_bound F K D hD hDmap hu hv hn h hW
   rwa [poleHeight_eq_poleDegree F K hu hv hn h] at hbound
 
 /-- **显式坐标次数形式的 `n(n-3)e` 界**。
@@ -208,7 +208,7 @@ theorem ratFunc_fermat_height_false {n : ℕ} {u v : F⟮X⟯}
     (hu : u ≠ 0) (hv : v ≠ 0) (hn : 3 ≤ n)
     (h : u ^ n + v ^ n = 1) (hW : ratFuncDerivative (F := F) (u ^ n) ≠ 0) :
     False := by
-  have hbound := fermat_height_bound F F⟮X⟯
+  have hbound := functionField_fermat_height_bound F F⟮X⟯
     (ratFuncDerivative (F := F)) (ratFuncDerivative_isDerivation F)
     (ratFuncDerivative_algebraMap F) hu hv hn h hW
   have hheight := poleHeight_nonneg F F⟮X⟯ u v
