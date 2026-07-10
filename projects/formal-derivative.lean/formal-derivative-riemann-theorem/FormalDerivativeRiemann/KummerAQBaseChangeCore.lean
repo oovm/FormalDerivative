@@ -69,22 +69,20 @@ theorem Pser_map_pow_eq_Pser_roots_K_of_BQ (K : Type*) [Field K] [Fintype K] [De
       sum_pow_roots_K ψ DK hposK hd1 hvanK j]
     rw [hBQ j, Nat.sub_add_cancel hN1]
 
-/-- **首项系数基变换下降核心**。 -/
-theorem norm_AQ_leading_of_base_change_core (K : Type*) [Field K] [Fintype K]
+/-- **Newton 基变换的多项式恒等式**：
+`∏_{α}(1−α^N u) = Lψ(D_K,u)` 作为形式幂级数成立。 -/
+theorem Lprod_map_pow_eq_LserGenR_of_base_change_core (K : Type*) [Field K] [Fintype K]
     [DecidableEq K] [Algebra k K] [CharP K p] {N : ℕ} [NeZero N]
-    (hcardK : Fintype.card K = Fintype.card k ^ N)
     {D : k[X]} (hD : D.Monic) {d m : ℕ} (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
     {φ : Xm k m} {ψ : Xm K m}
     (hBQ : ∀ j : ℕ, BQ (kummerRes ψ.1 (D.map (algebraMap k K))) (j + 1)
       = BQ (kummerRes φ.1 D) (N * (j + 1)))
     (hvan : ∀ n : ℕ, d ≤ n → AQ (kummerRes φ.1 D) n = 0)
     (hvanK : ∀ n : ℕ, d ≤ n →
-      AQ (kummerRes ψ.1 (D.map (algebraMap k K))) n = 0)
-    (hsplit : ‖AQ (kummerRes ψ.1 (D.map (algebraMap k K))) (d - 1)‖
-      = (Real.sqrt (Fintype.card K)) ^ (d - 1)) :
-    ‖AQ (kummerRes φ.1 D) (d - 1)‖ = (Real.sqrt (Fintype.card k)) ^ (d - 1) := by
+      AQ (kummerRes ψ.1 (D.map (algebraMap k K))) n = 0) :
+    Lprod ((RpolyK φ D d).roots.map (fun a => a ^ N))
+      = LserGenR ψ (D.map (algebraMap k K)) d := by
   classical
-  have hqpos : (0 : ℝ) < Fintype.card k := by exact_mod_cast Fintype.card_pos
   set DK : K[X] := D.map (algebraMap k K) with hDK
   have hDKdeg : DK.natDegree = d := by
     rw [hDK, Polynomial.natDegree_map_of_leadingCoeff_ne_zero (algebraMap k K) (by
@@ -118,12 +116,31 @@ theorem norm_AQ_leading_of_base_change_core (K : Type*) [Field K] [Fintype K]
           - PowerSeries.X * (LserGenR ψ DK d * BserK ψ DK) by ring,
       LserGenR_mul_BserK ψ DK hposK hvanK]
     rw [hcard_rootsK]
-  have h0₁ : PowerSeries.coeff 0 (Lprod sN) = 1 := coeff_zero_Lprod sN
-  have h0₂ : PowerSeries.coeff 0 (LserGenR ψ DK d) = 1 := by
-    rw [coeff_LserGenR hvanK, AQ_zero _ (kummerRes_one ψ.1 DK)]
-  have hp0 : PowerSeries.coeff 0 (Pser sN) = ((d - 1 : ℕ) : ℂ) := by
-    rw [coeff_zero_Pser, hsNcard]
-  have hLN : Lprod sN = LserGenR ψ DK d := eq_of_mul_P_eq h0₁ h0₂ hp0 hid₁ hid₂
+  exact eq_of_mul_P_eq (coeff_zero_Lprod sN)
+    (by rw [coeff_LserGenR hvanK, AQ_zero _ (kummerRes_one ψ.1 DK)])
+    (by rw [coeff_zero_Pser, hsNcard]) hid₁ hid₂
+
+/-- 从 Newton 恒等式取最高系数完成首项下降。 -/
+theorem norm_AQ_leading_of_Lprod_eq_LserGenR (K : Type*) [Field K] [Fintype K]
+    [DecidableEq K] [Algebra k K] [CharP K p] {N : ℕ} [NeZero N]
+    (hcardK : Fintype.card K = Fintype.card k ^ N)
+    {D : k[X]} {d m : ℕ} (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
+    {φ : Xm k m} {ψ : Xm K m}
+    (hvanK : ∀ n : ℕ, d ≤ n →
+      AQ (kummerRes ψ.1 (D.map (algebraMap k K))) n = 0)
+    (hsplit : ‖AQ (kummerRes ψ.1 (D.map (algebraMap k K))) (d - 1)‖
+      = (Real.sqrt (Fintype.card K)) ^ (d - 1))
+    (hLN : Lprod ((RpolyK φ D d).roots.map (fun a => a ^ N))
+      = LserGenR ψ (D.map (algebraMap k K)) d) :
+    ‖AQ (kummerRes φ.1 D) (d - 1)‖ = (Real.sqrt (Fintype.card k)) ^ (d - 1) := by
+  classical
+  have hqpos : (0 : ℝ) < Fintype.card k := by exact_mod_cast Fintype.card_pos
+  set DK : K[X] := D.map (algebraMap k K) with hDK
+  set sN : Multiset ℂ := (RpolyK φ D d).roots.map (fun a => a ^ N) with hsN
+  have hcard_roots : (RpolyK φ D d).roots.card = d - 1 :=
+    card_roots_RpolyK φ D hd1
+  have hsNcard : sN.card = d - 1 := by
+    rw [hsN, Multiset.card_map, hcard_roots]
   have hcoef : (sN.map fun a => -a).prod = AQ (kummerRes ψ.1 DK) (d - 1) := by
     have h := congrArg (PowerSeries.coeff (d - 1)) hLN
     have h1 : PowerSeries.coeff (d - 1) (Lprod sN) = (sN.map fun a => -a).prod := by
@@ -159,6 +176,70 @@ theorem norm_AQ_leading_of_base_change_core (K : Type*) [Field K] [Fintype K]
       = ((Real.sqrt (Fintype.card k)) ^ (d - 1)) ^ N := by
     rw [← hAKnorm, hsplit, hsqrtK, ← pow_mul, ← pow_mul, Nat.mul_comm]
   exact (pow_left_inj₀ (norm_nonneg _) (by positivity) (NeZero.ne N)).mp hkey
+
+/-- **首项系数基变换下降核心**。 -/
+theorem norm_AQ_leading_of_base_change_core (K : Type*) [Field K] [Fintype K]
+    [DecidableEq K] [Algebra k K] [CharP K p] {N : ℕ} [NeZero N]
+    (hcardK : Fintype.card K = Fintype.card k ^ N)
+    {D : k[X]} (hD : D.Monic) {d m : ℕ} (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
+    {φ : Xm k m} {ψ : Xm K m}
+    (hBQ : ∀ j : ℕ, BQ (kummerRes ψ.1 (D.map (algebraMap k K))) (j + 1)
+      = BQ (kummerRes φ.1 D) (N * (j + 1)))
+    (hvan : ∀ n : ℕ, d ≤ n → AQ (kummerRes φ.1 D) n = 0)
+    (hvanK : ∀ n : ℕ, d ≤ n →
+      AQ (kummerRes ψ.1 (D.map (algebraMap k K))) n = 0)
+    (hsplit : ‖AQ (kummerRes ψ.1 (D.map (algebraMap k K))) (d - 1)‖
+      = (Real.sqrt (Fintype.card K)) ^ (d - 1)) :
+    ‖AQ (kummerRes φ.1 D) (d - 1)‖ = (Real.sqrt (Fintype.card k)) ^ (d - 1) :=
+  norm_AQ_leading_of_Lprod_eq_LserGenR K hcardK hdeg hd1 hvanK hsplit
+    (Lprod_map_pow_eq_LserGenR_of_base_change_core K hD hdeg hd1 hBQ hvan hvanK)
+
+/-- **底域零点向扩域的正向提升**：`Lφ(u)=0 ⇒ Lψ(u^N)=0`。 -/
+theorem LpolyGenR_eval_pow_eq_zero_of_base_change (K : Type*) [Field K] [Fintype K]
+    [DecidableEq K] [Algebra k K] [CharP K p] {N : ℕ} [NeZero N]
+    {D : k[X]} (hD : D.Monic) {d m : ℕ} (hdeg : D.natDegree = d) (hd1 : 1 ≤ d)
+    {φ : Xm k m} {ψ : Xm K m}
+    (hBQ : ∀ j : ℕ, BQ (kummerRes ψ.1 (D.map (algebraMap k K))) (j + 1)
+      = BQ (kummerRes φ.1 D) (N * (j + 1)))
+    (hvan : ∀ n : ℕ, d ≤ n → AQ (kummerRes φ.1 D) n = 0)
+    (hvanK : ∀ n : ℕ, d ≤ n →
+      AQ (kummerRes ψ.1 (D.map (algebraMap k K))) n = 0)
+    {u : ℂ} (hu : (LpolyGenR φ D d).eval u = 0) :
+    (LpolyGenR ψ (D.map (algebraMap k K)) d).eval (u ^ N) = 0 := by
+  classical
+  have hLN := Lprod_map_pow_eq_LserGenR_of_base_change_core K hD hdeg hd1 hBQ hvan hvanK
+  have hroot : ∃ a ∈ (RpolyK φ D d).roots, a * u = 1 := by
+    have heval := eval_eq_prod_alphaFamK φ D hd1 u
+    rw [hu] at heval
+    have hprod0 : (∏ i : Fin (RpolyK φ D d).roots.toList.length,
+        (1 - alphaFamK φ D d i * u)) = 0 := heval.symm
+    obtain ⟨i, -, hi⟩ := Finset.prod_eq_zero_iff.mp hprod0
+    have ha : alphaFamK φ D d i ∈ (RpolyK φ D d).roots := by
+      exact Multiset.mem_toList.mp (List.getElem_mem i.isLt)
+    exact ⟨alphaFamK φ D d i, ha, sub_eq_zero.mp (by linear_combination -hi)⟩
+  obtain ⟨a, ha, hau⟩ := hroot
+  have hprod0 : (Multiset.map (fun b : ℂ => 1 - b * (u ^ N))
+      ((RpolyK φ D d).roots.map (fun a => a ^ N))).prod = 0 := by
+    apply Multiset.prod_eq_zero
+    refine Multiset.mem_map.mpr ⟨a ^ N, Multiset.mem_map.mpr ⟨a, ha, rfl⟩, ?_⟩
+    rw [← mul_pow, hau, one_pow]
+    ring
+  have hprodEval : (LprodP ((RpolyK φ D d).roots.map (fun a => a ^ N))).eval (u ^ N)
+      = (Multiset.map (fun b : ℂ => 1 - b * (u ^ N))
+          ((RpolyK φ D d).roots.map (fun a => a ^ N))).prod := by
+    rw [LprodP, Polynomial.eval_multiset_prod]
+    congr 1
+    rw [Multiset.map_map]
+    apply Multiset.map_congr rfl
+    intro b _
+    simp only [Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_C,
+      Polynomial.eval_mul, Polynomial.eval_X, Function.comp_apply]
+  have hpoly : LprodP ((RpolyK φ D d).roots.map (fun a => a ^ N))
+      = LpolyGenR ψ (D.map (algebraMap k K)) d := by
+    apply Polynomial.coe_injective
+    rw [coe_LprodP]
+    exact hLN
+  rw [← hpoly, hprodEval, hprod0]
 
 end Kummer
 end FormalDerivativeRiemann

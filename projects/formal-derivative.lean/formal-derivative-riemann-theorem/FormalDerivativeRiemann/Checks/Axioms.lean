@@ -1970,6 +1970,8 @@ open FormalDerivativeRiemann
 
 -- 一般平方自由 D 的首项基变换下降（逻辑块 S93）
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_core
+#print axioms FormalDerivativeRiemann.Kummer.Lprod_map_pow_eq_LserGenR_of_base_change_core
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_eval_pow_eq_zero_of_base_change
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_coprime
 #print axioms FormalDerivativeRiemann.Kummer.exists_roots_of_squarefree_coprime
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_squarefree_coprime
