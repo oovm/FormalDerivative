@@ -193,7 +193,7 @@ theorem spreadDegree_pow_eq_three_mul_poleHeight {u v : K}
 
 若 `D(u^n) ≠ 0`（特征零且 `u^n` 非常数时成立），则
 `(n-3) h(u,v) ≤ 2g_a-2`，其中 `h(u,v)=poleHeight u v` 是 abc 最小阶高度。 -/
-theorem fermat_height_bound (D : K → K) (hD : IsDerivation D)
+theorem functionField_fermat_height_bound (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
     {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) {n : ℕ} (hn : 3 ≤ n)
     (h : u ^ n + v ^ n = 1) (hW : D (u ^ n) ≠ 0) :
@@ -219,7 +219,7 @@ theorem fermat_height_bound (D : K → K) (hD : IsDerivation D)
   rw [hbalance, hpow] at hsupport
   nlinarith [hmason, hsupport]
 
-#print axioms fermat_height_bound
+#print axioms functionField_fermat_height_bound
 #print axioms n_mul_spreadSupportDegree_le_spreadDegree
 #print axioms poleHeight_pow
 
