@@ -291,7 +291,7 @@ def polynomialDivModEquiv (d : ℕ) (hd : d = D + e) :
     ⟨(rq.1 : F[X]) + M * (rq.2 : F[X]), by
       rw [Polynomial.mem_degreeLT]
       have hr : (rq.1 : F[X]).degree < M.degree :=
-        degree_lt_of_mem_degreeLT_D F hM hD rq.1
+        degree_lt_of_mem_degreeLT_D (F := F) (hM := hM) (hD := hD) rq.1
       have hq : (M * (rq.2 : F[X])).degree < (D + e : ℕ) := by
         by_cases hq0 : (rq.2 : F[X]) = 0
         · rw [hq0, mul_zero, Polynomial.degree_zero]
@@ -338,13 +338,72 @@ def polynomialDivModEquiv (d : ℕ) (hd : d = D + e) :
     · apply Subtype.ext
       have hdecomp : ((rq.1 : F[X]) + M * (rq.2 : F[X])) %ₘ M = (rq.1 : F[X]) :=
         (Polynomial.div_modByMonic_unique (rq.2 : F[X]) (rq.1 : F[X]) hM
-          ⟨rfl, degree_lt_of_mem_degreeLT_D F hM hD rq.1⟩).2
+          ⟨rfl, degree_lt_of_mem_degreeLT_D (F := F) (hM := hM) (hD := hD) rq.1⟩).2
       exact hdecomp
     · apply Subtype.ext
       exact (Polynomial.div_modByMonic_unique (rq.2 : F[X]) (rq.1 : F[X]) hM
-        ⟨rfl, degree_lt_of_mem_degreeLT_D F hM hD rq.1⟩).1
+        ⟨rfl, degree_lt_of_mem_degreeLT_D (F := F) (hM := hM) (hD := hD) rq.1⟩).1
 
 end DivisionFibers
+
+section ResidueRepresentatives
+
+variable {M : F[X]} (hM : M.Monic) {D : ℕ} (hD : M.natDegree = D)
+
+include hM hD
+
+/-- 次数 `<D` 的余数到商环 `F[X]/(M)` 的自然映射。 -/
+noncomputable def polynomialResidueToQuotient :
+    Polynomial.degreeLT F D → F[X] ⧸ Ideal.span {M} :=
+  fun r => Ideal.Quotient.mk _ (r : F[X])
+
+theorem polynomialResidueToQuotient_injective :
+    Function.Injective (polynomialResidueToQuotient (F := F) (M := M) (D := D)) := by
+  intro r s hrs
+  apply Subtype.ext
+  have heq : (r : F[X]) - (s : F[X]) ∈ Ideal.span {M} :=
+    Ideal.Quotient.eq.mp hrs
+  have hdvd : M ∣ (r : F[X]) - (s : F[X]) := by
+    rwa [Ideal.mem_span_singleton] at heq
+  have hmod : (r : F[X]) %ₘ M = (s : F[X]) %ₘ M :=
+    Polynomial.modByMonic_eq_of_dvd_sub hM hdvd
+  rwa [Polynomial.modByMonic_eq_self_iff hM |>.mpr
+      (degree_lt_of_mem_degreeLT_D (F := F) (hM := hM) (hD := hD) r),
+    Polynomial.modByMonic_eq_self_iff hM |>.mpr
+      (degree_lt_of_mem_degreeLT_D (F := F) (hM := hM) (hD := hD) s)] at hmod
+
+theorem polynomialResidueToQuotient_surjective :
+    Function.Surjective (polynomialResidueToQuotient (F := F) (M := M) (D := D)) := by
+  intro a
+  refine Quotient.inductionOn a ?_
+  intro f
+  let r : Polynomial.degreeLT F D := ⟨f %ₘ M, by
+    rw [Polynomial.mem_degreeLT]
+    have hrem := Polynomial.degree_modByMonic_lt f hM
+    rw [Polynomial.degree_eq_natDegree hM.ne_zero, hD] at hrem
+    exact hrem⟩
+  refine ⟨r, ?_⟩
+  apply Ideal.Quotient.eq.mpr
+  have hdecomp : (r : F[X]) - f = M * (-(f /ₘ M)) := by
+    have h := Polynomial.modByMonic_add_div f M
+    dsimp only [r]
+    linear_combination h
+  rw [hdecomp]
+  exact Ideal.mem_span_singleton.mpr ⟨-(f /ₘ M), rfl⟩
+
+noncomputable def polynomialResidueQuotientEquiv :
+    Polynomial.degreeLT F D ≃ F[X] ⧸ Ideal.span {M} :=
+  Equiv.ofBijective _ ⟨polynomialResidueToQuotient_injective
+    (F := F) (M := M) (hM := hM) (D := D) (hD := hD),
+    polynomialResidueToQuotient_surjective
+      (F := F) (M := M) (hM := hM) (D := D) (hD := hD)⟩
+
+@[simp]
+theorem polynomialResidueQuotientEquiv_apply (r : Polynomial.degreeLT F D) :
+    polynomialResidueQuotientEquiv (F := F) (M := M) (hM := hM) (D := D) (hD := hD) r =
+      Ideal.Quotient.mk _ (r : F[X]) := rfl
+
+end ResidueRepresentatives
 
 end
 
