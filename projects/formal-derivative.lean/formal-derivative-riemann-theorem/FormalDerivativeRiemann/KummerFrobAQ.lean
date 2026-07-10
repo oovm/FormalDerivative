@@ -86,7 +86,7 @@ theorem AQ_eq_of_map_ringEquiv_pow (σ : K ≃+* K) (t : ℕ) (ht : t ≠ 0)
 /-- **L 多项式相同**：`AQ_ψ=AQ_{ψ^t}` ⇒ `Lψ=L_{ψ^t}`。 -/
 theorem LpolyGenR_eq_of_AQ_pow (σ : K ≃+* K) (t : ℕ) (ht : t ≠ 0)
     (hσpow : ∀ x : K, σ x = x ^ t) {D : K[X]} (hD : D.map σ.toRingHom = D)
-    {φ φ' : Xm K 3} (hφ : φ'.1 = φ.1 ^ t) (r : ℕ) :
+    {m : ℕ} {φ φ' : Xm K m} (hφ : φ'.1 = φ.1 ^ t) (r : ℕ) :
     LpolyGenR φ D r = LpolyGenR φ' D r := by
   apply Polynomial.ext
   intro n
