@@ -405,6 +405,264 @@ theorem polynomialResidueQuotientEquiv_apply (r : Polynomial.degreeLT F D) :
 
 end ResidueRepresentatives
 
+section ExactWindowCount
+
+/-- 截断模数的次数，即 `∑ 2 deg P`。 -/
+def polynomialPairDegree (z : ℕ) : ℕ :=
+  (polynomialPairModulus F z).natDegree
+
+/-- 有限窗口条件：`S_z` 中每个 `P²` 都不同时整除 `f` 与 `f+1`。 -/
+def polynomialPairAvoids (z : ℕ) (f : F[X]) : Prop :=
+  ∀ P ∈ polynomialFinitePlaces F z, ¬ P ^ 2 ∣ f ∧ ¬ P ^ 2 ∣ f + 1
+
+instance (z : ℕ) (f : F[X]) : Decidable (polynomialPairAvoids F z f) := by
+  unfold polynomialPairAvoids
+  infer_instance
+
+/-- 次数盒中满足有限窗口条件的点数。 -/
+def polynomialPairWindowCount (z d : ℕ) : ℕ :=
+  (Finset.univ.filter (fun f : Polynomial.degreeLT F d =>
+    polynomialPairAvoids F z (f : F[X]))).card
+
+theorem polynomial_sq_dvd_iff_mk_eq_zero (P f : F[X]) :
+    P ^ 2 ∣ f ↔ Ideal.Quotient.mk (Ideal.span {P} ^ 2) f = 0 := by
+  rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.span_singleton_pow,
+    Ideal.mem_span_singleton]
+
+theorem polynomial_sq_dvd_iff_place_mk_eq_zero {z : ℕ}
+    (P : PolynomialFinitePlace F z) (f : F[X]) :
+    P.1 ^ 2 ∣ f ↔
+      Ideal.Quotient.mk ((polynomialFinitePlace F z P).asIdeal ^ 2) f = 0 := by
+  simp only [polynomialFinitePlace, polynomialPlace_asIdeal]
+  exact polynomial_sq_dvd_iff_mk_eq_zero F P.1 f
+
+/-- 从模 `M_z` 的商投影到每个 `P²` 的商。 -/
+noncomputable def polynomialPairProjection (z : ℕ) (P : PolynomialFinitePlace F z) :
+    (F[X] ⧸ Ideal.span {polynomialPairModulus F z}) →+*
+      F[X] ⧸ (polynomialFinitePlace F z P).asIdeal ^ 2 :=
+  Ideal.Quotient.factor (by
+    apply Ideal.dvd_iff_le.mp
+    rw [← prod_polynomialPlace_sq_eq_span_pairModulus F z]
+    exact Finset.dvd_prod_of_mem _ (Finset.mem_univ P))
+
+theorem polynomialPairProjection_mk (z : ℕ) (P : PolynomialFinitePlace F z) (f : F[X]) :
+    polynomialPairProjection F z P (Ideal.Quotient.mk _ f) =
+      Ideal.Quotient.mk _ f := by
+  exact Ideal.Quotient.factor_mk _ f
+
+/-- 模 `M_z` 商上的全局好类谓词。 -/
+def polynomialPairQuotientGood (z : ℕ)
+    (a : F[X] ⧸ Ideal.span {polynomialPairModulus F z}) : Prop :=
+  ∀ P : PolynomialFinitePlace F z,
+    polynomialPairProjection F z P a ≠ 0 ∧
+      polynomialPairProjection F z P a + Ideal.Quotient.mk _ 1 ≠ 0
+
+/-- 次数 `<D_z` 的好余数代表。 -/
+def polynomialPairGoodResidues (z : ℕ) : Type _ :=
+  {r : Polynomial.degreeLT F (polynomialPairDegree F z) // polynomialPairAvoids F z r}
+
+/-- 商中的全局好谓词与 CRT 窗口谓词一致。 -/
+theorem polynomialPairQuotientGood_iff_window (z : ℕ)
+    (a : F[X] ⧸ Ideal.span {polynomialPairModulus F z}) :
+    polynomialPairQuotientGood F z a ↔
+      ∀ P (hP : P ∈ (Finset.univ : Finset (PolynomialFinitePlace F z))),
+        squarefreePairWindowFactor (Finset.univ : Finset (PolynomialFinitePlace F z))
+          (polynomialFinitePlace F z) P hP
+          ((Ideal.quotientEquivAlgOfEq F (prod_polynomialPlace_sq_eq_span_pairModulus F z).symm) a) ≠ 0 ∧
+        squarefreePairWindowFactor (Finset.univ : Finset (PolynomialFinitePlace F z))
+          (polynomialFinitePlace F z) P hP
+          ((Ideal.quotientEquivAlgOfEq F (prod_polynomialPlace_sq_eq_span_pairModulus F z).symm) a) +
+            Ideal.Quotient.mk _ 1 ≠ 0 := by
+  induction a using Quotient.inductionOn with
+  | h f =>
+    change polynomialPairQuotientGood F z (Ideal.Quotient.mk _ f) ↔ _
+    simp only [polynomialPairQuotientGood, Ideal.Quotient.mk_eq_mk]
+    have hproj : ∀ P : PolynomialFinitePlace F z,
+        polynomialPairProjection F z P (Ideal.Quotient.mk _ f) =
+          Ideal.Quotient.mk _ f := fun P => polynomialPairProjection_mk F z P f
+    have hcrt : ∀ (P : PolynomialFinitePlace F z)
+        (hP : P ∈ (Finset.univ : Finset (PolynomialFinitePlace F z))),
+        squarefreePairWindowFactor (Finset.univ : Finset (PolynomialFinitePlace F z))
+          (polynomialFinitePlace F z) P hP
+          ((Ideal.quotientEquivAlgOfEq F
+            (prod_polynomialPlace_sq_eq_span_pairModulus F z).symm)
+            (Ideal.Quotient.mk _ f)) = Ideal.Quotient.mk _ f := by
+      intro P hP
+      change Ideal.Quotient.factor _ (Ideal.quotientEquivAlgOfEq F _
+        (Ideal.Quotient.mk _ f)) = Ideal.Quotient.mk _ f
+      rw [Ideal.quotientEquivAlgOfEq_mk, Ideal.Quotient.factor_mk]
+    constructor
+    · intro h P hP
+      have hp := h P
+      change polynomialPairProjection F z P (Ideal.Quotient.mk _ f) ≠ 0 ∧
+        polynomialPairProjection F z P (Ideal.Quotient.mk _ f) +
+          Ideal.Quotient.mk _ 1 ≠ 0 at hp
+      rw [hproj P] at hp
+      change squarefreePairWindowFactor _ _ P hP
+          ((Ideal.quotientEquivAlgOfEq F _) (Ideal.Quotient.mk _ f)) ≠ 0 ∧
+        squarefreePairWindowFactor _ _ P hP
+          ((Ideal.quotientEquivAlgOfEq F _) (Ideal.Quotient.mk _ f)) +
+            Ideal.Quotient.mk _ 1 ≠ 0
+      rw [hcrt P hP]
+      exact hp
+    · intro h P
+      have hp := h P (Finset.mem_univ P)
+      change squarefreePairWindowFactor _ _ P (Finset.mem_univ P)
+          ((Ideal.quotientEquivAlgOfEq F _) (Ideal.Quotient.mk _ f)) ≠ 0 ∧
+        squarefreePairWindowFactor _ _ P (Finset.mem_univ P)
+          ((Ideal.quotientEquivAlgOfEq F _) (Ideal.Quotient.mk _ f)) +
+            Ideal.Quotient.mk _ 1 ≠ 0 at hp
+      rw [hcrt P (Finset.mem_univ P)] at hp
+      change polynomialPairProjection F z P (Ideal.Quotient.mk _ f) ≠ 0 ∧
+        polynomialPairProjection F z P (Ideal.Quotient.mk _ f) +
+          Ideal.Quotient.mk _ 1 ≠ 0
+      rw [hproj P]
+      exact hp
+
+/-- 全局好商类与已有 CRT 好类类型等价。 -/
+noncomputable def polynomialPairQuotientGoodEquivGoodClasses (z : ℕ) :
+    {a : F[X] ⧸ Ideal.span {polynomialPairModulus F z} //
+      polynomialPairQuotientGood F z a} ≃ polynomialPairGoodClasses F z := by
+  let e := (Ideal.quotientEquivAlgOfEq F
+    (prod_polynomialPlace_sq_eq_span_pairModulus F z).symm).toEquiv
+  change {a // polynomialPairQuotientGood F z a} ≃
+    {a : F[X] ⧸ ∏ P : PolynomialFinitePlace F z,
+      (polynomialFinitePlace F z P).asIdeal ^ 2 // _}
+  exact Equiv.subtypeEquiv e (polynomialPairQuotientGood_iff_window F z)
+
+/-- 余数代表的局部非零条件恰好是 `P²` 不整除。 -/
+theorem polynomialPairQuotientGood_mk_iff_avoids (z : ℕ) (f : F[X]) :
+    polynomialPairQuotientGood F z (Ideal.Quotient.mk _ f) ↔
+      polynomialPairAvoids F z f := by
+  have hlocal : ∀ P : PolynomialFinitePlace F z,
+      (polynomialPairProjection F z P (Ideal.Quotient.mk _ f) ≠ 0 ∧
+        polynomialPairProjection F z P (Ideal.Quotient.mk _ f) +
+          Ideal.Quotient.mk _ 1 ≠ 0) ↔
+        ¬ P.1 ^ 2 ∣ f ∧ ¬ P.1 ^ 2 ∣ f + 1 := by
+    intro P
+    rw [polynomialPairProjection_mk]
+    rw [← map_add (Ideal.Quotient.mk ((polynomialFinitePlace F z P).asIdeal ^ 2)) f 1,
+      polynomial_sq_dvd_iff_place_mk_eq_zero F P f,
+      polynomial_sq_dvd_iff_place_mk_eq_zero F P (f + 1)]
+  simp only [polynomialPairQuotientGood, hlocal, polynomialPairAvoids,
+    Subtype.forall]
+
+/-- 好余数代表与 CRT 好类等价。 -/
+noncomputable def polynomialPairGoodResiduesEquivGoodClasses (z : ℕ) :
+    polynomialPairGoodResidues F z ≃ polynomialPairGoodClasses F z := by
+  let M := polynomialPairModulus F z
+  have hM : M.Monic := monic_polynomialPairModulus F z
+  have hD : M.natDegree = polynomialPairDegree F z := rfl
+  let e := polynomialResidueQuotientEquiv (F := F) (M := M)
+    (hM := hM) (D := polynomialPairDegree F z) (hD := hD)
+  apply (Equiv.trans (Equiv.subtypeEquiv e ?_)
+    (polynomialPairQuotientGoodEquivGoodClasses F z))
+  intro r
+  exact (polynomialPairQuotientGood_mk_iff_avoids F z (r : F[X])).symm
+
+theorem card_polynomialPairGoodResidues (z : ℕ) :
+    Nat.card (polynomialPairGoodResidues F z) =
+      ∏ P ∈ polynomialFinitePlaces F z,
+        ((Fintype.card F : ℕ) ^ (2 * P.natDegree) - 2) := by
+  rw [Nat.card_congr (polynomialPairGoodResiduesEquivGoodClasses F z)]
+  exact card_polynomialPairGoodClasses_eq_prod F z
+
+/-- 次数盒中满足有限窗口条件的点组成的子类型。 -/
+abbrev polynomialPairWindowPoints (z d : ℕ) :=
+  {f : Polynomial.degreeLT F d // polynomialPairAvoids F z (f : F[X])}
+
+/-- 给 `f` 加上一个被 `M_z` 整除的多项式，不改变有限窗口条件。 -/
+theorem polynomialPairAvoids_eq_of_eq_add_mul_modulus (z : ℕ)
+    {f r q : F[X]} (hdec : f = r + polynomialPairModulus F z * q) :
+    polynomialPairAvoids F z f ↔ polynomialPairAvoids F z r := by
+  have hdiv : ∀ P ∈ polynomialFinitePlaces F z,
+      P ^ 2 ∣ polynomialPairModulus F z * q := by
+    intro P hP
+    exact dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem (fun Q => Q ^ 2) hP) q
+  have hshift : ∀ P ∈ polynomialFinitePlaces F z, ∀ s : F[X],
+      (P ^ 2 ∣ s + polynomialPairModulus F z * q) ↔ P ^ 2 ∣ s := by
+    intro P hP s
+    exact dvd_add_left (hdiv P hP)
+  constructor
+  · intro hf P hP
+    have h := hf P hP
+    rw [hdec] at h
+    have hfirst : ¬ P ^ 2 ∣ r := by
+      intro hr
+      exact h.1 ((hshift P hP r).mpr hr)
+    have hsecond : ¬ P ^ 2 ∣ r + 1 := by
+      intro hr
+      apply h.2
+      rw [show r + polynomialPairModulus F z * q + 1 =
+        (r + 1) + polynomialPairModulus F z * q by ring, hshift P hP (r + 1)]
+      exact hr
+    exact ⟨hfirst, hsecond⟩
+  · intro hr P hP
+    have h := hr P hP
+    rw [hdec]
+    have hfirst : ¬ P ^ 2 ∣ r + polynomialPairModulus F z * q := by
+      intro hdvd
+      exact h.1 ((hshift P hP r).mp hdvd)
+    have hsecond : ¬ P ^ 2 ∣ r + polynomialPairModulus F z * q + 1 := by
+      rw [show r + polynomialPairModulus F z * q + 1 =
+        (r + 1) + polynomialPairModulus F z * q by ring, hshift P hP (r + 1)]
+      exact h.2
+    exact ⟨hfirst, hsecond⟩
+
+/-- 次数盒好点与“好余数 × 商次数盒”等价。 -/
+noncomputable def polynomialPairWindowPointsEquiv (z d e : ℕ)
+    (hd : d = polynomialPairDegree F z + e) :
+    polynomialPairWindowPoints F z d ≃
+      polynomialPairGoodResidues F z × Polynomial.degreeLT F e := by
+  let M := polynomialPairModulus F z
+  have hM : M.Monic := monic_polynomialPairModulus F z
+  have hD : M.natDegree = polynomialPairDegree F z := rfl
+  let ed := polynomialDivModEquiv (F := F) (M := M) (hM := hM)
+    (D := polynomialPairDegree F z) (e := e) (hD := hD) d hd
+  have hprop : ∀ f : Polynomial.degreeLT F d,
+      polynomialPairAvoids F z (f : F[X]) ↔
+        polynomialPairAvoids F z ((ed f).1 : F[X]) := by
+    intro f
+    have hdec : (f : F[X]) = ((ed f).1 : F[X]) + M * ((ed f).2 : F[X]) :=
+      (Polynomial.modByMonic_add_div (f : F[X]) M).symm
+    exact polynomialPairAvoids_eq_of_eq_add_mul_modulus F z hdec
+  let e' : {rq : Polynomial.degreeLT F (polynomialPairDegree F z) × Polynomial.degreeLT F e //
+        polynomialPairAvoids F z (rq.1 : F[X])} ≃
+      polynomialPairGoodResidues F z × Polynomial.degreeLT F e := {
+    toFun := fun rq => (⟨rq.1.1, rq.2⟩, rq.1.2)
+    invFun := fun rq => ⟨(rq.1.1, rq.2), rq.1.2⟩
+    left_inv := by intro rq; apply Subtype.ext; rfl
+    right_inv := by intro rq; apply Prod.ext <;> rfl }
+  exact (Equiv.subtypeEquiv ed hprop).trans e'
+
+theorem card_polynomialPairWindowPoints (z d e : ℕ)
+    (hd : d = polynomialPairDegree F z + e) :
+    Nat.card (polynomialPairWindowPoints F z d) =
+      (∏ P ∈ polynomialFinitePlaces F z,
+        ((Fintype.card F : ℕ) ^ (2 * P.natDegree) - 2)) *
+          Fintype.card F ^ e := by
+  rw [Nat.card_congr (polynomialPairWindowPointsEquiv F z d e hd), Nat.card_prod,
+    card_polynomialPairGoodResidues, Nat.card_eq_fintype_card,
+    card_polynomialDegreeLT]
+
+theorem polynomialPairWindowCount_eq_card_points (z d : ℕ) :
+    polynomialPairWindowCount F z d =
+      Nat.card (polynomialPairWindowPoints F z d) := by
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+  rfl
+
+/-- **固定截断的精确次数盒计数**（`d=D_z+e`）。 -/
+theorem card_polynomialPairWindowCount (z d e : ℕ)
+    (hd : d = polynomialPairDegree F z + e) :
+    polynomialPairWindowCount F z d =
+      (Fintype.card F : ℕ) ^ e *
+        ∏ P ∈ polynomialFinitePlaces F z,
+          ((Fintype.card F : ℕ) ^ (2 * P.natDegree) - 2) := by
+  rw [polynomialPairWindowCount_eq_card_points,
+    card_polynomialPairWindowPoints F z d e hd, Nat.mul_comm]
+
+end ExactWindowCount
+
 end
 
 end FormalDerivativeElementary
