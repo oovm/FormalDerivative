@@ -36,6 +36,12 @@ def sDegree (S : Finset (Place F K)) : ℤ :=
 theorem sDegree_empty : sDegree F K ∅ = 0 := by
   simp [sDegree]
 
+/-- 除子支撑恰为 `S` 时，其支撑次数就是 `sDegree S`。 -/
+theorem supportDegree_eq_sDegree_of_support_eq
+    (D : Place F K →₀ ℤ) {S : Finset (Place F K)} (hD : D.support = S) :
+    supportDegree F K D = sDegree F K S := by
+  rw [supportDegree, sDegree, hD]
+
 /-- 若离散度除子的支撑含于 `S`，其支撑次数不超过 `sDegree S`。 -/
 theorem spreadSupportDegree_le_sDegree_of_support_subset
     (u v : K) {S : Finset (Place F K)}
