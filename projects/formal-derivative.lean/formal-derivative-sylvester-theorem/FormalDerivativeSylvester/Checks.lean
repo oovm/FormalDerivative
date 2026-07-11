@@ -189,3 +189,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_case3_100_local_system
 #print axioms FormalDerivativeSylvester.no_case3_101_local_system
 #print axioms FormalDerivativeSylvester.no_case3_local_system
+#print axioms FormalDerivativeSylvester.no_four_support_case3_of_degree_chain
+#print axioms FormalDerivativeSylvester.no_four_support_oddPerfect
