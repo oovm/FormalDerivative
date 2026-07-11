@@ -2000,8 +2000,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.LKserGenR_eq_coe_numPoly
 #print axioms FormalDerivativeRiemann.Kummer.kummerCurveZeta_eq_numPoly_mul_geom
 #print axioms FormalDerivativeRiemann.Kummer.eval_generalKummerNumPoly_eq_zero_iff
-#print axioms FormalDerivativeRiemann.Kummer.kummerCurve_numPoly_zero_RH
-#print axioms FormalDerivativeRiemann.Kummer.kummerCurve_numPoly_critical_line
+#print axioms FormalDerivativeRiemann.Kummer.kummerCurve_numPoly_zero_RH_allQ
+#print axioms FormalDerivativeRiemann.Kummer.kummerCurve_numPoly_critical_line_allQ
 
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
