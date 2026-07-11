@@ -661,7 +661,173 @@ theorem card_polynomialPairWindowCount (z d e : ℕ)
   rw [polynomialPairWindowCount_eq_card_points,
     card_polynomialPairWindowPoints F z d e hd, Nat.mul_comm]
 
+theorem polynomialPairWindowCount_eq_of_degree_le (z d : ℕ)
+    (hd : polynomialPairDegree F z ≤ d) :
+    polynomialPairWindowCount F z d =
+      (Fintype.card F : ℕ) ^ (d - polynomialPairDegree F z) *
+        ∏ P ∈ polynomialFinitePlaces F z,
+          ((Fintype.card F : ℕ) ^ (2 * P.natDegree) - 2) :=
+  card_polynomialPairWindowCount F z d (d - polynomialPairDegree F z)
+    (Nat.add_sub_of_le hd).symm
+
 end ExactWindowCount
+
+section EulerFactors
+
+/-- 截断 `z` 的局部 Euler 因子乘积。 -/
+noncomputable def polynomialPairEulerFactor (z : ℕ) : ℝ :=
+  ∏ P ∈ polynomialFinitePlaces F z,
+    (1 - 2 / (Fintype.card F : ℝ) ^ (2 * P.natDegree))
+
+theorem one_lt_card_polynomialField : 1 < Fintype.card F :=
+  Fintype.one_lt_card
+
+theorem two_le_card_polynomialField : 2 ≤ Fintype.card F := by
+  have := one_lt_card_polynomialField F
+  omega
+
+theorem natDegree_pos_of_mem_polynomialFinitePlaces {z : ℕ} {P : F[X]}
+    (hP : P ∈ polynomialFinitePlaces F z) : 0 < P.natDegree := by
+  have hirr := irreducible_of_mem_polynomialFinitePlaces F hP
+  by_contra hdeg
+  have hzero : P.natDegree = 0 := Nat.eq_zero_of_not_pos hdeg
+  have hdegree : P.degree = 0 := by
+    rw [Polynomial.degree_eq_natDegree hirr.ne_zero, hzero]
+    rfl
+  exact hirr.not_isUnit (Polynomial.isUnit_iff_degree_eq_zero.mpr hdegree)
+
+theorem two_le_pow_two_natDegree_of_mem {z : ℕ} {P : F[X]}
+    (hP : P ∈ polynomialFinitePlaces F z) :
+    2 ≤ (Fintype.card F : ℕ) ^ (2 * P.natDegree) := by
+  have hk := natDegree_pos_of_mem_polynomialFinitePlaces F hP
+  have hq := two_le_card_polynomialField F
+  have hpow : Fintype.card F ≤ Fintype.card F ^ (2 * P.natDegree) :=
+    Nat.le_self_pow (by omega) _
+  omega
+
+theorem polynomialPairEulerFactor_eq_good_div_pow (z : ℕ) :
+    (Nat.card (polynomialPairGoodClasses F z) : ℝ) /
+        (Fintype.card F : ℝ) ^ polynomialPairDegree F z =
+      polynomialPairEulerFactor F z := by
+  let S := polynomialFinitePlaces F z
+  let q : ℕ := Fintype.card F
+  have hqreal : (q : ℝ) ≠ 0 := by
+    exact_mod_cast Fintype.card_ne_zero (α := F)
+  rw [card_polynomialPairGoodClasses_eq_prod]
+  have hden : (q : ℝ) ^ polynomialPairDegree F z =
+      ∏ P ∈ S, (q : ℝ) ^ (2 * P.natDegree) := by
+    rw [polynomialPairDegree, natDegree_polynomialPairModulus]
+    exact (Finset.prod_pow_eq_pow_sum S (fun P => 2 * P.natDegree) (q : ℝ)).symm
+  rw [hden]
+  change (∏ P ∈ S, (q ^ (2 * P.natDegree) - 2 : ℕ)) /
+      ∏ P ∈ S, (q : ℝ) ^ (2 * P.natDegree) = polynomialPairEulerFactor F z
+  rw [show ((∏ P ∈ S, (q ^ (2 * P.natDegree) - 2) : ℕ) : ℝ) =
+      ∏ P ∈ S, ((q ^ (2 * P.natDegree) - 2 : ℕ) : ℝ) by norm_cast]
+  calc
+    (∏ P ∈ S, ((q ^ (2 * P.natDegree) - 2 : ℕ) : ℝ)) /
+        (∏ P ∈ S, (q : ℝ) ^ (2 * P.natDegree)) =
+        ∏ P ∈ S, (((q ^ (2 * P.natDegree) - 2 : ℕ) : ℝ) /
+          (q : ℝ) ^ (2 * P.natDegree)) := by rw [Finset.prod_div_distrib]
+    _ = ∏ P ∈ S, (1 - 2 / (q : ℝ) ^ (2 * P.natDegree)) := by
+      apply Finset.prod_congr rfl
+      intro P hP
+      have hpow := two_le_pow_two_natDegree_of_mem F hP
+      have hqpow : (q : ℝ) ^ (2 * P.natDegree) ≠ 0 := by positivity
+      rw [Nat.cast_sub hpow]
+      have hq2 : q ^ (2 * P.natDegree) = q ^ (P.natDegree * 2) := by
+        rw [Nat.mul_comm]
+      rw [hq2]
+      have hcastpow : ((q ^ (P.natDegree * 2) : ℕ) : ℝ) =
+          (q : ℝ) ^ (P.natDegree * 2) := by norm_cast
+      rw [hcastpow]
+      field_simp [hqpow]
+      ring
+    _ = polynomialPairEulerFactor F z := by rfl
+
+/-- 固定截断在 `d=D_z+e` 时的归一化计数恰为 `E_z`。 -/
+theorem polynomialPairWindowCount_div_q_pow_eq_eulerFactor (z d e : ℕ)
+    (hd : d = polynomialPairDegree F z + e) :
+    (polynomialPairWindowCount F z d : ℝ) / (Fintype.card F : ℝ) ^ d =
+      polynomialPairEulerFactor F z := by
+  let q : ℕ := Fintype.card F
+  have hqreal : (q : ℝ) ≠ 0 := by
+    exact_mod_cast Fintype.card_ne_zero (α := F)
+  rw [card_polynomialPairWindowCount F z d e hd, hd]
+  have hcast : ((q ^ e * ∏ P ∈ polynomialFinitePlaces F z,
+        (q ^ (2 * P.natDegree) - 2) : ℕ) : ℝ) =
+      (q : ℝ) ^ e * ((∏ P ∈ polynomialFinitePlaces F z,
+        (q ^ (2 * P.natDegree) - 2) : ℕ) : ℝ) := by norm_cast
+  rw [hcast, pow_add, mul_comm ((q : ℝ) ^ e),
+    mul_div_mul_right _ _ (pow_ne_zero e hqreal)]
+  rw [← card_polynomialPairGoodClasses_eq_prod F z]
+  exact polynomialPairEulerFactor_eq_good_div_pow F z
+
+theorem polynomialFinitePlaces_mono {z w : ℕ} (hzw : z ≤ w) :
+    polynomialFinitePlaces F z ⊆ polynomialFinitePlaces F w := by
+  intro P hP
+  rw [mem_polynomialFinitePlaces_iff] at hP ⊢
+  exact ⟨hP.1, hP.2.1, hP.2.2.trans hzw⟩
+
+theorem polynomialPairEulerLocalFactor_nonneg {z : ℕ} {P : F[X]}
+    (hP : P ∈ polynomialFinitePlaces F z) :
+    0 ≤ 1 - 2 / (Fintype.card F : ℝ) ^ (2 * P.natDegree) := by
+  have hpow := two_le_pow_two_natDegree_of_mem F hP
+  have hpowreal : (2 : ℝ) ≤
+      (Fintype.card F : ℝ) ^ (2 * P.natDegree) := by exact_mod_cast hpow
+  have hpos : 0 < (Fintype.card F : ℝ) ^ (2 * P.natDegree) := by positivity
+  exact sub_nonneg.mpr ((div_le_one hpos).mpr hpowreal)
+
+theorem polynomialPairEulerLocalFactor_le_one {z : ℕ} {P : F[X]}
+    (hP : P ∈ polynomialFinitePlaces F z) :
+    1 - 2 / (Fintype.card F : ℝ) ^ (2 * P.natDegree) ≤ 1 := by
+  have hpos : 0 ≤ 2 / (Fintype.card F : ℝ) ^ (2 * P.natDegree) := by positivity
+  linarith
+
+theorem polynomialPairEulerFactor_nonneg (z : ℕ) :
+    0 ≤ polynomialPairEulerFactor F z := by
+  apply Finset.prod_nonneg
+  intro P hP
+  exact polynomialPairEulerLocalFactor_nonneg F hP
+
+theorem polynomialPairEulerFactor_le_one (z : ℕ) :
+    polynomialPairEulerFactor F z ≤ 1 := by
+  apply Finset.prod_le_one₀
+  · intro P hP
+    exact polynomialPairEulerLocalFactor_nonneg F hP
+  · intro P hP
+    exact polynomialPairEulerLocalFactor_le_one F hP
+
+theorem polynomialPairEulerFactor_antitone :
+    Antitone (polynomialPairEulerFactor F) := by
+  intro z w hzw
+  apply Finset.prod_le_prod_of_subset_of_le_one₀
+    (polynomialFinitePlaces_mono F hzw)
+  · intro P hP
+    exact polynomialPairEulerLocalFactor_nonneg F hP
+  · intro P hP _hnot
+    exact polynomialPairEulerLocalFactor_le_one F hP
+
+/-- 函数域 Euler 乘积定义为单调有限截断的下确界。 -/
+noncomputable def polynomialPairEulerProduct : ℝ :=
+  ⨅ z : ℕ, polynomialPairEulerFactor F z
+
+theorem bddBelow_range_polynomialPairEulerFactor :
+    BddBelow (Set.range (polynomialPairEulerFactor F)) := by
+  refine ⟨0, ?_⟩
+  rintro x ⟨z, rfl⟩
+  exact polynomialPairEulerFactor_nonneg F z
+
+theorem tendsto_polynomialPairEulerFactor_atTop :
+    Filter.Tendsto (polynomialPairEulerFactor F) Filter.atTop
+      (nhds (polynomialPairEulerProduct F)) :=
+  tendsto_atTop_ciInf (polynomialPairEulerFactor_antitone F)
+    (bddBelow_range_polynomialPairEulerFactor F)
+
+theorem polynomialPairEulerProduct_le_factor (z : ℕ) :
+    polynomialPairEulerProduct F ≤ polynomialPairEulerFactor F z :=
+  ciInf_le (bddBelow_range_polynomialPairEulerFactor F) z
+
+end EulerFactors
 
 end
 
