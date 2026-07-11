@@ -1991,6 +1991,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_zero_RH_allQ
 #print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_critical_line_allQ
 
+-- 零点的常域基变换下降（逻辑块 S98）
+#print axioms FormalDerivativeRiemann.Kummer.eq_of_pow_eq_pow_nonneg
+#print axioms FormalDerivativeRiemann.Kummer.normSq_eq_of_base_change_zero
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_of_base_change_RH
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
