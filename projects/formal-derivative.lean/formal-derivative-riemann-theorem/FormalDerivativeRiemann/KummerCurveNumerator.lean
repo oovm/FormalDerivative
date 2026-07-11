@@ -63,19 +63,15 @@ theorem kummerCurveZeta_eq_numPoly_mul_geom
   have hφm : φ.1 ^ m = 1 := by simpa [kummerSubgroup] using φ.2
   exact AQ_eq_zero_of_monic_of_coprime hφm hφ1 hco hDmonic hD hd1 hn
 
-/-- **真实曲线 ζ 分子的零点模长**（特定塔参数、`m∣q−1`）。 -/
-theorem kummerCurve_numPoly_zero_RH
-    {m d g Ag s t : ℕ} {D : F[X]}
+/-- **真实曲线 ζ 分子的零点模长**（任意有限域底域）。 -/
+theorem kummerCurve_numPoly_zero_RH_allQ
+    {m d g Ag : ℕ} {D : F[X]}
     (p : ℕ) [Fact p.Prime] [CharP F p]
     (hDmonic : D.Monic) (hD : D.natDegree = d) (hsf : Squarefree D)
     (hd1 : 1 ≤ d) (hco : Nat.Coprime m d) (hm : 2 ≤ m)
     (hg : 2 * g = (m - 1) * (d - 1)) (hg1 : 1 ≤ g)
     (hAg : 2 * Ag = m * (m - 1)) (hcop : Nat.Coprime p m)
-    (hL : 0 < Nat.totient m) (hs : s = Nat.totient m * t) (ht : 2 ≤ t)
-    (hgpow : g ≤ p ^ (s - 2 * Nat.totient m))
-    (hcard : Fintype.card F = p ^ (2 * s))
-    (_hmq : m ∣ Fintype.card Fˣ) {u : ℂ}
-    (hu : (generalKummerNumPoly m d D).eval u = 0) :
+    {u : ℂ} (hu : (generalKummerNumPoly m d D).eval u = 0) :
     ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
   rw [generalKummerNumPoly, Polynomial.eval_prod] at hu
   obtain ⟨φ, hφs, hφ0⟩ := Finset.prod_eq_zero_iff.mp hu
@@ -84,26 +80,22 @@ theorem kummerCurve_numPoly_zero_RH
   have hφ1 : φ ≠ 1 := by
     intro h
     exact hne (Subtype.ext (congrArg Subtype.val h))
-  exact LpolyGenR_root_normSq_coprime_of_BQ p hDmonic hD hsf hd1 hco hm hg hg1 hAg
-    hcop hL hs ht hgpow hcard hφ1 hφ0
+  exact LpolyGenR_root_normSq_allQ_coprime p hDmonic hD hsf hd1 hco hm hg hg1 hAg
+    hcop hφ1 hφ0
 
 /-- **真实曲线 ζ 分子的临界线形式**。 -/
-theorem kummerCurve_numPoly_critical_line
-    {m d g Ag s t : ℕ} {D : F[X]}
+theorem kummerCurve_numPoly_critical_line_allQ
+    {m d g Ag : ℕ} {D : F[X]}
     (p : ℕ) [Fact p.Prime] [CharP F p]
     (hDmonic : D.Monic) (hD : D.natDegree = d) (hsf : Squarefree D)
     (hd1 : 1 ≤ d) (hco : Nat.Coprime m d) (hm : 2 ≤ m)
     (hg : 2 * g = (m - 1) * (d - 1)) (hg1 : 1 ≤ g)
     (hAg : 2 * Ag = m * (m - 1)) (hcop : Nat.Coprime p m)
-    (hL : 0 < Nat.totient m) (hs : s = Nat.totient m * t) (ht : 2 ≤ t)
-    (hgpow : g ≤ p ^ (s - 2 * Nat.totient m))
-    (hcard : Fintype.card F = p ^ (2 * s))
-    (_hmq : m ∣ Fintype.card Fˣ) {u z : ℂ}
-    (hu : (generalKummerNumPoly m d D).eval u = 0)
+    {u z : ℂ} (hu : (generalKummerNumPoly m d D).eval u = 0)
     (hz : u = (Fintype.card F : ℂ) ^ (-z)) : z.re = 1 / 2 :=
   critical_line_of_root_normSq (by exact_mod_cast Fintype.one_lt_card)
-    (kummerCurve_numPoly_zero_RH p hDmonic hD hsf hd1 hco hm hg hg1 hAg
-      hcop hL hs ht hgpow hcard _hmq hu) hz
+    (kummerCurve_numPoly_zero_RH_allQ p hDmonic hD hsf hd1 hco hm hg hg1 hAg
+      hcop hu) hz
 
 /-- 分子在复点 `u` 为零当且仅当某个非平凡 L 因子为零。 -/
 theorem eval_generalKummerNumPoly_eq_zero_iff {m d : ℕ} {D : F[X]} {u : ℂ} :
