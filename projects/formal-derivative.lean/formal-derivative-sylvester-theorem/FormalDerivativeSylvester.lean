@@ -41,6 +41,7 @@ import FormalDerivativeSylvester.CaseThreeB2cd
 import FormalDerivativeSylvester.CaseThreeB1
 import FormalDerivativeSylvester.CaseThreeB3Mixed
 import FormalDerivativeSylvester.CaseThreeB3cd
+import FormalDerivativeSylvester.CaseThreeClosed
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
