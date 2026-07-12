@@ -1306,6 +1306,79 @@ theorem polynomialSquarefreePair_naturalDensity_eq_eulerProduct :
 
 end NaturalDensity
 
+section SmallExample
+
+open scoped Topology
+
+/-- `F₂[T]` 在截断 `z=1` 处恰有两个一次素位 `X` 与 `X+1`。 -/
+theorem polynomialFinitePlaces_zmod_two_one :
+    polynomialFinitePlaces (ZMod 2) 1 = {X, X + 1} := by
+  apply Finset.ext
+  intro P
+  rw [mem_polynomialFinitePlaces_iff]
+  constructor
+  · rintro ⟨hm, hirr, hdeg⟩
+    have hpos : 0 < P.natDegree := by
+      by_contra hzero
+      have h0 : P.natDegree = 0 := Nat.eq_zero_of_not_pos hzero
+      have hd0 : P.degree = 0 := by
+        rw [degree_eq_natDegree hirr.ne_zero, h0]
+        rfl
+      exact hirr.not_isUnit (isUnit_iff_degree_eq_zero.mpr hd0)
+    have hdeg1 : P.natDegree = 1 := by omega
+    have heq := Polynomial.eq_X_add_C_of_natDegree_le_one
+      (R := ZMod 2) (p := P) (by omega)
+    have hc : P.coeff 1 = 1 := by
+      have hm' : P.leadingCoeff = 1 := hm
+      rw [Polynomial.leadingCoeff, hdeg1] at hm'
+      exact hm'
+    rw [heq, hc, C_1, one_mul]
+    have hb : P.coeff 0 = 0 ∨ P.coeff 0 = 1 := by
+      match P.coeff 0 with
+      | 0 => exact Or.inl rfl
+      | 1 => exact Or.inr rfl
+    rcases hb with hb | hb
+    · rw [hb]
+      simp
+    · rw [hb]
+      simp
+  · intro hP
+    rw [Finset.mem_insert, Finset.mem_singleton] at hP
+    rcases hP with rfl | rfl
+    · exact ⟨monic_X, irreducible_X, by simp⟩
+    · have hirr : Irreducible (X + C (1 : ZMod 2)) := by
+        have h := irreducible_X_sub_C (1 : ZMod 2)
+        simpa only [sub_eq_add_neg, CharTwo.neg_eq] using h
+      exact ⟨by simpa only [C_1] using monic_X_add_C (1 : ZMod 2),
+        by simpa only [C_1] using hirr, by simp⟩
+
+theorem polynomialPairDegree_zmod_two_one :
+    polynomialPairDegree (ZMod 2) 1 = 4 := by
+  rw [polynomialPairDegree, natDegree_polynomialPairModulus,
+    polynomialFinitePlaces_zmod_two_one]
+  simp [Finset.sum_insert, natDegree_X, natDegree_X_add_C]
+
+theorem card_polynomialPairGoodClasses_zmod_two_one :
+    Nat.card (polynomialPairGoodClasses (ZMod 2) 1) = 4 := by
+  rw [card_polynomialPairGoodClasses_eq_prod, polynomialFinitePlaces_zmod_two_one]
+  simp [Finset.prod_insert, natDegree_X, natDegree_X_add_C]
+
+/-- 精确小例：`d=D₁=4` 时次数盒共 `16` 个多项式，其中 `4` 个通过有限筛。 -/
+theorem polynomialPairWindowCount_zmod_two_one_four :
+    polynomialPairWindowCount (ZMod 2) 1 4 = 4 := by
+  rw [card_polynomialPairWindowCount (F := ZMod 2) (z := 1) (d := 4) (e := 0) (by
+    rw [polynomialPairDegree_zmod_two_one])]
+  rw [polynomialFinitePlaces_zmod_two_one]
+  norm_num [Finset.prod_insert, natDegree_X, natDegree_X_add_C]
+
+/-- `F₂` 的 `z=1` Euler 因子为 `(1-2/4)^2=1/4`。 -/
+theorem polynomialPairEulerFactor_zmod_two_one :
+    polynomialPairEulerFactor (ZMod 2) 1 = 1 / 4 := by
+  rw [polynomialPairEulerFactor, polynomialFinitePlaces_zmod_two_one]
+  norm_num [Finset.prod_insert, natDegree_X, natDegree_X_add_C]
+
+end SmallExample
+
 end
 
 end FormalDerivativeElementary
