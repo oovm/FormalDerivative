@@ -192,3 +192,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_four_support_case3_of_degree_chain
 #print axioms FormalDerivativeSylvester.no_four_support_oddPerfect
 #print axioms FormalDerivativeSylvester.three_support_degree_configuration
+#print axioms FormalDerivativeSylvester.f2PolynomialIdealRepresentatives
