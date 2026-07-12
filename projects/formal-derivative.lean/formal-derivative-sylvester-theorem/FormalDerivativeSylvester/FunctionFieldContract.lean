@@ -84,6 +84,42 @@ noncomputable def f2PolynomialIdealRepresentatives :
 def f2ExcludedLinearPlaces : Set (Ideal F2Poly) :=
   {Ideal.span {Polynomial.X}, Ideal.span {Polynomial.X + 1}}
 
+/-- 理想形式的“避开两个一次位”与 `OddAtZeroOne` 完全一致。 -/
+theorem idealOddAwayFrom_f2LinearPlaces_iff (F : F2Poly) :
+    IdealOddAwayFrom f2ExcludedLinearPlaces (Ideal.span {F}) ↔ OddAtZeroOne F := by
+  have hX : Ideal.span {Polynomial.X} ∈ f2ExcludedLinearPlaces := by
+    simp [f2ExcludedLinearPlaces]
+  have hX1 : Ideal.span {Polynomial.X + 1} ∈ f2ExcludedLinearPlaces := by
+    simp [f2ExcludedLinearPlaces]
+  constructor
+  · intro h
+    constructor
+    · intro hXF
+      obtain ⟨G, hG⟩ := hXF
+      refine h (Ideal.span {Polynomial.X}) hX ⟨Ideal.span {G}, ?_⟩
+      rw [hG, Ideal.span_singleton_mul_span_singleton]
+    · intro hX1F
+      obtain ⟨G, hG⟩ := hX1F
+      refine h (Ideal.span {Polynomial.X + 1}) hX1 ⟨Ideal.span {G}, ?_⟩
+      rw [hG, Ideal.span_singleton_mul_span_singleton]
+  · intro h p hp hpF
+    simp only [f2ExcludedLinearPlaces, Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+    rcases hp with rfl | rfl
+    · have hle : Ideal.span {F} ≤ Ideal.span {Polynomial.X} := by
+        obtain ⟨J, hJ⟩ := hpF
+        rw [hJ]
+        exact Ideal.mul_le_left
+      have hFmem : F ∈ Ideal.span {Polynomial.X} :=
+        hle (Ideal.mem_span_singleton.mpr (dvd_refl F))
+      exact h.1 (Ideal.mem_span_singleton.mp hFmem)
+    · have hle : Ideal.span {F} ≤ Ideal.span {Polynomial.X + 1} := by
+        obtain ⟨J, hJ⟩ := hpF
+        rw [hJ]
+        exact Ideal.mul_le_left
+      have hFmem : F ∈ Ideal.span {Polynomial.X + 1} :=
+        hle (Ideal.mem_span_singleton.mpr (dvd_refl F))
+      exact h.2 (Ideal.mem_span_singleton.mp hFmem)
+
 end
 
 end FormalDerivativeSylvester
