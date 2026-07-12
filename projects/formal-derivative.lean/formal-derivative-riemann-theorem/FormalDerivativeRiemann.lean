@@ -286,5 +286,6 @@ import FormalDerivativeRiemann.KummerQuarticBaseChange
 import FormalDerivativeRiemann.KummerQuarticIrreducible
 import FormalDerivativeRiemann.SplitExist
 import FormalDerivativeRiemann.FunctionFieldRHGen
+import FormalDerivativeRiemann.FunctionFieldPlaceFiniteness
 import FormalDerivativeRiemann.HasseWeilGen
 import FormalDerivativeRiemann.ZetaClosedForm
