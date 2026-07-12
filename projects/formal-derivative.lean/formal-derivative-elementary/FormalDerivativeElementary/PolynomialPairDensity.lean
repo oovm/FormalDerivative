@@ -1210,6 +1210,102 @@ theorem polynomialPairCount_div_q_pow_close_eulerFactor
 
 end TailEstimate
 
+section NaturalDensity
+
+open scoped Topology
+
+theorem tendsto_two_div_q_pow_atTop_zero :
+    Filter.Tendsto (fun z : ℕ => 2 / (Fintype.card F : ℝ) ^ z)
+      Filter.atTop (nhds 0) := by
+  have hq : 1 < (Fintype.card F : ℝ) := by
+    exact_mod_cast one_lt_card_polynomialField F
+  have hpow := tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity)
+    (show (1 : ℝ) / Fintype.card F < 1 by
+      rw [div_lt_one (by positivity)]
+      exact hq)
+  have heq : (fun z : ℕ => 2 / (Fintype.card F : ℝ) ^ z) =
+      fun z => 2 * ((1 : ℝ) / Fintype.card F) ^ z := by
+    funext z
+    rw [one_div_pow]
+    ring
+  rw [heq]
+  simpa only [mul_zero] using hpow.const_mul 2
+
+theorem eventually_polynomial_count_close_eulerProduct
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ z : ℕ, ∀ᶠ d in Filter.atTop,
+      |(polynomialSquarefreePairCount F d : ℝ) / (Fintype.card F : ℝ) ^ d -
+        polynomialPairEulerProduct F| < ε := by
+  obtain ⟨z₀, hz₀⟩ := Metric.tendsto_atTop.mp
+    (tendsto_polynomialPairEulerFactor_atTop F) (ε / 6) (by positivity)
+  obtain ⟨z₁, hz₁⟩ := Metric.tendsto_atTop.mp
+    (tendsto_two_div_q_pow_atTop_zero F) (ε / 6) (by positivity)
+  let z := max z₀ z₁
+  have hz₀' : z₀ ≤ z := le_max_left _ _
+  have hz₁' : z₁ ≤ z := le_max_right _ _
+  have hE : |polynomialPairEulerFactor F z - polynomialPairEulerProduct F| < ε / 6 := by
+    have h := hz₀ z hz₀'
+    simpa only [Real.dist_eq] using h
+  have htail : 2 / (Fintype.card F : ℝ) ^ z < ε / 6 := by
+    have h := hz₁ z hz₁'
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at h
+    exact h
+  have hd_small : Filter.Tendsto (fun d : ℕ =>
+      2 / (Fintype.card F : ℝ) ^ d) Filter.atTop (nhds 0) :=
+    tendsto_two_div_q_pow_atTop_zero F
+  obtain ⟨d₀, hd₀⟩ := Metric.tendsto_atTop.mp hd_small (ε / 6) (by positivity)
+  refine ⟨z, ?_⟩
+  filter_upwards [Filter.eventually_ge_atTop (max d₀ (max 1 (polynomialPairDegree F z)))]
+    with d hd
+  have hd₀' : d₀ ≤ d := le_trans (le_max_left _ _) hd
+  have hdpos : 0 < d := by
+    have : 1 ≤ d := le_trans (le_max_left 1 (polynomialPairDegree F z))
+      (le_trans (le_max_right d₀ (max 1 (polynomialPairDegree F z))) hd)
+    omega
+  have hdD : polynomialPairDegree F z ≤ d :=
+    le_trans (le_max_right 1 (polynomialPairDegree F z))
+      (le_trans (le_max_right d₀ (max 1 (polynomialPairDegree F z))) hd)
+  have hsmall : 2 / (Fintype.card F : ℝ) ^ d < ε / 6 := by
+    have h := hd₀ d hd₀'
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at h
+    exact h
+  have hclose := polynomialPairCount_div_q_pow_close_eulerFactor F z d hdpos hdD
+  calc
+    |(polynomialSquarefreePairCount F d : ℝ) / (Fintype.card F : ℝ) ^ d -
+        polynomialPairEulerProduct F| ≤
+      |(polynomialSquarefreePairCount F d : ℝ) / (Fintype.card F : ℝ) ^ d -
+        polynomialPairEulerFactor F z| +
+      |polynomialPairEulerFactor F z - polynomialPairEulerProduct F| := abs_sub_le _ _ _
+    _ ≤ (2 / (Fintype.card F : ℝ) ^ d + 4 / (Fintype.card F : ℝ) ^ z) +
+        ε / 6 := add_le_add hclose (le_of_lt hE)
+    _ < ε := by
+      have h4eq : 4 / (Fintype.card F : ℝ) ^ z =
+          2 * (2 / (Fintype.card F : ℝ) ^ z) := by ring
+      rw [h4eq]
+      linarith
+
+/-- **`F_q[T]` 上相邻真实平方自由对的完整自然密度定理。** -/
+theorem tendsto_polynomialSquarefreePairCount_div_q_pow :
+    Filter.Tendsto (fun d : ℕ =>
+      (polynomialSquarefreePairCount F d : ℝ) / (Fintype.card F : ℝ) ^ d)
+      Filter.atTop (nhds (polynomialPairEulerProduct F)) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨z, hevent⟩ := eventually_polynomial_count_close_eulerProduct F hε
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hevent
+  exact ⟨N, fun d hd => by
+    have h := hN d hd
+    simpa only [Real.dist_eq] using h⟩
+
+/-- 自然密度等于有限 Euler 因子的单调下确界。 -/
+theorem polynomialSquarefreePair_naturalDensity_eq_eulerProduct :
+    Filter.Tendsto (fun d : ℕ =>
+      (polynomialSquarefreePairCount F d : ℝ) / (Fintype.card F : ℝ) ^ d)
+      Filter.atTop (nhds (⨅ z : ℕ, polynomialPairEulerFactor F z)) :=
+  tendsto_polynomialSquarefreePairCount_div_q_pow F
+
+end NaturalDensity
+
 end
 
 end FormalDerivativeElementary
