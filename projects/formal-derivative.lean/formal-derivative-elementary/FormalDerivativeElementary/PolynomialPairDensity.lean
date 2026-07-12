@@ -829,6 +829,198 @@ theorem polynomialPairEulerProduct_le_factor (z : ℕ) :
 
 end EulerFactors
 
+section RealSquarefreePairs
+
+/-- 真实相邻平方自由对计数：整个次数盒，不用首一限制。 -/
+def polynomialSquarefreePairCount (d : ℕ) : ℕ :=
+  (Finset.univ.filter (fun f : Polynomial.degreeLT F d =>
+    Squarefree (f : F[X]) ∧ Squarefree ((f : F[X]) + 1))).card
+
+/-- `f↦f+1` 是正次数盒的等价。 -/
+noncomputable def polynomialDegreeLTAddOneEquiv (d : ℕ) (hd : 0 < d) :
+    Polynomial.degreeLT F d ≃ Polynomial.degreeLT F d where
+  toFun f := ⟨(f : F[X]) + 1, Polynomial.mem_degreeLT.mpr (by
+    have hf := Polynomial.mem_degreeLT.mp f.2
+    have h1 : (1 : F[X]).degree < (d : WithBot ℕ) := by
+      rw [Polynomial.degree_one]
+      exact WithBot.coe_lt_coe.mpr hd
+    exact (Polynomial.degree_add_le _ _).trans_lt (max_lt hf h1))⟩
+  invFun f := ⟨(f : F[X]) - 1, Polynomial.mem_degreeLT.mpr (by
+    have hf := Polynomial.mem_degreeLT.mp f.2
+    have h1 : (-(1 : F[X])).degree < (d : WithBot ℕ) := by
+      rw [Polynomial.degree_neg, Polynomial.degree_one]
+      exact WithBot.coe_lt_coe.mpr hd
+    rw [sub_eq_add_neg]
+    exact (Polynomial.degree_add_le _ _).trans_lt (max_lt hf h1))⟩
+  left_inv f := by apply Subtype.ext; ring
+  right_inv f := by apply Subtype.ext; ring
+
+/-- `f+1` 一侧的大素数平方坏点并集，由 `f` 一侧平移得到。 -/
+noncomputable def polynomialLargeShiftedSquareBadUnion (z d : ℕ) (hd : 0 < d) :
+    Finset (Polynomial.degreeLT F d) :=
+  (polynomialLargePrimes F z d).biUnion (fun P =>
+    (polynomialSquareBad F d P).image (polynomialDegreeLTAddOneEquiv F d hd).symm.toEmbedding)
+
+theorem card_polynomialLargeShiftedSquareBadUnion_le (z d : ℕ) (hd : 0 < d) :
+    (polynomialLargeShiftedSquareBadUnion F z d hd).card ≤
+      ∑ P ∈ polynomialLargePrimes F z d, (polynomialSquareBad F d P).card := by
+  classical
+  calc
+    _ ≤ ∑ P ∈ polynomialLargePrimes F z d,
+        ((polynomialSquareBad F d P).image
+          (polynomialDegreeLTAddOneEquiv F d hd).symm.toEmbedding).card :=
+      card_finset_biUnion_le_sum _ _
+    _ = ∑ P ∈ polynomialLargePrimes F z d, (polynomialSquareBad F d P).card := by
+      apply Finset.sum_congr rfl
+      intro P _hP
+      exact Finset.card_image_of_injective _
+        (polynomialDegreeLTAddOneEquiv F d hd).symm.injective
+
+/-- 非零 `g` 的不可约平方因子给出一个活跃的首一大素位。 -/
+theorem exists_largePrime_of_not_squarefree {z d : ℕ} {g : F[X]}
+    (hg0 : g ≠ 0) (hgd : g.degree < (d : WithBot ℕ))
+    (hnsf : ¬ Squarefree g) (hsmall : ∀ P ∈ polynomialFinitePlaces F z, ¬ P ^ 2 ∣ g) :
+    ∃ P ∈ polynomialLargePrimes F z d, P ^ 2 ∣ g := by
+  have hnot : ¬ ∀ x : F[X], Irreducible x → ¬ x * x ∣ g :=
+    (squarefree_iff_irreducible_sq_not_dvd_of_ne_zero hg0).not.mp hnsf
+  push Not at hnot
+  obtain ⟨P, hirr, hPmul⟩ := hnot
+  have hPdvd : P ^ 2 ∣ g := by simpa only [pow_two] using hPmul
+  let c : F := P.leadingCoeff
+  have hc : c ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hirr.ne_zero
+  let Q : F[X] := C c⁻¹ * P
+  have hQmonic : Q.Monic := by
+    change (C c⁻¹ * P).Monic
+    rw [Polynomial.Monic, Polynomial.leadingCoeff_mul, Polynomial.leadingCoeff_C,
+      inv_mul_cancel₀ hc]
+  have hQirr : Irreducible Q := by
+    have hCunit : IsUnit (C c⁻¹ : F[X]) :=
+      Polynomial.isUnit_C.mpr (Units.mk0 c⁻¹ (inv_ne_zero hc)).isUnit
+    exact (associated_unit_mul_left P (C c⁻¹) hCunit).symm.irreducible hirr
+  have hQ0 : Q ≠ 0 := hQmonic.ne_zero
+  have hQdeg : Q.natDegree = P.natDegree := by
+    dsimp [Q]
+    rw [Polynomial.natDegree_mul (Polynomial.C_ne_zero.mpr (inv_ne_zero hc)) hirr.ne_zero,
+      Polynomial.natDegree_C, zero_add]
+  have hQassoc : Associated Q P := associated_unit_mul_left P (C c⁻¹)
+    (Polynomial.isUnit_C.mpr (Units.mk0 c⁻¹ (inv_ne_zero hc)).isUnit)
+  have hQsqassoc : Associated (Q ^ 2) (P ^ 2) := by
+    rw [pow_two, pow_two]
+    exact hQassoc.mul_mul hQassoc
+  have hQsqdvd : Q ^ 2 ∣ g := (hQsqassoc.dvd_iff_dvd_left).mpr hPdvd
+  have hle := Polynomial.natDegree_le_of_dvd hQsqdvd hg0
+  have hPdeg : 2 * Q.natDegree ≤ g.natDegree := by
+    rwa [Polynomial.natDegree_pow] at hle
+  have hgnat : g.natDegree < d :=
+    (Polynomial.natDegree_lt_iff_degree_lt hg0).mpr hgd
+  have hact : 2 * Q.natDegree < d := by omega
+  have hzp : z < Q.natDegree := by
+    by_contra hzle
+    have hmem : Q ∈ polynomialFinitePlaces F z := by
+      rw [mem_polynomialFinitePlaces_iff]
+      exact ⟨hQmonic, hQirr, not_lt.mp hzle⟩
+    exact hsmall Q hmem hQsqdvd
+  have hkhalf : Q.natDegree ≤ d / 2 := by
+    exact (Nat.le_div_iff_mul_le (by norm_num)).mpr (by omega)
+  have hkwin : Q.natDegree ∈ polynomialDegreeWindow z d := by
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨hzp, hkhalf⟩, hact⟩
+  have hQdegree : Q ∈ polynomialDegreeFinset F Q.natDegree :=
+    mem_polynomialDegreeFinset_of_natDegree_eq F rfl
+  exact ⟨Q, Finset.mem_biUnion.mpr ⟨Q.natDegree, hkwin,
+    Finset.mem_filter.mpr ⟨hQdegree, hQirr⟩⟩, hQsqdvd⟩
+
+/-- 真实平方自由对通过所有小素位筛选。 -/
+theorem polynomialSquarefreePair_avoids (z : ℕ) {f : F[X]}
+    (hsf : Squarefree f ∧ Squarefree (f + 1)) : polynomialPairAvoids F z f := by
+  intro P hP
+  have hirr := irreducible_of_mem_polynomialFinitePlaces F hP
+  have hf0 := hsf.1.ne_zero
+  have hf10 := hsf.2.ne_zero
+  exact ⟨by simpa only [pow_two] using
+      (squarefree_iff_irreducible_sq_not_dvd_of_ne_zero hf0).mp hsf.1 P hirr,
+    by simpa only [pow_two] using
+      (squarefree_iff_irreducible_sq_not_dvd_of_ne_zero hf10).mp hsf.2 P hirr⟩
+
+/-- 真实集合包含于有限窗口集合。 -/
+theorem polynomialSquarefreePairCount_le_window (z d : ℕ) :
+    polynomialSquarefreePairCount F d ≤ polynomialPairWindowCount F z d := by
+  apply Finset.card_le_card
+  intro f hf
+  simp only [polynomialSquarefreePairCount, Finset.mem_filter] at hf
+  exact Finset.mem_filter.mpr ⟨hf.1, polynomialSquarefreePair_avoids F z hf.2⟩
+
+/-- 两个零点例外：`f=0` 与 `f=-1`。 -/
+noncomputable def polynomialPairExceptionPoints (d : ℕ) (hd : 0 < d) :
+    Finset (Polynomial.degreeLT F d) :=
+  {0, (polynomialDegreeLTAddOneEquiv F d hd).symm 0}
+
+theorem card_polynomialPairExceptionPoints_le_two (d : ℕ) (hd : 0 < d) :
+    (polynomialPairExceptionPoints F d hd).card ≤ 2 := by
+  rw [polynomialPairExceptionPoints]
+  exact (Finset.card_insert_le _ _).trans (by simp)
+
+/-- 窗口好点但非真实平方自由对，必落在两个例外或双侧大素位并集中。 -/
+theorem polynomial_window_sdiff_real_subset_exceptions_union (z d : ℕ) (hd : 0 < d) :
+    let W := (Finset.univ.filter (fun f : Polynomial.degreeLT F d =>
+      polynomialPairAvoids F z (f : F[X])))
+    let T := (Finset.univ.filter (fun f : Polynomial.degreeLT F d =>
+      Squarefree (f : F[X]) ∧ Squarefree ((f : F[X]) + 1)))
+    W \ T ⊆ polynomialPairExceptionPoints F d hd ∪
+      polynomialLargeSquareBadUnion F z d ∪
+        polynomialLargeShiftedSquareBadUnion F z d hd := by
+  dsimp only
+  intro f hf
+  change f ∈ (Finset.univ.filter (fun x : Polynomial.degreeLT F d =>
+      polynomialPairAvoids F z (x : F[X]))) \
+    (Finset.univ.filter (fun x : Polynomial.degreeLT F d =>
+      Squarefree (x : F[X]) ∧ Squarefree ((x : F[X]) + 1))) at hf
+  simp only [Finset.mem_sdiff, Finset.mem_filter, Finset.mem_univ, true_and] at hf
+  have hnotsf : ¬(Squarefree (f : F[X]) ∧ Squarefree ((f : F[X]) + 1)) := by
+    intro hsf
+    exact hf.2 hsf
+  by_cases hf0 : (f : F[X]) = 0
+  · have hzero : f = 0 := Subtype.ext hf0
+    apply Finset.mem_union_left
+    apply Finset.mem_union_left
+    rw [hzero]
+    exact Finset.mem_insert_self _ _
+  · by_cases hf1 : (f : F[X]) + 1 = 0
+    · apply Finset.mem_union_left
+      apply Finset.mem_union_left
+      have hfeq : f = (polynomialDegreeLTAddOneEquiv F d hd).symm 0 := by
+        let e := polynomialDegreeLTAddOneEquiv F d hd
+        have hef : e f = 0 := by
+          apply Subtype.ext
+          exact hf1
+        exact e.injective (hef.trans (e.apply_symm_apply 0).symm)
+      rw [hfeq]
+      exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
+    · have hdeg1 : ((f : F[X]) + 1).degree < (d : WithBot ℕ) := by
+        have hfdeg := Polynomial.mem_degreeLT.mp f.2
+        have h1 : (1 : F[X]).degree < (d : WithBot ℕ) := by
+          rw [Polynomial.degree_one]
+          exact WithBot.coe_lt_coe.mpr hd
+        exact (Polynomial.degree_add_le _ _).trans_lt (max_lt hfdeg h1)
+      rcases not_and_or.mp hnotsf with hnsf | hnsf1
+      · obtain ⟨P, hPbig, hPdvd⟩ := exists_largePrime_of_not_squarefree F hf0
+          (Polynomial.mem_degreeLT.mp f.2) hnsf (fun P hP => (hf.1 P hP).1)
+        apply Finset.mem_union_left
+        apply Finset.mem_union_right
+        exact Finset.mem_biUnion.mpr ⟨P, hPbig,
+          Finset.mem_filter.mpr ⟨Finset.mem_univ f, hPdvd⟩⟩
+      · obtain ⟨P, hPbig, hPdvd⟩ := exists_largePrime_of_not_squarefree F hf1
+          hdeg1 hnsf1 (fun P hP => (hf.1 P hP).2)
+        apply Finset.mem_union_right
+        apply Finset.mem_biUnion.mpr ⟨P, hPbig, ?_⟩
+        let e := polynomialDegreeLTAddOneEquiv F d hd
+        have hfeq : f = e.symm (e f) := (e.symm_apply_apply f).symm
+        rw [hfeq]
+        apply Finset.mem_image.mpr
+        refine ⟨e f, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hPdvd⟩, ?_⟩
+        rfl
+
+end RealSquarefreePairs
+
 end
 
 end FormalDerivativeElementary
