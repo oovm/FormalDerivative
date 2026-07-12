@@ -1,4 +1,5 @@
 import FormalDerivativeSylvester.IdealNorm
+import FormalDerivativeSylvester.PerfectPolynomials
 
 /-!
 # 一般函数域 Sylvester 问题的显式合同
@@ -58,6 +59,30 @@ theorem no_normOddPerfectIdeal (p : ℕ) [Fact p.Prime] [CharP R p]
     (I : Ideal R) (hI0 : I ≠ ⊥)
     (hperfect : IsNormOddPerfectIdeal excluded I hI0) : False := by
   exact no_normPerfect_ideal p I hI0 hperfect.1 hperfect.2.2
+
+/-- `𝔽₂[T]` 的每个理想取规范化生成元作为代表。 -/
+noncomputable def f2PolynomialIdealRepresentatives :
+    IdealRepresentativeSystem F2Poly where
+  repr := fun I => normalize (Submodule.IsPrincipal.generator I)
+  repr_top := by
+    have hspan := Ideal.span_singleton_generator (⊤ : Ideal F2Poly)
+    have h1 : (1 : F2Poly) ∈ Ideal.span {Submodule.IsPrincipal.generator (⊤ : Ideal F2Poly)} := by
+      rw [hspan]
+      exact Submodule.mem_top
+    have hdvd : Submodule.IsPrincipal.generator (⊤ : Ideal F2Poly) ∣ 1 :=
+      Ideal.mem_span_singleton.mp h1
+    exact normalize_eq_one.mpr (isUnit_iff_dvd_one.mpr hdvd)
+  repr_ne_zero := by
+    intro I hI0
+    intro hnorm
+    have hgen0 : Submodule.IsPrincipal.generator I = 0 := normalize_eq_zero.mp hnorm
+    apply hI0
+    rw [← Ideal.span_singleton_generator I, hgen0]
+    simp
+
+/-- 有理函数域首站排除的两个一次素位。 -/
+def f2ExcludedLinearPlaces : Set (Ideal F2Poly) :=
+  {Ideal.span {Polynomial.X}, Ideal.span {Polynomial.X + 1}}
 
 end
 
