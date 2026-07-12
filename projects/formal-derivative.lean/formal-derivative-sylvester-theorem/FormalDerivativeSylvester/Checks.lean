@@ -206,3 +206,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_three_11_derivative_degree
 #print axioms FormalDerivativeSylvester.no_three_local_system_same_degree
 #print axioms FormalDerivativeSylvester.no_three_pow_oddPerfect
+#print axioms FormalDerivativeSylvester.exists_even_three_pow_of_support
+#print axioms FormalDerivativeSylvester.no_three_support_oddPerfect
