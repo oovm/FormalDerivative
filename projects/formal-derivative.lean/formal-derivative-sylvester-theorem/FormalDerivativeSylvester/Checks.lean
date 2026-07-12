@@ -208,3 +208,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_three_pow_oddPerfect
 #print axioms FormalDerivativeSylvester.exists_even_three_pow_of_support
 #print axioms FormalDerivativeSylvester.no_three_support_oddPerfect
+#print axioms FormalDerivativeSylvester.oddPerfect_card_primeSupport_ge_five
