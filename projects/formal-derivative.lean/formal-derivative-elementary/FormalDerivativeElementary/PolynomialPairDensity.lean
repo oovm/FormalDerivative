@@ -858,23 +858,14 @@ noncomputable def polynomialDegreeLTAddOneEquiv (d : ℕ) (hd : 0 < d) :
 /-- `f+1` 一侧的大素数平方坏点并集，由 `f` 一侧平移得到。 -/
 noncomputable def polynomialLargeShiftedSquareBadUnion (z d : ℕ) (hd : 0 < d) :
     Finset (Polynomial.degreeLT F d) :=
-  (polynomialLargePrimes F z d).biUnion (fun P =>
-    (polynomialSquareBad F d P).image (polynomialDegreeLTAddOneEquiv F d hd).symm.toEmbedding)
+  (polynomialLargeSquareBadUnion F z d).image
+    (polynomialDegreeLTAddOneEquiv F d hd).symm.toEmbedding
 
-theorem card_polynomialLargeShiftedSquareBadUnion_le (z d : ℕ) (hd : 0 < d) :
-    (polynomialLargeShiftedSquareBadUnion F z d hd).card ≤
-      ∑ P ∈ polynomialLargePrimes F z d, (polynomialSquareBad F d P).card := by
-  classical
-  calc
-    _ ≤ ∑ P ∈ polynomialLargePrimes F z d,
-        ((polynomialSquareBad F d P).image
-          (polynomialDegreeLTAddOneEquiv F d hd).symm.toEmbedding).card :=
-      card_finset_biUnion_le_sum _ _
-    _ = ∑ P ∈ polynomialLargePrimes F z d, (polynomialSquareBad F d P).card := by
-      apply Finset.sum_congr rfl
-      intro P _hP
-      exact Finset.card_image_of_injective _
-        (polynomialDegreeLTAddOneEquiv F d hd).symm.injective
+theorem card_polynomialLargeShiftedSquareBadUnion (z d : ℕ) (hd : 0 < d) :
+    (polynomialLargeShiftedSquareBadUnion F z d hd).card =
+      (polynomialLargeSquareBadUnion F z d).card :=
+  Finset.card_image_of_injective _
+    (polynomialDegreeLTAddOneEquiv F d hd).symm.injective
 
 /-- 非零 `g` 的不可约平方因子给出一个活跃的首一大素位。 -/
 theorem exists_largePrime_of_not_squarefree {z d : ℕ} {g : F[X]}
@@ -1011,15 +1002,213 @@ theorem polynomial_window_sdiff_real_subset_exceptions_union (z d : ℕ) (hd : 0
       · obtain ⟨P, hPbig, hPdvd⟩ := exists_largePrime_of_not_squarefree F hf1
           hdeg1 hnsf1 (fun P hP => (hf.1 P hP).2)
         apply Finset.mem_union_right
-        apply Finset.mem_biUnion.mpr ⟨P, hPbig, ?_⟩
         let e := polynomialDegreeLTAddOneEquiv F d hd
         have hfeq : f = e.symm (e f) := (e.symm_apply_apply f).symm
         rw [hfeq]
         apply Finset.mem_image.mpr
-        refine ⟨e f, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hPdvd⟩, ?_⟩
+        refine ⟨e f, Finset.mem_biUnion.mpr ⟨P, hPbig,
+          Finset.mem_filter.mpr ⟨Finset.mem_univ _, hPdvd⟩⟩, ?_⟩
         rfl
 
 end RealSquarefreePairs
+
+section TailEstimate
+
+/-- 几何尾和的逐项裂项不等式，`q≥2`。 -/
+theorem polynomial_geom_term_le_telescope (q k : ℕ) (hq : 2 ≤ q) (hk : 1 ≤ k) :
+    (q : ℝ) / (q : ℝ) ^ k ≤
+      2 / (q : ℝ) ^ (k - 1) - 2 / (q : ℝ) ^ k := by
+  have hqpos : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num) hq)
+  have hk1 : k = (k - 1) + 1 := by omega
+  have hden : (q : ℝ) ^ k = (q : ℝ) ^ (k - 1) * q := by
+    conv_lhs => rw [hk1]
+    rw [pow_succ]
+  rw [hden]
+  have hprev : 0 < (q : ℝ) ^ (k - 1) := pow_pos hqpos _
+  field_simp [hprev.ne', hqpos.ne']
+  have hqreal : (2 : ℝ) ≤ q := by exact_mod_cast hq
+  nlinarith
+
+/-- 任意自然数有限集上的几何和不超过 `2/q^z`。 -/
+theorem sum_polynomial_geom_le (q z : ℕ) (hq : 2 ≤ q) (s : Finset ℕ)
+    (hs : ∀ k ∈ s, z < k) :
+    ∑ k ∈ s, (q : ℝ) / (q : ℝ) ^ k ≤ 2 / (q : ℝ) ^ z := by
+  classical
+  by_cases hsempty : s = ∅
+  · subst s
+    simp only [Finset.sum_empty]
+    positivity
+  have hqpos : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num) hq)
+  obtain ⟨k₀, hk₀⟩ := Finset.nonempty_iff_ne_empty.mpr hsempty
+  have hzsup : z < s.sup id :=
+    (hs k₀ hk₀).trans_le (Finset.le_sup (f := id) hk₀)
+  let N := s.sup id - z
+  have hNsup : z + N = s.sup id := by omega
+  have hNpos : 0 < N := by omega
+  let a : ℕ → ℝ := fun k => 2 / (q : ℝ) ^ (k - 1)
+  let b : ℕ → ℝ := fun k => 2 / (q : ℝ) ^ k
+  have hterm : ∀ k ∈ s, (q : ℝ) / (q : ℝ) ^ k ≤ a k - b k := by
+    intro k hk
+    exact polynomial_geom_term_le_telescope q k hq (Nat.one_le_of_lt (hs k hk))
+  have hsum : ∑ k ∈ s, (q : ℝ) / (q : ℝ) ^ k ≤ ∑ k ∈ s, (a k - b k) :=
+    Finset.sum_le_sum hterm
+  have hpair : ∑ k ∈ s, (a k - b k) ≤
+      ∑ k ∈ Finset.Ico (z + 1) (s.sup id + 1), (a k - b k) := by
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · intro k hk
+      exact Finset.mem_Ico.mpr ⟨Nat.succ_le_of_lt (hs k hk),
+        Nat.lt_succ_of_le (Finset.le_sup (f := id) hk)⟩
+    · intro k hkIco _hnot
+      have hk1 : 1 ≤ k := by
+        have hzk : z + 1 ≤ k := (Finset.mem_Ico.mp hkIco).1
+        omega
+      have hkq : (q : ℝ) ^ (k - 1) ≤ (q : ℝ) ^ k := by
+        rw [show k = (k - 1) + 1 by omega, pow_succ]
+        exact le_mul_of_one_le_right (pow_nonneg hqpos.le _)
+          (by exact_mod_cast (one_le_two.trans hq))
+      have hkpos : 0 < (q : ℝ) ^ (k - 1) := pow_pos hqpos _
+      have hkpos' : 0 < (q : ℝ) ^ k := pow_pos hqpos _
+      exact sub_nonneg.mpr (div_le_div_of_nonneg_left (by norm_num) hkpos hkq)
+  have htele_range : ∀ n : ℕ,
+      ∑ j ∈ Finset.range n,
+          (2 / (q : ℝ) ^ (z + j) - 2 / (q : ℝ) ^ (z + j + 1)) =
+        2 / (q : ℝ) ^ z - 2 / (q : ℝ) ^ (z + n) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, ih]
+      have hpow : z + (n + 1) = z + n + 1 := by omega
+      rw [hpow]
+      ring
+  have hreindex : ∑ k ∈ Finset.Ico (z + 1) (s.sup id + 1), (a k - b k) =
+      ∑ j ∈ Finset.range N,
+        (2 / (q : ℝ) ^ (z + j) - 2 / (q : ℝ) ^ (z + j + 1)) := by
+    rw [Finset.sum_Ico_eq_sum_range]
+    have hlen : s.sup id + 1 - (z + 1) = N := by omega
+    rw [hlen]
+    apply Finset.sum_congr rfl
+    intro j _hj
+    have hk : z + 1 + j - 1 = z + j := by omega
+    have hk' : z + 1 + j = z + j + 1 := by omega
+    simp only [a, b]
+    rw [hk, hk']
+  have htelescope := hreindex.trans (htele_range N)
+  calc
+    _ ≤ ∑ k ∈ s, (a k - b k) := hsum
+    _ ≤ ∑ k ∈ Finset.Ico (z + 1) (s.sup id + 1), (a k - b k) := hpair
+    _ = 2 / (q : ℝ) ^ z - 2 / (q : ℝ) ^ (z + N) := htelescope
+    _ ≤ 2 / (q : ℝ) ^ z := by
+      have hnonneg : 0 ≤ 2 / (q : ℝ) ^ (z + N) := by positivity
+      linarith
+
+/-- 现有大素位并集的归一化基数不超过 `2/q^z`。 -/
+theorem card_polynomialLargeSquareBadUnion_div_le_two_div_pow
+    (z d : ℕ) :
+    ((polynomialLargeSquareBadUnion F z d).card : ℝ) / (Fintype.card F : ℝ) ^ d ≤
+      2 / (Fintype.card F : ℝ) ^ z := by
+  exact (card_polynomialLargeSquareBadUnion_div_le F z d).trans
+    (sum_polynomial_geom_le (Fintype.card F) z (two_le_card_polynomialField F)
+      (polynomialDegreeWindow z d) (fun k hk => (Finset.mem_Ioc.mp
+        (Finset.mem_filter.mp hk).1).1))
+
+/-- 窗口与真实集合的基数差至多为例外与双侧尾项之和。 -/
+theorem polynomialWindowCount_sub_real_le (z d : ℕ) (hd : 0 < d) :
+    polynomialPairWindowCount F z d - polynomialSquarefreePairCount F d ≤
+      2 + 2 * (polynomialLargeSquareBadUnion F z d).card := by
+  let W := Finset.univ.filter (fun f : Polynomial.degreeLT F d =>
+    polynomialPairAvoids F z (f : F[X]))
+  let T := Finset.univ.filter (fun f : Polynomial.degreeLT F d =>
+    Squarefree (f : F[X]) ∧ Squarefree ((f : F[X]) + 1))
+  have hTW : T ⊆ W := by
+    intro f hf
+    simp only [T, W, Finset.mem_filter, Finset.mem_univ, true_and] at hf ⊢
+    exact polynomialSquarefreePair_avoids F z hf
+  have hcard : W.card - T.card = (W \ T).card :=
+    (Finset.card_sdiff_of_subset hTW).symm
+  have hsub := polynomial_window_sdiff_real_subset_exceptions_union F z d hd
+  have hle := Finset.card_le_card hsub
+  let A := polynomialPairExceptionPoints F d hd
+  let B := polynomialLargeSquareBadUnion F z d
+  let C := polynomialLargeShiftedSquareBadUnion F z d hd
+  have hunion : (polynomialPairExceptionPoints F d hd ∪
+      polynomialLargeSquareBadUnion F z d ∪
+      polynomialLargeShiftedSquareBadUnion F z d hd).card ≤
+      (polynomialPairExceptionPoints F d hd).card +
+        (polynomialLargeSquareBadUnion F z d).card +
+        (polynomialLargeShiftedSquareBadUnion F z d hd).card := by
+    calc
+      (A ∪ B ∪ C).card ≤ (A ∪ B).card + C.card := Finset.card_union_le _ _
+      _ ≤ A.card + B.card + C.card := by
+        have hab := Finset.card_union_le A B
+        omega
+  have hex := card_polynomialPairExceptionPoints_le_two F d hd
+  have hshift := card_polynomialLargeShiftedSquareBadUnion F z d hd
+  change W.card - T.card ≤ 2 + 2 * (polynomialLargeSquareBadUnion F z d).card
+  rw [hcard]
+  calc
+    (W \ T).card ≤ _ := hle
+    _ ≤ _ := hunion
+    _ ≤ 2 + (polynomialLargeSquareBadUnion F z d).card +
+        (polynomialLargeShiftedSquareBadUnion F z d hd).card := by omega
+    _ = 2 + 2 * (polynomialLargeSquareBadUnion F z d).card := by
+      rw [hshift]
+      ring
+
+/-- **固定截断的统一误差估计**：主项精确，剩余仅零点与双侧大素位。 -/
+theorem polynomialPairCount_div_q_pow_close_eulerFactor
+    (z d : ℕ) (hdpos : 0 < d) (hd : polynomialPairDegree F z ≤ d) :
+    |(polynomialSquarefreePairCount F d : ℝ) / (Fintype.card F : ℝ) ^ d -
+        polynomialPairEulerFactor F z| ≤
+      2 / (Fintype.card F : ℝ) ^ d + 4 / (Fintype.card F : ℝ) ^ z := by
+  let q : ℕ := Fintype.card F
+  have hqpos : (0 : ℝ) < q := by exact_mod_cast Fintype.card_pos (α := F)
+  have hqpow : 0 < (q : ℝ) ^ d := pow_pos hqpos d
+  have hCW := polynomialSquarefreePairCount_le_window F z d
+  have hdiff := polynomialWindowCount_sub_real_le F z d hdpos
+  have hsub : ((polynomialPairWindowCount F z d -
+        polynomialSquarefreePairCount F d : ℕ) : ℝ) =
+      (polynomialPairWindowCount F z d : ℝ) -
+        (polynomialSquarefreePairCount F d : ℝ) := Nat.cast_sub hCW
+  have hdiff' : (polynomialPairWindowCount F z d : ℝ) -
+      (polynomialSquarefreePairCount F d : ℝ) ≤
+      2 + 2 * ((polynomialLargeSquareBadUnion F z d).card : ℝ) := by
+    rw [← hsub]
+    exact_mod_cast hdiff
+  have hreal_le : (polynomialPairWindowCount F z d : ℝ) / (q : ℝ) ^ d -
+      (polynomialSquarefreePairCount F d : ℝ) / (q : ℝ) ^ d ≤
+      2 / (q : ℝ) ^ d + 4 / (q : ℝ) ^ z := by
+    rw [← sub_div]
+    calc
+      _ ≤ (2 + 2 * (polynomialLargeSquareBadUnion F z d).card) / (q : ℝ) ^ d :=
+        div_le_div_of_nonneg_right hdiff' hqpow.le
+      _ = 2 / (q : ℝ) ^ d +
+          2 * ((polynomialLargeSquareBadUnion F z d).card : ℝ) / (q : ℝ) ^ d := by
+        rw [add_div]
+      _ ≤ 2 / (q : ℝ) ^ d + 2 * (2 / (q : ℝ) ^ z) := by
+        have htail := card_polynomialLargeSquareBadUnion_div_le_two_div_pow F z d
+        change ((polynomialLargeSquareBadUnion F z d).card : ℝ) / (q : ℝ) ^ d ≤
+          2 / (q : ℝ) ^ z at htail
+        have htwo : 2 * ((polynomialLargeSquareBadUnion F z d).card : ℝ) / (q : ℝ) ^ d =
+            2 * (((polynomialLargeSquareBadUnion F z d).card : ℝ) / (q : ℝ) ^ d) := by
+          ring
+        rw [htwo]
+        linarith
+      _ = 2 / (q : ℝ) ^ d + 4 / (q : ℝ) ^ z := by ring
+  have hdEq : d = polynomialPairDegree F z + (d - polynomialPairDegree F z) := by omega
+  have hwin : (polynomialPairWindowCount F z d : ℝ) / (q : ℝ) ^ d =
+      polynomialPairEulerFactor F z := by
+    exact polynomialPairWindowCount_div_q_pow_eq_eulerFactor F z d
+      (d - polynomialPairDegree F z) hdEq
+  have hnonpos : (polynomialSquarefreePairCount F d : ℝ) / (q : ℝ) ^ d -
+      polynomialPairEulerFactor F z ≤ 0 := by
+    rw [← hwin, sub_nonpos]
+    exact div_le_div_of_nonneg_right (Nat.cast_le.mpr hCW) hqpow.le
+  rw [abs_of_nonpos hnonpos]
+  rw [hwin] at hreal_le
+  linarith
+
+end TailEstimate
 
 end
 
