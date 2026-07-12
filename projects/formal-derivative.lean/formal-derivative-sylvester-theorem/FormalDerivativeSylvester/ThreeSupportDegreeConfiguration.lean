@@ -1,4 +1,5 @@
-import FormalDerivativeSylvester.FourSupportDegreeConfiguration
+import FormalDerivativeSylvester.FourSupportRepresentatives
+import FormalDerivativeSylvester.CaseThreePrimes
 
 /-!
 # 三支撑的最小度分类
@@ -69,6 +70,29 @@ theorem three_support_degree_configuration
     exact hRnotM (Finset.mem_filter.mpr ⟨hRcomp, heq⟩)
   exact ⟨P, Q, R, hPQ, hPR, hQR, hsupport, hPmin, hQmin, hRcomp,
     hPdeg, hQdeg, by omega⟩
+
+/-- **恰有三个不同素因子的奇完全多项式不存在。** -/
+theorem no_three_support_oddPerfect
+    {F : F2Poly} (hF0 : F ≠ 0) (hPerfect : OddPerfectPolynomial F hF0)
+    (hcard : (primeSupport F).card = 3) : False := by
+  obtain ⟨P, Q, R, hPQ, hPR, hQR, hsupport, _hPmin, _hQmin, hRcomp,
+    hPdeg, hQdeg, hPRlt⟩ := three_support_degree_configuration hF0 hPerfect hcard
+  have hPcomp : P ∈ primeSupport F := by rw [hsupport]; simp
+  have hQcomp : Q ∈ primeSupport F := by rw [hsupport]; simp
+  obtain ⟨hPirr, hPM, _⟩ := prime_data_of_mem_primeSupport hF0 hPcomp
+  obtain ⟨hQirr, hQM, _⟩ := prime_data_of_mem_primeSupport hF0 hQcomp
+  obtain ⟨hRirr, hRM, _⟩ := prime_data_of_mem_primeSupport hF0 hRcomp
+  obtain ⟨a, b, c, hFpow, ha0, hb0, hc0⟩ :=
+    exists_even_three_pow_of_support hF0 hPerfect
+      hPirr hPM hQirr hQM hRirr hRM hPQ hPR hQR hsupport
+  have hG0 : P ^ (2 * a) * (Q ^ (2 * b) * R ^ (2 * c)) ≠ 0 := by
+    rw [← hFpow]
+    exact hF0
+  have hPerfectG : OddPerfectPolynomial
+      (P ^ (2 * a) * (Q ^ (2 * b) * R ^ (2 * c))) hG0 :=
+    hPerfect.cast hFpow
+  exact no_three_pow_oddPerfect hPerfectG hPirr hPM hQirr hQM hRirr hRM
+    hPQ hPR hQR (by rw [hPdeg, hQdeg]) hPRlt ha0 hb0 hc0
 
 end
 
