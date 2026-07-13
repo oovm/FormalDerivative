@@ -238,3 +238,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.geomSum_eq_four_pow_natDegree
 #print axioms FormalDerivativeSylvester.five_exponent_conservation_of_local_eq
 #print axioms FormalDerivativeSylvester.five_natDegree_equations_of_local_eq
+#print axioms FormalDerivativeSylvester.exponent_le_one_of_geomSum_eq_four_pow_degree_le
