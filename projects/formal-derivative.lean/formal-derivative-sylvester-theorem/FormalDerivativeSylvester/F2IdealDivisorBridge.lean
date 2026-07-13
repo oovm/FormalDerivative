@@ -1,3 +1,4 @@
+import FormalDerivativeSylvester.FivePrimeLowerBound
 import FormalDerivativeSylvester.FunctionFieldContract
 
 /-!
@@ -175,6 +176,17 @@ theorem isRepresentativeOddPerfectIdeal_f2_span_iff_oddPerfectPolynomial
       OddPerfectPolynomial F hF0 :=
   ⟨oddPerfectPolynomial_of_isRepresentativeOddPerfectIdeal hF0 hI0 hFmonic hFnconst,
     isRepresentativeOddPerfectIdeal_of_oddPerfectPolynomial hF0 hI0⟩
+
+/-- 理想形式的五素因子下界：把主理想 `(F)` 的支撑计数交回多项式支撑。 -/
+theorem representativeOddPerfectIdeal_card_primeSupport_ge_five
+    {F : F2Poly} (hF0 : F ≠ 0) (hI0 : Ideal.span {F} ≠ ⊥)
+    (hFmonic : F.Monic) (hFnconst : F.natDegree ≠ 0)
+    (hperfect : IsRepresentativeOddPerfectIdeal f2PolynomialIdealRepresentatives
+      f2ExcludedLinearPlaces (Ideal.span {F}) hI0) :
+    5 ≤ (primeSupport F).card := by
+  exact oddPerfect_card_primeSupport_ge_five hF0
+    (oddPerfectPolynomial_of_isRepresentativeOddPerfectIdeal
+      hF0 hI0 hFmonic hFnconst hperfect)
 
 end
 
