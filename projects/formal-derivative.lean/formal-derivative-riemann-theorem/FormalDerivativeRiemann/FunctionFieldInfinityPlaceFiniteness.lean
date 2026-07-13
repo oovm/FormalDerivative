@@ -93,5 +93,142 @@ theorem finite_setOf_infinityOverZero :
   rw [hset]
   exact Set.finite_range _
 
+/-- 底理想经倒数图等价映回 `F[X]`。 -/
+noncomputable def infinityBaseMap (p : Ideal ↥(infinityPolynomials F K)) :
+    Ideal (Polynomial F) :=
+  p.map (infinityPolynomialsAlgEquiv F K).symm.toRingHom
+
+/-- `infinityBaseMap` 再映回原图表得到原理想。 -/
+theorem infinityBaseMap_map (p : Ideal ↥(infinityPolynomials F K)) :
+    (infinityBaseMap F K p).map (infinityPolynomialsAlgEquiv F K).toRingHom = p := by
+  unfold infinityBaseMap
+  rw [Ideal.map_map]
+  have hcomp : (infinityPolynomialsAlgEquiv F K).toRingHom.comp
+      (infinityPolynomialsAlgEquiv F K).symm.toRingHom =
+      RingHom.id ↥(infinityPolynomials F K) := by
+    ext x
+    exact congrArg Subtype.val ((infinityPolynomialsAlgEquiv F K).apply_symm_apply x)
+  rw [hcomp, Ideal.map_id]
+
+/-- 由 `F[X]` 的首一多项式在倒数图中生成底理想。 -/
+noncomputable def infinityBaseIdeal (g : Polynomial F) :
+    Ideal ↥(infinityPolynomials F K) :=
+  (Ideal.span {g}).map (infinityPolynomialsAlgEquiv F K).toRingHom
+
+/-- 倒数图底素理想次数等于映回 `F[X]` 后的次数。 -/
+theorem basePrimeDegreeY_eq_basePrimeDegree_infinityBaseMap
+    (p : Ideal ↥(infinityPolynomials F K)) :
+    basePrimeDegreeY F K p = basePrimeDegree (F := F) (infinityBaseMap F K p) := by
+  have hp'span : infinityBaseMap F K p =
+      Ideal.span {(infinityPolynomialsAlgEquiv F K).symm (generator p)} := by
+    unfold infinityBaseMap
+    conv_lhs => rw [← Ideal.span_singleton_generator p]
+    rw [Ideal.map_span, Set.image_singleton]
+    rfl
+  have hgen : Associated (generator (infinityBaseMap F K p))
+      ((infinityPolynomialsAlgEquiv F K).symm (generator p)) := by
+    rw [← Ideal.span_singleton_eq_span_singleton, Ideal.span_singleton_generator, hp'span]
+  rw [basePrimeDegree, basePrimeDegreeY, degY]
+  exact Polynomial.natDegree_eq_of_degree_eq
+    (Polynomial.degree_eq_degree_of_associated hgen.symm)
+
+/-- **固定无穷远次数的位置只有有限多个**（集合有限性）。 -/
+theorem finite_setOf_infinityDegree_eq (n : ℕ) :
+    {Q : InfinityPlace F K | infinityDegree F K Q = n}.Finite := by
+  classical
+  let e := infinityPolynomialsAlgEquiv F K
+  let S : Finset (Polynomial F) := monicPolysOfDegreeDvd F n
+  let U : Set (InfinityPlace F K) := ⋃ g ∈ (S : Set (Polynomial F)),
+    {Q | Q.asIdeal.under ↥(infinityPolynomials F K) = infinityBaseIdeal F K g}
+  have hUfin : U.Finite := by
+    apply Set.Finite.biUnion S.finite_toSet
+    intro g hg
+    by_cases hex : ∃ Q : InfinityPlace F K,
+        Q.asIdeal.under ↥(infinityPolynomials F K) = infinityBaseIdeal F K g
+    · obtain ⟨Q0, hQ0⟩ := hex
+      haveI hpmax : (infinityBaseIdeal F K g).IsMaximal := by
+        rw [← hQ0]
+        exact underInfinityPolynomial_isMaximal F K Q0
+      exact Set.Finite.ofFinset (Finset.univ.image fun Q :
+        {Q : InfinityPlace F K //
+          Q.asIdeal.under ↥(infinityPolynomials F K) = infinityBaseIdeal F K g} => Q.1) (by
+          intro Q
+          simp only [Finset.mem_image, Finset.mem_univ, true_and]
+          constructor
+          · rintro ⟨Q', rfl⟩; exact Q'.2
+          · intro hQ; exact ⟨⟨Q, hQ⟩, rfl⟩)
+    · have h_empty : {Q : InfinityPlace F K |
+          Q.asIdeal.under ↥(infinityPolynomials F K) = infinityBaseIdeal F K g} = ∅ :=
+        Set.eq_empty_iff_forall_notMem.mpr fun Q hQ => hex ⟨Q, hQ⟩
+      rw [h_empty]
+      exact Set.finite_empty
+  refine Set.Finite.subset hUfin ?_
+  intro Q hQ
+  have hQn : infinityDegree F K Q = n := hQ
+  let p := Q.asIdeal.under ↥(infinityPolynomials F K)
+  have hp0 : p ≠ ⊥ := underInfinityPolynomial_ne_bot F K Q
+  let p' := infinityBaseMap F K p
+  have hp'0 : p' ≠ ⊥ := by
+    intro hbot
+    have hmap := infinityBaseMap_map F K p
+    change p'.map e.toRingHom = p at hmap
+    rw [hbot, Ideal.map_bot] at hmap
+    exact hp0 hmap.symm
+  let g := basePrimeMonicGenerator F p' hp'0
+  have hgmonic : g.Monic := basePrimeMonicGenerator_monic F p' hp'0
+  have hdegY : basePrimeDegreeY F K p = g.natDegree := by
+    rw [basePrimeMonicGenerator_natDegree]
+    exact basePrimeDegreeY_eq_basePrimeDegree_infinityBaseMap F K p
+  have hgdeg : g.natDegree ∣ n := by
+    have hdvd := basePrimeDegreeY_dvd_infinityDegree F K Q
+    rw [hQn] at hdvd
+    rwa [hdegY] at hdvd
+  have hgpos : 0 < g.natDegree := by
+    by_contra hdeg
+    have hdeg0 : g.natDegree = 0 := Nat.eq_zero_of_not_pos hdeg
+    have hg1 : g = 1 := Polynomial.eq_one_of_monic_natDegree_zero hgmonic hdeg0
+    have hp'top : p' = ⊤ := by
+      rw [span_basePrimeMonicGenerator F p' hp'0]
+      change Ideal.span {g} = ⊤
+      rw [hg1]
+      simp
+    have hptop : p = ⊤ := by
+      have hmap := infinityBaseMap_map F K p
+      change p'.map e.toRingHom = p at hmap
+      rw [hp'top, Ideal.map_top] at hmap
+      exact hmap.symm
+    exact Ideal.IsMaximal.ne_top (underInfinityPolynomial_isMaximal F K Q) hptop
+  have hinertia : 0 < Q.asIdeal.inertiaDeg ↥(infinityPolynomials F K) :=
+    Ideal.inertiaDeg_pos (R := ↥(infinityPolynomials F K)) (q := Q.asIdeal)
+  have hplacepos : 0 < infinityDegree F K Q := by
+    rw [infinityDegree_eq_basePrimeDegreeY_mul_inertiaDeg F K Q, hdegY]
+    exact Nat.mul_pos hgpos hinertia
+  have hnpos : 0 < n := by rw [← hQn]; exact hplacepos
+  have hglen : g.natDegree ≤ n := Nat.le_of_dvd hnpos hgdeg
+  have hgS : g ∈ S := (mem_monicPolysOfDegreeDvd F).mpr ⟨hgmonic, hgdeg, hglen⟩
+  have hUnder : p = infinityBaseIdeal F K g := by
+    calc
+      p = p'.map e.toRingHom := (infinityBaseMap_map F K p).symm
+      _ = (Ideal.span {g}).map e.toRingHom := by
+        rw [span_basePrimeMonicGenerator F p' hp'0]
+      _ = infinityBaseIdeal F K g := rfl
+  exact Set.mem_iUnion₂.mpr ⟨g, hgS, hUnder⟩
+
+/-- 固定无穷远次数的位置集合。 -/
+noncomputable def infinityPlacesOfDegree (n : ℕ) : Set (InfinityPlace F K) :=
+  {Q | infinityDegree F K Q = n}
+
+theorem finite_infinityPlacesOfDegree (n : ℕ) : (infinityPlacesOfDegree F K n).Finite :=
+  finite_setOf_infinityDegree_eq F K n
+
+noncomputable instance fintypeInfinityPlacesOfDegree (n : ℕ) :
+    Fintype (infinityPlacesOfDegree F K n) :=
+  (finite_infinityPlacesOfDegree F K n).fintype
+
+@[simp]
+theorem mem_infinityPlacesOfDegree {n : ℕ} {Q : InfinityPlace F K} :
+    Q ∈ infinityPlacesOfDegree F K n ↔ infinityDegree F K Q = n :=
+  Iff.rfl
+
 end GeneralFunctionField
 end FormalDerivativeRiemann
