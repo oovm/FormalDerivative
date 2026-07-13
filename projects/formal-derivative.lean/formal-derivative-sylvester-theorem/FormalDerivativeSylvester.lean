@@ -58,6 +58,7 @@ import FormalDerivativeSylvester.CaseThreePrimes
 import FormalDerivativeSylvester.FivePrimeLowerBound
 import FormalDerivativeSylvester.IdealNorm
 import FormalDerivativeSylvester.FunctionFieldContract
+import FormalDerivativeSylvester.F2IdealDivisorBridge
 import FormalDerivativeSylvester.ThreePrimeSum
 
 /-!
