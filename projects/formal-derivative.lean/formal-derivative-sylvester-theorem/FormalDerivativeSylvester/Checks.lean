@@ -244,3 +244,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_four_minimal_internal_local_rows
 #print axioms FormalDerivativeSylvester.binary_minimal_row_degree
 #print axioms FormalDerivativeSylvester.four_minimal_large_hit_classification
+#print axioms FormalDerivativeSylvester.pred_four_pow_dvd_derivative_four_pow
+#print axioms FormalDerivativeSylvester.large_row_derivative_sum_lt
+#print axioms FormalDerivativeSylvester.large_row_m_eq_two_or_three
