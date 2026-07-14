@@ -247,3 +247,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.pred_four_pow_dvd_derivative_four_pow
 #print axioms FormalDerivativeSylvester.large_row_derivative_sum_lt
 #print axioms FormalDerivativeSylvester.large_row_m_eq_two_or_three
+#print axioms FormalDerivativeSylvester.large_row_exponent_sum_eq
+#print axioms FormalDerivativeSylvester.large_row_exponents_le_one_of_m_two
+#print axioms FormalDerivativeSylvester.m_two_large_row_forces_e_one
