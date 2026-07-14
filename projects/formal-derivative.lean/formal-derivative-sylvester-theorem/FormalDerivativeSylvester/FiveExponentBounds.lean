@@ -74,6 +74,67 @@ theorem exponent_le_one_of_geomSum_eq_four_pow_degree_le
       hP hPM hT hTM hPT hPTdeg a ha0 hprod
   exact ⟨hb, hc, hd, he⟩
 
+/-- 两个同度最小素位的 P/Q 行中，八个右侧指数都至多一。 -/
+theorem five_P_Q_exponent_bounds
+    {P Q R S T : F2Poly} {a b b1 c1 d1 e1 a2 c2 d2 e2 : ℕ}
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hT : Irreducible T) (hTM : T.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S) (hPT : P ≠ T)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hQT : Q ≠ T)
+    (hPQdeg : P.natDegree = Q.natDegree)
+    (hPRlt : P.natDegree < R.natDegree)
+    (hPSlt : P.natDegree < S.natDegree)
+    (hPTlt : P.natDegree < T.natDegree)
+    (ha0 : 0 < a) (hb0 : 0 < b)
+    (hEqP : geomSum P (2 * a) = Q ^ b1 * R ^ c1 * S ^ d1 * T ^ e1)
+    (hEqQ : geomSum Q (2 * b) = P ^ a2 * R ^ c2 * S ^ d2 * T ^ e2) :
+    (b1 ≤ 1 ∧ c1 ≤ 1 ∧ d1 ≤ 1 ∧ e1 ≤ 1) ∧
+      (a2 ≤ 1 ∧ c2 ≤ 1 ∧ d2 ≤ 1 ∧ e2 ≤ 1) := by
+  have hPbound := exponent_le_one_of_geomSum_eq_four_pow_degree_le
+    hP hPM hQ hQM hR hRM hS hSM hT hTM hPQ hPR hPS hPT
+    hPQdeg.le hPRlt.le hPSlt.le hPTlt.le ha0 hEqP
+  have hQRle : Q.natDegree ≤ R.natDegree := by omega
+  have hQSle : Q.natDegree ≤ S.natDegree := by omega
+  have hQTle : Q.natDegree ≤ T.natDegree := by omega
+  have hQbound := exponent_le_one_of_geomSum_eq_four_pow_degree_le
+    hQ hQM hP hPM hR hRM hS hSM hT hTM
+    (fun h => hPQ h.symm) hQR hQS hQT
+    hPQdeg.symm.le hQRle hQSle hQTle hb0 hEqQ
+  exact ⟨hPbound, hQbound⟩
+
+/-- 若最小行在同度素位上的指数至多一，则它必须至少命中一个较大素位。 -/
+theorem row_hits_large_of_same_degree
+    {X Y Z W V : F2Poly} {a u v w z : ℕ}
+    (hX : Irreducible X) (hXM : X.Monic)
+    (hXYdeg : X.natDegree = Y.natDegree)
+    (ha0 : 0 < a) (hu1 : u ≤ 1)
+    (hdeg : 2 * a * X.natDegree =
+      u * Y.natDegree + v * Z.natDegree + w * W.natDegree + z * V.natDegree) :
+    1 ≤ v + w + z := by
+  have hδ : 0 < X.natDegree := natDegree_pos_of_monic_irreducible hX hXM
+  by_contra hnot
+  have hv0 : v = 0 := by omega
+  have hw0 : w = 0 := by omega
+  have hz0 : z = 0 := by omega
+  rw [hv0, hw0, hz0] at hdeg
+  simp only [Nat.zero_mul, add_zero] at hdeg
+  have h2a : 2 ≤ 2 * a := by omega
+  have hL : 2 * X.natDegree ≤ 2 * a * X.natDegree := by
+    simpa using Nat.mul_le_mul_right X.natDegree h2a
+  have hR : u * Y.natDegree ≤ X.natDegree := by
+    have hu := Nat.mul_le_mul_right Y.natDegree hu1
+    rw [hXYdeg]
+    simpa using hu
+  have hcontra : 2 * X.natDegree ≤ X.natDegree := by
+    calc
+      2 * X.natDegree ≤ 2 * a * X.natDegree := hL
+      _ = u * Y.natDegree := hdeg
+      _ ≤ X.natDegree := hR
+  omega
+
 end
 
 end FormalDerivativeSylvester
