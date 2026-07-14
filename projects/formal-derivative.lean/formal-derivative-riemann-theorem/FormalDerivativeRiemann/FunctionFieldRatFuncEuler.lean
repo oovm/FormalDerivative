@@ -2,6 +2,7 @@ import FormalDerivativeRiemann.FunctionFieldZetaEulerGeneral
 import FormalDerivative.Algebra.FunctionFieldRatFuncMasonInfinity
 import FormalDerivative.Algebra.FunctionFieldRatFuncPlace
 import FormalDerivativeRiemann.EulerProductP1
+import FormalDerivativeRiemann.ZetaClosedForm
 
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 800000
@@ -19,6 +20,7 @@ namespace FormalDerivativeRiemann
 namespace GeneralFunctionField
 
 open Polynomial IsDedekindDomain FormalDerivative Submodule.IsPrincipal FunctionField
+open PowerSeries
 open scoped Polynomial RatFunc nonZeroDivisors
 
 variable (F : Type*) [Field F] [Fintype F] [DecidableEq F]
@@ -258,6 +260,34 @@ theorem eulerB_ratFunc {j : ℕ} (hj : 1 ≤ j) :
     · intro hnot
       exact (hnot hone).elim
   rw [hinf]
+
+/-- `P¹` 的 Euler 移位对数导数等于 `1/(1-u) + q/(1-qu)`。 -/
+theorem placeLogDerivShift_ratFunc :
+    placeLogDerivShift F (RatFunc F) =
+      geomOne + PowerSeries.C (Fintype.card F : ℂ) * geomGeom (Fintype.card F : ℂ) := by
+  ext n
+  rw [placeLogDerivShift, PowerSeries.coeff_mk, map_add]
+  simp only [PowerSeries.coeff_mk, eulerB_ratFunc F (Nat.succ_pos n),
+    PowerSeries.coeff_C_mul, geomGeom, PowerSeries.coeff_mk]
+  rw [pow_succ]
+  ring
+
+/-- **`P¹` 的位置 ζ 级数闭式**：`Z(u) = 1/((1-u)(1-qu))`。 -/
+theorem placeZetaSer_ratFunc :
+    placeZetaSer F (RatFunc F) = geomOne * geomGeom (Fintype.card F : ℂ) := by
+  let H : PowerSeries ℂ := geomOne * geomGeom (Fintype.card F : ℂ)
+  have hderiv : PowerSeries.derivative H
+      = placeLogDerivShift F (RatFunc F) * H := by
+    dsimp [H]
+    rw [placeLogDerivShift_ratFunc]
+    rw [Derivation.leibniz, deriv_geomOne, deriv_geomGeom]
+    simp only [smul_eq_mul]
+    ring
+  apply eq_of_derivative_eq_mul (derivative_placeZetaSer F (RatFunc F)) hderiv
+  rw [constantCoeff_placeZetaSer]
+  dsimp only [H]
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mul]
+  simp [geomOne, geomGeom]
 
 end GeneralFunctionField
 end FormalDerivativeRiemann
