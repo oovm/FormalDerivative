@@ -241,3 +241,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.exponent_le_one_of_geomSum_eq_four_pow_degree_le
 #print axioms FormalDerivativeSylvester.five_P_Q_exponent_bounds
 #print axioms FormalDerivativeSylvester.row_hits_large_of_same_degree
+#print axioms FormalDerivativeSylvester.no_four_minimal_internal_local_rows
