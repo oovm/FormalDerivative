@@ -242,3 +242,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.five_P_Q_exponent_bounds
 #print axioms FormalDerivativeSylvester.row_hits_large_of_same_degree
 #print axioms FormalDerivativeSylvester.no_four_minimal_internal_local_rows
+#print axioms FormalDerivativeSylvester.binary_minimal_row_degree
+#print axioms FormalDerivativeSylvester.four_minimal_large_hit_classification
