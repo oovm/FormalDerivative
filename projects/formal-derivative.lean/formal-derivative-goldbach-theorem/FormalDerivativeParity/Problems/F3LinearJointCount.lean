@@ -1,0 +1,400 @@
+import FormalDerivativeParity.Problems.F3CubeFactorCriterion
+import Mathlib
+
+set_option linter.style.haveILetI false
+
+/-!
+# 线性坏集的联合计数（block19）
+
+`cubeHit` 的候选集是迹 $1$ 的 $\beta$，坏集 $B_a$ 是使 $P_\beta$ 在底域点 $a$
+有根者。本模块把两个坏集的交集精确分解为可独立估计的特征和：
+
+* `sum_chiTilde_quadratic_ne_zero`：未扭转的两点线性和
+  $\sum_v\tilde\chi(v(v+c))=-1$（$c\ne0$），由 $u\mapsto1+u^{-1}$
+  把二次特征和化为全和非零元的和，纯初等；
+* `card_linearBadSet_inter_decomp`：对 $a\ne b$，
+  $4\,|B_a\cap B_b|$ 等于迹 $2$ 纤维上的常数项、两个单点高斯项与
+  一个两点扭向和项 $T_{ab}$ 之和。单点项已由块16闭合，
+  $T_{ab}$ 是剩余的正则（Kloosterman 型）输入。
+
+这是把"三个底域点的联合容斥"归约为单一显式双线性和的精确账本。
+-/
+
+noncomputable section
+
+namespace FormalDerivativeParity
+
+open Polynomial
+
+attribute [local instance] Classical.propDecidable
+
+private abbrev L3 (n : ℕ) := FiniteField.Extension (ZMod 3) 3 n
+
+private lemma eta_one_val : (eta (1 : ZMod 3) : ℂ) = 1 := by
+  unfold eta
+  simp
+
+private lemma eta_two_val : (eta (2 : ZMod 3) : ℂ) = -1 := by
+  unfold eta
+  simp [show (2 : ZMod 3) ≠ 1 from by decide]
+
+/-- $\mathbb F_3$ 非零元的二次特征取值 $\pm1$。 -/
+private lemma eta_ne_zero_eq_one_or_neg_one {a : ZMod 3} (ha : a ≠ 0) :
+    eta a = (1 : ℂ) ∨ eta a = -1 := by
+  have h12 : a = 1 ∨ a = 2 := by
+    revert ha a
+    decide
+  rcases h12 with rfl | rfl
+  · left; exact eta_one_val
+  · right; exact eta_two_val
+
+/-- 二次特征在非零元上单值：$\eta(a)=\eta(b)\ne0$ 则 $a=b$。 -/
+private lemma eta_eq_eta_of_ne {a b : ZMod 3} (ha : a ≠ 0) (hb : b ≠ 0)
+    (h : eta a = eta b) : a = b := by
+  have key : ∀ x : ZMod 3, x ≠ 0 → x = 1 ∨ x = 2 := by decide
+  rcases key a ha with rfl | rfl <;> rcases key b hb with rfl | rfl
+  · rfl
+  · rw [eta_one_val, eta_two_val] at h
+    exact absurd h (by norm_num)
+  · rw [eta_two_val, eta_one_val] at h
+    exact absurd h (by norm_num)
+  · rfl
+
+/-- 二次指示函数：$x,B\in\{\pm1\}$ 时 $[x=B]=(1+Bx)/2$。 -/
+private lemma indicator_eq_half {x B : ℂ}
+    (hx : x = 1 ∨ x = -1) (hB : B = 1 ∨ B = -1) :
+    (if x = B then (1 : ℂ) else 0) = (1 + B * x) / 2 := by
+  rcases hx with rfl | rfl <;> rcases hB with rfl | rfl <;> norm_num
+
+/-- 非零元的二次特征平方为一。 -/
+theorem chiTilde_ne_zero_mul_self {n : ℕ} [NeZero n]
+    (x : L3 n) (hx : x ≠ 0) : chiTilde x * chiTilde x = (1 : ℂ) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hN : Algebra.norm (ZMod 3) x ≠ 0 := by
+    intro h
+    exact hx (Algebra.norm_eq_zero_iff.mp h)
+  show (eta (Algebra.norm (ZMod 3) x) : ℂ) * eta (Algebra.norm (ZMod 3) x) = 1
+  rcases zmod3_eq_zero_one_two (Algebra.norm (ZMod 3) x) with h | h | h
+  · exact absurd h hN
+  · rw [h, eta_one_val]
+    ring
+  · rw [h, eta_two_val]
+    norm_num
+
+/-- 非零元的二次特征取值 $\pm1$。 -/
+theorem chiTilde_ne_zero_eq_one_or_neg_one {n : ℕ} [NeZero n]
+    (x : L3 n) (hx : x ≠ 0) : chiTilde x = (1 : ℂ) ∨ chiTilde x = -1 := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hN : Algebra.norm (ZMod 3) x ≠ 0 := by
+    intro h
+    exact hx (Algebra.norm_eq_zero_iff.mp h)
+  rcases zmod3_eq_zero_one_two (Algebra.norm (ZMod 3) x) with h | h | h
+  · exact absurd h hN
+  · left; show (eta (Algebra.norm (ZMod 3) x) : ℂ) = 1; rw [h, eta_one_val]
+  · right; show (eta (Algebra.norm (ZMod 3) x) : ℂ) = -1; rw [h, eta_two_val]
+
+/-- 底域元素的绝对迹为零（$n=3^k$，$k\ge1$）。 -/
+private lemma trace_base_eq_zero {n k : ℕ} [NeZero n]
+    (hk : 0 < k) (hn : n = 3 ^ k) (x : ZMod 3) :
+    Algebra.trace (ZMod 3) (L3 n) (algebraMap (ZMod 3) (L3 n) x) = 0 := by
+  have h3 : 3 ∣ n := by
+    rw [hn]
+    refine ⟨3 ^ (k - 1), ?_⟩
+    have hk' : k = (k - 1) + 1 := (Nat.sub_add_cancel hk).symm
+    rw [hk', pow_succ]
+    exact (mul_comm _ _).symm
+  exact trace_algebraMap_eq_zero_of_three_dvd h3 x
+
+/-- **未扭转两点线性和**：$c\ne0$ 时 $\sum_v\tilde\chi(v(v+c))=-1$。 -/
+theorem sum_chiTilde_quadratic_ne_zero {n : ℕ} [NeZero n]
+    [Fintype (L3 n)] (hn : 0 < n) (c : ZMod 3) (hc : c ≠ 0) :
+    ∑ v : L3 n, chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) c)) = (-1 : ℂ) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  let L := L3 n
+  have hcu : (algebraMap (ZMod 3) L c : L) ≠ 0 := by
+    exact (map_eq_zero_iff _ (FaithfulSMul.algebraMap_injective (ZMod 3) L)).not.mpr hc
+  have hscale : ∑ v : L, chiTilde (v * (v + algebraMap (ZMod 3) L c)) =
+      ∑ u : L, chiTilde (u * (u + 1)) := by
+    set e : Equiv L L :=
+      { toFun := fun u => algebraMap (ZMod 3) L c * u,
+        invFun := fun v => (algebraMap (ZMod 3) L c)⁻¹ * v,
+        left_inv := fun u => inv_mul_cancel_left₀ hcu u,
+        right_inv := fun v => mul_inv_cancel_left₀ hcu v }
+    calc ∑ v : L, chiTilde (v * (v + algebraMap (ZMod 3) L c))
+        = ∑ u : L, chiTilde (algebraMap (ZMod 3) L c * u *
+            (algebraMap (ZMod 3) L c * u + algebraMap (ZMod 3) L c)) :=
+          (Equiv.sum_comp e _).symm
+      _ = ∑ u : L, chiTilde (algebraMap (ZMod 3) L c * algebraMap (ZMod 3) L c *
+            (u * (u + 1))) := by
+          apply Finset.sum_congr rfl
+          intro u _
+          congr 1
+          ring
+      _ = ∑ u : L, (1 : ℂ) * chiTilde (u * (u + 1)) := by
+          apply Finset.sum_congr rfl
+          intro u _
+          rw [chiTilde_mul (algebraMap (ZMod 3) L c * algebraMap (ZMod 3) L c)
+              (u * (u + 1)),
+            chiTilde_mul (algebraMap (ZMod 3) L c) (algebraMap (ZMod 3) L c),
+            chiTilde_ne_zero_mul_self _ hcu]
+      _ = ∑ u : L, chiTilde (u * (u + 1)) := by
+          apply Finset.sum_congr rfl
+          intro u _
+          simp
+  rw [hscale]
+  have hzero : chiTilde ((0 : L) * (0 + 1)) = 0 := by
+    rw [show ((0 : L) * (0 + 1)) = (0 : L) from by simp]
+    show (eta (Algebra.norm (ZMod 3) (0 : L)) : ℂ) = 0
+    rw [Algebra.norm_zero, eta_zero]
+  have hsplit : (∑ u : L, chiTilde (u * (u + 1))) =
+      (∑ u ∈ (Finset.univ : Finset L).erase 0, chiTilde (u * (u + 1))) := by
+    have h1 : ({(0 : L)} : Finset L) ⊆ Finset.univ := Finset.subset_univ _
+    have hsd := Finset.sum_sdiff h1 (f := fun u => chiTilde (u * (u + 1)))
+    rw [Finset.sum_singleton, hzero, add_zero] at hsd
+    have h2 : Finset.univ \ ({(0 : L)} : Finset L) =
+        (Finset.univ : Finset L).erase 0 := by
+      ext u; simp [Finset.mem_sdiff]
+    rw [h2] at hsd
+    exact hsd.symm
+  rw [hsplit]
+  have hpoint : ∀ u ∈ (Finset.univ : Finset L).erase (0 : L),
+      chiTilde (u * (u + 1)) = chiTilde (1 + u⁻¹) := by
+    intro u hu
+    have hu0 : u ≠ 0 := (Finset.mem_erase.mp hu).1
+    have harg : u * (u + 1) = u ^ 2 * (1 + u⁻¹) := by
+      field_simp [hu0]
+    have hsq : (chiTilde (u ^ 2) : ℂ) = 1 := by
+      rw [pow_two, chiTilde_mul, chiTilde_ne_zero_mul_self _ hu0]
+    rw [harg, chiTilde_mul, hsq, one_mul]
+  rw [Finset.sum_congr rfl hpoint]
+  have hne1 : ∀ u : L, u ≠ 0 → 1 + u⁻¹ ≠ 1 := by
+    intro u hu0 h
+    apply_fun (fun x => x - 1) at h
+    simp only [add_sub_cancel_left, sub_self] at h
+    rw [inv_eq_zero] at h
+    exact hu0 h
+  have hinv1 : ∀ w : L, w ≠ 1 → (w - 1)⁻¹ ≠ 0 := by
+    intro w hw1
+    exact inv_ne_zero (sub_ne_zero.mpr hw1)
+  have hbij : (∑ u ∈ (Finset.univ : Finset L).erase 0, chiTilde (1 + u⁻¹)) =
+      (∑ w ∈ (Finset.univ : Finset L).erase 1, chiTilde w) := by
+    refine Finset.sum_bij' (fun u _ => 1 + u⁻¹) (fun w _ => (w - 1)⁻¹) ?_ ?_ ?_ ?_ ?_
+    · intro u hu
+      have hu0 : u ≠ 0 := (Finset.mem_erase.mp hu).1
+      exact Finset.mem_erase.mpr (And.intro (hne1 u hu0) (Finset.mem_univ _))
+    · intro w hw
+      have hw1 : w ≠ 1 := (Finset.mem_erase.mp hw).1
+      exact Finset.mem_erase.mpr (And.intro (hinv1 w hw1) (Finset.mem_univ _))
+    · intro u hu
+      rw [add_sub_cancel_left, inv_inv]
+    · intro w hw
+      rw [inv_inv]
+      ring
+    · intro u _
+      rfl
+  rw [hbij]
+  have herrase : (∑ w ∈ (Finset.univ : Finset L).erase 1, chiTilde w) =
+      (∑ w : L, chiTilde w) - chiTilde (1 : L) := by
+    have h1 : ({(1 : L)} : Finset L) ⊆ Finset.univ := Finset.subset_univ _
+    have hsd := Finset.sum_sdiff h1 (f := fun w => chiTilde w)
+    rw [Finset.sum_singleton] at hsd
+    have h2 : Finset.univ \ ({(1 : L)} : Finset L) =
+        (Finset.univ : Finset L).erase 1 := by
+      ext w; simp [Finset.mem_sdiff]
+    rw [h2] at hsd
+    rw [← hsd]
+    ring
+  rw [herrase, sum_chiTilde_eq_zero hn]
+  have h1 : chiTilde (1 : L) = (1 : ℂ) := by
+    show (eta (Algebra.norm (ZMod 3) (1 : L)) : ℂ) = 1
+    rw [map_one, eta_one_val]
+  rw [h1]
+  ring
+
+/-- 坏集成员资格的二次特征刻画（$H(a)\ne0$）。 -/
+private lemma mem_linearBadSet_iff_chiTilde {n k : ℕ} [NeZero n]
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (H : (ZMod 3)[X]) (a : ZMod 3) (ha : H.eval a ≠ 0)
+    (β : L3 n) (hβ : β ∈ traceOneSet n) :
+    (X - C a ∣ H ^ 3 - minpoly (ZMod 3) β) ↔
+      chiTilde (algebraMap (ZMod 3) (L3 n) a - β) = eta (H.eval a) := by
+  have htr : Algebra.trace (ZMod 3) (L3 n) β = 1 := mem_traceOneSet β |>.mp hβ
+  constructor
+  · intro hdvd
+    have hnorm := (cubeLowEnd_X_sub_C_dvd_iff_norm hk hn β htr H a).mp hdvd
+    show (eta (Algebra.norm (ZMod 3) (algebraMap (ZMod 3) (L3 n) a - β)) : ℂ) =
+      eta (H.eval a)
+    rw [hnorm]
+    rw [show ((H.eval a : ZMod 3) ^ 3 : ZMod 3) = H.eval a from zmod3_cube_self _]
+  · intro hchi
+    have hN0 : Algebra.norm (ZMod 3) (algebraMap (ZMod 3) (L3 n) a - β) ≠ 0 := by
+      intro hN
+      rw [show (chiTilde (algebraMap (ZMod 3) (L3 n) a - β) : ℂ) =
+            eta (Algebra.norm (ZMod 3) (algebraMap (ZMod 3) (L3 n) a - β)) from rfl] at hchi
+      rw [hN, eta_zero] at hchi
+      rcases eta_ne_zero_eq_one_or_neg_one ha with e | e
+      · rw [e] at hchi; norm_num at hchi
+      · rw [e] at hchi; norm_num at hchi
+    have hN : Algebra.norm (ZMod 3) (algebraMap (ZMod 3) (L3 n) a - β) =
+        H.eval a := by
+      rw [show (chiTilde (algebraMap (ZMod 3) (L3 n) a - β) : ℂ) =
+            eta (Algebra.norm (ZMod 3) (algebraMap (ZMod 3) (L3 n) a - β)) from rfl] at hchi
+      exact eta_eq_eta_of_ne hN0 ha hchi
+    rw [cubeLowEnd_X_sub_C_dvd_iff_norm hk hn β htr H a]
+    rw [hN, zmod3_cube_self (H.eval a)]
+
+/-- **两个线性坏集的交集分解**：$a\ne b$、$H(a)H(b)\ne0$ 时，
+$4|B_a\cap B_b|$ 等于迹 $2$ 纤维上的常数项 $3^{n-1}$、
+两个单点高斯项与两点扭向和 $T_{ab}$ 之和。 -/
+theorem card_linearBadSet_inter_decomp {n k : ℕ} [NeZero n]
+    [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (H : (ZMod 3)[X]) (a b : ZMod 3) (hab : a ≠ b)
+    (ha : H.eval a ≠ 0) (hb : H.eval b ≠ 0) :
+    (4 : ℂ) * ((linearBadSet (n := n) H a ∩ linearBadSet H b).card : ℂ) =
+      (3 ^ (n - 1) : ℂ)
+        + eta (H.eval b) * (∑ v ∈ traceFiberSet n 2, chiTilde v)
+        + eta (H.eval a) * (∑ v ∈ traceFiberSet n 2,
+            chiTilde (v + algebraMap (ZMod 3) (L3 n) (a - b)))
+        + eta (H.eval a) * eta (H.eval b) * (∑ v ∈ traceFiberSet n 2,
+            chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) (a - b)))) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  let L := L3 n
+  -- 交集 = 双重条件的 filter
+  have hset : linearBadSet (n := n) H a ∩ linearBadSet H b =
+      (traceOneSet n).filter fun β =>
+        X - C a ∣ H ^ 3 - minpoly (ZMod 3) β ∧
+          X - C b ∣ H ^ 3 - minpoly (ZMod 3) β := by
+    apply Finset.ext
+    intro β
+    simp only [linearBadSet, Finset.mem_inter, Finset.mem_filter]
+    constructor
+    · rintro ⟨⟨h1, ha'⟩, _, hb'⟩
+      exact ⟨h1, ha', hb'⟩
+    · rintro ⟨h1, ha', hb'⟩
+      exact ⟨⟨h1, ha'⟩, h1, hb'⟩
+  rw [hset]
+  -- 基数化为指示函数和
+  have hcard : (((traceOneSet n).filter fun β =>
+      X - C a ∣ H ^ 3 - minpoly (ZMod 3) β ∧
+        X - C b ∣ H ^ 3 - minpoly (ZMod 3) β).card : ℂ) =
+      ∑ β ∈ traceOneSet n,
+        (if X - C a ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) *
+          (if X - C b ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) := by
+    rw [Finset.card_eq_sum_ones]
+    push_cast
+    rw [Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro β hβ
+    by_cases h1 : X - C a ∣ H ^ 3 - minpoly (ZMod 3) β
+    · by_cases h2 : X - C b ∣ H ^ 3 - minpoly (ZMod 3) β <;> simp [h1, h2]
+    · by_cases h2 : X - C b ∣ H ^ 3 - minpoly (ZMod 3) β <;> simp [h1, h2]
+  rw [hcard]
+  -- 成员资格转成二次特征
+  have hchi : ∀ β ∈ traceOneSet n,
+      (if X - C a ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) =
+        (if chiTilde (algebraMap (ZMod 3) L a - β) = eta (H.eval a) then 1 else 0) := by
+    intro β hβ
+    by_cases hd : X - C a ∣ H ^ 3 - minpoly (ZMod 3) β
+    · rw [if_pos hd,
+        if_pos ((mem_linearBadSet_iff_chiTilde hk hn H a ha β hβ).mp hd)]
+    · rw [if_neg hd, if_neg (fun hh =>
+        hd ((mem_linearBadSet_iff_chiTilde hk hn H a ha β hβ).mpr hh))]
+  have hchi' : ∀ β ∈ traceOneSet n,
+      (if X - C b ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) =
+        (if chiTilde (algebraMap (ZMod 3) L b - β) = eta (H.eval b) then 1 else 0) := by
+    intro β hβ
+    by_cases hd : X - C b ∣ H ^ 3 - minpoly (ZMod 3) β
+    · rw [if_pos hd,
+        if_pos ((mem_linearBadSet_iff_chiTilde hk hn H b hb β hβ).mp hd)]
+    · rw [if_neg hd, if_neg (fun hh =>
+        hd ((mem_linearBadSet_iff_chiTilde hk hn H b hb β hβ).mpr hh))]
+  rw [Finset.sum_congr rfl (fun β hβ => by
+    rw [hchi β hβ, hchi' β hβ])]
+  -- 代入 v = b - β
+  have hsub : (∑ β ∈ traceOneSet n,
+      (if chiTilde (algebraMap (ZMod 3) L a - β) = eta (H.eval a) then (1 : ℂ) else 0) *
+        (if chiTilde (algebraMap (ZMod 3) L b - β) = eta (H.eval b) then (1 : ℂ) else 0)) =
+      (∑ v ∈ traceFiberSet n 2,
+        (if chiTilde (v + algebraMap (ZMod 3) L (a - b)) = eta (H.eval a) then (1 : ℂ) else 0) *
+          (if chiTilde v = eta (H.eval b) then (1 : ℂ) else 0)) := by
+    refine Finset.sum_bij' (fun β _ => algebraMap (ZMod 3) L b - β)
+      (fun v _ => algebraMap (ZMod 3) L b - v) ?_ ?_ ?_ ?_ ?_
+    · intro β hβ
+      have htr : Algebra.trace (ZMod 3) L β = 1 := mem_traceOneSet β |>.mp hβ
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+      rw [map_sub, trace_base_eq_zero hk hn b, htr]
+      exact zmod3_neg_one_eq_two
+    · intro v hv
+      have htr : Algebra.trace (ZMod 3) L v = 2 := (Finset.mem_filter.mp hv).2
+      rw [mem_traceOneSet]
+      rw [map_sub, trace_base_eq_zero hk hn b, htr]
+      exact zmod3_neg_two_eq_one
+    · intro β hβ
+      ring
+    · intro v hv
+      ring
+    · intro β hβ
+      rw [show (algebraMap (ZMod 3) L b - β) + algebraMap (ZMod 3) L (a - b) =
+          algebraMap (ZMod 3) L a - β from by rw [map_sub]; ring]
+  rw [hsub]
+  -- 逐点展开指示函数
+  have hpoint : ∀ v ∈ traceFiberSet n 2,
+      (if chiTilde (v + algebraMap (ZMod 3) L (a - b)) = eta (H.eval a) then (1 : ℂ) else 0) *
+        (if chiTilde v = eta (H.eval b) then (1 : ℂ) else 0) =
+      ((1 + eta (H.eval a) * chiTilde (v + algebraMap (ZMod 3) L (a - b))) / 2) *
+        ((1 + eta (H.eval b) * chiTilde v) / 2) := by
+    intro v hv
+    have htr : Algebra.trace (ZMod 3) L v = 2 := (Finset.mem_filter.mp hv).2
+    have hv0 : v ≠ 0 := by
+      intro h
+      rw [h, map_zero] at htr
+      exact zmod3_zero_ne_two htr
+    have hvc : v + algebraMap (ZMod 3) L (a - b) ≠ 0 := by
+      intro h
+      have := congrArg (Algebra.trace (ZMod 3) L) h
+      rw [map_add, trace_base_eq_zero hk hn (a - b), add_zero, htr, map_zero] at this
+      exact zmod3_two_ne_zero this
+    rw [indicator_eq_half (chiTilde_ne_zero_eq_one_or_neg_one _ hvc)
+        (eta_ne_zero_eq_one_or_neg_one ha),
+      indicator_eq_half (chiTilde_ne_zero_eq_one_or_neg_one _ hv0)
+        (eta_ne_zero_eq_one_or_neg_one hb)]
+  rw [Finset.mul_sum]
+  rw [Finset.sum_congr rfl (fun v hv => by rw [hpoint v hv])]
+  -- 展开乘积并分离四项
+  have hexpand : (∑ v ∈ traceFiberSet n 2,
+      4 * (((1 + eta (H.eval a) * chiTilde (v + algebraMap (ZMod 3) L (a - b))) / 2) *
+        ((1 + eta (H.eval b) * chiTilde v) / 2))) =
+      (∑ v ∈ traceFiberSet n 2,
+        ((1 : ℂ)
+          + eta (H.eval b) * chiTilde v
+          + eta (H.eval a) * chiTilde (v + algebraMap (ZMod 3) L (a - b))
+          + eta (H.eval a) * eta (H.eval b) *
+            chiTilde (v * (v + algebraMap (ZMod 3) L (a - b))))) := by
+    apply Finset.sum_congr rfl
+    intro v hv
+    have htr : Algebra.trace (ZMod 3) L v = 2 := (Finset.mem_filter.mp hv).2
+    have hv0 : v ≠ 0 := by
+      intro h
+      rw [h, map_zero] at htr
+      exact zmod3_zero_ne_two htr
+    have hx : chiTilde (v + algebraMap (ZMod 3) L (a - b)) * chiTilde v =
+        chiTilde (v * (v + algebraMap (ZMod 3) L (a - b))) := by
+      rw [← chiTilde_mul (v + algebraMap (ZMod 3) L (a - b)) v]
+      congr 1
+      ring
+    field_simp
+    rw [← hx]
+    ring
+  rw [hexpand, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+  have hconst : (∑ v ∈ traceFiberSet n 2, (1 : ℂ)) = (3 ^ (n - 1) : ℂ) := by
+    have hn0 : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+    rw [Finset.sum_const, nsmul_eq_mul, card_traceFiberSet hn0 2]
+    push_cast
+    ring
+  rw [hconst]
+
+end FormalDerivativeParity
