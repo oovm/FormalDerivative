@@ -200,5 +200,23 @@ theorem placeZetaSer_eq_eulerClosedForm {s : Finset ℂ}
   · rw [constantCoeff_placeZetaSer]
     simp [constantCoeff_eulerNumerator]
 
+/-! ## Euler ζ 的系数递推 -/
+
+/-- **系数递推**：`(n+1) · [u^{n+1}] Z = Σ_{i+j=n} eulerB(i+1) · [u^j] Z`。
+这是把逐层点数 `eulerB` 翻译成 ζ 系数的基本恒等式。 -/
+theorem coeff_succ_placeZetaSer (n : ℕ) :
+    ((n + 1 : ℕ) : ℂ) * PowerSeries.coeff (n + 1) (placeZetaSer F K)
+      = ∑ q ∈ Finset.antidiagonal n,
+          eulerB F K (q.1 + 1) * PowerSeries.coeff q.2 (placeZetaSer F K) := by
+  have h := congrArg (PowerSeries.coeff n) (derivative_placeZetaSer F K)
+  rw [PowerSeries.coeff_derivative, PowerSeries.coeff_mul] at h
+  have hshift : ∀ m : ℕ,
+      PowerSeries.coeff m (placeLogDerivShift F K) = eulerB F K (m + 1) := by
+    intro m
+    rw [placeLogDerivShift, PowerSeries.coeff_mk]
+  simp only [hshift] at h
+  rw [mul_comm] at h
+  simpa using h
+
 end GeneralFunctionField
 end FormalDerivativeRiemann
