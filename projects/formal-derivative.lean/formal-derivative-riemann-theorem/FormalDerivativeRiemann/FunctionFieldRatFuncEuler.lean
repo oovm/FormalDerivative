@@ -1,4 +1,5 @@
 import FormalDerivativeRiemann.FunctionFieldZetaEulerGeneral
+import FormalDerivativeRiemann.FunctionFieldZetaEulerClosedForm
 import FormalDerivative.Algebra.FunctionFieldRatFuncMasonInfinity
 import FormalDerivative.Algebra.FunctionFieldRatFuncPlace
 import FormalDerivativeRiemann.EulerProductP1
@@ -288,6 +289,21 @@ theorem placeZetaSer_ratFunc :
   dsimp only [H]
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mul]
   simp [geomOne, geomGeom]
+
+/-! ## 一般特征值闭式接口在 `P¹` 上的实例化 -/
+
+/-- 空特征值集时 Euler 分子为 `1`。 -/
+theorem eulerNumerator_empty : eulerNumerator (∅ : Finset ℂ) = 1 := by
+  simp [eulerNumerator]
+
+/-- **接口验证**：一般特征值闭式定理在 `K = F(X)` 上取空特征值集
+（`P¹` 的 `H¹ = 0`）恰好恢复 `Z(u) = 1/((1-u)(1-qu))`。 -/
+theorem placeZetaSer_ratFunc_via_eulerClosedForm :
+    placeZetaSer F (RatFunc F) =
+      eulerNumerator (∅ : Finset ℂ) * geomOne * geomGeom (Fintype.card F : ℂ) :=
+  placeZetaSer_eq_eulerClosedForm F (RatFunc F) (s := ∅) (h := fun r hr => by
+    rw [eulerB_ratFunc F hr, Finset.sum_empty]
+    ring)
 
 end GeneralFunctionField
 end FormalDerivativeRiemann
