@@ -393,6 +393,8 @@ open FormalDerivativeParity
 #print axioms minpoly_eval_eq_norm_sub
 #print axioms cubeLowEnd_X_sub_C_dvd_iff_norm
 #print axioms card_linearFactorFiber
+#print axioms card_linearBadSet_eq_zero_of_eval_zero
+#print axioms card_linearBadSet_closed_of_eval_ne_zero
 #print axioms trace_algebraMap_self
 #print axioms ne_algebraMap_of_trace_one
 #print axioms card_linearBadUnion_inclusionExclusion
