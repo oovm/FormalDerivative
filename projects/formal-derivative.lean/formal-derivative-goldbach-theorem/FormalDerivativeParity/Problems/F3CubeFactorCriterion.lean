@@ -332,6 +332,13 @@ theorem card_linearFactorFiber {n k : ℕ} [NeZero n]
     mem_traceOneSet β |>.mp hβone
   exact cubeLowEnd_X_sub_C_dvd_iff_norm hk hn β hβtr H a
 
+/-- 三个底域一次因子坏集。 -/
+def linearBadSet {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (H : (ZMod 3)[X]) (a : ZMod 3) :
+    Finset (FiniteField.Extension (ZMod 3) 3 n) :=
+  (traceOneSet n).filter fun β => X - C a ∣ H ^ 3 - minpoly (ZMod 3) β
+
 /-- 底域元素的绝对迹为 $n\cdot a$。 -/
 lemma trace_algebraMap_self {n : ℕ} [NeZero n] (a : ZMod 3) :
     Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
@@ -364,12 +371,75 @@ theorem ne_algebraMap_of_trace_one {n : ℕ} [NeZero n] (h3 : 3 ∣ n)
   rw [h, trace_algebraMap_eq_zero_of_three_dvd h3 a] at htr
   exact zero_ne_one htr
 
-/-- 三个底域一次因子坏集。 -/
-def linearBadSet {n : ℕ} [NeZero n]
+/-- $n=3^k$ 时 $3\mid n$。 -/
+private lemma three_dvd_of_eq_three_pow {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k) :
+    3 ∣ n := by
+  rw [hn]
+  refine ⟨3 ^ (k - 1), ?_⟩
+  have hk' : k = (k - 1) + 1 := (Nat.sub_add_cancel hk).symm
+  rw [hk', pow_succ]
+  exact (mul_comm _ _).symm
+
+/-- $H(a)=0$ 时没有任何迹 $1$ 的高次端使 $X-a$ 整除 $P_\beta$：
+否则 $N(a-\beta)=0$，推出 $\beta=a$，与 $\operatorname{Tr}\beta=1$ 矛盾。 -/
+theorem card_linearBadSet_eq_zero_of_eval_zero {n k : ℕ} [NeZero n]
     [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
-    (H : (ZMod 3)[X]) (a : ZMod 3) :
-    Finset (FiniteField.Extension (ZMod 3) 3 n) :=
-  (traceOneSet n).filter fun β => X - C a ∣ H ^ 3 - minpoly (ZMod 3) β
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (H : (ZMod 3)[X]) (a : ZMod 3) (ha : H.eval a = 0) :
+    (linearBadSet (n := n) H a).card = 0 := by
+  classical
+  have h3 := three_dvd_of_eq_three_pow hk hn
+  rw [Finset.card_eq_zero]
+  refine Finset.eq_empty_of_forall_notMem ?_
+  intro β hβ
+  have hβone : β ∈ traceOneSet n := (Finset.mem_filter.mp hβ).1
+  have hdvd : X - C a ∣ H ^ 3 - minpoly (ZMod 3) β := (Finset.mem_filter.mp hβ).2
+  have hβtr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1 :=
+    mem_traceOneSet β |>.mp hβone
+  have hnorm := (cubeLowEnd_X_sub_C_dvd_iff_norm hk hn β hβtr H a).mp hdvd
+  rw [ha, zero_pow (by norm_num : (3 : ℕ) ≠ 0)] at hnorm
+  have hzero : algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a - β = 0 :=
+    Algebra.norm_eq_zero_iff.mp hnorm
+  have hβa : β = algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a := by
+    rw [sub_eq_zero] at hzero
+    exact hzero.symm
+  exact ne_algebraMap_of_trace_one h3 β hβtr a hβa
+
+/-- $H(a)\ne0$ 时，一次因子候选数的显式闭式（$n$ 奇）。 -/
+theorem card_linearBadSet_closed_of_eval_ne_zero {n k : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (hnpos : 0 < n) (hodd : Odd n)
+    (H : (ZMod 3)[X]) (a : ZMod 3) (ha : H.eval a ≠ 0) :
+    2 * ((linearBadSet (n := n) H a).card : ℂ) =
+      (3 ^ (n - 1) : ℂ) + eta (H.eval a) * ((gaussSum (n := n)) / 3) *
+        (psi (1 - Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
+            (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a)) -
+         psi (2 - 2 * Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
+            (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a))) := by
+  classical
+  let u := algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a
+  have hc0 := zmod3_eq_zero_one_two (H.eval a)
+  have hc : H.eval a = 1 ∨ H.eval a = 2 := by
+    rcases hc0 with h | h | h
+    · exact absurd h ha
+    · exact Or.inl h
+    · exact Or.inr h
+  have hcube : H.eval a ^ 3 = H.eval a := zmod3_cube_self (H.eval a)
+  have hcard := card_linearFactorFiber hk hn H a
+  rw [show linearBadSet (n := n) H a =
+      (traceOneSet n).filter fun β => X - C a ∣ H ^ 3 - minpoly (ZMod 3) β from rfl,
+    hcard]
+  have hclosed := card_traceNormFiber_closed hnpos hodd 1 (H.eval a ^ 3)
+    (by rw [hcube]; exact hc) u
+  have hnotmem : u ∉ traceFiberSet n 1 := by
+    intro hu
+    have htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) u = 1 := by
+      simpa [traceFiberSet] using (Finset.mem_filter.mp hu).2
+    rw [trace_algebraMap_eq_zero_of_three_dvd (three_dvd_of_eq_three_pow hk hn) a] at htr
+    exact zero_ne_one htr
+  rw [if_neg hnotmem] at hclosed
+  simp only [sub_zero, mul_one] at hclosed
+  simpa [u] using hclosed
 
 /-- 坏集交集的直接描述：$X-a$ 与 $X-b$ 同时整除 $P_\beta$。 -/
 theorem mem_linearBadSet_inter {n : ℕ} [NeZero n]
