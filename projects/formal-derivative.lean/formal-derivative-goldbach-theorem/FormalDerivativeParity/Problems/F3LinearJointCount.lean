@@ -397,4 +397,133 @@ theorem card_linearBadSet_inter_decomp {n k : ℕ} [NeZero n]
     ring
   rw [hconst]
 
+/-- 两点扭向和 $U_\lambda(c)=\sum_v\psi(\lambda\operatorname{Tr}v)\,
+\tilde\chi(v(v+c))$。 -/
+def quadTwistSum {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (c l : ZMod 3) : ℂ :=
+  ∑ v : L3 n, psi (l * Algebra.trace (ZMod 3) (L3 n) v) *
+    chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) c))
+
+/-- $\lambda=0$ 时扭向和退化为未扭转值 $-1$。 -/
+theorem quadTwistSum_zero {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hn : 0 < n) (c : ZMod 3) (hc : c ≠ 0) :
+    quadTwistSum (n := n) c 0 = (-1 : ℂ) := by
+  classical
+  unfold quadTwistSum
+  calc ∑ v : L3 n, psi ((0 : ZMod 3) * Algebra.trace (ZMod 3) (L3 n) v) *
+        chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) c))
+      = ∑ v : L3 n, chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) c)) := by
+        apply Finset.sum_congr rfl
+        intro v _
+        rw [zero_mul, psi_zero, one_mul]
+    _ = (-1 : ℂ) := sum_chiTilde_quadratic_ne_zero hn c hc
+
+/-- **迹纤维上两点扭向和的展开**：
+$T_{ab}=\sum_{\operatorname{Tr}v=2}\tilde\chi(v(v+c))
+=\frac13\big(U_0+\psi(2)U_{-1}+\psi(1)U_1\big)$。 -/
+theorem pairSum_trace_decomp {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (c : ZMod 3) :
+    (∑ v ∈ traceFiberSet n 2, chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) c))) =
+      (1 / 3) * (quadTwistSum (n := n) c 0 + psi 2 * quadTwistSum (n := n) c (-1)
+        + psi 1 * quadTwistSum (n := n) c 1) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  let L := L3 n
+  have hpoint : ∀ v : L,
+      (if Algebra.trace (ZMod 3) L v = 2 then (3 : ℂ) else 0) =
+        1 + psi 2 * psi (-Algebra.trace (ZMod 3) L v) +
+          psi 1 * psi (Algebra.trace (ZMod 3) L v) := by
+    intro v
+    have h1 : (2 : ZMod 3) - Algebra.trace (ZMod 3) L v =
+        2 + (-Algebra.trace (ZMod 3) L v) := by ring
+    have h2 : (2 : ZMod 3) * 2 - 2 * Algebra.trace (ZMod 3) L v =
+        1 + Algebra.trace (ZMod 3) L v := by
+      have h : ((2 : ZMod 3) * 2 - 2 * Algebra.trace (ZMod 3) L v) -
+          (1 + Algebra.trace (ZMod 3) L v) = 0 := by
+        have key : ((2 : ZMod 3) * 2 - 2 * Algebra.trace (ZMod 3) L v) -
+            (1 + Algebra.trace (ZMod 3) L v) = 3 - 3 * Algebra.trace (ZMod 3) L v := by
+          ring
+        rw [key]
+        have h3 : (3 : ZMod 3) = 0 := ZMod.natCast_self 3
+        rw [h3, zero_mul, sub_zero]
+      exact sub_eq_zero.mp h
+    have h := trace_indicator_three 2 v
+    rw [h1, psi_add, h2, psi_add] at h
+    simpa using h
+  calc ∑ v ∈ traceFiberSet n 2, chiTilde (v * (v + algebraMap (ZMod 3) L c))
+      = (1 / 3) * ∑ v ∈ traceFiberSet n 2,
+          (3 : ℂ) * chiTilde (v * (v + algebraMap (ZMod 3) L c)) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro v _
+        ring
+    _ = (1 / 3) * ∑ v : L,
+          (if Algebra.trace (ZMod 3) L v = 2 then (3 : ℂ) else 0) *
+            chiTilde (v * (v + algebraMap (ZMod 3) L c)) := by
+        congr 1
+        unfold traceFiberSet
+        rw [Finset.sum_filter]
+        apply Finset.sum_congr rfl
+        intro v _
+        by_cases h : Algebra.trace (ZMod 3) L v = 2
+        · have h' : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) v = 2 := h
+          rw [if_pos h']
+          rw [if_pos h]
+        · have h' : ¬(Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) v = 2) := h
+          rw [if_neg h']
+          rw [if_neg h]
+          ring
+    _ = (1 / 3) * ∑ v : L,
+          (1 + psi 2 * psi (-Algebra.trace (ZMod 3) L v) +
+            psi 1 * psi (Algebra.trace (ZMod 3) L v)) *
+            chiTilde (v * (v + algebraMap (ZMod 3) L c)) := by
+        congr 1
+        apply Finset.sum_congr rfl
+        intro v _
+        rw [hpoint v]
+    _ = (1 / 3) * (∑ v : L, chiTilde (v * (v + algebraMap (ZMod 3) L c))
+          + psi 2 * ∑ v : L, psi (-Algebra.trace (ZMod 3) L v) *
+              chiTilde (v * (v + algebraMap (ZMod 3) L c))
+          + psi 1 * ∑ v : L, psi (Algebra.trace (ZMod 3) L v) *
+              chiTilde (v * (v + algebraMap (ZMod 3) L c))) := by
+        congr 1
+        rw [Finset.mul_sum, Finset.mul_sum,
+          ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro v _
+        ring
+    _ = (1 / 3) * (quadTwistSum (n := n) c 0 + psi 2 * quadTwistSum (n := n) c (-1)
+          + psi 1 * quadTwistSum (n := n) c 1) := by
+        congr 1
+        unfold quadTwistSum
+        simp only [zero_mul, psi_zero, one_mul, neg_one_mul]
+        try rfl
+      _ = _ := rfl
+
+/-- 候选高次端中，三个一次因子坏集的并严格小于全体时，
+存在无底域根的高次端。 -/
+theorem exists_no_linear_root_of_union_lt {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (H : (ZMod 3)[X])
+    (hunion : (linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪
+        linearBadSet H 2).card < (traceOneSet n).card) :
+    ∃ β ∈ traceOneSet n,
+      ∀ a : ZMod 3, ¬(X - C a ∣ H ^ 3 - minpoly (ZMod 3) β) := by
+  classical
+  have hsub : (linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪ linearBadSet H 2) ⊆
+      traceOneSet n := by
+    refine Finset.union_subset (Finset.union_subset ?_ ?_) ?_
+    · intro β hβ; exact (Finset.mem_filter.mp hβ).1
+    · intro β hβ; exact (Finset.mem_filter.mp hβ).1
+    · intro β hβ; exact (Finset.mem_filter.mp hβ).1
+  obtain ⟨β, hβ, hnot⟩ :=
+    Finset.not_subset.mp (fun hs => lt_irrefl _
+      (hunion.trans_le (Finset.card_le_card hs)))
+  refine ⟨β, hβ, fun a ha => hnot ?_⟩
+  have key : ∀ a : ZMod 3, X - C a ∣ H ^ 3 - minpoly (ZMod 3) β →
+      β ∈ linearBadSet (n := n) H a := fun a h => Finset.mem_filter.mpr ⟨hβ, h⟩
+  rcases zmod3_eq_zero_one_two a with rfl | rfl | rfl
+  · exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inl (key 0 ha))))
+  · exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inr (key 1 ha))))
+  · exact Finset.mem_union.mpr (Or.inr (key 2 ha))
+
 end FormalDerivativeParity

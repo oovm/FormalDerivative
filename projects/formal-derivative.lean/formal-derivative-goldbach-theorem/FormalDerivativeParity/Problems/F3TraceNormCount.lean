@@ -130,7 +130,7 @@ private lemma psi_neg_two : psi (-2 : ZMod 3) = omega3 := by
 
 /-- 迹纤维的示性函数：$3[\operatorname{Tr}\beta=t]
 =1+\psi(t-\operatorname{Tr}\beta)+\psi(2t-2\operatorname{Tr}\beta)$。 -/
-private lemma trace_indicator_three {n : ℕ} [NeZero n]
+lemma trace_indicator_three {n : ℕ} [NeZero n]
     [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
     (t : ZMod 3) (β : FiniteField.Extension (ZMod 3) 3 n) :
     (if Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = t
