@@ -400,3 +400,6 @@ open FormalDerivativeParity
 #print axioms card_linearBadUnion_inclusionExclusion
 #print axioms sum_chiTilde_quadratic_ne_zero
 #print axioms card_linearBadSet_inter_decomp
+#print axioms quadTwistSum_zero
+#print axioms pairSum_trace_decomp
+#print axioms exists_no_linear_root_of_union_lt
