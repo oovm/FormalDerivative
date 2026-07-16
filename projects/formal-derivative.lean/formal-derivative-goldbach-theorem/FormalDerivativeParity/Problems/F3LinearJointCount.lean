@@ -621,6 +621,53 @@ theorem norm_gaussCorrection {n k : ℕ} [NeZero n] [Fintype (L3 n)]
         (Real.sqrt_sq (norm_nonneg _)).symm
     _ = Real.sqrt ((3 : ℝ) ^ (n - 1)) := by rw [hsq]
 
+/-- 特征三恒等式 $\beta(\beta-1)(\beta-2)=\beta^3-\beta$。 -/
+theorem beta_mul_three_eq {n : ℕ} [NeZero n] (β : L3 n) :
+    β * (β - 1) * (β - 2) = β ^ 3 - β := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  haveI : CharP (L3 n) 3 :=
+    charP_of_injective_algebraMap (algebraMap (ZMod 3) (L3 n)).injective 3
+  have h3 : ((3 : ℕ) : L3 n) = 0 := CharP.cast_eq_zero (L3 n) 3
+  calc β * (β - 1) * (β - 2) = β ^ 3 - 3 * β ^ 2 + 2 * β := by ring
+    _ = β ^ 3 - β := by linear_combination (β - β ^ 2) * h3
+
+/-- $D\beta=\beta^3-\beta$。 -/
+def frobDiff {n : ℕ} [NeZero n] (β : L3 n) : L3 n := β ^ 3 - β
+
+/-- 对偶算子 $D^*s=s^{3^{n-1}}-s$。 -/
+def frobDiffAdj {n : ℕ} [NeZero n] (s : L3 n) : L3 n := s ^ (3 ^ (n - 1)) - s
+
+/-- 对偶恒等式：$\operatorname{Tr}(s\,D\beta)=\operatorname{Tr}(D^*s\,\beta)$。 -/
+theorem trace_mul_frobDiff {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hn : 0 < n) (s β : L3 n) :
+    Algebra.trace (ZMod 3) (L3 n) (s * frobDiff β) =
+      Algebra.trace (ZMod 3) (L3 n) (frobDiffAdj s * β) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hs : s ^ (3 ^ n) = s := by
+    have h := FiniteField.pow_card s
+    rwa [card_extension_zmod3] at h
+  have hL : (s ^ (3 ^ (n - 1)) * β) ^ 3 = s * β ^ 3 := by
+    rw [mul_pow]
+    congr 1
+    rw [← pow_mul]
+    have hexp : 3 ^ (n - 1) * 3 = 3 ^ n := by
+      rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr (NeZero.ne n))]
+    rw [hexp, hs]
+  calc Algebra.trace (ZMod 3) (L3 n) (s * frobDiff β)
+      = Algebra.trace (ZMod 3) (L3 n) (s * (β ^ 3 - β)) := by rw [frobDiff]
+    _ = Algebra.trace (ZMod 3) (L3 n) (s * β ^ 3 - s * β) := by rw [mul_sub]
+    _ = Algebra.trace (ZMod 3) (L3 n) (s * β ^ 3) -
+        Algebra.trace (ZMod 3) (L3 n) (s * β) := by rw [map_sub]
+    _ = Algebra.trace (ZMod 3) (L3 n) ((s ^ (3 ^ (n - 1)) * β) ^ 3) -
+        Algebra.trace (ZMod 3) (L3 n) (s * β) := by rw [hL]
+    _ = Algebra.trace (ZMod 3) (L3 n) (s ^ (3 ^ (n - 1)) * β) -
+        Algebra.trace (ZMod 3) (L3 n) (s * β) := by
+          rw [trace_frobenius_three hn]
+    _ = Algebra.trace (ZMod 3) (L3 n) (s ^ (3 ^ (n - 1)) * β - s * β) := by
+          rw [map_sub]
+    _ = Algebra.trace (ZMod 3) (L3 n) (frobDiffAdj s * β) := by
+          rw [frobDiffAdj, sub_mul]
+
 /-- 无条件对称性：$U_{-l}(-c)=U_l(c)$（代换 $v\mapsto-v$）。 -/
 theorem quadTwistSum_neg_c_neg_lambda {n : ℕ} [NeZero n] [Fintype (L3 n)]
     (c l : ZMod 3) :
