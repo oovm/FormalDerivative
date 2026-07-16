@@ -63,6 +63,15 @@ private lemma one_ne_two_zmod3 : (1 : ZMod 3) ≠ 2 := by decide
 
 private lemma two_mul_two_zmod3 : (2 : ZMod 3) * 2 = 1 := by decide
 
+private theorem complex_three_pow_cast (n : ℕ) :
+    ((3 : ℂ) ^ n) = ((((3 : ℝ) ^ n) : ℝ) : ℂ) := by
+  induction n with
+  | zero => norm_num
+  | succ n ih =>
+      rw [pow_succ, pow_succ, ih]
+      push_cast
+      ring
+
 /-- $\mathbb F_3$ 非零元的二次特征取值 $\pm1$。 -/
 private lemma eta_ne_zero_eq_one_or_neg_one {a : ZMod 3} (ha : a ≠ 0) :
     eta a = (1 : ℂ) ∨ eta a = -1 := by
@@ -530,6 +539,87 @@ theorem psi_one_add_two : psi (1 : ZMod 3) + psi 2 = (-1 : ℂ) := by
   have h := psi_sum_univ
   rw [sum_ZMod_three, psi_zero] at h
   linear_combination h
+
+/-- $\psi(1)-\psi(2)$ 的平方为 $-3$。 -/
+theorem psi_sub_sq : (psi (1 : ZMod 3) - psi 2) ^ 2 = (-3 : ℂ) := by
+  rw [psi_one, psi_two]
+  have h3 : omega3 ^ 3 = (1 : ℂ) := omega3_pow_three
+  have hsum : omega3 + omega3 ^ 2 = (-1 : ℂ) := by
+    simpa [psi_one, psi_two] using psi_one_add_two
+  have h4 : omega3 ^ 4 = omega3 := by
+    rw [show (4 : ℕ) = 3 + 1 from rfl, pow_succ, h3, one_mul]
+  calc (omega3 - omega3 ^ 2) ^ 2 = omega3 ^ 2 - 2 * omega3 ^ 3 + omega3 ^ 4 := by ring
+    _ = omega3 ^ 2 - 2 + omega3 := by rw [h3, h4]; ring
+    _ = -3 := by linear_combination hsum
+
+/-- $\|\psi(1)-\psi(2)\|^2=3$。 -/
+theorem norm_psi_sub_sq : ‖psi (1 : ZMod 3) - psi 2‖ ^ 2 = (3 : ℝ) := by
+  have hsq := psi_sub_sq
+  have h := congrArg Complex.normSq hsq
+  rw [pow_two, Complex.normSq_mul] at h
+  have hval : Complex.normSq (-3 : ℂ) = (3 : ℝ) ^ 2 := by
+    rw [Complex.normSq_neg, Complex.normSq_apply]
+    norm_num
+  rw [hval] at h
+  have hsq' : Complex.normSq (psi 1 - psi 2) ^ 2 = (3 : ℝ) ^ 2 := by
+    rw [pow_two]
+    exact h
+  rcases (sq_eq_sq_iff_eq_or_eq_neg.mp hsq') with h3 | h3
+  · rw [← Complex.normSq_eq_norm_sq]
+    exact h3
+  · exfalso
+    nlinarith [Complex.normSq_nonneg (psi 1 - psi 2)]
+
+/-- $\|G\|^2=3^n$（$n$ 奇）。 -/
+theorem norm_gaussSum_sq {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hn : 0 < n) (hodd : Odd n) :
+    ‖gaussSum (n := n)‖ ^ 2 = (3 : ℝ) ^ n := by
+  have h := gaussSum_sq_neg (n := n) hn hodd
+  have h2 := congrArg Complex.normSq h
+  rw [Complex.normSq_mul] at h2
+  have hval : Complex.normSq (-(3 ^ n : ℂ)) = ((3 : ℝ) ^ n) ^ 2 := by
+    rw [Complex.normSq_neg, complex_three_pow_cast, Complex.normSq_ofReal]
+    ring
+  rw [hval] at h2
+  rw [pow_two] at h2
+  have hsq' : Complex.normSq (gaussSum (n := n)) ^ 2 = ((3 : ℝ) ^ n) ^ 2 := by
+    simpa [pow_two] using h2
+  rcases (sq_eq_sq_iff_eq_or_eq_neg.mp hsq') with h3 | h3
+  · rw [← Complex.normSq_eq_norm_sq]
+    exact h3
+  · exfalso
+    nlinarith [Complex.normSq_nonneg (gaussSum (n := n)),
+      pow_pos (by norm_num : (0 : ℝ) < 3) n]
+
+/-- $\|S_G\|^2=3^{n-1}$，其中 $S_G=\frac G3(\psi1-\psi2)$。 -/
+theorem norm_gaussCorrection_sq {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) :
+    ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖ ^ 2 = (3 : ℝ) ^ (n - 1) := by
+  have hnpos : 0 < n := by
+    rw [hn]
+    exact pow_pos (by norm_num : (0 : ℕ) < 3) k
+  have hodd : Odd n := by
+    rw [hn]
+    exact (show Odd 3 from ⟨1, by norm_num⟩).pow
+  rw [norm_mul, norm_div]
+  have h3norm : ‖(3 : ℂ)‖ = 3 := by norm_num
+  rw [h3norm, mul_pow, div_pow, norm_gaussSum_sq hnpos hodd, norm_psi_sub_sq]
+  have hmain : (3 : ℝ) ^ n / 3 ^ 2 * 3 = (3 : ℝ) ^ (n - 1) := by
+    have hn1 : n = (n - 1) + 1 :=
+      (Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr (NeZero.ne n))).symm
+    conv_lhs => rw [hn1, pow_succ]
+    field_simp
+  exact hmain
+
+/-- $\|S_G\|=\sqrt{3^{n-1}}$。 -/
+theorem norm_gaussCorrection {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) :
+    ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖ = Real.sqrt ((3 : ℝ) ^ (n - 1)) := by
+  have hsq := norm_gaussCorrection_sq hk hn
+  calc ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖
+      = Real.sqrt (‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖ ^ 2) :=
+        (Real.sqrt_sq (norm_nonneg _)).symm
+    _ = Real.sqrt ((3 : ℝ) ^ (n - 1)) := by rw [hsq]
 
 /-- 无条件对称性：$U_{-l}(-c)=U_l(c)$（代换 $v\mapsto-v$）。 -/
 theorem quadTwistSum_neg_c_neg_lambda {n : ℕ} [NeZero n] [Fintype (L3 n)]

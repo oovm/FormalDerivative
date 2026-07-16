@@ -422,3 +422,8 @@ open FormalDerivativeParity
 #print axioms traceFiber_chi_eq_gauss
 #print axioms linearBadUnionCorrection_eq
 #print axioms card_linearBadUnion_lt_of_sum_bounds
+#print axioms psi_sub_sq
+#print axioms norm_psi_sub_sq
+#print axioms norm_gaussSum_sq
+#print axioms norm_gaussCorrection_sq
+#print axioms norm_gaussCorrection
