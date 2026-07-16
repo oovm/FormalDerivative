@@ -500,6 +500,142 @@ theorem pairSum_trace_decomp {n : ℕ} [NeZero n] [Fintype (L3 n)]
         try rfl
       _ = _ := rfl
 
+/-- $\psi(1)+\psi(2)=-1$。 -/
+theorem psi_one_add_two : psi (1 : ZMod 3) + psi 2 = (-1 : ℂ) := by
+  have h := psi_sum_univ
+  rw [sum_ZMod_three, psi_zero] at h
+  linear_combination h
+
+/-- 无条件对称性：$U_{-l}(-c)=U_l(c)$（代换 $v\mapsto-v$）。 -/
+theorem quadTwistSum_neg_c_neg_lambda {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (c l : ZMod 3) :
+    quadTwistSum (n := n) (-c) (-l) = quadTwistSum (n := n) c l := by
+  classical
+  let e : Equiv (L3 n) (L3 n) :=
+    { toFun := fun v => -v
+      invFun := fun v => -v
+      left_inv := fun v => by simp
+      right_inv := fun v => by simp }
+  unfold quadTwistSum
+  rw [← Equiv.sum_comp e (fun v => psi ((-l) * Algebra.trace (ZMod 3) (L3 n) v) *
+      chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) (-c))))]
+  apply Finset.sum_congr rfl
+  intro u _
+  have htr : Algebra.trace (ZMod 3) (L3 n) (e u) = -Algebra.trace (ZMod 3) (L3 n) u := by
+    show Algebra.trace (ZMod 3) (L3 n) (-u) = _
+    rw [map_neg]
+  have harg : e u * (e u + algebraMap (ZMod 3) (L3 n) (-c)) =
+      u * (u + algebraMap (ZMod 3) (L3 n) c) := by
+    show (-u) * (-u + algebraMap (ZMod 3) (L3 n) (-c)) = _
+    rw [map_neg]
+    ring
+  rw [htr, harg]
+  congr 1
+  ring
+
+/-- $3\mid n$ 时扭向和关于 $\lambda$ 对称：$U_{-l}(c)=U_l(c)$。 -/
+theorem quadTwistSum_neg_lambda_of_three_dvd {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (c l : ZMod 3) :
+    quadTwistSum (n := n) c (-l) = quadTwistSum (n := n) c l := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have h3 : 3 ∣ n := three_dvd_of_eq_three_pow hk hn
+  let e : Equiv (L3 n) (L3 n) :=
+    { toFun := fun v => -v - algebraMap (ZMod 3) (L3 n) c
+      invFun := fun v => -v - algebraMap (ZMod 3) (L3 n) c
+      left_inv := fun v => by dsimp; ring
+      right_inv := fun v => by dsimp; ring }
+  unfold quadTwistSum
+  rw [← Equiv.sum_comp e (fun v => psi ((-l) * Algebra.trace (ZMod 3) (L3 n) v) *
+      chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) c)))]
+  apply Finset.sum_congr rfl
+  intro u _
+  have htr : Algebra.trace (ZMod 3) (L3 n) (e u) = -Algebra.trace (ZMod 3) (L3 n) u := by
+    show Algebra.trace (ZMod 3) (L3 n)
+        (-u - algebraMap (ZMod 3) (L3 n) c) = _
+    rw [map_sub, map_neg, trace_algebraMap_eq_zero_of_three_dvd h3 c]
+    ring
+  have harg : e u * (e u + algebraMap (ZMod 3) (L3 n) c) =
+      u * (u + algebraMap (ZMod 3) (L3 n) c) := by
+    show (-u - algebraMap (ZMod 3) (L3 n) c) *
+        (-u - algebraMap (ZMod 3) (L3 n) c + algebraMap (ZMod 3) (L3 n) c) = _
+    ring
+  rw [htr, harg]
+  congr 1
+  ring
+
+/-- $3\mid n$ 时扭向和关于 $c$ 对称：$U_l(-c)=U_l(c)$。 -/
+theorem quadTwistSum_neg_c_of_three_dvd {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (c l : ZMod 3) :
+    quadTwistSum (n := n) (-c) l = quadTwistSum (n := n) c l := by
+  have h1 : quadTwistSum (n := n) (-c) l = quadTwistSum (n := n) (-c) (-l) := by
+    simpa using quadTwistSum_neg_lambda_of_three_dvd hk hn (-c) (-l)
+  rw [h1, quadTwistSum_neg_c_neg_lambda]
+
+/-- **配对和的闭式**：$3\mid n$、$c\ne0$ 时
+$T_{ab}=\sum_{\operatorname{Tr}v=2}\tilde\chi(v(v+c))=-(1+U_1(c))/3$。 -/
+theorem pairSum_trace_decomp_even {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (c : ZMod 3) (hc : c ≠ 0) :
+    (∑ v ∈ traceFiberSet n 2, chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) c))) =
+      -((1 + quadTwistSum (n := n) c 1) / 3) := by
+  have hnpos : 0 < n := by
+    rw [hn]
+    exact pow_pos (by norm_num : (0 : ℕ) < 3) k
+  rw [pairSum_trace_decomp,
+    quadTwistSum_neg_lambda_of_three_dvd hk hn c 1,
+    quadTwistSum_zero hnpos c hc]
+  have h1 : psi (1 : ZMod 3) = -1 - psi 2 := by
+    linear_combination psi_one_add_two
+  rw [h1]
+  ring
+
+/-- $3\mid n$ 时迹 $2$ 纤维上的平移不改变二次特征和。 -/
+theorem traceFiber_chi_shift {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (c : ZMod 3) :
+    (∑ v ∈ traceFiberSet n 2, chiTilde (v + algebraMap (ZMod 3) (L3 n) c)) =
+      ∑ v ∈ traceFiberSet n 2, chiTilde v := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have h3 : 3 ∣ n := three_dvd_of_eq_three_pow hk hn
+  refine Finset.sum_bij' (fun v _ => v + algebraMap (ZMod 3) (L3 n) c)
+    (fun w _ => w - algebraMap (ZMod 3) (L3 n) c) ?_ ?_ ?_ ?_ ?_
+  · intro v hv
+    have htr : Algebra.trace (ZMod 3) (L3 n) v = 2 := (Finset.mem_filter.mp hv).2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    rw [map_add, trace_algebraMap_eq_zero_of_three_dvd h3 c, htr, add_zero]
+  · intro w hw
+    have htr : Algebra.trace (ZMod 3) (L3 n) w = 2 := (Finset.mem_filter.mp hw).2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    rw [map_sub, trace_algebraMap_eq_zero_of_three_dvd h3 c, htr, sub_zero]
+  · intro v _
+    ring
+  · intro w _
+    ring
+  · intro v _
+    rfl
+
+/-- **两个线性坏集交集的闭式**（$3\mid n$、$a\ne b$、$H(a)H(b)\ne0$）：
+$4|B_a\cap B_b|=3^{n-1}+(\eta_a+\eta_b)S+\eta_a\eta_b\cdot(-(1+U)/3)$，
+其中 $S=\sum_{\operatorname{Tr}v=2}\tilde\chi(v)$、$U=U_1(a-b)$。 -/
+theorem card_linearBadSet_inter_closed {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k)
+    (H : (ZMod 3)[X]) (a b : ZMod 3) (hab : a ≠ b)
+    (ha : H.eval a ≠ 0) (hb : H.eval b ≠ 0) :
+    (4 : ℂ) * ((linearBadSet (n := n) H a ∩ linearBadSet H b).card : ℂ) =
+      (3 ^ (n - 1) : ℂ)
+        + (eta (H.eval a) + eta (H.eval b)) *
+            (∑ v ∈ traceFiberSet n 2, chiTilde v)
+        + eta (H.eval a) * eta (H.eval b) *
+            (-((1 + quadTwistSum (n := n) (a - b) 1) / 3)) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have hc : a - b ≠ 0 := sub_ne_zero.mpr hab
+  have hmain := card_linearBadSet_inter_decomp hk hn H a b hab ha hb
+  have hshift := traceFiber_chi_shift hk hn (a - b)
+  have hpair := pairSum_trace_decomp_even hk hn (a - b) hc
+  rw [hmain, hshift, hpair]
+  ring
+
 /-- 候选高次端中，三个一次因子坏集的并严格小于全体时，
 存在无底域根的高次端。 -/
 theorem exists_no_linear_root_of_union_lt {n : ℕ} [NeZero n] [Fintype (L3 n)]
