@@ -423,6 +423,8 @@ open FormalDerivativeParity
 #print axioms linearBadUnionCorrection_eq
 #print axioms card_linearBadUnion_lt_of_sum_bounds
 #print axioms card_linearBadUnion_lt_of_max
+#print axioms beta_mul_three_eq
+#print axioms trace_mul_frobDiff
 #print axioms psi_sub_sq
 #print axioms norm_psi_sub_sq
 #print axioms norm_gaussSum_sq
