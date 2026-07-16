@@ -414,3 +414,5 @@ open FormalDerivativeParity
 #print axioms sum_traceOne_pair_chi
 #print axioms prod_three_base_sub
 #print axioms chiTilde_neg_of_odd
+#print axioms quadTwistSum_two_eq_one
+#print axioms card_tripleBadSet_decomp
