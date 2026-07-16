@@ -43,6 +43,22 @@ private lemma zero_sub_one_zmod3 : (0 : ZMod 3) - 1 = 2 := by decide
 
 private lemma zero_sub_two_zmod3 : (0 : ZMod 3) - 2 = 1 := by decide
 
+private lemma two_eq_neg_one_zmod3 : (2 : ZMod 3) = -1 := by decide
+
+private lemma two_ne_zero_zmod3 : (2 : ZMod 3) ≠ 0 := by decide
+
+private lemma one_sub_zero_zmod3 : (1 : ZMod 3) - 0 = 1 := by decide
+
+private lemma two_sub_zero_zmod3 : (2 : ZMod 3) - 0 = 2 := by decide
+
+private lemma two_sub_one_zmod3 : (2 : ZMod 3) - 1 = 1 := by decide
+
+private lemma zero_ne_one_zmod3 : (0 : ZMod 3) ≠ 1 := by decide
+
+private lemma zero_ne_two_zmod3 : (0 : ZMod 3) ≠ 2 := by decide
+
+private lemma one_ne_two_zmod3 : (1 : ZMod 3) ≠ 2 := by decide
+
 /-- $\mathbb F_3$ 非零元的二次特征取值 $\pm1$。 -/
 private lemma eta_ne_zero_eq_one_or_neg_one {a : ZMod 3} (ha : a ≠ 0) :
     eta a = (1 : ℂ) ∨ eta a = -1 := by
@@ -577,6 +593,12 @@ theorem quadTwistSum_neg_c_of_three_dvd {n k : ℕ} [NeZero n] [Fintype (L3 n)]
     simpa using quadTwistSum_neg_lambda_of_three_dvd hk hn (-c) (-l)
   rw [h1, quadTwistSum_neg_c_neg_lambda]
 
+/-- $U_l(2)=U_l(1)$（由关于 $c$ 的偶性）。 -/
+theorem quadTwistSum_two_eq_one {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (l : ZMod 3) :
+    quadTwistSum (n := n) 2 l = quadTwistSum (n := n) 1 l := by
+  rw [two_eq_neg_one_zmod3, quadTwistSum_neg_c_of_three_dvd hk hn 1 l]
+
 /-- **配对和的闭式**：$3\mid n$、$c\ne0$ 时
 $T_{ab}=\sum_{\operatorname{Tr}v=2}\tilde\chi(v(v+c))=-(1+U_1(c))/3$。 -/
 theorem pairSum_trace_decomp_even {n k : ℕ} [NeZero n] [Fintype (L3 n)]
@@ -724,6 +746,181 @@ theorem chiTilde_neg_of_odd {n : ℕ} [NeZero n] (hodd : Odd n) (x : L3 n) :
     chiTilde (-x) = -chiTilde x := by
   rw [show -x = (-1) * x by ring, chiTilde_mul, chiTilde_neg_one_of_odd hodd]
   ring
+
+/-- **三点交集的精确分解**：$8|B_0\cap B_1\cap B_2|$ 等于
+$3^{n-1}+(\eta_0+\eta_1+\eta_2)S+(\eta_0\eta_1+\eta_0\eta_2+\eta_1\eta_2)T-\eta_0\eta_1\eta_2 W$，
+其中 $S=\sum_{\operatorname{Tr}v=2}\tilde\chi(v)$、$T=-(1+U_1(1))/3$、
+$W=\sum_{\operatorname{Tr}\beta=1}\tilde\chi(\beta(\beta-1)(\beta-2))$。 -/
+theorem card_tripleBadSet_decomp {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (H : (ZMod 3)[X])
+    (h0 : H.eval 0 ≠ 0) (h1 : H.eval 1 ≠ 0) (h2 : H.eval 2 ≠ 0) :
+    (8 : ℂ) * ((linearBadSet (n := n) H 0 ∩ linearBadSet H 1 ∩
+        linearBadSet H 2).card : ℂ) =
+      (3 ^ (n - 1) : ℂ)
+        + (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
+            (∑ v ∈ traceFiberSet n 2, chiTilde v)
+        + (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+            eta (H.eval 1) * eta (H.eval 2)) *
+            (-((1 + quadTwistSum (n := n) 1 1) / 3))
+        - eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
+            (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have h3 : 3 ∣ n := three_dvd_of_eq_three_pow hk hn
+  have hnpos : 0 < n := by
+    rw [hn]
+    exact pow_pos (by norm_num : (0 : ℕ) < 3) k
+  have hodd : Odd n := by
+    rw [hn]
+    exact (show Odd 3 from ⟨1, by norm_num⟩).pow
+  have hset : linearBadSet (n := n) H 0 ∩ linearBadSet H 1 ∩ linearBadSet H 2 =
+      (traceOneSet n).filter fun β =>
+        (X - C 0 ∣ H ^ 3 - minpoly (ZMod 3) β) ∧
+        (X - C 1 ∣ H ^ 3 - minpoly (ZMod 3) β) ∧
+        (X - C 2 ∣ H ^ 3 - minpoly (ZMod 3) β) := by
+    ext β
+    simp only [linearBadSet, Finset.mem_inter, Finset.mem_filter]
+    constructor
+    · rintro ⟨⟨⟨ht, d0⟩, _, d1⟩, _, d2⟩
+      exact ⟨ht, d0, d1, d2⟩
+    · rintro ⟨ht, d0, d1, d2⟩
+      exact ⟨⟨⟨ht, d0⟩, ht, d1⟩, ht, d2⟩
+  rw [hset]
+  have hbool : ∀ (A B C : Prop),
+      (if A ∧ B ∧ C then (1 : ℂ) else 0) =
+        (if A then (1 : ℂ) else 0) * (if B then (1 : ℂ) else 0) *
+          (if C then (1 : ℂ) else 0) := by
+    intro A B C
+    by_cases hA : A <;> by_cases hB : B <;> by_cases hC : C <;> simp [hA, hB, hC]
+  have hcard : (((traceOneSet n).filter fun β =>
+      (X - C 0 ∣ H ^ 3 - minpoly (ZMod 3) β) ∧
+      (X - C 1 ∣ H ^ 3 - minpoly (ZMod 3) β) ∧
+      (X - C 2 ∣ H ^ 3 - minpoly (ZMod 3) β)).card : ℂ) =
+      ∑ β ∈ traceOneSet n,
+        (if X - C 0 ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) *
+        (if X - C 1 ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) *
+        (if X - C 2 ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) := by
+    rw [Finset.card_eq_sum_ones]
+    push_cast
+    rw [Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro β hβ
+    exact hbool _ _ _
+  rw [hcard]
+  have hpoint : ∀ β ∈ traceOneSet n,
+      (if X - C 0 ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) *
+      (if X - C 1 ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) *
+      (if X - C 2 ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) =
+      (1 / 8) * ((1 + eta (H.eval 0) * chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β)) *
+        (1 + eta (H.eval 1) * chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β)) *
+        (1 + eta (H.eval 2) * chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β))) := by
+    intro β hβ
+    have htr : Algebra.trace (ZMod 3) (L3 n) β = 1 := mem_traceOneSet β |>.mp hβ
+    have hne : ∀ a : ZMod 3, algebraMap (ZMod 3) (L3 n) a - β ≠ 0 := by
+      intro a hzero
+      have ht := congrArg (Algebra.trace (ZMod 3) (L3 n)) hzero
+      rw [map_sub, trace_algebraMap_eq_zero_of_three_dvd h3 a, map_zero, htr] at ht
+      rw [zero_sub_one_zmod3] at ht
+      exact two_ne_zero_zmod3 ht
+    have hind : ∀ (a : ZMod 3), H.eval a ≠ 0 →
+        (if X - C a ∣ H ^ 3 - minpoly (ZMod 3) β then (1 : ℂ) else 0) =
+          (1 + eta (H.eval a) * chiTilde (algebraMap (ZMod 3) (L3 n) a - β)) / 2 := by
+      intro a ha
+      by_cases hd : X - C a ∣ H ^ 3 - minpoly (ZMod 3) β
+      · rw [if_pos hd]
+        have hchi : chiTilde (algebraMap (ZMod 3) (L3 n) a - β) = eta (H.eval a) :=
+          (mem_linearBadSet_iff_chiTilde hk hn H a ha β hβ).mp hd
+        rw [hchi]
+        rcases eta_ne_zero_eq_one_or_neg_one ha with e | e <;> rw [e] <;> norm_num
+      · rw [if_neg hd]
+        have hchi_ne : chiTilde (algebraMap (ZMod 3) (L3 n) a - β) ≠ eta (H.eval a) := by
+          intro hh
+          exact hd ((mem_linearBadSet_iff_chiTilde hk hn H a ha β hβ).mpr hh)
+        have hprod : eta (H.eval a) * chiTilde (algebraMap (ZMod 3) (L3 n) a - β) = -1 := by
+          rcases eta_ne_zero_eq_one_or_neg_one ha with e | e <;>
+            rcases chiTilde_ne_zero_eq_one_or_neg_one _ (hne a) with c | c
+          · exact absurd (by rw [c, e]) hchi_ne
+          · rw [e, c]; norm_num
+          · rw [e, c]; norm_num
+          · exact absurd (by rw [c, e]) hchi_ne
+        rw [hprod]
+        ring
+    rw [hind 0 h0, hind 1 h1, hind 2 h2]
+    ring
+  trans (∑ β ∈ traceOneSet n,
+      (1 + eta (H.eval 0) * chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β)) *
+      (1 + eta (H.eval 1) * chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β)) *
+      (1 + eta (H.eval 2) * chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β)))
+  · rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro β hβ
+    rw [hpoint β hβ]
+    ring
+  · have hExpand : ∀ β ∈ traceOneSet n,
+        (1 + eta (H.eval 0) * chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β)) *
+        (1 + eta (H.eval 1) * chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β)) *
+        (1 + eta (H.eval 2) * chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β)) =
+        1
+          + eta (H.eval 0) * chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β)
+          + eta (H.eval 1) * chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β)
+          + eta (H.eval 2) * chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β)
+          + (eta (H.eval 0) * eta (H.eval 1)) *
+              (chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β) *
+                chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β))
+          + (eta (H.eval 0) * eta (H.eval 2)) *
+              (chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β) *
+                chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β))
+          + (eta (H.eval 1) * eta (H.eval 2)) *
+              (chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β) *
+                chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β))
+          + (eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2)) *
+              (chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β) *
+                chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β) *
+                chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β)) := by
+      intro β _
+      ring
+    conv_lhs =>
+      rw [Finset.sum_congr rfl hExpand]
+      simp only [Finset.sum_add_distrib]
+      simp only [← Finset.mul_sum]
+    have hSingle : ∀ a : ZMod 3,
+        (∑ β ∈ traceOneSet n, chiTilde (algebraMap (ZMod 3) (L3 n) a - β)) =
+          ∑ v ∈ traceFiberSet n 2, chiTilde v :=
+      fun a => sum_traceOne_shift_chi hk hn a
+    have hPair : ∀ a b : ZMod 3, a ≠ b →
+        (∑ β ∈ traceOneSet n, chiTilde (algebraMap (ZMod 3) (L3 n) a - β) *
+          chiTilde (algebraMap (ZMod 3) (L3 n) b - β)) =
+          -((1 + quadTwistSum (n := n) (b - a) 1) / 3) := by
+      intro a b hab
+      rw [show (∑ β ∈ traceOneSet n, chiTilde (algebraMap (ZMod 3) (L3 n) a - β) *
+            chiTilde (algebraMap (ZMod 3) (L3 n) b - β)) =
+          ∑ β ∈ traceOneSet n, chiTilde ((algebraMap (ZMod 3) (L3 n) a - β) *
+            (algebraMap (ZMod 3) (L3 n) b - β)) from by
+        apply Finset.sum_congr rfl
+        intro β _
+        rw [chiTilde_mul]]
+      exact sum_traceOne_pair_chi hk hn a b hab
+    have hTriple : (∑ β ∈ traceOneSet n,
+        chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β) *
+          chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β) *
+          chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β)) =
+        -(∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) := by
+      have hpt : ∀ β, chiTilde (algebraMap (ZMod 3) (L3 n) 0 - β) *
+            chiTilde (algebraMap (ZMod 3) (L3 n) 1 - β) *
+            chiTilde (algebraMap (ZMod 3) (L3 n) 2 - β) =
+          -chiTilde (β * (β - 1) * (β - 2)) := by
+        intro β
+        rw [← chiTilde_mul, ← chiTilde_mul, prod_three_base_sub, chiTilde_neg_of_odd hodd]
+      rw [Finset.sum_congr rfl (fun β _ => hpt β), Finset.sum_neg_distrib]
+    have hsum1 : (∑ β ∈ traceOneSet n, (1 : ℂ)) = (3 ^ (n - 1) : ℂ) := by
+      rw [Finset.sum_const, nsmul_eq_mul, mul_one, card_traceOneSet hnpos]
+      push_cast
+      ring
+    rw [hsum1, hSingle 0, hSingle 1, hSingle 2,
+      hPair 0 1 zero_ne_one_zmod3, hPair 0 2 zero_ne_two_zmod3,
+      hPair 1 2 one_ne_two_zmod3, one_sub_zero_zmod3, two_sub_zero_zmod3,
+      two_sub_one_zmod3, quadTwistSum_two_eq_one hk hn 1, hTriple]
+    ring
 
 /-- 候选高次端中，三个一次因子坏集的并严格小于全体时，
 存在无底域根的高次端。 -/
