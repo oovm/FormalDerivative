@@ -61,6 +61,8 @@ private lemma zero_ne_two_zmod3 : (0 : ZMod 3) ≠ 2 := by decide
 
 private lemma one_ne_two_zmod3 : (1 : ZMod 3) ≠ 2 := by decide
 
+private lemma two_mul_two_zmod3 : (2 : ZMod 3) * 2 = 1 := by decide
+
 /-- $\mathbb F_3$ 非零元的二次特征取值 $\pm1$。 -/
 private lemma eta_ne_zero_eq_one_or_neg_one {a : ZMod 3} (ha : a ≠ 0) :
     eta a = (1 : ℂ) ∨ eta a = -1 := by
@@ -749,6 +751,61 @@ theorem chiTilde_neg_of_odd {n : ℕ} [NeZero n] (hodd : Odd n) (x : L3 n) :
   rw [show -x = (-1) * x by ring, chiTilde_mul, chiTilde_neg_one_of_odd hodd]
   ring
 
+/-- 迹 $2$ 纤维上的二次特征和等于高斯和修正项：
+$S=\sum_{\operatorname{Tr}v=2}\tilde\chi(v)=\frac G3(\psi1-\psi2)$。 -/
+theorem traceFiber_chi_eq_gauss {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) :
+    (∑ v ∈ traceFiberSet n 2, chiTilde v) =
+      (gaussSum (n := n)) / 3 * (psi 1 - psi 2) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have hnpos : 0 < n := by
+    rw [hn]
+    exact pow_pos (by norm_num : (0 : ℕ) < 3) k
+  have hodd : Odd n := by
+    rw [hn]
+    exact (show Odd 3 from ⟨1, by norm_num⟩).pow
+  have h := traceFiber_chiSum_eq (n := n) hnpos hodd 2 (0 : L3 n)
+  rw [show (Finset.univ.filter (fun β : L3 n =>
+      Algebra.trace (ZMod 3) (L3 n) β = 2)) = traceFiberSet n 2 from rfl] at h
+  simp only [zero_sub, sub_zero, map_zero, mul_zero] at h
+  rw [show (2 : ZMod 3) * 2 = 1 from two_mul_two_zmod3] at h
+  have hsum : (∑ β ∈ traceFiberSet n 2, chiTilde (-β)) =
+      -(∑ β ∈ traceFiberSet n 2, chiTilde β) := by
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro β _
+    exact chiTilde_neg_of_odd hodd β
+  rw [hsum] at h
+  linear_combination -h
+
+/-- 线性坏集并集闭式中的修正项。 -/
+noncomputable def linearBadUnionCorrection {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (H : (ZMod 3)[X]) : ℂ :=
+  (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
+    (((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2
+      - 3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8)
+  - (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+      eta (H.eval 1) * eta (H.eval 2)) *
+      (-((1 + quadTwistSum (n := n) 1 1) / 3)) / 8
+  - eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
+      (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) / 8
+
+/-- 并集修正项在代入 $S=S_G$ 后的简化形式。 -/
+theorem linearBadUnionCorrection_eq {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (H : (ZMod 3)[X]) :
+    linearBadUnionCorrection (n := n) H =
+      (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
+          ((gaussSum (n := n)) / 3 * (psi 1 - psi 2) / 8)
+        - (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+            eta (H.eval 1) * eta (H.eval 2)) *
+            (-((1 + quadTwistSum (n := n) 1 1) / 3)) / 8
+        - eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
+            (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) / 8 := by
+  unfold linearBadUnionCorrection
+  rw [traceFiber_chi_eq_gauss hk hn]
+  ring
+
 /-- **三点交集的精确分解**：$8|B_0\cap B_1\cap B_2|$ 等于
 $3^{n-1}+(\eta_0+\eta_1+\eta_2)S+(\eta_0\eta_1+\eta_0\eta_2+\eta_1\eta_2)T-\eta_0\eta_1\eta_2 W$，
 其中 $S=\sum_{\operatorname{Tr}v=2}\tilde\chi(v)$、$T=-(1+U_1(1))/3$、
@@ -1004,18 +1061,6 @@ theorem card_linearBadUnion_closed {n k : ℕ} [NeZero n] [Fintype (L3 n)]
   rw [card_linearBadUnion_inclusionExclusion H 0 1 2,
     hsingle 0 h0, hsingle 1 h1, hsingle 2 h2, hpair01, hpair02, hpair12, htriple]
   ring
-
-/-- 线性坏集并集闭式中的修正项。 -/
-noncomputable def linearBadUnionCorrection {n : ℕ} [NeZero n] [Fintype (L3 n)]
-    (H : (ZMod 3)[X]) : ℂ :=
-  (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
-    (((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2
-      - 3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8)
-  - (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
-      eta (H.eval 1) * eta (H.eval 2)) *
-      (-((1 + quadTwistSum (n := n) 1 1) / 3)) / 8
-  - eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
-      (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) / 8
 
 /-- 并集闭式的紧凑形式。 -/
 theorem card_linearBadUnion_closed' {n k : ℕ} [NeZero n] [Fintype (L3 n)]
