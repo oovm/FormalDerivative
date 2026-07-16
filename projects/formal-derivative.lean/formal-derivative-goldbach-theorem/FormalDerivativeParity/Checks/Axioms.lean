@@ -403,3 +403,10 @@ open FormalDerivativeParity
 #print axioms quadTwistSum_zero
 #print axioms pairSum_trace_decomp
 #print axioms exists_no_linear_root_of_union_lt
+#print axioms psi_one_add_two
+#print axioms quadTwistSum_neg_c_neg_lambda
+#print axioms quadTwistSum_neg_lambda_of_three_dvd
+#print axioms quadTwistSum_neg_c_of_three_dvd
+#print axioms pairSum_trace_decomp_even
+#print axioms traceFiber_chi_shift
+#print axioms card_linearBadSet_inter_closed

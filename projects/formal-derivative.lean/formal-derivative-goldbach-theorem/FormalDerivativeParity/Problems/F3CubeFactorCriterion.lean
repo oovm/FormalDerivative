@@ -372,7 +372,7 @@ theorem ne_algebraMap_of_trace_one {n : ℕ} [NeZero n] (h3 : 3 ∣ n)
   exact zero_ne_one htr
 
 /-- $n=3^k$ 时 $3\mid n$。 -/
-private lemma three_dvd_of_eq_three_pow {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k) :
+lemma three_dvd_of_eq_three_pow {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k) :
     3 ∣ n := by
   rw [hn]
   refine ⟨3 ^ (k - 1), ?_⟩
