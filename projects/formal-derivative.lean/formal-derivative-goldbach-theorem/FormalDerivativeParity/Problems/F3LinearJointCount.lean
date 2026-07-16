@@ -1319,6 +1319,26 @@ theorem card_linearBadUnion_lt_of_sum_bounds {n k : ℕ} [NeZero n] [Fintype (L3
   exact card_linearBadUnion_lt_of_correction hk hn H h0 h1 h2
     (lt_of_le_of_lt hcorr hB)
 
+/-- **用最大模闭合线性层**：只需三条模的最大值满足 $25B/8<3^{n-1}/8$。 -/
+theorem card_linearBadUnion_lt_of_max {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (H : (ZMod 3)[X])
+    (h0 : H.eval 0 ≠ 0) (h1 : H.eval 1 ≠ 0) (h2 : H.eval 2 ≠ 0)
+    (hmax : 25 * max ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖
+        (max ‖-((1 + quadTwistSum (n := n) 1 1) / 3)‖
+          ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖) / 8 <
+      (3 ^ (n - 1) : ℝ) / 8) :
+    (linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪ linearBadSet H 2).card <
+      (traceOneSet n).card := by
+  refine card_linearBadUnion_lt_of_sum_bounds hk hn H h0 h1 h2
+    (max ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖
+      (max ‖-((1 + quadTwistSum (n := n) 1 1) / 3)‖
+        ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖)) ?_ ?_ ?_ ?_ hmax
+  · exact le_max_left _ _
+  · rw [traceFiber_chi_eq_gauss hk hn]
+    exact le_max_left _ _
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_right _ _) (le_max_right _ _)
+
 /-- 候选高次端中，三个一次因子坏集的并严格小于全体时，
 存在无底域根的高次端。 -/
 theorem exists_no_linear_root_of_union_lt {n : ℕ} [NeZero n] [Fintype (L3 n)]
