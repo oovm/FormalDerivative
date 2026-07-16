@@ -53,6 +53,8 @@ private lemma two_sub_zero_zmod3 : (2 : ZMod 3) - 0 = 2 := by decide
 
 private lemma two_sub_one_zmod3 : (2 : ZMod 3) - 1 = 1 := by decide
 
+private lemma one_sub_two_zmod3 : (1 : ZMod 3) - 2 = 2 := by decide
+
 private lemma zero_ne_one_zmod3 : (0 : ZMod 3) ≠ 1 := by decide
 
 private lemma zero_ne_two_zmod3 : (0 : ZMod 3) ≠ 2 := by decide
@@ -921,6 +923,149 @@ theorem card_tripleBadSet_decomp {n k : ℕ} [NeZero n] [Fintype (L3 n)]
       hPair 1 2 one_ne_two_zmod3, one_sub_zero_zmod3, two_sub_zero_zmod3,
       two_sub_one_zmod3, quadTwistSum_two_eq_one hk hn 1, hTriple]
     ring
+
+/-- **三个一次因子坏集并集的闭式**（$H(0)H(1)H(2)\ne0$）：
+$|\cup|=\frac78 3^{n-1}+(\sum\eta)\bigl(\frac{S_G}{2}-\frac{3S}{8}\bigr)
+-\frac{\sum_{a<b}\eta_a\eta_b}{8}T-\frac{\eta_0\eta_1\eta_2}{8}W$，
+其中 $S_G=\frac G3(\psi1-\psi2)$、$S=\sum_{\operatorname{Tr}v=2}\tilde\chi(v)$、
+$T=-(1+U_1(1))/3$、$W=\sum_{\operatorname{Tr}\beta=1}\tilde\chi(\beta(\beta-1)(\beta-2))$。 -/
+theorem card_linearBadUnion_closed {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (H : (ZMod 3)[X])
+    (h0 : H.eval 0 ≠ 0) (h1 : H.eval 1 ≠ 0) (h2 : H.eval 2 ≠ 0) :
+    ((linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪ linearBadSet H 2).card : ℂ) =
+      (7 / 8) * (3 ^ (n - 1) : ℂ)
+        + (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
+            (((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2
+              - 3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8)
+        - (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+            eta (H.eval 1) * eta (H.eval 2)) *
+            (-((1 + quadTwistSum (n := n) 1 1) / 3)) / 8
+        - eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
+            (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) / 8 := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have h3 : 3 ∣ n := three_dvd_of_eq_three_pow hk hn
+  have hnpos : 0 < n := by
+    rw [hn]
+    exact pow_pos (by norm_num : (0 : ℕ) < 3) k
+  have hodd : Odd n := by
+    rw [hn]
+    exact (show Odd 3 from ⟨1, by norm_num⟩).pow
+  have hsingle : ∀ a : ZMod 3, H.eval a ≠ 0 →
+      ((linearBadSet (n := n) H a).card : ℂ) =
+        ((3 ^ (n - 1) : ℂ) + eta (H.eval a) *
+          ((gaussSum (n := n)) / 3 * (psi 1 - psi 2))) / 2 := by
+    intro a ha
+    have h := card_linearBadSet_closed_of_eval_ne_zero hk hn hnpos hodd H a ha
+    rw [trace_algebraMap_eq_zero_of_three_dvd h3 a] at h
+    simp only [mul_zero, sub_zero] at h
+    rw [eq_div_iff (by norm_num : (2 : ℂ) ≠ 0)]
+    linear_combination h
+  have hpair01 : ((linearBadSet (n := n) H 0 ∩ linearBadSet H 1).card : ℂ) =
+      ((3 ^ (n - 1) : ℂ) + (eta (H.eval 0) + eta (H.eval 1)) *
+          (∑ v ∈ traceFiberSet n 2, chiTilde v)
+        + eta (H.eval 0) * eta (H.eval 1) *
+            (-((1 + quadTwistSum (n := n) 1 1) / 3))) / 4 := by
+    have h := card_linearBadSet_inter_closed hk hn H 0 1 zero_ne_one_zmod3 h0 h1
+    rw [zero_sub_one_zmod3, quadTwistSum_two_eq_one hk hn 1] at h
+    rw [eq_div_iff (by norm_num : (4 : ℂ) ≠ 0)]
+    linear_combination h
+  have hpair02 : ((linearBadSet (n := n) H 0 ∩ linearBadSet H 2).card : ℂ) =
+      ((3 ^ (n - 1) : ℂ) + (eta (H.eval 0) + eta (H.eval 2)) *
+          (∑ v ∈ traceFiberSet n 2, chiTilde v)
+        + eta (H.eval 0) * eta (H.eval 2) *
+            (-((1 + quadTwistSum (n := n) 1 1) / 3))) / 4 := by
+    have h := card_linearBadSet_inter_closed hk hn H 0 2 zero_ne_two_zmod3 h0 h2
+    rw [zero_sub_two_zmod3] at h
+    rw [eq_div_iff (by norm_num : (4 : ℂ) ≠ 0)]
+    linear_combination h
+  have hpair12 : ((linearBadSet (n := n) H 1 ∩ linearBadSet H 2).card : ℂ) =
+      ((3 ^ (n - 1) : ℂ) + (eta (H.eval 1) + eta (H.eval 2)) *
+          (∑ v ∈ traceFiberSet n 2, chiTilde v)
+        + eta (H.eval 1) * eta (H.eval 2) *
+            (-((1 + quadTwistSum (n := n) 1 1) / 3))) / 4 := by
+    have h := card_linearBadSet_inter_closed hk hn H 1 2 one_ne_two_zmod3 h1 h2
+    rw [one_sub_two_zmod3, quadTwistSum_two_eq_one hk hn 1] at h
+    rw [eq_div_iff (by norm_num : (4 : ℂ) ≠ 0)]
+    linear_combination h
+  have htriple : ((linearBadSet (n := n) H 0 ∩ linearBadSet H 1 ∩
+      linearBadSet H 2).card : ℂ) =
+      ((3 ^ (n - 1) : ℂ)
+        + (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
+            (∑ v ∈ traceFiberSet n 2, chiTilde v)
+        + (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+            eta (H.eval 1) * eta (H.eval 2)) *
+            (-((1 + quadTwistSum (n := n) 1 1) / 3))
+        - eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
+            (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2)))) / 8 := by
+    have h := card_tripleBadSet_decomp hk hn H h0 h1 h2
+    rw [eq_div_iff (by norm_num : (8 : ℂ) ≠ 0)]
+    linear_combination h
+  rw [card_linearBadUnion_inclusionExclusion H 0 1 2,
+    hsingle 0 h0, hsingle 1 h1, hsingle 2 h2, hpair01, hpair02, hpair12, htriple]
+  ring
+
+/-- 线性坏集并集闭式中的修正项。 -/
+noncomputable def linearBadUnionCorrection {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (H : (ZMod 3)[X]) : ℂ :=
+  (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
+    (((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2
+      - 3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8)
+  - (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+      eta (H.eval 1) * eta (H.eval 2)) *
+      (-((1 + quadTwistSum (n := n) 1 1) / 3)) / 8
+  - eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
+      (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) / 8
+
+/-- 并集闭式的紧凑形式。 -/
+theorem card_linearBadUnion_closed' {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (H : (ZMod 3)[X])
+    (h0 : H.eval 0 ≠ 0) (h1 : H.eval 1 ≠ 0) (h2 : H.eval 2 ≠ 0) :
+    ((linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪ linearBadSet H 2).card : ℂ) =
+      (7 / 8) * (3 ^ (n - 1) : ℂ) + linearBadUnionCorrection (n := n) H := by
+  rw [card_linearBadUnion_closed hk hn H h0 h1 h2]
+  congr 1
+  unfold linearBadUnionCorrection
+  ring
+
+/-- **条件闭合**：只要显式修正项按平方根尺度受控，线性层即严格小于迹 $1$ 集。 -/
+theorem card_linearBadUnion_lt_of_correction {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (H : (ZMod 3)[X])
+    (h0 : H.eval 0 ≠ 0) (h1 : H.eval 1 ≠ 0) (h2 : H.eval 2 ≠ 0)
+    (hcorr : ‖linearBadUnionCorrection (n := n) H‖ <
+      (3 ^ (n - 1) : ℝ) / 8) :
+    (linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪ linearBadSet H 2).card <
+      (traceOneSet n).card := by
+  have hnpos : 0 < n := by
+    rw [hn]
+    exact pow_pos (by norm_num : (0 : ℕ) < 3) k
+  have h := card_linearBadUnion_closed' hk hn H h0 h1 h2
+  have h' : (((linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪
+      linearBadSet H 2).card : ℝ) : ℂ) =
+      (((7 / 8 : ℝ) * (3 ^ (n - 1) : ℝ) : ℝ) : ℂ) +
+        linearBadUnionCorrection (n := n) H := by
+    rw [show (((linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪
+        linearBadSet H 2).card : ℝ) : ℂ) =
+        ((linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪
+          linearBadSet H 2).card : ℂ) from rfl]
+    rw [h]
+    congr 1
+    push_cast
+    ring
+  have hre := congrArg Complex.re h'
+  simp only [Complex.add_re, Complex.ofReal_re] at hre
+  have hlt : ((linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪
+      linearBadSet H 2).card : ℝ) < (3 ^ (n - 1) : ℝ) := by
+    rw [hre]
+    have h1' : (linearBadUnionCorrection (n := n) H).re ≤
+        ‖linearBadUnionCorrection (n := n) H‖ :=
+      Complex.re_le_norm _
+    nlinarith
+  have hcard := card_traceOneSet (n := n) hnpos
+  have hlt' : ((linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪
+      linearBadSet H 2).card : ℝ) < ((traceOneSet n).card : ℝ) := by
+    simpa [hcard] using hlt
+  exact_mod_cast hlt'
 
 /-- 候选高次端中，三个一次因子坏集的并严格小于全体时，
 存在无底域根的高次端。 -/
