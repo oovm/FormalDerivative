@@ -1112,6 +1112,123 @@ theorem card_linearBadUnion_lt_of_correction {n k : ℕ} [NeZero n] [Fintype (L3
     simpa [hcard] using hlt
   exact_mod_cast hlt'
 
+/-- **从四条平方根界闭合线性层**：若 $S_G$、$S$、$T$、$W$ 的模都不超过 $B$，
+且 $25B/8<3^{n-1}/8$，则三个一次因子坏集的并严格小于迹 $1$ 集。 -/
+theorem card_linearBadUnion_lt_of_sum_bounds {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (H : (ZMod 3)[X])
+    (h0 : H.eval 0 ≠ 0) (h1 : H.eval 1 ≠ 0) (h2 : H.eval 2 ≠ 0)
+    (B : ℝ)
+    (hSG : ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖ ≤ B)
+    (hS : ‖∑ v ∈ traceFiberSet n 2, chiTilde v‖ ≤ B)
+    (hT : ‖-((1 + quadTwistSum (n := n) 1 1) / 3)‖ ≤ B)
+    (hW : ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖ ≤ B)
+    (hB : 25 * B / 8 < (3 ^ (n - 1) : ℝ) / 8) :
+    (linearBadSet (n := n) H 0 ∪ linearBadSet H 1 ∪ linearBadSet H 2).card <
+      (traceOneSet n).card := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have heta : ∀ a : ZMod 3, H.eval a ≠ 0 → ‖eta (H.eval a)‖ ≤ 1 := by
+    intro a ha
+    rcases eta_ne_zero_eq_one_or_neg_one ha with e | e <;> simp [e]
+  have hEtaSum : ‖eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)‖ ≤ 3 := by
+    calc ‖eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)‖
+        ≤ ‖eta (H.eval 0) + eta (H.eval 1)‖ + ‖eta (H.eval 2)‖ := norm_add_le _ _
+      _ ≤ (‖eta (H.eval 0)‖ + ‖eta (H.eval 1)‖) + ‖eta (H.eval 2)‖ := by
+          nlinarith [norm_add_le (eta (H.eval 0)) (eta (H.eval 1))]
+      _ ≤ 3 := by nlinarith [heta 0 h0, heta 1 h1, heta 2 h2]
+  have hetaPair : ∀ a b : ZMod 3, H.eval a ≠ 0 → H.eval b ≠ 0 →
+      ‖eta (H.eval a) * eta (H.eval b)‖ ≤ 1 := by
+    intro a b ha hb
+    rw [norm_mul]
+    exact mul_le_one₀ (heta a ha) (norm_nonneg _) (heta b hb)
+  have hEtaPairSum : ‖eta (H.eval 0) * eta (H.eval 1) +
+      eta (H.eval 0) * eta (H.eval 2) + eta (H.eval 1) * eta (H.eval 2)‖ ≤ 3 := by
+    calc ‖eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+          eta (H.eval 1) * eta (H.eval 2)‖
+        ≤ ‖eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2)‖ +
+            ‖eta (H.eval 1) * eta (H.eval 2)‖ := norm_add_le _ _
+      _ ≤ (‖eta (H.eval 0) * eta (H.eval 1)‖ +
+            ‖eta (H.eval 0) * eta (H.eval 2)‖) + ‖eta (H.eval 1) * eta (H.eval 2)‖ := by
+          nlinarith [norm_add_le (eta (H.eval 0) * eta (H.eval 1))
+            (eta (H.eval 0) * eta (H.eval 2))]
+      _ ≤ 3 := by
+          nlinarith [hetaPair 0 1 h0 h1, hetaPair 0 2 h0 h2, hetaPair 1 2 h1 h2]
+  have hcorr : ‖linearBadUnionCorrection (n := n) H‖ ≤ 25 * B / 8 := by
+    unfold linearBadUnionCorrection
+    set A : ℂ := (eta (H.eval 0) + eta (H.eval 1) + eta (H.eval 2)) *
+      (((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2
+        - 3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8) with hAdef
+    set Bt : ℂ := (eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+      eta (H.eval 1) * eta (H.eval 2)) *
+      (-((1 + quadTwistSum (n := n) 1 1) / 3)) / 8 with hBdef
+    set C : ℂ := eta (H.eval 0) * eta (H.eval 1) * eta (H.eval 2) *
+      (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) / 8 with hCdef
+    have hA : ‖A‖ ≤ 21 * B / 8 := by
+      rw [hAdef, norm_mul]
+      have hinner : ‖((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2 -
+          3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8‖ ≤ 7 * B / 8 := by
+        have h1 : ‖((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2‖ ≤ B / 2 := by
+          have hle : ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖ / 2 ≤ B / 2 := by
+            nlinarith [hSG]
+          calc ‖((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2‖
+              = ‖(gaussSum (n := n)) / 3 * (psi 1 - psi 2)‖ / 2 := by
+                rw [norm_div]
+                norm_num
+            _ ≤ B / 2 := hle
+        have h2 : ‖3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8‖ ≤ 3 * B / 8 := by
+          have hle : 3 * ‖∑ v ∈ traceFiberSet n 2, chiTilde v‖ / 8 ≤ 3 * B / 8 := by
+            nlinarith [hS]
+          calc ‖3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8‖
+              = 3 * ‖∑ v ∈ traceFiberSet n 2, chiTilde v‖ / 8 := by
+                rw [norm_div, norm_mul]
+                norm_num
+            _ ≤ 3 * B / 8 := hle
+        calc ‖((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2 -
+              3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8‖
+            ≤ ‖((gaussSum (n := n)) / 3 * (psi 1 - psi 2)) / 2‖ +
+              ‖3 * (∑ v ∈ traceFiberSet n 2, chiTilde v) / 8‖ := norm_sub_le _ _
+          _ ≤ B / 2 + 3 * B / 8 := by nlinarith
+          _ = 7 * B / 8 := by ring
+      have := mul_le_mul hEtaSum hinner (norm_nonneg _) (by norm_num : (0 : ℝ) ≤ 3)
+      nlinarith
+    have hBt : ‖Bt‖ ≤ 3 * B / 8 := by
+      rw [hBdef, norm_div, norm_mul]
+      have hprod : ‖eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+          eta (H.eval 1) * eta (H.eval 2)‖ *
+            ‖-((1 + quadTwistSum (n := n) 1 1) / 3)‖ ≤ 3 * B := by
+        exact mul_le_mul hEtaPairSum hT (norm_nonneg _) (by norm_num : (0 : ℝ) ≤ 3)
+      calc ‖eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+            eta (H.eval 1) * eta (H.eval 2)‖ *
+            ‖-((1 + quadTwistSum (n := n) 1 1) / 3)‖ / ‖(8 : ℂ)‖
+          = ‖eta (H.eval 0) * eta (H.eval 1) + eta (H.eval 0) * eta (H.eval 2) +
+            eta (H.eval 1) * eta (H.eval 2)‖ *
+            ‖-((1 + quadTwistSum (n := n) 1 1) / 3)‖ / 8 := by norm_num
+        _ ≤ 3 * B / 8 := by nlinarith
+    have hC : ‖C‖ ≤ B / 8 := by
+      rw [hCdef, norm_div, norm_mul, norm_mul, norm_mul]
+      have h012 : ‖eta (H.eval 0)‖ * ‖eta (H.eval 1)‖ * ‖eta (H.eval 2)‖ ≤ 1 := by
+        have h01 : ‖eta (H.eval 0)‖ * ‖eta (H.eval 1)‖ ≤ 1 :=
+          mul_le_one₀ (heta 0 h0) (norm_nonneg _) (heta 1 h1)
+        exact mul_le_one₀ h01 (norm_nonneg _) (heta 2 h2)
+      have hprod : ‖eta (H.eval 0)‖ * ‖eta (H.eval 1)‖ * ‖eta (H.eval 2)‖ *
+          ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖ ≤ B := by
+        calc ‖eta (H.eval 0)‖ * ‖eta (H.eval 1)‖ * ‖eta (H.eval 2)‖ *
+              ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖
+            ≤ 1 * ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖ := by
+              exact mul_le_mul h012 (le_refl _) (norm_nonneg _) (by norm_num)
+          _ = ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖ := by ring
+          _ ≤ B := hW
+      calc ‖eta (H.eval 0)‖ * ‖eta (H.eval 1)‖ * ‖eta (H.eval 2)‖ *
+            ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖ / ‖(8 : ℂ)‖
+          = ‖eta (H.eval 0)‖ * ‖eta (H.eval 1)‖ * ‖eta (H.eval 2)‖ *
+            ‖∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))‖ / 8 := by norm_num
+        _ ≤ B / 8 := by nlinarith
+    have hAB : ‖A - Bt‖ ≤ ‖A‖ + ‖Bt‖ := norm_sub_le _ _
+    have hABC : ‖A - Bt - C‖ ≤ ‖A - Bt‖ + ‖C‖ := norm_sub_le _ _
+    nlinarith [hAB, hABC, hA, hBt, hC]
+  exact card_linearBadUnion_lt_of_correction hk hn H h0 h1 h2
+    (lt_of_le_of_lt hcorr hB)
+
 /-- 候选高次端中，三个一次因子坏集的并严格小于全体时，
 存在无底域根的高次端。 -/
 theorem exists_no_linear_root_of_union_lt {n : ℕ} [NeZero n] [Fintype (L3 n)]
