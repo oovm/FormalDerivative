@@ -416,3 +416,6 @@ open FormalDerivativeParity
 #print axioms chiTilde_neg_of_odd
 #print axioms quadTwistSum_two_eq_one
 #print axioms card_tripleBadSet_decomp
+#print axioms card_linearBadUnion_closed
+#print axioms card_linearBadUnion_closed'
+#print axioms card_linearBadUnion_lt_of_correction
