@@ -38,6 +38,11 @@ private lemma eta_two_val : (eta (2 : ZMod 3) : ℂ) = -1 := by
   unfold eta
   simp [show (2 : ZMod 3) ≠ 1 from by decide]
 
+/-- $\mathbb F_3$ 中的两个常数等式。 -/
+private lemma zero_sub_one_zmod3 : (0 : ZMod 3) - 1 = 2 := by decide
+
+private lemma zero_sub_two_zmod3 : (0 : ZMod 3) - 2 = 1 := by decide
+
 /-- $\mathbb F_3$ 非零元的二次特征取值 $\pm1$。 -/
 private lemma eta_ne_zero_eq_one_or_neg_one {a : ZMod 3} (ha : a ≠ 0) :
     eta a = (1 : ℂ) ∨ eta a = -1 := by
@@ -634,6 +639,90 @@ theorem card_linearBadSet_inter_closed {n k : ℕ} [NeZero n] [Fintype (L3 n)]
   have hshift := traceFiber_chi_shift hk hn (a - b)
   have hpair := pairSum_trace_decomp_even hk hn (a - b) hc
   rw [hmain, hshift, hpair]
+  ring
+
+/-- 迹 $1$ 集上的单点平移和等于迹 $2$ 纤维上的二次特征和。 -/
+theorem sum_traceOne_shift_chi {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (a : ZMod 3) :
+    (∑ β ∈ traceOneSet n, chiTilde (algebraMap (ZMod 3) (L3 n) a - β)) =
+      ∑ v ∈ traceFiberSet n 2, chiTilde v := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have h3 : 3 ∣ n := three_dvd_of_eq_three_pow hk hn
+  refine Finset.sum_bij' (fun β _ => algebraMap (ZMod 3) (L3 n) a - β)
+    (fun v _ => algebraMap (ZMod 3) (L3 n) a - v) ?_ ?_ ?_ ?_ ?_
+  · intro β hβ
+    have htr : Algebra.trace (ZMod 3) (L3 n) β = 1 := mem_traceOneSet β |>.mp hβ
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    rw [map_sub, trace_algebraMap_eq_zero_of_three_dvd h3 a, htr]
+    exact zero_sub_one_zmod3
+  · intro v hv
+    have htr : Algebra.trace (ZMod 3) (L3 n) v = 2 := (Finset.mem_filter.mp hv).2
+    rw [mem_traceOneSet]
+    rw [map_sub, trace_algebraMap_eq_zero_of_three_dvd h3 a, htr]
+    exact zero_sub_two_zmod3
+  · intro β _
+    ring
+  · intro v _
+    ring
+  · intro β _
+    rfl
+
+/-- 迹 $1$ 集上的配对和等于迹 $2$ 纤维上的配对和：
+$\sum_{\operatorname{Tr}\beta=1}\tilde\chi((a-\beta)(b-\beta))=-(1+U_1(b-a))/3$。 -/
+theorem sum_traceOne_pair_chi {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (a b : ZMod 3) (hab : a ≠ b) :
+    (∑ β ∈ traceOneSet n,
+        chiTilde ((algebraMap (ZMod 3) (L3 n) a - β) *
+          (algebraMap (ZMod 3) (L3 n) b - β))) =
+      -((1 + quadTwistSum (n := n) (b - a) 1) / 3) := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have h3 : 3 ∣ n := three_dvd_of_eq_three_pow hk hn
+  have hc : b - a ≠ 0 := sub_ne_zero.mpr (Ne.symm hab)
+  have hbij : (∑ β ∈ traceOneSet n,
+        chiTilde ((algebraMap (ZMod 3) (L3 n) a - β) *
+          (algebraMap (ZMod 3) (L3 n) b - β))) =
+      ∑ v ∈ traceFiberSet n 2,
+        chiTilde (v * (v + algebraMap (ZMod 3) (L3 n) (b - a))) := by
+    refine Finset.sum_bij' (fun β _ => algebraMap (ZMod 3) (L3 n) a - β)
+      (fun v _ => algebraMap (ZMod 3) (L3 n) a - v) ?_ ?_ ?_ ?_ ?_
+    · intro β hβ
+      have htr : Algebra.trace (ZMod 3) (L3 n) β = 1 := mem_traceOneSet β |>.mp hβ
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+      rw [map_sub, trace_algebraMap_eq_zero_of_three_dvd h3 a, htr]
+      exact zero_sub_one_zmod3
+    · intro v hv
+      have htr : Algebra.trace (ZMod 3) (L3 n) v = 2 := (Finset.mem_filter.mp hv).2
+      rw [mem_traceOneSet]
+      rw [map_sub, trace_algebraMap_eq_zero_of_three_dvd h3 a, htr]
+      exact zero_sub_two_zmod3
+    · intro β _
+      ring
+    · intro v _
+      ring
+    · intro β _
+      have harg : (algebraMap (ZMod 3) (L3 n) a - β) +
+          algebraMap (ZMod 3) (L3 n) (b - a) = algebraMap (ZMod 3) (L3 n) b - β := by
+        rw [map_sub]
+        ring
+      rw [harg]
+  rw [hbij, pairSum_trace_decomp_even hk hn (b - a) hc]
+
+/-- 三个底域点的特征乘积：$(0-\beta)(1-\beta)(2-\beta)=-\beta(\beta-1)(\beta-2)$。 -/
+theorem prod_three_base_sub {n : ℕ} [NeZero n]
+    (β : L3 n) :
+    (algebraMap (ZMod 3) (L3 n) 0 - β) * (algebraMap (ZMod 3) (L3 n) 1 - β) *
+      (algebraMap (ZMod 3) (L3 n) 2 - β) = -(β * (β - 1) * (β - 2)) := by
+  have h2 : algebraMap (ZMod 3) (L3 n) 2 = (2 : L3 n) :=
+    map_natCast (algebraMap (ZMod 3) (L3 n)) 2
+  rw [map_zero, map_one, h2]
+  ring
+
+/-- $n$ 奇时 $\tilde\chi(-x)=-\tilde\chi(x)$。 -/
+theorem chiTilde_neg_of_odd {n : ℕ} [NeZero n] (hodd : Odd n) (x : L3 n) :
+    chiTilde (-x) = -chiTilde x := by
+  rw [show -x = (-1) * x by ring, chiTilde_mul, chiTilde_neg_one_of_odd hodd]
   ring
 
 /-- 候选高次端中，三个一次因子坏集的并严格小于全体时，

@@ -410,3 +410,7 @@ open FormalDerivativeParity
 #print axioms pairSum_trace_decomp_even
 #print axioms traceFiber_chi_shift
 #print axioms card_linearBadSet_inter_closed
+#print axioms sum_traceOne_shift_chi
+#print axioms sum_traceOne_pair_chi
+#print axioms prod_three_base_sub
+#print axioms chiTilde_neg_of_odd
