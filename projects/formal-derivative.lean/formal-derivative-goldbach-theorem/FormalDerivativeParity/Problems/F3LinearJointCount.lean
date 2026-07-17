@@ -795,6 +795,99 @@ theorem chiTilde_eq_gauss_inv {n : ℕ} [NeZero n] [Fintype (L3 n)]
     rw [mul_comm (chiTilde y) (gaussSum (n := n)), ← mul_assoc,
       inv_mul_cancel₀ hG, one_mul]
 
+/-- 伴随换元后的迹 $1$ 超平面加性特征和。 -/
+theorem sum_traceOne_psi_frobDiff_mul {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hn : 0 < n) (s : L3 n) :
+    (∑ β ∈ traceOneSet n,
+        psi (Algebra.trace (ZMod 3) (L3 n) (frobDiff β * s))) =
+      ∑ β ∈ traceOneSet n,
+        psi (Algebra.trace (ZMod 3) (L3 n) (frobDiffAdj s * β)) := by
+  apply Finset.sum_congr rfl
+  intro β _
+  rw [show frobDiff β * s = s * frobDiff β by ring, trace_mul_frobDiff hn s β]
+
+/-- 该内层和按 $D^*s\in\mathbb F_3$ 与否取 $3^{n-1}\psi(a)$ 或 $0$。 -/
+theorem sum_traceOne_psi_frobDiff {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hn : 0 < n) (a : L3 n → ZMod 3)
+    (ha : ∀ s, frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n)) →
+      algebraMap (ZMod 3) (L3 n) (a s) = frobDiffAdj s) (s : L3 n) :
+    (∑ β ∈ traceOneSet n,
+        psi (Algebra.trace (ZMod 3) (L3 n) (frobDiff β * s))) =
+      if h : frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n)) then
+        (3 ^ (n - 1) : ℂ) * psi (a s) else 0 := by
+  rw [sum_traceOne_psi_frobDiff_mul hn s]
+  by_cases h : frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n))
+  · rw [dif_pos h, ← ha s h]
+    exact sum_traceOne_psi_algebraMap (n := n) (a s)
+  · rw [dif_neg h]
+    exact sum_traceOne_psi_eq_zero (frobDiffAdj s) h
+
+/-- **$W$ 化为 $V$ 上的九项和**：
+$W=\frac{3^{n-1}}G\sum_{s\in V}\tilde\chi(s)\psi(a_s)$，
+其中 $V=\{s:D^*s\in\mathbb F_3\}$、$a_s$ 是 $D^*s$ 的底域代表。 -/
+theorem tripleSum_eq_V_sum {n k : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hk : 0 < k) (hn : n = 3 ^ k) (a : L3 n → ZMod 3)
+    (ha : ∀ s, frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n)) →
+      algebraMap (ZMod 3) (L3 n) (a s) = frobDiffAdj s) :
+    (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) =
+      (3 ^ (n - 1) : ℂ) * (gaussSum (n := n))⁻¹ *
+        ∑ s ∈ (Finset.univ.filter (fun s : L3 n =>
+          frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n)))),
+          chiTilde s * psi (a s) := by
+  have hnpos : 0 < n := by
+    rw [hn]
+    exact pow_pos (by norm_num : (0 : ℕ) < 3) k
+  have hodd : Odd n := by
+    rw [hn]
+    exact (show Odd 3 from ⟨1, by norm_num⟩).pow
+  have hW : (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) =
+      ∑ β ∈ traceOneSet n, chiTilde (frobDiff β) := by
+    apply Finset.sum_congr rfl
+    intro β _
+    rw [beta_mul_three_eq, frobDiff]
+  rw [hW]
+  calc ∑ β ∈ traceOneSet n, chiTilde (frobDiff β)
+      = ∑ β ∈ traceOneSet n, (gaussSum (n := n))⁻¹ *
+          ∑ s : L3 n,
+            psi (Algebra.trace (ZMod 3) (L3 n) (frobDiff β * s)) * chiTilde s := by
+        apply Finset.sum_congr rfl
+        intro β _
+        exact chiTilde_eq_gauss_inv hnpos hodd (frobDiff β)
+    _ = (gaussSum (n := n))⁻¹ *
+          ∑ β ∈ traceOneSet n, ∑ s : L3 n,
+            psi (Algebra.trace (ZMod 3) (L3 n) (frobDiff β * s)) * chiTilde s := by
+        rw [Finset.mul_sum]
+    _ = (gaussSum (n := n))⁻¹ *
+          ∑ s : L3 n, ∑ β ∈ traceOneSet n,
+            psi (Algebra.trace (ZMod 3) (L3 n) (frobDiff β * s)) * chiTilde s := by
+        congr 1
+        exact Finset.sum_comm
+    _ = (gaussSum (n := n))⁻¹ *
+          ∑ s : L3 n,
+            (if h : frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n)) then
+              (3 ^ (n - 1) : ℂ) * psi (a s) else 0) * chiTilde s := by
+        congr 1
+        apply Finset.sum_congr rfl
+        intro s _
+        rw [← Finset.sum_mul, sum_traceOne_psi_frobDiff hnpos a ha s]
+    _ = (gaussSum (n := n))⁻¹ *
+          ((3 ^ (n - 1) : ℂ) *
+            ∑ s ∈ (Finset.univ.filter (fun s : L3 n =>
+              frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n)))),
+              chiTilde s * psi (a s)) := by
+        congr 1
+        rw [Finset.sum_filter, Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro s _
+        by_cases h : frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n))
+        · simp [h]
+          ring
+        · simp [h]
+    _ = (3 ^ (n - 1) : ℂ) * (gaussSum (n := n))⁻¹ *
+          ∑ s ∈ (Finset.univ.filter (fun s : L3 n =>
+            frobDiffAdj s ∈ Set.range (algebraMap (ZMod 3) (L3 n)))),
+            chiTilde s * psi (a s) := by ring
+
 /-- 无条件对称性：$U_{-l}(-c)=U_l(c)$（代换 $v\mapsto-v$）。 -/
 theorem quadTwistSum_neg_c_neg_lambda {n : ℕ} [NeZero n] [Fintype (L3 n)]
     (c l : ZMod 3) :
