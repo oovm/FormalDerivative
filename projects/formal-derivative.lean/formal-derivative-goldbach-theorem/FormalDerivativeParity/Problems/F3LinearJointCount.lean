@@ -668,6 +668,111 @@ theorem trace_mul_frobDiff {n : ℕ} [NeZero n] [Fintype (L3 n)]
     _ = Algebra.trace (ZMod 3) (L3 n) (frobDiffAdj s * β) := by
           rw [frobDiffAdj, sub_mul]
 
+/-- 迹 $1$ 超平面上的加性特征和（$c\in\mathbb F_3$）：
+$\sum_{\operatorname{Tr}\beta=1}\psi(\operatorname{Tr}(c\beta))=3^{n-1}\psi(c)$。 -/
+theorem sum_traceOne_psi_algebraMap {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (a : ZMod 3) :
+    ∑ β ∈ traceOneSet n,
+        psi (Algebra.trace (ZMod 3) (L3 n) (algebraMap (ZMod 3) (L3 n) a * β)) =
+      (3 ^ (n - 1) : ℂ) * psi a := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hnpos : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  have hconst : ∀ β ∈ traceOneSet n,
+      psi (Algebra.trace (ZMod 3) (L3 n) (algebraMap (ZMod 3) (L3 n) a * β)) = psi a := by
+    intro β hβ
+    rw [mem_traceOneSet] at hβ
+    rw [trace_algebraMap_mul, hβ, mul_one]
+  rw [Finset.sum_congr rfl hconst, Finset.sum_const, nsmul_eq_mul,
+    card_traceOneSet hnpos]
+  norm_cast
+
+/-- 迹 $1$ 超平面上的加性特征和（$c\notin\mathbb F_3$）为零。 -/
+theorem sum_traceOne_psi_eq_zero {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (c : L3 n) (hc : c ∉ Set.range (algebraMap (ZMod 3) (L3 n))) :
+    ∑ β ∈ traceOneSet n,
+        psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) = 0 := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  classical
+  have hset : traceOneSet n =
+      (Finset.univ : Finset (L3 n)).filter
+        (fun β => Algebra.trace (ZMod 3) (L3 n) β = 1) := by
+    ext β
+    simp [mem_traceOneSet]
+  have hmain : (3 : ℂ) * ∑ β ∈ traceOneSet n,
+        psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) =
+      ∑ β : L3 n, (1 + psi (1 - Algebra.trace (ZMod 3) (L3 n) β) +
+        psi (2 - 2 * Algebra.trace (ZMod 3) (L3 n) β)) *
+        psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) := by
+    rw [hset, Finset.sum_filter, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro β _
+    rw [show (3 : ℂ) * (if Algebra.trace (ZMod 3) (L3 n) β = 1 then
+        psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) else 0) =
+        (if Algebra.trace (ZMod 3) (L3 n) β = 1 then (3 : ℂ) else 0) *
+          psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) by split_ifs <;> simp]
+    rw [trace_indicator_three (1 : ZMod 3) β]
+    ring
+  have h0 : ∑ β : L3 n, psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) = 0 := by
+    rcases eq_or_ne c 0 with rfl | hc0
+    · exact absurd ⟨0, by simp⟩ hc
+    · exact sum_psi_trace_mul_ne c hc0
+  have h1 : ∑ β : L3 n,
+      psi (1 - Algebra.trace (ZMod 3) (L3 n) β) *
+        psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) = 0 := by
+    have hc1 : c - 1 ≠ 0 := by
+      intro h
+      exact hc ⟨1, by rw [map_one]; exact (sub_eq_zero.mp h).symm⟩
+    have hpoint : ∀ β : L3 n,
+        psi (1 - Algebra.trace (ZMod 3) (L3 n) β) *
+          psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) =
+        psi 1 * psi (Algebra.trace (ZMod 3) (L3 n) ((c - 1) * β)) := by
+      intro β
+      rw [← psi_add, ← psi_add]
+      congr 1
+      have htr : Algebra.trace (ZMod 3) (L3 n) ((c - 1) * β) =
+          Algebra.trace (ZMod 3) (L3 n) (c * β) -
+            Algebra.trace (ZMod 3) (L3 n) β := by
+        rw [← map_sub]
+        congr 1
+        ring
+      rw [htr]
+      ring
+    simp_rw [hpoint]
+    rw [← Finset.mul_sum, sum_psi_trace_mul_ne (c - 1) hc1, mul_zero]
+  have h2 : ∑ β : L3 n,
+      psi (2 - 2 * Algebra.trace (ZMod 3) (L3 n) β) *
+        psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) = 0 := by
+    have hc2 : c - 2 ≠ 0 := by
+      intro h
+      refine hc ⟨2, ?_⟩
+      rw [map_ofNat]
+      exact (sub_eq_zero.mp h).symm
+    have hpoint : ∀ β : L3 n,
+        psi (2 - 2 * Algebra.trace (ZMod 3) (L3 n) β) *
+          psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) =
+        psi 2 * psi (Algebra.trace (ZMod 3) (L3 n) ((c - 2) * β)) := by
+      intro β
+      rw [← psi_add, ← psi_add]
+      congr 1
+      have htr : Algebra.trace (ZMod 3) (L3 n) ((c - 2) * β) =
+          Algebra.trace (ZMod 3) (L3 n) (c * β) -
+            2 * Algebra.trace (ZMod 3) (L3 n) β := by
+        rw [show (c - 2) * β = c * β - (2 : L3 n) * β by ring, map_sub]
+        congr 1
+        rw [show (2 : L3 n) = algebraMap (ZMod 3) (L3 n) 2 by rw [map_ofNat],
+          trace_algebraMap_mul]
+      rw [htr]
+      ring
+    simp_rw [hpoint]
+    rw [← Finset.mul_sum, sum_psi_trace_mul_ne (c - 2) hc2, mul_zero]
+  have hzero : (3 : ℂ) * ∑ β ∈ traceOneSet n,
+      psi (Algebra.trace (ZMod 3) (L3 n) (c * β)) = 0 := by
+    rw [hmain]
+    simp_rw [add_mul, one_mul]
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, h0, h1, h2]
+    ring
+  exact (mul_eq_zero.mp hzero).resolve_left (by norm_num)
+
 /-- 无条件对称性：$U_{-l}(-c)=U_l(c)$（代换 $v\mapsto-v$）。 -/
 theorem quadTwistSum_neg_c_neg_lambda {n : ℕ} [NeZero n] [Fintype (L3 n)]
     (c l : ZMod 3) :
