@@ -773,6 +773,28 @@ theorem sum_traceOne_psi_eq_zero {n : ℕ} [NeZero n] [Fintype (L3 n)]
     ring
   exact (mul_eq_zero.mp hzero).resolve_left (by norm_num)
 
+/-- **Fourier 反演**：$\tilde\chi(y)=\frac1G\sum_s\psi(\operatorname{Tr}(sy))\tilde\chi(s)$。 -/
+theorem chiTilde_eq_gauss_inv {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (hn : 0 < n) (hodd : Odd n) (y : L3 n) :
+    chiTilde y = (gaussSum (n := n))⁻¹ *
+      ∑ s : L3 n, psi (Algebra.trace (ZMod 3) (L3 n) (y * s)) * chiTilde s := by
+  have hG : gaussSum (n := n) ≠ 0 := by
+    intro h0
+    have hsq := gaussSum_sq_neg (n := n) hn hodd
+    rw [h0, zero_mul] at hsq
+    have h3 : ((3 : ℂ) ^ n) ≠ 0 := pow_ne_zero n (by norm_num)
+    exact h3 (neg_eq_zero.mp hsq.symm)
+  rcases eq_or_ne y 0 with rfl | hy
+  · rw [chiTilde_zero]
+    have hsum : (∑ s : L3 n,
+        psi (Algebra.trace (ZMod 3) (L3 n) ((0 : L3 n) * s)) * chiTilde s) = 0 := by
+      simp_rw [zero_mul, map_zero, psi_zero, one_mul]
+      exact sum_chiTilde_eq_zero hn
+    rw [hsum, mul_zero]
+  · rw [gaussSum_scale y hy]
+    rw [mul_comm (chiTilde y) (gaussSum (n := n)), ← mul_assoc,
+      inv_mul_cancel₀ hG, one_mul]
+
 /-- 无条件对称性：$U_{-l}(-c)=U_l(c)$（代换 $v\mapsto-v$）。 -/
 theorem quadTwistSum_neg_c_neg_lambda {n : ℕ} [NeZero n] [Fintype (L3 n)]
     (c l : ZMod 3) :
