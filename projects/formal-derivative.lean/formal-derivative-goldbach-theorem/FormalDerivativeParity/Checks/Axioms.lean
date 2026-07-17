@@ -427,6 +427,7 @@ open FormalDerivativeParity
 #print axioms trace_mul_frobDiff
 #print axioms sum_traceOne_psi_algebraMap
 #print axioms sum_traceOne_psi_eq_zero
+#print axioms chiTilde_eq_gauss_inv
 #print axioms psi_sub_sq
 #print axioms norm_psi_sub_sq
 #print axioms norm_gaussSum_sq
