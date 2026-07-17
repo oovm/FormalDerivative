@@ -255,3 +255,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.not_dvd_geomSum_T_two_of_geomSum_P_two_eq_T
 #print axioms FormalDerivativeSylvester.eq_or_eq_add_one_of_geomSum_two_eq
 #print axioms FormalDerivativeSylvester.no_eq_geomSum_two_of_distinct_eval_zero_one
+#print axioms FormalDerivativeSylvester.no_m_two_zero_pair
