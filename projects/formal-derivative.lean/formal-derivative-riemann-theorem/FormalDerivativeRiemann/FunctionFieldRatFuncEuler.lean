@@ -293,17 +293,17 @@ theorem placeZetaSer_ratFunc :
 /-! ## 一般特征值闭式接口在 `P¹` 上的实例化 -/
 
 /-- 空特征值集时 Euler 分子为 `1`。 -/
-theorem eulerNumerator_empty : eulerNumerator (∅ : Finset ℂ) = 1 := by
+theorem eulerNumerator_empty : eulerNumerator (∅ : Multiset ℂ) = 1 := by
   simp [eulerNumerator]
 
 /-- **接口验证**：一般特征值闭式定理在 `K = F(X)` 上取空特征值集
 （`P¹` 的 `H¹ = 0`）恰好恢复 `Z(u) = 1/((1-u)(1-qu))`。 -/
 theorem placeZetaSer_ratFunc_via_eulerClosedForm :
     placeZetaSer F (RatFunc F) =
-      eulerNumerator (∅ : Finset ℂ) * geomOne * geomGeom (Fintype.card F : ℂ) :=
+      eulerNumerator (∅ : Multiset ℂ) * geomOne * geomGeom (Fintype.card F : ℂ) :=
   placeZetaSer_eq_eulerClosedForm F (RatFunc F) (s := ∅) (h := fun r hr => by
-    rw [eulerB_ratFunc F hr, Finset.sum_empty]
-    ring)
+    rw [eulerB_ratFunc F hr]
+    simp)
 
 end GeneralFunctionField
 end FormalDerivativeRiemann
