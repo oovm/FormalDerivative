@@ -1,0 +1,105 @@
+/-
+Copyright (c) 2026 Goldbach formalization contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Mathlib
+
+/-!
+# 窗口同余环上的乘法特征
+
+令 $R_r=\mathbb F_3[T]/(T^r)$。本模块提供：
+
+* `GoldbachWindow.windowRing r` 的 `Fintype` 实例与基数 $3^r$；
+* 有限交换幺半群上乘法特征的一般正交性
+  $\sum_\chi \chi(u^{-1})\chi(b)=\varphi(R_r)\,[u=b]$。
+
+这里不预设任何函数域 $L$-函数界；这些只是后面写出
+$F=T^n$ 的相邻次数配对恒等式所需的代数账本。
+-/
+
+noncomputable section
+
+namespace GoldbachWindow
+
+open Polynomial
+
+/-- 窗口同余环 $\mathbb F_3[T]/(T^r)$。 -/
+abbrev windowRing (r : ℕ) : Type _ :=
+  AdjoinRoot ((X : (ZMod 3)[X]) ^ r)
+
+instance windowRingModuleFinite (r : ℕ) : Module.Finite (ZMod 3) (windowRing r) := by
+  have hm : ((X : (ZMod 3)[X]) ^ r).Monic := monic_X_pow r
+  exact (AdjoinRoot.isAdjoinRootMonic _ hm).finite
+
+instance windowRingFinite (r : ℕ) : Finite (windowRing r) :=
+  Module.finite_of_finite (ZMod 3)
+
+instance windowRingFintype (r : ℕ) : Fintype (windowRing r) :=
+  Fintype.ofFinite _
+
+/-- $|R_r|=3^r$。 -/
+theorem card_windowRing (r : ℕ) :
+    Fintype.card (windowRing r) = 3 ^ r := by
+  have hfin : Module.finrank (ZMod 3) (windowRing r) = r := by
+    have hm : ((X : (ZMod 3)[X]) ^ r).Monic := monic_X_pow r
+    have h := finrank_quotient_span_eq_natDegree' (R := ZMod 3)
+      (f := (X : (ZMod 3)[X]) ^ r) hm
+    rw [natDegree_X_pow] at h
+    exact h
+  rw [Module.card_eq_pow_finrank (K := ZMod 3), ZMod.card, hfin]
+
+section Orthogonality
+
+variable {M : Type*} [CommMonoidWithZero M] [Fintype M] [DecidableEq M]
+  [HasEnoughRootsOfUnity ℂ (Monoid.exponent Mˣ)]
+
+local instance : Fintype (MulChar M ℂ) := Fintype.ofFinite _
+
+/-- 非平凡特征在所有元素上的和为零（有限幺半群版本）。 -/
+theorem sum_mulChar_eq_zero {a : M} (ha : a ≠ 1) :
+    ∑ χ : MulChar M ℂ, χ a = 0 := by
+  obtain ⟨χ, hχ⟩ := MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity M ℂ ha
+  refine eq_zero_of_mul_eq_self_left hχ ?_
+  simp only [Finset.mul_sum, ← MulChar.mul_apply]
+  exact Fintype.sum_bijective _ (Group.mulLeft_bijective χ) _ _ fun _ => rfl
+
+/-- 全部特征在 $1$ 上的和等于单位群的阶。 -/
+theorem sum_mulChar_one :
+    ∑ χ : MulChar M ℂ, χ 1 = (Fintype.card Mˣ : ℂ) := by
+  simp only [map_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
+  rw [← Nat.card_eq_fintype_card]
+  have h := MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity M ℂ
+  rw [← Nat.card_eq_fintype_card]
+  exact_mod_cast h
+
+/-- **乘法特征正交性**：对单位 $U$，
+$\sum_\chi\chi(U^{-1})\chi(b)$ 在 $b=U$ 时为 $\varphi$，否则为 $0$。 -/
+theorem sum_mulChar_inv_unit_mul_eq (U : Mˣ) (b : M) :
+    ∑ χ : MulChar M ℂ, χ ((U⁻¹ : Mˣ) : M) * χ b =
+      if b = (U : M) then (Fintype.card Mˣ : ℂ) else 0 := by
+  classical
+  have hmul : ∀ χ : MulChar M ℂ, χ ((U⁻¹ : Mˣ) : M) * χ b =
+      χ (((U⁻¹ : Mˣ) : M) * b) := by
+    intro χ
+    exact (map_mul χ _ _).symm
+  simp_rw [hmul]
+  by_cases h : b = (U : M)
+  · subst b
+    have hone : ((U⁻¹ : Mˣ) : M) * (U : M) = 1 := Units.inv_mul U
+    rw [ite_eq_left rfl]
+    simp_rw [hone]
+    exact sum_mulChar_one
+  · rw [ite_eq_right h]
+    apply sum_mulChar_eq_zero
+    intro hone
+    have hb : b = (U : M) := by
+      calc b = 1 * b := (one_mul b).symm
+        _ = ((U : M) * (U⁻¹ : Mˣ) : M) * b := by rw [Units.mul_inv]
+        _ = (U : M) * (((U⁻¹ : Mˣ) : M) * b) := mul_assoc _ _ _
+        _ = (U : M) * 1 := by rw [hone]
+        _ = (U : M) := mul_one _
+    exact h hb
+
+end Orthogonality
+
+end GoldbachWindow

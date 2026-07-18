@@ -436,3 +436,8 @@ open FormalDerivativeParity
 #print axioms norm_gaussSum_sq
 #print axioms norm_gaussCorrection_sq
 #print axioms norm_gaussCorrection
+
+#print axioms GoldbachWindow.card_windowRing
+#print axioms GoldbachWindow.sum_mulChar_eq_zero
+#print axioms GoldbachWindow.sum_mulChar_one
+#print axioms GoldbachWindow.sum_mulChar_inv_unit_mul_eq
