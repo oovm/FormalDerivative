@@ -1,0 +1,121 @@
+import FormalDerivativeRiemann.PowerSumRootBound
+import FormalDerivativeRiemann.EvenCriticalLine
+import FormalDerivativeRiemann.FunctionFieldZetaEulerRH
+
+set_option maxHeartbeats 4000000
+set_option autoImplicit false
+
+/-!
+# 由整塔幂和上界与总乘积迫使全部逆根落在临界圆上
+
+`norm_le_sqrt_of_powerSum_bound` 只给出逐个逆根的模长上界。对一条 `2g` 次的
+曲线 L 多项式，函数方程（或首项系数的 Gauss 和计算）给出额外的总乘积等式
+
+`‖∏_i α_i‖ = q^g`。
+
+若 `‖α_i‖ ≤ √q` 对全部 `2g` 个逆根成立，则总乘积已经达到上界，不能有任何
+一个根严格变小。本文件把这步“乘积刚性”与幂和增长界接成一条可直接用于
+一般曲线的几何接口。谱使用 `Multiset ℂ`，因此代数重数完整保留。
+-/
+
+namespace FormalDerivativeRiemann
+
+open scoped BigOperators
+
+/-- 把有限带重数谱按某个列表顺序枚举为 `Fin s.toList.length → ℂ`。 -/
+noncomputable def multisetSpectrumFun (s : Multiset ℂ) (i : Fin s.toList.length) : ℂ :=
+  s.toList.get i
+
+theorem multisetSpectrumFun_apply_mem (s : Multiset ℂ) (i : Fin s.toList.length) :
+    multisetSpectrumFun s i ∈ s := by
+  rw [← Multiset.mem_toList]
+  exact List.get_mem _ _
+
+theorem sum_pow_multisetSpectrumFun (s : Multiset ℂ) (r : ℕ) :
+    ∑ i, multisetSpectrumFun s i ^ r = (s.map fun c => c ^ r).sum := by
+  rw [← Multiset.sum_map_toList]
+  exact Fin.sum_univ_fun_getElem s.toList (fun c => c ^ r)
+
+theorem prod_multisetSpectrumFun (s : Multiset ℂ) :
+    ∏ i, multisetSpectrumFun s i = s.prod := by
+  calc
+    ∏ i, multisetSpectrumFun s i = (s.toList.map id).prod :=
+      Fin.prod_univ_fun_getElem s.toList id
+    _ = s.toList.prod := by rw [List.map_id]
+    _ = (s.toList : Multiset ℂ).prod := (Multiset.prod_coe _).symm
+    _ = s.prod := by rw [Multiset.coe_toList]
+
+/-- **幂和上界与总乘积推出全部逆根模长为 `√q`**。
+
+`s.card = 2g`、`‖s.prod‖ = q^g` 是函数方程/首项系数侧的输入，
+`hS` 是几何点数估计经幂和恒等式后的输入。 -/
+theorem norm_eq_sqrt_of_powerSum_and_prod {s : Multiset ℂ} {q C : ℝ} {g : ℕ}
+    (hq : 0 < q) (hC : 0 ≤ C) (hcard : s.card = 2 * g)
+    (hprod : ‖s.prod‖ = q ^ g)
+    (hS : ∀ r : ℕ, 1 ≤ r →
+      ‖(s.map fun c => c ^ r).sum‖ ≤ C * (Real.sqrt q) ^ r) :
+    ∀ c ∈ s, ‖c‖ = Real.sqrt q := by
+  classical
+  by_cases hs : s = 0
+  · subst s
+    have hg : g = 0 := by simpa using hcard
+    subst g
+    intro c hc
+    simp at hc
+  · have hlen : 0 < s.toList.length := by
+      rw [Multiset.length_toList]
+      exact Multiset.card_pos.mpr hs
+    haveI : Nonempty (Fin s.toList.length) := Fin.pos_iff_nonempty.mp hlen
+    have hS' : ∀ r : ℕ, 1 ≤ r →
+        ‖∑ i, multisetSpectrumFun s i ^ r‖ ≤ C * (Real.sqrt q) ^ r := by
+      intro r hr
+      rw [sum_pow_multisetSpectrumFun]
+      exact hS r hr
+    have hb : ∀ i, ‖multisetSpectrumFun s i‖ ≤ Real.sqrt q :=
+      norm_le_sqrt_of_powerSum_bound hC hq.le hS'
+    have hmem : ∀ c ∈ s, ‖c‖ ≤ Real.sqrt q := by
+      intro c hc
+      obtain ⟨i, hi⟩ := List.mem_iff_get.mp (by
+        rwa [Multiset.mem_toList])
+      have hcj : c = multisetSpectrumFun s i := by
+        exact hi.symm
+      rw [hcj]
+      exact hb i
+    have hsqrtpow : (Real.sqrt q) ^ s.card = q ^ g := by
+      rw [hcard, pow_mul, Real.sq_sqrt hq.le]
+    have hprod' : ‖s.prod‖ = (Real.sqrt q) ^ s.card := by
+      rw [hprod, hsqrtpow]
+    exact eq_of_multiset_prod_eq_pow_card (Real.sqrt_pos.mpr hq) hmem hprod'
+
+namespace GeneralFunctionField
+
+/-- **从幂和与总乘积到 ζ 零点临界线**：非极点零点满足 `‖u‖²=q⁻¹`。 -/
+theorem placeZetaFun_zero_normSq_of_powerSum_and_prod
+    {s : Multiset ℂ} {q : ℝ} {C : ℝ} {g : ℕ} {u : ℂ}
+    (hq : 0 < q) (hC : 0 ≤ C) (hcard : s.card = 2 * g)
+    (hprod : ‖s.prod‖ = q ^ g)
+    (hS : ∀ r : ℕ, 1 ≤ r →
+      ‖(s.map fun c => c ^ r).sum‖ ≤ C * (Real.sqrt q) ^ r)
+    (hu : u ≠ 1) (huq : (q : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (q : ℂ) u = 0) :
+    ‖u‖ ^ 2 = q⁻¹ :=
+  placeZetaFun_zero_normSq hq
+    (norm_eq_sqrt_of_powerSum_and_prod hq hC hcard hprod hS) hu huq hZ
+
+/-- 临界线的复参数形式：`u=q^{-t}` 的非极点零点满足 `Re t=1/2`。 -/
+theorem placeZetaFun_critical_line_of_powerSum_and_prod
+    {s : Multiset ℂ} {q : ℝ} {C : ℝ} {g : ℕ} {u t : ℂ}
+    (hq : 1 < q) (hC : 0 ≤ C) (hcard : s.card = 2 * g)
+    (hprod : ‖s.prod‖ = q ^ g)
+    (hS : ∀ r : ℕ, 1 ≤ r →
+      ‖(s.map fun c => c ^ r).sum‖ ≤ C * (Real.sqrt q) ^ r)
+    (hu : u ≠ 1) (huq : (q : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (q : ℂ) u = 0) (hs : u = (q : ℂ) ^ (-t)) :
+    t.re = 1 / 2 :=
+  critical_line_of_root_normSq hq
+    (placeZetaFun_zero_normSq_of_powerSum_and_prod (by linarith)
+      hC hcard hprod hS hu huq hZ) hs
+
+end GeneralFunctionField
+
+end FormalDerivativeRiemann
