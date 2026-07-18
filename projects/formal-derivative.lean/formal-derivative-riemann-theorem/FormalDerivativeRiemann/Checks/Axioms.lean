@@ -2104,6 +2104,8 @@ open FormalDerivativeRiemann
 -- 一般位置 Euler ζ 的带重数谱接口与临界线条件定理
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.derivative_eulerNumerator
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.placeZetaSer_eq_eulerClosedForm
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.fullConstantField_iff_isIntegral
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.fullConstantField_ratFunc
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.coeff_succ_placeZetaSer
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.eulerNumeratorPoly_double_neg_three
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.placeZetaFun_zero_normSq
