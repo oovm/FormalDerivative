@@ -88,6 +88,7 @@ import FormalDerivativeParity.Problems.F3GaussSumSq
 import FormalDerivativeParity.Problems.F3TraceNormCount
 import FormalDerivativeParity.Problems.F3CubeFactorCriterion
 import FormalDerivativeParity.Problems.F3LinearJointCount
+import FormalDerivativeParity.Problems.F3WindowCharacter
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction
