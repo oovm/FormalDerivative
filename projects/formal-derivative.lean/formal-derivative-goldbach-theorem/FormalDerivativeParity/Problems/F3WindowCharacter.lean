@@ -102,4 +102,42 @@ theorem sum_mulChar_inv_unit_mul_eq (U : Mˣ) (b : M) :
 
 end Orthogonality
 
+/-- 次数 $>1$ 的不可约多项式常数项非零。 -/
+theorem irreducible_coeff_zero_ne_zero {p : (ZMod 3)[X]}
+    (hirr : Irreducible p) (hdeg : 1 < p.natDegree) : p.coeff 0 ≠ 0 := by
+  intro h0
+  have hXdvd : (X : (ZMod 3)[X]) ∣ p := X_dvd_iff.mpr h0
+  rcases hXdvd with ⟨q, hq⟩
+  have hfactor := (irreducible_iff.mp hirr).2 hq
+  rcases hfactor with hXunit | hqunit
+  · have hXdeg0 : (X : (ZMod 3)[X]).natDegree = 0 :=
+      natDegree_eq_zero_of_isUnit hXunit
+    rw [natDegree_X] at hXdeg0
+    norm_num at hXdeg0
+  · exfalso
+    have hqdeg : q.natDegree = 0 := natDegree_eq_zero_of_isUnit hqunit
+    have hXdeg : (X : (ZMod 3)[X]).natDegree = 1 := natDegree_X
+    have hXne : (X : (ZMod 3)[X]) ≠ 0 := X_ne_zero
+    have hqne : q ≠ 0 := by
+      intro hq0
+      rw [hq0, mul_zero] at hq
+      exact hirr.ne_zero hq
+    have hpdeg1 : p.natDegree = 1 := by
+      rw [hq, natDegree_mul hXne hqne, hXdeg, hqdeg]
+    omega
+
+/-- 次数 $>1$ 的不可约多项式在 $R_r$ 中的像是单位（$r\ge1$）。 -/
+theorem isUnit_mk_of_irreducible {r : ℕ} {p : (ZMod 3)[X]}
+    (hirr : Irreducible p) (hdeg : 1 < p.natDegree) :
+    IsUnit (AdjoinRoot.mk ((X : (ZMod 3)[X]) ^ r) p) := by
+  have hc0 : p.coeff 0 ≠ 0 := irreducible_coeff_zero_ne_zero hirr hdeg
+  let I : Ideal (ZMod 3)[X] := Ideal.span {X}
+  have hImax : I.IsMaximal := PrincipalIdealRing.isMaximal_of_irreducible irreducible_X
+  have hnotmem : p ∉ I := by
+    rw [Ideal.mem_span_singleton, X_dvd_iff]
+    exact hc0
+  have h := Ideal.Quotient.isUnit_mk_pow_of_notMem (I := I) (n := r) (x := p) hnotmem
+  rw [Ideal.span_singleton_pow] at h
+  exact h
+
 end GoldbachWindow
