@@ -13,7 +13,7 @@ Euler 乘积 `Z(u) = ∏_P (1 − u^{deg P})^{-1}` 的对数导数系数是
 
 `eulerB F K r = Σ_{d | r} d · #P_d`。
 
-本文件证明：只要存在一组有限个复数 `α : Finset ℂ` 使
+本文件证明：只要存在有限带重数谱 `α : Multiset ℂ` 使
 
 `eulerB r = q^r + 1 − Σ_{α ∈ s} α^r`（`r ≥ 1`），
 
@@ -90,34 +90,36 @@ theorem derivative_mul_of_derivative_eq {a b f g : ℂ⟦X⟧}
 
 /-! ## Euler 分子多项式 -/
 
-/-- 由特征值集合组装 Euler 分子：`L(u) = ∏_{α ∈ s} (1 − α u)`。 -/
-noncomputable def eulerNumerator (s : Finset ℂ) : ℂ⟦X⟧ :=
-  ∏ c ∈ s, (1 - PowerSeries.C c * PowerSeries.X)
+/-- 由带重数特征谱组装 Euler 分子：`L(u) = ∏_{α ∈ s} (1 − α u)`。 -/
+noncomputable def eulerNumerator (s : Multiset ℂ) : ℂ⟦X⟧ :=
+  (s.map fun c => 1 - PowerSeries.C c * PowerSeries.X).prod
 
-@[simp]
-theorem constantCoeff_eulerNumerator (s : Finset ℂ) :
-    PowerSeries.constantCoeff (eulerNumerator s) = 1 := by
+theorem eulerNumerator_cons (a : ℂ) (s : Multiset ℂ) :
+    eulerNumerator (a ::ₘ s) =
+      (1 - PowerSeries.C a * PowerSeries.X) * eulerNumerator s := by
   simp [eulerNumerator]
 
-theorem eulerNumerator_insert {a : ℂ} {s : Finset ℂ} (ha : a ∉ s) :
-    eulerNumerator (insert a s) =
-      (1 - PowerSeries.C a * PowerSeries.X) * eulerNumerator s := by
-  simp [eulerNumerator, Finset.prod_insert ha]
-
-/-- Euler 分子的对数导数 `L'/L = −Σ α/(1 − α u)`。 -/
-theorem derivative_eulerNumerator (s : Finset ℂ) :
-    d⁄dX (eulerNumerator s) =
-      eulerNumerator s * (-∑ c ∈ s, PowerSeries.C c * geomGeom c) := by
-  classical
-  induction s using Finset.induction_on with
+@[simp]
+theorem constantCoeff_eulerNumerator (s : Multiset ℂ) :
+    PowerSeries.constantCoeff (eulerNumerator s) = 1 := by
+  induction s using Multiset.induction_on with
   | empty => simp [eulerNumerator]
-  | insert a s ha ih =>
+  | cons a s ih => rw [eulerNumerator_cons, map_mul]; simp [ih]
+
+/-- Euler 分子的对数导数 `L'/L = −Σ α/(1 − α u)`，求和保留重数。 -/
+theorem derivative_eulerNumerator (s : Multiset ℂ) :
+    d⁄dX (eulerNumerator s) =
+      eulerNumerator s * (-(s.map fun c => PowerSeries.C c * geomGeom c).sum) := by
+  classical
+  induction s using Multiset.induction_on with
+  | empty => simp [eulerNumerator]
+  | cons a s ih =>
       have hfactor : d⁄dX (1 - PowerSeries.C a * PowerSeries.X : ℂ⟦X⟧)
           = -(PowerSeries.C a) := derivative_one_sub_C_mul_X a
-      rw [eulerNumerator_insert ha, derivative_mul, ih, hfactor]
-      rw [Finset.sum_insert ha]
+      rw [eulerNumerator_cons, derivative_mul, ih, hfactor]
+      rw [Multiset.map_cons, Multiset.sum_cons]
       set P : ℂ⟦X⟧ := eulerNumerator s with hP
-      set S : ℂ⟦X⟧ := ∑ c ∈ s, PowerSeries.C c * geomGeom c with hS
+      set S : ℂ⟦X⟧ := (s.map fun c => PowerSeries.C c * geomGeom c).sum with hS
       have hcancel :
           PowerSeries.C a * geomGeom a * (1 - PowerSeries.C a * PowerSeries.X : ℂ⟦X⟧)
             = PowerSeries.C a := by
@@ -143,37 +145,49 @@ theorem derivative_eulerNumerator (s : Finset ℂ) :
 /-! ## 对数导数系数序列的闭式识别 -/
 
 /-- 若 `eulerB r = q^r + 1 − Σ α^r`，则 Euler 对数导数级数取闭式。 -/
-theorem placeLogDerivShift_eq_of_eigen {s : Finset ℂ}
+theorem placeLogDerivShift_eq_of_eigen {s : Multiset ℂ}
     (h : ∀ r : ℕ, 1 ≤ r →
-      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - ∑ c ∈ s, c ^ r) :
+      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - (s.map fun c => c ^ r).sum) :
     placeLogDerivShift F K =
       geomOne + PowerSeries.C (Fintype.card F : ℂ) * geomGeom (Fintype.card F : ℂ)
-        - ∑ c ∈ s, PowerSeries.C c * geomGeom c := by
+        - (s.map fun c => PowerSeries.C c * geomGeom c).sum := by
   ext n
   rw [placeLogDerivShift, PowerSeries.coeff_mk]
   rw [h (n + 1) (Nat.succ_le_succ (Nat.zero_le n))]
-  simp only [map_add, map_sub, map_sum, PowerSeries.coeff_C_mul,
+  simp only [map_add, map_sub, map_multiset_sum, PowerSeries.coeff_C_mul,
     coeff_geomOne, coeff_geomGeom]
   have hq : (Fintype.card F : ℂ) * (Fintype.card F : ℂ) ^ n
       = (Fintype.card F : ℂ) ^ (n + 1) := by
     rw [mul_comm, pow_succ]
-  have hsum : (∑ c ∈ s, c * c ^ n) = ∑ c ∈ s, c ^ (n + 1) := by
-    apply Finset.sum_congr rfl
+  change (Fintype.card F : ℂ) ^ (n + 1) + 1 - (s.map fun c => c ^ (n + 1)).sum =
+    1 + (Fintype.card F : ℂ) * (Fintype.card F : ℂ) ^ n -
+      ((s.map fun c => PowerSeries.C c * geomGeom c).map (PowerSeries.coeff n)).sum
+  have hcoeff :
+      ((s.map fun c => PowerSeries.C c * geomGeom c).map (PowerSeries.coeff n)).sum =
+        (s.map fun c => c * c ^ n).sum := by
+    rw [Multiset.map_map]
+    congr 1
+    apply Multiset.map_congr rfl
+    intro c _
+    simp
+  have hsum : (s.map fun c => c * c ^ n).sum = (s.map fun c => c ^ (n + 1)).sum := by
+    congr 1
+    apply Multiset.map_congr rfl
     intro c _
     rw [mul_comm, pow_succ]
-  rw [hq, hsum]
+  rw [hcoeff, hq, hsum]
   ring
 
 /-- **Euler ζ 的闭式**：存在特征值使对数导数匹配时，
 `placeZetaSer = L(u) · (1−u)^{-1} · (1−qu)^{-1}`。 -/
-theorem placeZetaSer_eq_eulerClosedForm {s : Finset ℂ}
+theorem placeZetaSer_eq_eulerClosedForm {s : Multiset ℂ}
     (h : ∀ r : ℕ, 1 ≤ r →
-      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - ∑ c ∈ s, c ^ r) :
+      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - (s.map fun c => c ^ r).sum) :
     placeZetaSer F K =
       eulerNumerator s * geomOne * geomGeom (Fintype.card F : ℂ) := by
   classical
   set q : ℂ := (Fintype.card F : ℂ) with hq
-  set aNum : ℂ⟦X⟧ := -∑ c ∈ s, PowerSeries.C c * geomGeom c with haNum
+  set aNum : ℂ⟦X⟧ := -(s.map fun c => PowerSeries.C c * geomGeom c).sum with haNum
   set S : ℂ⟦X⟧ := geomOne + PowerSeries.C q * geomGeom q + aNum with hS
   have hshift : placeLogDerivShift F K = S := by
     rw [placeLogDerivShift_eq_of_eigen F K h]

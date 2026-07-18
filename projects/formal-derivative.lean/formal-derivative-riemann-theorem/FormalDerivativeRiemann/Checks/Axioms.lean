@@ -2100,3 +2100,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.exists_nontrivial_Xm_three_square
 #print axioms FormalDerivativeRiemann.Kummer.cubicNonSplit_zeta_zero_RH
 #print axioms FormalDerivativeRiemann.Kummer.cubicNonSplit_zeta_critical_line
+
+-- 一般位置 Euler ζ 的带重数谱接口与临界线条件定理
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.derivative_eulerNumerator
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.placeZetaSer_eq_eulerClosedForm
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.coeff_succ_placeZetaSer
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.eulerNumeratorPoly_double_neg_three
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.placeZetaFun_zero_normSq
+#print axioms FormalDerivativeRiemann.GeneralFunctionField.placeZetaFun_critical_line
