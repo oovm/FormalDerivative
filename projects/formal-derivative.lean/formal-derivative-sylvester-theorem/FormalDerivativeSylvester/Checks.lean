@@ -256,3 +256,5 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.eq_or_eq_add_one_of_geomSum_two_eq
 #print axioms FormalDerivativeSylvester.no_eq_geomSum_two_of_distinct_eval_zero_one
 #print axioms FormalDerivativeSylvester.no_m_two_zero_pair
+#print axioms FormalDerivativeSylvester.m_two_hit_half_exponent_eq_two
+#print axioms FormalDerivativeSylvester.no_m_two_hit_pair
