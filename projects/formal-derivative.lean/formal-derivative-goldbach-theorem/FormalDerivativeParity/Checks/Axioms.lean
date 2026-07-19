@@ -443,3 +443,6 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.sum_mulChar_inv_unit_mul_eq
 #print axioms GoldbachWindow.irreducible_coeff_zero_ne_zero
 #print axioms GoldbachWindow.isUnit_mk_of_irreducible
+#print axioms GoldbachWindow.negPairCount_eq_character_sum
+#print axioms GoldbachWindow.irredCharSum_one
+#print axioms GoldbachWindow.negPairCount_eq_main_and_nontrivial
