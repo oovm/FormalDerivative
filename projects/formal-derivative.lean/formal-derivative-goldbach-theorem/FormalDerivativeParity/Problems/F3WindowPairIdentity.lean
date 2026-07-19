@@ -236,7 +236,7 @@ instance (r : ℕ) (F p q : (ZMod 3)[X]) : Decidable (targetPairMod r F p q) := 
 theorem windowMk_X_pow_self (r : ℕ) : windowMk r ((X : (ZMod 3)[X]) ^ r) = 0 := by
   apply (AdjoinRoot.mk_eq_mk (f := (X : (ZMod 3)[X]) ^ r)
     (g := (X : (ZMod 3)[X]) ^ r) (h := (0 : (ZMod 3)[X]))).mpr
-  simpa using dvd_refl ((X : (ZMod 3)[X]) ^ r)
+  simp
 
 /-- $r\le n$ 时 $T^n$ 在 $R_r$ 中为零。 -/
 theorem windowMk_X_pow_eq_zero {r n : ℕ} (hrn : r ≤ n) :
@@ -252,5 +252,311 @@ theorem targetPairMod_X_pow_iff {r n : ℕ} (hrn : r ≤ n)
     targetPairMod r ((X : (ZMod 3)[X]) ^ n) p q ↔ negPairMod r p q := by
   rw [targetPairMod, windowMk_X_pow_eq_zero hrn]
   exact Iff.rfl
+
+/-- 满足 $P+Q\equiv F\pmod{T^r}$ 的不可约有序对数。 -/
+def targetPairCount (r : ℕ) (F : (ZMod 3)[X]) (m n : ℕ) : ℂ :=
+  ∑ p ∈ irredMonicDegreeFinset m, ∑ q ∈ irredMonicDegreeFinset n,
+    if targetPairMod r F p.1 q.1 then 1 else 0
+
+/-- 目标平移后的单端特征和 $\sum_P\chi(F-P)$。 -/
+def shiftedIrredCharSum (r d : ℕ) (F : (ZMod 3)[X])
+    (χ : MulChar (windowRing r) ℂ) : ℂ :=
+  ∑ p ∈ irredMonicDegreeFinset d, χ (windowMk r F - windowMk r p.1)
+
+/-- **任意目标的单层特征展开**（$n>1$；$m>1$ 仅为统一账页）。
+
+与 $F=0$ 的情形不同，$P$ 端是平移特征和，不能写成两个独立
+$A_m(\chi),A_n(\chi)$ 的乘积。 -/
+theorem targetPairCount_eq_character_sum (r m n : ℕ) (F : (ZMod 3)[X])
+    (_hm : 1 < m) (hn : 1 < n) :
+    (Fintype.card (windowRing r)ˣ : ℂ) * targetPairCount r F m n =
+      ∑ χ : MulChar (windowRing r) ℂ,
+        shiftedIrredCharSum r m F χ * irredCharSum r n χ⁻¹ := by
+  classical
+  have hpoint : ∀ (p : MonicDegree m) (q : MonicDegree n)
+      (hq : q ∈ irredMonicDegreeFinset n),
+      ∑ χ : MulChar (windowRing r) ℂ,
+          χ⁻¹ (windowMk r q.1) *
+            χ (windowMk r F - windowMk r p.1) =
+        if targetPairMod r F p.1 q.1 then
+          (Fintype.card (windowRing r)ˣ : ℂ) else 0 := by
+    intro p q hq
+    let V : (windowRing r)ˣ := irredWindowUnit q hq hn
+    have hV : (V : windowRing r) = windowMk r q.1 := irredWindowUnit_val q hq hn
+    have hχinv : ∀ χ : MulChar (windowRing r) ℂ,
+        χ⁻¹ (windowMk r q.1) = χ ((V⁻¹ : (windowRing r)ˣ) : windowRing r) := by
+      intro χ
+      rw [← hV, MulChar.inv_apply_eq_inv']
+      simp
+    calc ∑ χ : MulChar (windowRing r) ℂ,
+          χ⁻¹ (windowMk r q.1) * χ (windowMk r F - windowMk r p.1)
+        = ∑ χ : MulChar (windowRing r) ℂ,
+            χ ((V⁻¹ : (windowRing r)ˣ) : windowRing r) *
+              χ (windowMk r F - windowMk r p.1) := by
+          apply Finset.sum_congr rfl
+          intro χ _
+          rw [hχinv χ]
+      _ = if windowMk r F - windowMk r p.1 = (V : windowRing r) then
+            (Fintype.card (windowRing r)ˣ : ℂ) else 0 :=
+          sum_mulChar_inv_unit_mul_eq V (windowMk r F - windowMk r p.1)
+      _ = if targetPairMod r F p.1 q.1 then
+            (Fintype.card (windowRing r)ˣ : ℂ) else 0 := by
+          congr 1
+          simp only [targetPairMod, ← hV]
+          apply propext
+          constructor
+          · intro h
+            rw [← h]
+            ring
+          · intro h
+            rw [← h]
+            ring
+  calc (Fintype.card (windowRing r)ˣ : ℂ) * targetPairCount r F m n
+      = ∑ p ∈ irredMonicDegreeFinset m, ∑ q ∈ irredMonicDegreeFinset n,
+          if targetPairMod r F p.1 q.1 then
+            (Fintype.card (windowRing r)ˣ : ℂ) else 0 := by
+        simp only [targetPairCount]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro p _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro q _
+        split_ifs <;> ring
+    _ = ∑ p ∈ irredMonicDegreeFinset m, ∑ q ∈ irredMonicDegreeFinset n,
+          ∑ χ : MulChar (windowRing r) ℂ,
+            χ⁻¹ (windowMk r q.1) *
+              χ (windowMk r F - windowMk r p.1) := by
+        apply Finset.sum_congr rfl
+        intro p _
+        apply Finset.sum_congr rfl
+        intro q hq
+        exact (hpoint p q hq).symm
+    _ = ∑ χ : MulChar (windowRing r) ℂ,
+          ∑ p ∈ irredMonicDegreeFinset m, ∑ q ∈ irredMonicDegreeFinset n,
+            χ⁻¹ (windowMk r q.1) *
+              χ (windowMk r F - windowMk r p.1) := by
+        have hswap : ∀ p ∈ irredMonicDegreeFinset m,
+            (∑ q ∈ irredMonicDegreeFinset n, ∑ χ : MulChar (windowRing r) ℂ,
+              χ⁻¹ (windowMk r q.1) *
+                χ (windowMk r F - windowMk r p.1)) =
+            ∑ χ : MulChar (windowRing r) ℂ,
+              ∑ q ∈ irredMonicDegreeFinset n,
+                χ⁻¹ (windowMk r q.1) *
+                  χ (windowMk r F - windowMk r p.1) := by
+          intro p _
+          exact Finset.sum_comm
+        rw [Finset.sum_congr rfl hswap, Finset.sum_comm]
+    _ = ∑ χ : MulChar (windowRing r) ℂ,
+          shiftedIrredCharSum r m F χ * irredCharSum r n χ⁻¹ := by
+        apply Finset.sum_congr rfl
+        intro χ _
+        simp only [shiftedIrredCharSum, irredCharSum]
+        calc
+          (∑ p ∈ irredMonicDegreeFinset m,
+              ∑ q ∈ irredMonicDegreeFinset n,
+                χ⁻¹ (windowMk r q.1) *
+                  χ (windowMk r F - windowMk r p.1))
+              = ∑ p ∈ irredMonicDegreeFinset m,
+                  χ (windowMk r F - windowMk r p.1) *
+                    ∑ q ∈ irredMonicDegreeFinset n, χ⁻¹ (windowMk r q.1) := by
+                apply Finset.sum_congr rfl
+                intro p _
+                rw [Finset.mul_sum]
+                apply Finset.sum_congr rfl
+                intro q _
+                ring
+          _ = (∑ p ∈ irredMonicDegreeFinset m,
+                χ (windowMk r F - windowMk r p.1)) *
+              ∑ q ∈ irredMonicDegreeFinset n, χ⁻¹ (windowMk r q.1) := by
+                rw [Finset.sum_mul]
+
+/-- 一般目标的局部双特征系数
+$$J_F(\chi,\psi)=\sum_{a\in R_r}\chi^{-1}(a)\psi(F-a).$$
+非单位 $a$ 与 $F-a$ 的项由乘法特征自动置零。 -/
+def targetJacobiSum (r : ℕ) (F : (ZMod 3)[X])
+    (χ ψ : MulChar (windowRing r) ℂ) : ℂ :=
+  ∑ a : windowRing r, χ⁻¹ a * ψ (windowMk r F - a)
+
+/-- 把平移单端和展开为 $A_m(\chi)$ 与局部 Jacobi 和的双线性式。 -/
+theorem card_units_mul_shiftedIrredCharSum (r m : ℕ) (F : (ZMod 3)[X])
+    (ψ : MulChar (windowRing r) ℂ) (hm : 1 < m) :
+    (Fintype.card (windowRing r)ˣ : ℂ) * shiftedIrredCharSum r m F ψ =
+      ∑ χ : MulChar (windowRing r) ℂ,
+        irredCharSum r m χ * targetJacobiSum r F χ ψ := by
+  classical
+  let φ : ℂ := Fintype.card (windowRing r)ˣ
+  have hmain :
+      (∑ χ : MulChar (windowRing r) ℂ,
+        irredCharSum r m χ * targetJacobiSum r F χ ψ) =
+      ∑ p ∈ irredMonicDegreeFinset m,
+        φ * ψ (windowMk r F - windowMk r p.1) := by
+    calc
+      _ = ∑ χ : MulChar (windowRing r) ℂ, ∑ p ∈ irredMonicDegreeFinset m,
+            ∑ a : windowRing r,
+              (χ (windowMk r p.1) * χ⁻¹ a) *
+                ψ (windowMk r F - a) := by
+          apply Finset.sum_congr rfl
+          intro χ _
+          rw [irredCharSum, targetJacobiSum, Finset.sum_mul_sum]
+          apply Finset.sum_congr rfl
+          intro p _
+          apply Finset.sum_congr rfl
+          intro a _
+          ring
+      _ = ∑ p ∈ irredMonicDegreeFinset m, ∑ a : windowRing r,
+            ∑ χ : MulChar (windowRing r) ℂ,
+              (χ (windowMk r p.1) * χ⁻¹ a) *
+                ψ (windowMk r F - a) := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro p _
+          rw [Finset.sum_comm]
+      _ = ∑ p ∈ irredMonicDegreeFinset m, ∑ a : windowRing r,
+            ψ (windowMk r F - a) *
+              (if a = windowMk r p.1 then φ else 0) := by
+          apply Finset.sum_congr rfl
+          intro p hp
+          let U : (windowRing r)ˣ := irredWindowUnit p hp hm
+          have hU : (U : windowRing r) = windowMk r p.1 :=
+            irredWindowUnit_val p hp hm
+          apply Finset.sum_congr rfl
+          intro a _
+          calc
+            (∑ χ : MulChar (windowRing r) ℂ,
+                (χ (windowMk r p.1) * χ⁻¹ a) *
+                  ψ (windowMk r F - a))
+                = ψ (windowMk r F - a) *
+                    ∑ χ : MulChar (windowRing r) ℂ,
+                      χ (windowMk r p.1) * χ⁻¹ a := by
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro χ _
+              ring
+            _ = ψ (windowMk r F - a) *
+                  (if a = (U : windowRing r) then φ else 0) := by
+              rw [← hU]
+              congr 1
+              exact sum_mulChar_unit_apply_mul_inv_eq U a
+            _ = ψ (windowMk r F - a) *
+                  (if a = windowMk r p.1 then φ else 0) := by
+              rw [hU]
+      _ = ∑ p ∈ irredMonicDegreeFinset m,
+            φ * ψ (windowMk r F - windowMk r p.1) := by
+          apply Finset.sum_congr rfl
+          intro p _
+          calc
+            (∑ a : windowRing r,
+                ψ (windowMk r F - a) *
+                  (if a = windowMk r p.1 then φ else 0))
+                = ∑ a : windowRing r,
+                    if a = windowMk r p.1 then
+                      ψ (windowMk r F - windowMk r p.1) * φ else 0 := by
+              apply Finset.sum_congr rfl
+              intro a _
+              split_ifs with ha
+              · subst a
+                ring
+              · ring
+            _ = ψ (windowMk r F - windowMk r p.1) * φ := by
+              rw [Finset.sum_ite_eq' Finset.univ (windowMk r p.1)
+                (fun _ => ψ (windowMk r F - windowMk r p.1) * φ)]
+              simp
+            _ = φ * ψ (windowMk r F - windowMk r p.1) := by ring
+  rw [shiftedIrredCharSum, Finset.mul_sum]
+  exact hmain.symm
+
+/-- **任意目标的双特征展开**。这里 $\varphi=|R_r^\times|$，且
+$$\varphi^2N_F=\sum_{\chi,\psi}A_m(\chi)A_n(\psi^{-1})J_F(\chi,\psi).$$ -/
+theorem targetPairCount_eq_double_character_sum (r m n : ℕ)
+    (F : (ZMod 3)[X]) (hm : 1 < m) (hn : 1 < n) :
+    (Fintype.card (windowRing r)ˣ : ℂ) ^ 2 * targetPairCount r F m n =
+      ∑ χ : MulChar (windowRing r) ℂ,
+        ∑ ψ : MulChar (windowRing r) ℂ,
+          irredCharSum r m χ * irredCharSum r n ψ⁻¹ *
+            targetJacobiSum r F χ ψ := by
+  classical
+  let φ : ℂ := Fintype.card (windowRing r)ˣ
+  have hpair := targetPairCount_eq_character_sum r m n F hm hn
+  have hexp : ∀ ψ : MulChar (windowRing r) ℂ,
+      φ * shiftedIrredCharSum r m F ψ =
+        ∑ χ : MulChar (windowRing r) ℂ,
+          irredCharSum r m χ * targetJacobiSum r F χ ψ :=
+    fun ψ => card_units_mul_shiftedIrredCharSum r m F ψ hm
+  calc
+    φ ^ 2 * targetPairCount r F m n
+        = φ * (∑ ψ : MulChar (windowRing r) ℂ,
+            shiftedIrredCharSum r m F ψ * irredCharSum r n ψ⁻¹) := by
+          rw [pow_two]
+          calc
+            φ * φ * targetPairCount r F m n =
+                φ * (φ * targetPairCount r F m n) := by ring
+            _ = φ * (∑ ψ : MulChar (windowRing r) ℂ,
+                  shiftedIrredCharSum r m F ψ * irredCharSum r n ψ⁻¹) := by
+                rw [hpair]
+    _ = ∑ ψ : MulChar (windowRing r) ℂ,
+          (∑ χ : MulChar (windowRing r) ℂ,
+            irredCharSum r m χ * targetJacobiSum r F χ ψ) *
+            irredCharSum r n ψ⁻¹ := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro ψ _
+          rw [← mul_assoc, hexp ψ]
+    _ = ∑ ψ : MulChar (windowRing r) ℂ, ∑ χ : MulChar (windowRing r) ℂ,
+          irredCharSum r m χ * irredCharSum r n ψ⁻¹ *
+            targetJacobiSum r F χ ψ := by
+          apply Finset.sum_congr rfl
+          intro ψ _
+          rw [Finset.sum_mul]
+          apply Finset.sum_congr rfl
+          intro χ _
+          ring
+    _ = ∑ χ : MulChar (windowRing r) ℂ, ∑ ψ : MulChar (windowRing r) ℂ,
+          irredCharSum r m χ * irredCharSum r n ψ⁻¹ *
+            targetJacobiSum r F χ ψ := by
+          exact Finset.sum_comm
+
+/-- 零目标的 Jacobi 和退化为对角线：
+$$J_0(\chi,\psi)=\begin{cases}\chi(-1)\varphi,&\psi=\chi,\\0,&\psi\ne\chi.\end{cases}$$
+这正是 $F=T^n$（$r\le n$）能写成单个特征和的原因。 -/
+theorem targetJacobiSum_zero (r : ℕ) (χ ψ : MulChar (windowRing r) ℂ) :
+    targetJacobiSum r 0 χ ψ =
+      if ψ = χ then χ (-1) * (Fintype.card (windowRing r)ˣ : ℂ) else 0 := by
+  classical
+  have hpoint : ∀ a : windowRing r,
+      χ⁻¹ a * ψ ((windowMk r) 0 - a) =
+        ψ (-1) * (χ⁻¹ * ψ) a := by
+    intro a
+    have ha : (windowMk r) 0 - a = (-1 : windowRing r) * a := by
+      rw [map_zero, zero_sub]
+      ring
+    rw [ha, map_mul ψ, MulChar.mul_apply]
+    ring
+  calc
+    targetJacobiSum r 0 χ ψ =
+        ∑ a : windowRing r, ψ (-1) * (χ⁻¹ * ψ) a := by
+      apply Finset.sum_congr rfl
+      intro a _
+      exact hpoint a
+    _ = ψ (-1) * ∑ a : windowRing r, (χ⁻¹ * ψ) a := by
+      rw [Finset.mul_sum]
+    _ = ψ (-1) * (if χ⁻¹ * ψ = 1 then
+          (Fintype.card (windowRing r)ˣ : ℂ) else 0) := by
+      by_cases hη : χ⁻¹ * ψ = 1
+      · rw [ite_eq_left hη]
+        congr 1
+        rw [hη, MulChar.sum_one_eq_card_units]
+      · rw [ite_eq_right hη, MulChar.sum_eq_zero_of_ne_one hη, mul_zero]
+    _ = if ψ = χ then χ (-1) * (Fintype.card (windowRing r)ˣ : ℂ) else 0 := by
+      by_cases hψ : ψ = χ
+      · subst ψ
+        rw [MulChar.inv_mul, ite_eq_left rfl, ite_eq_left rfl]
+      · have hη : χ⁻¹ * ψ ≠ 1 := by
+          intro h
+          apply hψ
+          calc
+            ψ = χ * (χ⁻¹ * ψ) := by group
+            _ = χ := by rw [h, mul_one]
+        rw [ite_eq_right hη, ite_eq_right hψ, mul_zero]
 
 end GoldbachWindow

@@ -101,6 +101,38 @@ theorem sum_mulChar_inv_unit_mul_eq (U : Mˣ) (b : M) :
         _ = (U : M) := mul_one _
     exact h hb
 
+/-- 固定单位 $U$ 的正交性，允许另一个点不是单位；此时整个和为零。 -/
+theorem sum_mulChar_unit_apply_mul_inv_eq (U : Mˣ) (b : M) :
+    ∑ χ : MulChar M ℂ, χ (U : M) * χ⁻¹ b =
+      if b = (U : M) then (Fintype.card Mˣ : ℂ) else 0 := by
+  classical
+  by_cases hb : IsUnit b
+  · let V : Mˣ := hb.unit
+    have hV : (V : M) = b := hb.unit_spec
+    have hχinv : ∀ χ : MulChar M ℂ, χ⁻¹ b = χ ((V⁻¹ : Mˣ) : M) := by
+      intro χ
+      rw [← hV, MulChar.inv_apply_eq_inv']
+      simp
+    calc ∑ χ : MulChar M ℂ, χ (U : M) * χ⁻¹ b
+        = ∑ χ : MulChar M ℂ, χ ((V⁻¹ : Mˣ) : M) * χ (U : M) := by
+          apply Finset.sum_congr rfl
+          intro χ _
+          rw [hχinv χ]
+          ring
+      _ = if (U : M) = (V : M) then (Fintype.card Mˣ : ℂ) else 0 :=
+          sum_mulChar_inv_unit_mul_eq V (U : M)
+      _ = if b = (U : M) then (Fintype.card Mˣ : ℂ) else 0 := by
+          rw [← hV]
+          congr 1
+          exact propext eq_comm
+  · have hbU : b ≠ (U : M) := by
+      intro h
+      exact hb (h ▸ U.isUnit)
+    rw [ite_eq_right hbU]
+    apply Finset.sum_eq_zero
+    intro χ _
+    rw [MulChar.map_nonunit χ⁻¹ hb, mul_zero]
+
 end Orthogonality
 
 /-- 次数 $>1$ 的不可约多项式常数项非零。 -/
