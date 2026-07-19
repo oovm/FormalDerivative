@@ -258,3 +258,7 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_m_two_zero_pair
 #print axioms FormalDerivativeSylvester.m_two_hit_half_exponent_eq_two
 #print axioms FormalDerivativeSylvester.no_m_two_hit_pair
+#print axioms FormalDerivativeSylvester.m_two_zero_row_first
+#print axioms FormalDerivativeSylvester.m_two_zero_row_second
+#print axioms FormalDerivativeSylvester.m_two_zero_row_third
+#print axioms FormalDerivativeSylvester.no_m_two_four_minimal_local_system
