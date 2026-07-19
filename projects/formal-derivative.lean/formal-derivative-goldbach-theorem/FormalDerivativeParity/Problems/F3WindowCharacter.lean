@@ -53,7 +53,8 @@ section Orthogonality
 variable {M : Type*} [CommMonoidWithZero M] [Fintype M] [DecidableEq M]
   [HasEnoughRootsOfUnity ℂ (Monoid.exponent Mˣ)]
 
-local instance : Fintype (MulChar M ℂ) := Fintype.ofFinite _
+instance mulCharWindowFintype (M : Type*) [CommMonoidWithZero M] [Finite M] :
+    Fintype (MulChar M ℂ) := Fintype.ofFinite _
 
 /-- 非平凡特征在所有元素上的和为零（有限幺半群版本）。 -/
 theorem sum_mulChar_eq_zero {a : M} (ha : a ≠ 1) :

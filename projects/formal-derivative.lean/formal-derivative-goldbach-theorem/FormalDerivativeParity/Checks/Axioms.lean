@@ -446,3 +446,6 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.negPairCount_eq_character_sum
 #print axioms GoldbachWindow.irredCharSum_one
 #print axioms GoldbachWindow.negPairCount_eq_main_and_nontrivial
+#print axioms GoldbachWindow.windowMk_X_pow_self
+#print axioms GoldbachWindow.windowMk_X_pow_eq_zero
+#print axioms GoldbachWindow.targetPairMod_X_pow_iff
