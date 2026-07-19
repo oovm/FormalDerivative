@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 namespace FormalDerivativeRiemann
 
-open scoped BigOperators
+open scoped BigOperators Polynomial RatFunc
 
 /-- 把有限带重数谱按某个列表顺序枚举为 `Fin s.toList.length → ℂ`。 -/
 noncomputable def multisetSpectrumFun (s : Multiset ℂ) (i : Fin s.toList.length) : ℂ :=
@@ -88,6 +88,30 @@ theorem norm_eq_sqrt_of_powerSum_and_prod {s : Multiset ℂ} {q C : ℝ} {g : �
     exact eq_of_multiset_prod_eq_pow_card (Real.sqrt_pos.mpr hq) hmem hprod'
 
 namespace GeneralFunctionField
+
+/-- 逐层点数误差直接给出 Frobenius 幂和的复范数界。
+`htrace` 中的负号来自 `N_r=q^r+1−Σα^r`。 -/
+theorem norm_powerSum_le_of_pointCount_bound
+    {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
+    [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
+    [FiniteDimensional F⟮X⟯ K] [Algebra.IsSeparable F⟮X⟯ K]
+    [Algebra F K] [IsScalarTower F F⟮X⟯ K]
+    {s : Multiset ℂ} {A : ℝ}
+    (htrace : ∀ r : ℕ, 1 ≤ r →
+      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - (s.map fun c => c ^ r).sum)
+    (hbound : ∀ r : ℕ, 1 ≤ r →
+      ‖(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1))‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r) :
+    ∀ r : ℕ, 1 ≤ r →
+      ‖(s.map fun c => c ^ r).sum‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r := by
+  intro r hr
+  have heq : (s.map fun c => c ^ r).sum =
+      -(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1)) := by
+    rw [htrace r hr]
+    ring
+  rw [heq, norm_neg]
+  exact hbound r hr
 
 /-- **从幂和与总乘积到 ζ 零点临界线**：非极点零点满足 `‖u‖²=q⁻¹`。 -/
 theorem placeZetaFun_zero_normSq_of_powerSum_and_prod
