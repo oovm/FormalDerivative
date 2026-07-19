@@ -140,6 +140,57 @@ theorem placeZetaFun_critical_line_of_powerSum_and_prod
     (placeZetaFun_zero_normSq_of_powerSum_and_prod (by linarith)
       hC hcard hprod hS hu huq hZ) hs
 
+/-- **一般函数域 RH 的单点归约**。
+
+几何侧只需提供：
+1. `eulerB r=q^r+1−Σα^r` 的带重数 Frobenius 迹恒等式；
+2. 对整座扩域塔一致的平方根点数误差；
+3. 谱基数 `2g`；
+4. 函数方程/首项系数给出的总乘积 `‖∏α‖=q^g`。
+
+本定理不再直接假设任何 `‖α‖=√q`。它给出非极点零点的模长结论。 -/
+theorem eulerZeta_zero_normSq_of_geometry
+    {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
+    [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
+    [FiniteDimensional F⟮X⟯ K] [Algebra.IsSeparable F⟮X⟯ K]
+    [Algebra F K] [IsScalarTower F F⟮X⟯ K]
+    {s : Multiset ℂ} {g : ℕ} {A : ℝ} {u : ℂ}
+    (hA : 0 ≤ A) (hcard : s.card = 2 * g)
+    (hprod : ‖s.prod‖ = (Fintype.card F : ℝ) ^ g)
+    (htrace : ∀ r : ℕ, 1 ≤ r →
+      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - (s.map fun c => c ^ r).sum)
+    (hpoint : ∀ r : ℕ, 1 ≤ r →
+      ‖(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1))‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r)
+    (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (Fintype.card F : ℂ) u = 0) :
+    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+  have hq : 0 < (Fintype.card F : ℝ) := by exact_mod_cast Fintype.card_pos
+  exact placeZetaFun_zero_normSq_of_powerSum_and_prod hq hA hcard hprod
+    (norm_powerSum_le_of_pointCount_bound htrace hpoint) hu huq hZ
+
+/-- 上述归约的临界线参数形式。 -/
+theorem eulerZeta_critical_line_of_geometry
+    {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
+    [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
+    [FiniteDimensional F⟮X⟯ K] [Algebra.IsSeparable F⟮X⟯ K]
+    [Algebra F K] [IsScalarTower F F⟮X⟯ K]
+    {s : Multiset ℂ} {g : ℕ} {A : ℝ} {u t : ℂ}
+    (hq : 1 < (Fintype.card F : ℝ))
+    (hA : 0 ≤ A) (hcard : s.card = 2 * g)
+    (hprod : ‖s.prod‖ = (Fintype.card F : ℝ) ^ g)
+    (htrace : ∀ r : ℕ, 1 ≤ r →
+      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - (s.map fun c => c ^ r).sum)
+    (hpoint : ∀ r : ℕ, 1 ≤ r →
+      ‖(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1))‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r)
+    (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (Fintype.card F : ℂ) u = 0)
+    (hs : u = (Fintype.card F : ℂ) ^ (-t)) :
+    t.re = 1 / 2 := by
+  exact placeZetaFun_critical_line_of_powerSum_and_prod hq hA hcard hprod
+    (norm_powerSum_le_of_pointCount_bound htrace hpoint) hu huq hZ hs
+
 end GeneralFunctionField
 
 end FormalDerivativeRiemann
