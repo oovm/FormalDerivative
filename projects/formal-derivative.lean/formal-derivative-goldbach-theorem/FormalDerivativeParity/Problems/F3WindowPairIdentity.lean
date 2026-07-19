@@ -224,4 +224,33 @@ theorem negPairCount_eq_main_and_nontrivial (r m n : ℕ) (hm : 1 < m) (hn : 1 <
   rw [honeinv, irredCharSum_one r m hm, irredCharSum_one r n hn]
   ring
 
+/-- 一般目标 $F$ 的窗口配对条件：$P+Q\equiv F\pmod{T^r}$。 -/
+def targetPairMod (r : ℕ) (F p q : (ZMod 3)[X]) : Prop :=
+  windowMk r p + windowMk r q = windowMk r F
+
+instance (r : ℕ) (F p q : (ZMod 3)[X]) : Decidable (targetPairMod r F p q) := by
+  classical
+  exact inferInstanceAs (Decidable (windowMk r p + windowMk r q = windowMk r F))
+
+/-- $T^r$ 在 $R_r$ 中为零。 -/
+theorem windowMk_X_pow_self (r : ℕ) : windowMk r ((X : (ZMod 3)[X]) ^ r) = 0 := by
+  apply (AdjoinRoot.mk_eq_mk (f := (X : (ZMod 3)[X]) ^ r)
+    (g := (X : (ZMod 3)[X]) ^ r) (h := (0 : (ZMod 3)[X]))).mpr
+  simpa using dvd_refl ((X : (ZMod 3)[X]) ^ r)
+
+/-- $r\le n$ 时 $T^n$ 在 $R_r$ 中为零。 -/
+theorem windowMk_X_pow_eq_zero {r n : ℕ} (hrn : r ≤ n) :
+    windowMk r ((X : (ZMod 3)[X]) ^ n) = 0 := by
+  have hsplit : (X : (ZMod 3)[X]) ^ n =
+      (X : (ZMod 3)[X]) ^ r * (X : (ZMod 3)[X]) ^ (n - r) := by
+    rw [← pow_add, Nat.add_sub_cancel' hrn]
+  rw [hsplit, map_mul, windowMk_X_pow_self, zero_mul]
+
+/-- **$F=T^n$ 的桥接**：$r\le n$ 时一般目标配对条件就是负配对条件。 -/
+theorem targetPairMod_X_pow_iff {r n : ℕ} (hrn : r ≤ n)
+    (p q : (ZMod 3)[X]) :
+    targetPairMod r ((X : (ZMod 3)[X]) ^ n) p q ↔ negPairMod r p q := by
+  rw [targetPairMod, windowMk_X_pow_eq_zero hrn]
+  exact Iff.rfl
+
 end GoldbachWindow
