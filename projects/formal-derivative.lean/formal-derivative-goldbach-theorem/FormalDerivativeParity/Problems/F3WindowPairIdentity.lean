@@ -559,4 +559,72 @@ theorem targetJacobiSum_zero (r : ℕ) (χ ψ : MulChar (windowRing r) ℂ) :
             _ = χ := by rw [h, mul_one]
         rw [ite_eq_right hη, ite_eq_right hψ, mul_zero]
 
+/-- 窗口同余等价于被 $X^r$ 整除。 -/
+theorem targetPairMod_iff_X_pow_dvd (r : ℕ) (F p q : (ZMod 3)[X]) :
+    targetPairMod r F p q ↔ (X : (ZMod 3)[X]) ^ r ∣ p + q - F := by
+  rw [targetPairMod, ← sub_eq_zero, ← map_add, ← map_sub]
+  exact AdjoinRoot.mk_eq_zero
+
+/-- 两个首一 $n$ 次多项式之差与一个 $n-1$ 次多项式之和的次数小于 $n$。 -/
+theorem natDegree_add_sub_lt_of_monic {n : ℕ} (hn : 0 < n)
+    (F q : (ZMod 3)[X]) (hF : F.IsMonicOfDegree n)
+    (hq : q.IsMonicOfDegree n) (p : (ZMod 3)[X]) (hp : p.natDegree < n) :
+    (p + q - F).natDegree < n := by
+  have hqF : (q - F).natDegree < n := hq.natDegree_sub_lt hn.ne' hF
+  have heq : p + q - F = p + (q - F) := by ring
+  rw [heq]
+  exact (natDegree_add_le p (q - F)).trans_lt (max_lt hp hqF)
+
+/-- **满窗口闭合**：$r=n$ 时，若 $F,Q$ 首一 $n$ 次、$P$ 首一 $n-1$ 次，
+则 $P+Q\equiv F\pmod{X^n}$ 给出精确等式 $P+Q=F$。 -/
+theorem eq_of_targetPairMod_self {n : ℕ} (hn : 0 < n)
+    (F p q : (ZMod 3)[X]) (hF : F.IsMonicOfDegree n)
+    (hpd : p.natDegree = n - 1)
+    (hq : q.IsMonicOfDegree n) (hmod : targetPairMod n F p q) :
+    p + q = F := by
+  have hpn : p.natDegree < n := by
+    rw [hpd]
+    exact Nat.sub_lt hn (by norm_num)
+  have hdvd : (X : (ZMod 3)[X]) ^ n ∣ p + q - F :=
+    (targetPairMod_iff_X_pow_dvd n F p q).mp hmod
+  have hdeg : (p + q - F).natDegree < ((X : (ZMod 3)[X]) ^ n).natDegree := by
+    rw [natDegree_X_pow]
+    exact natDegree_add_sub_lt_of_monic hn F q hF hq p hpn
+  have hzero : p + q - F = 0 :=
+    eq_zero_of_dvd_of_natDegree_lt hdvd hdeg
+  exact sub_eq_zero.mp hzero
+
+/-- 复计数非零时取出一对满足窗口同余的不可约式。 -/
+theorem exists_targetPair_of_count_ne_zero {r m n : ℕ}
+    {F : (ZMod 3)[X]} (hc : targetPairCount r F m n ≠ 0) :
+    ∃ p ∈ irredMonicDegreeFinset m, ∃ q ∈ irredMonicDegreeFinset n,
+      targetPairMod r F p.1 q.1 := by
+  classical
+  by_contra h
+  push Not at h
+  apply hc
+  rw [targetPairCount]
+  apply Finset.sum_eq_zero
+  intro p hp
+  apply Finset.sum_eq_zero
+  intro q hq
+  rw [ite_eq_right (h p hp q hq)]
+
+/-- 满窗口非零计数直接给出 $F$ 的精确 $(n-1,n)$ 双不可约表示。 -/
+theorem exists_irredMonic_pair_eq_F_of_targetPairCount_ne_zero {n : ℕ}
+    (hn : 0 < n) {F : (ZMod 3)[X]} (hF : F.Monic) (hFd : F.natDegree = n)
+    (hc : targetPairCount n F (n - 1) n ≠ 0) :
+    ∃ p q : (ZMod 3)[X],
+      p.Monic ∧ p.natDegree = n - 1 ∧ Irreducible p ∧
+      q.Monic ∧ q.natDegree = n ∧ Irreducible q ∧ p + q = F := by
+  classical
+  obtain ⟨p, hp, q, hq, hmod⟩ := exists_targetPair_of_count_ne_zero hc
+  have hpirr : Irreducible p.1 := (Finset.mem_filter.mp hp).2
+  have hqirr : Irreducible q.1 := (Finset.mem_filter.mp hq).2
+  have hF' : F.IsMonicOfDegree n := ⟨hFd, hF⟩
+  have hq' : q.1.IsMonicOfDegree n := ⟨q.2.2, q.2.1⟩
+  have heq : p.1 + q.1 = F :=
+    eq_of_targetPairMod_self hn F p.1 q.1 hF' p.2.2 hq' hmod
+  exact ⟨p.1, q.1, p.2.1, p.2.2, hpirr, q.2.1, q.2.2, hqirr, heq⟩
+
 end GoldbachWindow

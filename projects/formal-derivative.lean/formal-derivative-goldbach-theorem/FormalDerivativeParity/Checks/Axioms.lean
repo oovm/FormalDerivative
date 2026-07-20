@@ -443,6 +443,7 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.sum_mulChar_inv_unit_mul_eq
 #print axioms GoldbachWindow.sum_mulChar_unit_apply_mul_inv_eq
 #print axioms GoldbachWindow.irreducible_coeff_zero_ne_zero
+#print axioms GoldbachWindow.isUnit_mk_X_pow_of_constantCoeff_ne_zero
 #print axioms GoldbachWindow.isUnit_mk_of_irreducible
 #print axioms GoldbachWindow.negPairCount_eq_character_sum
 #print axioms GoldbachWindow.irredCharSum_one
@@ -454,3 +455,8 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.card_units_mul_shiftedIrredCharSum
 #print axioms GoldbachWindow.targetPairCount_eq_double_character_sum
 #print axioms GoldbachWindow.targetJacobiSum_zero
+#print axioms GoldbachWindow.targetPairMod_iff_X_pow_dvd
+#print axioms GoldbachWindow.natDegree_add_sub_lt_of_monic
+#print axioms GoldbachWindow.eq_of_targetPairMod_self
+#print axioms GoldbachWindow.exists_targetPair_of_count_ne_zero
+#print axioms GoldbachWindow.exists_irredMonic_pair_eq_F_of_targetPairCount_ne_zero
