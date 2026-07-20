@@ -12,6 +12,10 @@ rev = "v4.36.0"
 name = "formalDerivative"
 path = "../formal-derivative"
 
+[[require]]
+name = "formalDerivativeElementary"
+path = "../formal-derivative-elementary"
+
 [[lean_lib]]
 name = "FormalDerivativeRiemann"
 
