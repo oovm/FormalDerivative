@@ -1,4 +1,5 @@
 import FormalDerivativeRiemann.FunctionFieldZetaEulerGeneral
+import FormalDerivativeRiemann.PlaceResiduePoints
 import FormalDerivativeRiemann.FunctionFieldZetaEulerClosedForm
 import FormalDerivative.Algebra.FunctionFieldRatFuncMasonInfinity
 import FormalDerivative.Algebra.FunctionFieldRatFuncPlace
@@ -261,6 +262,24 @@ theorem eulerB_ratFunc {j : ℕ} (hj : 1 ≤ j) :
     · intro hnot
       exact (hnot hone).elim
   rw [hinf]
+
+/-- **`P¹` 计数桥回归**：位置模型在第 `r` 层恰有 `q^r+1` 个代数点。 -/
+theorem placeModelPointCount_ratFunc (p : ℕ) [Fact p.Prime] [CharP F p] [Finite F]
+    {r : ℕ} [NeZero r] (hr : 1 ≤ r) :
+    placeModelPointCount F (RatFunc F) (FiniteField.Extension F p r) r =
+      (Fintype.card F ^ r + 1) := by
+  letI : Fintype (FiniteField.Extension F p r) := Fintype.ofFinite _
+  letI : DecidableEq (FiniteField.Extension F p r) := Classical.decEq _
+  have hdiv : eulerB F (RatFunc F) r = (Fintype.card F : ℂ) ^ r + 1 :=
+    eulerB_ratFunc F hr
+  have hcast : (placeModelPointCount F (RatFunc F) (FiniteField.Extension F p r) r : ℂ) =
+      ((Fintype.card F ^ r + 1 : ℕ) : ℂ) := by
+    rw [← eulerB_eq_placeModelPointCount F (RatFunc F) (FiniteField.Extension F p r) hr
+      (FiniteField.finrank_extension F p r)]
+    rw [hdiv]
+    push_cast
+    ring
+  exact_mod_cast hcast
 
 /-- `P¹` 的 Euler 移位对数导数等于 `1/(1-u) + q/(1-qu)`。 -/
 theorem placeLogDerivShift_ratFunc :
