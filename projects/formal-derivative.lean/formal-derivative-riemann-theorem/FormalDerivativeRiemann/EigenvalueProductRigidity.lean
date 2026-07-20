@@ -169,6 +169,26 @@ theorem eulerZeta_zero_normSq_of_geometry
   exact placeZetaFun_zero_normSq_of_powerSum_and_prod hq hA hcard hprod
     (norm_powerSum_le_of_pointCount_bound htrace hpoint) hu huq hZ
 
+/-- 从 ζ 有理分子而非显式迹恒等式出发的零点模长归约。 -/
+theorem eulerZeta_zero_normSq_of_zeta_closedForm
+    {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
+    [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
+    [FiniteDimensional F⟮X⟯ K] [Algebra.IsSeparable F⟮X⟯ K]
+    [Algebra F K] [IsScalarTower F F⟮X⟯ K]
+    {s : Multiset ℂ} {g : ℕ} {A : ℝ} {u : ℂ}
+    (hA : 0 ≤ A) (hcard : s.card = 2 * g)
+    (hprod : ‖s.prod‖ = (Fintype.card F : ℝ) ^ g)
+    (hZeta : placeZetaSer F K =
+      eulerNumerator s * geomOne * geomGeom (Fintype.card F : ℂ))
+    (hpoint : ∀ r : ℕ, 1 ≤ r →
+      ‖(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1))‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r)
+    (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (Fintype.card F : ℂ) u = 0) :
+    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+  exact eulerZeta_zero_normSq_of_geometry hA hcard hprod
+    (eulerB_eq_eigen_of_placeZetaSer_eq_closedForm F K hZeta) hpoint hu huq hZ
+
 /-- 上述归约的临界线参数形式。 -/
 theorem eulerZeta_critical_line_of_geometry
     {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
@@ -190,6 +210,28 @@ theorem eulerZeta_critical_line_of_geometry
     t.re = 1 / 2 := by
   exact placeZetaFun_critical_line_of_powerSum_and_prod hq hA hcard hprod
     (norm_powerSum_le_of_pointCount_bound htrace hpoint) hu huq hZ hs
+
+/-- 从 ζ 有理分子出发的临界线参数归约。 -/
+theorem eulerZeta_critical_line_of_zeta_closedForm
+    {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
+    [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
+    [FiniteDimensional F⟮X⟯ K] [Algebra.IsSeparable F⟮X⟯ K]
+    [Algebra F K] [IsScalarTower F F⟮X⟯ K]
+    {s : Multiset ℂ} {g : ℕ} {A : ℝ} {u t : ℂ}
+    (hq : 1 < (Fintype.card F : ℝ))
+    (hA : 0 ≤ A) (hcard : s.card = 2 * g)
+    (hprod : ‖s.prod‖ = (Fintype.card F : ℝ) ^ g)
+    (hZeta : placeZetaSer F K =
+      eulerNumerator s * geomOne * geomGeom (Fintype.card F : ℂ))
+    (hpoint : ∀ r : ℕ, 1 ≤ r →
+      ‖(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1))‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r)
+    (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (Fintype.card F : ℂ) u = 0)
+    (hs : u = (Fintype.card F : ℂ) ^ (-t)) :
+    t.re = 1 / 2 := by
+  exact eulerZeta_critical_line_of_geometry hq hA hcard hprod
+    (eulerB_eq_eigen_of_placeZetaSer_eq_closedForm F K hZeta) hpoint hu huq hZ hs
 
 end GeneralFunctionField
 

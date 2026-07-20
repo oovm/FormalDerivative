@@ -214,6 +214,74 @@ theorem placeZetaSer_eq_eulerClosedForm {s : Multiset ℂ}
   · rw [constantCoeff_placeZetaSer]
     simp [constantCoeff_eulerNumerator]
 
+/-- **从 ζ 的有理分子反向读出 Frobenius 迹**。
+
+若已知 `Z=L_s(u)/((1-u)(1-qu))`，则 `uZ'/Z` 的系数必为
+`q^r+1−Σα^r`。这避免了先经 Newton 恒等式转换。 -/
+theorem eulerB_eq_eigen_of_placeZetaSer_eq_closedForm {s : Multiset ℂ}
+    (hZ : placeZetaSer F K =
+      eulerNumerator s * geomOne * geomGeom (Fintype.card F : ℂ)) :
+    ∀ r : ℕ, 1 ≤ r →
+      eulerB F K r = (Fintype.card F : ℂ) ^ r + 1 - (s.map fun c => c ^ r).sum := by
+  classical
+  set q : ℂ := (Fintype.card F : ℂ) with hq
+  set aNum : ℂ⟦X⟧ := -(s.map fun c => PowerSeries.C c * geomGeom c).sum with haNum
+  set S : ℂ⟦X⟧ := geomOne + PowerSeries.C q * geomGeom q + aNum with hS
+  have hnum : d⁄dX (eulerNumerator s) = aNum * eulerNumerator s := by
+    rw [derivative_eulerNumerator, ← haNum, mul_comm]
+  have hone : d⁄dX (geomOne : ℂ⟦X⟧) = geomOne * geomOne := deriv_geomOne
+  have hprod1 : d⁄dX (eulerNumerator s * geomOne)
+      = (aNum + geomOne) * (eulerNumerator s * geomOne) :=
+    derivative_mul_of_derivative_eq hnum hone
+  have hprod2 : d⁄dX (eulerNumerator s * geomOne * geomGeom q)
+      = (aNum + geomOne + PowerSeries.C q * geomGeom q)
+        * (eulerNumerator s * geomOne * geomGeom q) :=
+    derivative_mul_of_derivative_eq hprod1 (derivative_geomGeom q)
+  have hclosed : d⁄dX (eulerNumerator s * geomOne * geomGeom q)
+      = S * (eulerNumerator s * geomOne * geomGeom q) := by
+    rw [hprod2]
+    congr 1
+    simp only [S]
+    ring
+  have hshift : placeLogDerivShift F K = S := by
+    have hderiv : d⁄dX (placeZetaSer F K) = S * placeZetaSer F K := by
+      rw [hZ]
+      exact hclosed
+    have hZunit : placeZetaSer F K ≠ 0 := by
+      intro hzero
+      have hc := congrArg PowerSeries.constantCoeff hzero
+      rw [constantCoeff_placeZetaSer] at hc
+      simp at hc
+    apply mul_right_cancel₀ hZunit
+    rw [← derivative_placeZetaSer, hderiv]
+  intro r hr
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hr)
+  have hcoeff := congrArg (PowerSeries.coeff n) hshift
+  rw [placeLogDerivShift, PowerSeries.coeff_mk] at hcoeff
+  rw [hcoeff]
+  simp only [S, aNum, map_add, map_neg, map_multiset_sum, PowerSeries.coeff_C_mul,
+    coeff_geomOne, coeff_geomGeom]
+  change 1 + q * q ^ n -
+    ((s.map fun c => PowerSeries.C c * geomGeom c).map (PowerSeries.coeff n)).sum =
+      q ^ (n + 1) + 1 - (s.map fun c => c ^ (n + 1)).sum
+  have hcoeffSum :
+      ((s.map fun c => PowerSeries.C c * geomGeom c).map (PowerSeries.coeff n)).sum =
+        (s.map fun c => c * c ^ n).sum := by
+    rw [Multiset.map_map]
+    congr 1
+    apply Multiset.map_congr rfl
+    intro c _
+    simp
+  have hpow : (s.map fun c => c * c ^ n).sum = (s.map fun c => c ^ (n + 1)).sum := by
+    congr 1
+    apply Multiset.map_congr rfl
+    intro c _
+    rw [mul_comm, pow_succ]
+  rw [hcoeffSum, hpow]
+  have hqpow : q * q ^ n = q ^ (n + 1) := by rw [pow_succ]; ring
+  rw [hqpow]
+  ring
+
 /-! ## Euler ζ 的系数递推 -/
 
 /-- **系数递推**：`(n+1) · [u^{n+1}] Z = Σ_{i+j=n} eulerB(i+1) · [u^j] Z`。
