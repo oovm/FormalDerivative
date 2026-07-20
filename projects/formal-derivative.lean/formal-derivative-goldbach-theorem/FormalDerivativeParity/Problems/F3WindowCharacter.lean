@@ -159,11 +159,10 @@ theorem irreducible_coeff_zero_ne_zero {p : (ZMod 3)[X]}
       rw [hq, natDegree_mul hXne hqne, hXdeg, hqdeg]
     omega
 
-/-- 次数 $>1$ 的不可约多项式在 $R_r$ 中的像是单位（$r\ge1$）。 -/
-theorem isUnit_mk_of_irreducible {r : ℕ} {p : (ZMod 3)[X]}
-    (hirr : Irreducible p) (hdeg : 1 < p.natDegree) :
+/-- 常数项非零的多项式模 $X^r$ 可逆。 -/
+theorem isUnit_mk_X_pow_of_constantCoeff_ne_zero {r : ℕ} {p : (ZMod 3)[X]}
+    (hc0 : p.coeff 0 ≠ 0) :
     IsUnit (AdjoinRoot.mk ((X : (ZMod 3)[X]) ^ r) p) := by
-  have hc0 : p.coeff 0 ≠ 0 := irreducible_coeff_zero_ne_zero hirr hdeg
   let I : Ideal (ZMod 3)[X] := Ideal.span {X}
   have hImax : I.IsMaximal := PrincipalIdealRing.isMaximal_of_irreducible irreducible_X
   have hnotmem : p ∉ I := by
@@ -172,5 +171,12 @@ theorem isUnit_mk_of_irreducible {r : ℕ} {p : (ZMod 3)[X]}
   have h := Ideal.Quotient.isUnit_mk_pow_of_notMem (I := I) (n := r) (x := p) hnotmem
   rw [Ideal.span_singleton_pow] at h
   exact h
+
+/-- 次数 $>1$ 的不可约多项式在 $R_r$ 中的像是单位（$r\ge1$）。 -/
+theorem isUnit_mk_of_irreducible {r : ℕ} {p : (ZMod 3)[X]}
+    (hirr : Irreducible p) (hdeg : 1 < p.natDegree) :
+    IsUnit (AdjoinRoot.mk ((X : (ZMod 3)[X]) ^ r) p) :=
+  isUnit_mk_X_pow_of_constantCoeff_ne_zero
+    (irreducible_coeff_zero_ne_zero hirr hdeg)
 
 end GoldbachWindow
