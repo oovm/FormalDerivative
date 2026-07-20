@@ -27,7 +27,7 @@ private theorem pred_pow_dvd_derivative_pow_four (P : F2Poly) (n : ℕ) :
     rw [derivative_pow_of_odd P ho]
     exact dvd_mul_right _ _
 
-private theorem derivative_four_pow_expand (P Q R S : F2Poly) (a b c d : ℕ) :
+theorem derivative_four_pow_expand (P Q R S : F2Poly) (a b c d : ℕ) :
     derivative (P ^ a * Q ^ b * R ^ c * S ^ d) =
       derivative (P ^ a) * Q ^ b * R ^ c * S ^ d +
         P ^ a * derivative (Q ^ b) * R ^ c * S ^ d +
