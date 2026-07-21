@@ -456,6 +456,7 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.targetPairCount_eq_double_character_sum
 #print axioms GoldbachWindow.targetJacobiSum_zero
 #print axioms GoldbachWindow.targetPairMod_iff_X_pow_dvd
+#print axioms GoldbachWindow.targetPairMod_iff_coeff_eq
 #print axioms GoldbachWindow.natDegree_add_sub_lt_of_monic
 #print axioms GoldbachWindow.eq_of_targetPairMod_self
 #print axioms GoldbachWindow.exists_targetPair_of_count_ne_zero
