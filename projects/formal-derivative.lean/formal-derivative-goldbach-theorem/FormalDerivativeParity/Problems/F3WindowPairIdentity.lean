@@ -627,4 +627,164 @@ theorem exists_irredMonic_pair_eq_F_of_targetPairCount_ne_zero {n : ℕ}
     eq_of_targetPairMod_self hn F p.1 q.1 hF' p.2.2 hq' hmod
   exact ⟨p.1, q.1, p.2.1, p.2.2, hpirr, q.2.1, q.2.2, hqirr, heq⟩
 
+/-- 目标 $F$ 的可逆相遇类：$a$ 与 $F-a$ 都是窗口单位。 -/
+def windowGoodClass (r : ℕ) (F : (ZMod 3)[X]) (a : windowRing r) : Prop :=
+  IsUnit a ∧ IsUnit (windowMk r F - a)
+
+/-- 全部可逆相遇类。 -/
+def windowGoodClasses (r : ℕ) (F : (ZMod 3)[X]) : Finset (windowRing r) := by
+  classical
+  exact Finset.univ.filter (windowGoodClass r F)
+
+/-- 固定次数不可约式在窗口中的剩余类集合。 -/
+def irredWindowClasses (r d : ℕ) : Finset (windowRing r) :=
+  (irredMonicDegreeFinset d).image fun p => windowMk r p.1
+
+/-- 在好类中，$P$ 端没有 $m$ 次不可约代表的类。 -/
+def windowPMissing (r : ℕ) (F : (ZMod 3)[X]) (m : ℕ) : Finset (windowRing r) :=
+  (windowGoodClasses r F).filter fun a => a ∉ irredWindowClasses r m
+
+/-- 在好类中，$Q$ 端没有 $n$ 次不可约代表的类（按 $a$ 参数化）。 -/
+def windowQMissing (r : ℕ) (F : (ZMod 3)[X]) (n : ℕ) : Finset (windowRing r) :=
+  (windowGoodClasses r F).filter fun a =>
+    windowMk r F - a ∉ irredWindowClasses r n
+
+/-- **两端相遇的集合论判据**：若两端缺失类之和小于好类数，就有同一个
+剩余类同时含有正确次数的不可约 $P,Q$。数值缺失界是独立的解析输入。 -/
+theorem exists_targetPairMod_of_missing_card_lt (r m n : ℕ)
+    (F : (ZMod 3)[X])
+    (hcard : (windowPMissing r F m).card + (windowQMissing r F n).card <
+      (windowGoodClasses r F).card) :
+    ∃ p ∈ irredMonicDegreeFinset m, ∃ q ∈ irredMonicDegreeFinset n,
+      targetPairMod r F p.1 q.1 := by
+  classical
+  have hnotcover : ¬ (windowGoodClasses r F ⊆
+      windowPMissing r F m ∪ windowQMissing r F n) := by
+    intro hsub
+    have hle := Finset.card_le_card hsub
+    have hunion := Finset.card_union_le (windowPMissing r F m) (windowQMissing r F n)
+    omega
+  rw [Finset.not_subset] at hnotcover
+  obtain ⟨a, haGood, haNotUnion⟩ := hnotcover
+  simp only [Finset.mem_union, not_or] at haNotUnion
+  have haP : a ∈ irredWindowClasses r m := by
+    by_contra h
+    exact haNotUnion.1 (Finset.mem_filter.mpr ⟨haGood, h⟩)
+  have haQ : windowMk r F - a ∈ irredWindowClasses r n := by
+    by_contra h
+    exact haNotUnion.2 (Finset.mem_filter.mpr ⟨haGood, h⟩)
+  rw [irredWindowClasses, Finset.mem_image] at haP haQ
+  obtain ⟨p, hp, hpa⟩ := haP
+  obtain ⟨q, hq, hqa⟩ := haQ
+  refine ⟨p, hp, q, hq, ?_⟩
+  have hpa' : windowMk r p.1 = a := hpa
+  have hqa' : windowMk r q.1 = windowMk r F - a := hqa
+  rw [targetPairMod, hpa', hqa']
+  ring
+
+/-- 每个目标至少有 $3^k$ 个可逆相遇类（窗口模 $X^{k+1}$）。
+
+构造是 $a=c+Xb$，其中 $c\notin\{0,F(0)\}$，$b$ 遍历次数小于 $k$
+的多项式；不同的 $b$ 给出不同的窗口类。 -/
+theorem card_windowGoodClasses_ge (F : (ZMod 3)[X]) (k : ℕ) :
+    3 ^ k ≤ (windowGoodClasses (k + 1) F).card := by
+  classical
+  obtain ⟨c, hc0, hcF⟩ : ∃ c : ZMod 3, c ≠ 0 ∧ c ≠ F.coeff 0 := by
+    by_cases h1 : F.coeff 0 = 1
+    · refine ⟨2, by decide, ?_⟩
+      rw [h1]
+      decide
+    · exact ⟨1, by decide, Ne.symm h1⟩
+  let B := Polynomial.degreeLT (ZMod 3) k
+  let g : B → windowRing (k + 1) := fun b =>
+    windowMk (k + 1) (C c + X * (b : (ZMod 3)[X]))
+  have hginj : Function.Injective g := by
+    intro b₁ b₂ h
+    have hdvd : (X : (ZMod 3)[X]) ^ (k + 1) ∣
+        (C c + X * (b₁ : (ZMod 3)[X])) -
+          (C c + X * (b₂ : (ZMod 3)[X])) :=
+      AdjoinRoot.mk_eq_mk.mp h
+    have hdiff : (C c + X * (b₁ : (ZMod 3)[X])) -
+          (C c + X * (b₂ : (ZMod 3)[X])) =
+        X * ((b₁ : (ZMod 3)[X]) - (b₂ : (ZMod 3)[X])) := by ring
+    rw [hdiff, pow_succ, mul_comm (X ^ k) X,
+      mul_dvd_mul_iff_left X_ne_zero] at hdvd
+    by_contra hb
+    have hk : 0 < k := by
+      by_contra hk
+      have hk0 : k = 0 := by omega
+      have hb₁zero : (b₁ : (ZMod 3)[X]) = 0 := by
+        by_contra hne
+        have hlt := (natDegree_lt_iff_degree_lt hne).mpr
+          (Polynomial.mem_degreeLT.mp b₁.2)
+        rw [hk0] at hlt
+        omega
+      have hb₂zero : (b₂ : (ZMod 3)[X]) = 0 := by
+        by_contra hne
+        have hlt := (natDegree_lt_iff_degree_lt hne).mpr
+          (Polynomial.mem_degreeLT.mp b₂.2)
+        rw [hk0] at hlt
+        omega
+      exact hb (Subtype.ext (by rw [hb₁zero, hb₂zero]))
+    have hbne : (b₁ : (ZMod 3)[X]) - (b₂ : (ZMod 3)[X]) ≠ 0 := by
+      intro hzero
+      apply hb
+      apply Subtype.ext
+      exact sub_eq_zero.mp hzero
+    have hb₁deg : (b₁ : (ZMod 3)[X]).natDegree < k := by
+      by_cases hb₁zero : (b₁ : (ZMod 3)[X]) = 0
+      · rw [hb₁zero, natDegree_zero]
+        exact hk
+      · exact (natDegree_lt_iff_degree_lt hb₁zero).mpr
+          (Polynomial.mem_degreeLT.mp b₁.2)
+    have hb₂deg : (b₂ : (ZMod 3)[X]).natDegree < k := by
+      by_cases hb₂zero : (b₂ : (ZMod 3)[X]) = 0
+      · rw [hb₂zero, natDegree_zero]
+        exact hk
+      · exact (natDegree_lt_iff_degree_lt hb₂zero).mpr
+          (Polynomial.mem_degreeLT.mp b₂.2)
+    have hdeg : ((b₁ : (ZMod 3)[X]) - (b₂ : (ZMod 3)[X])).natDegree < k :=
+      (natDegree_sub_le _ _).trans_lt (max_lt hb₁deg hb₂deg)
+    exact (not_dvd_of_natDegree_lt hbne (by simpa using hdeg)) hdvd
+  have hgsub : Finset.image g Finset.univ ⊆ windowGoodClasses (k + 1) F := by
+    intro a ha
+    rw [Finset.mem_image] at ha
+    obtain ⟨b, _, haeq⟩ := ha
+    rw [← haeq]
+    have hgood : windowGoodClass (k + 1) F (g b) := by
+      change IsUnit (g b) ∧ IsUnit (windowMk (k + 1) F - g b)
+      have hp0 : (C c + X * (b : (ZMod 3)[X])).coeff 0 ≠ 0 := by
+        simpa using hc0
+      have hq0 : (F - (C c + X * (b : (ZMod 3)[X]))).coeff 0 ≠ 0 := by
+        simpa using sub_ne_zero.mpr hcF.symm
+      constructor
+      · exact isUnit_mk_X_pow_of_constantCoeff_ne_zero hp0
+      · have hunit := isUnit_mk_X_pow_of_constantCoeff_ne_zero
+          (r := k + 1) hq0
+        change IsUnit (windowMk (k + 1) F -
+          windowMk (k + 1) (C c + X * (b : (ZMod 3)[X])))
+        rw [← map_sub]
+        exact hunit
+    unfold windowGoodClasses
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hgood⟩
+
+  have hcardB : Fintype.card B = 3 ^ k := by
+    rw [Fintype.card_congr (Polynomial.degreeLTEquiv (ZMod 3) k).toEquiv,
+      Fintype.card_pi_const, ZMod.card]
+  calc
+    3 ^ k = (Finset.univ : Finset B).card := by simp [hcardB]
+    _ = (Finset.image g Finset.univ).card := by
+      rw [Finset.card_image_of_injective _ hginj]
+    _ ≤ (windowGoodClasses (k + 1) F).card := Finset.card_le_card hgsub
+
+/-- 用 $3^k$ 的显式下界放宽相遇判据。 -/
+theorem exists_targetPairMod_of_missing_card_add_lt_three_pow
+    (r m n : ℕ) (F : (ZMod 3)[X]) (k : ℕ) (hr : r = k + 1)
+    (hcard : (windowPMissing r F m).card + (windowQMissing r F n).card < 3 ^ k) :
+    ∃ p ∈ irredMonicDegreeFinset m, ∃ q ∈ irredMonicDegreeFinset n,
+      targetPairMod r F p.1 q.1 := by
+  subst r
+  apply exists_targetPairMod_of_missing_card_lt
+  exact lt_of_lt_of_le hcard (card_windowGoodClasses_ge F k)
+
 end GoldbachWindow

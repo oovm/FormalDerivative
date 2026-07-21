@@ -460,3 +460,6 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.eq_of_targetPairMod_self
 #print axioms GoldbachWindow.exists_targetPair_of_count_ne_zero
 #print axioms GoldbachWindow.exists_irredMonic_pair_eq_F_of_targetPairCount_ne_zero
+#print axioms GoldbachWindow.exists_targetPairMod_of_missing_card_lt
+#print axioms GoldbachWindow.card_windowGoodClasses_ge
+#print axioms GoldbachWindow.exists_targetPairMod_of_missing_card_add_lt_three_pow
