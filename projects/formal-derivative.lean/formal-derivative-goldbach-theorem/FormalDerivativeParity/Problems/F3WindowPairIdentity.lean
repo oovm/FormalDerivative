@@ -565,6 +565,17 @@ theorem targetPairMod_iff_X_pow_dvd (r : ℕ) (F p q : (ZMod 3)[X]) :
   rw [targetPairMod, ← sub_eq_zero, ← map_add, ← map_sub]
   exact AdjoinRoot.mk_eq_zero
 
+/-- 窗口同余恰好匹配次数小于 $r$ 的全部系数。 -/
+theorem targetPairMod_iff_coeff_eq (r : ℕ) (F p q : (ZMod 3)[X]) :
+    targetPairMod r F p q ↔
+      ∀ d < r, (p + q).coeff d = F.coeff d := by
+  rw [targetPairMod_iff_X_pow_dvd, X_pow_dvd_iff]
+  apply forall_congr'
+  intro d
+  apply imp_congr_right
+  intro _hd
+  rw [coeff_sub, sub_eq_zero]
+
 /-- 两个首一 $n$ 次多项式之差与一个 $n-1$ 次多项式之和的次数小于 $n$。 -/
 theorem natDegree_add_sub_lt_of_monic {n : ℕ} (hn : 0 < n)
     (F q : (ZMod 3)[X]) (hF : F.IsMonicOfDegree n)
