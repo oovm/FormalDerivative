@@ -51,6 +51,61 @@ theorem eval_eulerNumeratorPoly (s : Multiset ℂ) (u : ℂ) :
     (eulerNumeratorPoly s).eval u = (s.map fun c => 1 - c * u).prod := by
   simp [eulerNumeratorPoly, Polynomial.eval_multiset_prod, Multiset.map_map]
 
+/-- 分子最高次项的系数等于 `∏(-α)`，保留所有重数。 -/
+theorem leadingCoeff_eulerNumeratorPoly (s : Multiset ℂ)
+    (hzero : ∀ c ∈ s, c ≠ 0) :
+    (eulerNumeratorPoly s).leadingCoeff = (s.map (-·)).prod := by
+  rw [eulerNumeratorPoly, Polynomial.leadingCoeff_multiset_prod, Multiset.map_map]
+  congr 1
+  apply Multiset.map_congr rfl
+  intro c hc
+  have hc0 := hzero c hc
+  change (1 - Polynomial.C c * Polynomial.X : ℂ[X]).leadingCoeff = -c
+  rw [show (1 - Polynomial.C c * Polynomial.X : ℂ[X]) =
+      -(Polynomial.C c * Polynomial.X) + 1 by ring]
+  rw [Polynomial.leadingCoeff_add_of_degree_lt']
+  · rw [Polynomial.leadingCoeff_neg, Polynomial.leadingCoeff_C_mul_X]
+  · compute_degree!
+    rw [Polynomial.degree_C hc0]
+    exact WithBot.coe_lt_coe.mpr (Nat.zero_lt_succ 0)
+
+/-- 分子次数等于带重数谱的基数（所有逆根非零）。 -/
+theorem natDegree_eulerNumeratorPoly (s : Multiset ℂ)
+    (hzero : ∀ c ∈ s, c ≠ 0) :
+    (eulerNumeratorPoly s).natDegree = s.card := by
+  rw [eulerNumeratorPoly, Polynomial.natDegree_multiset_prod]
+  · rw [Multiset.map_map]
+    have hdeg : ∀ c ∈ s, (1 - Polynomial.C c * Polynomial.X).natDegree = 1 := by
+      intro c hc
+      have hc0 := hzero c hc
+      compute_degree!
+    have hmap : Multiset.map (fun c => (1 - Polynomial.C c * Polynomial.X).natDegree) s =
+        Multiset.map (fun _ => 1) s := Multiset.map_congr rfl hdeg
+    change (Multiset.map (fun c => (1 - Polynomial.C c * Polynomial.X).natDegree) s).sum =
+      s.card
+    rw [hmap]
+    simp
+  · intro hzeroPoly
+    rw [Multiset.mem_map] at hzeroPoly
+    obtain ⟨c, hc, hc0⟩ := hzeroPoly
+    have hcne := hzero c hc
+    apply hcne
+    have := congrArg (fun p : ℂ[X] => p.eval 0) hc0
+    simpa using this
+
+/-- 最高次系数的模长就是全部逆根乘积的模长。 -/
+theorem norm_leadingCoeff_eulerNumeratorPoly (s : Multiset ℂ)
+    (hzero : ∀ c ∈ s, c ≠ 0) :
+    ‖(eulerNumeratorPoly s).leadingCoeff‖ = ‖s.prod‖ := by
+  rw [leadingCoeff_eulerNumeratorPoly s hzero]
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons a s ih =>
+      have ha : a ≠ 0 := hzero a (Multiset.mem_cons_self a s)
+      have hzero' : ∀ c ∈ s, c ≠ 0 := fun c hc =>
+        hzero c (Multiset.mem_cons_of_mem hc)
+      simp [Multiset.map_cons, Multiset.prod_cons, norm_mul, ih hzero']
+
 /-- 重复特征值不被合并：两个 `-3` 给出平方因子 `(1 + 3X)²`。
 椭圆曲线 `y² = x³ − x` 在 `F₉` 上的 ζ 分子就是这种情形。 -/
 theorem eulerNumeratorPoly_double_neg_three :
