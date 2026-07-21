@@ -89,6 +89,14 @@ theorem norm_eq_sqrt_of_powerSum_and_prod {s : Multiset ℂ} {q C : ℝ} {g : �
 
 namespace GeneralFunctionField
 
+/-- 函数方程给出的最高次系数条件可直接替代总乘积条件。 -/
+theorem prod_norm_eq_of_leadingCoeff_eulerNumeratorPoly
+    {s : Multiset ℂ} {q : ℝ} {g : ℕ}
+    (hzero : ∀ c ∈ s, c ≠ 0)
+    (hlc : ‖(eulerNumeratorPoly s).leadingCoeff‖ = q ^ g) :
+    ‖s.prod‖ = q ^ g := by
+  rwa [norm_leadingCoeff_eulerNumeratorPoly s hzero] at hlc
+
 /-- 逐层点数误差直接给出 Frobenius 幂和的复范数界。
 `htrace` 中的负号来自 `N_r=q^r+1−Σα^r`。 -/
 theorem norm_powerSum_le_of_pointCount_bound
