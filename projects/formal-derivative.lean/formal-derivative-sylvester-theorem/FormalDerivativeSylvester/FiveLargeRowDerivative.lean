@@ -3,13 +3,13 @@ import FormalDerivativeSylvester.FiveMinimalLargeRow
 /-!
 # 大点行在 `T'` 中留下的素位幂
 
-设 `σ(T,2e)=P^a C`，其中 `a>0`。Canaday 的互素排斥说明 `P∤σ(T,e)`。
+设 `σ(T,2e)=P^a*C`，其中 `a>0`。Canaday 的互素排斥说明 `P∤σ(T,e)`。
 由 `σ(T,2e)'=T'σ(T,e-1)²`，右侧导数中的 `P` 幂只能来自 `T'`：
 
 * `a` 为偶数时，整个 `P^a` 整除 `T'`；
 * `a` 为奇数时，`P^(a-1)` 整除 `T'`。
 
-这里不要求知道 `C` 的具体分解，只使用原局部方程。
+这里不要求知道 `C` 的具体分解。
 -/
 
 namespace FormalDerivativeSylvester
@@ -18,41 +18,43 @@ open Polynomial
 
 noncomputable section
 
-private theorem first_pow_dvd_derivative_four_pow_of_even
-    (P Q R S : F2Poly) (a b c d : ℕ) (ha : Even a) :
-    P ^ a ∣ derivative (P ^ a * Q ^ b * R ^ c * S ^ d) := by
-  have hda : derivative (P ^ a) = 0 := derivative_pow_of_even P ha
-  rw [derivative_four_pow_expand, hda]
+private theorem pow_pred_dvd_derivative_pow_any (P : F2Poly) (a : ℕ) :
+    P ^ (a - 1) ∣ derivative (P ^ a) := by
+  by_cases ha : Even a
+  · rw [derivative_pow_of_even P ha]
+    exact dvd_zero _
+  · have ho : Odd a := Nat.not_even_iff_odd.mp ha
+    rw [derivative_pow_of_odd P ho]
+    exact dvd_mul_right _ _
+
+private theorem even_pow_dvd_derivative_mul
+    (P C : F2Poly) (a : ℕ) (ha : Even a) :
+    P ^ a ∣ derivative (P ^ a * C) := by
+  rw [derivative_mul, derivative_pow_of_even P ha]
   simp only [zero_mul, zero_add]
+  exact dvd_mul_right (P ^ a) (derivative C)
+
+private theorem pred_pow_dvd_derivative_mul (P C : F2Poly) (a : ℕ) :
+    P ^ (a - 1) ∣ derivative (P ^ a * C) := by
+  rw [derivative_mul]
   apply dvd_add
-  · apply dvd_add
-    · exact ⟨derivative (Q ^ b) * R ^ c * S ^ d, by ring⟩
-    · exact ⟨Q ^ b * derivative (R ^ c) * S ^ d, by ring⟩
-  · exact ⟨Q ^ b * R ^ c * derivative (S ^ d), by ring⟩
+  · exact dvd_mul_of_dvd_left (pow_pred_dvd_derivative_pow_any P a) C
+  · have hsub : P ^ (a - 1) ∣ P ^ a := pow_dvd_pow P (Nat.sub_le a 1)
+    exact dvd_mul_of_dvd_left hsub (derivative C)
 
-private theorem first_pred_pow_dvd_derivative_four_pow
-    (P Q R S : F2Poly) (a b c d : ℕ) :
-    P ^ (a - 1) ∣ derivative (P ^ a * Q ^ b * R ^ c * S ^ d) := by
-  have hprod := pred_four_pow_dvd_derivative_four_pow P Q R S a b c d
-  have hmove : P ^ (a - 1) ∣
-      P ^ (a - 1) * Q ^ (b - 1) * R ^ (c - 1) * S ^ (d - 1) := by
-    refine ⟨Q ^ (b - 1) * R ^ (c - 1) * S ^ (d - 1), ?_⟩
-    ring
-  exact dvd_trans hmove hprod
-
-theorem pow_dvd_derivative_T_of_dvd_derivative_rhs
-    {P Q R S T : F2Poly} {e a b c d k : ℕ}
+/-- 从右侧乘积的导数整除传到 `T'`，消去与 `P` 互素的几何和平方。 -/
+theorem large_row_pow_dvd_derivative_T_of_dvd_rhs
+    {P C T : F2Poly} {e a k : ℕ}
     (hT : Irreducible T) (hTM : T.Monic)
     (hP : Irreducible P) (hPM : P.Monic) (hTP : T ≠ P)
     (he0 : 0 < e) (ha0 : 0 < a)
-    (hEqT : geomSum T (2 * e) = P ^ a * Q ^ b * R ^ c * S ^ d)
-    (hdiv : P ^ k ∣ derivative (P ^ a * Q ^ b * R ^ c * S ^ d)) :
+    (hEqT : geomSum T (2 * e) = P ^ a * C)
+    (hdiv : P ^ k ∣ derivative (P ^ a * C)) :
     P ^ k ∣ derivative T := by
   have hPprime := prime_of_irreducible hP
   have hPdivS : P ∣ geomSum T (2 * e) := by
     rw [hEqT]
-    have hPa : P ∣ P ^ a := dvd_pow_self P (by omega)
-    exact ((hPa.mul_right _).mul_right _).mul_right _
+    exact dvd_mul_of_dvd_left (dvd_pow_self P (by omega)) C
   have hnotPG : ¬ P ∣ evenGeomSum T e := by
     intro hPG
     exact eq_self_of_dvd_geomSum_and_evenGeomSum
@@ -80,25 +82,25 @@ theorem pow_dvd_derivative_T_of_dvd_derivative_rhs
 
 /-- 偶数指数时，完整的 `P^a` 留在 `T'` 中。 -/
 theorem large_row_even_exponent_pow_dvd_derivative_T
-    {P Q R S T : F2Poly} {e a b c d : ℕ}
+    {P C T : F2Poly} {e a : ℕ}
     (hT : Irreducible T) (hTM : T.Monic)
     (hP : Irreducible P) (hPM : P.Monic) (hTP : T ≠ P)
     (he0 : 0 < e) (ha0 : 0 < a) (ha : Even a)
-    (hEqT : geomSum T (2 * e) = P ^ a * Q ^ b * R ^ c * S ^ d) :
+    (hEqT : geomSum T (2 * e) = P ^ a * C) :
     P ^ a ∣ derivative T :=
-  pow_dvd_derivative_T_of_dvd_derivative_rhs hT hTM hP hPM hTP he0 ha0 hEqT
-    (first_pow_dvd_derivative_four_pow_of_even P Q R S a b c d ha)
+  large_row_pow_dvd_derivative_T_of_dvd_rhs
+    hT hTM hP hPM hTP he0 ha0 hEqT (even_pow_dvd_derivative_mul P C a ha)
 
 /-- 奇数指数时，`P^(a-1)` 留在 `T'` 中。 -/
 theorem large_row_odd_exponent_pred_pow_dvd_derivative_T
-    {P Q R S T : F2Poly} {e a b c d : ℕ}
+    {P C T : F2Poly} {e a : ℕ}
     (hT : Irreducible T) (hTM : T.Monic)
     (hP : Irreducible P) (hPM : P.Monic) (hTP : T ≠ P)
     (he0 : 0 < e) (ha0 : 0 < a)
-    (hEqT : geomSum T (2 * e) = P ^ a * Q ^ b * R ^ c * S ^ d) :
+    (hEqT : geomSum T (2 * e) = P ^ a * C) :
     P ^ (a - 1) ∣ derivative T :=
-  pow_dvd_derivative_T_of_dvd_derivative_rhs hT hTM hP hPM hTP he0 ha0 hEqT
-    (first_pred_pow_dvd_derivative_four_pow P Q R S a b c d)
+  large_row_pow_dvd_derivative_T_of_dvd_rhs
+    hT hTM hP hPM hTP he0 ha0 hEqT (pred_pow_dvd_derivative_mul P C a)
 
 end
 
