@@ -97,6 +97,33 @@ theorem prod_norm_eq_of_leadingCoeff_eulerNumeratorPoly
     ‖s.prod‖ = q ^ g := by
   rwa [norm_leadingCoeff_eulerNumeratorPoly s hzero] at hlc
 
+/-- 标准函数方程的系数对称形式给出最高次系数 `q^g`。 -/
+theorem leadingCoeff_eq_pow_of_coeff_symm
+    {P : Polynomial ℂ} {q : ℝ} {g : ℕ}
+    (hdeg : P.natDegree = 2 * g) (h0 : P.coeff 0 = 1)
+    (hsym : ∀ i ≤ 2 * g,
+      P.coeff (2 * g - i) = (q : ℂ) ^ (g - i) * P.coeff i) :
+    P.leadingCoeff = (q : ℂ) ^ g := by
+  rw [Polynomial.leadingCoeff, hdeg]
+  have h := hsym 0 (Nat.zero_le _)
+  simpa [h0] using h
+
+/-- 函数方程的系数对称形式给出总乘积模长 `q^g`。 -/
+theorem prod_norm_eq_of_coeff_symm
+    {s : Multiset ℂ} {q : ℝ} {g : ℕ} (hq : 0 ≤ q)
+    (hzero : ∀ c ∈ s, c ≠ 0)
+    (hdeg : (eulerNumeratorPoly s).natDegree = 2 * g)
+    (h0 : (eulerNumeratorPoly s).coeff 0 = 1)
+    (hsym : ∀ i ≤ 2 * g,
+      (eulerNumeratorPoly s).coeff (2 * g - i) =
+        (q : ℂ) ^ (g - i) * (eulerNumeratorPoly s).coeff i) :
+    ‖s.prod‖ = q ^ g := by
+  have hlc : (eulerNumeratorPoly s).leadingCoeff = (q : ℂ) ^ g :=
+    leadingCoeff_eq_pow_of_coeff_symm hdeg h0 hsym
+  have hnorm : ‖(eulerNumeratorPoly s).leadingCoeff‖ = q ^ g := by
+    rw [hlc, Complex.norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hq]
+  exact prod_norm_eq_of_leadingCoeff_eulerNumeratorPoly hzero hnorm
+
 /-- 逐层点数误差直接给出 Frobenius 幂和的复范数界。
 `htrace` 中的负号来自 `N_r=q^r+1−Σα^r`。 -/
 theorem norm_powerSum_le_of_pointCount_bound
