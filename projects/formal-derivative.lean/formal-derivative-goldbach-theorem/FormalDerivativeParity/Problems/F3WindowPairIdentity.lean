@@ -798,4 +798,119 @@ theorem exists_targetPairMod_of_missing_card_add_lt_three_pow
   apply exists_targetPairMod_of_missing_card_lt
   exact lt_of_lt_of_le hcard (card_windowGoodClasses_ge F k)
 
+/-- 平凡字符项以外的单个 \((\chi,\psi)\) 项。 -/
+def targetPairCharacterTerm (r m n : ℕ) (F : (ZMod 3)[X])
+    (z : MulChar (windowRing r) ℂ × MulChar (windowRing r) ℂ) : ℂ :=
+  irredCharSum r m z.1 * irredCharSum r n z.2⁻¹ *
+    targetJacobiSum r F z.1 z.2
+
+/-- 所有非平凡字符对 \((\chi,\psi)\ne(1,1)\) 的修正项。 -/
+def targetNontrivialPairSum (r m n : ℕ) (F : (ZMod 3)[X]) : ℂ :=
+  ∑ z ∈ (Finset.univ ×ˢ Finset.univ).erase
+    (1, 1), targetPairCharacterTerm r m n F z
+
+/-- 任意目标的平凡主项 \(I_mI_nG_F\)。 -/
+def targetPairMainTerm (r m n : ℕ) (F : (ZMod 3)[X]) : ℂ :=
+  ((irredMonicDegreeFinset m).card : ℂ) *
+    ((irredMonicDegreeFinset n).card : ℂ) *
+    (windowGoodClasses r F).card
+
+/-- 平凡字符对的 Jacobi 和就是好类数 \(G_F\)。 -/
+theorem targetJacobiSum_one_one (r : ℕ) (F : (ZMod 3)[X]) :
+    targetJacobiSum r F 1 1 = (windowGoodClasses r F).card := by
+  classical
+  have hpoint : ∀ a : windowRing r,
+      (1 : MulChar (windowRing r) ℂ)⁻¹ a *
+          (1 : MulChar (windowRing r) ℂ) (windowMk r F - a) =
+        if windowGoodClass r F a then 1 else 0 := by
+    intro a
+    by_cases ha : IsUnit a
+    · by_cases hFa : IsUnit (windowMk r F - a)
+      · rw [inv_one, MulChar.one_apply ha, MulChar.one_apply hFa]
+        simp [windowGoodClass, ha, hFa]
+      · rw [inv_one, MulChar.map_nonunit (1 : MulChar (windowRing r) ℂ) hFa,
+          mul_zero]
+        simp [windowGoodClass, ha, hFa]
+    · rw [inv_one, MulChar.map_nonunit (1 : MulChar (windowRing r) ℂ) ha,
+        zero_mul]
+      simp [windowGoodClass, ha]
+  calc
+    targetJacobiSum r F 1 1 = ∑ a : windowRing r,
+        if windowGoodClass r F a then (1 : ℂ) else 0 := by
+      rw [targetJacobiSum]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [hpoint a]
+    _ = (windowGoodClasses r F).card := by
+      rw [windowGoodClasses, Finset.sum_boole]
+
+/-- **任意目标的主项加非平凡修正**。 -/
+theorem targetPairCount_eq_main_add_nontrivial (r m n : ℕ)
+    (F : (ZMod 3)[X]) (hm : 1 < m) (hn : 1 < n) :
+    (Fintype.card (windowRing r)ˣ : ℂ) ^ 2 * targetPairCount r F m n =
+      targetPairMainTerm r m n F + targetNontrivialPairSum r m n F := by
+  classical
+  let s : Finset (MulChar (windowRing r) ℂ × MulChar (windowRing r) ℂ) :=
+    Finset.univ ×ˢ Finset.univ
+  let f := targetPairCharacterTerm r m n F
+  have hone : f (1, 1) = targetPairMainTerm r m n F := by
+    simp only [f, targetPairCharacterTerm, inv_one]
+    rw [irredCharSum_one r m hm, irredCharSum_one r n hn,
+      targetJacobiSum_one_one]
+    exact rfl
+  have hmem : (1, 1) ∈ s := by simp [s]
+  rw [targetPairCount_eq_double_character_sum r m n F hm hn]
+  change (∑ χ ∈ Finset.univ, ∑ ψ ∈ Finset.univ, f (χ, ψ)) = _
+  rw [← Finset.sum_product]
+  change ∑ z ∈ s, f z = targetPairMainTerm r m n F + ∑ z ∈ s.erase (1, 1), f z
+  rw [← hone, ← Finset.add_sum_erase s f hmem]
+
+/-- 非平凡修正严格小于主项时，窗口配对计数非零。 -/
+theorem targetPairCount_ne_zero_of_norm_nontrivial_lt_main
+    (r m n : ℕ) (F : (ZMod 3)[X]) (hm : 1 < m) (hn : 1 < n)
+    (hbound : ‖targetNontrivialPairSum r m n F‖ <
+      ((irredMonicDegreeFinset m).card *
+        (irredMonicDegreeFinset n).card *
+        (windowGoodClasses r F).card : ℝ)) :
+    targetPairCount r F m n ≠ 0 := by
+  classical
+  have hid := targetPairCount_eq_main_add_nontrivial r m n F hm hn
+  intro hc
+  rw [hc, mul_zero] at hid
+  have hmain : targetPairMainTerm r m n F = -targetNontrivialPairSum r m n F :=
+    eq_neg_of_add_eq_zero_left hid.symm
+  have hnorm : ‖targetPairMainTerm r m n F‖ =
+      ‖targetNontrivialPairSum r m n F‖ := by
+    rw [hmain, norm_neg]
+  have hmainNorm : ‖targetPairMainTerm r m n F‖ =
+      ((irredMonicDegreeFinset m).card *
+        (irredMonicDegreeFinset n).card *
+        (windowGoodClasses r F).card : ℝ) := by
+    unfold targetPairMainTerm
+    rw [Complex.norm_mul, Complex.norm_mul, Complex.norm_natCast,
+      Complex.norm_natCast, Complex.norm_natCast]
+  rw [hmainNorm] at hnorm
+  exact (lt_irrefl _ (hnorm ▸ hbound))
+
+/-- **任意目标的条件性终点闭合**：只要满窗口非平凡修正小于主项，
+就得到精确的 $(n-1,n)$ 双不可约表示。 -/
+theorem exists_irredMonic_pair_eq_F_of_norm_nontrivial_lt_main
+    {n : ℕ} (hn : 2 < n) {F : (ZMod 3)[X]}
+    (hF : F.Monic) (hFd : F.natDegree = n)
+    (hbound : ‖targetNontrivialPairSum n (n - 1) n F‖ <
+      ((irredMonicDegreeFinset (n - 1)).card *
+        (irredMonicDegreeFinset n).card *
+        (windowGoodClasses n F).card : ℝ)) :
+    ∃ p q : (ZMod 3)[X],
+      p.Monic ∧ p.natDegree = n - 1 ∧ Irreducible p ∧
+      q.Monic ∧ q.natDegree = n ∧ Irreducible q ∧ p + q = F := by
+  have hnpos : 0 < n := by omega
+  have hmlt : 1 < n - 1 := by omega
+  have hnlt : 1 < n := by omega
+  have hc : targetPairCount n F (n - 1) n ≠ 0 :=
+    targetPairCount_ne_zero_of_norm_nontrivial_lt_main
+      n (n - 1) n F hmlt hnlt hbound
+  exact exists_irredMonic_pair_eq_F_of_targetPairCount_ne_zero
+    hnpos hF hFd hc
+
 end GoldbachWindow
