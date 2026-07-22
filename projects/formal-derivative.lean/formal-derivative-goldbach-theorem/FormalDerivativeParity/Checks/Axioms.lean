@@ -464,3 +464,7 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.exists_targetPairMod_of_missing_card_lt
 #print axioms GoldbachWindow.card_windowGoodClasses_ge
 #print axioms GoldbachWindow.exists_targetPairMod_of_missing_card_add_lt_three_pow
+#print axioms GoldbachWindow.targetJacobiSum_one_one
+#print axioms GoldbachWindow.targetPairCount_eq_main_add_nontrivial
+#print axioms GoldbachWindow.targetPairCount_ne_zero_of_norm_nontrivial_lt_main
+#print axioms GoldbachWindow.exists_irredMonic_pair_eq_F_of_norm_nontrivial_lt_main
