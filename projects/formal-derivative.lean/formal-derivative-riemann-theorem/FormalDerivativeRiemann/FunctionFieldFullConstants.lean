@@ -1,5 +1,5 @@
 import FormalDerivativeRiemann.FunctionFieldZetaEulerGeneral
-import FormalDerivativeElementary.FunctionField.RiemannRochFinite
+import FormalDerivativeElementary.FunctionField.RiemannInequalityUnconditional
 import FormalDerivative.Algebra.FunctionFieldTwoChartH1
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 
@@ -168,11 +168,67 @@ theorem twoChartH0_eq_span_one_of_fullConstantField
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact Submodule.mem_inf.mpr ⟨(twoChartB0 F K).one_mem, (twoChartBInf F K).one_mem⟩
 
+/-- 两图 `H0` 包含于完整位置的 `L(0)`。 -/
+theorem twoChartH0_le_riemannRochSpace_zero :
+    twoChartH0 F K ≤ riemannRochSpace F K 0 := by
+  intro z hz
+  obtain ⟨hz0, hzinf⟩ := Submodule.mem_inf.mp hz
+  exact mem_riemannRochSpace_zero_of_mem_twoChartB0 F K hz0 hzinf
+
 /-- 完整常数域下 `finrank H0 = 1`，可直接接入算术 genus 与 `H1` 的等式。 -/
 theorem twoChartH0_finrank_of_fullConstantField
     (hfull : FullConstantField F K) : Module.finrank F (twoChartH0 F K) = 1 := by
   rw [twoChartH0_eq_span_one_of_fullConstantField F K hfull]
   exact finrank_span_singleton (K := F) (V := K) one_ne_zero
+
+/-- 完整常数域下 `L(0)` 的维数也为 `1`。
+
+`H0 ≤ L(0)` 给出有限维性，而 `L(0)` 的每个元素在所有位置非负，
+特别属于两图整数环，故反向包含成立。 -/
+theorem riemannRochSpace_zero_eq_twoChartH0_of_fullConstantField
+    (hfull : FullConstantField F K) :
+    riemannRochSpace F K 0 = twoChartH0 F K := by
+  apply le_antisymm ?_ (twoChartH0_le_riemannRochSpace_zero F K)
+  intro z hz
+  by_cases hz0 : z = 0
+  · subst z; exact (twoChartH0 F K).zero_mem
+  · have hall := (mem_riemannRochSpace_iff F K hz0).mp hz
+    have hfinite : ∀ P : FinitePlace F K, 0 ≤ placeOrder F K P z := by
+      intro P
+      have h := hall (Sum.inl P)
+      rw [placeOrderFull_inl] at h
+      simpa using h
+    have hinf : ∀ Q : InfinityPlace F K, 0 ≤ infinityOrder F K Q z := by
+      intro Q
+      have h := hall (Sum.inr Q)
+      rw [placeOrderFull_inr] at h
+      simpa using h
+    have hzB0 : z ∈ twoChartB0 F K := by
+      rw [mem_twoChartB0]
+      exact isIntegral_of_forall_placeOrder_nonneg F K hfinite
+    have hzBInf : z ∈ twoChartBInf F K := by
+      rw [mem_twoChartBInf]
+      exact IsIntegralClosure.isIntegral_iff.mpr
+        (IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one K z
+          (fun Q => (infinityOrder_nonneg_iff_valuation_le_one F K Q hz0).mp (hinf Q)))
+    exact Submodule.mem_inf.mpr ⟨hzB0, hzBInf⟩
+
+/-- 完整常数域下 Riemann 不等式的 `L(0)` 常数条件自动成立。 -/
+theorem riemannRochSpace_zero_finrank_of_fullConstantField
+    (hfull : FullConstantField F K) :
+    Module.finrank F ↥(riemannRochSpace F K 0) = 1 := by
+  rw [riemannRochSpace_zero_eq_twoChartH0_of_fullConstantField F K hfull]
+  exact twoChartH0_finrank_of_fullConstantField F K hfull
+
+/-- 完整常数域下的无条件 Riemann 不等式。 -/
+theorem riemannInequality_of_fullConstantField
+    (hfull : FullConstantField F K) (D : Place F K →₀ ℤ)
+    (hD : ∀ P, 0 ≤ D P)
+    (hred : ∀ P, truePlaceDegree F K P = 0 → D P ≤ 0) :
+    Module.finrank F ↥(riemannRochSpace F K D) ≤
+      (trueDegreeOf F K D).toNat + 1 :=
+  riemannInequality_unconditional F K
+    (riemannRochSpace_zero_finrank_of_fullConstantField F K hfull) D hD hred
 
 /-- 完整常数域下，两图算术 genus 等于 `H¹` 的维数。 -/
 theorem twoChartArithmeticGenus_eq_finrank_H1_of_fullConstantField
