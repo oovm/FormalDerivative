@@ -143,6 +143,7 @@ import FormalDerivativeSchanuel.Positive.PellarinPoles
 import FormalDerivativeSchanuel.Positive.ResidueLinearElimination
 import FormalDerivativeSchanuel.Positive.PellarinResidueLinear
 import FormalDerivativeSchanuel.Positive.PellarinFormalEval
+import FormalDerivativeSchanuel.Positive.PellarinInfiniteIdentity
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
 import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaDescent
@@ -1564,3 +1565,4 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.PellarinFormalEval.tendsto_weighted_pellarin_range_sum
 #print axioms FormalDerivativeSchanuel.Kubota.minimalRelation_isEigenWith
 #print axioms FormalDerivativeSchanuel.Kubota.exists_minimalRelation_of_relation
+#print axioms FormalDerivativeSchanuel.Positive.PellarinInfiniteIdentity.eval_c_eq_sum_mul_pellarinLInf
