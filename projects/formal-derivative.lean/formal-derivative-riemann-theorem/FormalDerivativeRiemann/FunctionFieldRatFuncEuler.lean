@@ -1,6 +1,7 @@
 import FormalDerivativeRiemann.FunctionFieldZetaEulerGeneral
 import FormalDerivativeRiemann.PlaceResiduePoints
 import FormalDerivativeRiemann.FunctionFieldZetaEulerClosedForm
+import FormalDerivativeRiemann.FunctionFieldZetaEulerRH
 import FormalDerivative.Algebra.FunctionFieldRatFuncMasonInfinity
 import FormalDerivative.Algebra.FunctionFieldRatFuncPlace
 import FormalDerivativeRiemann.EulerProductP1
@@ -280,6 +281,17 @@ theorem placeModelPointCount_ratFunc (p : ℕ) [Fact p.Prime] [CharP F p] [Finit
     push_cast
     ring
   exact_mod_cast hcast
+
+/-- `P¹` 的有理 ζ 分子为空乘积，因此非极点处没有零点。 -/
+theorem placeZetaFun_ratFunc_ne_zero (q u : ℂ)
+    (hq : q = (Fintype.card F : ℂ)) (hu : u ≠ 1) (huq : q * u ≠ 1) :
+    placeZetaFun (∅ : Multiset ℂ) q u ≠ 0 := by
+  have hq' : q = (Fintype.card F : ℂ) := hq
+  subst q
+  unfold placeZetaFun
+  simp only [Multiset.map_zero, Multiset.prod_zero, ne_eq]
+  apply div_ne_zero one_ne_zero
+  exact mul_ne_zero (sub_ne_zero.mpr hu.symm) (sub_ne_zero.mpr huq.symm)
 
 /-- `P¹` 的 Euler 移位对数导数等于 `1/(1-u) + q/(1-qu)`。 -/
 theorem placeLogDerivShift_ratFunc :
