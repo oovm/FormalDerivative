@@ -175,5 +175,6 @@ import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaNormalize
 import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
 import FormalDerivativeSchanuel.Positive.KubotaEvaluation
+import FormalDerivativeSchanuel.Positive.KubotaMinimalRelation
 import FormalDerivativeSchanuel.Positive.RatFuncDegreeEigen
 import FormalDerivativeSchanuel.Positive.PellarinKubotaInstance
