@@ -1076,4 +1076,107 @@ theorem missingClassCharSum_normSq_sum (r : ℕ)
   rw [hleft] at hre
   exact hre.trans (by norm_cast)
 
+/-- 由非平凡特征和的统一上界控制缺失类数的二阶矩形式。
+
+这里保留最显式的常数：$s$ 是非平凡字符集，$\varphi=|R_r^\times|$，
+$I_d$ 是该次数不可约式总数。结论为
+$$I_d^2|M|\le |s|\,\varphi\,B^2.$$ -/
+theorem irredCard_sq_mul_missingCard_le_of_char_bound
+    (r d : ℕ) (M : Finset (windowRing r)) (hd : 1 < d)
+    (hMunit : ∀ a ∈ M, IsUnit a)
+    (hMmissing : ∀ a ∈ M, a ∉ irredWindowClasses r d)
+    (B : ℝ) (hB : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r d χ‖ ≤ B) :
+    ((irredMonicDegreeFinset d).card : ℝ) ^ 2 * (M.card : ℝ) ≤
+      ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+        (Fintype.card (windowRing r)ˣ : ℝ) * B ^ 2 := by
+  classical
+  let s := Finset.univ.erase (1 : MulChar (windowRing r) ℂ)
+  let A : MulChar (windowRing r) ℂ → ℂ := irredCharSum r d
+  let S : MulChar (windowRing r) ℂ → ℂ := missingClassCharSum r M
+  let I : ℝ := (irredMonicDegreeFinset d).card
+  let μ : ℝ := (M.card : ℝ)
+  let φ : ℝ := (Fintype.card (windowRing r)ˣ : ℝ)
+  have hid := irredCard_mul_missingCard_add_nontrivial r d M hd hMunit hMmissing
+  have hre := congrArg Complex.re hid
+  rw [Complex.add_re, Complex.re_sum] at hre
+  have hmainre : ((irredMonicDegreeFinset d).card : ℂ) * (M.card : ℂ) =
+      (((irredMonicDegreeFinset d).card * M.card : ℕ) : ℂ) := by
+    norm_cast
+  rw [hmainre] at hre
+  norm_cast at hre
+  have hzero : I * μ + ∑ χ ∈ s, (A χ * S χ).re = 0 := by
+    have hI : I = (irredMonicDegreeFinset d).card := rfl
+    have hμ : μ = (M.card : ℝ) := rfl
+    have hs : s = Finset.univ.erase (1 : MulChar (windowRing r) ℂ) := rfl
+    have hA : A = irredCharSum r d := rfl
+    have hS : S = missingClassCharSum r M := rfl
+    rw [hI, hμ, hs]
+    simp_rw [hA, hS]
+    exact_mod_cast hre
+  have hsum : I * μ = ∑ χ ∈ s, -(A χ * S χ).re := by
+    calc
+      I * μ = -∑ χ ∈ s, (A χ * S χ).re := eq_neg_of_add_eq_zero_left hzero
+      _ = ∑ χ ∈ s, -(A χ * S χ).re := by rw [Finset.sum_neg_distrib]
+  have hleabs : ∀ χ ∈ s, -(A χ * S χ).re ≤ ‖A χ‖ * ‖S χ‖ := by
+    intro χ _
+    have h₁ : -(A χ * S χ).re ≤ |(A χ * S χ).re| := neg_le_abs _
+    have h₂ : |(A χ * S χ).re| ≤ ‖A χ * S χ‖ := Complex.abs_re_le_norm _
+    rw [Complex.norm_mul] at h₂
+    exact h₁.trans h₂
+  have hC : I * μ ≤ ∑ χ ∈ s, ‖A χ‖ * ‖S χ‖ := by
+    rw [hsum]
+    exact Finset.sum_le_sum hleabs
+  have hInonneg : 0 ≤ I := by positivity
+  have hμnonneg : 0 ≤ μ := by positivity
+  have hCnonneg : 0 ≤ ∑ χ ∈ s, ‖A χ‖ * ‖S χ‖ := by
+    apply Finset.sum_nonneg
+    intro χ _
+    exact mul_nonneg (norm_nonneg _) (norm_nonneg _)
+  have hsq : (I * μ) ^ 2 ≤
+      (∑ χ ∈ s, ‖A χ‖ ^ 2) * ∑ χ ∈ s, ‖S χ‖ ^ 2 := by
+    have hself : (I * μ) ^ 2 ≤ (∑ χ ∈ s, ‖A χ‖ * ‖S χ‖) ^ 2 := by
+      simpa only [pow_two] using
+        mul_self_le_mul_self (mul_nonneg hInonneg hμnonneg) hC
+    exact hself.trans
+      (Finset.sum_mul_sq_le_sq_mul_sq s (fun χ => ‖A χ‖) (fun χ => ‖S χ‖))
+  have hAsq : ∀ χ ∈ s, ‖A χ‖ ^ 2 ≤ B ^ 2 := by
+    intro χ hχ
+    exact pow_le_pow_left₀ (norm_nonneg _)
+      (hB χ (Finset.mem_erase.mp hχ).1) 2
+  have hA : (∑ χ ∈ s, ‖A χ‖ ^ 2) ≤ (s.card : ℝ) * B ^ 2 := by
+    calc
+      _ ≤ ∑ _χ ∈ s, B ^ 2 := Finset.sum_le_sum hAsq
+      _ = (s.card : ℝ) * B ^ 2 := by simp [nsmul_eq_mul]
+  have hSall : ∑ χ : MulChar (windowRing r) ℂ, ‖S χ‖ ^ 2 = φ * μ := by
+    have hparse := missingClassCharSum_normSq_sum r M hMunit
+    simpa only [S, Complex.normSq_eq_norm_sq, φ, μ, Nat.cast_mul] using hparse
+  have hS : (∑ χ ∈ s, ‖S χ‖ ^ 2) ≤ φ * μ := by
+    calc
+      _ ≤ ∑ χ : MulChar (windowRing r) ℂ, ‖S χ‖ ^ 2 := by
+        apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ s)
+        intro χ _ _
+        exact sq_nonneg _
+      _ = φ * μ := hSall
+  have hprod : (∑ χ ∈ s, ‖A χ‖ ^ 2) * (∑ χ ∈ s, ‖S χ‖ ^ 2) ≤
+      ((s.card : ℝ) * B ^ 2) * (φ * μ) := by
+    exact mul_le_mul hA hS (Finset.sum_nonneg fun χ _ => sq_nonneg _)
+      (mul_nonneg (Nat.cast_nonneg _) (sq_nonneg B))
+  have hraw : (I ^ 2 * μ) * μ ≤ ((s.card : ℝ) * φ * B ^ 2) * μ := by
+    have := hsq.trans hprod
+    nlinarith only [this]
+  have hfinal : I ^ 2 * μ ≤ (s.card : ℝ) * φ * B ^ 2 := by
+    by_cases hμ0 : μ = 0
+    · rw [hμ0, mul_zero]
+      exact mul_nonneg
+        (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+        (sq_nonneg B)
+    · have hμpos : 0 < μ := lt_of_le_of_ne hμnonneg (Ne.symm hμ0)
+      nlinarith only [hraw, hμpos, sq_nonneg μ]
+  have hI : I = (irredMonicDegreeFinset d).card := rfl
+  have hμ : μ = (M.card : ℝ) := rfl
+  have hs : s = Finset.univ.erase (1 : MulChar (windowRing r) ℂ) := rfl
+  have hφ : φ = (Fintype.card (windowRing r)ˣ : ℝ) := rfl
+  simpa only [hI, hμ, hs, hφ] using hfinal
+
 end GoldbachWindow
