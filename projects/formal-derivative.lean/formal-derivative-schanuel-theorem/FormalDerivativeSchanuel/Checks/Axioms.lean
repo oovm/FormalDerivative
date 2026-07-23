@@ -152,6 +152,7 @@ import FormalDerivativeSchanuel.Positive.KubotaEliminate
 import FormalDerivativeSchanuel.Positive.KubotaNormalize
 import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
 import FormalDerivativeSchanuel.Positive.KubotaEvaluation
+import FormalDerivativeSchanuel.Positive.KubotaMinimalRelation
 import FormalDerivativeSchanuel.Positive.RatFuncDegreeEigen
 import FormalDerivativeSchanuel.Positive.PellarinKubotaInstance
 import FormalDerivativeSchanuel.SixExponentials.Basic
@@ -1561,3 +1562,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.PellarinFormalEval.orbit_remainder_order
 #print axioms FormalDerivativeSchanuel.Positive.PellarinFormalEval.orbit_remainder_tendsto_zero
 #print axioms FormalDerivativeSchanuel.Positive.PellarinFormalEval.tendsto_weighted_pellarin_range_sum
+#print axioms FormalDerivativeSchanuel.Kubota.minimalRelation_isEigenWith
+#print axioms FormalDerivativeSchanuel.Kubota.exists_minimalRelation_of_relation
