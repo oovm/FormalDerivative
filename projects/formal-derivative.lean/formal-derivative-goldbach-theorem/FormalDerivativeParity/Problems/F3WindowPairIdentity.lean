@@ -913,4 +913,167 @@ theorem exists_irredMonic_pair_eq_F_of_norm_nontrivial_lt_main
   exact exists_irredMonic_pair_eq_F_of_targetPairCount_ne_zero
     hnpos hF hFd hc
 
+/-- 剩余类 $a$ 中该次数的不可约代表数（复计数）。 -/
+def irredClassCount (r d : ℕ) (a : windowRing r) : ℂ :=
+  ∑ p ∈ irredMonicDegreeFinset d,
+    if windowMk r p.1 = a then 1 else 0
+
+/-- 缺失类集合上的 Fourier 和 $\sum_{a\in M}\chi^{-1}(a)$。 -/
+def missingClassCharSum (r : ℕ) (M : Finset (windowRing r))
+    (χ : MulChar (windowRing r) ℂ) : ℂ :=
+  ∑ a ∈ M, χ⁻¹ a
+
+/-- 缺失类上的正交性总和为零，并分离平凡字符项。 -/
+theorem irredCard_mul_missingCard_add_nontrivial (r d : ℕ)
+    (M : Finset (windowRing r)) (hd : 1 < d)
+    (hMunit : ∀ a ∈ M, IsUnit a)
+    (hMmissing : ∀ a ∈ M, a ∉ irredWindowClasses r d) :
+    ((irredMonicDegreeFinset d).card * M.card : ℂ) +
+      ∑ χ ∈ (Finset.univ.erase (1 : MulChar (windowRing r) ℂ)),
+        irredCharSum r d χ * missingClassCharSum r M χ = 0 := by
+  classical
+  let φ : ℂ := Fintype.card (windowRing r)ˣ
+  have hzero : ∀ a ∈ M, irredClassCount r d a = 0 := by
+    intro a ha
+    rw [irredClassCount]
+    apply Finset.sum_eq_zero
+    intro p hp
+    have hne : windowMk r p.1 ≠ a := by
+      intro hpa
+      apply hMmissing a ha
+      rw [irredWindowClasses, Finset.mem_image]
+      exact ⟨p, hp, hpa⟩
+    rw [ite_eq_right hne]
+  have hpoint : ∀ a ∈ M, ∀ p ∈ irredMonicDegreeFinset d,
+      ∑ χ : MulChar (windowRing r) ℂ,
+        χ (windowMk r p.1) * χ⁻¹ a =
+      if windowMk r p.1 = a then φ else 0 := by
+    intro a ha p hp
+    let U : (windowRing r)ˣ := irredWindowUnit p hp hd
+    have hU : (U : windowRing r) = windowMk r p.1 :=
+      irredWindowUnit_val p hp hd
+    rw [← hU]
+    simpa [eq_comm, φ] using sum_mulChar_unit_apply_mul_inv_eq U a
+  have horth :
+      ∑ χ : MulChar (windowRing r) ℂ,
+        irredCharSum r d χ * missingClassCharSum r M χ = 0 := by
+    calc
+      _ = ∑ χ : MulChar (windowRing r) ℂ,
+            ∑ p ∈ irredMonicDegreeFinset d, ∑ a ∈ M,
+              χ (windowMk r p.1) * χ⁻¹ a := by
+          apply Finset.sum_congr rfl
+          intro χ _
+          rw [irredCharSum, missingClassCharSum, Finset.sum_mul_sum]
+      _ = ∑ p ∈ irredMonicDegreeFinset d, ∑ a ∈ M,
+            ∑ χ : MulChar (windowRing r) ℂ,
+              χ (windowMk r p.1) * χ⁻¹ a := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro p _
+          rw [Finset.sum_comm]
+      _ = ∑ p ∈ irredMonicDegreeFinset d, ∑ a ∈ M,
+            if windowMk r p.1 = a then φ else 0 := by
+          apply Finset.sum_congr rfl
+          intro p hp
+          apply Finset.sum_congr rfl
+          intro a ha
+          exact hpoint a ha p hp
+      _ = φ * ∑ a ∈ M, irredClassCount r d a := by
+          rw [Finset.sum_comm, Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro a _
+          rw [irredClassCount, Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro p _
+          split_ifs <;> ring
+      _ = 0 := by
+          rw [Finset.sum_eq_zero hzero, mul_zero]
+  have hone : irredCharSum r d (1 : MulChar (windowRing r) ℂ) *
+      missingClassCharSum r M 1 = ((irredMonicDegreeFinset d).card * M.card : ℂ) := by
+    rw [irredCharSum_one r d hd]
+    have hS : missingClassCharSum r M 1 = (M.card : ℂ) := by
+      rw [missingClassCharSum]
+      calc
+        ∑ a ∈ M, (1 : MulChar (windowRing r) ℂ)⁻¹ a =
+            ∑ a ∈ M, (1 : MulChar (windowRing r) ℂ) a := by
+          apply Finset.sum_congr rfl
+          intro a _
+          rw [inv_one]
+        _ = ∑ a ∈ M, (1 : ℂ) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          exact MulChar.one_apply (hMunit a ha)
+        _ = (M.card : ℂ) := by simp
+    rw [hS]
+  rw [← Finset.add_sum_erase Finset.univ
+    (fun χ => irredCharSum r d χ * missingClassCharSum r M χ)
+    (Finset.mem_univ (1 : MulChar (windowRing r) ℂ)), hone] at horth
+  exact horth
+
+/-- 缺失类 Fourier 系数的平方和恒等式。 -/
+theorem missingClassCharSum_normSq_sum (r : ℕ)
+    (M : Finset (windowRing r)) (hMunit : ∀ a ∈ M, IsUnit a) :
+    ∑ χ : MulChar (windowRing r) ℂ,
+        Complex.normSq (missingClassCharSum r M χ) =
+      (Fintype.card (windowRing r)ˣ * M.card : ℝ) := by
+  classical
+  have hpoint : ∀ a ∈ M, ∀ b ∈ M,
+      ∑ χ : MulChar (windowRing r) ℂ,
+        χ a * χ⁻¹ b =
+      if a = b then (Fintype.card (windowRing r)ˣ : ℂ) else 0 := by
+    intro a ha b hb
+    let U : (windowRing r)ˣ := (hMunit a ha).unit
+    have hU : (U : windowRing r) = a := (hMunit a ha).unit_spec
+    rw [← hU]
+    simpa [eq_comm] using sum_mulChar_unit_apply_mul_inv_eq U b
+  have hcomplex :
+      ∑ χ : MulChar (windowRing r) ℂ,
+          (star (missingClassCharSum r M χ) * missingClassCharSum r M χ) =
+        (Fintype.card (windowRing r)ˣ * M.card : ℂ) := by
+    calc
+      _ = ∑ χ : MulChar (windowRing r) ℂ,
+            ∑ a ∈ M, ∑ b ∈ M, χ a * χ⁻¹ b := by
+          apply Finset.sum_congr rfl
+          intro χ _
+          rw [missingClassCharSum, star_sum]
+          simp_rw [MulChar.star_apply', inv_inv]
+          rw [Finset.sum_mul_sum]
+      _ = ∑ a ∈ M, ∑ b ∈ M, ∑ χ : MulChar (windowRing r) ℂ,
+            χ a * χ⁻¹ b := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro a _
+          rw [Finset.sum_comm]
+      _ = ∑ a ∈ M, ∑ b ∈ M,
+            if a = b then (Fintype.card (windowRing r)ˣ : ℂ) else 0 := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          apply Finset.sum_congr rfl
+          intro b hb
+          exact hpoint a ha b hb
+      _ = ∑ a ∈ M, (Fintype.card (windowRing r)ˣ : ℂ) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [Finset.sum_ite_eq M a (fun _ =>
+            (Fintype.card (windowRing r)ˣ : ℂ))]
+          simp [ha]
+      _ = (Fintype.card (windowRing r)ˣ * M.card : ℂ) := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+          ring
+  have hrepoint : ∀ z : ℂ, (star z * z).re = Complex.normSq z := by
+    intro z
+    rw [RCLike.star_def, ← Complex.normSq_eq_conj_mul_self,
+      Complex.ofReal_re]
+  have hre := congrArg Complex.re hcomplex
+  rw [Complex.re_sum] at hre
+  have hleft : ∑ χ : MulChar (windowRing r) ℂ,
+      (star (missingClassCharSum r M χ) * missingClassCharSum r M χ).re =
+      ∑ χ : MulChar (windowRing r) ℂ,
+        Complex.normSq (missingClassCharSum r M χ) := by
+    apply Finset.sum_congr rfl
+    intro χ _
+    exact hrepoint (missingClassCharSum r M χ)
+  rw [hleft] at hre
+  exact hre.trans (by norm_cast)
+
 end GoldbachWindow

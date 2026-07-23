@@ -468,3 +468,5 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.targetPairCount_eq_main_add_nontrivial
 #print axioms GoldbachWindow.targetPairCount_ne_zero_of_norm_nontrivial_lt_main
 #print axioms GoldbachWindow.exists_irredMonic_pair_eq_F_of_norm_nontrivial_lt_main
+#print axioms GoldbachWindow.irredCard_mul_missingCard_add_nontrivial
+#print axioms GoldbachWindow.missingClassCharSum_normSq_sum
