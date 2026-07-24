@@ -148,6 +148,35 @@ theorem derivative_constant_eq_zero_of_all_derivative_eq_zero
   apply htinj
   simpa using hzero
 
+/-- 若关系中某个变量系数的导数非零，则求导给出次数严格更小的非平凡关系。 -/
+theorem exists_lower_degree_relation_of_derivative_ne_zero
+    (D : Derivation F K K) (t : K) (ht : D t = 1) (Y : ι → K)
+    (hyD : ∀ i, D (Y i) = 0) (d : ι → F[X]) (d₀ : F[X])
+    (hrel : ∑ i, aeval t (d i) * Y i + aeval t d₀ = 0)
+    (hex : ∃ i, derivative (d i) ≠ 0) :
+    ∃ e : ι → F[X], ∃ e₀ : F[X],
+      (∑ i, aeval t (e i) * Y i + aeval t e₀ = 0) ∧
+      (∃ i, e i ≠ 0) ∧ maxDegree e < maxDegree d := by
+  refine ⟨fun i => derivative (d i), derivative d₀,
+    derive_relation D t ht Y hyD d d₀ hrel, hex, maxDegree_derivative_lt d hex⟩
+
+/-- 最小次数的非平凡关系不能有任何非常数变量系数：否则求导会给出更小的关系。 -/
+theorem derivative_eq_zero_of_minimal_degree
+    (D : Derivation F K K) (t : K) (ht : D t = 1) (Y : ι → K)
+    (hyD : ∀ i, D (Y i) = 0) (d : ι → F[X]) (d₀ : F[X])
+    (hrel : ∑ i, aeval t (d i) * Y i + aeval t d₀ = 0)
+    (_hne : ∃ i, d i ≠ 0)
+    (hmin : ∀ e : ι → F[X], ∀ e₀ : F[X],
+      (∑ i, aeval t (e i) * Y i + aeval t e₀ = 0) →
+      (∃ i, e i ≠ 0) → maxDegree d ≤ maxDegree e) :
+    ∀ i, derivative (d i) = 0 := by
+  intro i
+  by_contra hdi
+  have hex : ∃ j, derivative (d j) ≠ 0 := ⟨i, hdi⟩
+  obtain ⟨e, e₀, herel, hene, hlt⟩ :=
+    exists_lower_degree_relation_of_derivative_ne_zero D t ht Y hyD d d₀ hrel hex
+  exact (not_le.mpr hlt) (hmin e e₀ herel hene)
+
 /-- 关系的第 `g` 个 Frobenius 层：`y_i^{p^g}`。 -/
 def powLayer (p g : ℕ) (y : ι → K) : ι → K :=
   fun i => y i ^ (p ^ g)
