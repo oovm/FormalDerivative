@@ -476,4 +476,7 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.targetReflect_injective
 #print axioms GoldbachWindow.card_windowQMissingClasses
 #print axioms GoldbachWindow.windowQMissingClasses_unit_and_missing
+#print axioms GoldbachWindow.exists_monic_irreducible_natDegree
+#print axioms GoldbachWindow.card_irredMonicDegreeFinset_eq_irredCount
+#print axioms GoldbachWindow.card_irredMonicDegreeFinset_pos
 #print axioms GoldbachWindow.exists_targetPairMod_of_char_bounds
