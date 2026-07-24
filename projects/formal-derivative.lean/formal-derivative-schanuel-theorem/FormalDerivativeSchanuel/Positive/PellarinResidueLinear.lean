@@ -151,6 +151,23 @@ theorem exists_aeval_theta_ne_zero_and_mem_adjoin (d : ι → F[X])
     F (transcendental_thetaG (F' := F)) d hne
   exact ⟨i, hi, aeval_theta_mem_adjoin F (d i)⟩
 
+/-- 极点消失与非零多项式系数合成完整的非平凡 \(K\)-线性关系。 -/
+theorem exists_nontrivial_log_relation_of_pole_tsum_eq_zero
+    (hcard : Fintype.card F = p ^ f)
+    (n : ℕ) (d : ι → F[X]) (β : ι → LaurentSeries F)
+    (hβ : ∀ i, ∃ m : ℤ, Valued.v (β i) = WithZero.exp m ∧ m ≤ 1)
+    (hsum : ∀ i, Summable (fun k => poleResidueTerm F n k (β i)))
+    (hne : ∃ i, d i ≠ 0)
+    (hres : ∑' k, ∑ i, aeval (thetaG F) (d i) ^ (Fintype.card F ^ n) *
+        poleResidueTerm F n k (β i) = 0) :
+    ∃ c : ι → LaurentSeries F,
+      (∀ i, c i ∈ IntermediateField.adjoin F ({thetaG F} : Set (LaurentSeries F))) ∧
+      (∃ i, c i ≠ 0) ∧ ∑ i, c i * logCarlitzEval F (β i) = 0 := by
+  have hrel := sum_mul_log_eq_zero_of_pole_tsum_eq_zero F p f hcard n d β hβ hsum hres
+  obtain ⟨i, hi, _hmem⟩ := exists_aeval_theta_ne_zero_and_mem_adjoin F d hne
+  refine ⟨fun i => aeval (thetaG F) (d i), fun i => aeval_theta_mem_adjoin F (d i),
+    ⟨i, hi⟩, hrel⟩
+
 end PellarinResidueLinear
 end Positive
 end FormalDerivativeSchanuel
