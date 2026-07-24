@@ -69,6 +69,13 @@ theorem leadingCoeff_eulerNumeratorPoly (s : Multiset ℂ)
     rw [Polynomial.degree_C hc0]
     exact WithBot.coe_lt_coe.mpr (Nat.zero_lt_succ 0)
 
+/-- Euler 分子的常数项恒为 `1`。 -/
+@[simp]
+theorem coeff_zero_eulerNumeratorPoly (s : Multiset ℂ) :
+    (eulerNumeratorPoly s).coeff 0 = 1 := by
+  rw [Polynomial.coeff_zero_eq_eval_zero, eval_eulerNumeratorPoly]
+  simp
+
 /-- 分子次数等于带重数谱的基数（所有逆根非零）。 -/
 theorem natDegree_eulerNumeratorPoly (s : Multiset ℂ)
     (hzero : ∀ c ∈ s, c ≠ 0) :

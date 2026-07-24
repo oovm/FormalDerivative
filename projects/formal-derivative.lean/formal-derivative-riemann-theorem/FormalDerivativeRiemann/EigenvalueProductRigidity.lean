@@ -224,6 +224,73 @@ theorem eulerZeta_zero_normSq_of_zeta_closedForm
   exact eulerZeta_zero_normSq_of_geometry hA hcard hprod
     (eulerB_eq_eigen_of_placeZetaSer_eq_closedForm F K hZeta) hpoint hu huq hZ
 
+/-- **由标准函数方程与整塔点数界直接得到零点模长**。
+
+`hdeg` 和 `hsym` 是实际曲线 ζ 分子的次数与函数方程，`hZeta` 把 Euler ζ 与该分子
+连接，`hpoint` 是几何点数估计。谱基数、迹恒等式和总乘积均在内部推导。 -/
+theorem eulerZeta_zero_normSq_of_functionalEquation
+    {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
+    [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
+    [FiniteDimensional F⟮X⟯ K] [Algebra.IsSeparable F⟮X⟯ K]
+    [Algebra F K] [IsScalarTower F F⟮X⟯ K]
+    {s : Multiset ℂ} {g : ℕ} {A : ℝ} {u : ℂ}
+    (hA : 0 ≤ A) (hzero : ∀ c ∈ s, c ≠ 0)
+    (hdeg : (eulerNumeratorPoly s).natDegree = 2 * g)
+    (hsym : ∀ i ≤ 2 * g,
+      (eulerNumeratorPoly s).coeff (2 * g - i) =
+        ((Fintype.card F : ℝ) : ℂ) ^ (g - i) *
+          (eulerNumeratorPoly s).coeff i)
+    (hZeta : placeZetaSer F K =
+      eulerNumerator s * geomOne * geomGeom (Fintype.card F : ℂ))
+    (hpoint : ∀ r : ℕ, 1 ≤ r →
+      ‖(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1))‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r)
+    (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (Fintype.card F : ℂ) u = 0) :
+    ‖u‖ ^ 2 = (Fintype.card F : ℝ)⁻¹ := by
+  have hcard : s.card = 2 * g := by
+    rw [← natDegree_eulerNumeratorPoly s hzero]
+    exact hdeg
+  have h0 : (eulerNumeratorPoly s).coeff 0 = 1 :=
+    coeff_zero_eulerNumeratorPoly s
+  have hprod : ‖s.prod‖ = (Fintype.card F : ℝ) ^ g :=
+    prod_norm_eq_of_coeff_symm (by positivity) hzero hdeg h0 hsym
+  exact eulerZeta_zero_normSq_of_zeta_closedForm hA hcard hprod hZeta hpoint hu huq hZ
+
+/-- 上述定理的临界线参数形式。 -/
+theorem eulerZeta_critical_line_of_functionalEquation
+    {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
+    [Algebra F[X] K] [Algebra F⟮X⟯ K] [IsScalarTower F[X] F⟮X⟯ K]
+    [FiniteDimensional F⟮X⟯ K] [Algebra.IsSeparable F⟮X⟯ K]
+    [Algebra F K] [IsScalarTower F F⟮X⟯ K]
+    {s : Multiset ℂ} {g : ℕ} {A : ℝ} {u t : ℂ}
+    (hq : 1 < (Fintype.card F : ℝ))
+    (hA : 0 ≤ A) (hzero : ∀ c ∈ s, c ≠ 0)
+    (hdeg : (eulerNumeratorPoly s).natDegree = 2 * g)
+    (hsym : ∀ i ≤ 2 * g,
+      (eulerNumeratorPoly s).coeff (2 * g - i) =
+        ((Fintype.card F : ℝ) : ℂ) ^ (g - i) *
+          (eulerNumeratorPoly s).coeff i)
+    (hZeta : placeZetaSer F K =
+      eulerNumerator s * geomOne * geomGeom (Fintype.card F : ℂ))
+    (hpoint : ∀ r : ℕ, 1 ≤ r →
+      ‖(eulerB F K r - ((Fintype.card F : ℂ) ^ r + 1))‖ ≤
+        A * (Real.sqrt (Fintype.card F : ℝ)) ^ r)
+    (hu : u ≠ 1) (huq : (Fintype.card F : ℂ) * u ≠ 1)
+    (hZ : placeZetaFun s (Fintype.card F : ℂ) u = 0)
+    (hs : u = (Fintype.card F : ℂ) ^ (-t)) :
+    t.re = 1 / 2 := by
+  have hcard : s.card = 2 * g := by
+    rw [← natDegree_eulerNumeratorPoly s hzero]
+    exact hdeg
+  have h0 : (eulerNumeratorPoly s).coeff 0 = 1 :=
+    coeff_zero_eulerNumeratorPoly s
+  have hprod : ‖s.prod‖ = (Fintype.card F : ℝ) ^ g :=
+    prod_norm_eq_of_coeff_symm (by positivity) hzero hdeg h0 hsym
+  exact placeZetaFun_critical_line_of_powerSum_and_prod hq hA hcard hprod
+    (norm_powerSum_le_of_pointCount_bound
+      (eulerB_eq_eigen_of_placeZetaSer_eq_closedForm F K hZeta) hpoint) hu huq hZ hs
+
 /-- 上述归约的临界线参数形式。 -/
 theorem eulerZeta_critical_line_of_geometry
     {F K : Type*} [Field F] [Fintype F] [DecidableEq F] [Field K]
