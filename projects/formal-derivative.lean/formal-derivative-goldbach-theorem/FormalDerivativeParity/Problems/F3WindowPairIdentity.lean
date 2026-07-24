@@ -1249,11 +1249,40 @@ theorem windowQMissingClasses_unit_and_missing (r n : ℕ) (F : (ZMod 3)[X]) :
     obtain ⟨a, ha, rfl⟩ := hb
     exact (Finset.mem_filter.mp ha).2
 
+/-- 每个正次数都有首一不可约多项式。 -/
+theorem exists_monic_irreducible_natDegree (d : ℕ) (hd : 0 < d) :
+    ∃ p : (ZMod 3)[X], p.Monic ∧ p.natDegree = d ∧ Irreducible p := by
+  have : NeZero d := ⟨by omega⟩
+  let E := FiniteField.Extension (ZMod 3) 3 d
+  let _ : Algebra (ZMod 3) E := FiniteField.instAlgebraExtension (ZMod 3) 3 d
+  obtain ⟨α, hα⟩ := Field.exists_primitive_element (ZMod 3) E
+  have hint : IsIntegral (ZMod 3) α := IsIntegral.of_finite (ZMod 3) α
+  have hprim := (Field.primitive_element_iff_minpoly_natDegree_eq (ZMod 3) α).mp hα
+  have hfin : Module.finrank (ZMod 3) E = d :=
+    FiniteField.finrank_extension (ZMod 3) 3 d
+  have hdeg : (minpoly (ZMod 3) α).natDegree = d := hprim.trans hfin
+  exact ⟨minpoly (ZMod 3) α, minpoly.monic hint, hdeg, minpoly.irreducible hint⟩
+
+/-- 窗口有限集中的不可约式计数恒等于既有 `irredCount d`。 -/
+theorem card_irredMonicDegreeFinset_eq_irredCount (d : ℕ) :
+    (irredMonicDegreeFinset d).card = FormalDerivativeParity.irredCount d := by
+  rfl
+
+/-- 每个正次数的窗口不可约式计数严格为正。 -/
+theorem card_irredMonicDegreeFinset_pos (d : ℕ) (hd : 0 < d) :
+    0 < (irredMonicDegreeFinset d).card := by
+  classical
+  obtain ⟨p, hmonic, hdeg, hirr⟩ := exists_monic_irreducible_natDegree d hd
+  let P : MonicDegree d := ⟨p, hmonic, hdeg⟩
+  have hP : P ∈ irredMonicDegreeFinset d := Finset.mem_filter.mpr
+    ⟨Finset.mem_univ P, hirr⟩
+  exact Finset.card_pos.mpr ⟨P, hP⟩
+
 /-- **第一步的条件性相遇定理**：若两端的单特征和预算之和小于 $3^k$，
 则同一个窗口类给出正确次数的双不可约配对。
 
-尚未证明的解析输入只有：非平凡 $A_d(\chi)$ 的上界 $B_d$、
-不可约式总数 $I_d>0$ 及其渐近式。 -/
+尚未证明的解析输入只有：非平凡 $A_d(\chi)$ 的上界 $B_d$，
+以及把 $I_d$ 的渐近下界代入预算后的数值验证。 -/
 theorem exists_targetPairMod_of_char_bounds
     (r m n : ℕ) (F : (ZMod 3)[X]) (k : ℕ) (hr : r = k + 1)
     (hm : 1 < m) (hn : 1 < n) (Bm Bn : ℝ)
@@ -1261,12 +1290,14 @@ theorem exists_targetPairMod_of_char_bounds
       ‖irredCharSum r m χ‖ ≤ Bm)
     (hBn : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
       ‖irredCharSum r n χ‖ ≤ Bn)
-    (hIm : 0 < ((irredMonicDegreeFinset m).card : ℝ))
-    (hIn : 0 < ((irredMonicDegreeFinset n).card : ℝ))
     (hsum : missingCharBudget r m Bm + missingCharBudget r n Bn < (3 ^ k : ℝ)) :
     ∃ p ∈ irredMonicDegreeFinset m, ∃ q ∈ irredMonicDegreeFinset n,
       targetPairMod r F p.1 q.1 := by
   classical
+  have hIm : 0 < ((irredMonicDegreeFinset m).card : ℝ) := by
+    exact_mod_cast card_irredMonicDegreeFinset_pos m (by omega)
+  have hIn : 0 < ((irredMonicDegreeFinset n).card : ℝ) := by
+    exact_mod_cast card_irredMonicDegreeFinset_pos n (by omega)
   obtain ⟨hPunit, hPmissing⟩ := windowPMissing_unit_and_missing r m F
   have hP := missingCard_le_missingCharBudget r m (windowPMissing r F m)
     hm hPunit hPmissing Bm hBm hIm
