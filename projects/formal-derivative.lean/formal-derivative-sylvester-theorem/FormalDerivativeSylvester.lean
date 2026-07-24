@@ -76,6 +76,7 @@ import FormalDerivativeSylvester.FiveWeightedLargeRow
 import FormalDerivativeSylvester.FiveMTwoZeroPair
 import FormalDerivativeSylvester.FiveMTwoPairs
 import FormalDerivativeSylvester.FiveMTwoClosed
+import FormalDerivativeSylvester.FiveMThreeClosed
 import FormalDerivativeSylvester.IdealNorm
 import FormalDerivativeSylvester.FunctionFieldContract
 import FormalDerivativeSylvester.F2IdealDivisorBridge
