@@ -471,3 +471,9 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.irredCard_mul_missingCard_add_nontrivial
 #print axioms GoldbachWindow.missingClassCharSum_normSq_sum
 #print axioms GoldbachWindow.irredCard_sq_mul_missingCard_le_of_char_bound
+#print axioms GoldbachWindow.missingCard_le_missingCharBudget
+#print axioms GoldbachWindow.windowPMissing_unit_and_missing
+#print axioms GoldbachWindow.targetReflect_injective
+#print axioms GoldbachWindow.card_windowQMissingClasses
+#print axioms GoldbachWindow.windowQMissingClasses_unit_and_missing
+#print axioms GoldbachWindow.exists_targetPairMod_of_char_bounds

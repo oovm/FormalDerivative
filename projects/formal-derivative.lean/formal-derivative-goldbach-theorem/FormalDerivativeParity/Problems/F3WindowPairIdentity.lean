@@ -1179,4 +1179,107 @@ theorem irredCard_sq_mul_missingCard_le_of_char_bound
   have hφ : φ = (Fintype.card (windowRing r)ˣ : ℝ) := rfl
   simpa only [hI, hμ, hs, hφ] using hfinal
 
+/-- 给定单特征和上界 $B$ 后，缺失类数的显式预算 $|s|\varphi B^2/I_d^2$。 -/
+def missingCharBudget (r d : ℕ) (B : ℝ) : ℝ :=
+  ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+    (Fintype.card (windowRing r)ˣ : ℝ) * B ^ 2 /
+      ((irredMonicDegreeFinset d).card : ℝ) ^ 2
+
+/-- 缺失类数不超过其 Fourier 预算。 -/
+theorem missingCard_le_missingCharBudget
+    (r d : ℕ) (M : Finset (windowRing r)) (hd : 1 < d)
+    (hMunit : ∀ a ∈ M, IsUnit a)
+    (hMmissing : ∀ a ∈ M, a ∉ irredWindowClasses r d)
+    (B : ℝ) (hB : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r d χ‖ ≤ B)
+    (hI : 0 < ((irredMonicDegreeFinset d).card : ℝ)) :
+    (M.card : ℝ) ≤ missingCharBudget r d B := by
+  have hmain := irredCard_sq_mul_missingCard_le_of_char_bound
+    r d M hd hMunit hMmissing B hB
+  rw [missingCharBudget]
+  rw [le_div_iff₀ (sq_pos_of_pos hI)]
+  nlinarith only [hmain]
+
+/-- $P$ 端缺失类的单位与缺失条件。 -/
+theorem windowPMissing_unit_and_missing (r m : ℕ) (F : (ZMod 3)[X]) :
+    (∀ a ∈ windowPMissing r F m, IsUnit a) ∧
+    (∀ a ∈ windowPMissing r F m, a ∉ irredWindowClasses r m) := by
+  classical
+  constructor
+  · intro a ha
+    have haGood : a ∈ windowGoodClasses r F := (Finset.mem_filter.mp ha).1
+    have hgood : windowGoodClass r F a := by
+      exact (Finset.mem_filter.mp haGood).2
+    exact hgood.1
+  · intro a ha
+    exact (Finset.mem_filter.mp ha).2
+
+/-- $a\mapsto F-a$ 是对合，因而单射。 -/
+theorem targetReflect_injective (r : ℕ) (F : (ZMod 3)[X]) :
+    Function.Injective (fun a : windowRing r => windowMk r F - a) := by
+  intro a b h
+  have h' : windowMk r F - a = windowMk r F - b := h
+  calc
+    a = windowMk r F - (windowMk r F - a) := by ring
+    _ = windowMk r F - (windowMk r F - b) := by rw [h']
+    _ = b := by ring
+
+/-- $Q$ 端缺失类在 $b=F-a$ 坐标下的像。 -/
+def windowQMissingClasses (r : ℕ) (F : (ZMod 3)[X]) (n : ℕ) :
+    Finset (windowRing r) :=
+  (windowQMissing r F n).image (fun a => windowMk r F - a)
+
+theorem card_windowQMissingClasses (r n : ℕ) (F : (ZMod 3)[X]) :
+    (windowQMissingClasses r F n).card = (windowQMissing r F n).card :=
+  Finset.card_image_of_injective _ (targetReflect_injective r F)
+
+/-- $Q$ 端缺失像的单位与缺失条件。 -/
+theorem windowQMissingClasses_unit_and_missing (r n : ℕ) (F : (ZMod 3)[X]) :
+    (∀ b ∈ windowQMissingClasses r F n, IsUnit b) ∧
+    (∀ b ∈ windowQMissingClasses r F n, b ∉ irredWindowClasses r n) := by
+  classical
+  constructor
+  · intro b hb
+    rw [windowQMissingClasses, Finset.mem_image] at hb
+    obtain ⟨a, ha, rfl⟩ := hb
+    have haGood : a ∈ windowGoodClasses r F := (Finset.mem_filter.mp ha).1
+    exact (Finset.mem_filter.mp haGood).2.2
+  · intro b hb
+    rw [windowQMissingClasses, Finset.mem_image] at hb
+    obtain ⟨a, ha, rfl⟩ := hb
+    exact (Finset.mem_filter.mp ha).2
+
+/-- **第一步的条件性相遇定理**：若两端的单特征和预算之和小于 $3^k$，
+则同一个窗口类给出正确次数的双不可约配对。
+
+尚未证明的解析输入只有：非平凡 $A_d(\chi)$ 的上界 $B_d$、
+不可约式总数 $I_d>0$ 及其渐近式。 -/
+theorem exists_targetPairMod_of_char_bounds
+    (r m n : ℕ) (F : (ZMod 3)[X]) (k : ℕ) (hr : r = k + 1)
+    (hm : 1 < m) (hn : 1 < n) (Bm Bn : ℝ)
+    (hBm : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r m χ‖ ≤ Bm)
+    (hBn : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r n χ‖ ≤ Bn)
+    (hIm : 0 < ((irredMonicDegreeFinset m).card : ℝ))
+    (hIn : 0 < ((irredMonicDegreeFinset n).card : ℝ))
+    (hsum : missingCharBudget r m Bm + missingCharBudget r n Bn < (3 ^ k : ℝ)) :
+    ∃ p ∈ irredMonicDegreeFinset m, ∃ q ∈ irredMonicDegreeFinset n,
+      targetPairMod r F p.1 q.1 := by
+  classical
+  obtain ⟨hPunit, hPmissing⟩ := windowPMissing_unit_and_missing r m F
+  have hP := missingCard_le_missingCharBudget r m (windowPMissing r F m)
+    hm hPunit hPmissing Bm hBm hIm
+  obtain ⟨hQunit, hQmissing⟩ := windowQMissingClasses_unit_and_missing r n F
+  have hQ := missingCard_le_missingCharBudget r n (windowQMissingClasses r F n)
+    hn hQunit hQmissing Bn hBn hIn
+  rw [card_windowQMissingClasses] at hQ
+  have hcards : (windowPMissing r F m).card + (windowQMissing r F n).card < 3 ^ k := by
+    have hreal : ((windowPMissing r F m).card : ℝ) +
+        ((windowQMissing r F n).card : ℝ) < (3 ^ k : ℝ) := by
+      exact (add_le_add hP hQ).trans_lt hsum
+    exact_mod_cast hreal
+  exact exists_targetPairMod_of_missing_card_add_lt_three_pow
+    r m n F k hr hcards
+
 end GoldbachWindow
