@@ -279,3 +279,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_m_three_four_minimal_local_system
 #print axioms FormalDerivativeSylvester.no_four_minimal_local_system
 #print axioms FormalDerivativeSylvester.no_four_minimal_five_support_oddPerfect
+#print axioms FormalDerivativeSylvester.exists_two_minimal_of_five_support_oddPerfect
