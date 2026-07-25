@@ -479,4 +479,6 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.exists_monic_irreducible_natDegree
 #print axioms GoldbachWindow.card_irredMonicDegreeFinset_eq_irredCount
 #print axioms GoldbachWindow.card_irredMonicDegreeFinset_pos
+#print axioms GoldbachWindow.missingCharBudget_le_of_count_lower_bound
 #print axioms GoldbachWindow.exists_targetPairMod_of_char_bounds
+#print axioms GoldbachWindow.exists_targetPairMod_of_budget_upper_bounds

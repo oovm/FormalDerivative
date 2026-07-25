@@ -1249,6 +1249,19 @@ theorem windowQMissingClasses_unit_and_missing (r n : ℕ) (F : (ZMod 3)[X]) :
     obtain ⟨a, ha, rfl⟩ := hb
     exact (Finset.mem_filter.mp ha).2
 
+/-- 用较小的正计数下界 $L_d$ 放大 Fourier 预算。 -/
+theorem missingCharBudget_le_of_count_lower_bound
+    (r d : ℕ) (B L : ℝ) (hL : 0 < L)
+    (hLd : L ≤ ((irredMonicDegreeFinset d).card : ℝ)) :
+    missingCharBudget r d B ≤
+      ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+        (Fintype.card (windowRing r)ˣ : ℝ) * B ^ 2 / L ^ 2 := by
+  have hLsq : L ^ 2 ≤ ((irredMonicDegreeFinset d).card : ℝ) ^ 2 :=
+    pow_le_pow_left₀ hL.le hLd 2
+  have hnum : 0 ≤ ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+      (Fintype.card (windowRing r)ˣ : ℝ) * B ^ 2 := by positivity
+  exact div_le_div_of_nonneg_left hnum (sq_pos_of_pos hL) hLsq
+
 /-- 每个正次数都有首一不可约多项式。 -/
 theorem exists_monic_irreducible_natDegree (d : ℕ) (hd : 0 < d) :
     ∃ p : (ZMod 3)[X], p.Monic ∧ p.natDegree = d ∧ Irreducible p := by
@@ -1312,5 +1325,21 @@ theorem exists_targetPairMod_of_char_bounds
     exact_mod_cast hreal
   exact exists_targetPairMod_of_missing_card_add_lt_three_pow
     r m n F k hr hcards
+
+/-- 以任意显式预算上界 $U_m,U_n$ 表述的相遇定理。 -/
+theorem exists_targetPairMod_of_budget_upper_bounds
+    (r m n : ℕ) (F : (ZMod 3)[X]) (k : ℕ) (hr : r = k + 1)
+    (hm : 1 < m) (hn : 1 < n) (Bm Bn Um Un : ℝ)
+    (hBm : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r m χ‖ ≤ Bm)
+    (hBn : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r n χ‖ ≤ Bn)
+    (hUm : missingCharBudget r m Bm ≤ Um)
+    (hUn : missingCharBudget r n Bn ≤ Un)
+    (hsum : Um + Un < (3 ^ k : ℝ)) :
+    ∃ p ∈ irredMonicDegreeFinset m, ∃ q ∈ irredMonicDegreeFinset n,
+      targetPairMod r F p.1 q.1 := by
+  apply exists_targetPairMod_of_char_bounds r m n F k hr hm hn Bm Bn hBm hBn
+  exact (add_le_add hUm hUn).trans_lt hsum
 
 end GoldbachWindow
