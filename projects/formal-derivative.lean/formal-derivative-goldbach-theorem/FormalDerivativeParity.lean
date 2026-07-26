@@ -90,6 +90,7 @@ import FormalDerivativeParity.Problems.F3CubeFactorCriterion
 import FormalDerivativeParity.Problems.F3LinearJointCount
 import FormalDerivativeParity.Problems.F3WindowCharacter
 import FormalDerivativeParity.Problems.F3WindowPairIdentity
+import FormalDerivativeParity.Problems.F3IrredCountLower
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.MonicDegreeFintype
 import FormalDerivativeParity.Problems.GoldbachReduction

@@ -1,0 +1,240 @@
+/-
+Copyright (c) 2026 Goldbach formalization contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import FormalDerivativeParity.Problems.F3WindowPairIdentity
+
+/-!
+# 固定次数首一不可约多项式的初等下界
+
+对 $d>0$，令 $I_d$ 为 $\mathbb F_3[T]$ 中 $d$ 次首一不可约式的个数。
+用 $\mathbb F_{3^d}$ 中元素的最小多项式覆盖全部元素，得到
+$$3^d \le dI_d+(\lfloor d/2\rfloor+1)3^{\lfloor d/2\rfloor}.$$
+次数小于 $d$ 的元素，其最小多项式次数是 $d$ 的真因子，故至多 $d/2$。
+每个 $e$ 次不可约式至多有 $e$ 个根，而 $eI_e\le3^e$。
+
+这是计数下界，不是 Dirichlet 特征和的 Weil 界。
+-/
+
+noncomputable section
+
+namespace GoldbachWindow
+
+open Polynomial
+
+/-- 全部 $d$ 次首一不可约多项式（作为多项式而非子类型）。 -/
+def irredPolysOfDegree (d : ℕ) : Finset (ZMod 3)[X] :=
+  (irredMonicDegreeFinset d).image Subtype.val
+
+theorem monic_of_mem_irredPolysOfDegree {d : ℕ} {p : (ZMod 3)[X]}
+    (hp : p ∈ irredPolysOfDegree d) : p.Monic := by
+  classical
+  obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hp
+  exact q.2.1
+
+/-- 一个多项式在扩张 $E$ 中的根集。 -/
+def polyRootFinset (E : Type*) [Field E] [Algebra (ZMod 3) E] [Fintype E]
+    (p : (ZMod 3)[X]) : Finset E :=
+  (p.rootSet E).toFinset
+
+theorem card_polyRootFinset_le (E : Type*) [Field E] [Algebra (ZMod 3) E] [Fintype E]
+    (p : (ZMod 3)[X]) : (polyRootFinset E p).card ≤ p.natDegree := by
+  have h := p.ncard_rootSet_le E
+  rw [Set.ncard_eq_toFinset_card'] at h
+  exact h
+
+/-- 一组多项式的根集之并。 -/
+def rootUnion (E : Type*) [Field E] [Algebra (ZMod 3) E] [Fintype E]
+    (S : Finset (ZMod 3)[X]) : Finset E := by
+  classical
+  exact S.biUnion (polyRootFinset E)
+
+theorem mem_rootUnion (E : Type*) [Field E] [Algebra (ZMod 3) E] [Fintype E]
+    {S : Finset (ZMod 3)[X]} {x : E} (hmonic : ∀ p ∈ S, p.Monic) :
+    x ∈ rootUnion E S ↔ ∃ p ∈ S, aeval x p = 0 := by
+  classical
+  change x ∈ S.biUnion (polyRootFinset E) ↔ _
+  rw [Finset.mem_biUnion]
+  constructor
+  · rintro ⟨p, hp, hx⟩
+    have hx' : x ∈ p.rootSet E := Set.mem_toFinset.mp hx
+    exact ⟨p, hp, aeval_eq_zero_of_mem_rootSet hx'⟩
+  · rintro ⟨p, hp, hx⟩
+    have hx' : x ∈ p.rootSet E := (hmonic p hp).mem_rootSet.mpr hx
+    exact ⟨p, hp, Set.mem_toFinset.mpr hx'⟩
+
+theorem card_rootUnion_le (E : Type*) [Field E] [Algebra (ZMod 3) E] [Fintype E]
+    (S : Finset (ZMod 3)[X]) :
+    (rootUnion E S).card ≤ ∑ p ∈ S, p.natDegree := by
+  classical
+  change (S.biUnion (polyRootFinset E)).card ≤ _
+  exact Finset.card_biUnion_le.trans (Finset.sum_le_sum fun p _ =>
+    card_polyRootFinset_le E p)
+
+/-- $d$ 次不可约式的根集之并的基数至多 $dI_d$。 -/
+theorem card_rootUnion_irredPolysOfDegree_le (E : Type*)
+    [Field E] [Algebra (ZMod 3) E] [Fintype E] (d : ℕ) :
+    (rootUnion E (irredPolysOfDegree d)).card ≤
+      d * (irredMonicDegreeFinset d).card := by
+  classical
+  refine (card_rootUnion_le E _).trans ?_
+  rw [irredPolysOfDegree, Finset.sum_image]
+  · rw [Finset.sum_congr rfl (fun p _ => p.2.2), Finset.sum_const,
+      nsmul_eq_mul]
+    exact (Nat.mul_comm _ _).le
+  · intro p _ q _ hpq
+    exact Subtype.ext hpq
+
+/-- 次数至多 $D$ 的所有不可约式的根集之并。 -/
+def smallRootUnion (E : Type*) [Field E] [Algebra (ZMod 3) E] [Fintype E]
+    (D : ℕ) : Finset E := by
+  classical
+  exact (Finset.range (D + 1)).biUnion fun e => rootUnion E (irredPolysOfDegree e)
+
+theorem card_smallRootUnion_le (E : Type*)
+    [Field E] [Algebra (ZMod 3) E] [Fintype E] (D : ℕ) :
+    (smallRootUnion E D).card ≤ (D + 1) * 3 ^ D := by
+  classical
+  change ((Finset.range (D + 1)).biUnion
+    (fun e => rootUnion E (irredPolysOfDegree e))).card ≤ _
+  calc
+    _ ≤ ∑ e ∈ Finset.range (D + 1), (rootUnion E (irredPolysOfDegree e)).card :=
+      Finset.card_biUnion_le
+    _ ≤ ∑ e ∈ Finset.range (D + 1), 3 ^ e := by
+      apply Finset.sum_le_sum
+      intro e _
+      refine (card_rootUnion_irredPolysOfDegree_le E e).trans ?_
+      have h := FormalDerivativeParity.irredCount_mul_le e
+      rw [card_irredMonicDegreeFinset_eq_irredCount]
+      simpa [Nat.mul_comm] using h
+    _ ≤ ∑ _e ∈ Finset.range (D + 1), 3 ^ D := by
+      apply Finset.sum_le_sum
+      intro e he
+      exact Nat.pow_le_pow_right (by norm_num) (Nat.lt_succ_iff.mp (Finset.mem_range.mp he))
+    _ = (D + 1) * 3 ^ D := by simp
+
+/-- 真因子次数估计：若 $e\mid d$、$e\ne d$、$d>0$，则 $2e\le d$。 -/
+theorem two_mul_le_of_proper_dvd {e d : ℕ} (hd : 0 < d)
+    (hed : e ∣ d) (hene : e ≠ d) : 2 * e ≤ d := by
+  obtain ⟨k, hk⟩ := hed
+  have hdEq : d = e * k := hk
+  have he : 0 < e := by
+    by_contra h0
+    have he0 : e = 0 := by omega
+    rw [he0, zero_mul] at hdEq
+    omega
+  have hkpos : 0 < k := by
+    by_contra hk0
+    have hkzero : k = 0 := by omega
+    rw [hkzero, mul_zero] at hdEq
+    omega
+  have hk2 : 2 ≤ k := by
+    by_contra hk'
+    have hk1 : k < 2 := by omega
+    have hkone : k = 1 := by omega
+    rw [hkone, mul_one] at hdEq
+    exact hene hdEq.symm
+  calc 2 * e = e * 2 := by ring
+    _ ≤ e * k := Nat.mul_le_mul_left e hk2
+    _ = d := hdEq.symm
+
+/-- **元素覆盖不等式**：在 $d$ 次有限域扩张 $E$ 中，
+$$3^d\le dI_d+(\lfloor d/2\rfloor+1)3^{\lfloor d/2\rfloor}.$$ -/
+theorem card_extension_le_irred_count_bounds (d : ℕ) (hd : 0 < d)
+    (E : Type*) [Field E] [Algebra (ZMod 3) E] [Fintype E]
+    [FiniteDimensional (ZMod 3) E]
+    (hfinrank : Module.finrank (ZMod 3) E = d) :
+    3 ^ d ≤ d * (irredMonicDegreeFinset d).card +
+      (d / 2 + 1) * 3 ^ (d / 2) := by
+  classical
+  have : NeZero d := ⟨by omega⟩
+  let hint : ∀ α : E, IsIntegral (ZMod 3) α := fun α =>
+    IsIntegral.of_finite (ZMod 3) α
+  have hcover : (Finset.univ : Finset E) ⊆
+      rootUnion E (irredPolysOfDegree d) ∪ smallRootUnion E (d / 2) := by
+    intro α _
+    let e := (minpoly (ZMod 3) α).natDegree
+    have heint : IsIntegral (ZMod 3) α := hint α
+    have hedvd : e ∣ d := by
+      rw [← hfinrank]
+      exact minpoly.degree_dvd heint
+    by_cases hed : e = d
+    · apply Finset.mem_union_left
+      rw [mem_rootUnion E (fun p hp => monic_of_mem_irredPolysOfDegree hp)]
+      have hmono : (minpoly (ZMod 3) α).Monic := minpoly.monic heint
+      have hirr : Irreducible (minpoly (ZMod 3) α) := minpoly.irreducible heint
+      refine ⟨minpoly (ZMod 3) α, ?_, minpoly.aeval (ZMod 3) α⟩
+      rw [irredPolysOfDegree, Finset.mem_image]
+      refine ⟨⟨minpoly (ZMod 3) α, hmono, hed⟩, ?_, rfl⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hirr⟩
+    · apply Finset.mem_union_right
+      have hproper : 2 * e ≤ d := two_mul_le_of_proper_dvd hd hedvd hed
+      have hehalf : e ≤ d / 2 := by
+        rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 2)]
+        simpa [Nat.mul_comm] using hproper
+      have herange : e ∈ Finset.range (d / 2 + 1) :=
+        Finset.mem_range.mpr (Nat.lt_succ_of_le hehalf)
+      rw [smallRootUnion, Finset.mem_biUnion]
+      refine ⟨e, herange, ?_⟩
+      rw [mem_rootUnion E (fun p hp => monic_of_mem_irredPolysOfDegree hp)]
+      have hmono : (minpoly (ZMod 3) α).Monic := minpoly.monic heint
+      have hirr : Irreducible (minpoly (ZMod 3) α) := minpoly.irreducible heint
+      refine ⟨minpoly (ZMod 3) α, ?_, minpoly.aeval (ZMod 3) α⟩
+      rw [irredPolysOfDegree, Finset.mem_image]
+      refine ⟨⟨minpoly (ZMod 3) α, hmono, rfl⟩, ?_, rfl⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hirr⟩
+  have hcardE : Fintype.card E = 3 ^ d := by
+    rw [Module.card_eq_pow_finrank (K := ZMod 3), ZMod.card, hfinrank]
+  have hhigh := card_rootUnion_irredPolysOfDegree_le E d
+  have hsmall := card_smallRootUnion_le E (d / 2)
+  have hunion := Finset.card_union_le
+    (rootUnion E (irredPolysOfDegree d)) (smallRootUnion E (d / 2))
+  have hle := Finset.card_le_card hcover
+  rw [Finset.card_univ, hcardE] at hle
+  omega
+
+/-- 在标准扩张 $\mathbb F_{3^d}$ 中的显式计数不等式。 -/
+theorem irredCount_lower_explicit (d : ℕ) (hd : 0 < d) :
+    3 ^ d ≤ d * (irredMonicDegreeFinset d).card +
+      (d / 2 + 1) * 3 ^ (d / 2) := by
+  have : NeZero d := ⟨by omega⟩
+  let E := FiniteField.Extension (ZMod 3) 3 d
+  let _ : Algebra (ZMod 3) E := FiniteField.instAlgebraExtension (ZMod 3) 3 d
+  let _ : Fintype E := Fintype.ofFinite E
+  have hfin : Module.finrank (ZMod 3) E = d :=
+    FiniteField.finrank_extension (ZMod 3) 3 d
+  exact card_extension_le_irred_count_bounds d hd E hfin
+
+/-- 计数下界的实数形式。 -/
+theorem irredCount_lower_real (d : ℕ) (hd : 0 < d) :
+    ((3 ^ d : ℝ) - ((d / 2 + 1) * 3 ^ (d / 2) : ℕ)) / (d : ℝ) ≤
+      ((irredMonicDegreeFinset d).card : ℝ) := by
+  have hnat := irredCount_lower_explicit d hd
+  have hreal : (3 ^ d : ℝ) ≤
+      (d : ℝ) * ((irredMonicDegreeFinset d).card : ℝ) +
+        ((d / 2 + 1) * 3 ^ (d / 2) : ℕ) := by
+    exact_mod_cast hnat
+  have hdR : 0 < (d : ℝ) := Nat.cast_pos.mpr hd
+  rw [div_le_iff₀ hdR]
+  nlinarith
+
+/-- 低次误差至多一半时，$I_d\ge 3^d/(2d)$。 -/
+theorem irredCount_lower_half_of_error_le_half (d : ℕ) (hd : 0 < d)
+    (herr : 2 * ((d / 2 + 1) * 3 ^ (d / 2)) ≤ 3 ^ d) :
+    (3 ^ d : ℝ) / (2 * (d : ℝ)) ≤
+      ((irredMonicDegreeFinset d).card : ℝ) := by
+  have hlow := irredCount_lower_real d hd
+  have herrNat : 2 * ((d / 2 + 1) * 3 ^ (d / 2)) ≤ 3 ^ d := herr
+  have herrR : (((d / 2 + 1) * 3 ^ (d / 2) : ℕ) : ℝ) ≤ (3 ^ d : ℝ) / 2 := by
+    have h : (2 : ℝ) * (((d / 2 + 1) * 3 ^ (d / 2) : ℕ) : ℝ) ≤ (3 ^ d : ℝ) := by
+      exact_mod_cast herrNat
+    linarith
+  have hreal : (3 ^ d : ℝ) ≤
+      (d : ℝ) * ((irredMonicDegreeFinset d).card : ℝ) +
+        (((d / 2 + 1) * 3 ^ (d / 2) : ℕ) : ℝ) := by
+    have hnat := irredCount_lower_explicit d hd
+    exact_mod_cast hnat
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith
+
+end GoldbachWindow
