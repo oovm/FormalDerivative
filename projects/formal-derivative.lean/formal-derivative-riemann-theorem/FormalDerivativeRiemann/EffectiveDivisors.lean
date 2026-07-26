@@ -196,5 +196,118 @@ theorem effectiveDivisorsOfDegree_boundedDivisor_injective {n : ℕ} :
   intro D E hDE
   exact Subtype.ext (boundedDivisor_injective F K hDE)
 
+/-! ## 对真实有效除子的完备性 -/
+
+/-- 单个位置对真实次数的贡献不超过整个非负除子的次数。 -/
+theorem coeff_mul_truePlaceDegree_le_trueDegreeOf
+    {G : FormalDerivative.Place F K →₀ ℤ} (hG : ∀ P, 0 ≤ G P)
+    (P : FormalDerivative.Place F K) :
+    G P * FormalDerivative.truePlaceDegree F K P ≤
+      FormalDerivative.trueDegreeOf F K G := by
+  by_cases hGP : G P = 0
+  · rw [hGP, zero_mul]
+    exact FormalDerivative.trueDegreeOf_nonneg F K hG
+  · rw [FormalDerivative.trueDegreeOf]
+    change G P * FormalDerivative.truePlaceDegree F K P ≤
+      ∑ Q ∈ G.support, G Q * FormalDerivative.truePlaceDegree F K Q
+    exact Finset.single_le_sum
+      (f := fun Q => G Q * FormalDerivative.truePlaceDegree F K Q)
+      (s := G.support)
+      (fun Q _ => mul_nonneg (hG Q) (FormalDerivative.truePlaceDegree_nonneg F K Q))
+      (Finsupp.mem_support_iff.mpr hGP)
+
+/-- 在总次数为 `n` 的非负除子中，非零系数所在的正权重位置必被有限编码覆盖。 -/
+theorem mem_range_AllowedPlace_place_of_ne_zero
+    {n : ℕ} {G : FormalDerivative.Place F K →₀ ℤ}
+    (hGnonneg : ∀ P, 0 ≤ G P)
+    (hGzero : ∀ P, FormalDerivative.truePlaceDegree F K P = 0 → G P = 0)
+    (hGdeg : FormalDerivative.trueDegreeOf F K G = n)
+    {Q : FormalDerivative.Place F K} (hGQ : G Q ≠ 0) :
+    Q ∈ Set.range (AllowedPlace.place F K (n := n)) := by
+  have hbound := coeff_mul_truePlaceDegree_le_trueDegreeOf F K hGnonneg Q
+  rw [hGdeg] at hbound
+  have hQnonneg := hGnonneg Q
+  have hQpos : 0 < FormalDerivative.truePlaceDegree F K Q := by
+    by_contra h
+    have hQzero : FormalDerivative.truePlaceDegree F K Q = 0 := by
+      linarith [FormalDerivative.truePlaceDegree_nonneg F K Q]
+    exact hGQ (hGzero Q hQzero)
+  have hQle : FormalDerivative.truePlaceDegree F K Q ≤ (n : ℤ) := by
+    by_contra h
+    have hGn : 1 ≤ G Q := by omega
+    have hprod : FormalDerivative.truePlaceDegree F K Q ≤
+        G Q * FormalDerivative.truePlaceDegree F K Q := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hGn) (le_of_lt hQpos)]
+    linarith
+  rcases Q with Q | Q
+  · let d := placeDegree F K Q
+    have hdpos : 0 < d := placeDegree_pos F K Q
+    have hdn : d ≤ n := by
+      exact_mod_cast (by simpa [d] using hQle)
+    refine ⟨⟨⟨d, Nat.lt_succ_of_le hdn⟩, Sum.inl ⟨Q, rfl⟩⟩, ?_⟩
+    rfl
+  · by_cases hzero : infinityOverZero F K Q
+    · let d := infinityDegree F K Q
+      have hdpos : 0 < d := infinityDegree_pos_of_overZero F K Q hzero
+      have hdn : d ≤ n := by
+        classical
+        have hmem : Q.asIdeal ∈
+            (Ideal.span {FormalDerivative.infinityChartX F K}).primesOver
+              (FormalDerivative.InfinityIntegers F K) := hzero
+        have hQle' : (infinityDegree F K Q : ℤ) ≤ (n : ℤ) := by
+          have hif : (if Q.asIdeal ∈
+              (Ideal.span {FormalDerivative.infinityChartX F K}).primesOver
+                (FormalDerivative.InfinityIntegers F K)
+              then (infinityDegree F K Q : ℤ) else 0) ≤ (n : ℤ) := by
+            simpa only [FormalDerivative.truePlaceDegree_inr] using hQle
+          simpa only [if_pos hmem] using hif
+        exact_mod_cast hQle'
+      refine ⟨⟨⟨d, Nat.lt_succ_of_le hdn⟩,
+        Sum.inr ⟨Q, ⟨hzero, rfl⟩⟩⟩, ?_⟩
+      rfl
+    · have hQzero : FormalDerivative.truePlaceDegree F K (Sum.inr Q) = 0 := by
+        rw [FormalDerivative.truePlaceDegree_inr]
+        simp only [infinityOverZero] at hzero
+        rw [if_neg hzero]
+      exact (hGQ (hGzero (Sum.inr Q) hQzero)).elim
+
+/-- 每个允许的真实有效除子都有固定次数有限类型中的编码。 -/
+theorem exists_effectiveDivisorOfDegree_of_trueDegreeOf_eq
+    {n : ℕ} {G : FormalDerivative.Place F K →₀ ℤ}
+    (hGnonneg : ∀ P, 0 ≤ G P)
+    (hGzero : ∀ P, FormalDerivative.truePlaceDegree F K P = 0 → G P = 0)
+    (hGdeg : FormalDerivative.trueDegreeOf F K G = n) :
+    ∃ D : EffectiveDivisorsOfDegree F K n, boundedDivisor F K D.1 = G := by
+  have hcoeff_le (A : AllowedPlace F K n) : G A.place ≤ (n : ℤ) := by
+    have hbound := coeff_mul_truePlaceDegree_le_trueDegreeOf F K hGnonneg A.place
+    rw [hGdeg, truePlaceDegree_AllowedPlace_place] at hbound
+    have hApos : 0 < A.degree := A.degree_pos
+    have hmono : G A.place * 1 ≤ G A.place * (A.degree : ℤ) :=
+      mul_le_mul_of_nonneg_left (by exact_mod_cast hApos) (hGnonneg A.place)
+    simp only [mul_one] at hmono
+    exact hmono.trans hbound
+  let D0 : BoundedEffectiveDivisor F K n := fun A =>
+    ⟨(G A.place).toNat, by
+      have hnonneg := hGnonneg A.place
+      have htoNat : ((G A.place).toNat : ℤ) = G A.place :=
+        Int.toNat_of_nonneg hnonneg
+      have hle := hcoeff_le A
+      omega⟩
+  have hmap : boundedDivisor F K D0 = G := by
+    ext Q
+    by_cases hQ : Q ∈ Set.range (AllowedPlace.place F K (n := n))
+    · rcases hQ with ⟨A, rfl⟩
+      rw [boundedDivisor_apply_AllowedPlace_place]
+      exact Int.toNat_of_nonneg (hGnonneg A.place)
+    · rw [boundedDivisor, Finsupp.mapDomain_of_notMem_range _ _ hQ]
+      by_contra hGQ
+      exact hQ (mem_range_AllowedPlace_place_of_ne_zero F K
+        hGnonneg hGzero hGdeg (Ne.symm hGQ))
+  have hdegree : boundedDivisorDegree F K D0 = n := by
+    have h := trueDegreeOf_boundedDivisor F K D0
+    rw [hmap, hGdeg] at h
+    exact_mod_cast h.symm
+  exact ⟨⟨D0, hdegree⟩, hmap⟩
+
 end GeneralFunctionField
 end FormalDerivativeRiemann
