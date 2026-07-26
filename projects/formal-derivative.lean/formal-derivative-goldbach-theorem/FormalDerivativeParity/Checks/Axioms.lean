@@ -488,3 +488,9 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.card_extension_le_irred_count_bounds
 #print axioms GoldbachWindow.irredCount_lower_explicit
 #print axioms GoldbachWindow.irredCount_lower_half_of_error_le_half
+#print axioms GoldbachWindow.irredCount_error_le_half_of_three_le
+#print axioms GoldbachWindow.irredCount_lower_half_of_three_le
+#print axioms GoldbachWindow.missingCharBudget_le_four_dsq_phi_Bsq_div
+#print axioms GoldbachWindow.card_nontrivial_mulChars_le
+#print axioms GoldbachWindow.card_windowUnits_le_three_pow
+#print axioms GoldbachWindow.missingCharBudget_le_coarse

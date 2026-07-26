@@ -237,4 +237,137 @@ theorem irredCount_lower_half_of_error_le_half (d : ℕ) (hd : 0 < d)
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
+private theorem linear_le_three_pow_succ (k : ℕ) :
+    2 * (k + 1) ≤ 3 ^ (k + 1) := by
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+      calc
+        2 * (k + 1 + 1) ≤ 3 * (2 * (k + 1)) := by omega
+        _ ≤ 3 * 3 ^ (k + 1) := Nat.mul_le_mul_left 3 ih
+        _ = 3 ^ (k + 1 + 1) := by ring
+
+private theorem linear_le_three_pow_of_two_le {k : ℕ} (hk : 2 ≤ k) :
+    2 * (k + 1) ≤ 3 ^ k := by
+  induction k, hk using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+      calc
+        2 * (k + 1 + 1) ≤ 3 * (2 * (k + 1)) := by omega
+        _ ≤ 3 * 3 ^ k := Nat.mul_le_mul_left 3 ih
+        _ = 3 ^ (k + 1) := by ring
+
+/-- $d\ge3$ 时，低次误差不超过 $3^d/2$。 -/
+theorem irredCount_error_le_half_of_three_le {d : ℕ} (hd : 3 ≤ d) :
+    2 * ((d / 2 + 1) * 3 ^ (d / 2)) ≤ 3 ^ d := by
+  have hlin : 2 * (d / 2 + 1) ≤ 3 ^ ((d + 1) / 2) := by
+    by_cases hodd : d % 2 = 1
+    · obtain ⟨k, rfl⟩ : ∃ k, d = 2 * k + 1 := ⟨d / 2, by omega⟩
+      have hd1 : (2 * k + 1) / 2 = k := by omega
+      have hd2 : (2 * k + 1 + 1) / 2 = k + 1 := by omega
+      rw [hd1, hd2]
+      exact linear_le_three_pow_succ k
+    · have heven : d % 2 = 0 := by omega
+      obtain ⟨k, rfl⟩ : ∃ k, d = 2 * k := ⟨d / 2, by omega⟩
+      have hk : 2 ≤ k := by omega
+      have hd1 : (2 * k) / 2 = k := by omega
+      have hd2 : (2 * k + 1) / 2 = k := by omega
+      rw [hd1, hd2]
+      exact linear_le_three_pow_of_two_le hk
+  have hexp : (d + 1) / 2 + d / 2 = d := by omega
+  calc
+    2 * ((d / 2 + 1) * 3 ^ (d / 2)) =
+        (2 * (d / 2 + 1)) * 3 ^ (d / 2) := by ring
+    _ ≤ 3 ^ ((d + 1) / 2) * 3 ^ (d / 2) :=
+      Nat.mul_le_mul_right _ hlin
+    _ = 3 ^ d := by rw [← pow_add, hexp]
+
+/-- $d\ge3$ 时统一的渐近型下界 $I_d\ge3^d/(2d)$。 -/
+theorem irredCount_lower_half_of_three_le {d : ℕ} (hd : 3 ≤ d) :
+    (3 ^ d : ℝ) / (2 * (d : ℝ)) ≤
+      ((irredMonicDegreeFinset d).card : ℝ) :=
+  irredCount_lower_half_of_error_le_half d (by omega)
+    (irredCount_error_le_half_of_three_le hd)
+
+/-- 代入 $I_d\ge3^d/(2d)$ 后的显式预算上界。 -/
+theorem missingCharBudget_le_four_dsq_phi_Bsq_div
+    (r d : ℕ) (B : ℝ) (hd : 3 ≤ d) :
+    missingCharBudget r d B ≤
+      4 * (((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+        (Fintype.card (windowRing r)ˣ : ℝ)) * (d : ℝ) ^ 2 * B ^ 2 /
+          (3 ^ (2 * d) : ℝ) := by
+  have hlow := irredCount_lower_half_of_three_le hd
+  have hLpos : 0 < (3 ^ d : ℝ) / (2 * (d : ℝ)) := by positivity
+  have hbudget := missingCharBudget_le_of_count_lower_bound r d B
+    ((3 ^ d : ℝ) / (2 * (d : ℝ))) hLpos hlow
+  refine hbudget.trans_eq ?_
+  have hdR : (d : ℝ) ≠ 0 := by positivity
+  field_simp [hdR]
+  ring_nf
+
+/-- 非平凡字符集至多有 \(\varphi\) 个元素。 -/
+theorem card_nontrivial_mulChars_le (r : ℕ) :
+    (Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card ≤
+      Fintype.card (windowRing r)ˣ := by
+  have hcard := MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity
+    (windowRing r) ℂ
+  have hcard' : Fintype.card (MulChar (windowRing r) ℂ) =
+      Fintype.card (windowRing r)ˣ := by
+    rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
+    exact hcard
+  rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, hcard']
+  omega
+
+/-- 窗口单位群至多有 \(3^r\) 个元素。 -/
+theorem card_windowUnits_le_three_pow (r : ℕ) :
+    Fintype.card (windowRing r)ˣ ≤ 3 ^ r := by
+  classical
+  let e : (windowRing r)ˣ ↪ windowRing r :=
+    ⟨fun u => (u : windowRing r), Units.val_injective⟩
+  calc
+    Fintype.card (windowRing r)ˣ ≤ Fintype.card (windowRing r) :=
+      Fintype.card_le_of_injective _ Units.val_injective
+    _ = 3 ^ r := card_windowRing r
+
+/-- 预算的粗略统一上界 \(4d^2 3^{2r}B^2/3^{2d}\)。 -/
+theorem missingCharBudget_le_coarse
+    (r d : ℕ) (B : ℝ) (hd : 3 ≤ d) :
+    missingCharBudget r d B ≤
+      4 * (d : ℝ) ^ 2 * (3 ^ (2 * r) : ℝ) * B ^ 2 / (3 ^ (2 * d) : ℝ) := by
+  have hexact := missingCharBudget_le_four_dsq_phi_Bsq_div r d B hd
+  have hchar : ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) ≤
+      (Fintype.card (windowRing r)ˣ : ℝ) := by
+    exact_mod_cast card_nontrivial_mulChars_le r
+  have hunits : (Fintype.card (windowRing r)ˣ : ℝ) ≤ (3 ^ r : ℝ) := by
+    exact_mod_cast card_windowUnits_le_three_pow r
+  have hsq : (Fintype.card (windowRing r)ˣ : ℝ) ^ 2 ≤ (3 ^ r : ℝ) ^ 2 :=
+    pow_le_pow_left₀ (Nat.cast_nonneg _) hunits 2
+  have hden : 0 < (3 ^ (2 * d) : ℝ) := by positivity
+  have hB : 0 ≤ B ^ 2 := sq_nonneg B
+  calc
+    missingCharBudget r d B ≤
+        4 * (((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+          (Fintype.card (windowRing r)ˣ : ℝ)) * (d : ℝ) ^ 2 * B ^ 2 /
+            (3 ^ (2 * d) : ℝ) := hexact
+    _ ≤ 4 * ((Fintype.card (windowRing r)ˣ : ℝ) *
+          (Fintype.card (windowRing r)ˣ : ℝ)) * (d : ℝ) ^ 2 * B ^ 2 /
+            (3 ^ (2 * d) : ℝ) := by
+      gcongr
+    _ ≤ 4 * ((3 ^ r : ℝ) * (3 ^ r : ℝ)) * (d : ℝ) ^ 2 * B ^ 2 /
+          (3 ^ (2 * d) : ℝ) := by
+      apply div_le_div_of_nonneg_right _ (le_of_lt hden)
+      have hK : 0 ≤ 4 * (d : ℝ) ^ 2 * B ^ 2 := by positivity
+      calc
+        4 * ((Fintype.card (windowRing r)ˣ : ℝ) *
+            (Fintype.card (windowRing r)ˣ : ℝ)) * (d : ℝ) ^ 2 * B ^ 2 =
+            (4 * (d : ℝ) ^ 2 * B ^ 2) *
+              (Fintype.card (windowRing r)ˣ : ℝ) ^ 2 := by ring
+        _ ≤ (4 * (d : ℝ) ^ 2 * B ^ 2) * (3 ^ r : ℝ) ^ 2 :=
+          mul_le_mul_of_nonneg_left hsq hK
+        _ = 4 * ((3 ^ r : ℝ) * (3 ^ r : ℝ)) * (d : ℝ) ^ 2 * B ^ 2 := by ring
+    _ = 4 * (d : ℝ) ^ 2 * (3 ^ (2 * r) : ℝ) * B ^ 2 /
+          (3 ^ (2 * d) : ℝ) := by
+      rw [show 2 * r = r + r by omega, pow_add]
+      ring
+
 end GoldbachWindow
