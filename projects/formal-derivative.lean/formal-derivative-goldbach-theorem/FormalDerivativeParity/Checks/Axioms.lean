@@ -482,3 +482,9 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.missingCharBudget_le_of_count_lower_bound
 #print axioms GoldbachWindow.exists_targetPairMod_of_char_bounds
 #print axioms GoldbachWindow.exists_targetPairMod_of_budget_upper_bounds
+#print axioms GoldbachWindow.card_rootUnion_irredPolysOfDegree_le
+#print axioms GoldbachWindow.card_smallRootUnion_le
+#print axioms GoldbachWindow.two_mul_le_of_proper_dvd
+#print axioms GoldbachWindow.card_extension_le_irred_count_bounds
+#print axioms GoldbachWindow.irredCount_lower_explicit
+#print axioms GoldbachWindow.irredCount_lower_half_of_error_le_half
