@@ -370,4 +370,90 @@ theorem missingCharBudget_le_coarse
       rw [show 2 * r = r + r by omega, pow_add]
       ring
 
+/-- 缺失类在单位群中的比例预算 $|s|B^2/I_d^2$。 -/
+def missingRatioCharBudget (r d : ℕ) (B : ℝ) : ℝ :=
+  ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) * B ^ 2 /
+    ((irredMonicDegreeFinset d).card : ℝ) ^ 2
+
+theorem missingCharBudget_eq_phi_mul_ratio (r d : ℕ) (B : ℝ) :
+    missingCharBudget r d B =
+      (Fintype.card (windowRing r)ˣ : ℝ) * missingRatioCharBudget r d B := by
+  rw [missingCharBudget, missingRatioCharBudget]
+  ring
+
+/-- 缺失比例不超过其 Fourier 预算。 -/
+theorem missingCard_div_phi_le_ratioBudget
+    (r d : ℕ) (M : Finset (windowRing r)) (hd : 1 < d)
+    (hMunit : ∀ a ∈ M, IsUnit a)
+    (hMmissing : ∀ a ∈ M, a ∉ irredWindowClasses r d)
+    (B : ℝ) (hB : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r d χ‖ ≤ B)
+    (hI : 0 < ((irredMonicDegreeFinset d).card : ℝ)) :
+    (M.card : ℝ) / (Fintype.card (windowRing r)ˣ : ℝ) ≤
+      missingRatioCharBudget r d B := by
+  have hmain := irredCard_sq_mul_missingCard_le_of_char_bound
+    r d M hd hMunit hMmissing B hB
+  have hφposNat : 0 < Fintype.card (windowRing r)ˣ :=
+    Fintype.card_pos_iff.mpr ⟨1⟩
+  have hφpos : 0 < (Fintype.card (windowRing r)ˣ : ℝ) :=
+    Nat.cast_pos.mpr hφposNat
+  rw [missingRatioCharBudget, div_le_div_iff₀ hφpos (sq_pos_of_pos hI)]
+  have hμnonneg : 0 ≤ (M.card : ℝ) := Nat.cast_nonneg _
+  nlinarith [hmain, hφpos, hI, hμnonneg]
+
+/-- 代入 $I_d\ge3^d/(2d)$ 与 $|s|\le3^r$ 后的比例粗界。 -/
+theorem missingRatioCharBudget_le_coarse
+    (r d : ℕ) (B : ℝ) (hd : 3 ≤ d) :
+    missingRatioCharBudget r d B ≤
+      4 * (d : ℝ) ^ 2 * (3 ^ r : ℝ) * B ^ 2 / (3 ^ (2 * d) : ℝ) := by
+  have hlow := irredCount_lower_half_of_three_le hd
+  have hLpos : 0 < (3 ^ d : ℝ) / (2 * (d : ℝ)) := by positivity
+  have hI : 0 < ((irredMonicDegreeFinset d).card : ℝ) :=
+    lt_of_lt_of_le hLpos hlow
+  have hLsq : ((3 ^ d : ℝ) / (2 * (d : ℝ))) ^ 2 ≤
+      ((irredMonicDegreeFinset d).card : ℝ) ^ 2 :=
+    pow_le_pow_left₀ hLpos.le hlow 2
+  have hchar : ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) ≤
+      (3 ^ r : ℝ) := by
+    exact_mod_cast (card_nontrivial_mulChars_le r).trans (card_windowUnits_le_three_pow r)
+  have hnum : 0 ≤ ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+      B ^ 2 := by positivity
+  calc
+    missingRatioCharBudget r d B =
+        ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) * B ^ 2 /
+          ((irredMonicDegreeFinset d).card : ℝ) ^ 2 := rfl
+    _ ≤ ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) * B ^ 2 /
+          (((3 ^ d : ℝ) / (2 * (d : ℝ))) ^ 2) :=
+      div_le_div_of_nonneg_left hnum (sq_pos_of_pos hLpos) hLsq
+    _ = 4 * ((Finset.univ.erase (1 : MulChar (windowRing r) ℂ)).card : ℝ) *
+          (d : ℝ) ^ 2 * B ^ 2 / (3 ^ (2 * d) : ℝ) := by
+      field_simp [show (d : ℝ) ≠ 0 by positivity]
+      ring_nf
+    _ ≤ 4 * (d : ℝ) ^ 2 * (3 ^ r : ℝ) * B ^ 2 / (3 ^ (2 * d) : ℝ) := by
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      have hK : 0 ≤ 4 * (d : ℝ) ^ 2 * B ^ 2 := by positivity
+      nlinarith [mul_le_mul_of_nonneg_left hchar hK]
+
+/-- 若 $B_d^2\le C r^2 3^d/d^2$，则缺失比例预算至多 $4Cr^2 3^{r-d}$
+（以 $3^r/3^d$ 的无减法形式写出）。 -/
+theorem missingRatioCharBudget_le_of_sq_bound
+    (r d : ℕ) (B C : ℝ) (hd : 3 ≤ d)
+    (hB : B ^ 2 ≤ C * (r : ℝ) ^ 2 * (3 ^ d : ℝ) / (d : ℝ) ^ 2) :
+    missingRatioCharBudget r d B ≤
+      4 * C * (r : ℝ) ^ 2 * (3 ^ r : ℝ) / (3 ^ d : ℝ) := by
+  have hcoarse := missingRatioCharBudget_le_coarse r d B hd
+  have hdR : (d : ℝ) ≠ 0 := by positivity
+  have h3d : (0 : ℝ) < 3 ^ d := by positivity
+  calc
+    missingRatioCharBudget r d B ≤
+        4 * (d : ℝ) ^ 2 * (3 ^ r : ℝ) * B ^ 2 / (3 ^ (2 * d) : ℝ) := hcoarse
+    _ ≤ 4 * (d : ℝ) ^ 2 * (3 ^ r : ℝ) *
+          (C * (r : ℝ) ^ 2 * (3 ^ d : ℝ) / (d : ℝ) ^ 2) /
+            (3 ^ (2 * d) : ℝ) := by
+      gcongr
+    _ = 4 * C * (r : ℝ) ^ 2 * (3 ^ r : ℝ) / (3 ^ d : ℝ) := by
+      field_simp [hdR, h3d.ne']
+      rw [show 2 * d = d + d by omega, pow_add]
+      ring
+
 end GoldbachWindow

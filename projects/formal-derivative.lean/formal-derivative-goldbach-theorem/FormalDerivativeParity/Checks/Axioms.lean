@@ -494,3 +494,7 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.card_nontrivial_mulChars_le
 #print axioms GoldbachWindow.card_windowUnits_le_three_pow
 #print axioms GoldbachWindow.missingCharBudget_le_coarse
+#print axioms GoldbachWindow.missingCharBudget_eq_phi_mul_ratio
+#print axioms GoldbachWindow.missingCard_div_phi_le_ratioBudget
+#print axioms GoldbachWindow.missingRatioCharBudget_le_coarse
+#print axioms GoldbachWindow.missingRatioCharBudget_le_of_sq_bound
