@@ -498,3 +498,4 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.missingCard_div_phi_le_ratioBudget
 #print axioms GoldbachWindow.missingRatioCharBudget_le_coarse
 #print axioms GoldbachWindow.missingRatioCharBudget_le_of_sq_bound
+#print axioms GoldbachWindow.exists_targetPairMod_of_ratio_budget_sum_lt_third

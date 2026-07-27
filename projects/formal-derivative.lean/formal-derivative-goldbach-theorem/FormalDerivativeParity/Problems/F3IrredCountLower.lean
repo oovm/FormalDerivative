@@ -456,4 +456,71 @@ theorem missingRatioCharBudget_le_of_sq_bound
       rw [show 2 * d = d + d by omega, pow_add]
       ring
 
+/-- 两端缺失比例预算之和小于 $1/3$ 时，任意目标都有窗口双不可约配对。 -/
+theorem exists_targetPairMod_of_ratio_budget_sum_lt_third
+    (r m n : ℕ) (F : (ZMod 3)[X]) (k : ℕ) (hr : r = k + 1)
+    (hm : 1 < m) (hn : 1 < n) (Bm Bn : ℝ)
+    (hBm : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r m χ‖ ≤ Bm)
+    (hBn : ∀ χ ≠ (1 : MulChar (windowRing r) ℂ),
+      ‖irredCharSum r n χ‖ ≤ Bn)
+    (hsum : missingRatioCharBudget r m Bm +
+      missingRatioCharBudget r n Bn < 1 / 3) :
+    ∃ p ∈ irredMonicDegreeFinset m, ∃ q ∈ irredMonicDegreeFinset n,
+      targetPairMod r F p.1 q.1 := by
+  classical
+  subst r
+  let φ : ℝ := Fintype.card (windowRing (k + 1))ˣ
+  have hφNat : 0 < Fintype.card (windowRing (k + 1))ˣ :=
+    Fintype.card_pos_iff.mpr ⟨1⟩
+  have hφ : 0 < φ := Nat.cast_pos.mpr hφNat
+  have hφle : φ ≤ (3 ^ (k + 1) : ℝ) := by
+    change (Fintype.card (windowRing (k + 1))ˣ : ℝ) ≤ (3 ^ (k + 1) : ℝ)
+    exact_mod_cast card_windowUnits_le_three_pow (k + 1)
+  have hIm : 0 < ((irredMonicDegreeFinset m).card : ℝ) := by
+    exact_mod_cast card_irredMonicDegreeFinset_pos m (by omega)
+  have hIn : 0 < ((irredMonicDegreeFinset n).card : ℝ) := by
+    exact_mod_cast card_irredMonicDegreeFinset_pos n (by omega)
+  obtain ⟨hPunit, hPmissing⟩ := windowPMissing_unit_and_missing (k + 1) m F
+  have hPdiv := missingCard_div_phi_le_ratioBudget (k + 1) m
+    (windowPMissing (k + 1) F m) hm hPunit hPmissing Bm hBm hIm
+  obtain ⟨hQunit, hQmissing⟩ := windowQMissingClasses_unit_and_missing (k + 1) n F
+  have hQdiv := missingCard_div_phi_le_ratioBudget (k + 1) n
+    (windowQMissingClasses (k + 1) F n) hn hQunit hQmissing Bn hBn hIn
+  rw [card_windowQMissingClasses] at hQdiv
+  have hP : (windowPMissing (k + 1) F m).card ≤
+      φ * missingRatioCharBudget (k + 1) m Bm := by
+    have hφden : (Fintype.card (windowRing (k + 1))ˣ : ℝ) = φ := rfl
+    rw [hφden] at hPdiv
+    have h := (div_le_iff₀ hφ).mp hPdiv
+    nlinarith
+  have hQ : (windowQMissing (k + 1) F n).card ≤
+      φ * missingRatioCharBudget (k + 1) n Bn := by
+    have hφden : (Fintype.card (windowRing (k + 1))ˣ : ℝ) = φ := rfl
+    rw [hφden] at hQdiv
+    have h := (div_le_iff₀ hφ).mp hQdiv
+    nlinarith
+  have hφthird : φ * (1 / 3) ≤ (3 ^ k : ℝ) := by
+    have hpow : (3 ^ (k + 1) : ℝ) = 3 * (3 ^ k : ℝ) := by
+      rw [pow_succ]
+      ring
+    linarith [hφle, hpow]
+  have hraw : ((windowPMissing (k + 1) F m).card : ℝ) +
+      ((windowQMissing (k + 1) F n).card : ℝ) < (3 ^ k : ℝ) := by
+    have hsumφ : φ * (missingRatioCharBudget (k + 1) m Bm +
+        missingRatioCharBudget (k + 1) n Bn) < φ * (1 / 3) :=
+      mul_lt_mul_of_pos_left hsum hφ
+    calc
+      (_ : ℝ) + (_ : ℝ) ≤ φ * missingRatioCharBudget (k + 1) m Bm +
+          φ * missingRatioCharBudget (k + 1) n Bn := add_le_add hP hQ
+      _ = φ * (missingRatioCharBudget (k + 1) m Bm +
+          missingRatioCharBudget (k + 1) n Bn) := by ring
+      _ < φ * (1 / 3) := hsumφ
+      _ ≤ (3 ^ k : ℝ) := hφthird
+  have hcards : (windowPMissing (k + 1) F m).card +
+      (windowQMissing (k + 1) F n).card < 3 ^ k := by
+    exact_mod_cast hraw
+  exact exists_targetPairMod_of_missing_card_add_lt_three_pow
+    (k + 1) m n F k rfl hcards
+
 end GoldbachWindow
