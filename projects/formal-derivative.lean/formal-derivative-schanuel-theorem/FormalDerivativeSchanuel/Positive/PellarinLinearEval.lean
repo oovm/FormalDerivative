@@ -145,6 +145,21 @@ theorem pellarinLAt_theta_binary (hcard : Fintype.card F = p ^ f)
   rw [show logCarlitzEval F (uG F) = lamG₁ F from rfl,
     show logCarlitzEval F (wG (F := F)) = lamG₂ F from rfl]
 
+/-- 固定 `F_q` 系数的二元齐次对数关系只能是平凡关系。 -/
+theorem binary_coeff_eq_zero_of_log_relation (hf : 1 ≤ f)
+    (hcard : Fintype.card F = p ^ f) (d : Fin 2 → F)
+    (h : algebraMap F (LaurentSeries F) (d 0) * lamG₁ F +
+      algebraMap F (LaurentSeries F) (d 1) * lamG₂ F = 0) :
+    d 0 = 0 ∧ d 1 = 0 := by
+  have hmem (j : Fin 2) : algebraMap F (LaurentSeries F) (d j) ∈
+      IntermediateField.adjoin F ({thetaG F} : Set (LaurentSeries F)) :=
+    IntermediateField.algebraMap_mem _ _
+  obtain ⟨h0, h1⟩ := carlitzBinary_linearIndependent_adjoin_G F p f hf hcard
+    (algebraMap F (LaurentSeries F) (d 0)) (algebraMap F (LaurentSeries F) (d 1))
+    (hmem 0) (hmem 1) h
+  exact ⟨(algebraMap F (LaurentSeries F)).injective (h0.trans (map_zero _).symm),
+    (algebraMap F (LaurentSeries F)).injective (h1.trans (map_zero _).symm)⟩
+
 end PellarinLinearEval
 end Positive
 end FormalDerivativeSchanuel
