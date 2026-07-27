@@ -87,6 +87,41 @@ noncomputable instance fintypeEffectiveDivisorsOfDegree (n : ℕ) :
   unfold EffectiveDivisorsOfDegree
   infer_instance
 
+/-- 固定次数的允许位置与该次数的两类真实位置等价。 -/
+noncomputable def allowedPlaceDegreeEquiv {n d : ℕ} (hdn : d ≤ n) :
+    {P : AllowedPlace F K n // P.degree = d} ≃
+      ↥(placesOfDegree F K d) ⊕ ↥(infinityZeroPlacesOfDegree F K d) where
+  toFun P := by
+    obtain ⟨⟨i, Q | Q⟩, hdeg⟩ := P
+    · subst d
+      exact Sum.inl Q
+    · subst d
+      exact Sum.inr Q
+  invFun Q :=
+    match Q with
+    | Sum.inl Q => ⟨⟨⟨d, Nat.lt_succ_of_le hdn⟩, Sum.inl Q⟩, rfl⟩
+    | Sum.inr Q => ⟨⟨⟨d, Nat.lt_succ_of_le hdn⟩, Sum.inr Q⟩, rfl⟩
+  left_inv P := by
+    obtain ⟨⟨i, Q | Q⟩, hdeg⟩ := P
+    · subst d
+      rfl
+    · subst d
+      rfl
+  right_inv Q := by
+    rcases Q with Q | Q <;> rfl
+
+/-- 全部允许位置按次数求和。 -/
+theorem card_allowedPlace (n : ℕ) :
+    Fintype.card (AllowedPlace F K n) =
+      ∑ d : Fin (n + 1), placeCount F K d.val := by
+  simp [AllowedPlace, placeCount, Fintype.card_sigma]
+
+/-- 固定次数的允许位置数就是 `placeCount d`。 -/
+theorem card_allowedPlaceDegree {n d : ℕ} (hdn : d ≤ n) :
+    Fintype.card {P : AllowedPlace F K n // P.degree = d} = placeCount F K d := by
+  rw [Fintype.card_congr (allowedPlaceDegreeEquiv F K hdn), Fintype.card_sum]
+  rfl
+
 /-- 零除子的次数为零。 -/
 theorem boundedDivisorDegree_zero (n : ℕ) :
     boundedDivisorDegree F K (fun _ : AllowedPlace F K n => (0 : Fin (n + 1))) = 0 := by
