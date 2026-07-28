@@ -6,3 +6,5 @@ Szpiro 猜想研究包。
 六倍界接到核心包的 Mason 主定理（`Checks/FunctionField.lean` 审计的
 函数域 abc 链）上。
 -/
+import FormalDerivativeSzpiro.Bootstrap
+import FormalDerivativeSzpiro.MordellSixFold
