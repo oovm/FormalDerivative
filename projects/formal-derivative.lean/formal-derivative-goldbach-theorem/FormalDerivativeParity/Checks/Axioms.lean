@@ -431,6 +431,16 @@ open FormalDerivativeParity
 #print axioms sum_traceOne_psi_frobDiff_mul
 #print axioms sum_traceOne_psi_frobDiff
 #print axioms tripleSum_eq_V_sum
+#print axioms pow_three_eq_self_iff_mem_base
+#print axioms frobDiff_eq_zero_iff
+#print axioms frobDiff_sub
+#print axioms frobDiff_add
+#print axioms frobDiff_eq_iff_sub_mem_base
+#print axioms trace_eq_of_frobDiff_eq
+#print axioms traceOne_iff_of_frobDiff_eq
+#print axioms card_fiber_traceOne
+#print axioms sum_traceOne_chiTilde_frobDiff_eq_three_mul_image
+#print axioms tripleSum_eq_three_mul_image
 #print axioms psi_sub_sq
 #print axioms norm_psi_sub_sq
 #print axioms norm_gaussSum_sq
