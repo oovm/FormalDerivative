@@ -92,6 +92,7 @@ import FormalDerivativeParity.Problems.F3GaussCorrection
 import FormalDerivativeParity.Problems.F3LinearClosure
 import FormalDerivativeParity.Problems.F3WindowAdjacent
 import FormalDerivativeParity.Problems.F3KloostermanEuler
+import FormalDerivativeParity.Problems.F3KloostermanWeightSum
 import FormalDerivativeParity.Problems.F3WindowCharacter
 import FormalDerivativeParity.Problems.F3WindowPairIdentity
 import FormalDerivativeParity.Problems.F3IrredCountLower

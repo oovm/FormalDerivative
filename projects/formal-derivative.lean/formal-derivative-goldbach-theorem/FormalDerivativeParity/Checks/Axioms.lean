@@ -544,3 +544,8 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.negPairCount_adjacent
 #print axioms FormalDerivativeParity.kloostermanSum_fiber_total
 #print axioms FormalDerivativeParity.psi_trace_kloosterman_eq_weight_pow
+#print axioms FormalDerivativeParity.weightSum_eq_zero
+#print axioms FormalDerivativeParity.weightSum_deg_one
+#print axioms FormalDerivativeParity.weightSum_deg_two
+#print axioms FormalDerivativeParity.mem_monicNonzeroConstPoly
+#print axioms FormalDerivativeParity.weightSumAll_eq_poly_sum
