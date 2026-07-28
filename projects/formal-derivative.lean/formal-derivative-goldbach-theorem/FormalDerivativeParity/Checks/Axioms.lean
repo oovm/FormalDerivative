@@ -534,3 +534,11 @@ open FormalDerivativeParity
 #print axioms FormalDerivativeParity.norm_quadTwistSum_le_of_kloosterman
 #print axioms FormalDerivativeParity.norm_tripleSum_eq
 #print axioms FormalDerivativeParity.card_linearBadUnion_lt_of_kloosterman
+
+#print axioms GoldbachWindow.windowProj_windowMk
+#print axioms GoldbachWindow.windowProj_surjective
+#print axioms GoldbachWindow.isUnit_windowMk_iff
+#print axioms GoldbachWindow.mulCharPullback_injective
+#print axioms GoldbachWindow.irredCharSum_pullback
+#print axioms GoldbachWindow.targetJacobiSum_eq_phase_mul
+#print axioms GoldbachWindow.negPairCount_adjacent
