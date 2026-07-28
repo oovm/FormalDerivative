@@ -509,3 +509,19 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.missingRatioCharBudget_le_coarse
 #print axioms GoldbachWindow.missingRatioCharBudget_le_of_sq_bound
 #print axioms GoldbachWindow.exists_targetPairMod_of_ratio_budget_sum_lt_third
+
+#print axioms FormalDerivativeParity.pow_frobenius_eq_add_mul
+#print axioms FormalDerivativeParity.norm_eq_of_cube_sub_eq_base
+#print axioms FormalDerivativeParity.norm_eq_neg_of_frobDiffAdj_eq_base
+#print axioms FormalDerivativeParity.zmod3_pow_three_pow
+#print axioms FormalDerivativeParity.frobDiffAdj_algebraMap
+#print axioms FormalDerivativeParity.frobDiffAdj_eq_base_iff
+#print axioms FormalDerivativeParity.card_fiber_frobDiff
+#print axioms FormalDerivativeParity.card_image_frobDiff
+#print axioms FormalDerivativeParity.card_traceZero
+#print axioms FormalDerivativeParity.image_frobDiff_eq_traceZero
+#print axioms FormalDerivativeParity.exists_frobDiff_eq_base
+#print axioms FormalDerivativeParity.card_filter_frobDiffAdj_eq_base
+#print axioms FormalDerivativeParity.sum_V_chiTilde_psi
+#print axioms FormalDerivativeParity.tripleSum_eq_gaussSum_mul
+#print axioms FormalDerivativeParity.tripleSum_eq_three_mul_gaussCorrection
