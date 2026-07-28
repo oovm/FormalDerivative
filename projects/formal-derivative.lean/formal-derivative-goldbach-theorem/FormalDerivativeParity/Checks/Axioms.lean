@@ -525,3 +525,12 @@ open FormalDerivativeParity
 #print axioms FormalDerivativeParity.sum_V_chiTilde_psi
 #print axioms FormalDerivativeParity.tripleSum_eq_gaussSum_mul
 #print axioms FormalDerivativeParity.tripleSum_eq_three_mul_gaussCorrection
+
+#print axioms FormalDerivativeParity.chiTilde_eq_one_iff_isSquare
+#print axioms FormalDerivativeParity.card_sqRoot_finset
+#print axioms FormalDerivativeParity.card_fiber_quadratic
+#print axioms FormalDerivativeParity.card_fiber_phi
+#print axioms FormalDerivativeParity.quadTwistSum_one_one_eq
+#print axioms FormalDerivativeParity.norm_quadTwistSum_le_of_kloosterman
+#print axioms FormalDerivativeParity.norm_tripleSum_eq
+#print axioms FormalDerivativeParity.card_linearBadUnion_lt_of_kloosterman
