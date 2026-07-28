@@ -15,7 +15,12 @@ Szpiro 猜想研究包。所有与费马大定理有关的研究保留在 `forma
 ## 现状
 
 - `Checks/FunctionField.lean`：核心包函数域 Mason 链的公理审计，本包的底座；
-- Szpiro 专题主定理：待在本包内展开。
+- `Bootstrap.lean`：六倍界 bootstrap 引擎（纯次数算术，`1/3 + 1/2 = 5/6 < 1` 的系数余量）；
+- `MordellSixFold.lean`：**Mordell 方程六倍界（多项式模型，特征零）**——互素 `A, B ∈ F[X]`，
+  `D = A³ − B² ≠ 0` 不全常数时 `deg D ≤ 6 · deg rad(D) − 6`，由 `polynomial_mason_charZero`
+  实例化到三元组 `(A³, −B², D)` 后喂入引擎；公理输出仅三标准公理；
+- 一般函数域（任意亏格）的六倍界需要导体线丛桥接：两图除子口径下零点与极点各计一次，
+  系数和 `2/3 + 1 = 5/3 > 1`，朴素 bootstrap 失效，这是本包的核心研究缺口。
 
 ## 构建
 

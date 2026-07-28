@@ -4,4 +4,9 @@
 -/
 import FormalDerivativeSzpiro
 
-/-! ## 待登记 — Szpiro 主定理落地后在此审计公理依赖 -/
+open FormalDerivative.Szpiro
+
+#print axioms sixfold_bootstrap
+#print axioms isCoprime_mordell_left
+#print axioms isCoprime_mordell_right
+#print axioms mordell_sixfold
