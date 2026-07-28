@@ -542,3 +542,5 @@ open FormalDerivativeParity
 #print axioms GoldbachWindow.irredCharSum_pullback
 #print axioms GoldbachWindow.targetJacobiSum_eq_phase_mul
 #print axioms GoldbachWindow.negPairCount_adjacent
+#print axioms FormalDerivativeParity.kloostermanSum_fiber_total
+#print axioms FormalDerivativeParity.psi_trace_kloosterman_eq_weight_pow
