@@ -130,6 +130,12 @@ open FormalDerivative
 #print axioms onCurve_infinity
 #print axioms curve_one_sub_cube
 #print axioms curveU_mul_curveV_ne_zero
+#print axioms curveLocalV_isUnit_zero
+#print axioms curveLocalU_not_isUnit_zero
+#print axioms curveLocalU_not_dvd_sq_zero
+#print axioms curveLocalV_sub_zero
+#print axioms uniformizer_at_zero
+#print axioms infinity_factor
 #print axioms dsW_identity
 #print axioms ds_deg_lower_of_W_ne_zero
 #print axioms ds_deg_of_W_eq_zero
@@ -166,6 +172,14 @@ open FormalDerivative
 #print axioms wronskian_ne_zero_iff_linear_form
 #print axioms small_radical_cost_lower_bound
 #print axioms example_3_125_128_bound
+#print axioms OnePlusPowerCost.balanced_iff
+#print axioms OnePlusPowerCost.admissible_iff
+#print axioms OnePlusPowerCost.minimum_inputCost
+#print axioms OnePlusPowerCost.minimum_513
+#print axioms OnePlusPowerCost.target_le_radical_mul_minimum
+#print axioms OnePlusPowerCost.valuation_three
+#print axioms OnePlusPowerCost.three_dvd_weight
+#print axioms OnePlusPowerCost.progression_cost_lower
 #print axioms example_3_125_128
 #print axioms no_small_wronskian_of_large_height
 #print axioms height_of_wronskian_upper
