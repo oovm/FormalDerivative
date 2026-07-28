@@ -1632,4 +1632,172 @@ theorem exists_no_linear_root_of_union_lt {n : ℕ} [NeZero n] [Fintype (L3 n)]
   · exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inr (key 1 ha))))
   · exact Finset.mem_union.mpr (Or.inr (key 2 ha))
 
+/-! ## $D$-纤维上的迹常定性与 $W$ 的三倍像集公式
+
+$D\beta=\beta^3-\beta$ 的纤维是底域陪集 $\beta_0+\mathbb F_3$。当 $3\mid n$ 时
+底域元素的绝对迹为零，故同一条纤维上的元素迹相同。于是在迹 $1$ 集上，
+每个非空纤维整体贡献三份，$W$ 化为像集上的三倍和。 -/
+
+/-- 三次 Frobenius 的不动点恰为底域元素。 -/
+theorem pow_three_eq_self_iff_mem_base {n : ℕ} [NeZero n] (β : L3 n) :
+    β ^ 3 = β ↔ β ∈ Set.range (algebraMap (ZMod 3) (L3 n)) := by
+  constructor
+  · intro h
+    have hprod : β * (β - 1) * (β - 2) = 0 := by
+      rw [beta_mul_three_eq, h, sub_self]
+    rcases mul_eq_zero.mp hprod with h01 | h2
+    · rcases mul_eq_zero.mp h01 with h0 | h1
+      · exact ⟨0, by rw [h0, map_zero]⟩
+      · exact ⟨1, by rw [sub_eq_zero.mp h1, map_one]⟩
+    · have hβ : β = 2 := sub_eq_zero.mp h2
+      refine ⟨2, ?_⟩
+      rw [hβ]
+      exact map_ofNat (algebraMap (ZMod 3) (L3 n)) 2
+  · rintro ⟨a, rfl⟩
+    rw [← map_pow]
+    have ha : a ^ 3 = a := by
+      revert a
+      decide
+    rw [ha]
+
+/-- $D\beta=0$ 当且仅当 $\beta$ 是底域元素。 -/
+theorem frobDiff_eq_zero_iff {n : ℕ} [NeZero n] (β : L3 n) :
+    frobDiff β = 0 ↔ β ∈ Set.range (algebraMap (ZMod 3) (L3 n)) := by
+  rw [frobDiff, sub_eq_zero]
+  exact pow_three_eq_self_iff_mem_base β
+
+/-- $D(x-y)=Dx-Dy$（特征三）。 -/
+theorem frobDiff_sub {n : ℕ} [NeZero n] (x y : L3 n) :
+    frobDiff (x - y) = frobDiff x - frobDiff y := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  haveI : CharP (L3 n) 3 :=
+    charP_of_injective_algebraMap (algebraMap (ZMod 3) (L3 n)).injective 3
+  unfold frobDiff
+  rw [sub_pow_char]
+  ring
+
+/-- $D(x+y)=Dx+Dy$（特征三）。 -/
+theorem frobDiff_add {n : ℕ} [NeZero n] (x y : L3 n) :
+    frobDiff (x + y) = frobDiff x + frobDiff y := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  haveI : CharP (L3 n) 3 :=
+    charP_of_injective_algebraMap (algebraMap (ZMod 3) (L3 n)).injective 3
+  unfold frobDiff
+  rw [add_pow_char x y 3]
+  ring
+
+/-- 同一个 $D$-像差在底域中。 -/
+theorem frobDiff_eq_iff_sub_mem_base {n : ℕ} [NeZero n] (β₁ β₂ : L3 n) :
+    frobDiff β₁ = frobDiff β₂ ↔
+      β₁ - β₂ ∈ Set.range (algebraMap (ZMod 3) (L3 n)) := by
+  rw [← frobDiff_eq_zero_iff (β₁ - β₂), frobDiff_sub, sub_eq_zero]
+
+/-- $3\mid n$ 时同一条 $D$-纤维上的迹相同。 -/
+theorem trace_eq_of_frobDiff_eq {n : ℕ} [NeZero n] (h3 : 3 ∣ n)
+    {β₁ β₂ : L3 n} (h : frobDiff β₁ = frobDiff β₂) :
+    Algebra.trace (ZMod 3) (L3 n) β₁ = Algebra.trace (ZMod 3) (L3 n) β₂ := by
+  obtain ⟨a, ha⟩ := (frobDiff_eq_iff_sub_mem_base β₁ β₂).mp h
+  have hsub : Algebra.trace (ZMod 3) (L3 n) (β₁ - β₂) = 0 := by
+    rw [← ha]
+    exact trace_algebraMap_eq_zero_of_three_dvd h3 a
+  rw [map_sub] at hsub
+  exact sub_eq_zero.mp hsub
+
+/-- 迹 $1$ 的归属在同一条 $D$-纤维上不变。 -/
+theorem traceOne_iff_of_frobDiff_eq {n : ℕ} [NeZero n] (h3 : 3 ∣ n)
+    {β₁ β₂ : L3 n} (h : frobDiff β₁ = frobDiff β₂) :
+    β₁ ∈ traceOneSet n ↔ β₂ ∈ traceOneSet n := by
+  rw [mem_traceOneSet, mem_traceOneSet, trace_eq_of_frobDiff_eq h3 h]
+
+/-- 迹 $1$ 集中 $D\beta=x$ 的纤维：非空时恰有 $3$ 个元素。 -/
+theorem card_fiber_traceOne {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (h3 : 3 ∣ n) {x : L3 n}
+    (hne : ∃ β₀ ∈ traceOneSet n, frobDiff β₀ = x) :
+    ((traceOneSet n).filter (fun β => frobDiff β = x)).card = 3 := by
+  classical
+  obtain ⟨β₀, hβ₀, hx⟩ := hne
+  set e : ZMod 3 → L3 n := fun a => β₀ + algebraMap (ZMod 3) (L3 n) a with he
+  have hinj : Function.Injective e := by
+    intro a b hab
+    have h : algebraMap (ZMod 3) (L3 n) a = algebraMap (ZMod 3) (L3 n) b := by
+      simpa [he] using add_left_cancel hab
+    exact (algebraMap (ZMod 3) (L3 n)).injective h
+  have himage : ∀ a : ZMod 3,
+      e a ∈ (traceOneSet n).filter (fun β => frobDiff β = x) := by
+    intro a
+    refine Finset.mem_filter.mpr ⟨?_, ?_⟩
+    · rw [mem_traceOneSet, he]
+      show Algebra.trace (ZMod 3) (L3 n)
+        (β₀ + algebraMap (ZMod 3) (L3 n) a) = 1
+      rw [map_add, trace_algebraMap_eq_zero_of_three_dvd h3 a, add_zero]
+      exact mem_traceOneSet β₀ |>.mp hβ₀
+    · show frobDiff (β₀ + algebraMap (ZMod 3) (L3 n) a) = x
+      have hzero : frobDiff (algebraMap (ZMod 3) (L3 n) a) = 0 :=
+        (frobDiff_eq_zero_iff _).mpr ⟨a, rfl⟩
+      rw [frobDiff_add, hzero, add_zero]
+      exact hx
+  have hsucc : (Finset.univ.image e) =
+      (traceOneSet n).filter (fun β => frobDiff β = x) := by
+    refine Finset.Subset.antisymm ?_ ?_
+    · intro y hy
+      obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp hy
+      exact himage a
+    · intro β hβ
+      obtain ⟨-, hβx⟩ := Finset.mem_filter.mp hβ
+      have hmem : β - β₀ ∈ Set.range (algebraMap (ZMod 3) (L3 n)) := by
+        rw [← frobDiff_eq_iff_sub_mem_base]
+        rw [hβx, hx]
+      obtain ⟨a, ha⟩ := hmem
+      refine Finset.mem_image.mpr ⟨a, Finset.mem_univ _, ?_⟩
+      rw [he]
+      show β₀ + algebraMap (ZMod 3) (L3 n) a = β
+      rw [ha]
+      ring
+  rw [← hsucc, Finset.card_image_of_injective _ hinj]
+  simp
+
+/-- **$W$ 的三倍像集公式**：迹 $1$ 集上的每条非空 $D$-纤维贡献三份，
+故 $W=3\sum_{x\in D(\text{迹}1)}\tilde\chi(x)$。 -/
+theorem sum_traceOne_chiTilde_frobDiff_eq_three_mul_image
+    {n : ℕ} [NeZero n] [Fintype (L3 n)] (h3 : 3 ∣ n) :
+    (∑ β ∈ traceOneSet n, chiTilde (frobDiff β)) =
+      (3 : ℂ) * ∑ x ∈ (traceOneSet n).image (frobDiff), chiTilde x := by
+  classical
+  have hmaps : ∀ β ∈ traceOneSet n,
+      frobDiff β ∈ (traceOneSet n).image (frobDiff) :=
+    fun β hβ => Finset.mem_image_of_mem _ hβ
+  have hstep : ∀ x ∈ (traceOneSet n).image (frobDiff),
+      (∑ β ∈ (traceOneSet n).filter (fun β => frobDiff β = x),
+          chiTilde (frobDiff β)) = (3 : ℂ) * chiTilde x := by
+    intro x hx
+    obtain ⟨β₀, hβ₀, rfl⟩ := Finset.mem_image.mp hx
+    have hconst : ∀ β ∈ (traceOneSet n).filter
+        (fun β => frobDiff β = frobDiff β₀),
+        chiTilde (frobDiff β) = chiTilde (frobDiff β₀) := by
+      intro β hβ
+      rw [(Finset.mem_filter.mp hβ).2]
+    rw [Finset.sum_congr rfl hconst, Finset.sum_const,
+      card_fiber_traceOne h3 ⟨β₀, hβ₀, rfl⟩, nsmul_eq_mul]
+    norm_num
+  calc (∑ β ∈ traceOneSet n, chiTilde (frobDiff β))
+      = ∑ x ∈ (traceOneSet n).image (frobDiff),
+          ∑ β ∈ (traceOneSet n).filter (fun β => frobDiff β = x),
+            chiTilde (frobDiff β) := by
+        rw [← Finset.sum_fiberwise_of_maps_to hmaps]
+    _ = ∑ x ∈ (traceOneSet n).image (frobDiff), (3 : ℂ) * chiTilde x :=
+        Finset.sum_congr rfl hstep
+    _ = (3 : ℂ) * ∑ x ∈ (traceOneSet n).image (frobDiff), chiTilde x := by
+        rw [Finset.mul_sum]
+
+/-- 原 $W=\sum_{\operatorname{Tr}\beta=1}\tilde\chi(\beta(\beta-1)(\beta-2))$
+的三倍像集公式。 -/
+theorem tripleSum_eq_three_mul_image {n : ℕ} [NeZero n] [Fintype (L3 n)]
+    (h3 : 3 ∣ n) :
+    (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) =
+      (3 : ℂ) * ∑ x ∈ (traceOneSet n).image (frobDiff), chiTilde x := by
+  rw [show (∑ β ∈ traceOneSet n, chiTilde (β * (β - 1) * (β - 2))) =
+      ∑ β ∈ traceOneSet n, chiTilde (frobDiff β) from
+    Finset.sum_congr rfl (fun β _ => by rw [beta_mul_three_eq, frobDiff])]
+  exact sum_traceOne_chiTilde_frobDiff_eq_three_mul_image h3
+
 end FormalDerivativeParity
