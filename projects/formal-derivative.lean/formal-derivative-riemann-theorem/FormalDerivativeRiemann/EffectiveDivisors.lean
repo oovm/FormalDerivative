@@ -344,5 +344,61 @@ theorem exists_effectiveDivisorOfDegree_of_trueDegreeOf_eq
     exact_mod_cast h.symm
   exact ⟨⟨D0, hdegree⟩, hmap⟩
 
+/-- 无冗余的真实有效除子：逐点非负，且两图重复的零权重副本系数为零。 -/
+def IsTrueEffectiveDivisor (G : FormalDerivative.Place F K →₀ ℤ) : Prop :=
+  (∀ P, 0 ≤ G P) ∧
+    ∀ P, FormalDerivative.truePlaceDegree F K P = 0 → G P = 0
+
+/-- 次数恰为 `n` 的无冗余真实有效除子。 -/
+def TrueEffectiveDivisorsOfDegree (n : ℕ) :=
+  {G : FormalDerivative.Place F K →₀ ℤ //
+    IsTrueEffectiveDivisor F K G ∧ FormalDerivative.trueDegreeOf F K G = n}
+
+/-- 有限编码在零权重位置上自动为零。 -/
+theorem boundedDivisor_eq_zero_of_truePlaceDegree_eq_zero {n : ℕ}
+    (D : BoundedEffectiveDivisor F K n) {P : FormalDerivative.Place F K}
+    (hP : FormalDerivative.truePlaceDegree F K P = 0) :
+    boundedDivisor F K D P = 0 := by
+  by_cases hrange : P ∈ Set.range (AllowedPlace.place F K (n := n))
+  · rcases hrange with ⟨A, rfl⟩
+    rw [truePlaceDegree_AllowedPlace_place] at hP
+    have hA := A.degree_pos
+    omega
+  · rw [boundedDivisor, Finsupp.mapDomain_of_notMem_range _ _ hrange]
+
+/-- 有限编码与真实有效除子的规范等价。 -/
+noncomputable def effectiveDivisorsEquiv (n : ℕ) :
+    EffectiveDivisorsOfDegree F K n ≃ TrueEffectiveDivisorsOfDegree F K n where
+  toFun D := by
+    refine ⟨boundedDivisor F K D.1, ⟨boundedDivisor_nonneg F K D.1, ?_⟩, ?_⟩
+    · intro P hP
+      exact boundedDivisor_eq_zero_of_truePlaceDegree_eq_zero F K D.1 hP
+    · rw [trueDegreeOf_boundedDivisor]
+      exact_mod_cast D.2
+  invFun G :=
+    Classical.choose (exists_effectiveDivisorOfDegree_of_trueDegreeOf_eq F K
+      G.2.1.1 G.2.1.2 G.2.2)
+  left_inv D := by
+    apply Subtype.ext
+    apply boundedDivisor_injective F K
+    exact Classical.choose_spec (exists_effectiveDivisorOfDegree_of_trueDegreeOf_eq F K
+      (boundedDivisor_nonneg F K D.1)
+      (fun P hP => boundedDivisor_eq_zero_of_truePlaceDegree_eq_zero F K D.1 hP)
+      (by rw [trueDegreeOf_boundedDivisor]; exact_mod_cast D.2))
+  right_inv G := by
+    apply Subtype.ext
+    exact Classical.choose_spec (exists_effectiveDivisorOfDegree_of_trueDegreeOf_eq F K
+      G.2.1.1 G.2.1.2 G.2.2)
+
+noncomputable instance fintypeTrueEffectiveDivisorsOfDegree (n : ℕ) :
+    Fintype (TrueEffectiveDivisorsOfDegree F K n) :=
+  Fintype.ofEquiv _ (effectiveDivisorsEquiv F K n)
+
+/-- 两类有效除子的基数相同。 -/
+theorem card_trueEffectiveDivisorsOfDegree (n : ℕ) :
+    Fintype.card (TrueEffectiveDivisorsOfDegree F K n) =
+      Fintype.card (EffectiveDivisorsOfDegree F K n) :=
+  Fintype.card_congr (effectiveDivisorsEquiv F K n).symm
+
 end GeneralFunctionField
 end FormalDerivativeRiemann
