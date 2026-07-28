@@ -89,6 +89,7 @@ import FormalDerivativeParity.Problems.F3TraceNormCount
 import FormalDerivativeParity.Problems.F3CubeFactorCriterion
 import FormalDerivativeParity.Problems.F3LinearJointCount
 import FormalDerivativeParity.Problems.F3GaussCorrection
+import FormalDerivativeParity.Problems.F3LinearClosure
 import FormalDerivativeParity.Problems.F3WindowCharacter
 import FormalDerivativeParity.Problems.F3WindowPairIdentity
 import FormalDerivativeParity.Problems.F3IrredCountLower
