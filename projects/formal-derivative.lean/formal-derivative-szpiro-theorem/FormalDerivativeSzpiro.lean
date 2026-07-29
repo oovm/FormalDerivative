@@ -8,3 +8,5 @@ Szpiro 猜想研究包。
 -/
 import FormalDerivativeSzpiro.Bootstrap
 import FormalDerivativeSzpiro.MordellSixFold
+import FormalDerivativeSzpiro.GeneralField
+import FormalDerivativeSzpiro.MordellReduction
