@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.IntegerBudget
+import FormalDerivativeFermat.Integer.IntegerBudget
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Tactic

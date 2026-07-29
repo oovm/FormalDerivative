@@ -1,5 +1,5 @@
-import FormalDerivativeFermat.Comparison.ConstantDescent
-import FormalDerivativeFermat.Experiments.FermatCurveField
+import FormalDerivativeFermat.FunctionField.ConstantDescent
+import FormalDerivativeFermat.Curves.FermatCurveField
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.RingTheory.Ideal.Maps

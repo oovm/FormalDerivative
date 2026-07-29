@@ -1,6 +1,6 @@
-import FormalDerivativeFermat.Comparison.LogDerivative
-import FormalDerivativeFermat.Comparison.SizeBudget
-import FormalDerivativeFermat.Comparison.ConstantDescent
+import FormalDerivativeFermat.FunctionField.LogDerivative
+import FormalDerivativeFermat.FunctionField.SizeBudget
+import FormalDerivativeFermat.FunctionField.ConstantDescent
 
 /-!
 # 对数微分下界与尺寸预算的对齐

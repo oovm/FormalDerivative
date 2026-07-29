@@ -1,5 +1,5 @@
-import FormalDerivativeFermat.Experiments.FermatCurveFunctionField
-import FormalDerivativeFermat.Experiments.FractionDerivation
+import FormalDerivativeFermat.Curves.FermatCurveFunctionField
+import FormalDerivativeFermat.FunctionField.FractionDerivation
 
 /-!
 # 费马曲线函数域上的切向导子

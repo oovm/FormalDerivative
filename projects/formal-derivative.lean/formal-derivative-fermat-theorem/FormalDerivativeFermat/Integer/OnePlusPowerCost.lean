@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Experiments.SmallRadicalCost
+import FormalDerivativeFermat.Integer.SmallRadicalCost
 import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.NumberTheory.Multiplicity
 

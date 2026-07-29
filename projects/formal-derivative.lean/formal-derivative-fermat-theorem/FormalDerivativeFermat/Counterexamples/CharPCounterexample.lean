@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.PolynomialFermat
+import FormalDerivativeFermat.FunctionField.PolynomialFermat
 import Mathlib.Algebra.CharP.Lemmas
 
 /-!

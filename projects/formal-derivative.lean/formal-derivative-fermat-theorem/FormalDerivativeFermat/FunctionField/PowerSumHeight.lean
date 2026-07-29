@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.SUnitHeight
+import FormalDerivativeFermat.FunctionField.SUnitHeight
 
 /-!
 # 幂和、幂差归一化方程的函数域高度界

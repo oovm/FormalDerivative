@@ -1,5 +1,5 @@
-import FormalDerivativeFermat.PolynomialFermat
-import FormalDerivativeFermat.RationalFunction
+import FormalDerivativeFermat.FunctionField.PolynomialFermat
+import FormalDerivativeFermat.Counterexamples.RationalFunction
 import FormalDerivativeFermat.Problem.Statements
 import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity

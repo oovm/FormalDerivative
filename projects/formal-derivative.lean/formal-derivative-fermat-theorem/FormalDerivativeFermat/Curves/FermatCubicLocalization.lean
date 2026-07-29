@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Experiments.FermatCubicDivisor
+import FormalDerivativeFermat.Curves.FermatCubicDivisor
 import Mathlib.RingTheory.Ideal.Maximal
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic

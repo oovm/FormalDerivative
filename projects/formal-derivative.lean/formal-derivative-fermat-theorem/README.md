@@ -1,6 +1,22 @@
 # formal-derivative-fermat-theorem
 
 费马型关系的实验包，用于检验“乘法与广义形式微分 → 加法相容性”路线。
+所有与费马大定理有关的研究都在本包；Szpiro 主线在 `formal-derivative-szpiro-theorem`。
+
+## 目录结构
+
+```text
+FormalDerivativeFermat/
+  Foundations/      # F₁ 基座：Euler 导子、关系稳定性刻画、商导子
+  FunctionField/    # 函数域主线：多项式排除、常数下降、高度界、S-单位、对照实验
+  Counterexamples/  # 反例与边界：特征 p、其他域、有理函数域、纯不可分、有限域
+  Integer/          # 整数侧：权重 abc、radical 成本、3-adic 递进
+  Curves/           # 费马曲线：坐标环、不可约性、三次除子链、五次下降
+  NumberField/      # 数域单位与高度
+  Problem/          # 问题陈述与规范化
+  Diagnostics/      # 诊断
+  Checks/           # 公理与函数域审计
+```
 
 ## 路线
 
@@ -42,7 +58,7 @@
 
 ## 其他域上的反例
 
-`FormalDerivativeFermat.OtherFields`：
+`FormalDerivativeFermat.Counterexamples.OtherFields`：
 
 - `fermat_solvable_of_two_pow`：域中含非零的 `2` 的 `n` 次根时，
   `1^n + 1^n = z^n` 给出非平凡解。它覆盖 `ℚ(2^{1/n})`、`ℂ`、`ℝ`
@@ -53,7 +69,7 @@
   Frobenius 给出 `1^p + 1^p = 2^p` 的非平凡解。
 - `complex_fermat_solvable`、`real_fermat_solvable`：`ℂ`、`ℝ` 上的特化。
 
-`FormalDerivativeFermat.RationalFunction`：
+`FormalDerivativeFermat.Counterexamples.RationalFunction`：
 
 - `ratFunc_X_not_const`、`ratFunc_C_mul_X_not_const`：`X` 与非零常数倍的 `X`
   不是常数。
@@ -66,7 +82,7 @@ Mason–Stothers 排除的是互素多项式解，而不是域中的全部解。
 
 ## 有理函数域的常数下降
 
-`FormalDerivativeFermat.Comparison.ConstantDescent`：
+`FormalDerivativeFermat.FunctionField.ConstantDescent`：
 
 - `polynomial_fermat_primitive`：约去 `gcd A B` 后仍满足费马方程，且前两项互素。
 - `polynomial_projective_constant`：特征零、`n ≥ 3` 时，多项式解的 `A / C` 与
@@ -83,7 +99,7 @@ FLT 基线，本包不重证。
 
 ## 费马曲线坐标环与切向导子
 
-`FormalDerivativeFermat.Experiments.FermatCurveField` 先完成 F4 的坐标环部分：
+`FormalDerivativeFermat.Curves.FermatCurveField` 先完成 F4 的坐标环部分：
 
 - `curveRelation`：`u^n + v^n - 1`；
 - `curveDerivation`：`D(u) = v^(n-1)`，`D(v) = -u^(n-1)`；
@@ -166,7 +182,7 @@ FLT 基线，本包不重证。
 
 ### 一个关系、两个权重（形式乘法底座）
 
-`FormalDerivativeFermat.Experiments.WeightedLog` 把“证明是否落在形式乘法底座上”写成可检验的恒等式。
+`FormalDerivativeFermat.Integer.WeightedLog` 把“证明是否落在形式乘法底座上”写成可检验的恒等式。
 取关系 `F = X^3 - Y^2`，任取在非零元素上满足 `ℓ(ab) = ℓ(a) + ℓ(b)` 的权重，定义
 
 - `weightGap ℓ X Y = 3 ℓ(X) - 2 ℓ(Y)`（`Ξ_ℓ`，只用乘法与幂）；
@@ -192,7 +208,7 @@ FLT 基线，本包不重证。
 
 ### Davenport–Stothers 平方立方差
 
-`FormalDerivativeFermat.Experiments.DavenportStothers`：
+`FormalDerivativeFermat.FunctionField.DavenportStothers`：
 
 - `dsW`：清分母量 `W = 3 X' Y - 2 X Y'`；
 - `dsW_identity`：`Y * W = X * F' - 3 X' * F`，其中 `F = X^3 - Y^2`；
@@ -212,7 +228,7 @@ FLT 基线，本包不重证。
 
 ### 广义费马方程
 
-`FormalDerivativeFermat.Experiments.GeneralizedFermat`：
+`FormalDerivativeFermat.FunctionField.GeneralizedFermat`：
 
 - `generalized_fermat_no_nonconstant`：`X^p + Y^q = Z^r`，`p, q, r ≥ 2`，
   `X, Y` 互素，且 `1/p + 1/q + 1/r ≤ 1` 时，`X, Y, Z` 全是常数。
@@ -226,7 +242,7 @@ FLT 基线，本包不重证。
 
 ### 函数域 Catalan
 
-`FormalDerivativeFermat.Experiments.CatalanFunctionField`：
+`FormalDerivativeFermat.FunctionField.CatalanFunctionField`：
 
 - `catalan_no_nonconstant`：`X^p - Y^q = 1`，`p, q ≥ 2` 时 `X, Y` 全是常数。
 

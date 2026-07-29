@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.StabilityCharacterization
+import FormalDerivativeFermat.Foundations.StabilityCharacterization
 import FormalDerivativeFermat.Problem.Statements
 
 /-!

@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.FermatAbcConsequences
+import FormalDerivativeFermat.FunctionField.FermatAbcConsequences
 
 /-!
 # 一般函数域上 S-单位方程的有效高度界

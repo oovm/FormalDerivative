@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.LogDerivative
+import FormalDerivativeFermat.FunctionField.LogDerivative
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Tactic.ComputeDegree
 

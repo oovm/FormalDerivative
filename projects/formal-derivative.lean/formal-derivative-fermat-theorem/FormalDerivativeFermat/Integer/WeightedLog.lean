@@ -5,7 +5,7 @@ import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.FieldSimp
 
-import FormalDerivativeFermat.Experiments.DavenportStothers
+import FormalDerivativeFermat.FunctionField.DavenportStothers
 
 /-!
 # 一个关系、两个权重：乘法恒等式与加法缺陷

@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Experiments.FermatCurveIrreducible
+import FormalDerivativeFermat.Curves.FermatCurveIrreducible
 import Mathlib.RingTheory.Localization.FractionRing
 
 /-!

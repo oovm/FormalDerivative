@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.FermatAbcHeight
+import FormalDerivativeFermat.FunctionField.FermatAbcHeight
 
 /-!
 # 费马高度界的直接推论

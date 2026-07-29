@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.IntegerBudget
+import FormalDerivativeFermat.Integer.IntegerBudget
 
 /-!
 # 有符号导数差的高度信息障碍
