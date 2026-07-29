@@ -12,10 +12,6 @@ rev = "v4.36.0"
 name = "formalDerivative"
 path = "../formal-derivative"
 
-[[require]]
-name = "formalDerivativeFermat"
-path = "../formal-derivative-fermat-theorem"
-
 [[lean_lib]]
 name = "FormalDerivativeSzpiro"
 

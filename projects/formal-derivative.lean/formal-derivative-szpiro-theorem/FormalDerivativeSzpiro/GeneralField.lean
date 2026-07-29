@@ -1,7 +1,5 @@
 import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
-import FormalDerivativeFermat.FunctionField.FermatAbcHeight
-import FormalDerivativeFermat.FunctionField.FermatAbcConsequences
-import FormalDerivativeFermat.FunctionField.PowerSumHeight
+import FormalDerivative.Algebra.FunctionFieldPole
 
 /-!
 # 一般函数域上的 Szpiro 骨干
@@ -14,8 +12,8 @@ import FormalDerivativeFermat.FunctionField.PowerSumHeight
 * 离散度支撑被三个主除子的支撑之并控制。
 
 除子基础设施（`trueDivisorFinsupp_one/pow/neg`、`divisorNegPart`、`poleDegree`）
-直接复用下级包 `formal-derivative-fermat-theorem` 的 `FunctionField` 层，
-本包不重复定义。
+复用核心包 `FormalDerivative.Algebra.FunctionFieldPole`，本包与下级包
+`formal-derivative-fermat-theorem` 都只依赖该共享层，互不重复定义。
 
 组合得到一般函数域 Szpiro 骨干不等式
 

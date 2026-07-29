@@ -28,21 +28,6 @@ noncomputable section
 
 set_option maxHeartbeats 2000000
 
-/-- 负元的真实除子不变，因为所有位置阶在负元下不变。 -/
-theorem trueDivisorFinsupp_neg {x : K} (hx : x ≠ 0) :
-    trueDivisorFinsupp F K (-x) = trueDivisorFinsupp F K x := by
-  apply Finsupp.ext
-  intro P
-  rcases P with P | P
-  · simp only [trueDivisorFinsupp_inl]
-    rw [principalDivisor_eq_placeOrder F K P (neg_ne_zero.mpr hx),
-      principalDivisor_eq_placeOrder F K P hx, placeOrder_neg]
-  · simp only [trueDivisorFinsupp_inr, infinityPartFinsupp_apply]
-    split_ifs with hmem
-    · rw [infinityPrincipalDivisor_eq_infinityOrder F K P (neg_ne_zero.mpr hx),
-        infinityPrincipalDivisor_eq_infinityOrder F K P hx, infinityOrder_neg]
-    · rfl
-
 /-- 幂的真实除子支撑包含于底数的支撑。 -/
 theorem trueDivisorFinsupp_pow_support_subset {x : K} (hx : x ≠ 0) (n : ℕ) :
     (trueDivisorFinsupp F K (x ^ n)).support ⊆
