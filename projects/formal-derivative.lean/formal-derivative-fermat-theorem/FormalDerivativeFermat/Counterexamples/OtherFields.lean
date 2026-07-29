@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.CharPCounterexample
+import FormalDerivativeFermat.Counterexamples.CharPCounterexample
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

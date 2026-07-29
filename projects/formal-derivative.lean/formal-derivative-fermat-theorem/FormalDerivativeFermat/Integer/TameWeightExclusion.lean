@@ -1,5 +1,5 @@
-import FormalDerivativeFermat.Comparison.IntegerBudget
-import FormalDerivativeFermat.Experiments.NumberFieldLogDefect
+import FormalDerivativeFermat.Integer.IntegerBudget
+import FormalDerivativeFermat.NumberField.NumberFieldLogDefect
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 

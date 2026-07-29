@@ -1,5 +1,5 @@
-import FormalDerivativeFermat.Experiments.FermatCubicLocalization
-import FormalDerivativeFermat.Experiments.FermatCurveDerivation
+import FormalDerivativeFermat.Curves.FermatCubicLocalization
+import FormalDerivativeFermat.Curves.FermatCurveDerivation
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.Tactic.LinearCombination

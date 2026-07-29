@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Experiments.FermatCurveFunctionField
+import FormalDerivativeFermat.Curves.FermatCurveFunctionField
 
 /-!
 # 费马三次曲线上 `η` 的乘法归约

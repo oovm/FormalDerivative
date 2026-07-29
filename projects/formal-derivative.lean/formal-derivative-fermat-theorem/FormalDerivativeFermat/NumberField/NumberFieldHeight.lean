@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Finset.Lattice.Basic
 import Mathlib.Tactic
 
-import FormalDerivativeFermat.Experiments.NumberFieldLogDefect
+import FormalDerivativeFermat.NumberField.NumberFieldLogDefect
 
 /-!
 # 一般数域的高度界：有限位点权重被范数控制

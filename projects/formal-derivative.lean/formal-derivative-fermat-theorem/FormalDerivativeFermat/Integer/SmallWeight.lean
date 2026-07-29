@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.IntegerBudget
+import FormalDerivativeFermat.Integer.IntegerBudget
 import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic

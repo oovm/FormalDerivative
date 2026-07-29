@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.EulerRelation
+import FormalDerivativeFermat.Foundations.EulerRelation
 import Mathlib.Algebra.Group.Finsupp
 
 /-!

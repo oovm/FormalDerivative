@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Tactic
 
-import FormalDerivativeFermat.Experiments.NumberFieldFermat
+import FormalDerivativeFermat.NumberField.NumberFieldFermat
 
 /-!
 # 数域侧的独立不等式：积公式与对数权重的熵缺陷

@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.RationalFunction
+import FormalDerivativeFermat.Counterexamples.RationalFunction
 import FormalDerivativeFermat.Problem.Statements
 
 /-!

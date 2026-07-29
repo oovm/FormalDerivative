@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.Comparison.PowerSumHeight
+import FormalDerivativeFermat.FunctionField.PowerSumHeight
 
 /-!
 # 一般三 term Mason 高度预算与广义幂方程

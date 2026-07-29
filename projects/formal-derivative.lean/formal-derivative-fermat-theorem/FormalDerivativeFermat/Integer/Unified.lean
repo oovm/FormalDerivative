@@ -1,4 +1,4 @@
-import FormalDerivativeFermat.OtherFields
+import FormalDerivativeFermat.Counterexamples.OtherFields
 import FormalDerivativeFermat.Problem.Statements
 
 /-!
