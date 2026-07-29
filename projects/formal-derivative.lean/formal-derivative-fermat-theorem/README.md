@@ -3,9 +3,10 @@
 费马型关系的实验包，用于检验“乘法与广义形式微分 → 加法相容性”路线。
 所有与费马大定理有关的研究都在本包。
 
-上下级关系：`formal-derivative-szpiro-theorem` 是本包的**上级包**——数学上
-Szpiro 六倍界包含有效 abc 并推出费马大定理，架构上 szpiro 依赖并复用本包的
-除子基础设施与高度界链。本包永远不得依赖 szpiro 包。
+上下级关系：`formal-derivative-szpiro-theorem` 是本包的**上级理论包**——
+数学上 Szpiro 六倍界包含有效 abc 并推出费马大定理，依赖方向是下级引入上级：
+本包可以 require szpiro 用其结论推导费马特例与衍生结论，szpiro 永不依赖本包。
+共享的除子基础设施在核心包 `FormalDerivative.Algebra.FunctionFieldPole`。
 
 ## 目录结构
 

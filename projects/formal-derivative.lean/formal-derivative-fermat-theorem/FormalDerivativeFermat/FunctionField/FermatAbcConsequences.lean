@@ -1,4 +1,5 @@
 import FormalDerivativeFermat.FunctionField.FermatAbcHeight
+import FormalDerivative.Algebra.FunctionFieldPole
 
 /-!
 # 费马高度界的直接推论
@@ -132,21 +133,6 @@ theorem fermat_divisorMin_apply_inr_of_mem {u v : K} (hu : u ≠ 0) (hv : v ≠ 
       simpa [placeOrderFull_inr, infinityOrder_pow F K P hu n,
         infinityOrder_pow F K P hv n, infinityOrder_one] using hc)
 
-/-- 除子的负极部：逐点 `max 0 (-D P)`。 -/
-noncomputable def divisorNegPart (D : Place F K →₀ ℤ) : Place F K →₀ ℤ :=
-  Finsupp.ofSupportFinite (fun P => max 0 (-D P)) (by
-    refine Set.Finite.subset D.support.finite_toSet ?_
-    intro P hP
-    simp only [Finset.mem_coe, Finsupp.mem_support_iff]
-    intro hD
-    apply hP
-    simp [hD])
-
-@[simp]
-theorem divisorNegPart_apply (D : Place F K →₀ ℤ) (P : Place F K) :
-    divisorNegPart F K D P = max 0 (-D P) :=
-  congrFun Finsupp.ofSupportFinite_coe P
-
 /-- 费马解的最小阶除子等于 `u` 的负极部的相反数。 -/
 theorem divisorMin_eq_neg_divisorNegPart {u v : K} (hu : u ≠ 0) (hv : v ≠ 0)
     {n : ℕ} (hn : 3 ≤ n) (h : u ^ n + v ^ n = 1) :
@@ -161,10 +147,6 @@ theorem divisorMin_eq_neg_divisorNegPart {u v : K} (hu : u ≠ 0) (hv : v ≠ 0)
       (Ideal.span {infinityChartX F K}).primesOver (InfinityIntegers F K)
     · exact fermat_divisorMin_apply_inr_of_mem F K hu hv hn h P hmem
     · simp [divisorMin_apply, trueDivisorFinsupp_inr, infinityPartFinsupp_apply, hmem]
-
-/-- 通常的真实极点次数：`u` 的真实除子负极部的加权次数。 -/
-noncomputable def poleDegree (u : K) : ℤ :=
-  fullDivisorDegree F K (divisorNegPart F K (trueDivisorFinsupp F K u))
 
 /-- 在费马关系下，abc 最小阶高度等于通常的极点次数。 -/
 theorem poleHeight_eq_poleDegree {u v : K} (hu : u ≠ 0) (hv : v ≠ 0)

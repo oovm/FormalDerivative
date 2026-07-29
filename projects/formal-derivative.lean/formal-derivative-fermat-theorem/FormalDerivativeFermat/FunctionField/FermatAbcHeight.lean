@@ -1,4 +1,5 @@
 import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
+import FormalDerivative.Algebra.FunctionFieldPole
 
 /-!
 # 由函数域 Mason–Stothers 得到费马解的高度界
@@ -27,25 +28,6 @@ variable (F K : Type*) [Field F] [Field K]
 noncomputable section
 
 set_option maxHeartbeats 2000000
-
-/-- `1` 的真实除子为零。无穷远图只保留 `X = ∞` 上方的位置，
-因此这里直接使用无穷远部分除子的零化定理。 -/
-@[simp]
-theorem trueDivisorFinsupp_one : trueDivisorFinsupp F K (1 : K) = 0 := by
-  apply Finsupp.ext
-  intro P
-  rcases P with P | P
-  · simp [trueDivisorFinsupp_inl, principalDivisor_one]
-  · simp [trueDivisorFinsupp_inr, infinityPartFinsupp_one]
-
-/-- 真实除子对幂的公式。 -/
-theorem trueDivisorFinsupp_pow {x : K} (hx : x ≠ 0) (n : ℕ) :
-    trueDivisorFinsupp F K (x ^ n) = n • trueDivisorFinsupp F K x := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [pow_succ, trueDivisorFinsupp_mul F K (pow_ne_zero n hx) hx, ih,
-        succ_nsmul]
 
 /-- 非负整数倍与三个数的最小值可交换。 -/
 theorem min_three_natCast_mul (a b : ℤ) (n : ℕ) :
