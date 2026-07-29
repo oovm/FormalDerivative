@@ -1,7 +1,11 @@
 # formal-derivative-fermat-theorem
 
 费马型关系的实验包，用于检验“乘法与广义形式微分 → 加法相容性”路线。
-所有与费马大定理有关的研究都在本包；Szpiro 主线在 `formal-derivative-szpiro-theorem`。
+所有与费马大定理有关的研究都在本包。
+
+上下级关系：`formal-derivative-szpiro-theorem` 是本包的**上级包**——数学上
+Szpiro 六倍界包含有效 abc 并推出费马大定理，架构上 szpiro 依赖并复用本包的
+除子基础设施与高度界链。本包永远不得依赖 szpiro 包。
 
 ## 目录结构
 

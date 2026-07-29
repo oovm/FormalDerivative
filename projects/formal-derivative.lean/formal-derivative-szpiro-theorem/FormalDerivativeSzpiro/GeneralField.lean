@@ -1,4 +1,7 @@
 import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
+import FormalDerivativeFermat.FunctionField.FermatAbcHeight
+import FormalDerivativeFermat.FunctionField.FermatAbcConsequences
+import FormalDerivativeFermat.FunctionField.PowerSumHeight
 
 /-!
 # 一般函数域上的 Szpiro 骨干
@@ -9,6 +12,10 @@ import FormalDerivative.Algebra.FunctionFieldCanonicalAssembly
 
 * 极点次数被最小阶除子控制（无公共零点假设下）；
 * 离散度支撑被三个主除子的支撑之并控制。
+
+除子基础设施（`trueDivisorFinsupp_one/pow/neg`、`divisorNegPart`、`poleDegree`）
+直接复用下级包 `formal-derivative-fermat-theorem` 的 `FunctionField` 层，
+本包不重复定义。
 
 组合得到一般函数域 Szpiro 骨干不等式
 
@@ -30,57 +37,6 @@ variable (F K : Type*) [Field F] [Field K]
   [Algebra F K] [IsScalarTower F F⟮X⟯ K]
 
 noncomputable section
-
-@[simp]
-theorem trueDivisorFinsupp_one : trueDivisorFinsupp F K (1 : K) = 0 := by
-  apply Finsupp.ext
-  intro P
-  rcases P with P | P
-  · simp [trueDivisorFinsupp_inl, principalDivisor_one]
-  · simp [trueDivisorFinsupp_inr, infinityPartFinsupp_one]
-
-theorem trueDivisorFinsupp_neg_one : trueDivisorFinsupp F K (-1 : K) = 0 := by
-  have h : trueDivisorFinsupp F K ((-1 : K) * (-1 : K)) =
-      trueDivisorFinsupp F K (-1) + trueDivisorFinsupp F K (-1) :=
-    trueDivisorFinsupp_mul F K (neg_ne_zero.mpr one_ne_zero) (neg_ne_zero.mpr one_ne_zero)
-  rw [neg_mul_neg, mul_one, trueDivisorFinsupp_one] at h
-  refine Finsupp.ext fun P => ?_
-  have := congrArg (fun D : Place F K →₀ ℤ => D P) h.symm
-  simp at this
-  exact this
-
-/-- 真实除子对幂的公式。 -/
-theorem trueDivisorFinsupp_pow {x : K} (hx : x ≠ 0) (n : ℕ) :
-    trueDivisorFinsupp F K (x ^ n) = n • trueDivisorFinsupp F K x := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [pow_succ, trueDivisorFinsupp_mul F K (pow_ne_zero n hx) hx, ih, succ_nsmul]
-
-theorem trueDivisorFinsupp_neg {x : K} (hx : x ≠ 0) :
-    trueDivisorFinsupp F K (-x) = trueDivisorFinsupp F K x := by
-  rw [show (-x) = (-1 : K) * x from by ring,
-    trueDivisorFinsupp_mul F K (neg_ne_zero.mpr one_ne_zero) hx,
-    trueDivisorFinsupp_neg_one F K, zero_add]
-
-/-- 除子负极部：逐点 `max 0 (-D P)`。 -/
-def divisorNegPart (D : Place F K →₀ ℤ) : Place F K →₀ ℤ :=
-  Finsupp.ofSupportFinite (fun P => max 0 (-D P)) (by
-    refine Set.Finite.subset D.support.finite_toSet ?_
-    intro P hP
-    simp only [Finset.mem_coe, Finsupp.mem_support_iff]
-    intro hD
-    apply hP
-    simp [hD])
-
-@[simp]
-theorem divisorNegPart_apply (D : Place F K →₀ ℤ) (P : Place F K) :
-    divisorNegPart F K D P = max 0 (-D P) :=
-  congrFun Finsupp.ofSupportFinite_coe P
-
-/-- 通常的极点次数。 -/
-def poleDegree (u : K) : ℤ :=
-  fullDivisorDegree F K (divisorNegPart F K (trueDivisorFinsupp F K u))
 
 /-- 全支撑根基次数。 -/
 def radicalDegree (u : K) : ℤ :=
