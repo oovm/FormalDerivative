@@ -19,7 +19,11 @@ Szpiro 猜想研究包。所有与费马大定理有关的研究保留在 `forma
 - `MordellSixFold.lean`：**Mordell 方程六倍界（多项式模型，特征零）**——互素 `A, B ∈ F[X]`，
   `D = A³ − B² ≠ 0` 不全常数时 `deg D ≤ 6 · deg rad(D) − 6`，由 `polynomial_mason_charZero`
   实例化到三元组 `(A³, −B², D)` 后喂入引擎；公理输出仅三标准公理；
-- 一般函数域（任意亏格）的六倍界需要导体线丛桥接：两图除子口径下零点与极点各计一次，
+- `GeneralField.lean`：**一般函数域 Szpiro 骨干**——`mason_classical_unconditional` 实例化到
+  Mordell 三元组 `(u³, −v², w)`（任意亏格两图框架），逐点最小阶、极点界
+  `poleDeg w ≤ −minOrd` 与支撑分解 `spreadSup ≤ rU + rV + rW`，合成
+  `szpiro_backbone : poleDeg w ≤ rU + rV + rW + 2g_a − 2`；
+- 一般函数域（任意亏格）的尖锐六倍界需要导体线丛桥接：两图除子口径下零点与极点各计一次，
   系数和 `2/3 + 1 = 5/3 > 1`，朴素 bootstrap 失效，这是本包的核心研究缺口。
 
 ## 构建
