@@ -1,6 +1,17 @@
 # formal-derivative-szpiro-theorem
 
-Szpiro 猜想研究包。所有与费马大定理有关的研究保留在 `formal-derivative-fermat-theorem`，两包互不混装。
+Szpiro 猜想研究包，`formal-derivative-fermat-theorem` 的**上级包**。
+
+## 与 fermat 包的上下级关系
+
+- 数学上是包含关系：Szpiro 六倍界 ⟹ 有效 abc ⟹ 费马大定理（函数域部分），
+  费马理论是 Szpiro 理论的特例推论；
+- 架构上是上下级依赖：本包 `require formalDerivativeFermat`，直接复用下级包的
+  除子基础设施（`poleDegree`、`trueDivisorFinsupp_*`、高度界链）与本包自己的
+  六倍界引擎；
+- 边界规则：本包可以 import `FormalDerivativeFermat.*`，fermat 包永远不得
+  import 本包；所有与费马大定理有关的研究内容留在下级包，本包只放
+  Szpiro/abc 主线。
 
 ## 目标
 

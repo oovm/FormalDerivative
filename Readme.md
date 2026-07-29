@@ -22,9 +22,9 @@ projects/
 用项目自己的加权形式导数分析费马关系：等权重时关系理想对任意参数稳定、商导子存在，
 但导后只是原关系的倍数。它不构成整数费马大定理的证明，也不重复 mathlib 的 Mason–Stothers。
 
-实验包 `formal-derivative-szpiro-theorem` 承载 Szpiro 猜想研究：首个里程碑是把 Mordell 曲线
-`A³−B²=D` 的六倍界接到核心包的 Mason 主定理上。所有与费马大定理有关的研究保留在
-`formal-derivative-fermat-theorem`，两包互不混装。
+实验包 `formal-derivative-szpiro-theorem` 是 `formal-derivative-fermat-theorem` 的上级包：
+数学上 Szpiro 六倍界包含有效 abc 并推出费马大定理，架构上 szpiro 依赖并复用 fermat 的
+除子基础设施与高度界链；所有与费马大定理有关的研究内容留在 fermat 包，fermat 不依赖 szpiro。
 
 核心包分层：
 
