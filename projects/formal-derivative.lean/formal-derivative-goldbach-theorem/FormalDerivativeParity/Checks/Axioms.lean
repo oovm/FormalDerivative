@@ -551,3 +551,5 @@ open FormalDerivativeParity
 #print axioms FormalDerivativeParity.weightSumAll_eq_poly_sum
 #print axioms FormalDerivativeParity.kloostermanWeight_mul
 #print axioms FormalDerivativeParity.kloostermanSum_eq_tildeK
+#print axioms FormalDerivativeParity.kloostermanWeight1_mul
+#print axioms FormalDerivativeParity.weight_eq_prod_normalizedFactors

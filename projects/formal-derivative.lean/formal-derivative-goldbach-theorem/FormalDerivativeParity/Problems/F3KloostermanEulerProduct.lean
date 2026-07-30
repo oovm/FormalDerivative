@@ -295,8 +295,124 @@ theorem kloostermanSum_eq_tildeK (m : ℕ) [NeZero m] [Fintype (E3 m)] (hm : 0 <
 
 end FiberGrouping
 
+section MasterIdentity
+
+/-- 扩展权重：$w_1(1)=1$、否则 $w_1=w$（使空乘积约定成立）。 -/
+noncomputable def kloostermanWeight1 (P : (ZMod 3)[X]) : ℂ :=
+  if P = 1 then 1 else kloostermanWeight P
+
+theorem kloostermanWeight1_one : kloostermanWeight1 1 = 1 := by
+  unfold kloostermanWeight1
+  exact if_pos rfl
+
+theorem kloostermanWeight1_ne_one {P : (ZMod 3)[X]} (hP : P ≠ 1) :
+    kloostermanWeight1 P = kloostermanWeight P := by
+  unfold kloostermanWeight1
+  exact if_neg hP
+
+private lemma natDegree_pos_of_monic_ne_one {f : (ZMod 3)[X]} (hf : f.Monic) (h1 : f ≠ 1) :
+    1 ≤ f.natDegree := by
+  classical
+  refine Nat.pos_of_ne_zero (fun h => h1 ?_)
+  have ha : f = C (f.coeff 0) := eq_C_of_natDegree_eq_zero h
+  have hlc : f.coeff 0 = 1 := by
+    have h1' := congrArg leadingCoeff ha
+    rw [leadingCoeff_C, Monic.leadingCoeff hf] at h1'
+    exact h1'.symm
+  rw [ha, hlc, C_1]
+
+/-- $w_1$ 在首一、常数项非零的多项式上完全乘性（含零次情形）。 -/
+theorem kloostermanWeight1_mul {f g : (ZMod 3)[X]} (hf : f.Monic) (hg : g.Monic)
+    (h0 : f.coeff 0 ≠ 0) (h1 : g.coeff 0 ≠ 0) :
+    kloostermanWeight1 (f * g) = kloostermanWeight1 f * kloostermanWeight1 g := by
+  classical
+  rcases eq_or_ne f 1 with rfl | hf1
+  · rw [one_mul, kloostermanWeight1_one, one_mul]
+  · rcases eq_or_ne g 1 with rfl | hg1
+    · rw [mul_one, kloostermanWeight1_one, mul_one]
+    · have hfg : f * g ≠ 1 := by
+        intro h
+        have hsum : f.natDegree + g.natDegree = 0 := by
+          rw [← Monic.natDegree_mul hf hg, h, natDegree_one]
+        have hfp : 1 ≤ f.natDegree := natDegree_pos_of_monic_ne_one hf hf1
+        omega
+      rw [kloostermanWeight1_ne_one hf1, kloostermanWeight1_ne_one hg1,
+        kloostermanWeight1_ne_one hfg,
+        kloostermanWeight_mul hf hg (natDegree_pos_of_monic_ne_one hf hf1)
+          (natDegree_pos_of_monic_ne_one hg hg1) h0 h1]
+
+/-- 首一、常数项非零因子的多重集乘积：$w_1(\prod m)=\prod_{q\in m} w_1(q)$。 -/
+private lemma prod_kloostermanWeight1 {m : Multiset ((ZMod 3)[X])}
+    (hm : ∀ q ∈ m, q.Monic ∧ q.coeff 0 ≠ 0) :
+    kloostermanWeight1 m.prod = (m.map kloostermanWeight1).prod := by
+  classical
+  induction m using Multiset.induction_on with
+  | empty =>
+    rw [Multiset.prod_zero, Multiset.map_zero, Multiset.prod_zero, kloostermanWeight1_one]
+  | cons a m ih =>
+    have ha := hm a (Multiset.mem_cons_self a m)
+    have hm' : ∀ q ∈ m, q.Monic ∧ q.coeff 0 ≠ 0 :=
+      fun q hq => hm q (Multiset.mem_cons.mpr (Or.inr hq))
+    have hmp : m.prod.Monic := by
+      have := monic_multiset_prod_of_monic m id fun q hq => (hm' q hq).1
+      rwa [Multiset.map_id] at this
+    have hmp0 : m.prod.coeff 0 ≠ 0 := by
+      rw [coeff_zero_eq_eval_zero, eval_multiset_prod]
+      intro hz
+      obtain ⟨x, hx, hy0⟩ := Multiset.mem_map.mp (Multiset.prod_eq_zero_iff.mp hz)
+      rw [← coeff_zero_eq_eval_zero] at hy0
+      exact (hm' x hx).2 hy0
+    rw [Multiset.prod_cons, Multiset.map_cons, Multiset.prod_cons, ← ih hm',
+      ← kloostermanWeight1_mul ha.1 hmp ha.2 hmp0]
+
+/-- $w_1(q^e)=w_1(q)^e$（$q$ 首一、常数项非零）。 -/
+private lemma kloostermanWeight1_pow {q : (ZMod 3)[X]} (hq : q.Monic) (hq0 : q.coeff 0 ≠ 0)
+    (e : ℕ) : kloostermanWeight1 (q ^ e) = kloostermanWeight1 q ^ e := by
+  classical
+  induction e with
+  | zero => rw [pow_zero, kloostermanWeight1_one, pow_zero]
+  | succ e ih =>
+    have hp0 : (q ^ e).coeff 0 ≠ 0 := by
+      rw [coeff_zero_eq_eval_zero, eval_pow, ← coeff_zero_eq_eval_zero]
+      exact pow_ne_zero _ (hq0)
+    rw [pow_succ', kloostermanWeight1_mul hq (hq.pow e) hq0 hp0, ih, pow_succ']
+
+/-- 因子分解权重恒等式：$f\in$ 首一 $n$ 次（$n\ge1$）常数项非零 ⟹
+$w(f)=\prod_{q\in \mathrm{normalizedFactors}\,f} w_1(q)$。 -/
+theorem weight_eq_prod_normalizedFactors {n : ℕ} [NeZero n] {f : (ZMod 3)[X]}
+    (hf : f ∈ monicNonzeroConstPoly n) :
+    kloostermanWeight f =
+      ((UniqueFactorizationMonoid.normalizedFactors f).map kloostermanWeight1).prod := by
+  classical
+  obtain ⟨hmonic, hdeg, h0⟩ := (mem_monicNonzeroConstPoly (f := f)).mp hf
+  have hne1 : f ≠ 1 := by
+    intro h
+    rw [h, natDegree_one] at hdeg
+    exact NeZero.ne n hdeg.symm
+  have hprod : f = (UniqueFactorizationMonoid.normalizedFactors f).prod := by
+    have := Polynomial.leadingCoeff_mul_prod_normalizedFactors f
+    rw [Monic.leadingCoeff hmonic, C_1, one_mul] at this
+    exact this.symm
+  have hfac : ∀ q ∈ UniqueFactorizationMonoid.normalizedFactors f,
+      q.Monic ∧ q.coeff 0 ≠ 0 := by
+    intro q hq
+    obtain ⟨_, hqmonic, hdvd⟩ :=
+      (Polynomial.mem_normalizedFactors_iff (Monic.ne_zero hmonic)).mp hq
+    refine ⟨hqmonic, ?_⟩
+    obtain ⟨r, hr⟩ := hdvd
+    have h0f : f.coeff 0 ≠ 0 := h0
+    rw [hr, coeff_zero_mul] at h0f
+    exact (mul_ne_zero_iff.mp h0f).1
+  rw [← kloostermanWeight1_ne_one hne1]
+  conv_lhs => rw [hprod]
+  rw [prod_kloostermanWeight1 hfac]
+
+end MasterIdentity
+
 -- 公理审计
 #print axioms kloostermanWeight_mul
 #print axioms kloostermanSum_eq_tildeK
+#print axioms kloostermanWeight1_mul
+#print axioms weight_eq_prod_normalizedFactors
 
 end FormalDerivativeParity
