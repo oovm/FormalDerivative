@@ -27,6 +27,7 @@ open FormalDerivative.Szpiro
 #print axioms FormalDerivative.Szpiro.mordell_high_mult_wronskian_pos
 #print axioms FormalDerivative.Szpiro.trueDivisorFinsupp_inl_eq
 #print axioms FormalDerivative.Szpiro.mordell_wronskian_ge_sub_one_trueDivisor
+#print axioms FormalDerivative.Szpiro.szpiro_backbone_conductorized
 #print axioms FormalDerivative.Szpiro.mordellModel_discriminant
 #print axioms FormalDerivative.Szpiro.mordellModel_fibre_isElliptic_iff
 #print axioms FormalDerivative.Szpiro.mordellModel_c₄_ne_zero_at_bad_prime
