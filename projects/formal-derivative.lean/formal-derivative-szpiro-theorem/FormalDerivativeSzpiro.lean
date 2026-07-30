@@ -12,4 +12,5 @@ Mason 主定理（`Checks/FunctionField.lean` 审计的函数域 abc 链）上�
 import FormalDerivativeSzpiro.Bootstrap
 import FormalDerivativeSzpiro.MordellSixFold
 import FormalDerivativeSzpiro.GeneralField
+import FormalDerivativeSzpiro.Multiplicity
 import FormalDerivativeSzpiro.MordellReduction
