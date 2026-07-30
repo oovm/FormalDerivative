@@ -550,3 +550,4 @@ open FormalDerivativeParity
 #print axioms FormalDerivativeParity.mem_monicNonzeroConstPoly
 #print axioms FormalDerivativeParity.weightSumAll_eq_poly_sum
 #print axioms FormalDerivativeParity.kloostermanWeight_mul
+#print axioms FormalDerivativeParity.kloostermanSum_eq_tildeK
