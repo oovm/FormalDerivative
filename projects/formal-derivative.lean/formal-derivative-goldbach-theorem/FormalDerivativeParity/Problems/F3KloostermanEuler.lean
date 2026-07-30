@@ -78,7 +78,7 @@ private lemma not_isUnit_X : ¬ IsUnit ((X : (ZMod 3)[X])) := by
   simp at this
 
 /-- $\minpoly$ 的常数项非零（否则 $T\mid\minpoly$、不可约迫使 $\minpoly=T$、根为 $0$）。 -/
-private lemma coeff_zero_minpoly_ne_zero (t : L3 n) (ht : t ≠ 0) :
+lemma coeff_zero_minpoly_ne_zero (t : L3 n) (ht : t ≠ 0) :
     (minpoly (ZMod 3) t).coeff 0 ≠ 0 := by
   haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
   have hmonic : (minpoly (ZMod 3) t).Monic :=
@@ -109,7 +109,7 @@ private lemma coeff_zero_minpoly_ne_zero (t : L3 n) (ht : t ≠ 0) :
     exact ht hroot
 
 /-- 元素的极小多项式次数整除 $n$（用 $t^{3^n}=t$ 与不可约式整除 $X^{3^n}-X$ 的判据）。 -/
-private lemma natDegree_minpoly_dvd (t : L3 n) :
+lemma natDegree_minpoly_dvd (t : L3 n) :
     (minpoly (ZMod 3) t).natDegree ∣ n := by
   haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
   have hirr : Irreducible (minpoly (ZMod 3) t) :=

@@ -22,6 +22,7 @@ $$\exp\Bigl(\sum_{n\ge1}K_n\frac{z^n}{n}\Bigr)=\prod_{P\ \mathrm{irr},\,P\ne T}
 open Polynomial Finset.HasAntidiagonal
 
 set_option linter.style.haveILetI false
+set_option maxHeartbeats 1000000
 
 namespace FormalDerivativeParity
 
@@ -118,7 +119,184 @@ theorem kloostermanWeight_mul {f g : (ZMod 3)[X]} (hf : f.Monic) (hg : g.Monic)
 
 end CompleteMultiplicative
 
+section FiberGrouping
+
+/-- $\mathbb F_{3^m}$（本模块自用的展开写法，与 `F3LinearClosure.L3` 可约化相等）。 -/
+private abbrev E3 (m : ℕ) := FiniteField.Extension (ZMod 3) 3 m
+
+/-- 首一 $d$ 次、常数项非零的不可约多项式集合。 -/
+noncomputable def irredMonicPoly (d : ℕ) : Finset ((ZMod 3)[X]) :=
+  Finset.image Subtype.val
+    (Finset.filter
+      (fun p : {q : (ZMod 3)[X] // q.Monic ∧ q.natDegree = d} =>
+        p.1.coeff 0 ≠ 0 ∧ Irreducible p.1)
+      (Finset.univ : Finset {q : (ZMod 3)[X] // q.Monic ∧ q.natDegree = d}))
+
+theorem mem_irredMonicPoly {d : ℕ} {P : (ZMod 3)[X]} :
+    P ∈ irredMonicPoly d ↔
+      P.Monic ∧ P.natDegree = d ∧ P.coeff 0 ≠ 0 ∧ Irreducible P := by
+  classical
+  unfold irredMonicPoly
+  simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨⟨Q, hQ⟩, ⟨h0, hirr⟩, rfl⟩
+    exact ⟨hQ.1, hQ.2, h0, hirr⟩
+  · rintro ⟨hmonic, hdeg, h0, hirr⟩
+    exact ⟨⟨P, hmonic, hdeg⟩, ⟨h0, hirr⟩, rfl⟩
+
+/-- 分裂多项式（在扩域上）有根。 -/
+private lemma exists_aeval_eq_zero_of_splits {A : Type*} [Field A] [Algebra (ZMod 3) A]
+    {f : (ZMod 3)[X]} (hmonic : f.Monic) (hf : Splits (f.map (algebraMap (ZMod 3) A)))
+    (hd : 0 < f.natDegree) : ∃ x : A, f.aeval x = 0 := by
+  classical
+  obtain ⟨m, hm⟩ := splits_iff_exists_multiset.mp hf
+  have hf0 : f ≠ 0 := by
+    intro h
+    rw [h, natDegree_zero] at hd
+    omega
+  have hfinj : Function.Injective (algebraMap (ZMod 3) A) :=
+    (algebraMap (ZMod 3) A).injective
+  have hlc : (f.map (algebraMap (ZMod 3) A)).leadingCoeff ≠ 0 := by
+    rw [leadingCoeff_map (algebraMap (ZMod 3) A), Monic.leadingCoeff hmonic, map_one]
+    exact one_ne_zero
+  have hne : m ≠ 0 := by
+    intro hz
+    rw [hz, Multiset.map_zero, Multiset.prod_zero, mul_one] at hm
+    have hdeg : f.natDegree = 0 := by
+      rw [← natDegree_map (algebraMap (ZMod 3) A), hm, natDegree_C _]
+    omega
+  obtain ⟨a, ha⟩ := Multiset.exists_mem_of_ne_zero hne
+  use a
+  have hmap : (m.map (X - C ·)).map (eval a) = m.map (fun b => a - b) := by
+    rw [Multiset.map_map]
+    exact Multiset.map_congr rfl fun x _ => by
+      rw [Function.comp_apply, eval_sub, eval_X, eval_C]
+  rw [aeval_def, eval₂_eq_eval_map, hm, leadingCoeff_map (algebraMap (ZMod 3) A),
+    Monic.leadingCoeff hmonic, map_one, C_1, one_mul, eval_multiset_prod, hmap,
+    Multiset.prod_eq_zero_iff]
+  exact Multiset.mem_map.mpr ⟨a, ha, by simp⟩
+
+/-- 不可约 $P$、$\deg P\mid m$、$P(0)\ne0$ ⟹ $P$ 在 $\mathbb F_{3^m}$ 中有非零根。 -/
+private lemma exists_root_irreducible {m : ℕ} [NeZero m] [Fintype (E3 m)]
+    {P : (ZMod 3)[X]} (hmonic : P.Monic) (hirr : Irreducible P) (hdvd : P.natDegree ∣ m)
+    (h0 : P.coeff 0 ≠ 0) : ∃ t : E3 m, P.aeval t = 0 ∧ t ≠ 0 := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hcard : Nat.card (ZMod 3) = 3 := by
+    rw [Nat.card_eq_fintype_card, ZMod.card]
+  have hpos : 0 < P.natDegree := by
+    refine Nat.pos_of_ne_zero (fun h => ?_)
+    rw [eq_C_of_natDegree_eq_zero h] at hirr
+    exact hirr.not_isUnit (isUnit_C.mpr (isUnit_iff_ne_zero.mpr h0))
+  have hdvdX : P ∣ X ^ Nat.card (ZMod 3) ^ m - X :=
+    (hirr.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X (n := m)).mp hdvd
+  have hcardE : Fintype.card (E3 m) = 3 ^ m := by
+    rw [Fintype.card_eq_nat_card, FiniteField.natCard_extension, hcard]
+  have hpow : Nat.card (ZMod 3) ^ m = 3 ^ m := by rw [hcard]
+  have hdvdE : P ∣ X ^ Fintype.card (E3 m) - X := by
+    rw [hcardE, ← hpow]
+    exact hdvdX
+  have hbig : (X : (ZMod 3)[X]) ^ Fintype.card (E3 m) - X ≠ 0 := by
+    rw [hcardE]
+    exact X_pow_sub_X_ne_zero (Nat.one_lt_pow (NeZero.ne m) (by norm_num))
+  haveI : IsSplittingField (ZMod 3) (E3 m) (X ^ Fintype.card (E3 m) - X) :=
+    FiniteField.isSplittingField_sub (E3 m) (ZMod 3)
+  have hbig' : ((X : (ZMod 3)[X]) ^ Fintype.card (E3 m) - X).map
+      (algebraMap (ZMod 3) (E3 m)) ≠ 0 :=
+    map_ne_zero hbig
+  have hdvdE' : P.map (algebraMap (ZMod 3) (E3 m)) ∣
+      ((X : (ZMod 3)[X]) ^ Fintype.card (E3 m) - X).map (algebraMap (ZMod 3) (E3 m)) :=
+    map_dvd (algebraMap (ZMod 3) (E3 m)) hdvdE
+  have hsplit : Splits (P.map (algebraMap (ZMod 3) (E3 m))) :=
+    (IsSplittingField.splits (E3 m) ((X : (ZMod 3)[X]) ^ Fintype.card (E3 m) - X)).of_dvd
+      hbig' hdvdE'
+  obtain ⟨t₀, ht₀⟩ := exists_aeval_eq_zero_of_splits (A := E3 m) (f := P) hmonic hsplit hpos
+  exact ⟨t₀, ht₀, by
+    intro h
+    rw [h, aeval_def, eval₂_eq_eval_map, ← coeff_zero_eq_eval_zero, coeff_map] at ht₀
+    have h2 : (algebraMap (ZMod 3) (E3 m)) (P.coeff 0) =
+        (algebraMap (ZMod 3) (E3 m)) 0 := by
+      rw [(algebraMap (ZMod 3) (E3 m)).map_zero]
+      exact ht₀
+    exact h0 ((algebraMap (ZMod 3) (E3 m)).injective h2)⟩
+
+/-- $\widetilde K_m=\sum_{d\mid m}\sum_{P}d\,w(P)^{m/d}$（$P$ 遍历首一不可约、
+$\deg P=d$、常数项非零的多项式）。 -/
+noncomputable def tildeKloostermanSum (m : ℕ) : ℂ :=
+  ∑ d ∈ m.divisors, ∑ P ∈ irredMonicPoly d, (d : ℂ) * kloostermanWeight P ^ (m / d)
+
+/-- **按极小多项式分组**：$K_m=\widetilde K_m$。 -/
+theorem kloostermanSum_eq_tildeK (m : ℕ) [NeZero m] [Fintype (E3 m)] (hm : 0 < m) :
+    kloostermanSum m = tildeKloostermanSum m := by
+  classical
+  have hmem : ∀ t ∈ (Finset.univ : Finset (E3 m)).erase 0,
+      minpoly (ZMod 3) t ∈ m.divisors.biUnion irredMonicPoly := by
+    intro t ht
+    have ht0 : t ≠ 0 := (Finset.mem_erase.mp ht).1
+    have hdvd : (minpoly (ZMod 3) t).natDegree ∣ m := natDegree_minpoly_dvd t
+    have hne : (minpoly (ZMod 3) t).natDegree ≠ 0 := by
+      intro h
+      have hirr := minpoly.irreducible (IsIntegral.of_finite (ZMod 3) t)
+      rw [eq_C_of_natDegree_eq_zero h] at hirr
+      exact hirr.not_isUnit (isUnit_C.mpr (isUnit_iff_ne_zero.mpr (coeff_zero_minpoly_ne_zero t ht0)))
+    refine Finset.mem_biUnion.mpr ⟨(minpoly (ZMod 3) t).natDegree,
+      Nat.mem_divisors.mpr ⟨hdvd, NeZero.ne m⟩, ?_⟩
+    rw [mem_irredMonicPoly]
+    exact ⟨minpoly.monic (IsIntegral.of_finite (ZMod 3) t), rfl,
+      coeff_zero_minpoly_ne_zero t ht0, minpoly.irreducible (IsIntegral.of_finite (ZMod 3) t)⟩
+  have hfib : ∀ P ∈ m.divisors.biUnion irredMonicPoly,
+      ∑ t ∈ ((Finset.univ : Finset (E3 m)).erase 0).filter
+          (fun t => minpoly (ZMod 3) t = P),
+        psi (Algebra.trace (ZMod 3) (E3 m) (t + t⁻¹)) =
+        (P.natDegree : ℂ) * kloostermanWeight P ^ (m / P.natDegree) := by
+    intro P hP
+    obtain ⟨d, hd, hmemP⟩ := Finset.mem_biUnion.mp hP
+    obtain ⟨hmonic, hdeg, h0, hirr⟩ := mem_irredMonicPoly.mp hmemP
+    have hdvdP : P.natDegree ∣ m := by
+      rw [hdeg]
+      exact (Nat.mem_divisors.mp hd).1
+    obtain ⟨t₀, ht₀, ht₀ne⟩ := exists_root_irreducible hmonic hirr hdvdP h0
+    have hminpoly : P = minpoly (ZMod 3) t₀ :=
+      minpoly.eq_of_irreducible_of_monic hirr ht₀ hmonic
+    have hfilter : ((Finset.univ : Finset (E3 m)).erase 0).filter
+        (fun t => minpoly (ZMod 3) t = P) =
+        ((Finset.univ : Finset (E3 m)).erase 0).filter
+          (fun γ => minpoly (ZMod 3) γ = minpoly (ZMod 3) t₀) := by
+      refine Finset.filter_congr ?_
+      intro t _
+      exact ⟨fun h => h.trans hminpoly, fun h => h.trans hminpoly.symm⟩
+    rw [hfilter, kloostermanSum_fiber_total hm t₀ ht₀ne, ← hminpoly, hdeg]
+  have hdisj : Set.PairwiseDisjoint (↑(m.divisors) : Set ℕ) irredMonicPoly := by
+    intro d₁ hd₁ d₂ hd₂ hne
+    show Disjoint (irredMonicPoly d₁) (irredMonicPoly d₂)
+    rw [Finset.disjoint_left]
+    intro P h1 h2
+    exact hne ((mem_irredMonicPoly.mp h1).2.1.symm.trans (mem_irredMonicPoly.mp h2).2.1)
+  unfold tildeKloostermanSum
+  calc kloostermanSum m
+      = ∑ t ∈ (Finset.univ : Finset (E3 m)).erase 0,
+          psi (Algebra.trace (ZMod 3) (E3 m) (t + t⁻¹)) := rfl
+    _ = ∑ P ∈ m.divisors.biUnion irredMonicPoly, ∑ t ∈
+          ((Finset.univ : Finset (E3 m)).erase 0).filter
+            (fun t => minpoly (ZMod 3) t = P),
+          psi (Algebra.trace (ZMod 3) (E3 m) (t + t⁻¹)) :=
+        (Finset.sum_fiberwise_of_maps_to hmem
+          (fun t => psi (Algebra.trace (ZMod 3) (E3 m) (t + t⁻¹)))).symm
+    _ = ∑ P ∈ m.divisors.biUnion irredMonicPoly,
+          (P.natDegree : ℂ) * kloostermanWeight P ^ (m / P.natDegree) :=
+        Finset.sum_congr rfl (fun P hP => hfib P hP)
+    _ = ∑ d ∈ m.divisors, ∑ P ∈ irredMonicPoly d,
+          (P.natDegree : ℂ) * kloostermanWeight P ^ (m / P.natDegree) :=
+        Finset.sum_biUnion hdisj
+    _ = ∑ d ∈ m.divisors, ∑ P ∈ irredMonicPoly d,
+          (d : ℂ) * kloostermanWeight P ^ (m / d) :=
+        Finset.sum_congr rfl fun d hd =>
+          Finset.sum_congr rfl fun P hP => by
+            rw [(mem_irredMonicPoly.mp hP).2.1]
+
+end FiberGrouping
+
 -- 公理审计
 #print axioms kloostermanWeight_mul
+#print axioms kloostermanSum_eq_tildeK
 
 end FormalDerivativeParity
