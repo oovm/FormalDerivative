@@ -21,6 +21,12 @@ open FormalDerivative.Szpiro
 #print axioms FormalDerivative.Szpiro.mordell_divRadical_dvd_wronskian
 #print axioms FormalDerivative.Szpiro.mordell_multiplicity_degree
 #print axioms FormalDerivative.Szpiro.mordell_multiplicity_bound
+#print axioms FormalDerivative.Szpiro.mordell_wronskian_factor
+#print axioms FormalDerivative.Szpiro.mordell_wronskian_symm
+#print axioms FormalDerivative.Szpiro.mordell_wronskian_placeOrder_ge
+#print axioms FormalDerivative.Szpiro.mordell_high_mult_wronskian_pos
+#print axioms FormalDerivative.Szpiro.trueDivisorFinsupp_inl_eq
+#print axioms FormalDerivative.Szpiro.mordell_wronskian_ge_sub_one_trueDivisor
 #print axioms FormalDerivative.Szpiro.mordellModel_discriminant
 #print axioms FormalDerivative.Szpiro.mordellModel_fibre_isElliptic_iff
 #print axioms FormalDerivative.Szpiro.mordellModel_c₄_ne_zero_at_bad_prime

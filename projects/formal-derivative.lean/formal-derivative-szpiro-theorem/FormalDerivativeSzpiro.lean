@@ -13,4 +13,5 @@ import FormalDerivativeSzpiro.Bootstrap
 import FormalDerivativeSzpiro.MordellSixFold
 import FormalDerivativeSzpiro.GeneralField
 import FormalDerivativeSzpiro.Multiplicity
+import FormalDerivativeSzpiro.WronskianLocal
 import FormalDerivativeSzpiro.MordellReduction
