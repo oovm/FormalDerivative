@@ -18,6 +18,12 @@ open FormalDerivative.Szpiro
 #print axioms FormalDerivative.Szpiro.mem_support_divisorSpread
 #print axioms FormalDerivative.Szpiro.spreadSupportDegree_le_radical_triple
 #print axioms FormalDerivative.Szpiro.szpiro_backbone
+#print axioms FormalDerivative.Szpiro.mordell_divRadical_dvd_wronskian
+#print axioms FormalDerivative.Szpiro.mordell_multiplicity_degree
+#print axioms FormalDerivative.Szpiro.mordell_multiplicity_bound
+#print axioms FormalDerivative.Szpiro.mordellModel_discriminant
+#print axioms FormalDerivative.Szpiro.mordellModel_fibre_isElliptic_iff
+#print axioms FormalDerivative.Szpiro.mordellModel_c₄_ne_zero_at_bad_prime
 #print axioms mordellModel_discriminant
 #print axioms mordellModel_c₄
 #print axioms mordellModel_fibre_isElliptic_iff

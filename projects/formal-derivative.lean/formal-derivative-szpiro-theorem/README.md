@@ -35,6 +35,12 @@ Szpiro 猜想研究包，`formal-derivative-fermat-theorem` 的**上级理论包
   Mordell 三元组 `(u³, −v², w)`（任意亏格两图框架），逐点最小阶、极点界
   `poleDeg w ≤ −minOrd` 与支撑分解 `spreadSup ≤ rU + rV + rW`，合成
   `szpiro_backbone : poleDeg w ≤ rU + rV + rW + 2g_a − 2`；
+- `Multiplicity.lean`：**导数约束高重数**（蓝图第 3 条记录）——`divRadical(A³−B²)`
+  整除 Wronskian `W(A³, −B²)`，`deg D = deg rad D + deg divRad D`，
+  故 `deg D ≤ deg rad D + 3 deg A + 2 deg B`：高重数位只由导数看见，不在根基支撑里；
+- `MordellReduction.lean`：mathlib Weierstrass 对接（蓝图第 2 条第一步）——
+  `y² = x³ − 3Ax + 2B` 的 `Δ = 12³·(A³−B²)`、`c₄ = 12²·A`、
+  `p ≥ 5` 时纤维椭圆 ⟺ `p ∤ A³−B²`、坏位处本原输入下 `c₄ ≠ 0`；
 - 一般函数域（任意亏格）的尖锐六倍界需要导体线丛桥接：两图除子口径下零点与极点各计一次，
   系数和 `2/3 + 1 = 5/3 > 1`，朴素 bootstrap 失效，这是本包的核心研究缺口。
 
