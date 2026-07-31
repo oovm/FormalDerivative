@@ -72,7 +72,12 @@ jobs:
       - name: Build core
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative
-        run: lake build
+        run: |
+          for attempt in 1 2 3; do
+            if lake build; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       # Reuse the Mathlib checkout built by the core step. Re-running
       # `lake exe cache get` for every package fails on the Windows runner.
       - name: Link downstream dependencies on Windows
@@ -80,7 +85,7 @@ jobs:
         shell: pwsh
         run: |
           $target = (Resolve-Path projects/formal-derivative.lean/formal-derivative/.lake/packages).Path
-          foreach ($name in @('formal-derivative-goldbach-theorem', 'formal-derivative-elementary', 'formal-derivative-schanuel-theorem', 'formal-derivative-fermat-theorem', 'formal-derivative-szpiro-theorem', 'formal-derivative-sylvester-theorem', 'formal-derivative-riemann-theorem')) {
+          foreach ($name in @('formal-derivative-goldbach-theorem', 'formal-derivative-elementary', 'formal-derivative-schanuel-theorem', 'formal-derivative-fermat-theorem', 'formal-derivative-szpiro-theorem', 'formal-derivative-sylvester-theorem', 'formal-derivative-riemann-theorem', 'formal-derivative-collatz-theorem')) {
             $dir = "projects/formal-derivative.lean/$name"
             New-Item -ItemType Directory -Force "$dir/.lake" | Out-Null
             New-Item -ItemType Junction -Path "$dir/.lake/packages" -Target $target | Out-Null
@@ -89,40 +94,86 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          for name in formal-derivative-goldbach-theorem formal-derivative-elementary formal-derivative-schanuel-theorem formal-derivative-fermat-theorem formal-derivative-szpiro-theorem formal-derivative-sylvester-theorem formal-derivative-riemann-theorem; do
+          for name in formal-derivative-goldbach-theorem formal-derivative-elementary formal-derivative-schanuel-theorem formal-derivative-fermat-theorem formal-derivative-szpiro-theorem formal-derivative-sylvester-theorem formal-derivative-riemann-theorem formal-derivative-collatz-theorem; do
             dir="projects/formal-derivative.lean/$name"
             mkdir -p "$dir/.lake"
             cp -al projects/formal-derivative.lean/formal-derivative/.lake/packages "$dir/.lake/packages"
           done
+      # A module that does `import Mathlib` peaks at roughly 3 GB of resident
+      # memory. Four of those running at once saturate the 16 GB Windows
+      # runner, which surfaces as spurious `failed to read file *.olean`
+      # errors and `Stack overflow detected` aborts in unrelated modules.
+      # Retrying resumes from the last good module and clears the transient
+      # failures once the large imports are no longer competing for memory.
       - name: Build Riemann and audit axioms
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-riemann-theorem
-        run: lake build FormalDerivativeRiemann.Checks
+        run: |
+          for attempt in 1 2 3; do
+            if lake build FormalDerivativeRiemann.Checks; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       - name: Build Sylvester and audit axioms
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-sylvester-theorem
-        run: lake build FormalDerivativeSylvester.Checks
+        run: |
+          for attempt in 1 2 3; do
+            if lake build FormalDerivativeSylvester.Checks; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       - name: Build parity
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-goldbach-theorem
-        run: lake build
+        run: |
+          for attempt in 1 2 3; do
+            if lake build; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       - name: Build elementary
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-elementary
-        run: lake build
+        run: |
+          for attempt in 1 2 3; do
+            if lake build; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       - name: Audit function field theorems
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-fermat-theorem
-        run: lake build FormalDerivativeFermat.Checks.FunctionField
+        run: |
+          for attempt in 1 2 3; do
+            if lake build FormalDerivativeFermat.Checks.FunctionField; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       - name: Audit Szpiro package
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-szpiro-theorem
-        run: lake build FormalDerivativeSzpiro.Checks.FunctionField
+        run: |
+          for attempt in 1 2 3; do
+            if lake build FormalDerivativeSzpiro.Checks.FunctionField; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       - name: Build Schanuel
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-schanuel-theorem
-        run: lake build
+        run: |
+          for attempt in 1 2 3; do
+            if lake build; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
       - name: Build Collatz
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-collatz-theorem
-        run: lake build
+        run: |
+          for attempt in 1 2 3; do
+            if lake build; then exit 0; fi
+            echo "build attempt ${attempt} failed, retrying" >&2
+          done
+          exit 1
