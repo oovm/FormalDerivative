@@ -65,6 +65,16 @@ jobs:
             echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           fi
           "$HOME/.elan/bin/elan" --version
+      # A module that does `import Mathlib` peaks near 3 GB of resident memory,
+      # and Lake schedules one job per available thread. Four of those jobs at
+      # once exhaust the 16 GB Windows runner, which then fails imports of
+      # unrelated Mathlib modules with bogus `failed to read file *.olean`
+      # errors and aborts others with `Stack overflow detected`. Lake honours
+      # `LEAN_NUM_THREADS`, so the Windows budget is two concurrent jobs.
+      - name: Limit build parallelism on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: echo "LEAN_NUM_THREADS=2" >> "$GITHUB_ENV"
       - name: Fetch Mathlib cache
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative
