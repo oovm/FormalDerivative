@@ -553,3 +553,15 @@ open FormalDerivativeParity
 #print axioms FormalDerivativeParity.kloostermanSum_eq_tildeK
 #print axioms FormalDerivativeParity.kloostermanWeight1_mul
 #print axioms FormalDerivativeParity.weight_eq_prod_normalizedFactors
+#print axioms FormalDerivativeParity.crossTerm_layer
+#print axioms FormalDerivativeParity.crossTerm_layer_invariant
+#print axioms FormalDerivativeParity.crossTerm_layer_blind_of_cube
+#print axioms FormalDerivativeParity.crossTerm_layer_eq_iff
+#print axioms FormalDerivativeParity.eq_of_derivative_eq_of_crossTerm_eq
+#print axioms FormalDerivativeParity.targetZero_eq_cube
+#print axioms FormalDerivativeParity.targetOne_derivative
+#print axioms FormalDerivativeParity.targetZero_layer_blind
+#print axioms FormalDerivativeParity.targetOne_layer_eq_iff
+#print axioms FormalDerivativeParity.crossTerm_sub_eval_of_root
+#print axioms FormalDerivativeParity.targetOne_crossTerm_eval_one_ne_zero
+#print axioms FormalDerivativeParity.targetZero_crossTerm_eval_zero
