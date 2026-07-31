@@ -1,6 +1,15 @@
 import FormalDerivativeParity.Problems.F3GaussSumSq
 import FormalDerivativeParity.Problems.F3HighEndCount
-import Mathlib
+import Mathlib.Basic.Complex.Basic
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.Trace.Defs
+import Mathlib.Tactic.NormNum.Prime
 
 set_option linter.style.haveILetI false
 

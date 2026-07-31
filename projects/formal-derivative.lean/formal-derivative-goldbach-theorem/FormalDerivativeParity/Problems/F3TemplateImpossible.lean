@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.Tactic.LinearCombination.Lemmas
 import FormalDerivativeParity.Problems.F3IrreducibleSupply
 import FormalDerivativeParity.Problems.F3CubicCRT
 import FormalDerivativeParity.Problems.MonicDegreeFintype

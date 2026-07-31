@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Tactic.LinearCombination.Lemmas
 import FormalDerivativeParity.Problems.F3CubeRootMod
 
 /-!

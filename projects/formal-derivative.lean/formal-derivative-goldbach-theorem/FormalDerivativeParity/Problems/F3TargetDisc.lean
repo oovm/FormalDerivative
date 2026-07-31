@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import FormalDerivativeParity.Problems.F3TargetLayer
 import FormalDerivativeParity.Problems.F3LayerObstruction
 

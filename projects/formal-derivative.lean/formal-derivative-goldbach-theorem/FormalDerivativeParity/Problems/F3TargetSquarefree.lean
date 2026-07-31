@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.FieldTheory.Perfect
+import Mathlib.GroupTheory.Nilpotent
 import FormalDerivativeParity.Problems.F3TargetLayer
 
 /-!

@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Polynomial.Degree.Defs
+import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.GroupTheory.Nilpotent
 import FormalDerivativeParity.Problems.F3LayerObstruction
 import FormalDerivativeParity.Problems.F3DiscrInterface
 

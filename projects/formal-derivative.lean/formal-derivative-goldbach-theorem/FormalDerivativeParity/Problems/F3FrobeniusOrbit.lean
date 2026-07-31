@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # 有限域上不可约多项式的 Frobenius 轨道

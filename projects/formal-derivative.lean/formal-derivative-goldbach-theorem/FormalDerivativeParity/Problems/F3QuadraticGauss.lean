@@ -1,5 +1,16 @@
 import FormalDerivativeParity.Problems.F3HitSieve
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.FieldTheory.Finite.Trace
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # 固定三元域上的二次特征与加法特征（路线 i 地基）

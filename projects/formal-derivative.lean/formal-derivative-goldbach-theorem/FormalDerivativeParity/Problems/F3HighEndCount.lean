@@ -1,5 +1,16 @@
 import FormalDerivativeParity.Problems.F3TraceHighEnd
-import Mathlib
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.Trace.Basic
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # 固定三元域高次端候选集的量化

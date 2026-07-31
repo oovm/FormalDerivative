@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.GroupTheory.Nilpotent
 import FormalDerivativeParity.Problems.AdditiveObstruction
 import FormalDerivativeParity.Problems.F3WindowRuleParts
 

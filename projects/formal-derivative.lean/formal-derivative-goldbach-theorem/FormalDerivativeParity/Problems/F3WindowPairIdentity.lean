@@ -4,6 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FormalDerivativeParity.Problems.F3WindowCharacter
 import FormalDerivativeParity.Problems.MonicDegreeFintype
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Data.FunLike.Fintype
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.NumberTheory.MulChar.Duality
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # 模 $T^r$ 的双不可约配对：特征正交恒等式

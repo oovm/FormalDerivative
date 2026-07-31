@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Rat
+import Mathlib.Analysis.Normed.Field.Lemmas
+import Mathlib.GroupTheory.Perm.Cycle.Factors
 
 /-!
 # 单循环在零和空间上的固定向量
