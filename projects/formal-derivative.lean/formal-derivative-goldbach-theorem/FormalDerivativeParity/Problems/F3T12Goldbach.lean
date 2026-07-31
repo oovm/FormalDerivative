@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Tactic.ComputeDegree
+import Mathlib.Tactic.IntervalCases
 import FormalDerivativeParity.Problems.F3RabinCriterion
 
 /-!

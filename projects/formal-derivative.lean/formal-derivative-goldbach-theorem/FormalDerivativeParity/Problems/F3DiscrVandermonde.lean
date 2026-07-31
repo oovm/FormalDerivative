@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # Vandermonde–判别式恒等式

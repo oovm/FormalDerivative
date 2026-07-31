@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.GroupTheory.Nilpotent
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 
 /-!

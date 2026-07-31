@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.FieldTheory.Finite.Extension
 import FormalDerivativeParity.Problems.F3TemplateIrreducible
 import FormalDerivativeParity.Problems.F3WindowRuleParts
 

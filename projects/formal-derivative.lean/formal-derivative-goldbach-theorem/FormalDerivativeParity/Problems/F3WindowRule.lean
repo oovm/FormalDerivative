@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Polynomial.Monic
 import FormalDerivativeParity.Problems.F3TemplateIrreducible
 import FormalDerivativeParity.Problems.F3WindowSextic
 import FormalDerivativeParity.Problems.LinearSubstIrreducible

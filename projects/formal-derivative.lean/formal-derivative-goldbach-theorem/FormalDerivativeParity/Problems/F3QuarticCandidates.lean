@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Tactic.ComputeDegree
 import FormalDerivativeParity.Problems.F3TemplateIrreducible
 
 /-!

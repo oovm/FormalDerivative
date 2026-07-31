@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Tactic.ComputeDegree
 import FormalDerivativeParity.Problems.F3H3Templates
 
 /-!

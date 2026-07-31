@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # 不可约模下的立方根

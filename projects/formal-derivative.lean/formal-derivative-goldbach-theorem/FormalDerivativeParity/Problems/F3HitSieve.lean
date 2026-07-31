@@ -1,5 +1,11 @@
 import FormalDerivativeParity.Problems.F3HighEndCount
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.FieldTheory.Finite.Trace
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # 固定三元域命中的筛归约与第一块地基

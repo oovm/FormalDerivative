@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import FormalDerivativeParity.Problems.F3H3CoverA0
 import FormalDerivativeParity.Problems.F3H3CoverA1
 import FormalDerivativeParity.Problems.F3H3CoverA2

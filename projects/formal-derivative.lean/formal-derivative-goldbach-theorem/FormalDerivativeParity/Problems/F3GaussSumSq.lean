@@ -1,5 +1,13 @@
 import FormalDerivativeParity.Problems.F3QuadraticGauss
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.FieldTheory.Finite.Trace
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.NormNum.Prime
 
 set_option linter.style.haveILetI false
 

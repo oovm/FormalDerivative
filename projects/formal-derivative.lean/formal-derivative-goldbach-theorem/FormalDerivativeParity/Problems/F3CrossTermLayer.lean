@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Star.Basic
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.Polynomial.Basic
 import FormalDerivativeParity.Problems.PolynomialCubeDerivative
 import FormalDerivativeParity.Problems.AdditiveObstruction
 

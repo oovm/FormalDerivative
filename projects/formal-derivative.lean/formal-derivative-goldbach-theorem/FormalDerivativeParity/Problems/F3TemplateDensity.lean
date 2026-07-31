@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import FormalDerivativeParity.Problems.F3TemplateImpossible
 
 /-!

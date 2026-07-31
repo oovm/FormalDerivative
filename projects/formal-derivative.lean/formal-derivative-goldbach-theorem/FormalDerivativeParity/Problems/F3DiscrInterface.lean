@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import FormalDerivativeParity.Problems.F3DiscrParityCore
 import FormalDerivativeParity.Problems.F3DiscrVandermonde
 import FormalDerivativeParity.Problems.F3FrobeniusOrbit

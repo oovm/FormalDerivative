@@ -2,7 +2,10 @@
 Copyright (c) 2026 Goldbach formalization contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.NumberTheory.MulChar.Duality
+import Mathlib.RingTheory.IsAdjoinRoot
+import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # 窗口同余环上的乘法特征

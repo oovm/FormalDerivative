@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.ZMod.IntUnitsPower
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.LinearCombination.Lemmas
 
 /-!
 # 判别式奇偶接口的抽象核（Frobenius–Vandermonde）

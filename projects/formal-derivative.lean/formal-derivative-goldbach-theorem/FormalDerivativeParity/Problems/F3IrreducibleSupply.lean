@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # $\mathbb F_3$ 上任意次数的首一不可约多项式供给

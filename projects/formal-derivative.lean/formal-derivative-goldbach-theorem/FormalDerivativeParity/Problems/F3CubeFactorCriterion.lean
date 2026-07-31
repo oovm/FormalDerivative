@@ -1,7 +1,18 @@
 import FormalDerivativeParity.Problems.F3HitSieve
 import FormalDerivativeParity.Problems.F3TraceNormCount
 import FormalDerivativeParity.Problems.F3WindowRuleParts
-import Mathlib
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Basic.Complex.Basic
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.FieldTheory.Finite.Trace
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.NormNum.Prime
 
 set_option linter.style.haveILetI false
 

@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import FormalDerivativeParity.Problems.F3TargetLayerNecessary
 import FormalDerivativeParity.Problems.F3TargetSquarefree
 
