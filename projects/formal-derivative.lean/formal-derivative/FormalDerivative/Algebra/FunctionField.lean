@@ -15,7 +15,9 @@ mathlib 已提供多项式 ABC 定理 `Polynomial.abc`（Mason–Stothers）。�
   `a · D b − b · D a` 在 `D = derivative` 时的取值；
 * 本项目的 `wronskian_add_identity_of_derivation` 是 mathlib 中
   `wronskian_eq_of_sum_zero` 的同型陈述；
-* Mason–Stothers 的结论与例外分支（所有导数同时为零）保持原样，不在此削弱或加强。
+* Mason–Stothers 的结论与例外分支（所有导数同时为零）保持原样，不在此削弱或加强；
+* `polynomial_divRadical_dvd_wronskian` 把证明链前半段 `abc / rad(abc) ∣ W`
+  单独暴露，与整数侧 `abc_div_radical_dvd_wronskian` 同型，便于跨对象比较。
 -/
 
 namespace FormalDerivative
@@ -26,6 +28,56 @@ open Polynomial UniqueFactorizationMonoid
 theorem polynomial_wronskian_eq {K : Type*} [CommRing K] (a b : Polynomial K) :
     Polynomial.wronskian a b = a * b.derivative - b * a.derivative := by
   rw [Polynomial.wronskian, mul_comm (derivative a)]
+
+/-- 函数域侧的乘积整除接口：`abc / rad(abc) ∣ W`。
+
+与整数侧 `abc_div_radical_dvd_wronskian` 同型：前提为 `b, c ≠ 0`、`IsCoprime a b`
+与 `a + b + c = 0`，结论是 `divRadical (a * b * c)` 整除 Wronskian。
+证明复用 mathlib 的 `divRadical_dvd_wronskian_left/right` 与 `divRadical_mul`，
+不重证 Mason–Stothers 的度数结论。 -/
+theorem polynomial_divRadical_dvd_wronskian {K : Type*} [Field K] [DecidableEq K]
+    {a b c : Polynomial K} (hb : b ≠ 0) (hc : c ≠ 0)
+    (hab : IsCoprime a b) (hsum : a + b + c = 0) :
+    EuclideanDomain.divRadical (a * b * c) ∣ Polynomial.wronskian a b := by
+  have hbc : IsCoprime b c := by
+    apply EuclideanDomain.isCoprime_of_dvd
+    · rintro ⟨hb0, -⟩
+      exact hb hb0
+    · intro z hz _ hzb hzc
+      apply hz
+      apply hab.isUnit_of_dvd'
+      · have haeq : a = -(b + c) := by
+          rw [eq_neg_iff_add_eq_zero]
+          simpa [add_assoc] using hsum
+        rw [haeq]
+        exact dvd_neg.mpr (dvd_add hzb hzc)
+      · exact hzb
+  have hca : IsCoprime c a := by
+    apply EuclideanDomain.isCoprime_of_dvd
+    · rintro ⟨hc0, -⟩
+      exact hc hc0
+    · intro z hz _ hzc hza
+      apply hz
+      apply hbc.isUnit_of_dvd'
+      · have hbeq : b = -(a + c) := by
+          rw [eq_neg_iff_add_eq_zero]
+          simpa [add_assoc, add_comm, add_left_comm] using hsum
+        rw [hbeq]
+        exact dvd_neg.mpr (dvd_add hza hzc)
+      · exact hzc
+  have wbc : Polynomial.wronskian a b = Polynomial.wronskian b c :=
+    Polynomial.wronskian_eq_of_sum_zero hsum
+  have adr : EuclideanDomain.divRadical a ∣ Polynomial.wronskian a b :=
+    _root_.divRadical_dvd_wronskian_left a b
+  have bdr : EuclideanDomain.divRadical b ∣ Polynomial.wronskian a b :=
+    _root_.divRadical_dvd_wronskian_right a b
+  have cdr : EuclideanDomain.divRadical c ∣ Polynomial.wronskian a b := by
+    rw [wbc]
+    exact _root_.divRadical_dvd_wronskian_right b c
+  rw [EuclideanDomain.divRadical_mul (hca.symm.mul_left hbc),
+    EuclideanDomain.divRadical_mul hab]
+  exact (hca.divRadical.symm.mul_left hbc.divRadical).mul_dvd
+    (hab.divRadical.mul_dvd adr bdr) cdr
 
 /-- 函数域侧 Mason–Stothers：直接复用 mathlib 的 `Polynomial.abc`。 -/
 theorem polynomial_abc {K : Type*} [Field K] [DecidableEq K] {a b c : Polynomial K}
