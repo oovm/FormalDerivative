@@ -7,6 +7,16 @@ open FormalDerivative
 
 #print axioms LogMap.map_mul'
 #print axioms LogMap.map_one'
+#print axioms primeExtension_apply_prime
+#print axioms primeExtension_unique
 #print axioms F1.base_not_admits_same_carrier_completion
+#print axioms F1.FieldAxioms.toField_mul
+#print axioms F1.natPos_admits_faithful_completion
 #print axioms F1.NatPosLog.natPosLog_apply
 #print axioms F1.linearize_lift
+#print axioms arithmeticDerivative_mul
+#print axioms arithmeticDerivative_int
+#print axioms IsDerivation.map_sub
+#print axioms quotientDerivation_isDerivation
+#print axioms convolutionDerivation_mul
+#print axioms mangoldt_convolution_zeta_prime_pow
