@@ -53,6 +53,12 @@ open FormalDerivative
 #print axioms abc_div_radical_le_weighted_bound
 #print axioms natAbs_weightedArithmeticDerivative_le
 #print axioms abc_le_radical_mul_weightedLogSize
+#print axioms AdditionCandidate.ofAdd_functional
+#print axioms AdditionCandidate.ofAdd_total
+#print axioms AdditionCandidate.ofAdd_isCompatible_iff
+#print axioms AdditionCandidate.ofAdd_isCompatible_iff_balancedAt
+#print axioms polynomial_derivative_compatible
+#print axioms nat_arithmeticDerivativeRat_not_compatible
 #print axioms weightedLogSize_one
 #print axioms weightedLogSize_prime
 #print axioms weightedLogSize_mul
