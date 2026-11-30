@@ -12,7 +12,9 @@ import FormalDerivative.Algebra.Differentiation
 * `AdditionCandidate A` 是一个带交换性的三元关系 `SumRel a b c`；
 * `Functional`、`Total`、`IsZero` 分别记录“至多一个和”“至少一个和”“单位元”；
 * `IsCompatible S D addB` 记录“关系中的和经 `D` 后成为目标加法的和”，
-  即形式导数参与刻画加法候选的相容性。
+  即形式导数参与刻画加法候选的相容性；
+* `compatibleRelation D addB` 是由 `D` 诱导的候选，只接受使 `D` 可加的三元组，
+  使“形式导数参与刻画加法”成为可检查的对象。
 
 本文件不主张真加法的存在性、唯一性或统一构造；经典加法只作为满足函数性与
 完全性的实例出现，算术导数与经典自然数加法的不相容性作为反面证据记录。
@@ -49,6 +51,22 @@ def IsZero (S : AdditionCandidate A) (z : A) : Prop :=
 /-- 微分相容：关系中的和经 `D` 后成为目标加法 `addB` 的和。 -/
 def IsCompatible (S : AdditionCandidate A) (D : A → B) (addB : B → B → B) : Prop :=
   ∀ ⦃a b c⦄, S.SumRel a b c → D c = addB (D a) (D b)
+
+/-- 由映射 `D` 诱导的相容加法候选：只接受使 `D` 可加的三元组。
+
+这是“形式导数参与刻画加法”的最小实现：候选由 `D` 决定，
+经典和若不在其中就被排除。候选无需是函数性的，也无需完全。 -/
+def compatibleRelation (D : A → B) (addB : B → B → B)
+    (hcomm : ∀ x y, addB x y = addB y x) : AdditionCandidate A where
+  SumRel a b c := D c = addB (D a) (D b)
+  sum_comm a b c := by
+    rw [hcomm (D a) (D b)]
+
+/-- 诱导候选与 `D` 相容，按定义成立。 -/
+theorem compatibleRelation_isCompatible (D : A → B) (addB : B → B → B)
+    (hcomm : ∀ x y, addB x y = addB y x) :
+    (compatibleRelation D addB hcomm).IsCompatible D addB :=
+  fun _ _ _ h => h
 
 /-- 任何交换加法结构都给出函数性加法候选 `c = a + b`。 -/
 def ofAdd (A : Type*) [AddCommMonoid A] : AdditionCandidate A where
@@ -109,5 +127,25 @@ theorem nat_arithmeticDerivativeRat_not_compatible :
   have h11 := h (a := 1) (b := 1) (c := 2) (by change (2 : ℕ) = 1 + 1; norm_num)
   rw [arithmeticDerivativeRat_two, arithmeticDerivativeRat_one] at h11
   norm_num at h11
+
+open AdditionCandidate in
+/-- 算术导数诱导的候选拒绝经典三元组 `(1, 1, 2)`。 -/
+theorem arithmeticDerivative_compatibleRelation_not_classical :
+    ¬ (compatibleRelation arithmeticDerivativeRat (· + ·)
+        (fun x y => add_comm x y)).SumRel 1 1 2 := by
+  intro h
+  change arithmeticDerivativeRat 2 =
+    arithmeticDerivativeRat 1 + arithmeticDerivativeRat 1 at h
+  rw [arithmeticDerivativeRat_two, arithmeticDerivativeRat_one] at h
+  norm_num at h
+
+open AdditionCandidate in
+/-- 多项式求导诱导的候选接受所有经典和。 -/
+theorem polynomial_derivative_compatibleRelation_classical {R : Type*} [CommRing R]
+    (a b : Polynomial R) :
+    (compatibleRelation (fun p : Polynomial R => p.derivative) (· + ·)
+      (fun x y => add_comm x y)).SumRel a b (a + b) := by
+  change (a + b).derivative = a.derivative + b.derivative
+  exact Polynomial.derivative_add
 
 end FormalDerivative

@@ -59,6 +59,9 @@ open FormalDerivative
 #print axioms AdditionCandidate.ofAdd_isCompatible_iff_balancedAt
 #print axioms polynomial_derivative_compatible
 #print axioms nat_arithmeticDerivativeRat_not_compatible
+#print axioms AdditionCandidate.compatibleRelation_isCompatible
+#print axioms arithmeticDerivative_compatibleRelation_not_classical
+#print axioms polynomial_derivative_compatibleRelation_classical
 #print axioms weightedLogSize_one
 #print axioms weightedLogSize_prime
 #print axioms weightedLogSize_mul
