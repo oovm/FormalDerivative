@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 
 import FormalDerivative.Foundation.LogMap
 import FormalDerivative.Foundation.PrimeMonoid
+import FormalDerivative.Foundation.UniversalLog
 
 /-!
 # 素数赋值
@@ -36,5 +37,15 @@ def valuationLog (p : ℕ) : LogMap NatPos ℕ where
   map_mul' := by
     intro a b
     simp [valuation_mul p a b]
+
+/-- 指定素数上的赋值就是单点素数权重的唯一延拓。 -/
+theorem valuationLog_eq_primeExtension (p : ℕ) :
+    valuationLog p =
+      primeExtension (fun q : PrimeIndex => if q.1 = p then (1 : ℕ) else 0) := by
+  apply primeExtension_unique
+    (fun q : PrimeIndex => if q.1 = p then (1 : ℕ) else 0) (valuationLog p)
+  intro q
+  change valuation p q.1 = if q.1 = p then 1 else 0
+  rw [valuation, Nat.Prime.factorization q.2, Finsupp.single_apply]
 
 end FormalDerivative

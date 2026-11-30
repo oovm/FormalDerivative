@@ -517,6 +517,21 @@ theorem natPosLog_eq_sum (n : NatPos) :
   simp only [Finsupp.smul_single_one, Finsupp.sum_single]
   rfl
 
+/-- 素数自身的素数索引赋值向量就是对应的单点向量。 -/
+theorem primeIndexInt_prime (p : PrimeIndex) :
+    primeIndexInt ⟨p.1, p.2.ne_zero⟩ = Finsupp.single p (1 : ℤ) := by
+  ext q
+  simp [primeIndexInt, factorizationInt, primeIndexIntHom, factorizationIntHom,
+    Nat.Prime.factorization p.2, Finsupp.single_apply, natToIntAddHom]
+
+/-- 正整数的万有对数映射就是单点素数权重的唯一延拓。 -/
+theorem natPosLog_eq_primeExtension :
+    natPosLog = primeExtension (fun p : PrimeIndex => Finsupp.single p (1 : ℤ)) := by
+  apply primeExtension_unique (fun p : PrimeIndex => Finsupp.single p (1 : ℤ)) natPosLog
+  intro p
+  change primeIndexInt ⟨p.1, p.2.ne_zero⟩ = Finsupp.single p (1 : ℤ)
+  exact primeIndexInt_prime p
+
 end NatPosLog
 
 /-- 一元域乘法对象的自由线性化：幺半群代数。 -/
