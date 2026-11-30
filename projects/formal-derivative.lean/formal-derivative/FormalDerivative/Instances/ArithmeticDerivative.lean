@@ -1,5 +1,11 @@
-import Mathlib.Algebra.Ring.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+import FormalDerivative.Foundation.LogMap
+import FormalDerivative.Foundation.PrimeMonoid
 
 /-!
 # 乘法导数
@@ -8,6 +14,9 @@ import Mathlib.Tactic.Ring
 权重为 `w_p / p` 时先构造有理值 `ℓ`，再讨论 `D` 取整数值的条件。
 
 `D` 与 `ℓ` 的关系是 `D n = n * ℓ n`，`ℓ` 决定 `D`，反向不成立。
+
+定义域取正整数，吸收元 `0` 不在其中。若把乘法加性假设量化到包含 `0` 的
+全部自然数，则在可消去加法群中权重被迫全为零；这一边界在本文件中单独陈述。
 -/
 
 namespace FormalDerivative
@@ -24,5 +33,118 @@ theorem multiplicativeDerivative_mul {R : Type*} [CommSemiring R] (w : ℕ → R
   unfold multiplicativeDerivative
   rw [hw a b, Nat.cast_mul]
   ring
+
+/-- 若乘法加性假设包含 `0`，则在可消去加法群中全部权重为零。
+
+因此非平凡算术导数不能把对数律量化到整个 `ℕ`，必须把 `0` 排除或单独约定。 -/
+theorem weight_additive_zero_forces_trivial {A : Type*} [AddCommGroup A]
+    (w : ℕ → A) (hw : ∀ a b : ℕ, w (a * b) = w a + w b) (n : ℕ) : w n = 0 := by
+  have h := hw 0 n
+  rw [zero_mul] at h
+  have h' : w 0 + w n = w 0 + 0 := by simpa using h.symm
+  exact add_left_cancel h'
+
+/-- 正整数上的乘法导数 `D n = n * w n`，定义域排除吸收元 `0`。 -/
+def multiplicativeDerivativePos {R : Type*} [Semiring R] (w : ℕ → R) (n : NatPos) : R :=
+  (n.1 : R) * w n.1
+
+/-- 权重只在正整数乘法上加性时，正整数上的乘法导数满足 Leibniz 律。 -/
+theorem multiplicativeDerivativePos_mul {R : Type*} [CommSemiring R] (w : ℕ → R)
+    (hw : ∀ a b : NatPos, w (a * b).1 = w a.1 + w b.1) (a b : NatPos) :
+    multiplicativeDerivativePos w (a * b) =
+      multiplicativeDerivativePos w a * (b.1 : R) +
+        (a.1 : R) * multiplicativeDerivativePos w b := by
+  unfold multiplicativeDerivativePos
+  rw [hw a b]
+  have hval : ((a * b).1 : R) = (a.1 : R) * (b.1 : R) := by
+    rw [show (a * b).1 = a.1 * b.1 from rfl, Nat.cast_mul]
+  rw [hval]
+  ring
+
+/-! ### 素数权重 `w_p = 1 / p` 的实例 -/
+
+/-- 素权重对数形式映射：`ℓ n = Σ_p v_p(n) / p`，取值于 `ℚ`。
+
+这是传统算术导数所对应的特化；`ℓ` 在正整数乘法上加性，`0` 不在定义域。 -/
+noncomputable def reciprocalLog (n : NatPos) : ℚ :=
+  n.1.factorization.sum fun p e => (e : ℚ) / p
+
+/-- 素权重对数形式映射在乘法上加性。 -/
+theorem reciprocalLog_mul (a b : NatPos) :
+    reciprocalLog (a * b) = reciprocalLog a + reciprocalLog b := by
+  unfold reciprocalLog
+  rw [show (a * b).1 = a.1 * b.1 from rfl, Nat.factorization_mul a.2 b.2,
+    Finsupp.sum_add_index']
+  · intro p
+    simp
+  · intro p e₁ e₂
+    push_cast
+    ring
+
+/-- 由素权重构造的对数形式映射。 -/
+noncomputable def reciprocalLogMap : LogMap NatPos ℚ where
+  toFun n := Multiplicative.ofAdd (reciprocalLog n)
+  map_one' := by
+    change Multiplicative.ofAdd (reciprocalLog 1) = Multiplicative.ofAdd 0
+    unfold reciprocalLog
+    rw [show (1 : NatPos).1 = 1 from rfl, Nat.factorization_one]
+    simp
+  map_mul' a b := by
+    change Multiplicative.ofAdd (reciprocalLog (a * b)) =
+      Multiplicative.ofAdd (reciprocalLog a) * Multiplicative.ofAdd (reciprocalLog b)
+    rw [reciprocalLog_mul]
+    rfl
+
+/-- 素数权重 `1/p` 下的乘法导数 `D n = n * ℓ n`，取值于 `ℚ`。 -/
+noncomputable def arithmeticDerivative (n : NatPos) : ℚ :=
+  (n.1 : ℚ) * reciprocalLog n
+
+/-- 素权重乘法导数满足 Leibniz 律。 -/
+theorem arithmeticDerivative_mul (a b : NatPos) :
+    arithmeticDerivative (a * b) =
+      arithmeticDerivative a * (b.1 : ℚ) + (a.1 : ℚ) * arithmeticDerivative b := by
+  unfold arithmeticDerivative
+  rw [reciprocalLog_mul, show (a * b).1 = a.1 * b.1 from rfl]
+  push_cast
+  ring
+
+/-- 素数处的取值：`D p = 1`。 -/
+theorem arithmeticDerivative_prime (p : ℕ) (hp : p.Prime) :
+    arithmeticDerivative ⟨p, hp.ne_zero⟩ = 1 := by
+  unfold arithmeticDerivative reciprocalLog
+  rw [Nat.Prime.factorization hp]
+  rw [Finsupp.sum_single_index (by simp)]
+  have hp0 : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
+  field_simp
+  norm_num
+
+/-- 传统算术导数的整数值形式：按素因子逐项写成 `(n / p) * v_p(n)`。 -/
+noncomputable def arithmeticDerivativeNat (n : NatPos) : ℕ :=
+  n.1.factorization.sum fun p e => (n.1 / p) * e
+
+/-- `arithmeticDerivative` 与整数值逐项表达一致。 -/
+theorem arithmeticDerivative_eq_nat (n : NatPos) :
+    arithmeticDerivative n = (arithmeticDerivativeNat n : ℚ) := by
+  unfold arithmeticDerivative reciprocalLog arithmeticDerivativeNat
+  simp only [Finsupp.sum]
+  rw [Finset.mul_sum]
+  push_cast
+  apply Finset.sum_congr rfl
+  intro p hp
+  have hp_mem : p ∈ n.1.primeFactors := by
+    simpa [Nat.support_factorization] using hp
+  obtain ⟨hpp, hdvd, _⟩ := Nat.mem_primeFactors.mp hp_mem
+  have hp0 : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hpp.ne_zero
+  have hdiv : ((n.1 / p : ℕ) : ℚ) = (n.1 : ℚ) / p := Nat.cast_div hdvd hp0
+  rw [hdiv]
+  field_simp
+
+/-- 素数权重乘法导数取整数值。 -/
+theorem arithmeticDerivative_int (n : NatPos) :
+    ∃ z : ℤ, arithmeticDerivative n = (z : ℚ) :=
+  ⟨(arithmeticDerivativeNat n : ℤ), by
+    rw [arithmeticDerivative_eq_nat]
+    push_cast
+    rfl⟩
 
 end FormalDerivative
