@@ -1,120 +1,41 @@
-Operation Table Generator
-=========================
+# FormalDerivative
 
-## Usages
+形式导数（formal derivative）的 Lean 4 形式化工程。
 
-- Generate base 12 multiplication table
+本工程以广义对数形式映射 `ℓ : M → A`（满足 `ℓ (a * b) = ℓ a + ℓ b`）为主体对象，
+把整数乘法导数、素数赋值、幺半群代数上的 Euler 导子与多项式偏导作为它的实例或对照，
+使这些构造在同一套定义下可以互相检视，而不是各自平行定义。
 
-```rust
-println!("$$");
-let m = OperationTable::default().with_base(12);
-println!("{}", m.display());
-println!("$$");
+## 内容
+
+```text
+projects/
+  formal-derivative.lean/
+    formal-derivative/            # 通用核心包
+    formal-derivative-elementary/ # 基础问题证明包，单向依赖核心
 ```
 
-$$
-\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-×_{(10)}&2&3&4&5&6&7&8&9&10&11\\
-\hline
-2&4&&&&&&&&&\\
-\hline
-3&6&9&&&&&&&&\\
-\hline
-4&8&12&16&&&&&&&\\
-\hline
-5&10&15&20&25&&&&&&\\
-\hline
-6&12&18&24&30&36&&&&&\\
-\hline
-7&14&21&28&35&42&49&&&&\\
-\hline
-8&16&24&32&40&48&56&64&&&\\
-\hline
-9&18&27&36&45&54&63&72&81&&\\
-\hline
-10&20&30&40&50&60&70&80&90&100&\\
-\hline
-11&22&33&44&55&66&77&88&99&110&121\\
-\hline
-\end{array}
-$$
+核心包分层：
 
-- Generate a multiplication table in base 12 and express it in base 12
+| 目录 | 内容 |
+|------|------|
+| `Foundation/` | 乘法幺半群模型、广义对数形式映射、万有值域 |
+| `Instances/` | 素数赋值、素因子计数、实对数、乘法导数特化 |
+| `Algebra/` | 幺半群代数上的权导子、迭代与高阶结构 |
+| `Relations/` | 加法补充、稳定理想与商导子 |
+| `ArithmeticFunction/` | 算术函数卷积、形式对数导数、Mangoldt |
 
-```rust
-println!("$$");
-let m = OperationTable::default()
-    .with_base(12)
-    .with_display(12);
-println!("{}", m.display());
-println!("$$");
+## 构建
+
+需要 [elan](https://github.com/leanprover/elan)。各包锁定同一 Lean 与 mathlib 版本，逐个构建：
+
+```powershell
+cd projects/formal-derivative.lean/formal-derivative
+lake build
 ```
 
-$$
-\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-×_{(12)}&2&3&4&5&6&7&8&9&10&11\\
-\hline
-2&4&&&&&&&&&\\
-\hline
-3&6&9&&&&&&&&\\
-\hline
-4&8&10&14&&&&&&&\\
-\hline
-5&a&13&18&21&&&&&&\\
-\hline
-6&10&16&20&26&30&&&&&\\
-\hline
-7&12&19&24&2b&36&41&&&&\\
-\hline
-8&14&20&28&34&40&48&54&&&\\
-\hline
-9&16&23&30&39&46&53&60&69&&\\
-\hline
-10&18&26&34&42&50&5a&68&76&84&\\
-\hline
-11&1a&29&38&47&56&65&74&83&92&a1\\
-\hline
-\end{array}
-$$
+首次构建会下载 mathlib 依赖与编译缓存。
 
-- Generate a multiplication table in base 12 and express it in base 12. Do not skip the symmetrical part.
+## 许可
 
-```rust
-println!("$$");
-let m = OperationTable::default()
-    .with_base(12)
-    .with_display(12)
-    .with_upper_triangle(true);
-println!("{}", m.display());
-println!("$$");
-```
-
-$$
-\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-×_{(12)}&2&3&4&5&6&7&8&9&10&11\\
-\hline
-2&4&6&8&a&10&12&14&16&18&1a\\
-\hline
-3&6&9&10&13&16&19&20&23&26&29\\
-\hline
-4&8&10&14&18&20&24&28&30&34&38\\
-\hline
-5&a&13&18&21&26&2b&34&39&42&47\\
-\hline
-6&10&16&20&26&30&36&40&46&50&56\\
-\hline
-7&12&19&24&2b&36&41&48&53&5a&65\\
-\hline
-8&14&20&28&34&40&48&54&60&68&74\\
-\hline
-9&16&23&30&39&46&53&60&69&76&83\\
-\hline
-10&18&26&34&42&50&5a&68&76&84&92\\
-\hline
-11&1a&29&38&47&56&65&74&83&92&a1\\
-\hline
-\end{array}
-$$
+[CC0 1.0 Universal](./License.md)：本工程的全部内容在适用法律允许的最大范围内放弃著作权，向全人类共享。
