@@ -101,7 +101,7 @@
 
 .doc__lede {
     margin: 0 0 10px;
-    font-size: 17px;
+    font-size: 17.5px;
     line-height: 1.85;
     color: var(--vmz-text-steel);
 }
@@ -124,7 +124,7 @@
 
 .doc__p {
     margin: 0 0 16px;
-    font-size: 15.5px;
+    font-size: 16px;
     line-height: 1.9;
     color: var(--vmz-text-steel);
 }
@@ -137,11 +137,15 @@
     border-radius: 0 10px 10px 0;
     background: #050506;
     font-family: var(--vmz-font-mono);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.9;
     color: #ededed;
     white-space: pre-line;
     overflow-x: auto;
+}
+
+.doc__formula .katex-display>.katex {
+    text-align: center;
 }
 
 .doc__note {
@@ -219,7 +223,7 @@
 .doc__toc-link {
     display: block;
     padding: 4px 0;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.6;
     color: var(--vmz-text-muted);
     text-decoration: none;

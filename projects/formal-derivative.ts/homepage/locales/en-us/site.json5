@@ -16,7 +16,7 @@
 
   heroKicker: "Formal derivatives · Concepts",
   heroTitle: "One homomorphism for every multiplicative derivative",
-  heroLead: "Formal derivative theory takes the generalized logarithmic map $\\ell$ as its subject: whenever $\\ell(a \\cdot b) = \\ell(a) + \\ell(b)$, prime valuations, the real logarithm, integer arithmetic derivatives, and weighted derivations on monoid algebras become instances and contrasts of one definition.",
+  heroLead: "Formal derivative theory takes the generalized logarithmic map $\\ell$ as its subject: whenever $\\ell(a \\cdot b) = \\ell(a) + \\ell(b)$,\nprime valuations, the real logarithm, integer arithmetic derivatives, and weighted derivations on monoid algebras become instances and contrasts of one definition.",
   heroCtaDocs: "Read the docs",
   heroCtaSource: "View the source",
   heroNote: "Full derivations, the domain boundary, and instance comparisons live in the user docs.",
