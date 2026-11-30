@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Algebra.GroupWithZero.NeZero
 import Mathlib.Algebra.GroupWithZero.WithZero
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.Data.Nat.Factorization.Basic
@@ -231,17 +233,101 @@ structure FieldAxioms (X : F1Object) where
   add_zero : ∀ a, add a zero = a
   neg_add_cancel : ∀ a, add (neg a) a = zero
   left_distrib : ∀ a b c, a * add b c = add (a * b) (a * c)
-  right_distrib : ∀ a b c, add (a * b) (a * c) = add a b * c
+  right_distrib : ∀ a b c, add a b * c = add (a * c) (b * c)
   zero_mul : ∀ a, zero * a = zero
   mul_zero : ∀ a, a * zero = zero
   one_ne_zero : (1 : X.Carrier) ≠ zero
   mul_inv_cancel : ∀ a, a ≠ zero → a * inv a = 1
   inv_mul_cancel : ∀ a, a ≠ zero → inv a * a = 1
+  inv_zero : inv zero = zero
 
 /-- 同一载体上存在满足域公理的候选加法。`Nonempty` 只表示规格可满足，
 不在对象上放置任何运算数据。 -/
 def AdmitsSameCarrierCompletion (X : F1Object) : Prop :=
   Nonempty (FieldAxioms X)
+
+/-- 由域实例得到同一载体上的待定加法规格。 -/
+def FieldAxioms.ofField (K : Type u) [Field K] : FieldAxioms (F1Object.of K) := by
+  letI : Field (F1Object.of K).Carrier := ‹Field K›
+  exact
+    { add := fun a b => a + b
+      zero := 0
+      neg := fun a => -a
+      inv := fun a => a⁻¹
+      add_assoc := AddSemigroup.add_assoc
+      add_comm := AddCommMagma.add_comm
+      zero_add := AddZeroClass.zero_add
+      add_zero := AddZeroClass.add_zero
+      neg_add_cancel := AddGroup.neg_add_cancel
+      left_distrib := Distrib.left_distrib
+      right_distrib := Distrib.right_distrib
+      zero_mul := MulZeroClass.zero_mul
+      mul_zero := MulZeroClass.mul_zero
+      one_ne_zero := by
+        intro h
+        have hsub : Subsingleton K := subsingleton_of_zero_eq_one h.symm
+        obtain ⟨x, y, hxy⟩ := Nontrivial.exists_pair_ne (α := K)
+        exact hxy (hsub.elim x y)
+      mul_inv_cancel := fun a ha => mul_inv_cancel₀ ha
+      inv_mul_cancel := fun a ha => inv_mul_cancel₀ ha
+      inv_zero := _root_.inv_zero }
+
+/-- 由候选运算与域公理构造 Lean `Field` 实例；乘法沿用一元域对象的乘法。
+
+这条构造与 `FieldAxioms.ofField` 一起，把“待定加法的规格”与“已选定的域实例”
+接成可检查的双向通道。 -/
+noncomputable def FieldAxioms.toField {X : F1Object} (h : FieldAxioms X) : Field X.Carrier := by
+  letI : Zero X.Carrier := ⟨h.zero⟩
+  letI : Add X.Carrier := ⟨h.add⟩
+  letI : Neg X.Carrier := ⟨h.neg⟩
+  letI : Sub X.Carrier := ⟨fun a b => h.add a (h.neg b)⟩
+  letI : Inv X.Carrier := ⟨h.inv⟩
+  letI : Div X.Carrier := ⟨fun a b => a * h.inv b⟩
+  letI : Nontrivial X.Carrier := ⟨1, h.zero, h.one_ne_zero⟩
+  letI : Semiring X.Carrier :=
+    { add := h.add
+      add_assoc := h.add_assoc
+      zero := h.zero
+      zero_add := h.zero_add
+      add_zero := h.add_zero
+      nsmul := nsmulRec
+      add_comm := h.add_comm
+      mul := (· * ·)
+      mul_assoc := mul_assoc
+      one := 1
+      one_mul := one_mul
+      mul_one := mul_one
+      npow := npowRec
+      zero_mul := h.zero_mul
+      mul_zero := h.mul_zero
+      left_distrib := h.left_distrib
+      right_distrib := h.right_distrib }
+  letI : Ring X.Carrier :=
+    { (inferInstance : Semiring X.Carrier) with
+      neg := h.neg
+      sub := fun a b => h.add a (h.neg b)
+      zsmul := zsmulRec
+      neg_add_cancel := h.neg_add_cancel }
+  letI : CommRing X.Carrier := CommRing.mk fun a b => mul_comm a b
+  letI : NNRatCast X.Carrier := ⟨NNRat.castRec⟩
+  letI : RatCast X.Carrier := ⟨Rat.castRec⟩
+  exact Field.mk
+    (toCommRing := inferInstance)
+    (toInv := ⟨h.inv⟩)
+    (toDiv := ⟨fun a b => a * h.inv b⟩)
+    (toZPow := ⟨zpowRec⟩)
+    (mul_inv_cancel := h.mul_inv_cancel)
+    (inv_zero := h.inv_zero)
+    (nnqsmul := fun q a => (q : X.Carrier) * a)
+    (qsmul := fun q a => (q : X.Carrier) * a)
+
+/-- 具体化后的域乘法与原一元域对象的乘法一致。 -/
+theorem FieldAxioms.toField_mul {X : F1Object} (h : FieldAxioms X) (a b : X.Carrier) :
+    h.toField.mul a b = a * b := rfl
+
+/-- 由域实例取出的规格再具体化，其乘法仍是原域乘法。 -/
+theorem FieldAxioms.ofField_toField_mul (K : Type u) [Field K] (a b : K) :
+    (FieldAxioms.ofField K).toField.mul a b = a * b := rfl
 
 /-- 单元素载体不能补成非平凡域：`0 = 1` 与 `one_ne_zero` 矛盾。 -/
 theorem base_not_admits_same_carrier_completion :
@@ -251,8 +337,10 @@ theorem base_not_admits_same_carrier_completion :
 
 /-- 加法完成：在（可能扩张的）域载体上选定域结构，并用保乘法映射连接原对象。
 
-只有这里携带 Lean `Field` 实例；`connect` 是完成后的域回到原乘法对象的
-比较映射。完成可以改变承载集，例如正整数对象完成到 `ℚ`。 -/
+只有这里携带 Lean `Field` 实例；`connect` 是原乘法对象进入完成域的保乘法
+映射，方向是 `X.Carrier → Carrier`，不是从域回到原对象。完成可以改变承载集，
+例如正整数对象完成到 `ℚ`。这个结构不要求 `connect` 单射：通用域值实现允许
+识别原对象中的不同元素。需要保真嵌入时使用 `FaithfulFieldCompletion`。 -/
 structure FieldCompletion (X : F1Object) where
   Carrier : Type u
   [field : Field Carrier]
@@ -276,6 +364,32 @@ end FieldCompletion
 /-- 一元域对象可完成到一个域。该性质只记录存在性，不构造运算。 -/
 def AdmitsCompletion (X : F1Object.{u}) : Prop :=
   Nonempty (FieldCompletion.{u} X)
+
+/-- 保真加法完成：连接映射是单射，原乘法对象被嵌入完成域。
+
+`FieldCompletion` 允许一般保乘法映射，甚至把多个元素送到同一个域元素；
+研究真正要求的“原乘法信息被保留”时，必须使用这里的单射条件。 -/
+structure FaithfulFieldCompletion (X : F1Object) where
+  Carrier : Type u
+  [field : Field Carrier]
+  connect : X.Carrier →* Carrier
+  injective : Function.Injective connect
+
+attribute [instance] FaithfulFieldCompletion.field
+
+namespace FaithfulFieldCompletion
+
+/-- 忘记保真条件，得到普通加法完成。 -/
+def toCompletion {X : F1Object} (c : FaithfulFieldCompletion X) : FieldCompletion X :=
+  { Carrier := c.Carrier
+    field := c.field
+    connect := c.connect }
+
+end FaithfulFieldCompletion
+
+/-- 一元域对象可保真嵌入一个域。 -/
+def AdmitsFaithfulCompletion (X : F1Object.{u}) : Prop :=
+  Nonempty (FaithfulFieldCompletion.{u} X)
 
 namespace BaseWithZeroCompletion
 
@@ -325,6 +439,24 @@ theorem baseWithZero_admits_completion :
 theorem natPos_admits_completion :
     AdmitsCompletion F1Object.natPos :=
   ⟨NatPosCompletion.completion⟩
+
+namespace NatPosFaithfulCompletion
+
+/-- 正整数乘法对象保真嵌入 `ℚ`：自然数到有理数的典范映射是单射。 -/
+def completion : FaithfulFieldCompletion F1Object.natPos where
+  Carrier := ℚ
+  field := inferInstance
+  connect := NatPosCompletion.toRat
+  injective := by
+    intro a b h
+    apply Subtype.ext
+    exact Nat.cast_injective h
+
+end NatPosFaithfulCompletion
+
+theorem natPos_admits_faithful_completion :
+    AdmitsFaithfulCompletion F1Object.natPos :=
+  ⟨NatPosFaithfulCompletion.completion⟩
 
 namespace NatPosLog
 
