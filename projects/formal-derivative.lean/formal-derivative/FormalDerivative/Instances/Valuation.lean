@@ -1,5 +1,8 @@
 import Mathlib.Data.Nat.Factorization.Basic
 
+import FormalDerivative.Foundation.LogMap
+import FormalDerivative.Foundation.PrimeMonoid
+
 /-!
 # 素数赋值
 
@@ -14,5 +17,24 @@ namespace FormalDerivative
 
 /-- 素数 `p` 上的赋值：素数分解中 `p` 的指数。 -/
 def valuation (p n : ℕ) : ℕ := n.factorization p
+
+/-- 赋值在正整数乘法上是加性的。 -/
+theorem valuation_mul (p : ℕ) (a b : NatPos) :
+    valuation p (a * b).1 = valuation p a.1 + valuation p b.1 := by
+  rw [valuation, valuation, valuation,
+    show (a * b).1 = a.1 * b.1 from rfl,
+    Nat.factorization_mul a.2 b.2]
+  rfl
+
+/-- 指定素数上的赋值作为对数形式映射。 -/
+def valuationLog (p : ℕ) : LogMap NatPos ℕ where
+  toFun n := Multiplicative.ofAdd (valuation p n.1)
+  map_one' := by
+    change Multiplicative.ofAdd ((1 : ℕ).factorization p) = 1
+    rw [Nat.factorization_one]
+    rfl
+  map_mul' := by
+    intro a b
+    simp [valuation_mul p a b]
 
 end FormalDerivative

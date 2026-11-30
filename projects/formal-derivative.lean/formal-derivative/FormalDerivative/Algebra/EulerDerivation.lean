@@ -1,3 +1,7 @@
+import FormalDerivative.Algebra.MonoidAlgebra
+import FormalDerivative.Foundation.PrimeMonoid
+import FormalDerivative.Instances.Valuation
+
 /-!
 # Euler 导子
 
@@ -9,5 +13,37 @@
 -/
 
 namespace FormalDerivative
+
+/-- 素数 `p` 对应的 Euler 权：把 `v_p` 提升到系数环。 -/
+def eulerWeight (R : Type*) [Semiring R] (p : ℕ) (n : NatPos) : R :=
+  (valuation p n.1 : R)
+
+/-- Euler 权在正整数乘法上是加性的。 -/
+theorem eulerWeight_mul {R : Type*} [CommSemiring R] (p : ℕ) (a b : NatPos) :
+    eulerWeight R p (a * b) = eulerWeight R p a + eulerWeight R p b := by
+  unfold eulerWeight
+  rw [valuation_mul p a b]
+  push_cast
+  rfl
+
+/-- 素数 `p` 上的 Euler 导子：`E_p [n] = v_p(n) • [n]`。 -/
+noncomputable def eulerDerivation (R : Type*) [CommSemiring R] (p : ℕ) :
+    WeightedEnd R NatPos :=
+  weightedDerivation (eulerWeight R p)
+
+/-- Euler 导子满足 Leibniz 律。 -/
+theorem eulerDerivation_leibniz {R : Type*} [CommSemiring R] (p : ℕ)
+    (f g : MonoidAlgebra R NatPos) :
+    eulerDerivation R p (f * g) =
+      eulerDerivation R p f * g + f * eulerDerivation R p g :=
+  weightedDerivation_leibniz (eulerWeight R p) (eulerWeight_mul p) f g
+
+/-- Euler 导子在单个基向量上的取值。 -/
+@[simp]
+theorem eulerDerivation_single {R : Type*} [CommSemiring R] (p : ℕ)
+    (n : NatPos) (r : R) :
+    eulerDerivation R p (MonoidAlgebra.single n r) =
+      MonoidAlgebra.single n (r * (valuation p n.1 : R)) := by
+  simp [eulerDerivation, weightedDerivation_single, eulerWeight]
 
 end FormalDerivative
