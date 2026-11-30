@@ -1,0 +1,50 @@
+<template>
+    <span class="math-text"><span v-for="(part, index) in split(text)" :key="index" class="math-text__part"><span v-if="part.kind === 'text'">{{ part.text }}</span><span v-else v-html="part.html"></span></span></span>
+</template>
+
+<script client>
+import katex from "katex";
+
+function renderMath(tex) {
+    try {
+        return katex.renderToString(tex ?? "", {
+            displayMode: false,
+            throwOnError: false,
+        });
+    } catch {
+        return "";
+    }
+}
+
+function split(text) {
+    const source = String(text ?? "");
+    const parts = [];
+    let cursor = 0;
+    while (cursor < source.length) {
+        const open = source.indexOf("$", cursor);
+        if (open < 0) {
+            parts.push({ kind: "text", text: source.slice(cursor) });
+            break;
+        }
+        const close = source.indexOf("$", open + 1);
+        if (close < 0) {
+            parts.push({ kind: "text", text: source.slice(cursor) });
+            break;
+        }
+        if (open > cursor) {
+            parts.push({ kind: "text", text: source.slice(cursor, open) });
+        }
+        const tex = source.slice(open + 1, close);
+        if (tex.trim()) {
+            parts.push({ kind: "math", html: renderMath(tex) });
+        }
+        cursor = close + 1;
+    }
+    return parts;
+}
+
+export default class MathText {
+    static __vmzHostBox = "contents";
+    public text: string = "";
+}
+</script>

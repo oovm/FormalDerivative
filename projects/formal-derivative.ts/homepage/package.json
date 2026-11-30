@@ -15,7 +15,9 @@
         "@vmz/vmz": "0.3.18"
     },
     "dependencies": {
+        "@vmz/plugin-katex": "^0.3.18",
         "@vmz/ui": "0.3.18",
-        "@vmz/ui-icons": "0.3.18"
+        "@vmz/ui-icons": "0.3.18",
+        "katex": "^0.18.4"
     }
 }

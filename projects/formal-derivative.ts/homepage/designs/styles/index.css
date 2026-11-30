@@ -1,0 +1,19 @@
+@import url("/katex/katex.min.css");
+
+.katex {
+    color: inherit;
+}
+
+.katex-display {
+    margin: 0;
+    text-align: left;
+}
+
+.math-text {
+    display: inline;
+}
+
+.math-text .katex {
+    font-size: 1.08em;
+    white-space: nowrap;
+}

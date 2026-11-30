@@ -13,7 +13,7 @@
                         <span class="hubcard__group">{{ card.group }}</span>
                     </div>
                     <h2>{{ card.title }}</h2>
-                    <p>{{ card.text }}</p>
+                    <p><MathText :text="card.text" /></p>
                     <span aria-hidden="true" class="hubcard__arrow">
                         <Icon name="action.arrow-right" size="sm" />
                     </span>
@@ -23,7 +23,7 @@
         <div class="wrap hub__reading">
             <div class="hub__reading-copy">
                 <h2>{{ readTitle }}</h2>
-                <p>{{ readText }}</p>
+                <p><MathText :text="readText" /></p>
             </div>
         </div>
     </section>

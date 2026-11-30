@@ -73,7 +73,7 @@
                             </span>
                         </span>
                     </a>
-                    <p class="fd-footer__tagline">{{ copy.footTagline }}</p>
+                    <p class="fd-footer__tagline"><MathText :text="copy.footTagline" /></p>
                 </div>
                 <div class="fd-footer__col">
                     <span class="fd-footer__label">{{ copy.footDocs }}</span>

@@ -9,15 +9,15 @@
                         {{ crumb }}
                     </a>
                 </p>
-                <h1 class="doc__title">{{ page.title }}</h1>
-                <p class="doc__lede">{{ page.lede }}</p>
+                <h1 class="doc__title"><MathText :text="page.title" /></h1>
+                <p class="doc__lede"><MathText :text="page.lede" /></p>
 
                 <div v-for="(section, index) in page.sections" :id="'sec-' + (index + 1)" :key="section.heading" class="doc__section">
-                    <h2 class="doc__h2">{{ section.heading }}</h2>
+                    <h2 class="doc__h2"><MathText :text="section.heading" /></h2>
                     <div v-for="(block, blockIndex) in section.blocks" :key="blockIndex" class="doc__block">
-                        <p v-if="block.kind === 'p'" class="doc__p">{{ block.text }}</p>
-                        <p v-else-if="block.kind === 'formula'" class="doc__formula">{{ block.text }}</p>
-                        <aside v-else class="doc__note">{{ block.text }}</aside>
+                        <p v-if="block.kind === 'p'" class="doc__p"><MathText :text="block.text" /></p>
+                        <div v-else-if="block.kind === 'formula'" class="doc__formula"><Katex :tex="block.text" display /></div>
+                        <aside v-else class="doc__note"><MathText :text="block.text" /></aside>
                     </div>
                 </div>
 
@@ -42,7 +42,7 @@
             <aside class="doc__toc">
                 <p class="doc__toc-title">{{ tocLabel }}</p>
                 <a v-for="(section, index) in page.sections" :key="section.heading" :href="'#sec-' + (index + 1)" class="doc__toc-link">
-                    {{ section.heading }}
+                    <MathText :text="section.heading" />
                 </a>
             </aside>
         </div>
