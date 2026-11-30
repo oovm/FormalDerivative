@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 import FormalDerivative.Algebra.Iteration
@@ -149,5 +150,49 @@ theorem dividedHasseSchmidt_one {K M : Type*} [Field K] [CharZero K] [CommMonoid
     (a : MonoidAlgebra K M) :
     (dividedHasseSchmidt w hw).toFun 1 a = weightedDerivation w a := by
   simp [dividedHasseSchmidt, dividedWeightedDerivation, weightedDerivationIter]
+
+/-! ## 整数系数下的整性代价
+
+除以阶乘需要 `n!` 可逆。特征零域上总是可行；整数系数下只有 `n = 0, 1` 时
+`n! = 1`，从 `n ≥ 2` 起没有整性提升。下面用权重为 `1` 的基向量给出精确的
+不存在性陈述。
+-/
+
+/-- 整数系数下 `n ≥ 2` 时不存在整性提升的除以阶乘算子。 -/
+theorem no_integral_divided_power (w : Multiplicative ℕ → ℤ)
+    (hw : w (Multiplicative.ofAdd 1) = 1) (n : ℕ) (hn : 2 ≤ n) :
+    ¬ ∃ T : WeightedEnd ℤ (Multiplicative ℕ),
+      (n.factorial : ℤ) • T (MonoidAlgebra.single (Multiplicative.ofAdd 1) (1 : ℤ)) =
+        weightedDerivationIter w n (MonoidAlgebra.single (Multiplicative.ofAdd 1) (1 : ℤ)) := by
+  rintro ⟨T, hT⟩
+  rw [weightedDerivationIter_single, hw, one_pow, mul_one] at hT
+  have hcoeff := congrArg (fun f : MonoidAlgebra ℤ (Multiplicative ℕ) =>
+    f.coeff (Multiplicative.ofAdd 1)) hT
+  rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, MonoidAlgebra.coeff_single,
+    Finsupp.single_eq_same, smul_eq_mul] at hcoeff
+  have hdvd : (n.factorial : ℤ) ∣ 1 := ⟨_, hcoeff.symm⟩
+  have hle : (n.factorial : ℤ) ≤ 1 := Int.le_of_dvd (by norm_num) hdvd
+  have h2 : (2 : ℤ) ≤ (n.factorial : ℤ) := by
+    have := Nat.factorial_le hn
+    exact_mod_cast this
+  linarith
+
+/-- 整数系数下存在整性提升当且仅当 `n ≤ 1`。 -/
+theorem exists_integral_divided_power_iff (w : Multiplicative ℕ → ℤ)
+    (hw : w (Multiplicative.ofAdd 1) = 1) (n : ℕ) :
+    (∃ T : WeightedEnd ℤ (Multiplicative ℕ),
+      (n.factorial : ℤ) • T (MonoidAlgebra.single (Multiplicative.ofAdd 1) (1 : ℤ)) =
+        weightedDerivationIter w n (MonoidAlgebra.single (Multiplicative.ofAdd 1) (1 : ℤ))) ↔
+      n ≤ 1 := by
+  constructor
+  · intro h
+    rcases Nat.lt_or_ge n 2 with hn | hn
+    · omega
+    · exact absurd h (no_integral_divided_power w hw n hn)
+  · intro hn
+    rcases n with _ | _ | k
+    · exact ⟨weightedDerivationIter w 0, by simp⟩
+    · exact ⟨weightedDerivation w, by simp [weightedDerivationIter]⟩
+    · omega
 
 end FormalDerivative
