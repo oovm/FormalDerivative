@@ -1,0 +1,858 @@
+<template>
+    <div class="home">
+        <section class="hero">
+            <div class="wrap hero__inner">
+                <div class="hero__copy">
+                    <p class="hero__kicker">{{ copy.heroKicker }}</p>
+                    <h1 class="hero__title">{{ copy.heroTitle }}</h1>
+                    <p class="hero__lead">{{ copy.heroLead }}</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="/d">{{ copy.heroCtaDocs }}</a>
+                        <a class="btn btn--ghost" :href="sourceHref" rel="noopener">
+                            {{ copy.heroCtaSource }}
+                            <Icon name="action.external" size="sm" />
+                        </a>
+                    </div>
+                    <p class="hero__note">{{ copy.heroNote }}</p>
+                </div>
+                <figure class="code-card">
+                    <figcaption class="code-card__cap">{{ copy.codeCaption }}</figcaption>
+                    <pre class="code-card__body"><code>{{ copy.codeBody }}</code></pre>
+                    <p class="code-card__foot">ℓ : M → A</p>
+                </figure>
+            </div>
+        </section>
+
+        <section id="theory" class="law">
+            <div class="wrap">
+                <div class="section-head section-head--inverse">
+                    <h2>{{ copy.defTitle }}</h2>
+                    <p>{{ copy.defLead }}</p>
+                </div>
+                <dl class="law-grid">
+                    <div class="law-item">
+                        <dt>{{ copy.defLawLabel }}</dt>
+                        <dd>{{ copy.defLaw }}</dd>
+                    </div>
+                    <div class="law-item">
+                        <dt>{{ copy.defUnitLabel }}</dt>
+                        <dd>{{ copy.defUnit }}</dd>
+                    </div>
+                    <div class="law-item">
+                        <dt>{{ copy.defPowLabel }}</dt>
+                        <dd>{{ copy.defPow }}</dd>
+                    </div>
+                </dl>
+                <p class="law-note">{{ copy.defRemark }}</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>{{ copy.whyTitle }}</h2>
+                    <p>{{ copy.whyLead }}</p>
+                </div>
+                <div class="col-grid">
+                    <article class="col">
+                        <h3>{{ copy.why1Title }}</h3>
+                        <p>{{ copy.why1Text }}</p>
+                    </article>
+                    <article class="col">
+                        <h3>{{ copy.why2Title }}</h3>
+                        <p>{{ copy.why2Text }}</p>
+                    </article>
+                    <article class="col">
+                        <h3>{{ copy.why3Title }}</h3>
+                        <p>{{ copy.why3Text }}</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="instances" class="section section--tint">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>{{ copy.instTitle }}</h2>
+                    <p>{{ copy.instLead }}</p>
+                </div>
+                <div class="inst-grid">
+                    <article class="inst">
+                        <h3>{{ copy.inst1Name }}</h3>
+                        <p class="formula">{{ copy.inst1Formula }}</p>
+                        <p>{{ copy.inst1Text }}</p>
+                    </article>
+                    <article class="inst">
+                        <h3>{{ copy.inst2Name }}</h3>
+                        <p class="formula">{{ copy.inst2Formula }}</p>
+                        <p>{{ copy.inst2Text }}</p>
+                    </article>
+                    <article class="inst">
+                        <h3>{{ copy.inst3Name }}</h3>
+                        <p class="formula">{{ copy.inst3Formula }}</p>
+                        <p>{{ copy.inst3Text }}</p>
+                    </article>
+                    <article class="inst">
+                        <h3>{{ copy.inst4Name }}</h3>
+                        <p class="formula">{{ copy.inst4Formula }}</p>
+                        <p>{{ copy.inst4Text }}</p>
+                    </article>
+                </div>
+                <p class="footnote">{{ copy.instFootnote }}</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap split">
+                <div class="split__copy">
+                    <div class="section-head">
+                        <h2>{{ copy.f1Title }}</h2>
+                        <p>{{ copy.f1Lead }}</p>
+                    </div>
+                    <p class="note">{{ copy.f1Note }}</p>
+                </div>
+                <ol class="layers">
+                    <li class="layer">
+                        <span class="layer__name">{{ copy.f1Layer1Name }}</span>
+                        <span class="layer__text">{{ copy.f1Layer1Text }}</span>
+                    </li>
+                    <li class="layer">
+                        <span class="layer__name">{{ copy.f1Layer2Name }}</span>
+                        <span class="layer__text">{{ copy.f1Layer2Text }}</span>
+                    </li>
+                    <li class="layer">
+                        <span class="layer__name">{{ copy.f1Layer3Name }}</span>
+                        <span class="layer__text">{{ copy.f1Layer3Text }}</span>
+                    </li>
+                    <li class="layer">
+                        <span class="layer__name">{{ copy.f1Layer4Name }}</span>
+                        <span class="layer__text">{{ copy.f1Layer4Text }}</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="projects" class="section section--tint">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>{{ copy.eviTitle }}</h2>
+                    <p>{{ copy.eviLead }}</p>
+                </div>
+                <div class="evi-list">
+                    <article class="evi">
+                        <h3>{{ copy.evi1Title }}</h3>
+                        <p>{{ copy.evi1Text }}</p>
+                    </article>
+                    <article class="evi">
+                        <h3>{{ copy.evi2Title }}</h3>
+                        <p>{{ copy.evi2Text }}</p>
+                    </article>
+                    <article class="evi">
+                        <h3>{{ copy.evi3Title }}</h3>
+                        <p>{{ copy.evi3Text }}</p>
+                    </article>
+                    <article class="evi">
+                        <h3>{{ copy.evi4Title }}</h3>
+                        <p>{{ copy.evi4Text }}</p>
+                    </article>
+                    <article class="evi evi--wide">
+                        <h3>{{ copy.evi5Title }}</h3>
+                        <p>{{ copy.evi5Text }}</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>{{ copy.treeTitle }}</h2>
+                    <p>{{ copy.treeLead }}</p>
+                </div>
+                <div class="tree">
+                    <pre class="tree__code"><code>{{ treeCode }}</code></pre>
+                    <div class="tree__rows">
+                        <div class="tree__row">
+                            <span class="tree__name">{{ copy.treeCoreName }}</span>
+                            <span>{{ copy.treeCoreText }}</span>
+                        </div>
+                        <div class="tree__row">
+                            <span class="tree__name">{{ copy.treeElemName }}</span>
+                            <span>{{ copy.treeElemText }}</span>
+                        </div>
+                        <div class="tree__row">
+                            <span class="tree__name">{{ copy.treeFutureName }}</span>
+                            <span>{{ copy.treeFutureText }}</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="footnote">{{ copy.treeNote }}</p>
+            </div>
+        </section>
+
+        <section id="status" class="section section--tint">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>{{ copy.statusTitle }}</h2>
+                    <p>{{ copy.statusLead }}</p>
+                </div>
+                <ol class="status">
+                    <li v-for="row in statusRows" :key="row.id" class="status__row">
+                        <span class="status__id">{{ row.id }}</span>
+                        <span>{{ row.text }}</span>
+                    </li>
+                </ol>
+                <p class="footnote">{{ copy.statusNote }}</p>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="wrap cta__inner">
+                <div>
+                    <h2>{{ copy.docsCtaTitle }}</h2>
+                    <p>{{ copy.docsCtaText }}</p>
+                </div>
+                <a class="btn btn--inverse" href="/d">{{ copy.docsCtaButton }}</a>
+            </div>
+        </section>
+    </div>
+</template>
+
+<style>
+.home {
+    --wrap: 1120px;
+    --fd-on-dark: #f7f8fa;
+    color: var(--vmz-text-ink);
+}
+
+.wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.hero {
+    border-bottom: 1px solid var(--vmz-line-default);
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-top: clamp(56px, 8vw, 96px);
+    padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+.hero__kicker {
+    margin: 0 0 18px;
+    font-family: var(--vmz-font-mono);
+    font-size: 13px;
+    color: var(--vmz-text-muted);
+}
+
+.hero__title {
+    margin: 0 0 20px;
+    max-width: 18em;
+    font-size: clamp(30px, 4.2vw, 50px);
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.hero__lead {
+    margin: 0 0 28px;
+    max-width: 34em;
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--vmz-text-steel);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero__note {
+    margin: 22px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--vmz-text-muted);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 120ms cubic-bezier(0.2, 0, 0, 1), color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn--primary {
+    background: var(--vmz-action-primary-background);
+    color: var(--vmz-action-primary-foreground);
+}
+
+.btn--primary:hover {
+    background: var(--vmz-action-primary-hover);
+}
+
+.btn--ghost {
+    background: var(--vmz-surface-paper);
+    border-color: var(--vmz-line-strong);
+    color: var(--vmz-text-ink);
+}
+
+.btn--ghost:hover {
+    background: var(--vmz-surface-mist);
+}
+
+.btn--inverse {
+    background: var(--vmz-surface-paper);
+    color: var(--vmz-text-ink);
+}
+
+.btn--inverse:hover {
+    background: var(--vmz-surface-mist);
+}
+
+.code-card {
+    margin: 0;
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 10px;
+    background: var(--vmz-surface-mist);
+    overflow: hidden;
+}
+
+.code-card__cap {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--vmz-line-default);
+    font-family: var(--vmz-font-mono);
+    font-size: 12px;
+    color: var(--vmz-text-tertiary);
+    background: var(--vmz-surface-paper);
+}
+
+.code-card__body {
+    margin: 0;
+    padding: 22px 18px;
+    font-family: var(--vmz-font-mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--vmz-text-ink);
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.code-card__foot {
+    margin: 0;
+    padding: 12px 18px;
+    border-top: 1px solid var(--vmz-line-default);
+    font-family: var(--vmz-font-mono);
+    font-size: 12.5px;
+    color: var(--vmz-text-muted);
+}
+
+.law {
+    background: var(--vmz-surface-code);
+    color: var(--fd-on-dark);
+    padding: clamp(48px, 6vw, 76px) 0;
+}
+
+.section-head {
+    max-width: 46em;
+    margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.section-head h2 {
+    margin: 0 0 12px;
+    font-size: clamp(23px, 2.6vw, 30px);
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.section-head p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--vmz-text-steel);
+}
+
+.section-head--inverse p {
+    color: var(--vmz-text-on-ink);
+    opacity: 0.72;
+}
+
+.law-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.law-item {
+    background: var(--vmz-surface-code);
+    padding: 22px 20px;
+}
+
+.law-item dt {
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.law-item dd {
+    margin: 0;
+    font-family: var(--vmz-font-mono);
+    font-size: clamp(15px, 1.6vw, 19px);
+    line-height: 1.5;
+    color: var(--fd-on-dark);
+}
+
+.law-note {
+    margin: 20px 0 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.section {
+    padding: clamp(56px, 7vw, 88px) 0;
+    border-bottom: 1px solid var(--vmz-line-default);
+}
+
+.section--tint {
+    background: var(--vmz-surface-mist);
+}
+
+.col-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+}
+
+.col {
+    padding-top: 20px;
+    border-top: 2px solid var(--vmz-text-ink);
+}
+
+.col h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.col p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--vmz-text-steel);
+}
+
+.inst-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--vmz-line-default);
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.inst {
+    background: var(--vmz-surface-paper);
+    padding: 24px clamp(20px, 3vw, 28px);
+}
+
+.inst h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.inst p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--vmz-text-steel);
+}
+
+.inst .formula {
+    margin: 0 0 12px;
+    font-family: var(--vmz-font-mono);
+    font-size: 15px;
+    color: var(--vmz-brand-primary);
+}
+
+.footnote {
+    margin: 24px 0 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--vmz-text-muted);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.split__copy .section-head {
+    margin-bottom: 20px;
+}
+
+.note {
+    margin: 0;
+    padding: 16px 18px;
+    border-left: 2px solid var(--vmz-brand-primary);
+    background: var(--vmz-surface-mist);
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--vmz-text-steel);
+}
+
+.layers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--vmz-line-default);
+}
+
+.layer {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--vmz-line-default);
+}
+
+.layer__name {
+    font-family: var(--vmz-font-mono);
+    font-size: 13.5px;
+    color: var(--vmz-brand-primary);
+}
+
+.layer__text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--vmz-text-steel);
+}
+
+.evi-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--vmz-line-default);
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.evi {
+    background: var(--vmz-surface-paper);
+    padding: 22px clamp(20px, 3vw, 26px);
+}
+
+.evi--wide {
+    grid-column: 1 / -1;
+}
+
+.evi h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.evi p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--vmz-text-steel);
+}
+
+.tree {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 3vw, 40px);
+    align-items: start;
+}
+
+.tree__code {
+    margin: 0;
+    padding: 20px;
+    background: var(--vmz-surface-code);
+    color: var(--fd-on-dark);
+    border-radius: 8px;
+    font-family: var(--vmz-font-mono);
+    font-size: 12.5px;
+    line-height: 1.9;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.tree__rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.tree__row {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--vmz-line-default);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--vmz-text-steel);
+}
+
+.tree__row:first-child {
+    border-top: 1px solid var(--vmz-line-default);
+}
+
+.tree__name {
+    font-family: var(--vmz-font-mono);
+    font-size: 13px;
+    color: var(--vmz-text-ink);
+}
+
+.status {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 32px;
+}
+
+.status__row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--vmz-text-steel);
+}
+
+.status__id {
+    font-family: var(--vmz-font-mono);
+    font-size: 13px;
+    color: var(--vmz-text-ink);
+}
+
+.cta {
+    background: var(--vmz-surface-inverse);
+    color: var(--vmz-text-on-inverse);
+    padding: clamp(44px, 5vw, 64px) 0;
+}
+
+.cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.cta h2 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 2.4vw, 26px);
+    font-weight: 600;
+}
+
+.cta p {
+    margin: 0;
+    max-width: 46em;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--vmz-text-on-inverse);
+    opacity: 0.72;
+}
+
+@media (max-width: 960px) {
+    .hero__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+    .col-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .tree {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .law-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .inst-grid,
+    .evi-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .evi--wide {
+        grid-column: auto;
+    }
+    .status {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .layer,
+    .tree__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+}
+</style>
+
+<script client>
+import * as t from "#locales/site";
+import { SOURCE_HREF, bindPageTitle, readLocale, watchLocale } from "../locale.ts";
+import { pageMeta, pageTitlePair } from "../page-meta.ts";
+
+export default class IndexPage {
+    static meta = pageMeta(
+        "home",
+        "以广义对数形式映射 ℓ 为主体的形式导数理论：定义、实例、一元域底座与 Lean 4 证明工程。",
+        "Formal derivative theory built around the generalized logarithmic map ℓ: definition, instances, the F₁ foundation, and Lean 4 proof projects.",
+    );
+
+    locale = readLocale();
+    sourceHref = SOURCE_HREF;
+    copy = this.snapshot();
+    statusRows = this.buildStatus();
+    treeCode = "FormalDerivative/\n  projects/\n    formal-derivative.lean/\n      formal-derivative/            # core\n      formal-derivative-elementary/ # problems";
+    _unwatch = null;
+
+    snapshot() {
+        return {
+            heroKicker: t.heroKicker(),
+            heroTitle: t.heroTitle(),
+            heroLead: t.heroLead(),
+            heroCtaDocs: t.heroCtaDocs(),
+            heroCtaSource: t.heroCtaSource(),
+            heroNote: t.heroNote(),
+            codeCaption: t.codeCaption(),
+            codeBody: t.codeBody(),
+            defTitle: t.defTitle(),
+            defLead: t.defLead(),
+            defLawLabel: t.defLawLabel(),
+            defLaw: t.defLaw(),
+            defUnitLabel: t.defUnitLabel(),
+            defUnit: t.defUnit(),
+            defPowLabel: t.defPowLabel(),
+            defPow: t.defPow(),
+            defRemark: t.defRemark(),
+            whyTitle: t.whyTitle(),
+            whyLead: t.whyLead(),
+            why1Title: t.why1Title(),
+            why1Text: t.why1Text(),
+            why2Title: t.why2Title(),
+            why2Text: t.why2Text(),
+            why3Title: t.why3Title(),
+            why3Text: t.why3Text(),
+            instTitle: t.instTitle(),
+            instLead: t.instLead(),
+            inst1Name: t.inst1Name(),
+            inst1Formula: t.inst1Formula(),
+            inst1Text: t.inst1Text(),
+            inst2Name: t.inst2Name(),
+            inst2Formula: t.inst2Formula(),
+            inst2Text: t.inst2Text(),
+            inst3Name: t.inst3Name(),
+            inst3Formula: t.inst3Formula(),
+            inst3Text: t.inst3Text(),
+            inst4Name: t.inst4Name(),
+            inst4Formula: t.inst4Formula(),
+            inst4Text: t.inst4Text(),
+            instFootnote: t.instFootnote(),
+            f1Title: t.f1Title(),
+            f1Lead: t.f1Lead(),
+            f1Layer1Name: t.f1Layer1Name(),
+            f1Layer1Text: t.f1Layer1Text(),
+            f1Layer2Name: t.f1Layer2Name(),
+            f1Layer2Text: t.f1Layer2Text(),
+            f1Layer3Name: t.f1Layer3Name(),
+            f1Layer3Text: t.f1Layer3Text(),
+            f1Layer4Name: t.f1Layer4Name(),
+            f1Layer4Text: t.f1Layer4Text(),
+            f1Note: t.f1Note(),
+            eviTitle: t.eviTitle(),
+            eviLead: t.eviLead(),
+            evi1Title: t.evi1Title(),
+            evi1Text: t.evi1Text(),
+            evi2Title: t.evi2Title(),
+            evi2Text: t.evi2Text(),
+            evi3Title: t.evi3Title(),
+            evi3Text: t.evi3Text(),
+            evi4Title: t.evi4Title(),
+            evi4Text: t.evi4Text(),
+            evi5Title: t.evi5Title(),
+            evi5Text: t.evi5Text(),
+            treeTitle: t.treeTitle(),
+            treeLead: t.treeLead(),
+            treeCoreName: t.treeCoreName(),
+            treeCoreText: t.treeCoreText(),
+            treeElemName: t.treeElemName(),
+            treeElemText: t.treeElemText(),
+            treeFutureName: t.treeFutureName(),
+            treeFutureText: t.treeFutureText(),
+            treeNote: t.treeNote(),
+            statusTitle: t.statusTitle(),
+            statusLead: t.statusLead(),
+            statusNote: t.statusNote(),
+            docsCtaTitle: t.docsCtaTitle(),
+            docsCtaText: t.docsCtaText(),
+            docsCtaButton: t.docsCtaButton(),
+        };
+    }
+
+    buildStatus() {
+        return [
+            { id: "P0", text: t.statusP0() },
+            { id: "P1", text: t.statusP1() },
+            { id: "P2", text: t.statusP2() },
+            { id: "P3", text: t.statusP3() },
+            { id: "P4", text: t.statusP4() },
+            { id: "P5", text: t.statusP5() },
+        ];
+    }
+
+    refresh() {
+        this.locale = readLocale();
+        this.copy = this.snapshot();
+        this.statusRows = this.buildStatus();
+    }
+
+    onMount() {
+        bindPageTitle(pageTitlePair("home"));
+        this._unwatch = watchLocale(() => this.refresh());
+    }
+
+    onDestroy() {
+        if (typeof this._unwatch === "function") this._unwatch();
+        this._unwatch = null;
+    }
+}
+</script>
