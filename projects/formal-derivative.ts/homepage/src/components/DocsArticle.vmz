@@ -4,14 +4,17 @@
             <DocsNav :current="pageKey" />
             <article class="doc">
                 <p class="doc__crumb">
-                    <a href="/d">{{ crumb }}</a>
+                    <a href="/d">
+                        <Icon name="action.arrow-left" size="sm" />
+                        {{ crumb }}
+                    </a>
                 </p>
                 <h1 class="doc__title">{{ page.title }}</h1>
                 <p class="doc__lede">{{ page.lede }}</p>
 
-                <div v-for="section in page.sections" :key="section.heading" class="doc__section">
+                <div v-for="(section, index) in page.sections" :id="'sec-' + (index + 1)" :key="section.heading" class="doc__section">
                     <h2 class="doc__h2">{{ section.heading }}</h2>
-                    <div v-for="(block, index) in section.blocks" :key="index" class="doc__block">
+                    <div v-for="(block, blockIndex) in section.blocks" :key="blockIndex" class="doc__block">
                         <p v-if="block.kind === 'p'" class="doc__p">{{ block.text }}</p>
                         <p v-else-if="block.kind === 'formula'" class="doc__formula">{{ block.text }}</p>
                         <aside v-else class="doc__note">{{ block.text }}</aside>
@@ -19,7 +22,7 @@
                 </div>
 
                 <nav class="doc__pager">
-                    <a v-if="pager.prev" :href="pager.prev.href">
+                    <a v-if="pager.prev" :href="pager.prev.href" class="doc__pager-link">
                         <Icon name="action.arrow-left" size="sm" />
                         <span>
                             <span class="doc__pager-label">{{ prevLabel }}</span>
@@ -27,7 +30,7 @@
                         </span>
                     </a>
                     <span v-else></span>
-                    <a v-if="pager.next" :href="pager.next.href" class="doc__pager-next">
+                    <a v-if="pager.next" :href="pager.next.href" class="doc__pager-link doc__pager-next">
                         <span>
                             <span class="doc__pager-label">{{ nextLabel }}</span>
                             {{ pager.next.label }}
@@ -36,134 +39,204 @@
                     </a>
                 </nav>
             </article>
+            <aside class="doc__toc">
+                <p class="doc__toc-title">{{ tocLabel }}</p>
+                <a v-for="(section, index) in page.sections" :key="section.heading" :href="'#sec-' + (index + 1)" class="doc__toc-link">
+                    {{ section.heading }}
+                </a>
+            </aside>
         </div>
     </section>
 </template>
 
 <style>
 .docs {
-    padding: 0 0 clamp(56px, 7vw, 88px);
+    padding: 0 0 clamp(72px, 9vw, 120px);
 }
 
 .docs__inner {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: clamp(32px, 4vw, 56px) clamp(20px, 4vw, 40px) 0;
+    padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 40px) 0;
     display: grid;
-    grid-template-columns: 208px minmax(0, 1fr);
-    gap: clamp(32px, 4vw, 64px);
+    grid-template-columns: 216px minmax(0, 1fr) 196px;
+    gap: 48px clamp(36px, 4vw, 64px);
     align-items: start;
 }
 
 .doc {
     min-width: 0;
-    max-width: 720px;
+    max-width: 760px;
 }
 
 .doc__crumb {
-    margin: 0 0 14px;
-    font-size: 13px;
+    margin: 0 0 20px;
+    font-family: var(--vmz-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--vmz-text-muted);
 }
 
 .doc__crumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     color: var(--vmz-text-muted);
     text-decoration: none;
 }
 
 .doc__crumb a:hover {
-    color: var(--vmz-brand-primary);
+    color: var(--fd-accent);
 }
 
 .doc__title {
-    margin: 0 0 14px;
-    font-size: clamp(27px, 3vw, 34px);
-    line-height: 1.3;
+    margin: 0 0 18px;
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.14;
     font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #f4f5f7;
 }
 
 .doc__lede {
-    margin: 0 0 12px;
-    padding-bottom: 26px;
-    border-bottom: 1px solid var(--vmz-line-default);
-    font-size: 16.5px;
+    margin: 0 0 10px;
+    font-size: 17px;
     line-height: 1.85;
     color: var(--vmz-text-steel);
 }
 
 .doc__section {
-    margin-top: 40px;
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--vmz-line-subtle);
+    scroll-margin-top: 96px;
 }
 
 .doc__h2 {
-    margin: 0 0 14px;
+    margin: 0 0 16px;
     font-size: 21px;
     line-height: 1.4;
     font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #f0f1f3;
 }
 
 .doc__p {
-    margin: 0 0 14px;
-    font-size: 16px;
+    margin: 0 0 16px;
+    font-size: 15.5px;
     line-height: 1.9;
     color: var(--vmz-text-steel);
 }
 
 .doc__formula {
-    margin: 18px 0;
-    padding: 14px 18px;
+    margin: 22px 0;
+    padding: 16px 20px;
     border: 1px solid var(--vmz-line-default);
-    border-radius: 8px;
-    background: var(--vmz-surface-mist);
+    border-left: 2px solid var(--fd-accent);
+    border-radius: 0 10px 10px 0;
+    background: #050506;
     font-family: var(--vmz-font-mono);
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.9;
-    color: var(--vmz-text-ink);
+    color: #ededed;
     white-space: pre-line;
     overflow-x: auto;
 }
 
 .doc__note {
-    margin: 20px 0;
-    padding: 14px 18px;
-    border-left: 2px solid var(--vmz-brand-primary);
-    background: var(--vmz-surface-fill);
+    margin: 24px 0;
+    padding: 16px 18px;
+    border: 1px solid var(--vmz-line-default);
+    border-left: 2px solid var(--vmz-line-strong);
+    border-radius: 0 8px 8px 0;
+    background: rgba(255, 255, 255, 0.025);
     font-size: 14px;
     line-height: 1.85;
     color: var(--vmz-text-steel);
 }
 
 .doc__pager {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-top: 56px;
-    padding-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 64px;
+    padding-top: 24px;
     border-top: 1px solid var(--vmz-line-default);
     font-size: 14px;
 }
 
-.doc__pager a {
-    display: inline-flex;
+.doc__pager-link {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    color: var(--vmz-brand-primary);
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 10px;
+    background: #08090a;
+    color: var(--vmz-text-ink);
     text-decoration: none;
+    transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1), background 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.doc__pager a:hover {
-    text-decoration: underline;
+.doc__pager-link:hover {
+    border-color: var(--vmz-line-strong);
+    background: #0b0c0e;
 }
 
 .doc__pager-next {
-    margin-left: auto;
+    justify-content: flex-end;
     text-align: right;
 }
 
 .doc__pager-label {
     display: block;
-    font-size: 12px;
+    margin-bottom: 3px;
+    font-family: var(--vmz-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--vmz-text-muted);
+}
+
+.doc__toc {
+    position: sticky;
+    top: 96px;
+    padding-left: 20px;
+    border-left: 1px solid var(--vmz-line-subtle);
+}
+
+.doc__toc-title {
+    margin: 0 0 12px;
+    font-family: var(--vmz-font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vmz-text-muted);
+}
+
+.doc__toc-link {
+    display: block;
+    padding: 4px 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--vmz-text-muted);
+    text-decoration: none;
+    transition: color 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.doc__toc-link:hover {
+    color: var(--vmz-text-ink);
+}
+
+@media (max-width: 1180px) {
+    .docs__inner {
+        grid-template-columns: 216px minmax(0, 1fr);
+    }
+    .doc__toc {
+        display: none;
+    }
 }
 
 @media (max-width: 900px) {
@@ -178,12 +251,17 @@
 
 @media (max-width: 560px) {
     .doc__pager {
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
     }
     .doc__pager-next {
-        margin-left: 0;
         justify-content: flex-end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .doc__pager-link,
+    .doc__toc-link {
+        transition: none;
     }
 }
 </style>
@@ -194,10 +272,12 @@ import * as d from "#locales/docs";
 import { bindPageTitle, readLocale, watchLocale } from "../locale.ts";
 import { pageTitlePair } from "../page-meta.ts";
 
-const ORDER = ["overview", "theory", "instances", "proofs", "build", "status"];
+const ORDER = ["overview", "theory", "universal", "f1", "instances", "proofs", "build", "status"];
 const HREF = {
     overview: "/d",
     theory: "/d/theory",
+    universal: "/d/universal",
+    f1: "/d/f1",
     instances: "/d/instances",
     proofs: "/d/proofs",
     build: "/d/build",
@@ -206,6 +286,8 @@ const HREF = {
 const LABEL = {
     overview: d.docNavOverview,
     theory: d.docNavTheory,
+    universal: d.docNavUniversal,
+    f1: d.docNavF1,
     instances: d.docNavInstances,
     proofs: d.docNavProofs,
     build: d.docNavBuild,
@@ -230,6 +312,7 @@ export default class DocsArticle {
     crumb = d.docCrumb();
     prevLabel = t.docsPrev();
     nextLabel = t.docsNext();
+    tocLabel = t.docsOnThisPage();
     page = this.buildPage();
     pager = this.buildPager();
     _unwatch = null;
@@ -264,6 +347,74 @@ export default class DocsArticle {
                     {
                         heading: d.noteHeading(),
                         blocks: [n(d.thNote)],
+                    },
+                ],
+            };
+        }
+        if (key === "universal") {
+            return {
+                title: d.unTitle(),
+                lede: d.unLede(),
+                sections: [
+                    {
+                        heading: d.unWhyTitle(),
+                        blocks: [p(d.unWhyP1), p(d.unWhyP2)],
+                    },
+                    {
+                        heading: d.unValueTitle(),
+                        blocks: [p(d.unValueP1), f(d.unValueFormula)],
+                    },
+                    {
+                        heading: d.unExtendTitle(),
+                        blocks: [p(d.unExtendP1), f(d.unExtendFormula), p(d.unExtendP2)],
+                    },
+                    {
+                        heading: d.unNatPosTitle(),
+                        blocks: [p(d.unNatPosP1), f(d.unNatPosFormula)],
+                    },
+                    {
+                        heading: d.unBoundaryTitle(),
+                        blocks: [p(d.unBoundaryP1), p(d.unBoundaryP2), n(d.unBoundaryNote)],
+                    },
+                    {
+                        heading: d.unExampleTitle(),
+                        blocks: [p(d.unExampleP1), f(d.unExampleFormula)],
+                    },
+                ],
+            };
+        }
+        if (key === "f1") {
+            return {
+                title: d.f1Title(),
+                lede: d.f1Lede(),
+                sections: [
+                    {
+                        heading: d.f1LayersTitle(),
+                        blocks: [p(d.f1LayersP1)],
+                    },
+                    {
+                        heading: d.f1ObjectTitle(),
+                        blocks: [p(d.f1ObjectP1), p(d.f1ObjectP2)],
+                    },
+                    {
+                        heading: d.f1HomTitle(),
+                        blocks: [p(d.f1HomP1), p(d.f1HomP2)],
+                    },
+                    {
+                        heading: d.f1AxiomsTitle(),
+                        blocks: [p(d.f1AxiomsP1), p(d.f1AxiomsP2), n(d.f1AxiomsNote)],
+                    },
+                    {
+                        heading: d.f1CompletionTitle(),
+                        blocks: [p(d.f1CompletionP1), p(d.f1CompletionP2), f(d.f1CompletionFormula)],
+                    },
+                    {
+                        heading: d.f1LinearTitle(),
+                        blocks: [p(d.f1LinearP1), f(d.f1LinearFormula), p(d.f1LinearP2)],
+                    },
+                    {
+                        heading: d.noteHeading(),
+                        blocks: [n(d.f1Note)],
                     },
                 ],
             };
@@ -421,6 +572,7 @@ export default class DocsArticle {
         this.crumb = d.docCrumb();
         this.prevLabel = t.docsPrev();
         this.nextLabel = t.docsNext();
+        this.tocLabel = t.docsOnThisPage();
         this.page = this.buildPage();
         this.pager = this.buildPager();
     }

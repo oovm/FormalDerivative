@@ -1,6 +1,15 @@
 /** Bilingual page titles and metadata, shared by `<meta>` emission and live locale switches. */
 
-export type PageTitleKey = "home" | "overview" | "theory" | "instances" | "proofs" | "build" | "status";
+export type PageTitleKey =
+    | "home"
+    | "overview"
+    | "theory"
+    | "universal"
+    | "f1"
+    | "instances"
+    | "proofs"
+    | "build"
+    | "status";
 
 const TITLES: Record<PageTitleKey, { zh: string; en: string }> = {
     home: {
@@ -14,6 +23,14 @@ const TITLES: Record<PageTitleKey, { zh: string; en: string }> = {
     theory: {
         zh: "理论基础 · 形式导数文档",
         en: "Foundations · Formal Derivative docs",
+    },
+    universal: {
+        zh: "万有值域 · 形式导数文档",
+        en: "Universal codomain · Formal Derivative docs",
+    },
+    f1: {
+        zh: "一元域 · 形式导数文档",
+        en: "The field with one element · Formal Derivative docs",
     },
     instances: {
         zh: "实例与对照 · 形式导数文档",
