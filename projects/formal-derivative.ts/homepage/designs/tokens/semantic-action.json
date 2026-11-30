@@ -2,55 +2,55 @@
     "entries": [
         {
             "key": { "path": ["action", "primary", "background"] },
-            "value": "#1F3D5C"
+            "value": "#FAFAFA"
         },
         {
             "key": { "path": ["action", "primary", "foreground"] },
-            "value": "#FFFFFF"
+            "value": "#0A0A0A"
         },
         {
             "key": { "path": ["action", "primary", "hover"] },
-            "value": "#2A4E72"
-        },
-        {
-            "key": { "path": ["action", "primary", "active"] },
-            "value": "#172F47"
-        },
-        {
-            "key": { "path": ["action", "primary", "soft"] },
-            "value": "#EFF4FA"
-        },
-        {
-            "key": { "path": ["action", "secondary", "background"] },
             "value": "#FFFFFF"
         },
         {
+            "key": { "path": ["action", "primary", "active"] },
+            "value": "#E5E5E5"
+        },
+        {
+            "key": { "path": ["action", "primary", "soft"] },
+            "value": "#171717"
+        },
+        {
+            "key": { "path": ["action", "secondary", "background"] },
+            "value": "#0A0A0A"
+        },
+        {
             "key": { "path": ["action", "secondary", "foreground"] },
-            "value": "#1F2329"
+            "value": "#EDEDED"
         },
         {
             "key": { "path": ["action", "secondary", "border"] },
-            "value": "#E5E6EB"
+            "value": "#2E2E2E"
         },
         {
             "key": { "path": ["action", "secondary", "hover"] },
-            "value": "#F7F8FA"
+            "value": "#171717"
         },
         {
             "key": { "path": ["action", "secondary", "active"] },
-            "value": "#F0F1F3"
+            "value": "#1F1F1F"
         },
         {
             "key": { "path": ["action", "link", "foreground"] },
-            "value": "#2A4E72"
+            "value": "#EDEDED"
         },
         {
             "key": { "path": ["action", "link", "hover"] },
-            "value": "#1F3D5C"
+            "value": "#FFFFFF"
         },
         {
             "key": { "path": ["focus", "ring"] },
-            "value": "color-mix(in srgb, #1F3D5C 22%, transparent)"
+            "value": "color-mix(in srgb, #FFFFFF 32%, transparent)"
         }
     ]
 }

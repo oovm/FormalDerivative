@@ -2,67 +2,67 @@
     "entries": [
         {
             "key": { "path": ["status", "info", "accent"] },
-            "value": "#1677FF"
+            "value": "#EDEDED"
         },
         {
             "key": { "path": ["status", "info", "foreground"] },
-            "value": "#0958D9"
+            "value": "#D4D4D4"
         },
         {
             "key": { "path": ["status", "info", "background"] },
-            "value": "#E6F4FF"
+            "value": "#141414"
         },
         {
             "key": { "path": ["status", "info", "border"] },
-            "value": "#91CAFF"
+            "value": "#2E2E2E"
         },
         {
             "key": { "path": ["status", "success", "accent"] },
-            "value": "#52C41A"
+            "value": "#3FB950"
         },
         {
             "key": { "path": ["status", "success", "foreground"] },
-            "value": "#237804"
+            "value": "#56D364"
         },
         {
             "key": { "path": ["status", "success", "background"] },
-            "value": "#F6FFED"
+            "value": "#0E1A12"
         },
         {
             "key": { "path": ["status", "success", "border"] },
-            "value": "#B7EB8F"
+            "value": "#1F3A28"
         },
         {
             "key": { "path": ["status", "warning", "accent"] },
-            "value": "#FAAD14"
+            "value": "#D29922"
         },
         {
             "key": { "path": ["status", "warning", "foreground"] },
-            "value": "#874D00"
+            "value": "#E3B341"
         },
         {
             "key": { "path": ["status", "warning", "background"] },
-            "value": "#FFFBE6"
+            "value": "#1C1608"
         },
         {
             "key": { "path": ["status", "warning", "border"] },
-            "value": "#FFE58F"
+            "value": "#3D2F12"
         },
         {
             "key": { "path": ["status", "danger", "accent"] },
-            "value": "#FF4D4F"
+            "value": "#F85149"
         },
         {
             "key": { "path": ["status", "danger", "foreground"] },
-            "value": "#A8071A"
+            "value": "#FF7B72"
         },
         {
             "key": { "path": ["status", "danger", "background"] },
-            "value": "#FFF1F0"
+            "value": "#1F1011"
         },
         {
             "key": { "path": ["status", "danger", "border"] },
-            "value": "#FFA39E"
+            "value": "#46201F"
         }
     ]
 }

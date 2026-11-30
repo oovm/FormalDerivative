@@ -58,15 +58,15 @@
         },
         {
             "key": { "path": ["elevation", "1"] },
-            "value": "0 1px 2px 0 rgba(15,23,42,.04), 0 1px 4px -1px rgba(15,23,42,.03)"
+            "value": "0 1px 2px 0 rgba(0,0,0,.5), 0 1px 4px -1px rgba(0,0,0,.4)"
         },
         {
             "key": { "path": ["elevation", "2"] },
-            "value": "0 4px 12px 0 rgba(15,23,42,.08), 0 1px 3px 0 rgba(15,23,42,.04)"
+            "value": "0 8px 24px 0 rgba(0,0,0,.45), 0 1px 3px 0 rgba(0,0,0,.35)"
         },
         {
             "key": { "path": ["elevation", "3"] },
-            "value": "0 12px 32px 0 rgba(15,23,42,.12), 0 2px 8px 0 rgba(15,23,42,.06)"
+            "value": "0 20px 48px 0 rgba(0,0,0,.5), 0 2px 8px 0 rgba(0,0,0,.4)"
         },
         {
             "key": { "path": ["layout", "gutter"] },
