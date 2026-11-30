@@ -20,6 +20,14 @@ open FormalDerivative
 #print axioms quotientDerivation_isDerivation
 #print axioms convolutionDerivation_mul
 #print axioms mangoldt_convolution_zeta_prime_pow
+#print axioms mangoldt_convolution_zeta_one
+#print axioms isPrimePow_of_generalizedMangoldt_ne_zero
+#print axioms weightedDerivation_comp_commute
+#print axioms eulerDerivation_commute
+#print axioms arithmeticDerivative_prime_pow
+#print axioms F1.NatPosLog.natPosLog_eq_primeExtension
+#print axioms valuationLog_eq_primeExtension
+#print axioms primeCountLog_eq_primeExtension
 #print axioms FreeLogExample.derivation_relation
 #print axioms FreeLogExample.relationIdeal_stable
 #print axioms FreeLogExample.genX_mul_genY_eq_one_in_quotient
