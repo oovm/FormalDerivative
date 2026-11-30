@@ -20,3 +20,6 @@ open FormalDerivative
 #print axioms quotientDerivation_isDerivation
 #print axioms convolutionDerivation_mul
 #print axioms mangoldt_convolution_zeta_prime_pow
+#print axioms FreeLogExample.derivation_relation
+#print axioms FreeLogExample.relationIdeal_stable
+#print axioms FreeLogExample.genX_mul_genY_eq_one_in_quotient
