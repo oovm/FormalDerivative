@@ -703,4 +703,24 @@ theorem abc_le_radical_mul_weightedLogSize_mul (w : ℕ → ℤ) {a b c : NatPos
   rw [weightedLogSize_mul w hab]
   exact abc_le_radical_mul_weightedLogSize w hab hbc hc hbal hW
 
+open UniqueFactorizationMonoid in
+/-- 标准权重下的条件性 abc 型不等式：`c ≤ rad(abc) · (Σ v_p(a) + Σ v_p(b))`。
+
+权重恒为 `1` 时，加权乘法导数就是标准整数值算术导数
+（`weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat`），
+因此这是 §11.15 结论在经典算术导数上的显式形式。 -/
+theorem abc_le_radical_mul_sum_factorization {a b c : NatPos}
+    (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1) (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative (fun _ => 1) c =
+      weightedArithmeticDerivative (fun _ => 1) a +
+        weightedArithmeticDerivative (fun _ => 1) b)
+    (hW : (a.1 : ℤ) * weightedArithmeticDerivative (fun _ => 1) b -
+        (b.1 : ℤ) * weightedArithmeticDerivative (fun _ => 1) a ≠ 0) :
+    c.1 ≤ radical (a.1 * b.1 * c.1) *
+      (∑ p ∈ a.1.primeFactors, a.1.factorization p +
+        ∑ p ∈ b.1.primeFactors, b.1.factorization p) := by
+  have h := abc_le_radical_mul_weightedLogSize (w := fun _ => 1)
+    hab hbc hc hbal hW
+  simpa [weightedLogSize_const_one] using h
+
 end FormalDerivative
