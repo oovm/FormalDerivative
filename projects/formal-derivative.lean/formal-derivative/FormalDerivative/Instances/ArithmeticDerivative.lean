@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.RingTheory.Radical.NatInt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
@@ -444,5 +445,74 @@ theorem wronskian_natAbs_le (w : ℕ → ℤ) (a b : NatPos) :
     _ = a.1 * (weightedArithmeticDerivative w b).natAbs +
           b.1 * (weightedArithmeticDerivative w a).natAbs := by
         rw [Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_natCast, Int.natAbs_natCast]
+
+open UniqueFactorizationMonoid in
+/-- 根基乘以各素因子的“重数减一”次幂，还原原数。 -/
+theorem nat_radical_mul_prod_factorization (n : ℕ) (hn : n ≠ 0) :
+    radical n * (∏ p ∈ n.primeFactors, p ^ (n.factorization p - 1)) = n := by
+  rw [Nat.radical_eq_prod_primeFactors, ← Finset.prod_mul_distrib]
+  trans ∏ p ∈ n.primeFactors, p ^ n.factorization p
+  · exact Finset.prod_congr rfl (fun p hp => by
+      have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+      have hpos : 0 < n.factorization p :=
+        hpp.factorization_pos_of_dvd hn (Nat.dvd_of_mem_primeFactors hp)
+      rw [← pow_succ']
+      congr 1
+      omega)
+  · have h := Nat.prod_factorization_pow_eq_self hn
+    rwa [Finsupp.prod, Nat.support_factorization] at h
+
+open UniqueFactorizationMonoid in
+/-- 自然数除以其根基等于各素因子的“重数减一”次幂之积。 -/
+theorem nat_div_radical_eq_prod_factorization (n : ℕ) (hn : n ≠ 0) :
+    n / radical n = ∏ p ∈ n.primeFactors, p ^ (n.factorization p - 1) := by
+  calc n / radical n
+      = (radical n * ∏ p ∈ n.primeFactors, p ^ (n.factorization p - 1)) /
+          radical n := by rw [nat_radical_mul_prod_factorization n hn]
+    _ = ∏ p ∈ n.primeFactors, p ^ (n.factorization p - 1) :=
+        Nat.mul_div_cancel_left _ (Nat.radical_pos n)
+
+open UniqueFactorizationMonoid in
+/-- 乘积形式的局部整除合并：`abc / rad(abc)` 整除整数 Wronskian。
+
+前提与逐素数版本一致：`a, b, c` 两两互素、`c = a + b` 且一阶配平。
+证明把 `abc / rad(abc)` 展开为各素因子“重数减一”次幂之积，
+再用两两互素的素幂乘积整除引理合并 `prime_pow_pred_dvd_wronskian_abc`。 -/
+theorem abc_div_radical_dvd_wronskian (w : ℕ → ℤ) {a b c : NatPos}
+    (hab : a.1.Coprime b.1) (hbc : b.1.Coprime c.1) (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b) :
+    (((a.1 * b.1 * c.1) / radical (a.1 * b.1 * c.1) : ℕ) : ℤ) ∣
+      (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a := by
+  set n : ℕ := a.1 * b.1 * c.1
+  have hn : n ≠ 0 := by
+    rw [show n = a.1 * b.1 * c.1 from rfl]
+    exact mul_ne_zero (mul_ne_zero a.2 b.2) c.2
+  rw [nat_div_radical_eq_prod_factorization n hn]
+  have hfac : ∀ p, n.factorization p =
+      a.1.factorization p + b.1.factorization p + c.1.factorization p := by
+    intro p
+    have h1 : n.factorization p = (a.1 * b.1).factorization p + c.1.factorization p := by
+      rw [show n = (a.1 * b.1) * c.1 from rfl,
+        Nat.factorization_mul (mul_ne_zero a.2 b.2) c.2]
+      simp
+    rw [h1, Nat.factorization_mul a.2 b.2]
+    simp
+  push_cast
+  have hprod : (∏ p ∈ n.primeFactors, ((p : ℕ) : ℤ) ^ (n.factorization p - 1)) =
+      ∏ p ∈ n.primeFactors,
+        ((p : ℕ) : ℤ) ^ (a.1.factorization p + b.1.factorization p +
+          c.1.factorization p - 1) :=
+    Finset.prod_congr rfl (fun p _ => by rw [hfac p])
+  rw [hprod]
+  apply Finset.prod_dvd_of_coprime
+  · intro p hp q hq hpq
+    have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+    have hqp : q.Prime := Nat.prime_of_mem_primeFactors hq
+    have hcop : Nat.Coprime p q := (Nat.coprime_primes hpp hqp).mpr hpq
+    exact hcop.isCoprime.pow
+  · intro p hp
+    exact prime_pow_pred_dvd_wronskian_abc w hab hbc hc hbal p
 
 end FormalDerivative
