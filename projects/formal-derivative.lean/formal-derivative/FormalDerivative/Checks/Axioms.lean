@@ -32,6 +32,8 @@ open FormalDerivative
 #print axioms logDerivative_eq_zero_of_not_isPrimePow
 #print axioms isPrimePow_of_logDerivative_ne_zero
 #print axioms logDerivative_zeta_moebius_isPrimePow
+#print axioms sum_Ioc_ofLog_eq_sum_mangoldt_mul_div
+#print axioms sum_Ioc_ofLog_eq_sum_mangoldt_filter_mul_div
 #print axioms factorial_inv_mul_choose
 #print axioms factorial_inv_mul_add_pow
 #print axioms dividedWeightedDerivation_mul
