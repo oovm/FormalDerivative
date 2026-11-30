@@ -40,4 +40,10 @@ theorem eulerDerivation_iter_single {R : Type*} [CommSemiring R] (p : ℕ)
       MonoidAlgebra.single n (r * ((valuation p n.1 : R) ^ k)) :=
   weightedDerivationIter_single (eulerWeight R p) k n r
 
+/-- 线性映射幂与函数迭代一致。 -/
+theorem weightedDerivationIter_apply_eq_iterate {R M : Type*} [CommSemiring R] [Monoid M]
+    (w : M → R) (k : ℕ) (a : MonoidAlgebra R M) :
+    weightedDerivationIter w k a = Nat.iterate (weightedDerivation w) k a := by
+  rw [weightedDerivationIter, pow_apply_eq_iterate]
+
 end FormalDerivative
