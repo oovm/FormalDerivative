@@ -225,4 +225,57 @@ theorem arithmeticDerivative_eq_mul_sum_mangoldt (n : NatPos) :
   exact (sum_divisors_generalizedMangoldt reciprocalLogNat reciprocalLogNat_zero
     reciprocalLogNat_one (fun a b ha hb => reciprocalLogNat_mul ha hb) n.1).symm
 
+/-! ## 任意整数素数权重的乘法导数
+
+把素权重 `1/p` 替换为任意整数权重 `w p`，得到整数值乘法导数
+`D(n) = Σ_p (n / p) · v_p(n) · w p`。这是条件性 Wronskian 链所需的整数侧输入。
+-/
+
+/-- 任意整数素数权重的乘法导数。 -/
+noncomputable def weightedArithmeticDerivative (w : ℕ → ℤ) (n : NatPos) : ℤ :=
+  ∑ p ∈ n.1.factorization.support, (n.1 / p : ℤ) * (n.1.factorization p : ℤ) * w p
+
+@[simp]
+theorem weightedArithmeticDerivative_one (w : ℕ → ℤ) :
+    weightedArithmeticDerivative w 1 = 0 := by
+  unfold weightedArithmeticDerivative
+  rw [show (1 : NatPos).1 = 1 from rfl, Nat.factorization_one]
+  simp
+
+/-- 素数处取权重本身。 -/
+theorem weightedArithmeticDerivative_prime (w : ℕ → ℤ) {p : ℕ} (hp : p.Prime) :
+    weightedArithmeticDerivative w ⟨p, hp.ne_zero⟩ = w p := by
+  unfold weightedArithmeticDerivative
+  rw [Nat.Prime.factorization hp, Finsupp.support_single_ne_zero p (by norm_num)]
+  simp only [Finset.sum_singleton, Finsupp.single_eq_same]
+  have hp0 : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
+  rw [show (↑p / ↑p : ℤ) = 1 from Int.ediv_self hp0]
+  ring
+
+/-- 素数幂处：`D(p^k) = k · p^(k-1) · w p`。 -/
+theorem weightedArithmeticDerivative_prime_pow (w : ℕ → ℤ) {p k : ℕ}
+    (hp : p.Prime) (hk : 0 < k) :
+    weightedArithmeticDerivative w ⟨p ^ k, pow_ne_zero k hp.ne_zero⟩ =
+      (k : ℤ) * (p : ℤ) ^ (k - 1) * w p := by
+  unfold weightedArithmeticDerivative
+  rw [Nat.Prime.factorization_pow hp, Finsupp.support_single_ne_zero p (by omega)]
+  simp only [Finset.sum_singleton, Finsupp.single_eq_same]
+  have hpow : p ^ k = p * p ^ (k - 1) := by
+    conv_lhs => rw [← Nat.sub_add_cancel hk]
+    rw [pow_succ']
+  have hpowZ : (↑(p ^ k) : ℤ) = ↑p * ↑(p ^ (k - 1)) := by
+    rw [hpow, Nat.cast_mul]
+  rw [hpowZ, Int.mul_ediv_cancel_left _ (Nat.cast_ne_zero.mpr hp.ne_zero)]
+  push_cast
+  ring
+
+/-- 权重恒为 `1` 时，整数权重导数就是既有的整数值算术导数。 -/
+theorem weightedArithmeticDerivative_one_eq_arithmeticDerivativeNat (n : NatPos) :
+    weightedArithmeticDerivative (fun _ => 1) n = (arithmeticDerivativeNat n : ℤ) := by
+  unfold weightedArithmeticDerivative arithmeticDerivativeNat
+  push_cast
+  apply Finset.sum_congr rfl
+  intro p _
+  ring
+
 end FormalDerivative
