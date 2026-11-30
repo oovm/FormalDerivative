@@ -65,6 +65,8 @@ open FormalDerivative
 #print axioms AdditionCandidate.compatibleRelation_isCompatible
 #print axioms arithmeticDerivative_compatibleRelation_not_classical
 #print axioms polynomial_derivative_compatibleRelation_classical
+#print axioms arithmeticDerivative_compatibleRelation_one_one_one
+#print axioms polynomial_derivative_compatibleRelation_total
 #print axioms weightedLogSize_const_one
 #print axioms arithmeticDerivativeNat_le_mul_sum_factorization
 #print axioms weightedLogSize_one
