@@ -1,14 +1,16 @@
-# OS
-.DS_Store/
-thumbs.db
-time-travel.*
+# 操作系统
+.DS_Store
+Thumbs.db
 
-# IDE
+# 编辑器
 .vscode/
-.vs/
 .idea/
-*.iml
+*.swp
 
-# Rust
-target/
-Cargo.lock
+# Lean
+.lake/
+lake-packages/
+build/
+*.olean
+*.ilean
+*.trace
