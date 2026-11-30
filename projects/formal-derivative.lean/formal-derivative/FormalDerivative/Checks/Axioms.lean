@@ -9,6 +9,8 @@ open FormalDerivative
 #print axioms LogMap.map_one'
 #print axioms primeExtension_apply_prime
 #print axioms primeExtension_unique
+#print axioms factorizationLog_natPos_eq_primeExtension
+#print axioms monicFactorizationLog_apply_irreducible
 #print axioms F1.base_not_admits_same_carrier_completion
 #print axioms F1.FieldAxioms.toField_mul
 #print axioms F1.natPos_admits_faithful_completion
