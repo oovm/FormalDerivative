@@ -4,6 +4,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
+import FormalDerivative.ArithmeticFunction.Mangoldt
 import FormalDerivative.Foundation.LogMap
 import FormalDerivative.Foundation.PrimeMonoid
 
@@ -185,5 +186,43 @@ theorem arithmeticDerivative_int (n : NatPos) :
     rw [arithmeticDerivative_eq_nat]
     push_cast
     rfl⟩
+
+/-- 把 `reciprocalLog` 扩充到全部自然数，`0` 处取零。 -/
+noncomputable def reciprocalLogNat (n : ℕ) : ℚ :=
+  if h : n = 0 then 0 else reciprocalLog ⟨n, h⟩
+
+@[simp]
+theorem reciprocalLogNat_zero : reciprocalLogNat 0 = 0 := by
+  simp [reciprocalLogNat]
+
+@[simp]
+theorem reciprocalLogNat_one : reciprocalLogNat 1 = 0 := by
+  unfold reciprocalLogNat
+  rw [dif_neg (by norm_num : (1 : ℕ) ≠ 0)]
+  unfold reciprocalLog
+  rw [show ((⟨1, by norm_num⟩ : NatPos) : ℕ) = 1 from rfl, Nat.factorization_one]
+  simp
+
+@[simp]
+theorem reciprocalLogNat_apply (n : NatPos) : reciprocalLogNat n.1 = reciprocalLog n := by
+  unfold reciprocalLogNat
+  rw [dif_neg n.2]
+
+/-- 扩充后的素权重对数在正输入上仍然可加。 -/
+theorem reciprocalLogNat_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    reciprocalLogNat (a * b) = reciprocalLogNat a + reciprocalLogNat b := by
+  unfold reciprocalLogNat
+  rw [dif_neg (Nat.mul_ne_zero ha hb), dif_neg ha, dif_neg hb]
+  exact reciprocalLog_mul ⟨a, ha⟩ ⟨b, hb⟩
+
+/-- 算术导数等于 `n` 乘以广义 Mangoldt 的除数和。 -/
+theorem arithmeticDerivative_eq_mul_sum_mangoldt (n : NatPos) :
+    arithmeticDerivative n =
+      (n.1 : ℚ) * ∑ d ∈ n.1.divisors, generalizedMangoldt reciprocalLogNat d := by
+  unfold arithmeticDerivative
+  congr 1
+  rw [← reciprocalLogNat_apply n]
+  exact (sum_divisors_generalizedMangoldt reciprocalLogNat reciprocalLogNat_zero
+    reciprocalLogNat_one (fun a b ha hb => reciprocalLogNat_mul ha hb) n.1).symm
 
 end FormalDerivative
