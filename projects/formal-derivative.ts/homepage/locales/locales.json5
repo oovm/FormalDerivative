@@ -3,9 +3,11 @@
   defaultLocale: "zh-hans",
   // 语言是纯客户端状态（localStorage["vmz.locale"]），不参与 URL 路由：同一路径共享一份页面。
   routing: { strategy: "none" },
+  // 状态式多语言不产生 locale URL。静态产物同路径只保留一份 HTML，
+  // 因此默认语言放在最后生成，保证落盘页面与默认语言一致。
   locales: [
-    { id: "zh-hans", label: "简体中文", direction: "ltr" },
     { id: "en-us", label: "English", direction: "ltr" },
+    { id: "zh-hans", label: "简体中文", direction: "ltr" },
   ],
   fallback: {
     "en-us": ["zh-hans"],
