@@ -209,32 +209,6 @@
             </div>
         </section>
 
-        <section id="formalization" class="section">
-            <div class="wrap">
-                <header class="section-head">
-                    <p class="eyebrow">
-                        <span class="eyebrow__index">07</span>
-                        <span>{{ copy.eyebrowFormalization }}</span>
-                    </p>
-                    <h2>{{ copy.fmTitle }}</h2>
-                    <p>{{ copy.fmLead }}</p>
-                </header>
-                <div class="fm-grid">
-                    <article v-for="item in capabilities" :key="item.title" class="fm-card">
-                        <h3>{{ item.title }}</h3>
-                        <p>{{ item.text }}</p>
-                    </article>
-                </div>
-                <div class="fm-note">
-                    <p>{{ copy.fmNote }}</p>
-                    <a class="btn btn--ghost" href="/d/status">
-                        {{ copy.fmCta }}
-                        <Icon name="action.arrow-right" size="sm" />
-                    </a>
-                </div>
-            </div>
-        </section>
-
         <section class="cta">
             <div aria-hidden="true" class="cta__grid"></div>
             <div class="wrap cta__inner">
@@ -944,55 +918,6 @@
     color: var(--fg-3);
 }
 
-.fm-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.fm-card {
-    padding: 26px;
-    border: 1px solid var(--line-2);
-    border-radius: 14px;
-    background: var(--panel);
-}
-
-.fm-card h3 {
-    margin: 0 0 10px;
-    font-size: 15.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--fg);
-}
-
-.fm-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.85;
-    color: var(--fg-3);
-}
-
-.fm-note {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-top: 22px;
-    padding: 20px 24px;
-    border: 1px solid var(--line-2);
-    border-radius: 12px;
-    background: var(--panel);
-}
-
-.fm-note p {
-    margin: 0;
-    max-width: 62em;
-    font-size: 13.5px;
-    line-height: 1.8;
-    color: var(--fg-3);
-}
-
 .cta {
     position: relative;
     overflow: hidden;
@@ -1097,8 +1022,7 @@
     .panel__laws {
         grid-template-columns: minmax(0, 1fr);
     }
-    .inst-grid,
-    .fm-grid {
+    .inst-grid {
         grid-template-columns: minmax(0, 1fr);
     }
     .uni__row {
@@ -1121,12 +1045,6 @@
     .layer {
         grid-template-columns: 32px minmax(0, 1fr);
         gap: 12px;
-    }
-    .fm-note {
-        align-items: flex-start;
-    }
-    .fm-note .btn {
-        width: 100%;
     }
 }
 
@@ -1183,7 +1101,6 @@ export default class IndexPage {
     layers = this.buildLayers();
     instances = this.buildInstances();
     boundaries = this.buildBoundaries();
-    capabilities = this.buildCapabilities();
     _unwatch = null;
 
     snapshot() {
@@ -1205,7 +1122,6 @@ export default class IndexPage {
             eyebrowDerivation: t.eyebrowDerivation(),
             eyebrowInstances: t.eyebrowInstances(),
             eyebrowBoundary: t.eyebrowBoundary(),
-            eyebrowFormalization: t.eyebrowFormalization(),
             defTitle: t.defTitle(),
             defLead: t.defLead(),
             defNote: t.defNote(),
@@ -1238,10 +1154,6 @@ export default class IndexPage {
             instNote: t.instNote(),
             bdTitle: t.bdTitle(),
             bdLead: t.bdLead(),
-            fmTitle: t.fmTitle(),
-            fmLead: t.fmLead(),
-            fmNote: t.fmNote(),
-            fmCta: t.fmCta(),
             ctaTitle: t.ctaTitle(),
             ctaText: t.ctaText(),
             ctaButton: t.ctaButton(),
@@ -1290,14 +1202,6 @@ export default class IndexPage {
         ];
     }
 
-    buildCapabilities() {
-        return [
-            { title: t.fm1Title(), text: t.fm1Text() },
-            { title: t.fm2Title(), text: t.fm2Text() },
-            { title: t.fm3Title(), text: t.fm3Text() },
-        ];
-    }
-
     refresh() {
         this.locale = readLocale();
         this.copy = this.snapshot();
@@ -1306,7 +1210,6 @@ export default class IndexPage {
         this.layers = this.buildLayers();
         this.instances = this.buildInstances();
         this.boundaries = this.buildBoundaries();
-        this.capabilities = this.buildCapabilities();
     }
 
     onMount() {

@@ -158,14 +158,6 @@ export default class DocsNav {
                 title: d.docGroupInstances(),
                 items: [
                     { key: "instances", label: d.docNavInstances(), href: "/d/instances" },
-                    { key: "proofs", label: d.docNavProofs(), href: "/d/proofs" },
-                ],
-            },
-            {
-                title: d.docGroupFormalization(),
-                items: [
-                    { key: "build", label: d.docNavBuild(), href: "/d/build" },
-                    { key: "status", label: d.docNavStatus(), href: "/d/status" },
                 ],
             },
         ];
