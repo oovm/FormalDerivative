@@ -1,0 +1,131 @@
+<template>
+    <nav :aria-label="navLabel" class="dnav">
+        <div v-for="group in groups" :key="group.title" class="dnav__group">
+            <p class="dnav__title">{{ group.title }}</p>
+            <a v-for="item in group.items" :key="item.key" :href="item.href" :aria-current="current === item.key ? 'page' : null" :class="current === item.key ? 'dnav__link is-active' : 'dnav__link'">
+                {{ item.label }}
+            </a>
+        </div>
+    </nav>
+</template>
+
+<style>
+.dnav {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+}
+
+.dnav__group {
+    margin-bottom: 26px;
+}
+
+.dnav__group:last-child {
+    margin-bottom: 0;
+}
+
+.dnav__title {
+    margin: 0 0 8px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--vmz-text-muted);
+}
+
+.dnav__link {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--vmz-text-steel);
+    text-decoration: none;
+}
+
+.dnav__link:hover {
+    background: var(--vmz-surface-mist);
+    color: var(--vmz-text-ink);
+}
+
+.dnav__link.is-active {
+    background: var(--vmz-action-primary-soft);
+    color: var(--vmz-brand-primary);
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .dnav {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        padding: 16px 0;
+        border-top: 1px solid var(--vmz-line-default);
+        border-bottom: 1px solid var(--vmz-line-default);
+    }
+    .dnav__group {
+        margin: 0;
+    }
+    .dnav__title {
+        padding: 0;
+        margin-bottom: 6px;
+    }
+    .dnav__link {
+        display: inline-block;
+        padding: 5px 8px;
+    }
+}
+</style>
+
+<script client>
+import * as t from "#locales/site";
+import * as d from "#locales/docs";
+import { readLocale, watchLocale } from "../locale.ts";
+
+export default class DocsNav {
+    public current = "overview";
+    locale = readLocale();
+    navLabel = t.docsNavLabel();
+    groups = this.snapshot();
+    _unwatch = null;
+
+    snapshot() {
+        return [
+            {
+                title: d.docGroupStart(),
+                items: [{ key: "overview", label: d.docNavOverview(), href: "/d" }],
+            },
+            {
+                title: d.docGroupTheory(),
+                items: [
+                    { key: "theory", label: d.docNavTheory(), href: "/d/theory" },
+                    { key: "instances", label: d.docNavInstances(), href: "/d/instances" },
+                ],
+            },
+            {
+                title: d.docGroupEngineering(),
+                items: [
+                    { key: "proofs", label: d.docNavProofs(), href: "/d/proofs" },
+                    { key: "build", label: d.docNavBuild(), href: "/d/build" },
+                    { key: "status", label: d.docNavStatus(), href: "/d/status" },
+                ],
+            },
+        ];
+    }
+
+    onMount() {
+        this.locale = readLocale();
+        this.navLabel = t.docsNavLabel();
+        this._unwatch = watchLocale(() => {
+            this.locale = readLocale();
+            this.navLabel = t.docsNavLabel();
+            this.groups = this.snapshot();
+        });
+    }
+
+    onDestroy() {
+        if (typeof this._unwatch === "function") this._unwatch();
+        this._unwatch = null;
+    }
+}
+</script>

@@ -1,0 +1,15 @@
+<template>
+    <DocsArticle :pageKey="'overview'" />
+</template>
+
+<script client>
+import { pageMeta } from "../../page-meta.ts";
+
+export default class DocsOverviewPage {
+    static meta = pageMeta(
+        "overview",
+        "形式导数理论的研究对象、文档阅读顺序与公开边界。",
+        "The subject, reading order, and public boundary of formal derivative theory.",
+    );
+}
+</script>

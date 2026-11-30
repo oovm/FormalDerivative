@@ -1,0 +1,15 @@
+<template>
+    <DocsArticle :pageKey="'theory'" />
+</template>
+
+<script client>
+import { pageMeta } from "../../page-meta.ts";
+
+export default class DocsTheoryPage {
+    static meta = pageMeta(
+        "theory",
+        "广义对数形式映射、万有值域、一元域四层结构与自由代数上的权导子。",
+        "The generalized logarithmic map, universal codomain, the four F₁ layers, and weighted derivations on free algebras.",
+    );
+}
+</script>

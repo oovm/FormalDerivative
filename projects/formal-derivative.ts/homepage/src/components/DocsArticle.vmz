@@ -1,0 +1,438 @@
+<template>
+    <section class="docs">
+        <div class="docs__inner">
+            <DocsNav :current="pageKey" />
+            <article class="doc">
+                <p class="doc__crumb">
+                    <a href="/d">{{ crumb }}</a>
+                </p>
+                <h1 class="doc__title">{{ page.title }}</h1>
+                <p class="doc__lede">{{ page.lede }}</p>
+
+                <div v-for="section in page.sections" :key="section.heading" class="doc__section">
+                    <h2 class="doc__h2">{{ section.heading }}</h2>
+                    <div v-for="(block, index) in section.blocks" :key="index" class="doc__block">
+                        <p v-if="block.kind === 'p'" class="doc__p">{{ block.text }}</p>
+                        <p v-else-if="block.kind === 'formula'" class="doc__formula">{{ block.text }}</p>
+                        <aside v-else class="doc__note">{{ block.text }}</aside>
+                    </div>
+                </div>
+
+                <nav class="doc__pager">
+                    <a v-if="pager.prev" :href="pager.prev.href">
+                        <Icon name="action.arrow-left" size="sm" />
+                        <span>
+                            <span class="doc__pager-label">{{ prevLabel }}</span>
+                            {{ pager.prev.label }}
+                        </span>
+                    </a>
+                    <span v-else></span>
+                    <a v-if="pager.next" :href="pager.next.href" class="doc__pager-next">
+                        <span>
+                            <span class="doc__pager-label">{{ nextLabel }}</span>
+                            {{ pager.next.label }}
+                        </span>
+                        <Icon name="action.arrow-right" size="sm" />
+                    </a>
+                </nav>
+            </article>
+        </div>
+    </section>
+</template>
+
+<style>
+.docs {
+    padding: 0 0 clamp(56px, 7vw, 88px);
+}
+
+.docs__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(32px, 4vw, 56px) clamp(20px, 4vw, 40px) 0;
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+}
+
+.doc {
+    min-width: 0;
+    max-width: 720px;
+}
+
+.doc__crumb {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--vmz-text-muted);
+}
+
+.doc__crumb a {
+    color: var(--vmz-text-muted);
+    text-decoration: none;
+}
+
+.doc__crumb a:hover {
+    color: var(--vmz-brand-primary);
+}
+
+.doc__title {
+    margin: 0 0 14px;
+    font-size: clamp(27px, 3vw, 34px);
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.doc__lede {
+    margin: 0 0 12px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--vmz-line-default);
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: var(--vmz-text-steel);
+}
+
+.doc__section {
+    margin-top: 40px;
+}
+
+.doc__h2 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.doc__p {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--vmz-text-steel);
+}
+
+.doc__formula {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border: 1px solid var(--vmz-line-default);
+    border-radius: 8px;
+    background: var(--vmz-surface-mist);
+    font-family: var(--vmz-font-mono);
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--vmz-text-ink);
+    white-space: pre-line;
+    overflow-x: auto;
+}
+
+.doc__note {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border-left: 2px solid var(--vmz-brand-primary);
+    background: var(--vmz-surface-fill);
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--vmz-text-steel);
+}
+
+.doc__pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vmz-line-default);
+    font-size: 14px;
+}
+
+.doc__pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--vmz-brand-primary);
+    text-decoration: none;
+}
+
+.doc__pager a:hover {
+    text-decoration: underline;
+}
+
+.doc__pager-next {
+    margin-left: auto;
+    text-align: right;
+}
+
+.doc__pager-label {
+    display: block;
+    font-size: 12px;
+    color: var(--vmz-text-muted);
+}
+
+@media (max-width: 900px) {
+    .docs__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+    .doc {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .doc__pager {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .doc__pager-next {
+        margin-left: 0;
+        justify-content: flex-end;
+    }
+}
+</style>
+
+<script client>
+import * as t from "#locales/site";
+import * as d from "#locales/docs";
+import { bindPageTitle, readLocale, watchLocale } from "../locale.ts";
+import { pageTitlePair } from "../page-meta.ts";
+
+const ORDER = ["overview", "theory", "instances", "proofs", "build", "status"];
+const HREF = {
+    overview: "/d",
+    theory: "/d/theory",
+    instances: "/d/instances",
+    proofs: "/d/proofs",
+    build: "/d/build",
+    status: "/d/status",
+};
+const LABEL = {
+    overview: d.docNavOverview,
+    theory: d.docNavTheory,
+    instances: d.docNavInstances,
+    proofs: d.docNavProofs,
+    build: d.docNavBuild,
+    status: d.docNavStatus,
+};
+
+function p(fn) {
+    return { kind: "p", text: fn() };
+}
+
+function f(fn) {
+    return { kind: "formula", text: fn() };
+}
+
+function n(fn) {
+    return { kind: "note", text: fn() };
+}
+
+export default class DocsArticle {
+    public pageKey = "overview";
+    locale = readLocale();
+    crumb = d.docCrumb();
+    prevLabel = t.docsPrev();
+    nextLabel = t.docsNext();
+    page = this.buildPage();
+    pager = this.buildPager();
+    _unwatch = null;
+
+    buildPage() {
+        const key = this.pageKey;
+        if (key === "theory") {
+            return {
+                title: d.thTitle(),
+                lede: d.thLede(),
+                sections: [
+                    {
+                        heading: d.thLogTitle(),
+                        blocks: [p(d.thLogP1), f(d.thLogFormula), p(d.thLogP2)],
+                    },
+                    {
+                        heading: d.thDomainTitle(),
+                        blocks: [p(d.thDomainP1), f(d.thDomainFormula)],
+                    },
+                    {
+                        heading: d.thUniversalTitle(),
+                        blocks: [p(d.thUniversalP1), f(d.thUniversalFormula), p(d.thUniversalP2)],
+                    },
+                    {
+                        heading: d.thF1Title(),
+                        blocks: [p(d.thF1P1), p(d.thF1P2), p(d.thF1P3)],
+                    },
+                    {
+                        heading: d.thFreeTitle(),
+                        blocks: [p(d.thFreeP1), f(d.thFreeFormula), p(d.thFreeP2)],
+                    },
+                    {
+                        heading: d.noteHeading(),
+                        blocks: [n(d.thNote)],
+                    },
+                ],
+            };
+        }
+        if (key === "instances") {
+            return {
+                title: d.inTitle(),
+                lede: d.inLede(),
+                sections: [
+                    {
+                        heading: d.inValuationTitle(),
+                        blocks: [p(d.inValuationP1), f(d.inValuationFormula)],
+                    },
+                    {
+                        heading: d.inCountTitle(),
+                        blocks: [p(d.inCountP1), f(d.inCountFormula)],
+                    },
+                    {
+                        heading: d.inLogTitle(),
+                        blocks: [p(d.inLogP1), f(d.inLogFormula)],
+                    },
+                    {
+                        heading: d.inDerivativeTitle(),
+                        blocks: [p(d.inDerivativeP1), f(d.inDerivativeFormula)],
+                    },
+                    {
+                        heading: d.inDistinguishTitle(),
+                        blocks: [p(d.inDistinguishP1), p(d.inDistinguishP2), n(d.inNote)],
+                    },
+                ],
+            };
+        }
+        if (key === "proofs") {
+            return {
+                title: d.prTitle(),
+                lede: d.prLede(),
+                sections: [
+                    {
+                        heading: d.prE1Title(),
+                        blocks: [p(d.prE1P1), p(d.prE1P2)],
+                    },
+                    {
+                        heading: d.prE2Title(),
+                        blocks: [p(d.prE2P1), p(d.prE2P2)],
+                    },
+                    {
+                        heading: d.prE3Title(),
+                        blocks: [p(d.prE3P1), p(d.prE3P2), f(d.prE3Formula), p(d.prE3P3)],
+                    },
+                    {
+                        heading: d.prC1Title(),
+                        blocks: [p(d.prC1P1), f(d.prC1Formula)],
+                    },
+                    {
+                        heading: d.prPolyTitle(),
+                        blocks: [p(d.prPolyP1)],
+                    },
+                    {
+                        heading: d.prD1Title(),
+                        blocks: [p(d.prD1P1), f(d.prD1Formula), n(d.prNote)],
+                    },
+                    {
+                        heading: d.prA1Title(),
+                        blocks: [p(d.prA1P1)],
+                    },
+                ],
+            };
+        }
+        if (key === "build") {
+            return {
+                title: d.buTitle(),
+                lede: d.buLede(),
+                sections: [
+                    {
+                        heading: d.buLayoutTitle(),
+                        blocks: [p(d.buLayoutP1), p(d.buLayoutP2)],
+                    },
+                    {
+                        heading: d.buBuildTitle(),
+                        blocks: [p(d.buBuildP1), f(d.buBuildFormula), p(d.buBuildP2)],
+                    },
+                    {
+                        heading: d.buAuditTitle(),
+                        blocks: [p(d.buAuditP1), p(d.buAuditP2)],
+                    },
+                    {
+                        heading: d.buRulesTitle(),
+                        blocks: [p(d.buRulesP1), p(d.buRulesP2), n(d.buNote)],
+                    },
+                ],
+            };
+        }
+        if (key === "status") {
+            return {
+                title: d.stTitle(),
+                lede: d.stLede(),
+                sections: [
+                    {
+                        heading: d.stStagesTitle(),
+                        blocks: [
+                            f(d.stP0),
+                            f(d.stP1),
+                            f(d.stP2),
+                            f(d.stP3),
+                            f(d.stP4),
+                            f(d.stP5),
+                        ],
+                    },
+                    {
+                        heading: d.stAcceptTitle(),
+                        blocks: [p(d.stAcceptP1), p(d.stAcceptP2)],
+                    },
+                    {
+                        heading: d.stClaimsTitle(),
+                        blocks: [p(d.stClaimsP1), p(d.stClaimsP2)],
+                    },
+                    {
+                        heading: d.noteHeading(),
+                        blocks: [n(d.stNote)],
+                    },
+                ],
+            };
+        }
+        return {
+            title: d.ovTitle(),
+            lede: d.ovLede(),
+            sections: [
+                {
+                    heading: d.ovWhatTitle(),
+                    blocks: [p(d.ovWhatP1), p(d.ovWhatP2), p(d.ovWhatP3)],
+                },
+                {
+                    heading: d.ovReadTitle(),
+                    blocks: [p(d.ovReadP1)],
+                },
+                {
+                    heading: d.ovBoundaryTitle(),
+                    blocks: [p(d.ovBoundaryP1), p(d.ovBoundaryP2), n(d.ovNote)],
+                },
+            ],
+        };
+    }
+
+    buildPager() {
+        const index = ORDER.indexOf(this.pageKey);
+        const link = (key) => (key ? { label: LABEL[key](), href: HREF[key] } : null);
+        return {
+            prev: link(index > 0 ? ORDER[index - 1] : null),
+            next: link(index >= 0 && index < ORDER.length - 1 ? ORDER[index + 1] : null),
+        };
+    }
+
+    refresh() {
+        this.locale = readLocale();
+        this.crumb = d.docCrumb();
+        this.prevLabel = t.docsPrev();
+        this.nextLabel = t.docsNext();
+        this.page = this.buildPage();
+        this.pager = this.buildPager();
+    }
+
+    onMount() {
+        bindPageTitle(pageTitlePair(this.pageKey));
+        this._unwatch = watchLocale(() => this.refresh());
+    }
+
+    onDestroy() {
+        if (typeof this._unwatch === "function") this._unwatch();
+        this._unwatch = null;
+    }
+}
+</script>
