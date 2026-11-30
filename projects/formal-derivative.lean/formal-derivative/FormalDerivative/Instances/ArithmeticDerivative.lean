@@ -312,4 +312,53 @@ theorem prime_pow_pred_dvd_weightedArithmeticDerivative (w : ℕ → ℤ) {p : �
       exact_mod_cast hdiv'
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hmain _) _
 
+/-- `p ^ (e - 1)` 整除 `p ^ e ∣ n` 中的 `n`（整数值形式）。 -/
+theorem prime_pow_pred_dvd_natCast {p e n : ℕ} (h : p ^ e ∣ n) (he : 1 ≤ e) :
+    (p : ℤ) ^ (e - 1) ∣ (n : ℤ) := by
+  have h1 : p ^ (e - 1) ∣ p ^ e := pow_dvd_pow p (Nat.pred_le e)
+  have h2 : p ^ (e - 1) ∣ n := dvd_trans h1 h
+  rw [← Nat.cast_pow]
+  exact_mod_cast h2
+
+/-- 局部整除：若 `p ^ e` 整除 `a`，则 `p ^ (e - 1)` 整除 Wronskian `a·D(b) − b·D(a)`。 -/
+theorem prime_pow_pred_dvd_wronskian_left (w : ℕ → ℤ) {a b : NatPos} {p e : ℕ}
+    (hp : p.Prime) (he : 1 ≤ e) (hpa : p ^ e ∣ a.1) :
+    (p : ℤ) ^ (e - 1) ∣
+      (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a := by
+  have hDa := prime_pow_pred_dvd_weightedArithmeticDerivative w hp a.2 he hpa
+  have hpa' : (p : ℤ) ^ (e - 1) ∣ (a.1 : ℤ) := prime_pow_pred_dvd_natCast hpa he
+  exact dvd_sub (dvd_mul_of_dvd_left hpa' _) (dvd_mul_of_dvd_right hDa _)
+
+/-- 局部整除：若 `p ^ e` 整除 `b`，则它同样整除 Wronskian。 -/
+theorem prime_pow_pred_dvd_wronskian_right (w : ℕ → ℤ) {a b : NatPos} {p e : ℕ}
+    (hp : p.Prime) (he : 1 ≤ e) (hpb : p ^ e ∣ b.1) :
+    (p : ℤ) ^ (e - 1) ∣
+      (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a := by
+  have hDb := prime_pow_pred_dvd_weightedArithmeticDerivative w hp b.2 he hpb
+  have hpb' : (p : ℤ) ^ (e - 1) ∣ (b.1 : ℤ) := prime_pow_pred_dvd_natCast hpb he
+  exact dvd_sub (dvd_mul_of_dvd_right hDb _) (dvd_mul_of_dvd_left hpb' _)
+
+/-- 局部整除：若 `p ^ e` 整除 `c = a + b` 且一阶配平成立，则它整除 Wronskian。 -/
+theorem prime_pow_pred_dvd_wronskian_add (w : ℕ → ℤ) {a b c : NatPos}
+    (hc : c.1 = a.1 + b.1)
+    (hbal : weightedArithmeticDerivative w c =
+      weightedArithmeticDerivative w a + weightedArithmeticDerivative w b)
+    {p e : ℕ} (hp : p.Prime) (he : 1 ≤ e) (hpc : p ^ e ∣ c.1) :
+    (p : ℤ) ^ (e - 1) ∣
+      (a.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w a := by
+  have hDc := prime_pow_pred_dvd_weightedArithmeticDerivative w hp c.2 he hpc
+  have hpc' : (p : ℤ) ^ (e - 1) ∣ (c.1 : ℤ) := prime_pow_pred_dvd_natCast hpc he
+  have hW : (a.1 : ℤ) * weightedArithmeticDerivative w b -
+      (b.1 : ℤ) * weightedArithmeticDerivative w a =
+      (c.1 : ℤ) * weightedArithmeticDerivative w b -
+        (b.1 : ℤ) * weightedArithmeticDerivative w c := by
+    rw [hc, hbal]
+    push_cast
+    ring
+  rw [hW]
+  exact dvd_sub (dvd_mul_of_dvd_left hpc' _) (dvd_mul_of_dvd_right hDc _)
+
 end FormalDerivative
