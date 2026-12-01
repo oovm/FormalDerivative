@@ -61,3 +61,6 @@ open FormalDerivative
 #print axioms fermatCubicOverPolynomial_monic
 #print axioms fermatCubicOverPolynomial_map
 #print axioms fermatCubicOverPolynomial_irreducible
+#print axioms curveEquiv_curveRelation_three
+#print axioms curveRelation_span_isPrime_three
+#print axioms curveQuotient_isDomain_three
