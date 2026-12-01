@@ -13,3 +13,14 @@ open FormalDerivative
 #print axioms FermatF1.fermatRelation_stable_iff_equal_weights_of_charZero
 #print axioms FermatF1.fermatRelation_stable_zero
 #print axioms polynomial_fermat_char_p_counterexample
+#print axioms fermat_solvable_of_two_pow
+#print axioms fermat_solvable_of_surjective_pow
+#print axioms exists_fermat_solution_of_surjective_pow
+#print axioms fermat_solvable_char_p
+#print axioms complex_fermat_solvable
+#print axioms real_fermat_solvable
+#print axioms ratFunc_X_not_const
+#print axioms ratFunc_C_mul_X_not_const
+#print axioms ratFunc_fermat_solvable_scaled
+#print axioms complexRatFunc_fermat_solvable
+#print axioms realRatFunc_fermat_solvable
