@@ -38,6 +38,10 @@ open FormalDerivative
 #print axioms pow_sub_dvd_iterate_derivation
 #print axioms polynomial_pow_sub_dvd_iterate_derivative
 #print axioms polynomial_wronskian_eq
+#print axioms polynomial_divRadical_dvd_derivative
+#print axioms polynomial_divRadical_dvd_wronskian_left
+#print axioms polynomial_divRadical_dvd_wronskian_right
+#print axioms polynomial_natDegree_wronskian_lt_add
 #print axioms polynomial_divRadical_dvd_wronskian
 #print axioms polynomial_natDegree_divRadical
 #print axioms polynomial_divRadical_natDegree_le_wronskian
