@@ -24,3 +24,7 @@ open FormalDerivative
 #print axioms ratFunc_fermat_solvable_scaled
 #print axioms complexRatFunc_fermat_solvable
 #print axioms realRatFunc_fermat_solvable
+#print axioms fermatTriple_iff_projective
+#print axioms fermatTriple_smul_iff
+#print axioms ratFunc_scaled_projective_constant
+#print axioms projectively_nonconstant_false_of_scaled
