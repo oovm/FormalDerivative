@@ -48,4 +48,8 @@ open FormalDerivativeParity
 #print axioms sigma_apply_vandermonde
 #print axioms frobenius_sign_iff_isSquare_discriminant
 #print axioms lambda_eq_sign_mul_discrChar
+#print axioms omegaPoly_prod_X_sub_C
+#print axioms eval_derivative_prod_X_sub_C
+#print axioms numCycles_one
+#print axioms omegaPoly_eq_numCycles_of_split
 #print axioms discr_eq_neg_one_pow_mul_resultant
