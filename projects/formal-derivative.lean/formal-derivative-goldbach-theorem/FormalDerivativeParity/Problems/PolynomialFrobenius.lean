@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Commute
 import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
@@ -274,6 +275,84 @@ theorem omegaPoly_eq_numCycles_of_split
 
 end DerivativeProduct
 
+section VandermondeIdentity
+
+variable {K : Type*} [CommRing K]
+
+/-- 非对角配对计数：`Fin d` 中严格递增数对的个数是 `d (d - 1) / 2`。 -/
+theorem sum_card_Ioi_fin (d : ℕ) :
+    (∑ i : Fin d, (Finset.Ioi i).card) = d * (d - 1) / 2 := by
+  have hcard : ∀ i : Fin d, (Finset.Ioi i).card = d - 1 - (i : ℕ) := fun i => Fin.card_Ioi i
+  simp_rw [hcard]
+  rw [Fin.sum_univ_eq_sum_range (fun k => d - 1 - k)]
+  rw [Finset.sum_range_reflect (fun k => k)]
+  rw [Finset.sum_range_id]
+
+/-- Vandermonde 重排：所有有序非对角差的乘积等于符号乘 Vandermonde 平方。 -/
+theorem prod_erase_eq_sign_mul_vandermonde_sq {d : ℕ} (r : Fin d → K) :
+    (∏ j, ∏ i ∈ Finset.univ.erase j, (r j - r i))
+      = (-1 : K) ^ (d * (d - 1) / 2) * vandermonde r ^ 2 := by
+  classical
+  have hoff : (∏ i, ∏ j ∈ Finset.univ.erase i, (r i - r j))
+      = ∏ i, ∏ j ∈ Finset.Ioi i, ((r i - r j) * (r j - r i)) := by
+    have h := Finset.prod_prod_Ioi_mul_eq_prod_prod_off_diag (fun a b : Fin d => r b - r a)
+    simpa [Finset.erase_eq, Finset.compl_eq_univ_sdiff] using h.symm
+  have hB : (∏ i, ∏ j ∈ Finset.Ioi i, (r j - r i)) = vandermonde r := by
+    rw [vandermonde, Matrix.det_vandermonde]
+  have hA : (∏ i, ∏ j ∈ Finset.Ioi i, (r i - r j))
+      = (-1 : K) ^ (d * (d - 1) / 2) * vandermonde r := by
+    have hcongr : (∏ i, ∏ j ∈ Finset.Ioi i, (r i - r j))
+        = ∏ i, ∏ j ∈ Finset.Ioi i, (-(r j - r i)) := by
+      apply Finset.prod_congr rfl
+      intro i _
+      apply Finset.prod_congr rfl
+      intro j _
+      ring
+    have hin : ∀ i : Fin d,
+        (∏ j ∈ Finset.Ioi i, (-(r j - r i)))
+          = (-1 : K) ^ (Finset.Ioi i).card * (∏ j ∈ Finset.Ioi i, (r j - r i)) := by
+      intro i
+      rw [show (∏ j ∈ Finset.Ioi i, (-(r j - r i)))
+          = ∏ j ∈ Finset.Ioi i, ((-1 : K) * (r j - r i)) by
+        apply Finset.prod_congr rfl
+        intro j _
+        ring]
+      rw [Finset.prod_mul_distrib, Finset.prod_const]
+    rw [hcongr]
+    calc (∏ i, ∏ j ∈ Finset.Ioi i, (-(r j - r i)))
+        = ∏ i, ((-1 : K) ^ (Finset.Ioi i).card *
+            (∏ j ∈ Finset.Ioi i, (r j - r i))) := by
+          apply Finset.prod_congr rfl
+          intro i _
+          exact hin i
+      _ = (∏ i, (-1 : K) ^ (Finset.Ioi i).card) *
+            (∏ i, ∏ j ∈ Finset.Ioi i, (r j - r i)) := by
+          rw [Finset.prod_mul_distrib]
+      _ = (-1 : K) ^ (∑ i, (Finset.Ioi i).card) *
+            (∏ i, ∏ j ∈ Finset.Ioi i, (r j - r i)) := by
+          rw [Finset.prod_pow_eq_pow_sum]
+      _ = (-1 : K) ^ (d * (d - 1) / 2) * vandermonde r := by
+          rw [hB, sum_card_Ioi_fin]
+  rw [hoff]
+  simp_rw [Finset.prod_mul_distrib]
+  rw [hA, hB]
+  ring
+
+end VandermondeIdentity
+
+section PelletGeneral
+
+variable {K : Type*} [Field K] [DecidableEq K]
+
+/-- 根处导数之积等于符号乘 Vandermonde 平方。 -/
+theorem prod_eval_derivative_eq_sign_mul_vandermonde_sq {d : ℕ} (r : Fin d → K) :
+    (∏ j, (derivative (∏ i, (X - C (r i)))).eval (r j))
+      = (-1 : K) ^ (d * (d - 1) / 2) * vandermonde r ^ 2 := by
+  simp_rw [eval_derivative_prod_X_sub_C]
+  exact prod_erase_eq_sign_mul_vandermonde_sq r
+
+end PelletGeneral
+
 section DiscrResultant
 
 variable {K : Type*} [Field K]
@@ -315,5 +394,59 @@ theorem discr_eq_sign_mul_prod_derivative_roots {f : K[X]} (hmonic : f.Monic)
     resultant_deriv_eq_prod_roots hmonic hsplit]
 
 end DiscrResultant
+
+section PelletGeneralFinal
+
+variable {K : Type*} [Field K] [DecidableEq K]
+
+/-- 一般次数的“判别式＝Vandermonde 平方”：互异根 `r` 给出的首一乘积
+`∏ (X - C (r i))` 满足 `disc = V(r) ^ 2`。 -/
+theorem discr_prod_X_sub_C_eq_vandermonde_sq {d : ℕ} (hd : 0 < d) (r : Fin d → K)
+    (hinj : Function.Injective r) :
+    Polynomial.discr (∏ i, (X - C (r i))) = vandermonde r ^ 2 := by
+  have hmonic : (∏ i, (X - C (r i))).Monic :=
+    monic_prod_of_monic _ _ (fun i _ => monic_X_sub_C (r i))
+  have hnat : (∏ i, (X - C (r i))).natDegree = d := by
+    rw [natDegree_prod_of_monic Finset.univ (fun i => X - C (r i))
+      (fun i _ => monic_X_sub_C (r i))]
+    simp
+  have hdeg : 0 < (∏ i, (X - C (r i))).degree := by
+    rw [Polynomial.degree_eq_natDegree hmonic.ne_zero, hnat]
+    exact_mod_cast hd
+  have hsplit : (∏ i, (X - C (r i))).Splits :=
+    Splits.prod (fun i _ => Splits.X_sub_C (r i))
+  have hroots : ((∏ i, (X - C (r i))).roots.map
+        (derivative (∏ i, (X - C (r i)))).eval).prod
+      = ∏ j, (derivative (∏ i, (X - C (r i)))).eval (r j) := by
+    have hfprod : (∏ i, (X - C (r i))) = (Finset.univ.image r).prod (fun a => X - C a) := by
+      rw [Finset.prod_image (fun x _ y _ hxy => hinj hxy)]
+    have hrootsval : (∏ i, (X - C (r i))).roots = (Finset.univ.image r).val := by
+      rw [hfprod, roots_prod_X_sub_C]
+    rw [hrootsval]
+    rw [show ((Finset.univ.image r).val.map
+          (derivative (∏ i, (X - C (r i)))).eval).prod
+        = (Finset.univ.image r).prod (derivative (∏ i, (X - C (r i)))).eval from by
+      simp [Finset.prod]]
+    rw [Finset.prod_image (fun x _ y _ hxy => hinj hxy)]
+  rw [discr_eq_sign_mul_prod_derivative_roots hmonic hdeg hsplit, hroots,
+    prod_eval_derivative_eq_sign_mul_vandermonde_sq r, hnat]
+  rw [← mul_assoc, ← pow_add,
+    show d * (d - 1) / 2 + d * (d - 1) / 2 = 2 * (d * (d - 1) / 2) by ring,
+    pow_mul, neg_one_sq, one_pow, one_mul]
+
+/-- 一般次数的 Pellet 公式（完全分裂族）：互异根 `r` 给出的首一乘积满足
+`λ(f) = (-1)^d χ(disc f)`。此处 `disc = V ^ 2` 自动是平方，故 `χ = 1`。 -/
+theorem pellet_split {d : ℕ} (hd : 0 < d) (r : Fin d → K)
+    (hinj : Function.Injective r) :
+    lambdaPoly (∏ i, (X - C (r i)))
+      = (-1 : ℤ) ^ d * discrChar (Polynomial.discr (∏ i, (X - C (r i)))) := by
+  rw [discr_prod_X_sub_C_eq_vandermonde_sq hd r hinj]
+  have hsq : IsSquare (vandermonde r ^ 2) := ⟨vandermonde r, pow_two _⟩
+  rw [show discrChar (vandermonde r ^ 2) = 1 from by
+    unfold discrChar
+    rw [if_pos hsq]]
+  rw [mul_one, lambdaPoly, omegaPoly_prod_X_sub_C, Fintype.card_fin]
+
+end PelletGeneralFinal
 
 end FormalDerivativeParity
