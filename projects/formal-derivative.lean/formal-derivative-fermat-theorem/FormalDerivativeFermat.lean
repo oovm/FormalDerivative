@@ -14,3 +14,4 @@ import FormalDerivativeFermat.Experiments.Unified
 import FormalDerivativeFermat.Experiments.FiniteField
 import FormalDerivativeFermat.Comparison.ConstantDescent
 import FormalDerivativeFermat.Experiments.FermatCurveField
+import FormalDerivativeFermat.Experiments.FermatCurveIrreducible
