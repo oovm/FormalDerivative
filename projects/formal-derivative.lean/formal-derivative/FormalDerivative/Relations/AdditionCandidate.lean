@@ -17,7 +17,9 @@ import FormalDerivative.Algebra.PositiveCharacteristic
 * `compatibleRelation D addB` 是由 `D` 诱导的候选，只接受使 `D` 可加的三元组，
   使“形式导数参与刻画加法”成为可检查的对象；
 * `polynomial_compatibleRelation_iff_add_kernel` 给出特征无关的恢复形状：
-  候选和与经典和相差一个导数核；特征零与正特征分别把该核刻画为常数与 `p` 次展开。
+  候选和与经典和相差一个导数核；特征零与正特征分别把该核刻画为常数与 `p` 次展开；
+* `compatibleRelation_eq_ofAdd_of_injective` 记录无损失端：单射加法映射下
+  诱导候选与经典加法逐点等价。
 
 本文件不主张真加法的存在性、唯一性或统一构造；经典加法只作为满足函数性与
 完全性的实例出现，算术导数与经典自然数加法的不相容性作为反面证据记录。
@@ -112,7 +114,24 @@ theorem ofAdd_isCompatible_iff_balancedAt [AddCommMonoid A] (D : A → A) :
     (ofAdd A).IsCompatible D (· + ·) ↔ ∀ a b, BalancedAt D a b := by
   simpa only [BalancedAt] using ofAdd_isCompatible_iff (A := A) D (· + ·)
 
+/-- 单射且加法相容的映射给出无损失恢复：诱导候选与经典加法逐点等价。 -/
+theorem compatibleRelation_eq_ofAdd_of_injective [AddCommMonoid A]
+    (D : A → B) (addB : B → B → B) (hcomm : ∀ x y, addB x y = addB y x)
+    (hadd : ∀ a b, D (a + b) = addB (D a) (D b)) (hinj : Function.Injective D)
+    (a b c : A) :
+    (compatibleRelation D addB hcomm).SumRel a b c ↔ (ofAdd A).SumRel a b c := by
+  change D c = addB (D a) (D b) ↔ c = a + b
+  rw [← hadd a b, hinj.eq_iff]
+
 end AdditionCandidate
+
+open AdditionCandidate in
+/-- 恒等映射在整数上给出无损失恢复的样例。 -/
+theorem int_compatibleRelation_id_eq_ofAdd (a b c : ℤ) :
+    (compatibleRelation (id : ℤ → ℤ) (· + ·) (fun x y => add_comm x y)).SumRel a b c ↔
+      (ofAdd ℤ).SumRel a b c :=
+  compatibleRelation_eq_ofAdd_of_injective id (· + ·)
+    (fun x y => add_comm x y) (fun _ _ => rfl) Function.injective_id a b c
 
 open AdditionCandidate in
 /-- 普通多项式求导与通常加法相容。 -/
