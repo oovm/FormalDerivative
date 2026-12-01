@@ -60,3 +60,4 @@ open FormalDerivativeParity
 #print axioms prod_eval_derivative_eq_sign_mul_vandermonde_sq
 #print axioms discr_prod_X_sub_C_eq_vandermonde_sq
 #print axioms pellet_split
+#print axioms signed_collision_undetermined
