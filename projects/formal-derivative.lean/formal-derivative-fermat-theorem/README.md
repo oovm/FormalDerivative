@@ -128,7 +128,11 @@ FLT 基线，本包不重证。
 - `curveU_not_const`、`curveV_not_const`：`u, v` 都不是常数；
 - `curveU_curveV_projectivelyNonconstant`：`(u,v)` 射影非常数；
 - `curveWronskian_functionField_ne_zero`：切向 Wronskian 的像在分式域中非零
-  （它在坐标环中是单位）。
+  （它在坐标环中是单位）；
+- `curveU_ne_zero`、`curveV_ne_zero`：两个坐标在分式域中非零；
+- `curveDerivation_u_functionField_ne_zero`、
+  `curveDerivation_v_functionField_ne_zero`：`D(u)=v^2`、`D(v)=-u^2` 的像
+  在分式域中非零。
 
 导子本身仍在坐标环上定义；显式延拓到分式域仍待下一步。
 
