@@ -70,5 +70,8 @@ open FormalDerivativeParity
 #print axioms polyGoldbach_instance_F5
 #print axioms leadingCoeff_add_of_monic_natDegree_eq
 #print axioms no_monic_decomposition_same_degree
+#print axioms semiprime_of_omega_eq_two
+#print axioms balanced_q_sq_le
+#print axioms balanced_r_dvd_imp_eq
 #print axioms polyGoldbachBinary_quadratic_reduction
 #print axioms exists_nonsquare_disc_F5
