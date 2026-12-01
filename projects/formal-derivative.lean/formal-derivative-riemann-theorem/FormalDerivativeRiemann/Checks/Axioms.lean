@@ -52,3 +52,14 @@ open FormalDerivativeRiemann
 #print axioms exists_paired_roots_large_first_moment_zero
 #print axioms no_uniform_power_sum_bound
 #print axioms weil_bound_not_automatic
+#print axioms eta3_zero
+#print axioms eta3_one
+#print axioms eta3_two
+#print axioms eta3_sum
+#print axioms sum_eta3_prod
+#print axioms modulus3_eval_zero
+#print axioms modulus3_eval_one
+#print axioms modulus3_eval_two
+#print axioms quadChar_mul_modulus_add
+#print axioms quadChar_remain
+#print axioms sum_quadChar_remain
