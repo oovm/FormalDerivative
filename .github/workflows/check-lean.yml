@@ -14,7 +14,7 @@ jobs:
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # Install Elan ourselves instead of relying on leanprover/lean-action.
       # lean-action's bundled installer downloads the Elan release asset with a
       # single `curl` and no retry; GitHub's release CDN intermittently returns
