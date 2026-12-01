@@ -118,3 +118,8 @@ open FormalDerivative
 #print axioms logDerivOrder_eq_zero_of_not_mem_allFiber
 #print axioms logDerivOrder_nonneg_of_mem_allFiber
 #print axioms fiber_card_ge_natDegree_add_one
+#print axioms fiber_card_with_infinity_ge
+#print axioms roots_toFinset_pow
+#print axioms roots_sub_pow_subset
+#print axioms wronskianNum_pow_ne_zero
+#print axioms ratFunc_fermat_no_solution_nonconstant
