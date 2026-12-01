@@ -1,6 +1,7 @@
 import FormalDerivativeParity.Grading.PolynomialOmega
 import FormalDerivativeParity.Problems.PolynomialQuadratic
 import FormalDerivativeParity.Problems.PolynomialExample
+import Mathlib.Algebra.Polynomial.Degree.Operations
 
 /-!
 # 函数域上的 Goldbach 变体命题
@@ -38,6 +39,51 @@ theorem poly_pair_grade_one_iff {K : Type*} [Field K] [DecidableEq K]
     (omegaPoly f = 1 ∧ omegaPoly (G - f) = 1) ↔
       (Irreducible f ∧ Irreducible (G - f)) := by
   rw [omegaPoly_eq_one_iff, omegaPoly_eq_one_iff]
+
+section DegreeBookkeeping
+
+variable {K : Type*} [Ring K] [Nontrivial K]
+
+/-- 同次首一多项式之和的首项系数是 `2`（当 `2 ≠ 0`）。
+这决定多项式 Goldbach 的次数记账：两端同一次数时，和不再是首一。 -/
+theorem leadingCoeff_add_of_monic_natDegree_eq {a b : K[X]} (h2 : (2 : K) ≠ 0)
+    (ha : a.Monic) (hb : b.Monic) (h : a.natDegree = b.natDegree) :
+    (a + b).leadingCoeff = 2 := by
+  have hdeg : a.degree = b.degree := by
+    rw [Polynomial.degree_eq_natDegree ha.ne_zero,
+      Polynomial.degree_eq_natDegree hb.ne_zero, h]
+  have hlc : a.leadingCoeff + b.leadingCoeff ≠ 0 := by
+    rw [ha.leadingCoeff, hb.leadingCoeff, one_add_one_eq_two]
+    exact h2
+  rw [Polynomial.leadingCoeff_add_of_degree_eq hdeg hlc, ha.leadingCoeff,
+    hb.leadingCoeff]
+  norm_num
+
+/-- 同次首一多项式之和不是首一（当 `2 ≠ 0`）。 -/
+theorem not_monic_add_of_monic_same_natDegree {a b : K[X]} (h2 : (2 : K) ≠ 0)
+    (ha : a.Monic) (hb : b.Monic) (h : a.natDegree = b.natDegree) :
+    ¬ (a + b).Monic := by
+  intro hmonic
+  have hlc : (a + b).leadingCoeff = 2 :=
+    leadingCoeff_add_of_monic_natDegree_eq h2 ha hb h
+  have h1 : (a + b).leadingCoeff = 1 := hmonic
+  have h21 : (2 : K) ≠ 1 := by
+    intro h21
+    have hh : (2 : K) = 1 + 1 := by norm_num
+    rw [hh] at h21
+    have h10 : (1 : K) = 0 := add_right_cancel (h21.trans (zero_add 1).symm)
+    exact one_ne_zero h10
+  exact h21 (hlc.symm.trans h1)
+
+/-- 因此一个首一多项式不能写成两个同次首一多项式之和（`2 ≠ 0`）。
+这说明二元多项式 Goldbach 必须让两端次数不同，不能都取 `deg G`。 -/
+theorem no_monic_decomposition_same_degree (h2 : (2 : K) ≠ 0) {G a b : K[X]}
+    (hG : G.Monic) (ha : a.Monic) (hb : b.Monic)
+    (h : a.natDegree = b.natDegree) (hsum : G = a + b) : False := by
+  rw [hsum] at hG
+  exact not_monic_add_of_monic_same_natDegree h2 ha hb h hG
+
+end DegreeBookkeeping
 
 /-- `𝔽₅` 上的一个可手验正例：`X ^ 2 + X + 3 = (X ^ 2 + 2) + (X + 1)`，
 右端两个因子都是首一不可约多项式。 -/
