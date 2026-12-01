@@ -68,5 +68,7 @@ open FormalDerivativeParity
 #print axioms semiprime_small_factor_unique
 #print axioms poly_pair_grade_one_iff
 #print axioms polyGoldbach_instance_F5
+#print axioms leadingCoeff_add_of_monic_natDegree_eq
+#print axioms no_monic_decomposition_same_degree
 #print axioms polyGoldbachBinary_quadratic_reduction
 #print axioms exists_nonsquare_disc_F5
