@@ -50,3 +50,9 @@ open FormalDerivative
 #print axioms curveWronskian_add_one
 #print axioms curveRelation_stable
 #print axioms curveQuotientDerivation_isDerivation
+#print axioms curveEval_relation
+#print axioms curveRelation_span_ne_top
+#print axioms curveQuotient_nontrivial
+#print axioms curveWronskian_quotient_eq_neg_one
+#print axioms curveWronskian_quotient_ne_zero
+#print axioms curveWronskian_quotient_isUnit
