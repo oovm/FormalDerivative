@@ -168,4 +168,53 @@ theorem polynomial_derivative_compatibleRelation_total {R : Type*} [CommRing R] 
       (fun x y => add_comm x y)).Total :=
   fun a b => ⟨a + b, polynomial_derivative_compatibleRelation_classical a b⟩
 
+open AdditionCandidate in
+/-- 特征零下，多项式求导诱导的候选恰好恢复通常加法，允许相差一个常数项。
+
+这是第一条“关系恢复”定理：候选的和与经典和之间的差别被精确刻画为
+导数核（常数多项式），而不是被隐式忽略。 -/
+theorem polynomial_compatibleRelation_iff_add_C {K : Type*} [Field K] [CharZero K]
+    (a b c : Polynomial K) :
+    (compatibleRelation (fun p : Polynomial K => p.derivative) (· + ·)
+        (fun x y => add_comm x y)).SumRel a b c ↔
+      ∃ r : K, c = a + b + Polynomial.C r := by
+  constructor
+  · intro h
+    change c.derivative = a.derivative + b.derivative at h
+    have h0 : (c - (a + b)).derivative = 0 := by
+      rw [Polynomial.derivative_sub, Polynomial.derivative_add, h, sub_self]
+    have h1 := Polynomial.eq_C_of_derivative_eq_zero h0
+    refine ⟨(c - (a + b)).coeff 0, ?_⟩
+    rw [← h1]
+    abel
+  · rintro ⟨r, rfl⟩
+    change (a + b + Polynomial.C r).derivative = a.derivative + b.derivative
+    rw [Polynomial.derivative_add, Polynomial.derivative_add, Polynomial.derivative_C,
+      add_zero]
+
+open AdditionCandidate in
+/-- 整数侧诱导候选不是函数性的：`(2, 1)` 同时有和 `2` 与 `3`。
+
+这给出恢复失败的最强形式：不仅经典三元组可能被拒绝，同一个有序对还可能有
+多个候选和。原因是所有素数在标准算术导数下都取值 `1`，素因子身份被丢失。 -/
+theorem arithmeticDerivative_compatibleRelation_not_functional :
+    ¬ (compatibleRelation arithmeticDerivativeRat (· + ·)
+        (fun x y => add_comm x y)).Functional := by
+  intro hf
+  have h2 : (compatibleRelation arithmeticDerivativeRat (· + ·)
+      (fun x y => add_comm x y)).SumRel 2 1 2 := by
+    change arithmeticDerivativeRat 2 =
+      arithmeticDerivativeRat 2 + arithmeticDerivativeRat 1
+    rw [arithmeticDerivativeRat_one]
+    ring
+  have h3 : (compatibleRelation arithmeticDerivativeRat (· + ·)
+      (fun x y => add_comm x y)).SumRel 2 1 3 := by
+    change arithmeticDerivativeRat 3 =
+      arithmeticDerivativeRat 2 + arithmeticDerivativeRat 1
+    rw [arithmeticDerivativeRat_prime Nat.prime_three,
+      arithmeticDerivativeRat_two, arithmeticDerivativeRat_one]
+    norm_num
+  have h := hf 2 1 2 3 h2 h3
+  norm_num at h
+
 end FormalDerivative

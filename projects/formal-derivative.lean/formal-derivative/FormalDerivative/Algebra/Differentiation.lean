@@ -132,6 +132,16 @@ theorem arithmeticDerivativeRat_two : arithmeticDerivativeRat 2 = 1 := by
     simpa using reciprocalLogNat_apply (⟨2, by norm_num⟩ : NatPos)]
   simpa [arithmeticDerivative] using h
 
+/-- 素数处标准算术导数取值为 `1`。 -/
+theorem arithmeticDerivativeRat_prime {p : ℕ} (hp : p.Prime) :
+    arithmeticDerivativeRat p = 1 := by
+  have h : arithmeticDerivative (⟨p, hp.ne_zero⟩ : NatPos) = 1 :=
+    arithmeticDerivative_prime p hp
+  unfold arithmeticDerivativeRat
+  rw [show reciprocalLogNat p = reciprocalLog (⟨p, hp.ne_zero⟩ : NatPos) from by
+    simpa using reciprocalLogNat_apply (⟨p, hp.ne_zero⟩ : NatPos)]
+  simpa [arithmeticDerivative] using h
+
 /-- 整数侧算术导数在 `(1, 1)` 处有非零加法缺陷。 -/
 theorem arithmeticDerivativeRat_defect_one_one :
     arithmeticDerivativeRat 2 - arithmeticDerivativeRat 1 - arithmeticDerivativeRat 1 = 1 := by
