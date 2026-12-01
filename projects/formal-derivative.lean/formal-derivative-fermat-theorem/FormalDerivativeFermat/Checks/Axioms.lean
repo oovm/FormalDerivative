@@ -123,3 +123,8 @@ open FormalDerivative
 #print axioms roots_sub_pow_subset
 #print axioms wronskianNum_pow_ne_zero
 #print axioms ratFunc_fermat_no_solution_nonconstant
+#print axioms cube_root_pow_cube
+#print axioms cube_roots_pairwise_distinct
+#print axioms onCurve_zero
+#print axioms onCurve_one
+#print axioms onCurve_infinity
