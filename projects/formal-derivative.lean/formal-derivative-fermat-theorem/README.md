@@ -120,7 +120,17 @@ FLT 基线，本包不重证。
 - `curveRelation_span_isPrime_three`：`n = 3` 时费马关系生成的理想是素理想；
 - `curveQuotient_isDomain_three`：`K[u,v]/(u^3+v^3-1)` 是整域。
 
-`u, v` 在坐标环及其分式域中非常数、分式域与导子/`W` 的下降仍待补。
+`Experiments.FermatCurveFunctionField` 进一步取坐标环商的分式域：
+
+- `CurveFunctionField`：`FractionRing (K[u,v]/(u^3+v^3-1))`；
+- `curveU`、`curveV`：分式域中的两个坐标；
+- `curveU_pow_add_curveV_pow`：`u^3 + v^3 = 1`；
+- `curveU_not_const`、`curveV_not_const`：`u, v` 都不是常数；
+- `curveU_curveV_projectivelyNonconstant`：`(u,v)` 射影非常数；
+- `curveWronskian_functionField_ne_zero`：切向 Wronskian 的像在分式域中非零
+  （它在坐标环中是单位）。
+
+导子本身仍在坐标环上定义；显式延拓到分式域仍待下一步。
 
 ## 稳定的权重只能是等权重
 
