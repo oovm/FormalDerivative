@@ -48,6 +48,22 @@ theorem indistinguishable_fortySeven_fortyNine :
   rw [localDivisors_235_47, localDivisors_235_49, localDivisors_235_59,
     localDivisors_235_61]
 
+theorem localDivisors_2357_47 : localDivisors {2, 3, 5, 7} 47 = ∅ := by decide
+
+theorem localDivisors_2357_49 : localDivisors {2, 3, 5, 7} 49 = {7} := by decide
+
+theorem localDivisors_2357_59 : localDivisors {2, 3, 5, 7} 59 = ∅ := by decide
+
+theorem localDivisors_2357_61 : localDivisors {2, 3, 5, 7} 61 = ∅ := by decide
+
+/-- 把 `7` 加入观测后，同一对例子被区分开：旧碰撞不保留。 -/
+theorem refined_observation_separates :
+    observation {2, 3, 5, 7} (47, 49) ≠ observation {2, 3, 5, 7} (59, 61) := by
+  unfold observation
+  rw [localDivisors_2357_47, localDivisors_2357_49, localDivisors_2357_59,
+    localDivisors_2357_61]
+  simp
+
 /-- 不存在只依赖 `2`、`3`、`5` 整除标志的判别函数能辨认这一对目标。 -/
 theorem no_local_discriminator :
     ¬ ∃ f : Finset ℕ × Finset ℕ → Bool,

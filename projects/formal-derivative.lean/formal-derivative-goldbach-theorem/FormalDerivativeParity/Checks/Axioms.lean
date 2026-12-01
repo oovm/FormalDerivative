@@ -14,6 +14,7 @@ open FormalDerivativeParity
 #print axioms Sample.profile_one
 #print axioms liouville_mul
 #print axioms no_local_discriminator
+#print axioms refined_observation_separates
 #print axioms sign_projection_collision
 #print axioms Sample.two_mul_primeCountMass
 #print axioms Sample.primeCountMass_pos_of_bounds
