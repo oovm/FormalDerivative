@@ -12,9 +12,13 @@
 ```text
 projects/
   formal-derivative.lean/
-    formal-derivative/            # 通用核心包
-    formal-derivative-elementary/ # 基础问题证明包，单向依赖核心
+    formal-derivative/              # 通用核心包
+    formal-derivative-elementary/   # 基础问题证明包，单向依赖核心
+    formal-derivative-fermat-theorem/ # 费马型方程实验包，单向依赖核心
 ```
+
+实验包 `formal-derivative-fermat-theorem` 用 Mason–Stothers 排除特征零多项式的非常数费马解；
+它不构成整数费马大定理的证明，也不主张统一的真加法已经建立。
 
 核心包分层：
 
