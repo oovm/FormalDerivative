@@ -1,4 +1,4 @@
 /-
-根模块：多项式费马方程实验包。
+根模块：F₁ 基座上的费马关系实验包。
 -/
-import FormalDerivativeFermat.PolynomialFermat
+import FormalDerivativeFermat.EulerRelation
