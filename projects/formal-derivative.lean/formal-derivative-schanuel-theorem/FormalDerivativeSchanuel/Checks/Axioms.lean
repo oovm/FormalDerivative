@@ -1,4 +1,6 @@
 import FormalDerivativeSchanuel.Pairing
+import FormalDerivativeSchanuel.Residue
+import FormalDerivativeSchanuel.Examples
 
 /-!
 公理审计：配对层的公开定理只应依赖 Lean 标准公理。
@@ -11,3 +13,6 @@ import FormalDerivativeSchanuel.Pairing
 #print axioms FormalDerivativeSchanuel.pairingLog_ker
 #print axioms FormalDerivativeSchanuel.quotientConstantEquivRange
 #print axioms FormalDerivativeSchanuel.pair_shift_scale
+#print axioms FormalDerivativeSchanuel.no_laurent_antiderivative_invX
+#print axioms FormalDerivativeSchanuel.logDeriv_X_not_realizable
+#print axioms FormalDerivativeSchanuel.PowerSeriesExample.class_y_ne_zero
