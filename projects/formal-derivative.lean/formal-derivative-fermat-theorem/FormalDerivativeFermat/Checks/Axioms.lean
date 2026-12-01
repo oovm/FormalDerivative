@@ -93,3 +93,17 @@ open FormalDerivative
 #print axioms fermat_char_p_ratFunc_solution
 #print axioms char_p_inseparable_summary
 #print axioms no_fermat_of_weighted_size_budget
+#print axioms rootMultiplicity_neg_poly
+#print axioms rootMultiplicity_add_eq_left_of_lt
+#print axioms derivative_ne_zero_of_isRoot
+#print axioms not_isRoot_right_of_isCoprime
+#print axioms not_isRoot_left_of_isCoprime_of_sub
+#print axioms rootMultiplicity_wronskian_of_root
+#print axioms rootMultiplicity_denom_of_root_left
+#print axioms logDerivOrder_of_root_left
+#print axioms rootMultiplicity_wronskian_of_one
+#print axioms rootMultiplicity_denom_of_one
+#print axioms logDerivOrder_of_one
+#print axioms rootMultiplicity_wronskian_of_pole
+#print axioms rootMultiplicity_denom_of_pole
+#print axioms logDerivOrder_of_pole
