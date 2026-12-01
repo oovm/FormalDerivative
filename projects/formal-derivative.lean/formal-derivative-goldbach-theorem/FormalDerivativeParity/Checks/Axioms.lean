@@ -42,6 +42,10 @@ open FormalDerivativeParity
 #print axioms repeated_factor_lambda_blind
 #print axioms pellet_fIrr
 #print axioms pellet_fRed
+#print axioms pellet_cubicRed
 #print axioms sign_eq_neg_one_pow_numCycles
 #print axioms lambda_eq_neg_one_pow_mul_sign
+#print axioms sigma_apply_vandermonde
+#print axioms frobenius_sign_iff_isSquare_discriminant
+#print axioms lambda_eq_sign_mul_discrChar
 #print axioms discr_eq_neg_one_pow_mul_resultant
