@@ -75,3 +75,4 @@ open FormalDerivative
 #print axioms curveV_ne_zero
 #print axioms curveDerivation_u_functionField_ne_zero
 #print axioms curveDerivation_v_functionField_ne_zero
+#print axioms fermatCurveWitness_exists
