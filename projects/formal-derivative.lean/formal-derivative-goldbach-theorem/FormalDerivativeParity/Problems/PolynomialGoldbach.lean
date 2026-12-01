@@ -52,4 +52,25 @@ theorem polyGoldbach_instance_F5 :
     rw [show (Polynomial.C (2 : F5) : F5[X]) = 2 from rfl]
     ring
 
+/-- 二次归约：若 `X ^ 2 + (b - 1) X + β` 不可约，则 `X ^ 2 + b X + c`
+是一个首一不可约二次多项式与一个首一线性素元之和。
+这把二次二分布局归结为“选取一个使判别式非平方的 `β`”。 -/
+theorem polyGoldbachBinary_quadratic_reduction {K : Type*} [Field K] [DecidableEq K]
+    (b c β : K) (hβ : Irreducible (quadPoly (b - 1) β)) :
+    ∃ a b' : K[X], a.Monic ∧ b'.Monic ∧ Irreducible a ∧ Irreducible b' ∧
+      quadPoly b c = a + b' := by
+  refine ⟨quadPoly (b - 1) β, linearPoly (-(c - β)), quadPoly_monic _ _,
+    linearPoly_monic _, hβ, linearPoly_irreducible _, ?_⟩
+  unfold quadPoly linearPoly
+  simp only [Polynomial.C_sub, Polynomial.C_neg, Polynomial.C_1, Polynomial.C_0,
+    map_neg, map_sub, map_add]
+  ring_nf
+
+/-- `𝔽₅` 上对每个一次项系数 `b`，都能选到 `β` 使 `(b - 1) ^ 2 - 4 β` 非平方，
+于是 `X ^ 2 + (b - 1) X + β` 不可约。这是 `q = 5` 时二次二分可行的有限依据。 -/
+theorem exists_nonsquare_disc_F5 (b : F5) :
+    ∃ β : F5, ¬ IsSquare ((b - 1) ^ 2 - 4 * β) := by
+  revert b
+  decide
+
 end FormalDerivativeParity
