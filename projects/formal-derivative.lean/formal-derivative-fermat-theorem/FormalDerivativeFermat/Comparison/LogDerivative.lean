@@ -444,4 +444,43 @@ theorem sum_logDerivOrder_finite [IsAlgClosed K] [CharZero K] {p q : K[X]}
   push_cast
   ring
 
+/-! ## 全局次数：`∑ ord = deg N - deg D`
+
+把求和从 `S_fin` 扩到分子分母的全部根集。由于 `η = N/D`，在每个根点的阶是
+「`N` 的重数减 `D` 的重数」，于是总和等于 `deg N - deg D`，把 `η` 的局部阶与
+纯多项式次数接起来（`P¹` 上再加 `dt` 的 `-2` 即得总阶 `-2`）。
+-/
+
+/-- 分子分母根集的并。 -/
+noncomputable def allFiberSet (p q : K[X]) : Finset K :=
+  (wronskianNum p q).roots.toFinset ∪ (logDerivDenom p q).roots.toFinset
+
+/-- 若 `N` 的根集含于 `S`，则在 `S` 上对 `N` 的根重数求和仍等于 `deg N`
+（`S` 中非 `N` 根的点贡献 `0`）。 -/
+theorem sum_rootMultiplicity_of_subset [IsAlgClosed K] {N : K[X]} {S : Finset K}
+    (hsub : N.roots.toFinset ⊆ S) :
+    S.sum (fun a => rootMultiplicity a N) = N.natDegree := by
+  rw [← sum_rootMultiplicity_eq_natDegree (p := N)]
+  refine (Finset.sum_subset hsub (fun a _ ha => ?_)).symm
+  by_cases hN : N = 0
+  · subst hN; simp
+  · exact rootMultiplicity_eq_zero (fun hr =>
+      ha ((Multiset.mem_toFinset).mpr ((Polynomial.mem_roots hN).mpr hr)))
+
+/-- 全根集上的阶和等于 `deg N - deg D`。 -/
+theorem sum_logDerivOrder_allFiber [IsAlgClosed K] {p q : K[X]} :
+    (allFiberSet p q).sum (fun a => logDerivOrder p q a) =
+      ((wronskianNum p q).natDegree : ℤ) - ((logDerivDenom p q).natDegree : ℤ) := by
+  have hN : (wronskianNum p q).roots.toFinset ⊆ allFiberSet p q := by
+    rw [allFiberSet]; exact Finset.subset_union_left
+  have hD : (logDerivDenom p q).roots.toFinset ⊆ allFiberSet p q := by
+    rw [allFiberSet]; exact Finset.subset_union_right
+  have eN := sum_rootMultiplicity_of_subset (N := wronskianNum p q) hN
+  have eD := sum_rootMultiplicity_of_subset (N := logDerivDenom p q) hD
+  simp only [logDerivOrder]
+  rw [Finset.sum_sub_distrib]
+  congr 1
+  · rw [← Nat.cast_sum, eN]
+  · rw [← Nat.cast_sum, eD]
+
 end FormalDerivative
