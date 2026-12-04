@@ -1745,3 +1745,13 @@ open FormalDerivativeRiemann
 -- 非分裂底域的偶数层误差（逻辑块 S45）
 #print axioms FormalDerivativeRiemann.Kummer.three_dvd_sq_sub_one_of_mod_two
 #print axioms FormalDerivativeRiemann.Kummer.NaffK_three_even_layer
+
+-- F₂/F₄ 验收例：N₁=3、N₂=9（逻辑块 S46）
+#print axioms FormalDerivativeRiemann.Kummer.cube_eq_one_of_card_four
+#print axioms FormalDerivativeRiemann.Kummer.cube_fiber_zero_card_four
+#print axioms FormalDerivativeRiemann.Kummer.cube_fiber_one_card_four
+#print axioms FormalDerivativeRiemann.Kummer.eval_X_sq_add_X_four
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_example_Four
+#print axioms FormalDerivativeRiemann.Kummer.NaffK_example_Two
+#print axioms FormalDerivativeRiemann.Kummer.curve_pointCount_example_Two
+#print axioms FormalDerivativeRiemann.Kummer.curve_pointCount_example_Four
