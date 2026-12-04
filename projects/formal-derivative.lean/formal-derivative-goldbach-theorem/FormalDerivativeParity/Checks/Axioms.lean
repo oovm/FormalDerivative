@@ -364,3 +364,6 @@ open FormalDerivativeParity
 #print axioms trace_surjective_zmod3
 #print axioms exists_trace_one
 #print axioms card_trace_one
+#print axioms trace_frobenius_three
+#print axioms card_traceOneSet
+#print axioms card_highEndSet
