@@ -1,6 +1,7 @@
 import FormalDerivativeSchanuel.Positive.CarlitzLogGen
 import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
 import FormalDerivativeSchanuel.Positive.OmegaTwistGen
+import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
 
 /-!
 # `L_β` 级数：Papanikolas 短证明的第一层（25 号 · 判据无条件化）
@@ -287,6 +288,19 @@ theorem logBetaEvalG_uG_mul_wG :
   congr 1
   rw [mul_assoc, mul_comm (wG (F := F)) (thetaG F), ← mul_assoc,
     mul_comm (uG F) (thetaG F), thetaG_mul_uG, one_mul]
+
+/-- 两个二元实例的插值部分和在 `θ` 处分别收敛到 `lamG₁`、`lamG₂`。 -/
+theorem tendsto_pellarinInterpolationPartial_binary
+    (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p] :
+    Filter.Tendsto (pellarinInterpolationPartialG F (uG F)) Filter.atTop
+      (nhds (lamG₁ F)) ∧
+    Filter.Tendsto (pellarinInterpolationPartialG F (wG (F := F))) Filter.atTop
+      (nhds (lamG₂ F)) := by
+  constructor
+  · apply tendsto_pellarinInterpolationPartial_at_theta
+    exact summable_logCarlitzEval F (v_uG_eq F) (by norm_num)
+  · apply tendsto_pellarinInterpolationPartial_at_theta
+    exact summable_logCarlitzEval F (v_wG_eq F) (by norm_num)
 
 end OmegaGen
 end Positive
