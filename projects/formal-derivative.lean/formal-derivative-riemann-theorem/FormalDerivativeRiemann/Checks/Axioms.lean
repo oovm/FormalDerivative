@@ -1785,6 +1785,15 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.eval_mulMColumn_mul_pow
 #print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_mulM
 
+-- 一般 m 的 Sylvester 行列式次数界与范数极点阶（逻辑块 S66）
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_sylvester_castAdd_le
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_sylvester_natAdd_le
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_resultant_le
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_kummerPolyY_coeff_le
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_cfuncMPoly_coeff_le
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le_of_weight
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
