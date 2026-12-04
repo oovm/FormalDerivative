@@ -86,7 +86,7 @@ theorem WofMColumn_ne_zero_of_max_strictMono
     {ι : Type*} (s : Finset ι) (i₀ : ι) (hi₀ : i₀ ∈ s)
     (c : ι → CFuncM m D) (j : ι → Fin m) (a : ι → ℕ)
     (hc : ∀ i ∈ s, ∀ k : Fin m, kummerWeight d m k.val ((c i).A k) ≤ t)
-    (hmono : ∀ i ∈ s, i ≠ i₀ →
+    (hmono : ∀ i ∈ s, i ≠ i₀ → c i ≠ 0 →
       kummerWeight (F := F) d m (j i).val (Polynomial.X ^ a i)
         < kummerWeight (F := F) d m (j i₀).val (Polynomial.X ^ a i₀))
     (k₀ : Fin m) (hk₀ : (c i₀).A k₀ ≠ 0) :
@@ -97,18 +97,16 @@ theorem WofMColumn_ne_zero_of_max_strictMono
     (frobMonoB_ne_zero hD0 (by omega) q (j i₀).val (a i₀)) ?_
   · obtain ⟨r, hr⟩ := hmain
     exact ⟨r, hr⟩
-  · intro i hi hii
+  · intro i hi hii hci
     have hv := weight_frobMonoB (a := a i) (q := q) hm he hD0 hD (j i)
     have hv₀ := weight_frobMonoB (a := a i₀) (q := q) hm he hD0 hD (j i₀)
-    have hlt := hmono i hi hii
+    have hlt := hmono i hi hii hci
     rw [show t + (j i).val * d + m * (frobMonoB (F := F) D e q (j i).val (a i)).natDegree
         = t + ((j i).val * d + m * (frobMonoB (F := F) D e q (j i).val (a i)).natDegree) by omega,
       hv, hv₀]
-    have hpos : 0 < e := by omega
     have hgap_mul : e * kummerWeight (F := F) d m (j i).val (X ^ a i) + e
         ≤ e * kummerWeight (F := F) d m (j i₀).val (X ^ a i₀) := by
       exact Nat.mul_le_mul_left e hlt
-    have ht_lt_e : t < e := ht
     omega
 
 /-- `WofMColumn` 与 `frobM` 逐项一致。 -/
