@@ -104,6 +104,34 @@ theorem multiplicity_Q_three_pow
     multiplicity_pow_self_of_prime (prime_of_irreducible hQ),
     multiplicity_eq_zero_of_not_dvd hQnotRS, add_zero]
 
+/-- 第二个素位在 `X^u * Y^v * Z^w` 中的重数为 `v`。 -/
+theorem multiplicity_second_three_pow
+    {X Y Z : F2Poly}
+    (hX : Irreducible X) (hXM : X.Monic)
+    (hY : Irreducible Y) (hYM : Y.Monic)
+    (hZ : Irreducible Z) (hZM : Z.Monic)
+    (hXY : X ≠ Y) (hXZ : X ≠ Z) (hYZ : Y ≠ Z)
+    (u v w : ℕ) :
+    multiplicity Y (X ^ u * Y ^ v * Z ^ w) = v := by
+  have hEq : X ^ u * Y ^ v * Z ^ w = Y ^ v * X ^ u * Z ^ w := by ring
+  rw [hEq]
+  exact multiplicity_Q_three_pow hY hYM hX hXM hZ hZM
+    (fun h => hXY h.symm) hYZ hXZ v u w
+
+/-- 第三个素位在 `X^u * Y^v * Z^w` 中的重数为 `w`。 -/
+theorem multiplicity_third_three_pow
+    {X Y Z : F2Poly}
+    (hX : Irreducible X) (hXM : X.Monic)
+    (hY : Irreducible Y) (hYM : Y.Monic)
+    (hZ : Irreducible Z) (hZM : Z.Monic)
+    (hXY : X ≠ Y) (hXZ : X ≠ Z) (hYZ : Y ≠ Z)
+    (u v w : ℕ) :
+    multiplicity Z (X ^ u * Y ^ v * Z ^ w) = w := by
+  have hEq : X ^ u * Y ^ v * Z ^ w = Z ^ w * X ^ u * Y ^ v := by ring
+  rw [hEq]
+  exact multiplicity_Q_three_pow hZ hZM hX hXM hY hYM
+    (fun h => hXZ h.symm) (fun h => hYZ h.symm) hXY w u v
+
 /-- 若局部和等于 `Q^u R^v S^w`，则 `Q` 的重数就是 `u`。 -/
 theorem multiplicity_Q_of_geomSum_eq_three_pow
     {P Q R S : F2Poly} {a u v w : ℕ}
