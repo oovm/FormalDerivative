@@ -12,7 +12,8 @@ import Mathlib
 * `map_minpoly_eq_prod_orbit`：$n=3^k$ 时迹 $1$ 元素的极小多项式在 $\mathbb F_{3^n}$ 上
   完全分裂为 $3$-Frobenius 轨道（根互异、恰 $n$ 个）；
 * `card_highEndSet`：**高次端计数**——合法高次端集合（迹 $1$ 元素的极小多项式全体）
-  基数为 $3^{n-1}/n$，因为 $\beta\mapsto\minpoly\beta$ 在迹 $1$ 集上恰好 $n$-对-$1$。
+  基数为 $3^{n-1}/n$，因为 $\beta\mapsto\minpoly\beta$ 在迹 $1$ 集上恰好 $n$-对-$1$；
+* `mem_highEndSet_iff`：**候选集刻画**——该集合恰为次首项 $-1$ 的首一不可约 $n$ 次式全体。
 -/
 
 noncomputable section
@@ -20,6 +21,7 @@ noncomputable section
 namespace FormalDerivativeParity
 
 open Polynomial
+open scoped IntermediateField
 
 /-- 迹满射：有限域扩张可分，`Algebra.trace_surjective` 适用。 -/
 theorem trace_surjective_zmod3 {n : ℕ} (hn : 0 < n) :
@@ -328,5 +330,89 @@ theorem card_highEndSet {n : ℕ} [NeZero n] {k : ℕ} (hk : 0 < k) (hn : n = 3 
     rw [mul_comm]
     exact hS.symm
   exact (Nat.div_eq_of_eq_mul_right (Nat.pos_of_ne_zero (NeZero.ne n)) hS').symm
+
+/-- **候选集刻画**：$n=3^k$（$k\ge1$）时 $\text{highEndSet}\,n$ 恰为次首项 $-1$ 的
+首一不可约 $n$ 次式全体——每个这样的 $Q$ 在 $\mathbb F_{3^n}$ 中有根 $\gamma$，
+其 $\minpoly$ 即 $Q$，且塔式 $\operatorname{finrank}=1$ 给出 $\operatorname{Tr}(\gamma)=1$。 -/
+theorem mem_highEndSet_iff {n k : ℕ} [NeZero n] (hk : 0 < k) (hn : n = 3 ^ k)
+    (Q : (ZMod 3)[X]) :
+    Q ∈ highEndSet n ↔
+      Q.Monic ∧ Irreducible Q ∧ Q.natDegree = n ∧ Q.nextCoeff = -1 := by
+  constructor
+  · intro h
+    obtain ⟨β₀, hβ₀, rfl⟩ := Finset.mem_image.mp h
+    have htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β₀ = 1 := by
+      simpa [traceOneSet] using hβ₀
+    obtain ⟨hm, hi, hd⟩ := minpoly_monic_irreducible_of_trace_one hk hn β₀ htr
+    exact ⟨hm, hi, hd, minpoly_nextCoeff_of_trace_one hk hn β₀ htr⟩
+  · intro h
+    obtain ⟨hQm, hQ, hQdeg, hQnext⟩ := h
+    haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+    haveI : Fintype (FiniteField.Extension (ZMod 3) 3 n) := Fintype.ofFinite _
+    have hn0 : 0 < n := by
+      rw [hn]
+      exact pow_pos (by norm_num) k
+    have h3card : Nat.card (ZMod 3) = 3 := by
+      rw [Nat.card_eq_fintype_card, ZMod.card]
+    -- $Q\mid X^{3^n}-X$：次数整除 $n$
+    have hdvd : Q ∣ (X : (ZMod 3)[X]) ^ (3 ^ n) - X := by
+      have hiff := hQ.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X (n := n)
+      rw [h3card] at hiff
+      exact hiff.mp (by rw [hQdeg])
+    -- $Q.\text{map}$ 在 $\mathbb F_{3^n}$ 上分裂（分裂域内 $X^{3^n}-X$ 全分裂）
+    have hmapX : ((X : (ZMod 3)[X]) ^ (3 ^ n) - X).map
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)) =
+        (X : (FiniteField.Extension (ZMod 3) 3 n)[X]) ^ (3 ^ n) - X := by
+      simp [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X]
+    have hsp : Splits (((X : (ZMod 3)[X]) ^ (3 ^ n) - X).map
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n))) := by
+      have hcard : Fintype.card (FiniteField.Extension (ZMod 3) 3 n) = 3 ^ n := by
+        rw [← Nat.card_eq_fintype_card, FiniteField.natCard_extension, h3card]
+      haveI : IsSplittingField (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
+          ((X : (ZMod 3)[X]) ^ Fintype.card (FiniteField.Extension (ZMod 3) 3 n) - X) :=
+        FiniteField.isSplittingField_sub (FiniteField.Extension (ZMod 3) 3 n) (ZMod 3)
+      have := IsSplittingField.splits (L := FiniteField.Extension (ZMod 3) 3 n)
+        ((X : (ZMod 3)[X]) ^ Fintype.card (FiniteField.Extension (ZMod 3) 3 n) - X)
+      convert this using 1
+      rw [hcard]
+    have hgnz : ((X : (ZMod 3)[X]) ^ (3 ^ n) - X).map
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)) ≠ 0 := by
+      rw [hmapX]
+      exact Polynomial.X_pow_sub_X_ne_zero (Nat.one_lt_pow (NeZero.ne n) (by norm_num))
+    have hsplit : Splits (Q.map (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n))) :=
+      hsp.of_dvd hgnz (Polynomial.map_dvd _ hdvd)
+    -- 分裂给出根
+    have hdeg2 : (Q.map (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n))).natDegree
+        = n := by
+      rw [hQm.natDegree_map (algebraMap (ZMod 3)
+        (FiniteField.Extension (ZMod 3) 3 n)), hQdeg]
+    have hdegne : (Q.map (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n))).degree
+        ≠ 0 := by
+      rw [Polynomial.degree_eq_natDegree (show Q.map _ ≠ 0 from (hQm.map _).ne_zero), hdeg2]
+      exact Nat.cast_ne_zero.mpr (NeZero.ne n)
+    obtain ⟨γ, hγ⟩ := hsplit.exists_eval_eq_zero hdegne
+    -- $\minpoly\gamma=Q$，塔式 $\operatorname{finrank}=1$ 给 $\operatorname{Tr}\gamma=1$
+    have hax : aeval γ Q = 0 := by
+      rw [← Polynomial.eval_map_algebraMap]
+      simpa using hγ
+    have hmin : minpoly (ZMod 3) γ = Q :=
+      (minpoly.eq_of_irreducible_of_monic hQ hax hQm).symm
+    have hfin : Module.finrank ((ZMod 3)⟮γ⟯)
+        (FiniteField.Extension (ZMod 3) 3 n) = 1 := by
+      have hKL : Module.finrank (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) = n := by
+        have := FiniteField.finrank_zmod_extension (k := ZMod 3) (p := 3) (n := n)
+        simpa using this
+      have hKS : Module.finrank (ZMod 3) ((ZMod 3)⟮γ⟯) = n := by
+        rw [IntermediateField.adjoin.finrank (IsIntegral.of_finite (ZMod 3) γ), hmin, hQdeg]
+      have hmul := Module.finrank_mul_finrank (F := ZMod 3) (K := (ZMod 3)⟮γ⟯)
+        (A := FiniteField.Extension (ZMod 3) 3 n)
+      rw [hKS, hKL] at hmul
+      exact Nat.eq_of_mul_eq_mul_left hn0 (hmul.trans (Nat.mul_one n).symm)
+    have htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) γ = 1 := by
+      have h2 := trace_eq_finrank_mul_minpoly_nextCoeff (K := ZMod 3)
+        (L := FiniteField.Extension (ZMod 3) 3 n) γ
+      rw [hfin, hmin, hQnext] at h2
+      simpa using h2
+    exact Finset.mem_image.mpr ⟨γ, by simpa [traceOneSet] using htr, hmin⟩
 
 end FormalDerivativeParity
