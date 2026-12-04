@@ -16,3 +16,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.eq_pow_multiplicity_of_monic_dvd_primePow
 #print axioms FormalDerivativeSylvester.monicDivisorSum_primePow
 #print axioms FormalDerivativeSylvester.monicDivisorSum_mul_of_isCoprime
+#print axioms FormalDerivativeSylvester.even_card_minimalDegreePrimes
