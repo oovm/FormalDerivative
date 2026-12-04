@@ -1,5 +1,6 @@
 import FormalDerivativeSylvester.PerfectPolynomials
 import FormalDerivativeSylvester.PolynomialDerivation
+import FormalDerivativeSylvester.PrimePowerSum
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
