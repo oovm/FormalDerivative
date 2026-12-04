@@ -33,5 +33,3 @@ import FormalDerivativeElementary.ArithmeticFunction.LogDerivativeSupport
 import FormalDerivativeElementary.ArithmeticFunction.Selberg
 import FormalDerivativeElementary.ArithmeticFunction.TruncatedSum
 import FormalDerivativeElementary.Relations.FreeLogExample
-import FormalDerivativeElementary.GoldenRatioDefect
-import FormalDerivativeElementary.SurfaceDefect
