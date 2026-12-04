@@ -124,6 +124,7 @@ import FormalDerivativeSchanuel.Positive.OmegaTwistGen
 import FormalDerivativeSchanuel.Positive.OmegaHasseGen
 import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist
+import FormalDerivativeSchanuel.Positive.FormalLaurentTwist
 import FormalDerivativeSchanuel.Positive.ValuationExtension
 import FormalDerivativeSchanuel.Positive.CarlitzCInfExp
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
@@ -1477,4 +1478,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_cInfBaseMap
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_add
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_zero
+#print axioms FormalDerivativeSchanuel.Positive.FormalLaurent.twistMap_t
+#print axioms FormalDerivativeSchanuel.Positive.FormalLaurent.twistEquiv_apply
+#print axioms FormalDerivativeSchanuel.Positive.FormalLaurent.t_sub_coeff_isUnit
+#print axioms FormalDerivativeSchanuel.Positive.FormalLaurent.t_sub_coeff_ne_zero
 #print axioms FormalDerivativeSchanuel.Positive.cInf_hasExtension_base
