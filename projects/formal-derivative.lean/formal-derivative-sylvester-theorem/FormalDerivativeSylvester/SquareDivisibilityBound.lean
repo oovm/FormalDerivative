@@ -138,6 +138,56 @@ theorem exponent_le_one_of_geomSum_eq_three_pow_same_degree
       hP hPM hS hSM hPS hPSdeg n hn hSsqS
   exact ⟨hQbound, hRbound, hSbound⟩
 
+/-- 只要每个目标的次数都不小于源 `P`，局部三幂方程的指数就至多一。 -/
+theorem exponent_le_one_of_geomSum_eq_three_pow_degree_le
+    {P Q R S : F2Poly} {n u v w : ℕ}
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hPQdeg : P.natDegree ≤ Q.natDegree)
+    (hPRdeg : P.natDegree ≤ R.natDegree)
+    (hPSdeg : P.natDegree ≤ S.natDegree)
+    (hn : 0 < n)
+    (hEq : geomSum P (2 * n) = Q ^ u * R ^ v * S ^ w) :
+    u ≤ 1 ∧ v ≤ 1 ∧ w ≤ 1 := by
+  have hQbound : u ≤ 1 := by
+    by_contra hu
+    have hu2 : 2 ≤ u := by omega
+    have hQsq : Q ^ 2 ∣ Q ^ u := pow_dvd_pow Q hu2
+    have hQsqS : Q ^ 2 ∣ Q ^ u * R ^ v * S ^ w := by
+      rw [mul_assoc]
+      exact dvd_trans hQsq (dvd_mul_right (Q ^ u) (R ^ v * S ^ w))
+    rw [← hEq] at hQsqS
+    exact not_square_dvd_geomSum_two_mul_of_natDegree_le
+      hP hPM hQ hQM hPQ hPQdeg n hn hQsqS
+  have hRbound : v ≤ 1 := by
+    by_contra hv
+    have hv2 : 2 ≤ v := by omega
+    have hRsq : R ^ 2 ∣ R ^ v := pow_dvd_pow R hv2
+    have hRvSw : R ^ 2 ∣ R ^ v * S ^ w :=
+      dvd_trans hRsq (dvd_mul_right (R ^ v) (S ^ w))
+    have hRsqS : R ^ 2 ∣ Q ^ u * R ^ v * S ^ w := by
+      rw [mul_assoc]
+      exact dvd_trans hRvSw (dvd_mul_left (R ^ v * S ^ w) (Q ^ u))
+    rw [← hEq] at hRsqS
+    exact not_square_dvd_geomSum_two_mul_of_natDegree_le
+      hP hPM hR hRM hPR hPRdeg n hn hRsqS
+  have hSbound : w ≤ 1 := by
+    by_contra hw
+    have hw2 : 2 ≤ w := by omega
+    have hSsq : S ^ 2 ∣ S ^ w := pow_dvd_pow S hw2
+    have hRvSw : S ^ 2 ∣ R ^ v * S ^ w :=
+      dvd_trans hSsq (dvd_mul_left (S ^ w) (R ^ v))
+    have hSsqS : S ^ 2 ∣ Q ^ u * R ^ v * S ^ w := by
+      rw [mul_assoc]
+      exact dvd_trans hRvSw (dvd_mul_left (R ^ v * S ^ w) (Q ^ u))
+    rw [← hEq] at hSsqS
+    exact not_square_dvd_geomSum_two_mul_of_natDegree_le
+      hP hPM hS hSM hPS hPSdeg n hn hSsqS
+  exact ⟨hQbound, hRbound, hSbound⟩
+
 /-- 二次局部和的三个右侧指数至多一。 -/
 theorem exponent_le_one_of_geomSum_two_eq_three_pow_same_degree
     {P Q R S : F2Poly} {u v w : ℕ}
