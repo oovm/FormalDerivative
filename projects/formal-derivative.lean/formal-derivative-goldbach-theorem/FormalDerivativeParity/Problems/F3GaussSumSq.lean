@@ -50,7 +50,7 @@ private lemma card_extension_zmod3 {n : ℕ} [NeZero n]
   rw [← Nat.card_eq_fintype_card, FiniteField.natCard_extension, h3]
 
 /-- 加法特征沿迹的求和（$u=0$）：$\sum_y \psi(\operatorname{Tr}(0\cdot y)) = 3^n$。 -/
-private lemma sum_psi_trace_mul_zero {n : ℕ} [NeZero n]
+lemma sum_psi_trace_mul_zero {n : ℕ} [NeZero n]
     [Fintype (FiniteField.Extension (ZMod 3) 3 n)] :
     ∑ y : FiniteField.Extension (ZMod 3) 3 n,
         psi (Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) (0 * y)) =
@@ -65,7 +65,7 @@ private lemma sum_psi_trace_mul_zero {n : ℕ} [NeZero n]
   exact card_extension_zmod3 (n := n)
 
 /-- 加法特征沿迹的求和（$u\ne0$）：$\sum_y \psi(\operatorname{Tr}(u y)) = 0$。 -/
-private lemma sum_psi_trace_mul_ne {n : ℕ} [NeZero n]
+lemma sum_psi_trace_mul_ne {n : ℕ} [NeZero n]
     [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
     (u : FiniteField.Extension (ZMod 3) 3 n) (hu : u ≠ 0) :
     ∑ y : FiniteField.Extension (ZMod 3) 3 n,
