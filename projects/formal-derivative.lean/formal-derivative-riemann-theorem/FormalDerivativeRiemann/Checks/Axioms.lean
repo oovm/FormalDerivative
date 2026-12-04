@@ -1775,3 +1775,9 @@ open FormalDerivativeRiemann
 
 -- F_q2 上三次特征的 Frobenius 幂关系（逻辑块 S52）
 #print axioms FormalDerivativeRiemann.Kummer.Xm_pow_card_eq_sq
+
+-- 域自同构对首一/不可约多项式集合的置换（逻辑块 S53）
+#print axioms FormalDerivativeRiemann.Kummer.map_ringEquiv_injective
+#print axioms FormalDerivativeRiemann.Kummer.irreducible_map_ringEquiv_iff
+#print axioms FormalDerivativeRiemann.Kummer.image_map_monicFinsetQ
+#print axioms FormalDerivativeRiemann.Kummer.image_map_irrMonicFinsetQ
