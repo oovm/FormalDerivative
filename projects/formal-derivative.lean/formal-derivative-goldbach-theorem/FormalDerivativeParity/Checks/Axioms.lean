@@ -378,3 +378,4 @@ open FormalDerivativeParity
 #print axioms gaussSumFlip_eq_chiTilde_neg
 #print axioms gaussSum_sq
 #print axioms gaussSum_sq_neg
+#print axioms gaussSum_scale
