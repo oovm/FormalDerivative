@@ -121,6 +121,15 @@ theorem numberField_card_squarefreePairLocal_eq (K : Type*) [Field K] [NumberFie
       Nat.card (𝓞 K ⧸ v.asIdeal) ^ 2 - if h ∈ v.asIdeal ^ 2 then 1 else 2 :=
   card_squarefreePairLocal_eq v h
 
+/-- 任意数域整数环上，有限互异素位集合的完整 CRT 乘积公式。 -/
+theorem numberField_card_squarefreePairWindow_eq (K : Type*) [Field K] [NumberField K]
+    {ι : Type*} (s : Finset ι) (P : ι → HeightOneSpectrum (𝓞 K)) (h : 𝓞 K)
+    (hP : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i ≠ P j) :
+    Nat.card (SquarefreePairWindow s P h) =
+      ∏ i ∈ s, (Nat.card (𝓞 K ⧸ (P i).asIdeal) ^ 2 -
+        if h ∈ (P i).asIdeal ^ 2 then 1 else 2) :=
+  card_squarefreePairWindow s P h hP
+
 end NumberField
 
 section GaussianIntegers
@@ -236,6 +245,50 @@ theorem gaussian_card_squarefreePairLocal_two_one :
     Nat.card (SquarefreePairLocal gaussianTwoSpectrum.asIdeal 1) = 2 := by
   rw [card_squarefreePairLocal_eq, natCard_quotient_gaussianTwoSpectrum,
     ite_eq_right one_not_mem_gaussianTwoSpectrum_sq]
+  norm_num
+
+/-- `1+i ∈ (1+i)`。 -/
+theorem gaussianOneAddI_mem_spectrum : gaussianOneAddI ∈ gaussianTwoSpectrum.asIdeal := by
+  rw [gaussianTwoSpectrum_asIdeal]
+  exact Ideal.mem_span_singleton.mpr ⟨1, by ring⟩
+
+/-- `1+i ∉ (1+i)²`；否则约去一个 `1+i` 就会迫使它成为单位。 -/
+theorem gaussianOneAddI_not_mem_spectrum_sq :
+    gaussianOneAddI ∉ gaussianTwoSpectrum.asIdeal ^ 2 := by
+  rw [gaussianTwoSpectrum_asIdeal, Ideal.span_singleton_pow]
+  intro h
+  obtain ⟨z, hz⟩ := Ideal.mem_span_singleton.mp h
+  have hzero : gaussianOneAddI * (gaussianOneAddI * z - 1) = 0 := by
+    calc
+      gaussianOneAddI * (gaussianOneAddI * z - 1) =
+          gaussianOneAddI ^ 2 * z - gaussianOneAddI := by ring
+      _ = 0 := by rw [← hz]; ring
+  have hone : gaussianOneAddI * z - 1 = 0 :=
+    (mul_eq_zero.mp hzero).resolve_left gaussianOneAddI_ne_zero
+  have hprod : gaussianOneAddI * z = 1 := sub_eq_zero.mp hone
+  exact gaussian_prime_one_add_i.not_isUnit
+    (isUnit_iff_dvd_one.mpr ⟨z, hprod.symm⟩)
+
+/-- `(1+i)² ∈ (1+i)²`。 -/
+theorem gaussianOneAddI_sq_mem_spectrum_sq :
+    gaussianOneAddI ^ 2 ∈ gaussianTwoSpectrum.asIdeal ^ 2 := by
+  rw [gaussianTwoSpectrum_asIdeal, Ideal.span_singleton_pow]
+  exact Ideal.mem_span_singleton.mpr ⟨1, by ring⟩
+
+/-- `h=1+i∈P\P²`：两个坏类不同，好类有 `2` 个。 -/
+theorem gaussian_card_squarefreePairLocal_oneAddI :
+    Nat.card (SquarefreePairLocal gaussianTwoSpectrum.asIdeal gaussianOneAddI) = 2 := by
+  rw [card_squarefreePairLocal_eq_sq_sub_two_of_mem_not_mem_sq
+    gaussianTwoSpectrum gaussianOneAddI_mem_spectrum
+    gaussianOneAddI_not_mem_spectrum_sq, natCard_quotient_gaussianTwoSpectrum]
+  norm_num
+
+/-- `h=(1+i)²∈P²`：两个坏类重合，好类有 `3` 个。 -/
+theorem gaussian_card_squarefreePairLocal_oneAddI_sq :
+    Nat.card (SquarefreePairLocal gaussianTwoSpectrum.asIdeal (gaussianOneAddI ^ 2)) = 3 := by
+  rw [card_squarefreePairLocal_eq_sq_sub_one_of_mem_sq
+    gaussianTwoSpectrum gaussianOneAddI_sq_mem_spectrum_sq,
+    natCard_quotient_gaussianTwoSpectrum]
   norm_num
 
 end GaussianIntegers
