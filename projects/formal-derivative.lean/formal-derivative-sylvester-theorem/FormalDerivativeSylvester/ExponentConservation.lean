@@ -116,6 +116,13 @@ theorem multiplicity_Q_of_geomSum_eq_three_pow
   rw [hEq]
   exact multiplicity_Q_three_pow hQ hQM hR hRM hS hSM hQR hQS hRS u v w
 
+/-- 完全性结构可沿候选多项式的等式传输。 -/
+theorem OddPerfectPolynomial.cast {F G : F2Poly} {hF : F ≠ 0} {hG : G ≠ 0}
+    (hFG : F = G) (hPerfect : OddPerfectPolynomial F hF) :
+    OddPerfectPolynomial G hG := by
+  subst G
+  exact hPerfect
+
 /-- 因子和只依赖多项式本身，非零证明与乘积结合方式不影响结果。 -/
 theorem monicDivisorSum_congr_poly {A B : F2Poly} (hA0 : A ≠ 0) (hB0 : B ≠ 0)
     (hAB : A = B) : monicDivisorSum A hA0 = monicDivisorSum B hB0 := by
@@ -207,6 +214,66 @@ theorem exponent_conservation_P_of_oddPerfect_four_pow
     multiplicity_P_three_pow hP hPM hQ hQM hR hRM hS hSM hPQ hPR hPS b c d,
     add_zero, multiplicity_eq_zero_of_not_dvd (not_dvd_geomSum_self hP a), zero_add] at hmult
   exact hmult.symm
+
+/-- `Q` 素位的指数守恒。 -/
+theorem exponent_conservation_Q_of_oddPerfect_four_pow
+    (a b c d : ℕ) {hF : P ^ a * (Q ^ b * R ^ c * S ^ d) ≠ 0}
+    (hPerfect : OddPerfectPolynomial (P ^ a * (Q ^ b * R ^ c * S ^ d)) hF)
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S) :
+    b = multiplicity Q (geomSum P a) +
+      multiplicity Q (geomSum R c) + multiplicity Q (geomSum S d) := by
+  let G := Q ^ b * (P ^ a * R ^ c * S ^ d)
+  have hFG : P ^ a * (Q ^ b * R ^ c * S ^ d) = G := by ring
+  have hG0 : G ≠ 0 := fun hz => hF (hFG.trans hz)
+  have hPG : OddPerfectPolynomial G hG0 := hPerfect.cast hFG
+  exact exponent_conservation_P_of_oddPerfect_four_pow b a c d hPG
+    hQ hQM hP hPM hR hRM hS hSM
+    (fun h => hPQ h.symm) hQR hQS hPR hPS hRS
+
+/-- `R` 素位的指数守恒。 -/
+theorem exponent_conservation_R_of_oddPerfect_four_pow
+    (a b c d : ℕ) {hF : P ^ a * (Q ^ b * R ^ c * S ^ d) ≠ 0}
+    (hPerfect : OddPerfectPolynomial (P ^ a * (Q ^ b * R ^ c * S ^ d)) hF)
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S) :
+    c = multiplicity R (geomSum P a) +
+      multiplicity R (geomSum Q b) + multiplicity R (geomSum S d) := by
+  let G := R ^ c * (P ^ a * Q ^ b * S ^ d)
+  have hFG : P ^ a * (Q ^ b * R ^ c * S ^ d) = G := by ring
+  have hG0 : G ≠ 0 := fun hz => hF (hFG.trans hz)
+  have hPG : OddPerfectPolynomial G hG0 := hPerfect.cast hFG
+  exact exponent_conservation_P_of_oddPerfect_four_pow c a b d hPG
+    hR hRM hP hPM hQ hQM hS hSM
+    (fun h => hPR h.symm) (fun h => hQR h.symm) hRS hPQ hPS hQS
+
+/-- `S` 素位的指数守恒。 -/
+theorem exponent_conservation_S_of_oddPerfect_four_pow
+    (a b c d : ℕ) {hF : P ^ a * (Q ^ b * R ^ c * S ^ d) ≠ 0}
+    (hPerfect : OddPerfectPolynomial (P ^ a * (Q ^ b * R ^ c * S ^ d)) hF)
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S) :
+    d = multiplicity S (geomSum P a) +
+      multiplicity S (geomSum Q b) + multiplicity S (geomSum R c) := by
+  let G := S ^ d * (P ^ a * Q ^ b * R ^ c)
+  have hFG : P ^ a * (Q ^ b * R ^ c * S ^ d) = G := by ring
+  have hG0 : G ≠ 0 := fun hz => hF (hFG.trans hz)
+  have hPG : OddPerfectPolynomial G hG0 := hPerfect.cast hFG
+  exact exponent_conservation_P_of_oddPerfect_four_pow d a b c hPG
+    hS hSM hP hPM hQ hQM hR hRM
+    (fun h => hPS h.symm) (fun h => hQS h.symm) (fun h => hRS h.symm) hPQ hPR hQR
 
 /-- 一般有限乘积的重数加法，用于逐条读取四个局部和。 -/
 theorem multiplicity_mul_three (X : F2Poly) (hX : Irreducible X)
