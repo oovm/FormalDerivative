@@ -205,4 +205,27 @@ theorem P_monic_degree_sub_one (H Q : (ZMod 3)[X]) (h : ℕ)
   show (H ^ 3 - Q).coeff (H ^ 3 - Q).natDegree = 1
   rw [hdegP, hlead]
 
+/-- **迹为 1 给出合法高次端**：$n=3^k$、$\operatorname{Tr}(\beta)=1$ 时 $\minpoly\beta$ 首一不可约、恰 $n$ 次。 -/
+theorem minpoly_monic_irreducible_of_trace_one {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k)
+    (β : FiniteField.Extension (ZMod 3) 3 n)
+    (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1) :
+    (minpoly (ZMod 3) β).Monic ∧ Irreducible (minpoly (ZMod 3) β) ∧
+      (minpoly (ZMod 3) β).natDegree = n := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  haveI : NeZero n := ⟨by rw [hn]; exact pow_ne_zero _ (by norm_num : (3 : ℕ) ≠ 0)⟩
+  exact ⟨minpoly.monic (IsIntegral.of_finite (ZMod 3) β),
+    minpoly.irreducible (IsIntegral.of_finite (ZMod 3) β),
+    degree_eq_of_trace_one hk hn β htr⟩
+
+/-- **有效高次端 ⟹ 相邻窗口表示**：给定首一不可约 $n=3h$ 次 $Q$ 且 $Q.\text{nextCoeff}=-1$，
+若 $P=H^3-Q$ 不可约，则 $P+Q=H^3$ 是 $(n-1,n)$ 双不可约表示。 -/
+theorem cube_window_of_valid_highEnd (H Q : (ZMod 3)[X]) (h : ℕ)
+    (hH : H.Monic) (hdeg : H.natDegree = h) (hh : 0 < h)
+    (hQ : Irreducible Q) (hQm : Q.Monic) (hQdeg : Q.natDegree = 3 * h) (hQnext : Q.nextCoeff = -1)
+    (hP : Irreducible (H ^ 3 - Q)) :
+    ∃ P Qp : (ZMod 3)[X], Irreducible P ∧ Irreducible Qp ∧ P.natDegree = 3 * h - 1 ∧
+      Qp.natDegree = 3 * h ∧ P + Qp = H ^ 3 := by
+  obtain ⟨hPm, hPdeg⟩ := P_monic_degree_sub_one H Q h hH hdeg hh hQm hQdeg hQnext
+  exact ⟨H ^ 3 - Q, Q, hP, hQ, hPdeg, hQdeg, by abel⟩
+
 end FormalDerivativeParity
