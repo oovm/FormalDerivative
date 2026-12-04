@@ -1744,6 +1744,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.card_pow_fiber_eq_one
 #print axioms FormalDerivativeRiemann.Kummer.NaffK_m_eq_card_of_coprime
 
+-- 一般 m 的 m 列权重与循环卷积（逻辑块 S60）
+#print axioms FormalDerivativeRiemann.Kummer.kummerDPow_eq_zero
+#print axioms FormalDerivativeRiemann.Kummer.kummerDPow_eq_one
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_Dpow_mul_mul_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_conv_le
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
