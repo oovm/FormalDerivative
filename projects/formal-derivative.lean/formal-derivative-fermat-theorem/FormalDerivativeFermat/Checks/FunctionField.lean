@@ -70,6 +70,7 @@ import FormalDerivative.Algebra.FunctionFieldDiscriminantDegree
 import FormalDerivative.Algebra.FunctionFieldInfinityIdealQuotientDegree
 import FormalDerivative.Algebra.FunctionFieldTwoChartEuler
 import FormalDerivative.Algebra.FunctionFieldInfinityZeroPart
+import FormalDerivative.Algebra.FunctionFieldTwoChartSmith
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -601,3 +602,7 @@ open FormalDerivative
 
 #print axioms infinityEinftySharp_eq_differentZeroPart_sub
 #print axioms infinityDivisorDegree_principalZeroPart
+/-! ## Laurent 坐标嵌入 -/
+
+#print axioms TwoChartSmith.laurentToRatFunc_injective
+#print axioms TwoChartSmith.mem_range_laurentToRatFunc_iff
