@@ -63,6 +63,7 @@ import FormalDerivative.Algebra.FunctionFieldInfinityDiscriminant
 import FormalDerivative.Algebra.FunctionFieldInfinityDifferentDiscriminantBridge
 import FormalDerivative.Algebra.FunctionFieldInfinityDifferentRelNorm
 import FormalDerivative.Algebra.FunctionFieldInfinityRelNormDegree
+import FormalDerivative.Algebra.FunctionFieldLatticeIndex
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -558,3 +559,8 @@ open FormalDerivative
 #print axioms exists_degY_relNorm_infinityDifferentIdeal_eq_infinityDivisorDegree
 #print axioms exists_degY_relNorm_infinityDifferentIdeal_eq_fullDivisorDegree_embDomain_inr
 #print axioms exists_natDegree_pullback_relNorm_infinityDifferentIdeal
+/-! ## 一般格指数与判别式次数（T42） -/
+
+#print axioms finrank_quotient_eq_natDegree_det
+#print axioms finrank_traceDual_quotient_eq_natDegree_discA
+#print axioms finrank_differentInverse_quotient_eq_natDegree_discA
