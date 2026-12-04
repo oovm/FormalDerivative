@@ -93,6 +93,67 @@ theorem X_sq_mem_f2XSpectrum_sq : Polynomial.X ^ 2 ∈ f2XSpectrum.asIdeal ^ 2 :
   rw [f2XSpectrum_asIdeal, Ideal.span_singleton_pow]
   exact Ideal.mem_span_singleton.mpr ⟨1, by ring⟩
 
+/-- 商环 `F₂[T]/(T²)` 的投影。 -/
+noncomputable def f2ModXsq : Polynomial (ZMod 2) →+*
+    Polynomial (ZMod 2) ⧸ f2XSpectrum.asIdeal ^ 2 :=
+  Ideal.Quotient.mk _
+
+/-- `X+1∉(X²)`，因为其常数项为 `1`。 -/
+theorem X_add_one_not_mem_f2XSpectrum_sq :
+    Polynomial.X + 1 ∉ f2XSpectrum.asIdeal ^ 2 := by
+  rw [f2XSpectrum_asIdeal, Ideal.span_singleton_pow]
+  intro h
+  have hdvd : Polynomial.X ^ 2 ∣ Polynomial.X + 1 := Ideal.mem_span_singleton.mp h
+  have hc := Polynomial.X_pow_dvd_iff.mp hdvd 0 (by norm_num)
+  simp at hc
+
+/-- 模 `X²` 时，`T` 是好类：`T≠0` 且 `T+1≠0`。 -/
+theorem f2_X_mod_sq_good :
+    f2ModXsq Polynomial.X ≠ 0 ∧ f2ModXsq Polynomial.X + f2ModXsq 1 ≠ 0 := by
+  constructor
+  · exact Ideal.Quotient.eq_zero_iff_mem.not.mpr X_not_mem_f2XSpectrum_sq
+  · have heq : f2ModXsq Polynomial.X + f2ModXsq 1 = f2ModXsq (Polynomial.X + 1) :=
+      (f2ModXsq.map_add _ _).symm
+    rw [heq]
+    exact Ideal.Quotient.eq_zero_iff_mem.not.mpr X_add_one_not_mem_f2XSpectrum_sq
+
+/-- 模 `X²` 时，`T+1` 是好类：它本身非零，加 `1` 后为 `T`，也非零。 -/
+theorem f2_X_add_one_mod_sq_good :
+    f2ModXsq (Polynomial.X + 1) ≠ 0 ∧
+      f2ModXsq (Polynomial.X + 1) + f2ModXsq 1 ≠ 0 := by
+  constructor
+  · exact Ideal.Quotient.eq_zero_iff_mem.not.mpr X_add_one_not_mem_f2XSpectrum_sq
+  · have heq : f2ModXsq (Polynomial.X + 1) + f2ModXsq 1 = f2ModXsq Polynomial.X := by
+      rw [← f2ModXsq.map_add]
+      congr 1
+      exact add_assoc _ _ _ |>.trans (by rw [CharTwo.add_self_eq_zero 1, add_zero])
+    rw [heq]
+    exact Ideal.Quotient.eq_zero_iff_mem.not.mpr X_not_mem_f2XSpectrum_sq
+
+/-- 两个候选类 `T`、`T+1` 不同，因为其差为 `1∉(X²)`。 -/
+theorem f2_X_mod_sq_ne_X_add_one_mod_sq :
+    f2ModXsq Polynomial.X ≠ f2ModXsq (Polynomial.X + 1) := by
+  intro h
+  have hmem : Polynomial.X - (Polynomial.X + 1) ∈ f2XSpectrum.asIdeal ^ 2 :=
+    Ideal.Quotient.eq.mp h
+  have hone : (1 : Polynomial (ZMod 2)) ∈ f2XSpectrum.asIdeal ^ 2 := by
+    have heq : Polynomial.X - (Polynomial.X + 1) = (1 : Polynomial (ZMod 2)) := by
+      rw [sub_eq_add_neg, CharTwo.neg_eq]
+      rw [← add_assoc, CharTwo.add_self_eq_zero Polynomial.X, zero_add]
+    rwa [heq] at hmem
+  exact one_not_mem_f2XSpectrum_sq hone
+
+/-- **独立枚举：** `h=1` 时全部局部好类恰好是 `T` 与 `T+1` 两类。 -/
+theorem f2_squarefreePairLocal_one_eq_X_or_X_add_one :
+    letI : Ring.HasFiniteQuotients (ZMod 2)[X] := polynomial_hasFiniteQuotients (ZMod 2)
+    ∀ a : SquarefreePairLocal f2XSpectrum.asIdeal 1,
+      a.1 = f2ModXsq Polynomial.X ∨ a.1 = f2ModXsq (Polynomial.X + 1) := by
+  letI : Ring.HasFiniteQuotients (ZMod 2)[X] := polynomial_hasFiniteQuotients (ZMod 2)
+  exact squarefreePairLocal_eq_pair_of_card_two f2XSpectrum
+    (f2ModXsq Polynomial.X) (f2ModXsq (Polynomial.X + 1))
+    f2_X_mod_sq_good f2_X_add_one_mod_sq_good f2_X_mod_sq_ne_X_add_one_mod_sq
+    f2_card_squarefreePairLocal_X_one
+
 /-- `h=X∈(X)\(X)²`：坏类不同，好类有 `2` 个。 -/
 theorem f2_card_squarefreePairLocal_X :
     Nat.card (SquarefreePairLocal f2XSpectrum.asIdeal Polynomial.X) = 2 := by
