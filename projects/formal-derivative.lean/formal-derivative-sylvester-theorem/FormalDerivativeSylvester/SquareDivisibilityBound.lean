@@ -138,6 +138,24 @@ theorem exponent_le_one_of_geomSum_eq_three_pow_same_degree
       hP hPM hS hSM hPS hPSdeg n hn hSsqS
   exact ⟨hQbound, hRbound, hSbound⟩
 
+/-- 二次局部和的三个右侧指数至多一。 -/
+theorem exponent_le_one_of_geomSum_two_eq_three_pow_same_degree
+    {P Q R S : F2Poly} {u v w : ℕ}
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hPQdeg : P.natDegree = Q.natDegree)
+    (hPRdeg : P.natDegree = R.natDegree)
+    (hPSdeg : P.natDegree = S.natDegree)
+    (hEq : geomSum P 2 = Q ^ u * R ^ v * S ^ w) :
+    u ≤ 1 ∧ v ≤ 1 ∧ w ≤ 1 := by
+  have hEq' : geomSum P (2 * 1) = Q ^ u * R ^ v * S ^ w := by
+    simpa using hEq
+  exact exponent_le_one_of_geomSum_eq_three_pow_same_degree
+    hP hPM hQ hQM hR hRM hS hSM hPQ hPR hPS hPQdeg hPRdeg hPSdeg (by omega) hEq'
+
 /-- 同度局部方程迫使原指数 `2n` 中的 `n=1`。 -/
 theorem exponent_n_eq_one_of_geomSum_eq_three_pow_same_degree
     {P Q R S : F2Poly} {n u v w : ℕ}

@@ -10,6 +10,7 @@ import FormalDerivativeSylvester.FourPrimeArithmetic
 import FormalDerivativeSylvester.DerivativeDegreeBounds
 import FormalDerivativeSylvester.SameDegreeReciprocity
 import FormalDerivativeSylvester.SquareDivisibilityBound
+import FormalDerivativeSylvester.FourSquareCase
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
