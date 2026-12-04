@@ -149,4 +149,60 @@ theorem degree_eq_of_trace_one {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k)
     rw [this, hm3, zero_mul]
   exact hsum_ne hzero
 
+/-- **立方的次首项为零**：$\mathbb F_3$ 上首一 $H$ 满足 $(H^3).\text{nextCoeff}=0$（因 $3=0$）。 -/
+theorem cube_nextCoeff_eq_zero (H : (ZMod 3)[X]) (hH : H.Monic) : (H ^ 3).nextCoeff = 0 := by
+  rw [hH.nextCoeff_pow 3, nsmul_eq_mul, ZMod.natCast_self 3, zero_mul]
+
+/-- **首一同次两式，次首项相减非零，则差次数降一且首项为该差**。 -/
+private theorem sub_natDegree_pred {R : Type*} [Field R] {f g : R[X]} {d : ℕ}
+    (hf : f.Monic) (hg : g.Monic) (hfd : f.natDegree = d) (hgd : g.natDegree = d) (hd : 0 < d)
+    (hne : f.nextCoeff - g.nextCoeff ≠ 0) :
+    (f - g).natDegree = d - 1 ∧ (f - g).coeff (d - 1) = f.nextCoeff - g.nextCoeff := by
+  have hc : (f - g).coeff (d - 1) = f.nextCoeff - g.nextCoeff := by
+    rw [coeff_sub]
+    have h1 : f.coeff (d - 1) = f.nextCoeff := by
+      rw [nextCoeff_of_natDegree_pos (by rw [hfd]; exact hd), hfd]
+    have h2 : g.coeff (d - 1) = g.nextCoeff := by
+      rw [nextCoeff_of_natDegree_pos (by rw [hgd]; exact hd), hgd]
+    rw [h1, h2]
+  have htop : ∀ m, d ≤ m → (f - g).coeff m = 0 := by
+    intro m hm
+    rcases Nat.eq_or_lt_of_le hm with rfl | hlt
+    · have hfc : f.coeff d = 1 := by rw [← hfd]; exact hf.coeff_natDegree
+      have hgc : g.coeff d = 1 := by rw [← hgd]; exact hg.coeff_natDegree
+      rw [coeff_sub, hfc, hgc, sub_self]
+    · rw [coeff_sub, coeff_eq_zero_of_natDegree_lt (by rw [hfd]; omega),
+        coeff_eq_zero_of_natDegree_lt (by rw [hgd]; omega), sub_zero]
+  have hle : (f - g).natDegree ≤ d - 1 := by
+    rw [natDegree_le_iff_coeff_eq_zero]
+    intro m hm
+    exact htop m (by omega)
+  have hge : d - 1 ≤ (f - g).natDegree := by
+    apply Nat.le_of_not_lt
+    intro hlt
+    have hz := coeff_eq_zero_of_natDegree_lt hlt
+    rw [hc] at hz
+    exact hne hz
+  exact ⟨Nat.le_antisymm hle hge, hc⟩
+
+/-- **$P = H^3 - Q$ 自动首一、恰 $n-1$ 次**：$Q$ 首一 $n=3h$ 次、次首项 $-1$；$H$ 首一 $h$ 次。 -/
+theorem P_monic_degree_sub_one (H Q : (ZMod 3)[X]) (h : ℕ)
+    (hH : H.Monic) (hdeg : H.natDegree = h) (hh : 0 < h)
+    (hQ : Q.Monic) (hQdeg : Q.natDegree = 3 * h) (hQnext : Q.nextCoeff = -1) :
+    (H ^ 3 - Q).Monic ∧ (H ^ 3 - Q).natDegree = 3 * h - 1 := by
+  have hH3 : (H ^ 3).Monic := hH.pow 3
+  have hnd : (H ^ 3).natDegree = 3 * h := by
+    rw [natDegree_pow, hdeg]
+  have hne : (H ^ 3).nextCoeff - Q.nextCoeff ≠ 0 := by
+    rw [cube_nextCoeff_eq_zero H hH, hQnext]
+    simp
+  obtain ⟨hdegP, hcoeffP⟩ :=
+    sub_natDegree_pred hH3 hQ hnd hQdeg (by omega) hne
+  refine ⟨?_, hdegP⟩
+  have hlead : (H ^ 3 - Q).coeff (3 * h - 1) = 1 := by
+    rw [hcoeffP, cube_nextCoeff_eq_zero H hH, hQnext]
+    simp
+  show (H ^ 3 - Q).coeff (H ^ 3 - Q).natDegree = 1
+  rw [hdegP, hlead]
+
 end FormalDerivativeParity
