@@ -154,6 +154,67 @@ theorem eq_three_pow_of_support_subset
     prod_replicate, prod_replicate, prod_replicate] at hlead
   exact ⟨u, v, w, hlead.symm⟩
 
+/-- 规范支撑只含四个互异首一不可约因子时，多项式是这四个素幂的乘积。 -/
+theorem eq_four_pow_of_support_subset
+    (hP : Irreducible P) (hPM : P.Monic)
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S)
+    (hF0 : G ≠ 0) (hGM : G.Monic)
+    (hsupport : ∀ X ∈ normalizedFactors G, X = P ∨ X = Q ∨ X = R ∨ X = S) :
+    ∃ a b c d : ℕ, G = P ^ a * (Q ^ b * R ^ c * S ^ d) := by
+  let a := count P (normalizedFactors G)
+  let b := count Q (normalizedFactors G)
+  let c := count R (normalizedFactors G)
+  let d := count S (normalizedFactors G)
+  have hrep : normalizedFactors G =
+      replicate a P + replicate b Q + replicate c R + replicate d S := by
+    apply Multiset.ext.mpr
+    intro X
+    by_cases hXP : X = P
+    · subst X
+      have hQP : Q ≠ P := fun h => hPQ h.symm
+      have hRP : R ≠ P := fun h => hPR h.symm
+      have hSP : S ≠ P := fun h => hPS h.symm
+      simp [a, b, c, d, count_add, count_replicate, hQP, hRP, hSP]
+    · by_cases hXQ : X = Q
+      · subst X
+        have hPQ' : P ≠ Q := hPQ
+        have hRQ : R ≠ Q := fun h => hQR h.symm
+        have hSQ : S ≠ Q := fun h => hQS h.symm
+        simp [a, b, c, d, count_add, count_replicate, hPQ', hRQ, hSQ]
+      · by_cases hXR : X = R
+        · subst X
+          have hPR' : P ≠ R := hPR
+          have hQR' : Q ≠ R := hQR
+          have hSR : S ≠ R := fun h => hRS h.symm
+          simp [a, b, c, d, count_add, count_replicate, hPR', hQR', hSR]
+        · by_cases hXS : X = S
+          · subst X
+            simp [a, b, c, d, count_add, count_replicate, hPS, hQS, hRS]
+          · have hnot : X ∉ normalizedFactors G := by
+              intro hmem
+              rcases hsupport X hmem with h | h | h | h
+              · exact hXP h
+              · exact hXQ h
+              · exact hXR h
+              · exact hXS h
+            have hPX : P ≠ X := fun h => hXP h.symm
+            have hQX : Q ≠ X := fun h => hXQ h.symm
+            have hRX : R ≠ X := fun h => hXR h.symm
+            have hSX : S ≠ X := fun h => hXS h.symm
+            rw [count_eq_zero.mpr hnot]
+            simp [a, b, c, d, count_add, count_replicate, hPX, hQX, hRX, hSX]
+  have hlead := leadingCoeff_mul_prod_normalizedFactors G
+  rw [hGM.leadingCoeff, C_1, one_mul, hrep, prod_add, prod_add, prod_add,
+    prod_replicate, prod_replicate, prod_replicate, prod_replicate] at hlead
+  refine ⟨a, b, c, d, ?_⟩
+  have hpow : P ^ a * Q ^ b * R ^ c * S ^ d =
+      P ^ a * (Q ^ b * R ^ c * S ^ d) := by ring
+  exact hlead.symm.trans hpow
+
 /-- 四素幂完全式中，`S(P,a)` 只能由其余三个素位的幂组成。 -/
 theorem exists_geomSum_eq_three_pow_of_oddPerfect_four_pow
     {P Q R S : F2Poly} (a b c d : ℕ)
