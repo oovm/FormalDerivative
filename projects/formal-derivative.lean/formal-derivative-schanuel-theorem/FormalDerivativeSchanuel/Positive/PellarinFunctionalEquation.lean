@@ -1,4 +1,6 @@
+import FormalDerivativeSchanuel.Positive.PellarinConvergence
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
+import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
 
 /-!
@@ -162,5 +164,23 @@ theorem exists_normalized_linear_relation_of_pellarin
       hpole htθ hcont hsum) j hj
 
 end PellarinDiff
+
+namespace OmegaGen
+
+variable (F : Type*) [Field F] [Fintype F]
+
+open FormalDerivativeSchanuel.Positive.PellarinDiff
+open scoped Topology
+
+/-- `frobK` 把 `θ^{q^j}` 送到 `θ^{q^{j+1}}`。 -/
+theorem frobK_thetaG_pow_card (j : ℕ) :
+    frobK F ((thetaG F) ^ (Fintype.card F ^ j))
+      = (thetaG F) ^ (Fintype.card F ^ (j + 1)) := by
+  rw [map_pow, frobK_thetaG F, ← pow_mul]
+  congr 1
+  rw [pow_succ]
+  ring
+
+end OmegaGen
 end Positive
 end FormalDerivativeSchanuel

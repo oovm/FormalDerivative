@@ -1435,3 +1435,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.residue_term_first_eq_neg_pow_logCoeff
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_firstPoleResidueSeries
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_firstPoleResidueSeries_eq_pow
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tsum_firstPoleResidueSeries_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.firstPoleResidue_uG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.firstPoleResidue_wG_ne_zero
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.frobK_thetaG_pow_card
