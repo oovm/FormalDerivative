@@ -1,3 +1,4 @@
+import FormalDerivativeSchanuel.FieldTrdeg
 import FormalDerivativeSchanuel.Positive.CarlitzSchanuelBinaryG
 
 /-!
@@ -34,38 +35,8 @@ variable (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
 theorem card_le_trdeg_adjoin_range_G {n : ℕ} {z : Fin n → LaurentSeries F}
     (h : AlgebraicIndependent (KAdjoinG F) z) :
     (n : Cardinal) ≤ Algebra.trdeg (KAdjoinG F)
-      ↥(IntermediateField.adjoin (KAdjoinG F) (Set.range z)) := by
-  have hinj : Function.Injective z := h.injective
-  let A : IntermediateField (KAdjoinG F) (LaurentSeries F) :=
-    IntermediateField.adjoin (KAdjoinG F) (Set.range z)
-  let v : Fin n → A := fun i =>
-    ⟨z i, IntermediateField.subset_adjoin _ _ (Set.mem_range_self i)⟩
-  have hv_inj : Function.Injective v := by
-    intro i j hij
-    exact hinj (congrArg Subtype.val hij)
-  have hcomp : AlgebraicIndependent (KAdjoinG F)
-      ((fun j : ↥(Set.range v) => (j : LaurentSeries F)) ∘ (Equiv.ofInjective v hv_inj)) := by
-    convert h using 1
-    funext i
-    simp [v, Equiv.ofInjective]
-  have hs' : AlgebraicIndependent (KAdjoinG F)
-      (fun j : ↥(Set.range v) => (j : LaurentSeries F)) :=
-    (algebraicIndependent_equiv (Equiv.ofInjective v hv_inj)).mp hcomp
-  have hs : AlgebraicIndepOn (KAdjoinG F) id (Set.range v) :=
-    AlgebraicIndependent.of_comp (IntermediateField.val A) hs'
-  have h2 : (n : Cardinal) ≤ Cardinal.mk ↥(Set.range v) := by
-    have hinj' : Function.Injective
-        (fun i : Fin n => (⟨v i, Set.mem_range_self i⟩ : ↥(Set.range v))) := by
-      intro i j hij
-      exact hv_inj (Subtype.ext_iff.mp hij)
-    have hle := Cardinal.lift_mk_le_lift_mk_of_injective hinj'
-    rwa [Cardinal.lift_uzero] at hle
-  obtain ⟨t, hst, ht⟩ := exists_isTranscendenceBasis_superset hs
-  have h1 : Cardinal.mk ↥(Set.range v) ≤ Cardinal.mk ↥t := Cardinal.mk_le_mk_of_subset hst
-  have h3 : Cardinal.mk ↥t = Algebra.trdeg (KAdjoinG F) ↥A :=
-    IsTranscendenceBasis.cardinalMk_eq_trdeg ht
-  rw [← h3]
-  exact le_trans h2 h1
+      ↥(IntermediateField.adjoin (KAdjoinG F) (Set.range z)) :=
+  fin_card_le_trdeg_adjoin_range h
 
 /-! ## `n` 元 Schanuel 目标与代数值情形 -/
 
@@ -105,9 +76,7 @@ theorem carlitzSchanuel_conclusion_of_trdeg_G {n : ℕ} {z : Fin n → LaurentSe
     (n : Cardinal) ≤ Algebra.trdeg (KAdjoinG F)
       ↥(IntermediateField.adjoin (KAdjoinG F)
         (Set.range z ∪ Set.range (fun i => expCarlitzEvalG F (z i)))) := by
-  refine h.trans (trdeg_adjoin_le_adjoin_of_subset_G F ?_)
-  intro x hx
-  exact Or.inl hx
+  exact le_trdeg_adjoin_of_subset (fun x hx => Or.inl hx) h
 
 /-! ## 与二元目标的衔接 -/
 
