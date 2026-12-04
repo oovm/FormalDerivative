@@ -1474,4 +1474,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.eventually_v_baseExpPowTerm_lt
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.tendsto_cInfExpTerm_zero
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.summable_cInfExpTerm
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_cInfBaseMap
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_add
+#print axioms FormalDerivativeSchanuel.Positive.OmegaGen.cInfExp_zero
 #print axioms FormalDerivativeSchanuel.Positive.cInf_hasExtension_base
