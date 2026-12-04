@@ -1869,6 +1869,17 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.exists_max_weight_index
 #print axioms FormalDerivativeRiemann.Kummer.exists_WofMColumn_ne_zero_of_pair_inj
 
+-- ParamM 中的 δ 碰撞（逻辑块 S78）
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMOfParam_injective
+#print axioms FormalDerivativeRiemann.Kummer.deltaParamM
+#print axioms FormalDerivativeRiemann.Kummer.exists_collision_paramM
+
+-- 碰撞辅助函数的完整曲线点数界（逻辑块 S79）
+#print axioms FormalDerivativeRiemann.Kummer.kummerAffineCurvePoints
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_sub_param
+#print axioms FormalDerivativeRiemann.Kummer.collision_aux_point_bound
+#print axioms FormalDerivativeRiemann.Kummer.collision_aux_card_le
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
