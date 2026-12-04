@@ -27,3 +27,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.exists_geomSum_eq_three_pow_of_oddPerfect_four_pow
 #print axioms FormalDerivativeSylvester.multiplicity_P_four_pow
 #print axioms FormalDerivativeSylvester.exponent_conservation_P_of_oddPerfect_four_pow
+#print axioms FormalDerivativeSylvester.multiplicity_Q_of_geomSum_eq_three_pow

@@ -70,6 +70,52 @@ theorem multiplicity_P_four_pow
     multiplicity_P_three_pow hP hPM hQ hQM hR hRM hS hSM hPQ hPR hPS b c d,
     add_zero]
 
+/-- 三个互异素幂中，基素数 `Q` 的重数恰为其指数 `u`。 -/
+theorem multiplicity_Q_three_pow
+    (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S)
+    (u v w : ℕ) :
+    multiplicity Q (Q ^ u * R ^ v * S ^ w) = u := by
+  have hQu0 : Q ^ u ≠ 0 := pow_ne_zero u hQ.ne_zero
+  have hRv0 : R ^ v ≠ 0 := pow_ne_zero v hR.ne_zero
+  have hSw0 : S ^ w ≠ 0 := pow_ne_zero w hS.ne_zero
+  have hRS0 : R ^ v * S ^ w ≠ 0 := mul_ne_zero hRv0 hSw0
+  have hQnotR : ¬Q ∣ R := by
+    intro h
+    exact hQR (eq_of_monic_of_associated hQM hRM
+      ((hQ.dvd_irreducible_iff_associated hR).mp h))
+  have hQnotS : ¬Q ∣ S := by
+    intro h
+    exact hQS (eq_of_monic_of_associated hQM hSM
+      ((hQ.dvd_irreducible_iff_associated hS).mp h))
+  have hQnotRv : ¬Q ∣ R ^ v := fun h =>
+    hQnotR ((prime_of_irreducible hQ).dvd_of_dvd_pow h)
+  have hQnotSw : ¬Q ∣ S ^ w := fun h =>
+    hQnotS ((prime_of_irreducible hQ).dvd_of_dvd_pow h)
+  have hQnotRS : ¬Q ∣ R ^ v * S ^ w := by
+    intro h
+    rcases (prime_of_irreducible hQ).dvd_or_dvd h with hR | hS
+    · exact hQnotRv hR
+    · exact hQnotSw hS
+  have hEq : Q ^ u * R ^ v * S ^ w = Q ^ u * (R ^ v * S ^ w) := by ring
+  rw [hEq, polynomialMultiplicity_mul Q hQ hQu0 hRS0,
+    multiplicity_pow_self_of_prime (prime_of_irreducible hQ),
+    multiplicity_eq_zero_of_not_dvd hQnotRS, add_zero]
+
+/-- 若局部和等于 `Q^u R^v S^w`，则 `Q` 的重数就是 `u`。 -/
+theorem multiplicity_Q_of_geomSum_eq_three_pow
+    {P Q R S : F2Poly} {a u v w : ℕ}
+    (hP : Irreducible P) (hQ : Irreducible Q) (hQM : Q.Monic)
+    (hR : Irreducible R) (hRM : R.Monic)
+    (hS : Irreducible S) (hSM : S.Monic)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S)
+    (hEq : geomSum P a = Q ^ u * R ^ v * S ^ w) :
+    multiplicity Q (geomSum P a) = u := by
+  rw [hEq]
+  exact multiplicity_Q_three_pow hQ hQM hR hRM hS hSM hQR hQS hRS u v w
+
 /-- 因子和只依赖多项式本身，非零证明与乘积结合方式不影响结果。 -/
 theorem monicDivisorSum_congr_poly {A B : F2Poly} (hA0 : A ≠ 0) (hB0 : B ≠ 0)
     (hAB : A = B) : monicDivisorSum A hA0 = monicDivisorSum B hB0 := by
