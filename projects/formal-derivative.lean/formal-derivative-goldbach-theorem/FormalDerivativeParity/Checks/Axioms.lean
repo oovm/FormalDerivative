@@ -360,3 +360,4 @@ open FormalDerivativeParity
 #print axioms minpoly_monic_irreducible_of_trace_one
 #print axioms cube_window_of_valid_highEnd
 #print axioms minpoly_nextCoeff_of_trace_one
+#print axioms cube_window_of_trace_one_hit

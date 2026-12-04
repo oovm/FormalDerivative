@@ -256,4 +256,29 @@ theorem minpoly_nextCoeff_of_trace_one {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k)
   simp only [Nat.cast_one, one_mul] at htr2
   exact neg_eq_iff_eq_neg.mp htr2.symm
 
+/-- **立方族相邻窗口归约到单一命中**：$n=3^k$ 时，给定首一 $n/3$ 次 $H$，
+若存在迹为 $1$ 的 $\beta\in\mathbb F_{3^n}$ 使 $H^3-\minpoly\beta$ 不可约，
+则 $H^3$ 有 $(n-1,n)$ 双不可约表示。这把窗口正性彻底归约为「低次端命中」。 -/
+theorem cube_window_of_trace_one_hit {n k : ℕ} (hk : 0 < k) (hn : n = 3 ^ k)
+    (H : (ZMod 3)[X]) (hH : H.Monic) (hdeg : H.natDegree = n / 3)
+    (β : FiniteField.Extension (ZMod 3) 3 n)
+    (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1)
+    (hP : Irreducible (H ^ 3 - minpoly (ZMod 3) β)) :
+    ∃ P Q : (ZMod 3)[X], Irreducible P ∧ Irreducible Q ∧ P.natDegree = n - 1 ∧
+      Q.natDegree = n ∧ P + Q = H ^ 3 := by
+  obtain ⟨hQm, hQ, hQdeg⟩ := minpoly_monic_irreducible_of_trace_one hk hn β htr
+  have hQnext := minpoly_nextCoeff_of_trace_one hk hn β htr
+  have h3dvd : 3 ∣ n := by
+    rw [hn]
+    exact ⟨3 ^ (k - 1), by
+      rw [Nat.mul_comm, ← pow_succ, Nat.sub_add_cancel (by omega : 1 ≤ k)]⟩
+  have h3 : 3 * (n / 3) = n := Nat.mul_div_cancel' h3dvd
+  have hpos : 0 < n / 3 := Nat.div_pos (Nat.le_of_dvd (by
+      rw [hn]
+      exact pow_pos (by norm_num) k) h3dvd) (by norm_num)
+  obtain ⟨P, Qp, hPp, hQp, hPdeg, hQpdeg, hsum⟩ :=
+    cube_window_of_valid_highEnd H (minpoly (ZMod 3) β) (n / 3) hH hdeg hpos hQ hQm
+      (by rw [h3]; exact hQdeg) hQnext hP
+  exact ⟨P, Qp, hPp, hQp, by rw [← h3]; exact hPdeg, by rw [← h3]; exact hQpdeg, hsum⟩
+
 end FormalDerivativeParity
