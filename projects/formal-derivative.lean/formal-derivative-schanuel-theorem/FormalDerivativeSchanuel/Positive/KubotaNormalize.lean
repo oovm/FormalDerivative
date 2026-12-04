@@ -8,7 +8,7 @@ variable {U ι : Type*} [Field U] [Fintype ι] [DecidableEq ι]
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- 两个线性系数的比值满足乘子之比对应的差分方程。 -/
-private theorem ratio_eigen (σ : U ≃+* U) {A c : ι → U} {Q : U}
+theorem ratio_eigen (σ : U ≃+* U) {A c : ι → U} {Q : U}
     (hA : ∀ i, A i ≠ 0) (hc : ∀ i, σ (c i) * A i = Q * c i)
     (j : ι) (hj : c j ≠ 0) (i : ι) :
     σ (c i / c j) = (A j / A i) * (c i / c j) := by
@@ -16,6 +16,68 @@ private theorem ratio_eigen (σ : U ≃+* U) {A c : ι → U} {Q : U}
   rw [map_div₀]
   field_simp [hs, hA i, hj]
   linear_combination c j * hc i - c i * hc j
+
+/-- 已归一化为线性形式的特征多项式可直接得到固定系数关系，不要求 `U` 完美。 -/
+theorem fixed_relation_of_linear_eigen
+    (σ : U ≃+* U) (a q u : U) (B c : ι → U)
+    (ha : a ≠ 0) (j : ι) (hj : c j ≠ 0)
+    (he : IsEigenWith σ (fun _ => a) B q
+      ((∑ i, C (c i) * X i) + C u)) :
+    ∃ (d : ι → U) (u' : U), d j = 1 ∧ (∀ i, σ (d i) = d i) ∧
+      a * u' = σ u' + (∑ i, d i * B i) := by
+  classical
+  have hne (i : ι) : (0 : ι →₀ ℕ) ≠ Finsupp.single i 1 := by
+    intro h
+    have h1 := congrArg (fun m : ι →₀ ℕ => m i) h
+    simp at h1
+  have hLc (i : ι) :
+      (∑ k, C (c k) * X k : MvPolynomial ι U).coeff (Finsupp.single i 1) = c i := by
+    rw [MvPolynomial.coeff_sum, Finset.sum_eq_single i]
+    · rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, if_pos rfl, mul_one]
+    · intro k _ hki
+      rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X,
+        if_neg (by
+          intro hEq
+          rcases (Finsupp.single_eq_single_iff k i 1 1).mp hEq with ⟨hki', _⟩ | ⟨h1, _⟩
+          · exact hki hki'
+          · exact absurd h1 one_ne_zero),
+        mul_zero]
+    · intro hi
+      exact absurd (Finset.mem_univ i) hi
+  have hci : ∀ i, σ (c i) * a = q * c i := by
+    intro i
+    have h := congrArg (fun P : MvPolynomial ι U => P.coeff (Finsupp.single i 1)) he
+    rw [twist_add, twist_C, MvPolynomial.coeff_add, coeff_twist_linear_eq,
+      MvPolynomial.coeff_C, if_neg (hne i), add_zero,
+      MvPolynomial.coeff_C_mul, MvPolynomial.coeff_add, hLc,
+      MvPolynomial.coeff_C, if_neg (hne i), add_zero] at h
+    simpa using h
+  let d := fun i => c i / c j
+  have hd : ∀ i, σ (d i) = d i := by
+    intro i
+    by_cases hi : c i = 0
+    · simp [d, hi]
+    · simpa [d, ha] using ratio_eigen σ (A := fun _ : ι => a) (c := c)
+        (Q := q) (fun _ => ha) hci j hj i
+  have hσc : ∀ i, σ (c i) = d i * σ (c j) := by
+    intro i
+    have hs : σ (c j) ≠ 0 := (map_ne_zero σ).mpr hj
+    have h := hd i
+    change σ (c i / c j) = d i at h
+    rw [map_div₀, div_eq_iff hs] at h
+    exact h
+  have hc := congrArg (MvPolynomial.eval (fun _ : ι => (0 : U))) he
+  rw [twist_add, twist_linear, twist_C] at hc
+  simp [map_sum, lin] at hc
+  have hsum : (∑ i, σ (c i) * B i) = (∑ i, d i * B i) * σ (c j) := by
+    rw [Finset.sum_mul]
+    exact Finset.sum_congr rfl fun i _ => by rw [hσc i]; ring
+  rw [hsum] at hc
+  have hs : σ (c j) ≠ 0 := (map_ne_zero σ).mpr hj
+  refine ⟨d, u / c j, by simp [d, hj], hd, ?_⟩
+  rw [map_div₀]
+  field_simp [hj, hs]
+  linear_combination u * hci j - c j * hc
 
 /-- 命题 1.2 的抽象消元结论。非平凡乘子无特征向量时，须保留最高项权重
 恰等于线性权重的分支。另一分支给出固定系数、同权支撑与非齐次差分关系。 -/

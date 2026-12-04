@@ -83,22 +83,19 @@ theorem linear_add_C_ne_C_of_exists_ne_zero
   rw [if_neg hne] at hcoeff
   exact hj hcoeff
 
-/-- 给定实际仿射差分方程与正幂非共振条件，Kubota 归一化返回固定系数关系。 -/
+/-- 给定实际仿射差分方程，直接返回固定系数关系。 -/
 theorem fixed_relation_of_linear_difference
-    {p : ℕ} [CharP U p] [PerfectField U] [Fact p.Prime]
     (σ : U ≃+* U) (a u : U) (ha : a ≠ 0) (B d : ι → U)
     (hd : ∀ i, σ (d i) = d i)
     (hu : a * u = σ u + ∑ i, d i * B i)
-    (hpos : ∀ (n : ℕ), n ≠ 0 → ∀ x : U, σ x = a ^ n * x → x = 0)
     (j : ι) (hj : d j ≠ 0) :
-    ∃ (j' : ι) (d' : ι → U) (u' : U),
-      d' j' = 1 ∧ (∀ i, σ (d' i) = d' i) ∧
-      u' = σ u' / a + (∑ i, d' i * B i) / a := by
-  let P : MvPolynomial ι U := (∑ i, C (d i) * X i) + C u
-  have he : IsEigenWith σ (fun _ => a) B a P :=
+    ∃ (d' : ι → U) (u' : U),
+      d' j = 1 ∧ (∀ i, σ (d' i) = d' i) ∧
+      a * u' = σ u' + ∑ i, d' i * B i := by
+  have he : IsEigenWith σ (fun _ => a) B a
+      ((∑ i, C (d i) * X i) + C u) :=
     isEigenWith_linear_of_relation σ a u B d hd hu
-  exact fixed_relation_of_common_weight σ a ha B hpos P
-    (linear_add_C_ne_C_of_exists_ne_zero d u j hj) a he
+  exact fixed_relation_of_linear_eigen σ a a u B d ha j hj he
 
 end Kubota
 end FormalDerivativeSchanuel
