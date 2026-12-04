@@ -12,3 +12,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.prime_dvd_absNorm_of_ne_top
 #print axioms FormalDerivativeSylvester.idealNormDivisorSum_modEq_one
 #print axioms FormalDerivativeSylvester.no_normPerfect_ideal_char_two
+#print axioms FormalDerivativeSylvester.normalizedFactors_three_pow
