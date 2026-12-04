@@ -1,5 +1,6 @@
 import FormalDerivativeSchanuel.Positive.CarlitzThetaNonzero
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
+import FormalDerivativeSchanuel.Positive.CarlitzBinaryInstanceG
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
@@ -206,6 +207,73 @@ theorem pellarinLAt_theta (β : LaurentSeries F) :
     pellarinLAt F (thetaG F) β = logCarlitzEval F β := by
   unfold pellarinLAt logCarlitzEval
   exact tsum_congr (interpolationTermAt_theta F β)
+
+/-! ## 两个代数指数值输入的收敛条件 -/
+
+/-- `t=θ` 时 `r=1` 低于所有 `q^{j+1}`。 -/
+theorem theta_exponent_lt_card_pow (j : ℕ) :
+    (1 : ℤ) < ((Fintype.card F ^ (j + 1) : ℕ) : ℤ) := by
+  have hq : 2 ≤ Fintype.card F := two_le_card F
+  have hp : 2 ≤ Fintype.card F ^ (j + 1) := by
+    calc
+      2 ≤ Fintype.card F := hq
+      _ ≤ Fintype.card F ^ (j + 1) :=
+        Nat.le_self_pow (by omega) (Fintype.card F)
+  exact_mod_cast (by omega : 1 < Fintype.card F ^ (j + 1))
+
+/-- `β=1/θ` 的赋值指数 `b=-1` 满足 `(q-1)b<q`。 -/
+theorem neg_one_weight_lt_card :
+    ((Fintype.card F - 1 : ℕ) : ℤ) * (-1) < Fintype.card F := by
+  have hq : 2 ≤ Fintype.card F := two_le_card F
+  have hcast : ((Fintype.card F - 1 : ℕ) : ℤ) = (Fintype.card F : ℤ) - 1 := by omega
+  rw [hcast]
+  omega
+
+/-- `u=1/θ` 的 Pellarin 插值项可和。 -/
+theorem summable_interpolationTermAt_uG :
+    Summable (interpolationTermAt F (thetaG F) (uG F)) := by
+  apply summable_interpolationTermAt F (r := 1) (b := -1)
+  · exact v_thetaG F
+  · exact uG_ne_zero F
+  · exact v_uG_eq F
+  · exact theta_exponent_lt_card_pow F
+  · exact neg_one_weight_lt_card F
+
+/-- `w=1/(θ+1)` 的 Pellarin 插值项可和。 -/
+theorem summable_interpolationTermAt_wG :
+    Summable (interpolationTermAt F (thetaG F) (wG (F := F))) := by
+  apply summable_interpolationTermAt F (r := 1) (b := -1)
+  · exact v_thetaG F
+  · exact wG_ne_zero F
+  · exact v_wG_eq F
+  · exact theta_exponent_lt_card_pow F
+  · exact neg_one_weight_lt_card F
+
+/-- 两个实际输入的无穷插值在 `θ` 分别等于 `lamG₁`、`lamG₂`。 -/
+theorem pellarinLAt_theta_uG :
+    pellarinLAt F (thetaG F) (uG F) = lamG₁ F :=
+  pellarinLAt_theta F (uG F)
+
+/-- 第二个输入的归一化。 -/
+theorem pellarinLAt_theta_wG :
+    pellarinLAt F (thetaG F) (wG (F := F)) = lamG₂ F :=
+  pellarinLAt_theta F (wG (F := F))
+
+/-- `λ₁≠0`，无需调用代数独立性判据。 -/
+theorem lamG₁_ne_zero (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (hf : 1 ≤ f) (hcard : Fintype.card F = p ^ f) : lamG₁ F ≠ 0 := by
+  intro h
+  have hu : uG F = 0 := by
+    rw [← expCarlitzEvalG_lamG₁ F p f hf hcard, h, expCarlitzEvalG_zero]
+  exact uG_ne_zero F hu
+
+/-- `λ₂≠0`，无需调用代数独立性判据。 -/
+theorem lamG₂_ne_zero (p f : ℕ) [Fact (Nat.Prime p)] [CharP F p]
+    (hf : 1 ≤ f) (hcard : Fintype.card F = p ^ f) : lamG₂ F ≠ 0 := by
+  intro h
+  have hw : wG (F := F) = 0 := by
+    rw [← expCarlitzEvalG_lamG₂ F p f hf hcard, h, expCarlitzEvalG_zero]
+  exact wG_ne_zero F hw
 
 end OmegaGen
 end Positive
