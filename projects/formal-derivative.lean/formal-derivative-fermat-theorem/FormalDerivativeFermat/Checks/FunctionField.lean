@@ -64,6 +64,7 @@ import FormalDerivative.Algebra.FunctionFieldInfinityDifferentDiscriminantBridge
 import FormalDerivative.Algebra.FunctionFieldInfinityDifferentRelNorm
 import FormalDerivative.Algebra.FunctionFieldInfinityRelNormDegree
 import FormalDerivative.Algebra.FunctionFieldLatticeIndex
+import FormalDerivative.Algebra.FunctionFieldTwoChartH1
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -564,3 +565,9 @@ open FormalDerivative
 #print axioms finrank_quotient_eq_natDegree_det
 #print axioms finrank_traceDual_quotient_eq_natDegree_discA
 #print axioms finrank_differentInverse_quotient_eq_natDegree_discA
+/-! ## 两图 Čech 模型与算术亏格（T43） -/
+
+#print axioms twoChartH0_ratFunc_finrank
+#print axioms twoChartH1_ratFunc_finrank
+#print axioms twoChartChi_ratFunc
+#print axioms twoChartArithmeticGenus_ratFunc
