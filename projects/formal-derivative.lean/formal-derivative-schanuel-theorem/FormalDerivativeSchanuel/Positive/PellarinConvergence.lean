@@ -174,6 +174,39 @@ theorem summable_interpolationTermAt {t β : LaurentSeries F} {r b : ℤ}
   rw [NonarchimedeanAddGroup.summable_iff_tendsto_cofinite_zero, Nat.cofinite_eq_atTop]
   exact tendsto_interpolationTermAt_zero F ht hβ hvβ hr hb
 
+/-! ## 无穷插值及其在 `t = θ` 的对数归一化 -/
+
+/-- 无穷 Pellarin 插值 `β + ∑_{i≥1} (-1)^i β^{q^i}/D_i(t)`。 -/
+noncomputable def pellarinLAt (t β : LaurentSeries F) : LaurentSeries F :=
+  ∑' i : ℕ, interpolationTermAt F t β i
+
+@[simp]
+theorem interpolationTermAt_zero (t β : LaurentSeries F) :
+    interpolationTermAt F t β 0 = β := by
+  simp [interpolationTermAt, interpolationDenomAt]
+
+/-- 一般分母在 `t=θ` 与既有专用分母一致（仅乘积顺序不同）。 -/
+theorem interpolationDenomAt_theta (i : ℕ) :
+    interpolationDenomAt F (thetaG F) i = carlitzInterpolationDenomG F i := by
+  induction i with
+  | zero => simp [interpolationDenomAt_zero]
+  | succ i ih =>
+      rw [interpolationDenomAt_succ, carlitzInterpolationDenomG_succ, ih]
+      ring
+
+/-- 在 `t=θ`，每个插值项等于 `β^{q^i}/L_i`。 -/
+theorem interpolationTermAt_theta (β : LaurentSeries F) (i : ℕ) :
+    interpolationTermAt F (thetaG F) β i
+      = β ^ (Fintype.card F ^ i) * (carlitzLGen F i)⁻¹ := by
+  rw [interpolationTermAt, interpolationDenomAt_theta]
+  exact pellarinInterpolationTerm_at_theta F β i
+
+/-- **无穷插值在 `t=θ` 就是 Carlitz 对数值** `log_C(β)`。 -/
+theorem pellarinLAt_theta (β : LaurentSeries F) :
+    pellarinLAt F (thetaG F) β = logCarlitzEval F β := by
+  unfold pellarinLAt logCarlitzEval
+  exact tsum_congr (interpolationTermAt_theta F β)
+
 end OmegaGen
 end Positive
 end FormalDerivativeSchanuel
