@@ -2,6 +2,7 @@ import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import FormalDerivativeSchanuel.Positive.RatFuncDegreeEigen
 
 /-!
 # Carlitz–Pellarin 系数域上的 Frobenius 扭转
@@ -266,6 +267,44 @@ theorem coeffRootEquiv_theta_pow (f : ℕ) :
         (algebraMap (ThetaField F) (CoeffAlgebraicClosure F) (theta F) ^ p ^ f) =
       algebraMap (ThetaField F) (CoeffAlgebraicClosure F) (theta F) :=
   coeffRootEquiv_pow F p f _
+
+/-! ## 系数 Frobenius 保持 `t`-次数 -/
+
+open FormalDerivativeSchanuel.Kubota RatFunc
+
+/-- 多项式系数映射保持次数，因为它是系数域上的单射环同态。 -/
+theorem polynomialCoeffFrob_natDegree (q : ℕ) [NeZero q]
+    (P : Polynomial (RatFunc F)) :
+    (polynomialCoeffFrob F q P).natDegree = P.natDegree :=
+  Polynomial.natDegree_map_eq_of_injective (ratFuncThetaPow_injective F q) P
+
+/-- 有理函数系数映射保持 `t` 的整数次数。 -/
+theorem ratFuncCoeffFrob_intDegree (q : ℕ) [NeZero q] (x : RatFunc (RatFunc F)) :
+    intDegree (ratFuncCoeffFrob F q x) = intDegree x := by
+  by_cases hx : x = 0
+  · rw [hx, map_zero, intDegree_zero]
+  · have hnum : x.num ≠ 0 := RatFunc.num_ne_zero hx
+    have hden : x.denom ≠ 0 := x.denom_ne_zero
+    have hmapnum : polynomialCoeffFrob F q x.num ≠ 0 :=
+      Polynomial.map_ne_zero hnum
+    have hmapden : polynomialCoeffFrob F q x.denom ≠ 0 :=
+      Polynomial.map_ne_zero hden
+    rw [← x.num_div_denom, ratFuncCoeffFrob, RatFunc.coe_mapRingHom_eq_coe_map,
+      RatFunc.map_apply_div_ne_zero _ _ _ _ hden]
+    have hmapnum' : algebraMap (Polynomial (RatFunc F)) (RatFunc (RatFunc F))
+        (polynomialCoeffFrob F q x.num) ≠ 0 := by
+      exact RatFunc.algebraMap_ne_zero hmapnum
+    have hmapden' : algebraMap (Polynomial (RatFunc F)) (RatFunc (RatFunc F))
+        (polynomialCoeffFrob F q x.denom) ≠ 0 := by
+      exact RatFunc.algebraMap_ne_zero hmapden
+    rw [intDegree_div hmapnum' hmapden']
+    rw [intDegree_polynomial, intDegree_polynomial, polynomialCoeffFrob_natDegree,
+      polynomialCoeffFrob_natDegree]
+    have hnum' : algebraMap (Polynomial (RatFunc F)) (RatFunc (RatFunc F)) x.num ≠ 0 :=
+      RatFunc.algebraMap_ne_zero hnum
+    have hden' : algebraMap (Polynomial (RatFunc F)) (RatFunc (RatFunc F)) x.denom ≠ 0 :=
+      RatFunc.algebraMap_ne_zero hden
+    rw [intDegree_div hnum' hden', intDegree_polynomial, intDegree_polynomial]
 
 end
 
