@@ -162,6 +162,7 @@ import FormalDerivativeSchanuel.Positive.CarlitzLogBeta
 import FormalDerivativeSchanuel.Positive.CarlitzCoeffTwist
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolation
 import FormalDerivativeSchanuel.Positive.CarlitzInterpolationDiff
+import FormalDerivativeSchanuel.Positive.PellarinConvergence
 import FormalDerivativeSchanuel.Positive.ThetaSeriesEvalG
 import FormalDerivativeSchanuel.Positive.KubotaTwist
 import FormalDerivativeSchanuel.Positive.KubotaNormalize
