@@ -94,6 +94,10 @@ jobs:
             mkdir -p "$dir/.lake"
             cp -al projects/formal-derivative.lean/formal-derivative/.lake/packages "$dir/.lake/packages"
           done
+      - name: Build Sylvester and audit axioms
+        shell: bash
+        working-directory: projects/formal-derivative.lean/formal-derivative-sylvester-theorem
+        run: lake build FormalDerivativeSylvester.Checks
       - name: Build parity
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-goldbach-theorem
@@ -114,7 +118,3 @@ jobs:
         shell: bash
         working-directory: projects/formal-derivative.lean/formal-derivative-collatz-theorem
         run: lake build
-      - name: Build Sylvester and audit axioms
-        shell: bash
-        working-directory: projects/formal-derivative.lean/formal-derivative-sylvester-theorem
-        run: lake build FormalDerivativeSylvester.Checks
