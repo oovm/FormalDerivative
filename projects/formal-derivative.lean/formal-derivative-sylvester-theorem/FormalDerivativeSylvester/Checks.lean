@@ -34,3 +34,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.natDegree_geomSum
 #print axioms FormalDerivativeSylvester.geomSum_eq_three_pow_natDegree
 #print axioms FormalDerivativeSylvester.geomSum_eq_pow_natDegree
+#print axioms FormalDerivativeSylvester.exponent_eq_one_of_same_degree
