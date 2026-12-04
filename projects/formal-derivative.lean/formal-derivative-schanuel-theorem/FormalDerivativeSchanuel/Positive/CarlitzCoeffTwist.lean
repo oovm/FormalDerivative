@@ -306,6 +306,68 @@ theorem ratFuncCoeffFrob_intDegree (q : ℕ) [NeZero q] (x : RatFunc (RatFunc F)
       RatFunc.algebraMap_ne_zero hden
     rw [intDegree_div hnum' hden', intDegree_polynomial, intDegree_polynomial]
 
+/-! ## 取根自同构提升到 `U(t)` -/
+
+/-- 系数自同构在多项式环上的映射。 -/
+def polynomialCoeffMap (f : ℕ) :
+    Polynomial (CoeffAlgebraicClosure F) →+* Polynomial (CoeffAlgebraicClosure F) :=
+  Polynomial.mapRingHom (coeffRootEquiv F p f).toRingHom
+
+/-- 系数自同构在多项式环上的等价。 -/
+def polynomialCoeffEquiv (f : ℕ) :
+    Polynomial (CoeffAlgebraicClosure F) ≃+* Polynomial (CoeffAlgebraicClosure F) :=
+  RingEquiv.ofBijective (polynomialCoeffMap F p f) ⟨
+    Polynomial.map_injective _ (coeffRootEquiv F p f).injective, by
+      intro P
+      refine ⟨P.map (coeffRootEquiv F p f).symm.toRingHom, ?_⟩
+      rw [polynomialCoeffMap]
+      change (P.map (coeffRootEquiv F p f).symm.toRingHom).map
+        (coeffRootEquiv F p f).toRingHom = P
+      rw [Polynomial.map_map]
+      simp⟩
+
+/-- `U(t)` 上的系数取根自同构，固定独立变量 `t`。 -/
+def ratFuncRootEquiv (f : ℕ) :
+    RatFunc (CoeffAlgebraicClosure F) ≃+* RatFunc (CoeffAlgebraicClosure F) :=
+  IsFractionRing.ringEquivOfRingEquiv (polynomialCoeffEquiv F p f)
+
+@[simp]
+theorem ratFuncRootEquiv_algebraMap_polynomial (f : ℕ)
+    (P : Polynomial (CoeffAlgebraicClosure F)) :
+    ratFuncRootEquiv F p f (algebraMap _ _ P) =
+      algebraMap _ _ (polynomialCoeffEquiv F p f P) :=
+  IsFractionRing.ringEquivOfRingEquiv_algebraMap _ P
+
+/-- 取根自同构保持 `t` 的整数次数。 -/
+theorem ratFuncRootEquiv_intDegree (f : ℕ)
+    (x : RatFunc (CoeffAlgebraicClosure F)) :
+    intDegree (ratFuncRootEquiv F p f x) = intDegree x := by
+  by_cases hx : x = 0
+  · rw [hx, map_zero, intDegree_zero]
+  · have hnum : x.num ≠ 0 := RatFunc.num_ne_zero hx
+    have hden : x.denom ≠ 0 := x.denom_ne_zero
+    have hnum' : algebraMap (Polynomial (CoeffAlgebraicClosure F))
+        (RatFunc (CoeffAlgebraicClosure F)) x.num ≠ 0 := RatFunc.algebraMap_ne_zero hnum
+    have hden' : algebraMap (Polynomial (CoeffAlgebraicClosure F))
+        (RatFunc (CoeffAlgebraicClosure F)) x.denom ≠ 0 := RatFunc.algebraMap_ne_zero hden
+    rw [← x.num_div_denom, map_div₀, ratFuncRootEquiv_algebraMap_polynomial,
+      ratFuncRootEquiv_algebraMap_polynomial]
+    have hmapnum : polynomialCoeffEquiv F p f x.num ≠ 0 :=
+      (polynomialCoeffEquiv F p f).map_ne_zero_iff.mpr hnum
+    have hmapden : polynomialCoeffEquiv F p f x.denom ≠ 0 :=
+      (polynomialCoeffEquiv F p f).map_ne_zero_iff.mpr hden
+    have hmapnum' : algebraMap (Polynomial (CoeffAlgebraicClosure F))
+        (RatFunc (CoeffAlgebraicClosure F)) (polynomialCoeffEquiv F p f x.num) ≠ 0 :=
+      RatFunc.algebraMap_ne_zero hmapnum
+    have hmapden' : algebraMap (Polynomial (CoeffAlgebraicClosure F))
+        (RatFunc (CoeffAlgebraicClosure F)) (polynomialCoeffEquiv F p f x.denom) ≠ 0 :=
+      RatFunc.algebraMap_ne_zero hmapden
+    rw [intDegree_div hmapnum' hmapden', intDegree_polynomial, intDegree_polynomial]
+    have hdeg : ∀ P, (polynomialCoeffEquiv F p f P).natDegree = P.natDegree := by
+      intro P
+      exact Polynomial.natDegree_map_eq_of_injective (coeffRootEquiv F p f).injective P
+    rw [hdeg, hdeg, intDegree_div hnum' hden', intDegree_polynomial, intDegree_polynomial]
+
 end
 
 end CarlitzCoeffTwist
