@@ -1723,3 +1723,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.residue_inj_of_le
 #print axioms FormalDerivativeRiemann.residue_inj
 #print axioms FormalDerivativeRiemann.sum_residues
+
+-- 一般 m 参数空间的维数公式（逻辑块 S42）
+#print axioms FormalDerivativeRiemann.g_add_le_of
+#print axioms FormalDerivativeRiemann.sum_divs
+#print axioms FormalDerivativeRiemann.dims_sum_M
