@@ -66,6 +66,7 @@ import FormalDerivative.Algebra.FunctionFieldInfinityRelNormDegree
 import FormalDerivative.Algebra.FunctionFieldLatticeIndex
 import FormalDerivative.Algebra.FunctionFieldTwoChartH1
 import FormalDerivative.Algebra.FunctionFieldIdealQuotientDegree
+import FormalDerivative.Algebra.FunctionFieldDiscriminantDegree
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
 import FormalDerivative.Algebra.FunctionFieldMason
@@ -579,3 +580,8 @@ open FormalDerivative
 #print axioms finrank_quotient_eq_sum_multiplicity
 #print axioms finrank_quotient_eq_natDegree_relNorm
 #print axioms finrank_differentIdeal_quotient_eq_fullDivisorDegree
+/-! ## 一般整基判别式次数 = different 次数（T45） -/
+
+#print axioms finrank_differentInverse_quotient_eq_differentIdeal_quotient
+#print axioms finrank_differentIdeal_quotient_eq_natDegree_discA
+#print axioms natDegree_discA_eq_fullDivisorDegree_differentDivisor
