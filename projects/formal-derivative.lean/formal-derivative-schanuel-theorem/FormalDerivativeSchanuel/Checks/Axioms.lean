@@ -132,6 +132,7 @@ import FormalDerivativeSchanuel.Positive.KubotaProp12
 import FormalDerivativeSchanuel.Positive.KubotaEliminate
 import FormalDerivativeSchanuel.Positive.KubotaNormalize
 import FormalDerivativeSchanuel.Positive.KubotaLinearInstance
+import FormalDerivativeSchanuel.Positive.KubotaEvaluation
 import FormalDerivativeSchanuel.SixExponentials.Basic
 import FormalDerivativeSchanuel.SixExponentials.ExpSum
 import FormalDerivativeSchanuel.SixExponentials.Normalize
@@ -1359,3 +1360,5 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.Kubota.fixed_relation_of_common_weight
 #print axioms FormalDerivativeSchanuel.Kubota.isEigenWith_linear_of_relation
 #print axioms FormalDerivativeSchanuel.Kubota.fixed_relation_of_linear_difference
+#print axioms FormalDerivativeSchanuel.Kubota.aeval_twist_eq_eval₂
+#print axioms FormalDerivativeSchanuel.Kubota.aeval_twist_eq_zero_of_eval₂_eq_zero
