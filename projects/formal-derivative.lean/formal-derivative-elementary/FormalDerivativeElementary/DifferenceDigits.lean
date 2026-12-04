@@ -436,4 +436,31 @@ theorem multiplicity_differenceProduct_digitPoint_eq_balanced_sum
   intro k hk
   rw [residuePairCountAt_digitPoint v hQ e π he0 hπ n k]
 
+/-- 任意有限商 Dedekind 素位上的总存在形式：无需调用者显式提供商环有限实例。 -/
+theorem exists_injective_differenceProduct_balanced_sum
+    [Ring.HasFiniteQuotients R] (v : HeightOneSpectrum R) (n : ℕ) :
+    ∃ a : ℕ → R, Function.Injective a ∧
+      multiplicity v.asIdeal (Ideal.span {differenceProduct (range n) a}) =
+        ∑ k ∈ Ico 1 n, balancedPairLowerBound (Nat.card (R ⧸ v.asIdeal) ^ k) n := by
+  haveI : Finite (R ⧸ v.asIdeal) :=
+    Ring.HasFiniteQuotients.finiteQuotient v.ne_bot
+  haveI : Fintype (R ⧸ v.asIdeal) := Fintype.ofFinite _
+  haveI : Finite (R ⧸ v.asIdeal ^ n) :=
+    Ring.HasFiniteQuotients.finiteQuotient (pow_ne_zero n v.ne_bot)
+  haveI : Fintype (R ⧸ v.asIdeal ^ n) := Fintype.ofFinite _
+  haveI : Nontrivial (R ⧸ v.asIdeal) :=
+    Ideal.Quotient.nontrivial_iff.mpr v.isPrime.ne_top
+  let Q := Nat.card (R ⧸ v.asIdeal)
+  have hQpos : 0 < Q := Nat.card_pos
+  have hQ : 1 < Q := by
+    rw [show Q = Fintype.card (R ⧸ v.asIdeal) from Fintype.card_eq_nat_card.symm]
+    exact Fintype.one_lt_card
+  obtain ⟨π, hπ⟩ := v.intValuation_exists_uniformizer
+  let e : Fin Q ≃ R ⧸ v.asIdeal := zeroResidueEquiv v hQpos
+  have he0 : e (zeroDigit hQpos) = 0 := zeroResidueEquiv_zero v hQpos
+  let a := digitPoint hQ e π
+  refine ⟨a, digitPoint_injective v hQ e π he0 hπ, ?_⟩
+  exact multiplicity_differenceProduct_digitPoint_eq_balanced_sum
+    (n := n) v hQ e π he0 hπ n
+
 end FormalDerivativeElementary
