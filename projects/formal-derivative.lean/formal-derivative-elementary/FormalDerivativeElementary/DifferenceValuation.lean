@@ -123,6 +123,17 @@ theorem multiplicity_differenceProduct {ι : Type*} [LinearOrder ι]
   rw [span_differenceProduct]
   exact multiplicity_prod_pairDifferences v (indexPairs s) a h
 
+/-- **E3 的导数读数展开。** `D_P[(Δ)]` 的系数等于各点对差的权重之和。 -/
+theorem primeIdealWeight_differenceProduct_eq_sum {ι : Type*} [LinearOrder ι]
+    (v : HeightOneSpectrum R) {s : Finset ι} {a : ι → R}
+    (h : ∀ ij ∈ indexPairs s, pairDifference a ij ≠ 0) :
+    primeIdealWeight v (Ideal.span {differenceProduct s a}) =
+      ∑ ij ∈ indexPairs s, primeIdealWeight v (Ideal.span {pairDifference a ij}) := by
+  unfold primeIdealWeight
+  rw [multiplicity_differenceProduct v h]
+  push_cast
+  rfl
+
 /-- 差落入 `P^k` 当且仅当两点在模 `P^k` 下同类。 -/
 theorem pairDifference_mem_pow_iff_residue_eq (v : HeightOneSpectrum R) (k : ℕ)
     (a : ι → R) (ij : ι × ι) :
@@ -230,6 +241,18 @@ theorem multiplicity_differenceProduct_eq_sum_layers {ι : Type*} [LinearOrder �
       apply Finset.sum_congr rfl
       intro k _
       rw [residuePairCountAt, Finset.card_filter]
+
+/-- **导数读数的逐层形式。** 在统一截断 `B` 下，差积权重等于各层同余点对数之和。 -/
+theorem primeIdealWeight_differenceProduct_eq_sum_layers
+    {ι : Type*} [LinearOrder ι] (v : HeightOneSpectrum R)
+    {s : Finset ι} {a : ι → R}
+    (h : ∀ ij ∈ indexPairs s, pairDifference a ij ≠ 0)
+    {B : ℕ} (hB : ∀ ij ∈ indexPairs s,
+      multiplicity v.asIdeal (Ideal.span {pairDifference a ij}) < B) :
+    primeIdealWeight v (Ideal.span {differenceProduct s a}) =
+      ∑ k ∈ Ico 1 B, residuePairCountAt v k s a := by
+  unfold primeIdealWeight
+  exact_mod_cast multiplicity_differenceProduct_eq_sum_layers v h hB
 
 /-- 有限层范围内的最佳下界总和。 -/
 def balancedDifferenceLowerBound (Q n B : ℕ) : ℕ :=
