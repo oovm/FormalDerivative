@@ -1829,6 +1829,13 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.kummerWeight_mulMColumn_single_le_of_ne_zero
 #print axioms FormalDerivativeRiemann.Kummer.exists_sum_mulMColumn_ne_zero_of_weight_gap
 
+-- Frobenius 单项式与一般辅助和非零（逻辑块 S72）
+#print axioms FormalDerivativeRiemann.Kummer.frobM_cfuncMSingle_X_pow
+#print axioms FormalDerivativeRiemann.Kummer.frobMonoB_ne_zero
+#print axioms FormalDerivativeRiemann.Kummer.weight_frobMonoB
+#print axioms FormalDerivativeRiemann.Kummer.WofMColumn_ne_zero_of_max_strictMono
+#print axioms FormalDerivativeRiemann.Kummer.WofMColumn_eq_frobM
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
