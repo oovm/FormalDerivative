@@ -126,7 +126,7 @@ theorem no_oddPerfect_two_pow {a b : ℕ} {hF : P ^ a * Q ^ b ≠ 0}
     (hPerfect : OddPerfectPolynomial (P ^ a * Q ^ b) hF)
     (hP : Irreducible P) (hPM : P.Monic)
     (hQ : Irreducible Q) (hQM : Q.Monic) (hPQ : P ≠ Q)
-    (ha : 0 < a) (hb : 0 < b) : False := by
+    (ha : 0 < a) : False := by
   have hevenA : Even a := by
     have hE := oddPerfect_multiplicity_even hPerfect hP
     rwa [multiplicity_P_two_pow hP hPM hQ hQM hPQ a b] at hE
