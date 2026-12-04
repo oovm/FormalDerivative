@@ -1787,3 +1787,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.kummerRes_map_ringEquiv_pow
 #print axioms FormalDerivativeRiemann.Kummer.AQ_eq_of_map_ringEquiv_pow
 #print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_eq_of_AQ_pow
+
+-- F_q2 上两个三次特征的 L 多项式相同（逻辑块 S55）
+#print axioms FormalDerivativeRiemann.Kummer.frobK2_apply
+#print axioms FormalDerivativeRiemann.Kummer.map_frobK2_map
+#print axioms FormalDerivativeRiemann.Kummer.AQ_eq_sq_of_nonSplit
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_eq_sq_of_nonSplit
