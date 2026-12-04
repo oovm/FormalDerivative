@@ -1794,6 +1794,15 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le
 #print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_cfuncM_le_of_weight
 
+-- 一般 m 的 Frobenius 扭幂与权重控制（逻辑块 S67）
+#print axioms FormalDerivativeRiemann.Kummer.kummerFrob_div_identity
+#print axioms FormalDerivativeRiemann.Kummer.kummerFrob_mod_eq
+#print axioms FormalDerivativeRiemann.Kummer.eval_frob_column_term
+#print axioms FormalDerivativeRiemann.Kummer.cfuncMEval_frobM
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_frobM_le
+#print axioms FormalDerivativeRiemann.Kummer.kummerWeight_frobM_le_of_le
+#print axioms FormalDerivativeRiemann.Kummer.natDegree_normM_frobM_le
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
