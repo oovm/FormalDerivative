@@ -185,7 +185,7 @@ theorem algebraMap_eq_cInfBaseMap (v : Valuation K Γ) :
     algebraMap K (CInfCompletion v) = cInfBaseMap v := rfl
 
 /-- 现有 `k∞=LaurentSeries F` 上的一个具体 `C∞` 候选域。 -/
-noncomputable def carlitzCInf (F : Type u) [Field F] [Fintype F] :=
+noncomputable abbrev carlitzCInf (F : Type u) [Field F] [Fintype F] :=
   CInfCompletion (Valued.v : Valuation (LaurentSeries F) (WithZero (Multiplicative ℤ)))
 
 noncomputable instance carlitzCInf_field (F : Type u) [Field F] [Fintype F] :
@@ -223,8 +223,7 @@ noncomputable def kCInf (F : Type u) [Field F] [Fintype F] :
       Valuation (LaurentSeries F) (WithZero (Multiplicative ℤ)))) (fun c x => by
       change cInfBaseMap _ ((algebraMap F (LaurentSeries F)) c * x)
         = (cInfBaseMap _ ((algebraMap F (LaurentSeries F)) c)) * cInfBaseMap _ x
-      rw [map_mul]
-      rfl))
+      rw [map_mul]))
     (OmegaGen.KAdjoinG F)
 
 /-- **完整 `C∞` 上的 Carlitz–Schanuel 目标形状**：基域是 `k=F(θ)` 的像，
