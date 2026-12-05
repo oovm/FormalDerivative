@@ -628,6 +628,8 @@ open FormalDerivative
 
 #print axioms canonicalDegree_eq_two_mul_genus_sub_two_of_smith
 #print axioms mason_classical_of_smith
+#print axioms canonicalDegree_eq_two_mul_genus_sub_two_of_discriminant
+#print axioms mason_classical_of_discriminant
 #print axioms canonicalDegree_ratFunc
 #print axioms mason_classical_ratFunc_of_twoChartGenus
 /-! ## 实际两图格替换、基准 Euler 与公共 Laurent 开集 -/
