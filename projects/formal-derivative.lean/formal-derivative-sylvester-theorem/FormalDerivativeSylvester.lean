@@ -16,6 +16,7 @@ import FormalDerivativeSylvester.FourPrimeCaseOne
 import FormalDerivativeSylvester.FourLocalSystem
 import FormalDerivativeSylvester.CaseTwoExponents
 import FormalDerivativeSylvester.CaseTwoLargeRow
+import FormalDerivativeSylvester.CaseTwo
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
 import FormalDerivativeSylvester.TwoPrimes
