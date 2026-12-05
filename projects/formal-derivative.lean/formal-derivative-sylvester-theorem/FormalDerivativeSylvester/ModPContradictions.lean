@@ -79,15 +79,20 @@ theorem no_case3A13a_a_one_of_local_eq
     (hQ : Irreducible Q) (hQM : Q.Monic)
     (hPQdeg : P.natDegree = Q.natDegree)
     (hP0 : eval 0 P = 1) (hQ0 : eval 0 Q = 1)
-    (hPdivR : P ∣ R)
+    (hE1 : geomSum P 2 = R)
     (hE2 : geomSum Q 4 = P * S)
     (hE3 : geomSum R 2 = Q * S)
     (hE4 : geomSum S 2 = P * Q ^ 3 * R) : False := by
+  have hPRsub : P ∣ R - 1 := by
+    rw [← hE1, geomSum_two_eq]
+    exact ⟨P + 1, by ring⟩
+  have hPRadd : P ∣ R + 1 := by
+    rwa [← CharTwo.sub_eq_add]
   have hP_GR_sub : P ∣ geomSum R 2 - 1 := by
     rw [geomSum_two_eq]
     have heq : R ^ 2 + R + 1 - 1 = R * (R + 1) := by ring
     rw [heq]
-    exact hPdivR.mul_right (R + 1)
+    exact hPRadd.mul_left R
   rw [hE3] at hP_GR_sub
   have hQS3 : P ∣ (Q * S) ^ 3 - 1 :=
     dvd_trans hP_GR_sub (sub_one_dvd_pow_sub_one (Q * S) 3)
