@@ -1949,6 +1949,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.sqrt_pow_eq
 #print axioms FormalDerivativeRiemann.Kummer.BQ_kummerRes_le_sqrt_gen
 
+-- 一般 m 的 Newton 逆根上界（逻辑块 S91）
+#print axioms FormalDerivativeRiemann.Kummer.norm_alphaFamK_le_sqrt_of_BQ_gen
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
