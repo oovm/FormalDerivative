@@ -1,0 +1,7 @@
+import FormalDerivativeElementary.NumberFieldSieve
+
+#print axioms FormalDerivativeElementary.card_numberFieldCoordinateBox
+#print axioms FormalDerivativeElementary.numberFieldTwoIdeal_coordinate_dvd
+#print axioms FormalDerivativeElementary.card_numberFieldTwoIdealBox_le_evenVectors
+#print axioms FormalDerivativeElementary.card_numberFieldEvenCoordinateVectors
+#print axioms FormalDerivativeElementary.card_numberFieldTwoIdealBox_le
