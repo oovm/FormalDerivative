@@ -70,3 +70,6 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.no_case2_local_system
 #print axioms FormalDerivativeSylvester.no_degreeSplit_four_pow_oddPerfect_of_dvd
 #print axioms FormalDerivativeSylvester.no_degreeSplit_four_support_oddPerfect
+#print axioms FormalDerivativeSylvester.four_exponent_conservation_of_local_eq
+#print axioms FormalDerivativeSylvester.four_natDegree_equations_of_local_eq
+#print axioms FormalDerivativeSylvester.case3_d_eq_one
