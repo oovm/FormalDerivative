@@ -58,6 +58,33 @@ theorem sum_pow_card_pow_eq_zero_of_pole_relation
   have hzero : (∑ i, d i * lam i) ^ (Fintype.card F ^ n) = 0 := by rw [hpow, h]
   exact eq_zero_of_pow_eq_zero hzero
 
+/-- 一般极点的正确系数形式：`d_i` 不必固定，但留数中出现的是 `d_i^{q^n}`。
+由 Frobenius 的加性与乘性，整个和正是 `(Σ d_iλ_i)^{q^n}`。 -/
+theorem sum_pow_card_pow_eq_zero_of_frobenius_coeff_relation
+    (hcard : Fintype.card F = p ^ f) {ι : Type*} [Fintype ι]
+    (n : ℕ) (d lam : ι → LaurentSeries F)
+    (h : ∑ i, d i ^ (Fintype.card F ^ n) * lam i ^ (Fintype.card F ^ n) = 0) :
+    ∑ i, d i * lam i = 0 := by
+  have hq : Fintype.card F ^ n = p ^ (f * n) := by rw [hcard, pow_mul]
+  have hpow : (∑ i, d i * lam i) ^ (Fintype.card F ^ n) =
+      ∑ i, d i ^ (Fintype.card F ^ n) * lam i ^ (Fintype.card F ^ n) := by
+    rw [hq, sum_pow_char_pow]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [mul_pow, ← hq]
+  have hzero : (∑ i, d i * lam i) ^ (Fintype.card F ^ n) = 0 := by rw [hpow, h]
+  exact eq_zero_of_pow_eq_zero hzero
+
+/-- 公共非零留数因子不影响 Frobenius 消元。 -/
+theorem sum_eq_zero_of_mul_pow_residue_relation
+    (hcard : Fintype.card F = p ^ f) {ι : Type*} [Fintype ι]
+    (n : ℕ) (a : LaurentSeries F) (ha : a ≠ 0) (d lam : ι → LaurentSeries F)
+    (h : a * ∑ i, d i ^ (Fintype.card F ^ n) *
+      lam i ^ (Fintype.card F ^ n) = 0) :
+    ∑ i, d i * lam i = 0 := by
+  apply sum_pow_card_pow_eq_zero_of_frobenius_coeff_relation F p f hcard n d lam
+  exact (mul_eq_zero.mp h).resolve_left ha
+
 end OmegaGen
 
 namespace ResidueElimination
