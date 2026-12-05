@@ -1578,8 +1578,8 @@ open FormalDerivativeRiemann
 -- 任意次数 d ≡ 1,2 (mod 3) 的基变换下降（逻辑块 S16）
 #print axioms FormalDerivativeRiemann.Kummer.sum_degreeLT_resultant_eq_zero_of_pow_sq
 #print axioms FormalDerivativeRiemann.Kummer.AQ_eq_zero_of_monic_of_mod_sq
-#print axioms FormalDerivativeRiemann.Kummer.Pser_map_pow_eq_Pser_roots_K_gen
-#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_cubic_core
+#print axioms FormalDerivativeRiemann.Kummer.Pser_map_pow_eq_Pser_roots_K_of_BQ
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_core
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_cubic_d1
 #print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_cubic_d2
 #print axioms FormalDerivativeRiemann.Kummer.exists_roots_of_squarefree
@@ -1962,6 +1962,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_zero_RH_split
 #print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_critical_line_split
 #print axioms FormalDerivativeRiemann.Kummer.ZKserG_eq_ratio_split_coprime
+
+-- 一般 Kummer 参数 ζ 的真实曲线点数解释（逻辑块 S94）
+#print axioms FormalDerivativeRiemann.Kummer.derivative_kummerCurveZeta
+#print axioms FormalDerivativeRiemann.Kummer.constantCoeff_kummerCurveZeta
+#print axioms FormalDerivativeRiemann.Kummer.kummerCurveZeta_eq_ZKserG
 
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
