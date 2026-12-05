@@ -5,8 +5,9 @@ import Mathlib.NumberTheory.NumberField.Basic
 # 数域整数环的坐标方盒与固定理想计数
 
 固定 `𝓞_K` 的整基，把计数区域定义为各坐标位于 `[0,N)` 的元素。
-本文件只建立区域基数和理想 `(2)` 的显式坐标上界；不证明一般理想的
-完整周期主项、素位范数尾和或数域自然密度。
+本文件建立区域基数、理想 `(2)` 的精确偶数坐标计数，以及有理主理想 `(m)`
+的粗格点上界和有限并集估计；不证明一般素理想的完整周期主项、素位范数
+尾和或数域自然密度。
 -/
 
 namespace FormalDerivativeElementary
@@ -193,6 +194,157 @@ theorem numberFieldTwoIdealBox_ratio_le (N : ℕ) (hN : 0 < N) :
       rw [div_pow]
     _ ≤ (1 / 2 + 1 / (2 * (N : ℝ))) ^ numberFieldRank K := by
       gcongr
+
+/-- `[0,N)` 中 `m` 的整数倍数。 -/
+def numberFieldMultiples (m N : ℕ) : Finset ℤ :=
+  (Finset.Ico (0 : ℤ) N).filter (fun c => (m : ℤ) ∣ c)
+
+/-- 每个非负倍数对应唯一的非负商，且商不超过 `N/m`。 -/
+theorem card_numberFieldMultiples_le (m N : ℕ) (hm : 0 < m) :
+    (numberFieldMultiples m N).card ≤ N / m + 1 := by
+  have hsubset : numberFieldMultiples m N ⊆
+      (Finset.range (N / m + 1)).image (fun k : ℕ => (m * k : ℤ)) := by
+    intro c hc
+    rw [numberFieldMultiples, Finset.mem_filter] at hc
+    obtain ⟨hcbox, ⟨k, hk⟩⟩ := hc
+    have hc0 : 0 ≤ c := (Finset.mem_Ico.mp hcbox).1
+    have hcN : c < N := (Finset.mem_Ico.mp hcbox).2
+    have hk0 : 0 ≤ k := by
+      rw [hk] at hc0
+      exact nonneg_of_mul_nonneg_right hc0 (by exact_mod_cast hm)
+    obtain ⟨k₀, hk₀⟩ : ∃ k₀ : ℕ, (k₀ : ℤ) = k :=
+      ⟨k.toNat, Int.toNat_of_nonneg hk0⟩
+    have hkm : k₀ * m ≤ N := by
+      have hc' : (m * (k₀ : ℤ) : ℤ) < N := by simpa [hk, hk₀] using hcN
+      have hle : m * k₀ ≤ N := by exact_mod_cast (le_of_lt hc')
+      simpa [Nat.mul_comm] using hle
+    have hkdiv : k₀ ≤ N / m :=
+      (Nat.le_div_iff_mul_le hm).mpr (by simpa [Nat.mul_comm] using hkm)
+    rw [Finset.mem_image]
+    refine ⟨k₀, Finset.mem_range.mpr (Nat.lt_succ_of_le hkdiv), ?_⟩
+    rw [hk₀]
+    exact hk.symm
+  calc
+    (numberFieldMultiples m N).card ≤
+        ((Finset.range (N / m + 1)).image (fun k : ℕ => (m * k : ℤ))).card :=
+      Finset.card_le_card hsubset
+    _ ≤ (Finset.range (N / m + 1)).card := Finset.card_image_le
+    _ = N / m + 1 := Finset.card_range _
+
+/-- 若 `x ∈ (m)`，则其每个整基坐标都被 `m` 整除。 -/
+theorem numberFieldNatIdeal_coordinate_dvd {m : ℕ} {x : 𝓞 K}
+    (hx : x ∈ Ideal.span {((m : ℕ) : 𝓞 K)})
+    (i : Free.ChooseBasisIndex ℤ (𝓞 K)) :
+    (m : ℤ) ∣ (numberFieldBasis K).equivFun x i := by
+  obtain ⟨y, hy⟩ := Ideal.mem_span_singleton.mp hx
+  rw [hy, show (m : 𝓞 K) * y = (m : ℤ) • y by simp, map_smul]
+  exact ⟨(numberFieldBasis K).equivFun y i, by simp⟩
+
+/-- 坐标方盒中属于主理想 `(m)` 的元素。 -/
+def numberFieldNatIdealBox (m N : ℕ) : Finset (𝓞 K) :=
+  (numberFieldCoordinateBox K N).filter
+    (fun x => x ∈ Ideal.span {((m : ℕ) : 𝓞 K)})
+
+/-- 主理想 `(m)` 的方盒点注入各坐标的 `m`-倍数集合。 -/
+theorem card_numberFieldNatIdealBox_le_multiples (m N : ℕ) :
+    (numberFieldNatIdealBox K m N).card ≤
+      ∏ _i : Free.ChooseBasisIndex ℤ (𝓞 K), (numberFieldMultiples m N).card := by
+  let e := (numberFieldBasis K).equivFun
+  have himage : (numberFieldNatIdealBox K m N).card =
+      ((numberFieldNatIdealBox K m N).image e).card := by
+    rw [Finset.card_image_of_injective _ e.injective]
+  rw [himage]
+  have hsubset : (numberFieldNatIdealBox K m N).image e ⊆
+      Fintype.piFinset (fun _ => numberFieldMultiples m N) := by
+    intro c hc
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hc
+    have hxbox := (Finset.mem_filter.mp hx).1
+    have hxideal := (Finset.mem_filter.mp hx).2
+    obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hxbox
+    have hvcoord : v ∈ Fintype.piFinset (fun _ => Finset.Ico (0 : ℤ) N) := by
+      simpa only [numberFieldCoordinateVectors] using hv
+    have hev : e (numberFieldOfCoordinates K v) = v :=
+      (numberFieldBasis K).equivFun.apply_symm_apply v
+    rw [hev, Fintype.mem_piFinset]
+    rw [Fintype.mem_piFinset] at hvcoord
+    intro i
+    have hdvd := numberFieldNatIdeal_coordinate_dvd K hxideal i
+    rw [hev] at hdvd
+    exact Finset.mem_filter.mpr ⟨hvcoord i, hdvd⟩
+  calc
+    ((numberFieldNatIdealBox K m N).image e).card ≤
+        (Fintype.piFinset (fun _ => numberFieldMultiples m N)).card :=
+      Finset.card_le_card hsubset
+    _ = ∏ _i : Free.ChooseBasisIndex ℤ (𝓞 K), (numberFieldMultiples m N).card :=
+      Fintype.card_piFinset _
+
+/-- 主理想 `(m)` 的粗格点上界 `(N/m+1)^r`。 -/
+theorem card_numberFieldNatIdealBox_le (m N : ℕ) (hm : 0 < m) :
+    (numberFieldNatIdealBox K m N).card ≤ (N / m + 1) ^ numberFieldRank K := by
+  calc
+    (numberFieldNatIdealBox K m N).card ≤
+        ∏ _i : Free.ChooseBasisIndex ℤ (𝓞 K), (numberFieldMultiples m N).card :=
+      card_numberFieldNatIdealBox_le_multiples K m N
+    _ ≤ ∏ _i : Free.ChooseBasisIndex ℤ (𝓞 K), (N / m + 1) := by
+      apply Finset.prod_le_prod
+      intro i hi
+      exact card_numberFieldMultiples_le m N hm
+    _ = (N / m + 1) ^ numberFieldRank K := by
+      rw [Finset.prod_const, numberFieldRank]
+      rfl
+
+/-- 有限有理素位集合上的 `p²∣x` 坏点并集。 -/
+def numberFieldPrimeSquareBadUnion (S : Finset ℕ) (N : ℕ) : Finset (𝓞 K) :=
+  S.biUnion (fun p => numberFieldNatIdealBox K (p ^ 2) N)
+
+/-- **通用并集接口在数域站的实际调用。** -/
+theorem card_numberFieldPrimeSquareBadUnion_le (S : Finset ℕ) (N : ℕ)
+    (hS : ∀ p ∈ S, 0 < p) :
+    (numberFieldPrimeSquareBadUnion K S N).card ≤
+      ∑ p ∈ S, (N / p ^ 2 + 1) ^ numberFieldRank K := by
+  rw [numberFieldPrimeSquareBadUnion]
+  calc
+    (S.biUnion (fun p => numberFieldNatIdealBox K (p ^ 2) N)).card ≤
+        ∑ p ∈ S, (numberFieldNatIdealBox K (p ^ 2) N).card :=
+      card_finset_biUnion_le_sum _ _
+    _ ≤ ∑ p ∈ S, (N / p ^ 2 + 1) ^ numberFieldRank K := by
+      apply Finset.sum_le_sum
+      intro p hp
+      exact card_numberFieldNatIdealBox_le K (p ^ 2) N
+        (pow_pos (hS p hp) 2)
+
+/-- 固定 `m` 时的归一化主理想格点界；暂不令 `m` 随 `N` 增长。 -/
+theorem numberFieldNatIdealBox_ratio_le (m N : ℕ) (hm : 0 < m) (hN : 0 < N) :
+    ((numberFieldNatIdealBox K m N).card : ℝ) / (N : ℝ) ^ numberFieldRank K ≤
+      (1 / (m : ℝ) + 1 / (N : ℝ)) ^ numberFieldRank K := by
+  have hNreal : (0 : ℝ) < N := by exact_mod_cast hN
+  have hmreal : (0 : ℝ) < m := by exact_mod_cast hm
+  have hcard : ((numberFieldNatIdealBox K m N).card : ℝ) ≤
+      ((N / m + 1 : ℕ) : ℝ) ^ numberFieldRank K := by
+    exact_mod_cast card_numberFieldNatIdealBox_le K m N hm
+  have hbase : (((N / m + 1 : ℕ) : ℝ) / (N : ℝ)) ≤
+      1 / (m : ℝ) + 1 / (N : ℝ) := by
+    have hdiv : ((N / m : ℕ) : ℝ) ≤ (N : ℝ) / (m : ℝ) := Nat.cast_div_le
+    rw [Nat.cast_add, Nat.cast_one]
+    calc
+      (((N / m : ℕ) : ℝ) + 1) / (N : ℝ) ≤ ((N : ℝ) / (m : ℝ) + 1) / (N : ℝ) := by
+        gcongr
+      _ = 1 / (m : ℝ) + 1 / (N : ℝ) := by
+        field_simp
+  calc
+    ((numberFieldNatIdealBox K m N).card : ℝ) / (N : ℝ) ^ numberFieldRank K ≤
+        ((N / m + 1 : ℕ) : ℝ) ^ numberFieldRank K / (N : ℝ) ^ numberFieldRank K := by
+      gcongr
+    _ = ((((N / m + 1 : ℕ) : ℝ) / (N : ℝ))) ^ numberFieldRank K := by
+      rw [div_pow]
+    _ ≤ (1 / (m : ℝ) + 1 / (N : ℝ)) ^ numberFieldRank K := by
+      gcongr
+
+/-- 主理想 `(m)` 的范数为 `m^r`，把格点界与范数参数连接起来。 -/
+theorem numberField_absNorm_natCast (m : ℕ) :
+    Ideal.absNorm (Ideal.span {((m : ℕ) : 𝓞 K)}) = m ^ numberFieldRank K := by
+  rw [Ideal.absNorm_span_natCast, numberFieldRank]
+  exact congrArg (fun n => m ^ n) (Module.finrank_eq_card_chooseBasisIndex ℤ (𝓞 K))
 
 end
 
