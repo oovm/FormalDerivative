@@ -220,25 +220,25 @@ theorem exists_eq_mul_add_one_of_dvd_sub_one {m N : ℕ}
   obtain ⟨q, hq⟩ := h
   exact ⟨q, by omega⟩
 
-/-- **Euler 周期塔上的一般平方根点界**。
+/-- **Euler 周期一致误差的一般平方根点界**。
 
-令 `L=totient m`、`r=Lr₀`、`s=r+Lk`。则 `s−r=Lk`、`s+r=L(k+2r₀)`，
-故 `p^{s±r}≡1 (mod m)`，且 `m∣p^{2s}−1` 给出全部 `m` 次单位根。
-`r₀` 固定时误差系数 `p^r=p^{Lr₀}` 不随塔层 `k` 增长。
+只要 `L=totient m` 同时整除 `s−r` 与 `s+r`，就自动有
+`m∣p^{s±r}−1` 与 `m∣p^{2s}−1`，后者给出全部 `m` 次单位根。
+`r` 可随 `s` 取有界余数（`r≤2L`），故误差系数 `p^r` 可与塔层无关。
 
 当 `2≤r` 且 `g≤p^{s-r}` 时，`B=(m−1)d≤4g`，从而
-`B≤p^s` 与 `2p^{s-r}+2g≤p^s` 都自动成立。
-因此固定 `r` 后，只需塔层参数 `p^{Lk}` 超过固定常数 `g`。 -/
+`B≤p^s` 与 `2p^{s-r}+2g≤p^s` 都自动成立。 -/
 theorem kummerPointCount_le_sqrt_tower_gen
-    {m d g Ag s r r₀ k : ℕ} {D : F[X]}
+    {m d g Ag s r : ℕ} {D : F[X]}
     (p : ℕ) [Fact p.Prime] [CharP F p]
     (hD : D.natDegree = d) (hd1 : 1 ≤ d)
     (hco : Nat.Coprime m d) (hm : 2 ≤ m)
     (hg : 2 * g = (m - 1) * (d - 1)) (hg1 : 1 ≤ g)
     (hAg : 2 * Ag = m * (m - 1))
     (hcop : Nat.Coprime p m)
-    (hr : r = Nat.totient m * r₀) (hr2 : 2 ≤ r)
-    (hs : s = r + Nat.totient m * k)
+    (hr2 : 2 ≤ r) (hsr : r ≤ s)
+    (hminus : Nat.totient m ∣ s - r)
+    (hplus : Nat.totient m ∣ s + r)
     (hgpow : g ≤ p ^ (s - r))
     (hcard : Fintype.card F = p ^ (2 * s)) :
     ((kummerAffineCurvePoints m D).card : ℝ)
@@ -246,16 +246,7 @@ theorem kummerPointCount_le_sqrt_tower_gen
         + (((((m - 1) * d + m * g) * p ^ r + 1 : ℕ) : ℝ))
             * Real.sqrt (Fintype.card F) + d := by
   have hm0 : 0 < m := by omega
-  have hLpos : 0 < Nat.totient m := Nat.totient_pos.mpr hm0
-  have hsr : r ≤ s := by omega
   have hr1 : 1 ≤ r := by omega
-  have hminus : Nat.totient m ∣ s - r := by
-    refine ⟨k, ?_⟩
-    omega
-  have hplus : Nat.totient m ∣ s + r := by
-    refine ⟨k + 2 * r₀, ?_⟩
-    rw [hs, hr]
-    ring
   have hdvdm : m ∣ p ^ (s - r) - 1 :=
     dvd_pow_sub_one_of_totient_dvd hcop hminus
   have hdvdp : m ∣ p ^ (s + r) - 1 :=
@@ -264,9 +255,9 @@ theorem kummerPointCount_le_sqrt_tower_gen
   obtain ⟨q', hf⟩ := exists_eq_mul_add_one_of_dvd_sub_one (hpowpos _) hdvdm
   obtain ⟨q, he⟩ := exists_eq_mul_add_one_of_dvd_sub_one (hpowpos _) hdvdp
   have h2s : Nat.totient m ∣ 2 * s := by
-    refine ⟨2 * (r₀ + k), ?_⟩
-    rw [hs, hr]
-    ring
+    have hsum := Nat.dvd_add hminus hplus
+    have heq : s - r + (s + r) = 2 * s := by omega
+    rwa [heq] at hsum
   have hdvdCardPow : m ∣ p ^ (2 * s) - 1 :=
     dvd_pow_sub_one_of_totient_dvd hcop h2s
   have hdvdCard : m ∣ Fintype.card F - 1 := by
@@ -315,6 +306,55 @@ theorem kummerPointCount_le_sqrt_tower_gen
     exact h2.trans (Nat.mul_le_mul_right _ hpowr)
   exact kummerPointCount_le_sqrt_gen_r_of_large (F := F) p hD hd1 hco hm hg hg1 hAg
     hsr hr1 htdim hlarge hf he hcard hRcard hRroot
+
+/-- **`s=Lk` 时的固定误差版本**：统一取 `r=2L`，故 `p^r=p^{2L}` 与 `k` 无关。 -/
+theorem kummerPointCount_le_sqrt_tower_multiple
+    {m d g Ag s k : ℕ} {D : F[X]}
+    (p : ℕ) [Fact p.Prime] [CharP F p]
+    (hD : D.natDegree = d) (hd1 : 1 ≤ d)
+    (hco : Nat.Coprime m d) (hm : 2 ≤ m)
+    (hg : 2 * g = (m - 1) * (d - 1)) (hg1 : 1 ≤ g)
+    (hAg : 2 * Ag = m * (m - 1))
+    (hcop : Nat.Coprime p m) (hL : 0 < Nat.totient m)
+    (hs : s = Nat.totient m * k) (hk : 2 ≤ k)
+    (hgpow : g ≤ p ^ (s - 2 * Nat.totient m))
+    (hcard : Fintype.card F = p ^ (2 * s)) :
+    ((kummerAffineCurvePoints m D).card : ℝ)
+      ≤ (Fintype.card F : ℝ)
+        + (((((m - 1) * d + m * g) * p ^ (2 * Nat.totient m) + 1 : ℕ) : ℝ))
+            * Real.sqrt (Fintype.card F) + d := by
+  have hLpos := hL
+  have hr2 : 2 ≤ 2 * Nat.totient m := by omega
+  have hsr : 2 * Nat.totient m ≤ s := by
+    rw [hs]
+    nlinarith
+  have hminus : Nat.totient m ∣ s - 2 * Nat.totient m := by
+    refine ⟨k - 2, ?_⟩
+    rw [hs]
+    have h2L : 2 * Nat.totient m = Nat.totient m * 2 := by ring
+    rw [h2L, ← Nat.mul_sub_left_distrib]
+  have hplus : Nat.totient m ∣ s + 2 * Nat.totient m := by
+    refine ⟨k + 2, ?_⟩
+    rw [hs]
+    ring
+  exact kummerPointCount_le_sqrt_tower_gen p hD hd1 hco hm hg hg1 hAg hcop
+    hr2 hsr hminus hplus hgpow hcard
+
+/-- 塔层阈值：`k≥g+2` 时 `g≤p^{L(k−2)}`。 -/
+theorem g_le_pow_totient_mul_sub_two (p m g : ℕ) (hp : 2 ≤ p)
+    (hL : 0 < Nat.totient m) {k : ℕ} (hk : g + 2 ≤ k) :
+    g ≤ p ^ (Nat.totient m * k - 2 * Nat.totient m) := by
+  have hg : g < p ^ g := Nat.lt_pow_self (by omega : 1 < p)
+  have hexp : g ≤ Nat.totient m * k - 2 * Nat.totient m := by
+    have h1 : Nat.totient m * k - 2 * Nat.totient m = Nat.totient m * (k - 2) := by
+      rw [Nat.mul_sub_left_distrib]
+      omega
+    rw [h1]
+    calc
+      g ≤ k - 2 := by omega
+      _ = 1 * (k - 2) := by rw [Nat.one_mul]
+      _ ≤ Nat.totient m * (k - 2) := Nat.mul_le_mul_right _ hL
+  exact hg.le.trans (Nat.pow_le_pow_right (by omega) hexp)
 
 /-- 给定 `p,m,g`，塔层从 `k₀=g` 起均有 `g≤p^{Lk}`。 -/
 theorem exists_tower_threshold (p m g : ℕ) (hp : 2 ≤ p) (hL : 0 < Nat.totient m) :
