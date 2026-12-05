@@ -82,6 +82,7 @@ import FormalDerivative.Algebra.FunctionFieldTwoChartEulerBase
 import FormalDerivative.Algebra.FunctionFieldTwoChartEulerScaled
 import FormalDerivative.Algebra.FunctionFieldTwoChartEulerFormula
 import FormalDerivative.Algebra.FunctionFieldInfinityDiscriminantLocal
+import FormalDerivative.Algebra.FunctionFieldDiscriminantSmithRelation
 import FormalDerivative.Algebra.FunctionFieldLaurentIntegralClosure
 import FormalDerivative.Algebra.FunctionFieldConductorizedUnconditional
 import FormalDerivative.Algebra.FunctionFieldRadical
@@ -630,6 +631,9 @@ open FormalDerivative
 #print axioms mason_classical_of_smith
 #print axioms canonicalDegree_eq_two_mul_genus_sub_two_of_discriminant
 #print axioms mason_classical_of_discriminant
+#print axioms canonicalDegree_eq_two_mul_genus_sub_two
+#print axioms mason_classical_unconditional
+#print axioms mason_classical_of_canonical_degree
 #print axioms canonicalDegree_ratFunc
 #print axioms mason_classical_ratFunc_of_twoChartGenus
 /-! ## 实际两图格替换、基准 Euler 与公共 Laurent 开集 -/
@@ -647,3 +651,7 @@ open FormalDerivative
 #print axioms TwoChartEulerFormula.chi_BInf_eq_card_add_mul_sub_degY_detP
 #print axioms TwoChartEulerFormula.twoChartChi_eq_card_sub_smithSum
 #print axioms int_multiplicity_chartX_discA_eq_degree_zeroPart
+#print axioms degY_detP_eq_multiplicity
+#print axioms twoChart_discriminant_polynomial_relation
+#print axioms twoChart_discriminant_zeroPart_eq_two_mul_smithSum
+#print axioms twoChart_fullDivisorDegree_different_add_infinityZeroPart_eq_two_mul_smithSum

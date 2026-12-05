@@ -52,7 +52,7 @@ theorem mason_sharp_unconditional
 
 /-- **经典形式全函数域 abc（无条件，仅留典范次数输入）**：若
 `deg(𝔇 + E∞) = 2g − 2`，则 `2 − 2g ≤ minDeg(a,b,c) + #S`。 -/
-theorem mason_classical_unconditional
+theorem mason_classical_of_canonical_degree
     (D : K → K) (hD : IsDerivation D)
     (hDmap : ∀ x : F[X], D (algebraMap F[X] K x) = algebraMap F[X] K x.derivative)
     {a b c W : K} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : a + b = c)
