@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.Derivation
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.FieldTheory.Perfect
+import Mathlib.RingTheory.Algebraic.Basic
 
 /-!
 # Pellarin 的最小次数下降
@@ -126,6 +127,121 @@ theorem derive_pow_root_relation [CharP K p] (t : K) (y z : ι → K)
     rw [Finset.sum_congr rfl fun i _ => hpowterm i, hpowconst]
     exact h
   exact eq_zero_of_pow_eq_zero hpow
+
+/-- 任意导子在特征 `p` 中杀死 `p` 次幂。 -/
+theorem derivation_pow_eq_zero [CharP K p] (D : Derivation F K K) (z : K) :
+    D (z ^ p) = 0 := by
+  rw [D.leibniz_pow]
+  simp only [nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
+
+/-- 若所有变量系数的导数为零，则对整个关系求导迫使常数项导数也为零。 -/
+theorem derivative_constant_eq_zero_of_all_derivative_eq_zero
+    (D : Derivation F K K) (t : K) (ht : D t = 1)
+    (htinj : Function.Injective (aeval (R := F) t)) (y : ι → K)
+    (hy : ∀ i, D (y i) = 0) (d : ι → F[X]) (d₀ : F[X])
+    (hd : ∀ i, derivative (d i) = 0)
+    (h : ∑ i, aeval t (d i) * y i + aeval t d₀ = 0) :
+    derivative d₀ = 0 := by
+  have h' := derive_relation D t ht y hy d d₀ h
+  have hzero : aeval t (derivative d₀) = 0 := by
+    simpa only [hd, aeval_zero, zero_mul, Finset.sum_const_zero, zero_add] using h'
+  apply htinj
+  simpa using hzero
+
+/-- 关系的第 `g` 个 Frobenius 层：`y_i^{p^g}`。 -/
+def powLayer (p g : ℕ) (y : ι → K) : ι → K :=
+  fun i => y i ^ (p ^ g)
+
+/-- 固定 Frobenius 层内的次数下降：有限次求导后得到同一层的非平凡关系，
+且所有变量系数的导数均为零；最大次数不增加。 -/
+theorem exists_derivative_zero_relation [CharP K p]
+    (D : Derivation F K K) (t : K) (ht : D t = 1) (Y : ι → K)
+    (hyD : ∀ i, D (Y i) = 0) (M : ℕ) :
+    ∀ (d : ι → F[X]) (d₀ : F[X]), maxDegree d ≤ M →
+      (∑ i, aeval t (d i) * Y i + aeval t d₀ = 0) →
+      (∃ i, d i ≠ 0) →
+      ∃ (e : ι → F[X]) (e₀ : F[X]),
+        (∑ i, aeval t (e i) * Y i + aeval t e₀ = 0) ∧
+          (∃ i, e i ≠ 0) ∧ (∀ i, derivative (e i) = 0) ∧
+            maxDegree e ≤ M := by
+  induction M using Nat.strong_induction_on with
+  | ind M ihM =>
+      intro d d₀ hdeg hrel hne
+      rcases derivative_branch d with hex | hall
+      · let d' : ι → F[X] := fun i => derivative (d i)
+        have hrel' := derive_relation D t ht Y hyD d d₀ hrel
+        have hlt : maxDegree d' < maxDegree d := maxDegree_derivative_lt d hex
+        have hltM : maxDegree d' < M := lt_of_lt_of_le hlt hdeg
+        obtain ⟨i, hi⟩ := hex
+        have hne' : ∃ i, d' i ≠ 0 := ⟨i, hi⟩
+        obtain ⟨e, e₀, herel, hene, hder, hle⟩ :=
+          ihM (maxDegree d') hltM d' (derivative d₀) le_rfl hrel' hne'
+        exact ⟨e, e₀, herel, hene, hder, le_trans hle (Nat.le_of_lt hltM)⟩
+      · exact ⟨d, d₀, hrel, hne, hall, hdeg⟩
+
+/-- **跨层 `g=0` 下降**：从任意 `p^g` 层的非平凡多项式系数关系出发，
+经过同层求导降次与全部导数为零时的 p 次根提取，得到 `g=0` 层的关系。
+每一步都保持某个变量系数非零；常数项也在 perfect 常数域上同步取根。 -/
+theorem exists_zero_layer_relation_of_pow_layer_relation [CharP K p]
+    (D : Derivation F K K) (t : K) (ht : D t = 1)
+    (htinj : Function.Injective (aeval (R := F) t)) (y : ι → K) :
+    ∀ (g : ℕ) (d : ι → F[X]) (d₀ : F[X]),
+      (∑ i, aeval t (d i) * powLayer p g y i + aeval t d₀ = 0) →
+      (∃ i, d i ≠ 0) →
+      ∃ (e : ι → F[X]) (e₀ : F[X]),
+        (∑ i, aeval t (e i) * y i + aeval t e₀ = 0) ∧
+          ∃ i, e i ≠ 0 := by
+  have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
+  intro g
+  induction g with
+  | zero =>
+      intro d d₀ h hne
+      refine ⟨d, d₀, ?_, hne⟩
+      simpa only [powLayer, pow_zero, pow_one] using h
+  | succ g ih =>
+      intro d d₀ hrel hne
+      let Y : ι → K := powLayer p (g + 1) y
+      have hYpow (i : ι) : Y i = (powLayer p g y i) ^ p := by
+        change y i ^ (p ^ (g + 1)) = (y i ^ (p ^ g)) ^ p
+        rw [← pow_mul, pow_succ]
+      have hyD : ∀ i, D (Y i) = 0 := by
+        intro i
+        rw [hYpow i]
+        exact derivation_pow_eq_zero p D (powLayer p g y i)
+      have hYrel : ∑ i, aeval t (d i) * Y i + aeval t d₀ = 0 := hrel
+      obtain ⟨d', d₀', hrel', hne', hall, -⟩ :=
+        exists_derivative_zero_relation p D t ht Y hyD (maxDegree d)
+          d d₀ le_rfl hYrel hne
+      have hd₀ : derivative d₀' = 0 :=
+        derivative_constant_eq_zero_of_all_derivative_eq_zero
+          D t ht htinj Y hyD d' d₀' hall hrel'
+      choose e he using fun i => eq_pow_of_derivative_eq_zero p (hall i)
+      obtain ⟨e₀, he₀⟩ := eq_pow_of_derivative_eq_zero p hd₀
+      have hyroot (i : ι) : (powLayer p g y i) ^ p = Y i := (hYpow i).symm
+      have hroot : ∑ i, aeval t (e i) * powLayer p g y i + aeval t e₀ = 0 :=
+        derive_pow_root_relation p t Y (powLayer p g y) hyroot
+          d' e d₀' e₀ he he₀ hrel'
+      obtain ⟨i, hi⟩ := hne'
+      have hne'' : ∃ i, e i ≠ 0 := by
+        refine ⟨i, fun hEi => hi ?_⟩
+        rw [he i, hEi, zero_pow hp0]
+      exact ih e e₀ hroot hne''
+
+/-- 超越变量 `t` 的多项式求值自动单射。 -/
+theorem aeval_injective_of_transcendental (t : K) (ht : Transcendental F t) :
+    Function.Injective (aeval (R := F) t) :=
+  transcendental_iff_injective.mp ht
+
+/-- 文献中 `g=0` 下降的常用调用形式：`t` 超越时无需额外单射前提。 -/
+theorem exists_zero_layer_relation_of_transcendental [CharP K p]
+    (D : Derivation F K K) (t : K) (htD : D t = 1) (ht : Transcendental F t)
+    (y : ι → K) (g : ℕ) (d : ι → F[X]) (d₀ : F[X])
+    (h : ∑ i, aeval t (d i) * powLayer p g y i + aeval t d₀ = 0)
+    (hne : ∃ i, d i ≠ 0) :
+    ∃ (e : ι → F[X]) (e₀ : F[X]),
+      (∑ i, aeval t (e i) * y i + aeval t e₀ = 0) ∧ ∃ i, e i ≠ 0 :=
+  exists_zero_layer_relation_of_pow_layer_relation p D t htD
+    (aeval_injective_of_transcendental t ht) y g d d₀ h hne
 
 end PositiveCharacteristic
 
