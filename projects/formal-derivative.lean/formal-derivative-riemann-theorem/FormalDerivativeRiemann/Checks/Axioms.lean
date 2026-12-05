@@ -1968,6 +1968,18 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Kummer.constantCoeff_kummerCurveZeta
 #print axioms FormalDerivativeRiemann.Kummer.kummerCurveZeta_eq_ZKserG
 
+-- 一般平方自由 D 的首项基变换下降（逻辑块 S93）
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_core
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_base_change_coprime
+#print axioms FormalDerivativeRiemann.Kummer.exists_roots_of_squarefree_coprime
+#print axioms FormalDerivativeRiemann.Kummer.norm_AQ_leading_of_squarefree_coprime
+
+-- 一般平方自由 D 的 L 因子与真实曲线 ζ-RH（逻辑块 S95）
+#print axioms FormalDerivativeRiemann.Kummer.LpolyGenR_root_normSq_coprime_of_BQ
+#print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_zero_RH
+#print axioms FormalDerivativeRiemann.Kummer.generalKummer_zeta_critical_line
+#print axioms FormalDerivativeRiemann.Kummer.kummerCurveZeta_eq_rat_coprime
+
 -- 非分裂底域的立方映射与奇数层点数（逻辑块 S43）
 #print axioms FormalDerivativeRiemann.Kummer.cube_unit_eq_one_of_not_dvd
 #print axioms FormalDerivativeRiemann.Kummer.cube_injective_of_not_dvd
