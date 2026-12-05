@@ -1,6 +1,7 @@
 import FormalDerivativeSylvester.PerfectPolynomials
 import FormalDerivativeSylvester.PolynomialDerivation
 import FormalDerivativeSylvester.OddGeomSum
+import FormalDerivativeSylvester.Lemma24Applications
 import FormalDerivativeSylvester.PrimePowerSum
 import FormalDerivativeSylvester.CoprimeSum
 import FormalDerivativeSylvester.GeneralEuler
