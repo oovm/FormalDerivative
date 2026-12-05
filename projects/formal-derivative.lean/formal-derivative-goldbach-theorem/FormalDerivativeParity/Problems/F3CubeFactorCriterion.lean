@@ -332,4 +332,97 @@ theorem card_linearFactorFiber {n k : ℕ} [NeZero n]
     mem_traceOneSet β |>.mp hβone
   exact cubeLowEnd_X_sub_C_dvd_iff_norm hk hn β hβtr H a
 
+/-- 底域元素的绝对迹为 $n\cdot a$。 -/
+lemma trace_algebraMap_self {n : ℕ} [NeZero n] (a : ZMod 3) :
+    Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a) =
+      (n : ZMod 3) * a := by
+  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hfr : Module.finrank (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) = n := by
+    have := FiniteField.finrank_zmod_extension (k := ZMod 3) (p := 3) (n := n)
+    simpa using this
+  rw [Algebra.trace_algebraMap, hfr]
+  simp [nsmul_eq_mul]
+
+/-- $3\mid n$ 时底域元素的迹为零。 -/
+lemma trace_algebraMap_eq_zero_of_three_dvd {n : ℕ} [NeZero n]
+    (h3 : 3 ∣ n) (a : ZMod 3) :
+    Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)
+        (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a) = 0 := by
+  have hn0 : (n : ZMod 3) = 0 := by
+    rw [show n = 3 * (n / 3) from (Nat.mul_div_cancel' h3).symm, Nat.cast_mul]
+    have h3z : ((3 : ℕ) : ZMod 3) = 0 := ZMod.natCast_self 3
+    rw [h3z, zero_mul]
+  rw [trace_algebraMap_self, hn0, zero_mul]
+
+/-- $3\mid n$ 时迹 $1$ 的 $\beta$ 不等于任何底域元素。 -/
+theorem ne_algebraMap_of_trace_one {n : ℕ} [NeZero n] (h3 : 3 ∣ n)
+    (β : FiniteField.Extension (ZMod 3) 3 n)
+    (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β = 1)
+    (a : ZMod 3) : β ≠ algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) a := by
+  intro h
+  rw [h, trace_algebraMap_eq_zero_of_three_dvd h3 a] at htr
+  exact zero_ne_one htr
+
+/-- 三个底域一次因子坏集。 -/
+def linearBadSet {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (H : (ZMod 3)[X]) (a : ZMod 3) :
+    Finset (FiniteField.Extension (ZMod 3) 3 n) :=
+  (traceOneSet n).filter fun β => X - C a ∣ H ^ 3 - minpoly (ZMod 3) β
+
+/-- 坏集交集的直接描述：$X-a$ 与 $X-b$ 同时整除 $P_\beta$。 -/
+theorem mem_linearBadSet_inter {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (H : (ZMod 3)[X]) (a b : ZMod 3)
+    (β : FiniteField.Extension (ZMod 3) 3 n) :
+    β ∈ linearBadSet (n := n) H a ∩ linearBadSet H b ↔
+      β ∈ traceOneSet n ∧
+        X - C a ∣ H ^ 3 - minpoly (ZMod 3) β ∧
+        X - C b ∣ H ^ 3 - minpoly (ZMod 3) β := by
+  simp only [linearBadSet, Finset.mem_inter, Finset.mem_filter]
+  constructor
+  · rintro ⟨⟨htr, ha⟩, _, hb⟩
+    exact ⟨htr, ha, hb⟩
+  · rintro ⟨htr, ha, hb⟩
+    exact ⟨⟨htr, ha⟩, htr, hb⟩
+
+/-- 三个线性坏集的并集基数的容斥恒等式（复数形式，便于接特征和）。 -/
+theorem card_linearBadUnion_inclusionExclusion {n : ℕ} [NeZero n]
+    [Fintype (FiniteField.Extension (ZMod 3) 3 n)]
+    (H : (ZMod 3)[X]) (a b c : ZMod 3) :
+    ((linearBadSet (n := n) H a ∪ linearBadSet (n := n) H b ∪
+        linearBadSet (n := n) H c).card : ℂ) =
+      (linearBadSet (n := n) H a).card + (linearBadSet (n := n) H b).card +
+        (linearBadSet (n := n) H c).card -
+      ((linearBadSet (n := n) H a ∩ linearBadSet (n := n) H b).card : ℂ) -
+      ((linearBadSet (n := n) H a ∩ linearBadSet (n := n) H c).card : ℂ) -
+      ((linearBadSet (n := n) H b ∩ linearBadSet (n := n) H c).card : ℂ) +
+      ((linearBadSet (n := n) H a ∩ linearBadSet (n := n) H b ∩
+        linearBadSet (n := n) H c).card : ℂ) := by
+  classical
+  let A := linearBadSet (n := n) H a
+  let B := linearBadSet (n := n) H b
+  let C := linearBadSet (n := n) H c
+  have h12 := Finset.card_union_add_card_inter A B
+  have h123 := Finset.card_union_add_card_inter (A ∪ B) C
+  have h13 := Finset.card_union_add_card_inter (A ∩ C) (B ∩ C)
+  have hdist : (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C) := by
+    ext x
+    simp only [Finset.mem_inter, Finset.mem_union]
+    tauto
+  have htrib : (A ∩ C) ∩ (B ∩ C) = A ∩ B ∩ C := by
+    ext x
+    simp only [Finset.mem_inter]
+    tauto
+  have h12c := congrArg (fun k : ℕ => (k : ℂ)) h12
+  have h123c := congrArg (fun k : ℕ => (k : ℂ)) h123
+  have h13c := congrArg (fun k : ℕ => (k : ℂ)) h13
+  push_cast at h12c h123c h13c
+  rw [hdist] at h123c
+  rw [htrib] at h13c
+  change ((A ∪ B ∪ C).card : ℂ) = _
+  simp only [A, B, C]
+  linear_combination h123c + h12c - h13c
+
 end FormalDerivativeParity
