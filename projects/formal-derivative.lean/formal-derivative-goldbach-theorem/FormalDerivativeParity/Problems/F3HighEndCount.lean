@@ -212,7 +212,7 @@ private theorem aeval_frobenius_pow_minpoly {n : ℕ} [NeZero n]
 /-- **极小多项式在 $\mathbb F_{3^n}$ 上完全分裂为 Frobenius 轨道**：
 $n=3^k$、$\operatorname{Tr}(\beta_0)=1$ 时
 $(\minpoly\beta_0).\text{map} = \prod_{i<n}(X - \beta_0^{3^i})$。 -/
-private theorem map_minpoly_eq_prod_orbit {n k : ℕ} [NeZero n] (hk : 0 < k) (hn : n = 3 ^ k)
+theorem map_minpoly_eq_prod_orbit {n k : ℕ} [NeZero n] (hk : 0 < k) (hn : n = 3 ^ k)
     (β₀ : FiniteField.Extension (ZMod 3) 3 n)
     (htr : Algebra.trace (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n) β₀ = 1) :
     (minpoly (ZMod 3) β₀).map (algebraMap (ZMod 3) (FiniteField.Extension (ZMod 3) 3 n)) =

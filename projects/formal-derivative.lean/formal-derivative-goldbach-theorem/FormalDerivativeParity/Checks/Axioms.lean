@@ -390,3 +390,6 @@ open FormalDerivativeParity
 #print axioms irreducible_iff_no_small_irreducible_factor
 #print axioms cubeHitAt_iff_no_small_factor
 #print axioms cubeHit_iff_no_small_factor
+#print axioms minpoly_eval_eq_norm_sub
+#print axioms cubeLowEnd_X_sub_C_dvd_iff_norm
+#print axioms card_linearFactorFiber
