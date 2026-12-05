@@ -92,3 +92,4 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.case3A12b_even_c4_arithmetic
 #print axioms FormalDerivativeSylvester.no_case3A12b_local_system
 #print axioms FormalDerivativeSylvester.case3A13a_normalize
+#print axioms FormalDerivativeSylvester.exists_even_four_pow_of_card
