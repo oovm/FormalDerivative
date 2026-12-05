@@ -55,6 +55,22 @@ theorem exists_four_primes_of_card_primeSupport_eq_four
   intro X hX
   exact (hmem X).mp (mem_primeSupport.mpr hX)
 
+/-- 四个互异成员且支撑基数为四时，支撑恰为这四个点。 -/
+theorem primeSupport_eq_of_card_four_and_mem
+    {P Q R S : F2Poly} (hcard : (primeSupport F).card = 4)
+    (hP : P ∈ primeSupport F) (hQ : Q ∈ primeSupport F)
+    (hR : R ∈ primeSupport F) (hS : S ∈ primeSupport F)
+    (hPQ : P ≠ Q) (hPR : P ≠ R) (hPS : P ≠ S)
+    (hQR : Q ≠ R) (hQS : Q ≠ S) (hRS : R ≠ S) :
+    primeSupport F = {P, Q, R, S} := by
+  have hsub : ({P, Q, R, S} : Finset F2Poly) ⊆ primeSupport F := by
+    intro X hX
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hX
+    rcases hX with rfl | rfl | rfl | rfl <;> assumption
+  have hcardInsert : ({P, Q, R, S} : Finset F2Poly).card = 4 := by
+    simp [hPQ, hPR, hPS, hQR, hQS, hRS]
+  exact (Finset.eq_of_subset_of_card_le hsub (by omega)).symm
+
 /-- 奇条件排除 `X` 与 `X+1` 的整除；每个支撑素因子的次数严格大于一。 -/
 theorem one_lt_natDegree_of_oddPerfect_prime
     (hF0 : F ≠ 0) (hPerfect : OddPerfectPolynomial F hF0)
