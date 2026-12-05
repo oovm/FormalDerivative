@@ -31,6 +31,7 @@ import FormalDerivativeSylvester.CaseThreeA13a
 import FormalDerivativeSylvester.CaseThreeB3Easy
 import FormalDerivativeSylvester.CaseThreeB4Easy
 import FormalDerivativeSylvester.CaseThreeB2a
+import FormalDerivativeSylvester.CaseThreeB2b
 import FormalDerivativeSylvester.CaseThreeB3Mixed
 import FormalDerivativeSylvester.OnePrime
 import FormalDerivativeSylvester.PrimeSupport
