@@ -28,6 +28,7 @@ import FormalDerivativeSylvester.CaseThreeA11
 import FormalDerivativeSylvester.CaseThreeA12a
 import FormalDerivativeSylvester.CaseThreeA12b
 import FormalDerivativeSylvester.CaseThreeA13a
+import FormalDerivativeSylvester.CaseThreeA13aArithmetic
 import FormalDerivativeSylvester.CaseThreeB3Easy
 import FormalDerivativeSylvester.CaseThreeB4Easy
 import FormalDerivativeSylvester.CaseThreeB2a
