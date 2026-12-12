@@ -158,3 +158,4 @@ import FormalDerivativeSzpiro.MarkedFreePair
 import FormalDerivativeSzpiro.MarkedFreeBound
 import FormalDerivativeSzpiro.MarkedFreeExact
 import FormalDerivativeSzpiro.MarkedFreeCross
+import FormalDerivativeSzpiro.MarkedFreeHeight
