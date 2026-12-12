@@ -555,3 +555,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.slot_coeff_product
 #print axioms FieldProfile.Line.slot_matrix_origin
 #print axioms FieldProfile.Line.slot_original_floor
+#print axioms FieldProfile.Line.center_value
+#print axioms FieldProfile.Line.center_degree
+#print axioms FieldProfile.Line.center_contact
