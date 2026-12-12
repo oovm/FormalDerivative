@@ -295,3 +295,6 @@ open FormalDerivative.Szpiro
 #print axioms Insep.elliptic_nonconstant
 #print axioms FieldProfile.marked_orders
 #print axioms FieldProfile.Pair.marked_local
+#print axioms FieldProfile.Pair.marked_sum
+#print axioms FieldProfile.Pair.marked_height
+#print axioms FieldProfile.sixth_of_marked
