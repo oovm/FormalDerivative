@@ -65,8 +65,32 @@ theorem continuedZeta_simple_pole : meromorphicOrderAt (continuedZeta K) 1 = -1 
   | coe n =>
     rw [he] at ho
     have hh : (1:ℤ) + n = 0 := by exact_mod_cast ho
-    subst_vars
     rw [show n = -1 by omega]
     rfl
+
+noncomputable def primeBoundary (s : ℂ) : ℂ := -logDeriv (regularZeta K) s
+
+theorem primeBoundary_analytic :
+    AnalyticOnNhd ℂ (primeBoundary K) {s : ℂ | 1 ≤ s.re} := by
+  intro z hz
+  change 1 ≤ z.re at hz
+  have h := regularZeta_analytic K z (show 0 < z.re from zero_lt_one.trans_le hz)
+  exact (h.deriv.div h (regularZeta_nonzero K hz)).neg
+
+theorem primeBoundary_series {s : ℂ} (hs : 1 < s.re) :
+    primeBoundary K s = LSeries (normMangoldt K) s - 1 / (s-1) := by
+  have hn : s ≠ 1 := by rintro rfl; simp at hs
+  have hf : DifferentiableAt ℂ (fun z : ℂ => z-1) s := by fun_prop
+  have h := (logDeriv_congr_nhds (regularZeta_near K hn)).eq_of_nhds
+  have hl := logDeriv_mul (f := fun z : ℂ => z-1) (g := continuedZeta K) s
+    (sub_ne_zero.mpr hn) (continuedZeta_ne_zero_of_one_le K hs.le hn) hf
+    (continuedZeta_differentiable K (zero_lt_one.trans hs) hn)
+  have he : logDeriv (regularZeta K) s =
+      logDeriv (fun z : ℂ => z-1) s + logDeriv (continuedZeta K) s := h.trans hl
+  have hd : logDeriv (fun z : ℂ => z-1) s = 1 / (s-1) := by
+    rw [logDeriv_apply, ((hasDerivAt_id' s).sub_const 1).deriv]
+  rw [primeBoundary, he, hd, show LSeries (normMangoldt K) s = -logDeriv (continuedZeta K) s
+    from (continued_logDeriv_series K hs).tsum_eq]
+  ring
 
 end FormalDerivativeRiemann.Dedekind
