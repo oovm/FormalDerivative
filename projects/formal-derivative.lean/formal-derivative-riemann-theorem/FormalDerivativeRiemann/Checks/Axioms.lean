@@ -2762,6 +2762,17 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.vectorPrimes_product_dvd
 #print axioms FormalDerivativeRiemann.Dedekind.vectorPrimes_log_bound
 #print axioms FormalDerivativeRiemann.Dedekind.vectorPrimes_stabilize
+#print axioms FormalDerivativeRiemann.Dedekind.exists_noninteger
+#print axioms FormalDerivativeRiemann.Dedekind.minpoly_integer_value_ne_zero
+#print axioms FormalDerivativeRiemann.Dedekind.reduction_dvd_minpoly
+#print axioms FormalDerivativeRiemann.Dedekind.hitPrimes_prod_dvd
+#print axioms FormalDerivativeRiemann.Dedekind.hitPrimes_log_le
+#print axioms FormalDerivativeRiemann.Dedekind.norm_hitWeight_le
+#print axioms FormalDerivativeRiemann.Dedekind.hitWeight_bound
+#print axioms FormalDerivativeRiemann.Dedekind.degreeOneError_avoiding
+#print axioms FormalDerivativeRiemann.Dedekind.movingHitWeight_le
+#print axioms FormalDerivativeRiemann.Dedekind.movingHitWeight_isBigO
+#print axioms FormalDerivativeRiemann.Dedekind.avoidingError_exceeds
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.eulerB_eq_placeModelPointCount
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.placeModelPointCount_ratFunc
 #print axioms FormalDerivativeRiemann.GeneralFunctionField.placeZetaFun_ratFunc_ne_zero
