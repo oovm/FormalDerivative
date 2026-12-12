@@ -376,3 +376,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.curves_of_frames
 #print axioms FieldProfile.Line.bad_above
 #print axioms FieldProfile.Line.bad_sequence
+#print axioms FieldProfile.Line.nodes_injective
+#print axioms FieldProfile.Line.good_models
+#print axioms FieldProfile.Line.injective_reduction
+#print axioms FieldProfile.Line.bad_models
