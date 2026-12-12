@@ -293,3 +293,5 @@ open FormalDerivative.Szpiro
 #print axioms Insep.strict_power
 #print axioms Insep.extract_root
 #print axioms Insep.elliptic_nonconstant
+#print axioms FieldProfile.marked_orders
+#print axioms FieldProfile.Pair.marked_local
