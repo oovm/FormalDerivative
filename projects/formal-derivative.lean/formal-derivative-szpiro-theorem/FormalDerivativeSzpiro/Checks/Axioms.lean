@@ -165,3 +165,6 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.Leibniz.local_orders
 #print axioms FreyPowers.Leibniz.order_at_base
 #print axioms FreyPowers.Leibniz.baseLoss_dvd
+#print axioms FreyPowers.prime_forced
+#print axioms FreyPowers.defeats_bounded
+#print axioms FreyPowers.Leibniz.eventually_zero
