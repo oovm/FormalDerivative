@@ -300,3 +300,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.sixth_of_marked
 #print axioms FieldProfile.pole_height
 #print axioms FieldProfile.Pair.total_le_height
+#print axioms FieldProfile.Pair.triple_spec
+#print axioms FieldProfile.Pair.triple_truncated
+#print axioms FieldProfile.Pair.marked_defect
+#print axioms FieldProfile.curves_of_three_points
+#print axioms FieldProfile.all_curves_of_three_points
