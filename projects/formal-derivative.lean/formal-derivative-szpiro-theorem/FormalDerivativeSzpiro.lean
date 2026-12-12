@@ -60,3 +60,4 @@ import FormalDerivativeSzpiro.EndpointGap
 import FormalDerivativeSzpiro.CongruentPowers
 import FormalDerivativeSzpiro.SlackWitness
 import FormalDerivativeSzpiro.SlackLower
+import FormalDerivativeSzpiro.SlackGap
