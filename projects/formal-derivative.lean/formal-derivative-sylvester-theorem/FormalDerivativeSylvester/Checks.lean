@@ -142,6 +142,10 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_three_index
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_three_triple
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_three_only
+#print axioms FormalDerivativeSylvester.EulerSupplier.sigma_three_four
+#print axioms FormalDerivativeSylvester.EulerSupplier.three_even_square_only
+#print axioms FormalDerivativeSylvester.EulerSupplier.odd_row_square_iff
+#print axioms FormalDerivativeSylvester.EulerSupplier.pure_exponent_odd
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
