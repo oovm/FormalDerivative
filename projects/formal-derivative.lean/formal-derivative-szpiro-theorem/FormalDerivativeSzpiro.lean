@@ -57,3 +57,4 @@ import FormalDerivativeSzpiro.EndpointPowers
 import FormalDerivativeSzpiro.EndpointTriple
 import FormalDerivativeSzpiro.EndpointUnbounded
 import FormalDerivativeSzpiro.EndpointGap
+import FormalDerivativeSzpiro.CongruentPowers

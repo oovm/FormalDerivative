@@ -235,3 +235,4 @@ open FormalDerivative.Szpiro
 #print axioms Endpoint.no_uniform_six
 #print axioms Endpoint.all_gaps_fail
 #print axioms Endpoint.no_shared_constant
+#print axioms Endpoint.congruent_powers
