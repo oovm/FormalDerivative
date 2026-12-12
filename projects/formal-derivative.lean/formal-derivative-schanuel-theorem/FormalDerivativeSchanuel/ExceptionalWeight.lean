@@ -35,7 +35,7 @@ private theorem conj_fixed (ht : conj t = t) {z : ℂ} (hz : z ∈ base t) :
   | add x y _ _ hx hy => rw [map_add, hx, hy]
   | mul x y _ _ hx hy => rw [map_mul, hx, hy]
 
-private theorem conj_alg (ht : conj t = t) {z : ℂ} (hz : IsAlgebraic (base t) z) :
+theorem conj_alg (ht : conj t = t) {z : ℂ} (hz : IsAlgebraic (base t) z) :
     IsAlgebraic (base t) (conj z) := by
   let f : ℂ →ₐ[base t] ℂ :=
     { (starRingEnd ℂ) with
@@ -97,7 +97,7 @@ theorem displaced_exp (h : OneLine t) (hθ : IsAlgebraic ℚ θ)
     exact hirr q (by simpa using hq)
   · exact Or.inl ht
 
-private theorem rank_from_value {L : IntermediateField ℚ ℂ} {b : ℂ}
+theorem rank_from_value {L : IntermediateField ℚ ℂ} {b : ℂ}
     (ht : Transcendental ℚ t) (htL : t ∈ L) (hb : Transcendental (base t) b) (hbL : b ∈ L) :
     (2 : Cardinal) ≤ Algebra.trdeg ℚ L := by
   let w : Option Unit → L := fun i => i.elim ⟨b, hbL⟩ (fun _ => ⟨t, htL⟩)
