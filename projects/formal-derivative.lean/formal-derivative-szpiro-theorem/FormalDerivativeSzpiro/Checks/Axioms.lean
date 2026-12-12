@@ -112,3 +112,8 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.order_split
 #print axioms FreyPowers.exponentPart_dvd
 #print axioms FreyPowers.value_split
+#print axioms FreyPowers.onFrey_exists
+#print axioms FreyPowers.OnFrey.windows
+#print axioms FreyPowers.loss_eq
+#print axioms FreyPowers.OnFrey.compare
+#print axioms FreyPowers.family_iff_loss

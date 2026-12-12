@@ -27,3 +27,4 @@ import FormalDerivativeSzpiro.CubeGap
 import FormalDerivativeSzpiro.FreyPowers
 import FormalDerivativeSzpiro.FirstOrder
 import FormalDerivativeSzpiro.LiftLoss
+import FormalDerivativeSzpiro.FreyThreshold
