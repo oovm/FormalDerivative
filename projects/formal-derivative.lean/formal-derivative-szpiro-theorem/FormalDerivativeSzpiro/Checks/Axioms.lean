@@ -348,3 +348,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.affine_units
 #print axioms FieldProfile.Line.joint_eq
 #print axioms FieldProfile.Line.score_joint
+#print axioms FieldProfile.Line.finite_sup
+#print axioms FieldProfile.Line.arch_sup
+#print axioms FieldProfile.Line.affine_height

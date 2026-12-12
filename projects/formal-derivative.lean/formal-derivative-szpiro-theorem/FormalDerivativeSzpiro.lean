@@ -96,3 +96,4 @@ import FormalDerivativeSzpiro.MarkedEval
 import FormalDerivativeSzpiro.MarkedGrowth
 import FormalDerivativeSzpiro.MarkedSpecialize
 import FormalDerivativeSzpiro.MarkedAffine
+import FormalDerivativeSzpiro.MarkedAffineHeight
