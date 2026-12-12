@@ -344,3 +344,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.specialize_chart
 #print axioms FieldProfile.Line.specialize_jac
 #print axioms FieldProfile.Line.specialize_dlog
+#print axioms FieldProfile.Line.scale_jac
+#print axioms FieldProfile.Line.affine_units
+#print axioms FieldProfile.Line.joint_eq
+#print axioms FieldProfile.Line.score_joint
