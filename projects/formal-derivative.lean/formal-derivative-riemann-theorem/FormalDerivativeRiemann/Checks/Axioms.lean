@@ -2798,6 +2798,16 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.groupedMass_square_summable
 #print axioms FormalDerivativeRiemann.Dedekind.groupedMass_square_iff
 #print axioms FormalDerivativeRiemann.Dedekind.groupedMass_square_diverges
+#print axioms FormalDerivativeRiemann.Dedekind.ratio_row_card
+#print axioms FormalDerivativeRiemann.Dedekind.ratio_col_card
+#print axioms FormalDerivativeRiemann.Dedekind.ratioBox_card
+#print axioms FormalDerivativeRiemann.Dedekind.small_reduced_ratio
+#print axioms FormalDerivativeRiemann.Dedekind.ratioContribution_le
+#print axioms FormalDerivativeRiemann.Dedekind.heatPairs_split_ratios
+#print axioms FormalDerivativeRiemann.Dedekind.ratioContribution_uniform
+#print axioms FormalDerivativeRiemann.Dedekind.outsideRatios_exceeds
+#print axioms FormalDerivativeRiemann.Dedekind.outsideRatioBox_height
+#print axioms FormalDerivativeRiemann.Dedekind.outsideRatioBox_exceeds
 #print axioms FormalDerivativeRiemann.Dedekind.heatTerm_bound
 #print axioms FormalDerivativeRiemann.Dedekind.heatTerm_summable
 #print axioms FormalDerivativeRiemann.Dedekind.primeHeat_continuous
