@@ -11,7 +11,7 @@ variable {I K : Type*} [Field K]
 
 def slotCost (w : I → ℕ) (a : I →₀ ℕ) : ℕ := ∑ i ∈ a.support, w i * a i
 
-def slotCap (w : I → ℕ) (D : ℕ) (F : MvPolynomial I K) : Prop :=
+def slotCap {A : Type*} [CommSemiring A] (w : I → ℕ) (D : ℕ) (F : MvPolynomial I A) : Prop :=
   ∀ a ∈ F.support, slotCost w a ≤ D
 
 def slotHigh (w : I → ℕ) (R : ℕ) (F : MvPolynomial I K) : Prop :=
