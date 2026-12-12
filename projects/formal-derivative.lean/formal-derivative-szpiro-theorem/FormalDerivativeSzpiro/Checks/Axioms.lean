@@ -478,3 +478,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.witt_line_coeff
 #print axioms FieldProfile.Line.witt_line_budget
 #print axioms FieldProfile.Line.witt_line_cost
+#print axioms FieldProfile.Line.witt_cartier_coeff
+#print axioms FieldProfile.Line.witt_slope_zero_iff

@@ -139,3 +139,4 @@ import FormalDerivativeSzpiro.MarkedJetScale
 import FormalDerivativeSzpiro.MarkedWittSlope
 import FormalDerivativeSzpiro.MarkedWittContact
 import FormalDerivativeSzpiro.MarkedWittLine
+import FormalDerivativeSzpiro.MarkedWittCartier
