@@ -292,3 +292,4 @@ open FormalDerivative.Szpiro
 #print axioms Insep.function_kernel
 #print axioms Insep.strict_power
 #print axioms Insep.extract_root
+#print axioms Insep.elliptic_nonconstant

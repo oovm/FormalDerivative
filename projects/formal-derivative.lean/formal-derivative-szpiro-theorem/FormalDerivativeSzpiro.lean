@@ -82,3 +82,4 @@ import FormalDerivativeSzpiro.InsepSixfold
 import FormalDerivativeSzpiro.InsepKernel
 import FormalDerivativeSzpiro.InsepGenerator
 import FormalDerivativeSzpiro.InsepStrict
+import FormalDerivativeSzpiro.InsepNonconstant
