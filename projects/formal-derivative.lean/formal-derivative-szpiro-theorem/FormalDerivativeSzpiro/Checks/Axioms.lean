@@ -127,3 +127,7 @@ open FormalDerivative.Szpiro
 #print axioms bestShift_flip
 #print axioms FieldProfile.short_orders_at
 #print axioms FieldProfile.possible_shift
+#print axioms FieldProfile.finite_flips
+#print axioms FieldProfile.twist_identity
+#print axioms FieldProfile.common_twist
+#print axioms FieldProfile.simultaneous
