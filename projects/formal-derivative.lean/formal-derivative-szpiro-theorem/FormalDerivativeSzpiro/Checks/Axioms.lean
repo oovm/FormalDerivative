@@ -238,3 +238,5 @@ open FormalDerivative.Szpiro
 #print axioms Endpoint.congruent_powers
 #print axioms Endpoint.repeated_five
 #print axioms Endpoint.slack_witness
+#print axioms Endpoint.triple_slack_lower
+#print axioms Endpoint.curve_slack_lower
