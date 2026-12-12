@@ -282,3 +282,5 @@ open FormalDerivative.Szpiro
 #print axioms Slope.proper_iff
 #print axioms Insep.residue
 #print axioms Insep.local_power
+#print axioms Insep.power_place
+#print axioms Insep.power_degree
