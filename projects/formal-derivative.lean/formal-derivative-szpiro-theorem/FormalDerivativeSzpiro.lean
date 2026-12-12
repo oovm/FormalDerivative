@@ -62,3 +62,4 @@ import FormalDerivativeSzpiro.SlackWitness
 import FormalDerivativeSzpiro.SlackLower
 import FormalDerivativeSzpiro.SlackGap
 import FormalDerivativeSzpiro.FieldCastNorm
+import FormalDerivativeSzpiro.FieldCastLocal

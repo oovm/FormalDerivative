@@ -244,3 +244,5 @@ open FormalDerivative.Szpiro
 #print axioms Endpoint.curve_constant_lower
 #print axioms FieldProfile.cast_order
 #print axioms FieldProfile.cast_sum
+#print axioms FieldProfile.cast_radical
+#print axioms FieldProfile.cast_data
