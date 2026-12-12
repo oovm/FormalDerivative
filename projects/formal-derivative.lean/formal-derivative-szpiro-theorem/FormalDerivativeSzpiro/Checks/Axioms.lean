@@ -422,3 +422,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.powered_matching
 #print axioms FieldProfile.Line.denominator_product
 #print axioms FieldProfile.Line.integral_box
+#print axioms FieldProfile.Line.boxed_pair_exists
+#print axioms FieldProfile.Line.boxed_power
+#print axioms FieldProfile.Line.boxed_saving
+#print axioms FieldProfile.Line.boxed_list
