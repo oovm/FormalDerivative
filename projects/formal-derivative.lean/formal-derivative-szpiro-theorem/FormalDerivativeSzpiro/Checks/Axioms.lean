@@ -186,3 +186,7 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.price_log
 #print axioms FreyPowers.smallReadings_iff_sixthThreshold
 #print axioms FreyPowers.quintic_iff_smallReadings
+#print axioms PrimitiveDifference.common_powers
+#print axioms PrimitiveDifference.commonIndex_pos
+#print axioms PrimitiveDifference.commonIndex_gap
+#print axioms PrimitiveDifference.commonIndex_log

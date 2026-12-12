@@ -44,3 +44,4 @@ import FormalDerivativeSzpiro.TangentImage
 import FormalDerivativeSzpiro.TangentCost
 import FormalDerivativeSzpiro.TangentOverhead
 import FormalDerivativeSzpiro.TangentSlack
+import FormalDerivativeSzpiro.CommonIndex
