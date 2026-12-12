@@ -552,3 +552,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.slot_source_bounds
 #print axioms FieldProfile.Line.slot_shift_cap_iff
 #print axioms FieldProfile.Line.slot_test_origin
+#print axioms FieldProfile.Line.slot_coeff_product
+#print axioms FieldProfile.Line.slot_matrix_origin

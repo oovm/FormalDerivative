@@ -26,8 +26,8 @@ theorem slot_source_bounds {b : I × ℕ →₀ ℕ} (hb : b ∈ (slotShift c F)
     exact Nat.sub_le_sub_left (pow_pos (Fact.out : Nat.Prime p).pos _) _
   · intro i j hij
     by_cases hi : k ≤ i
-    · rw [if_pos hi,if_pos (hi.trans hij),← pow_add,Nat.add_sub_of_le hij]
-    · rw [if_neg hi,zero_mul]
+    · rw [ite_eq_left hi,ite_eq_left (hi.trans hij),← pow_add,Nat.add_sub_of_le hij]
+    · rw [ite_eq_right hi,zero_mul]
       exact Nat.zero_le _
 
 private theorem slot_shift_cancel (c : I → WittVector p (ZMod p)) :
