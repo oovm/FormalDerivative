@@ -158,6 +158,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.length_returns
 #print axioms FormalDerivativeSylvester.EulerSupplier.plus_length_seed
 #print axioms FormalDerivativeSylvester.EulerSupplier.length_forces_base
+#print axioms FormalDerivativeSylvester.EulerSupplier.plus_length_prime
+#print axioms FormalDerivativeSylvester.EulerSupplier.two_length_primes
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
