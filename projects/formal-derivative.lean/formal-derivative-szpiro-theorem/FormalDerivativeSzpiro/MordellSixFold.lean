@@ -1,16 +1,17 @@
 import FormalDerivativeSzpiro.Bootstrap
 import FormalDerivative.Algebra.FunctionFieldPolynomialMason
+import FormalDerivative.Algebra.FunctionFieldWronskianDegree
 
 /-!
 # Mordell 方程六倍界（多项式模型，特征零）
 
 对互素的 `A, B ∈ F[X]`，`D = A³ − B² ≠ 0` 且 `A, B` 不全为常数：
 
-`deg D ≤ 6 · deg rad(D) − 6`。
+`deg D + 7 ≤ 6 · deg rad(D)`。
 
 证明链：Mason 主定理 `polynomial_mason_charZero` 作用于三元组 `(A³, −B², D)`；
 两两互素把乘积根基拆成三个根基之和，`rad(Aⁿ) = rad(A)` 把幂的根基压回底；
-三条 max 不等式与根基分解一起喂入 `sixfold_bootstrap`。
+若原六倍界取等，则立方项和平方项同次，Wronskian 首项相消再省一次。
 
 这是 Szpiro 主线的首个里程碑——六倍界接到 Mason。
 一般函数域（任意亏格）的实例化在 `GeneralField.lean` 继续。
@@ -50,12 +51,13 @@ theorem isCoprime_mordell_right {A B : Polynomial F} (hB : B ≠ 0)
           exact dvd_add hpd (dvd_neg.mp hpb))
         (dvd_neg.mp hpb))
 
-/-- **Mordell 方程六倍界（多项式模型，特征零）**。 -/
-theorem mordell_sixfold {A B : Polynomial F} (hA : A ≠ 0) (hB : B ≠ 0)
+/-- The affine bound is strict: equality in the first degree estimate
+would force equal degrees, so the Wronskian loses another degree. -/
+theorem mordell_sixfold_strict {A B : Polynomial F} (hA : A ≠ 0) (hB : B ≠ 0)
     (hAB : IsCoprime A B) (hD : A ^ 3 - B ^ 2 ≠ 0)
     (hne : A.natDegree ≠ 0 ∨ B.natDegree ≠ 0) :
-    (A ^ 3 - B ^ 2).natDegree ≤
-      6 * (radical (A ^ 3 - B ^ 2)).natDegree - 6 := by
+    (A ^ 3 - B ^ 2).natDegree + 7 ≤
+      6 * (radical (A ^ 3 - B ^ 2)).natDegree := by
   set D := A ^ 3 - B ^ 2 with hDdef
   have hX : A ^ 3 ≠ 0 := pow_ne_zero 3 hA
   have hY : -B ^ 2 ≠ 0 := neg_ne_zero.mpr (pow_ne_zero 2 hB)
@@ -114,8 +116,29 @@ theorem mordell_sixfold {A B : Polynomial F} (hA : A ≠ 0) (hB : B ≠ 0)
     have hn : ((-B ^ 2)).natDegree = 2 * B.natDegree := by
       simp [natDegree_pow B 2]
     omega
-  have hboot := sixfold_bootstrap hdeg hd h3a h2b
-  rwa [hDdef] at hboot
+  by_contra hfail
+  have heq : (A ^ 3).natDegree = (-B ^ 2).natDegree := by
+    have hx := natDegree_pow A 3
+    have hy : (-B ^ 2).natDegree = 2 * B.natDegree := by simp [natDegree_pow]
+    omega
+  have hw : derivative (A ^ 3) * (-B ^ 2) - A ^ 3 * derivative (-B ^ 2) ≠ 0 := by
+    intro h
+    obtain ⟨hx,hy⟩ := isConstant_of_wronskian_eq_zero hX hY hXY h
+    exact hne'.elim (fun h => h hx) (fun h => h hy)
+  have hwdeg := natDegree_wronskian_add_two_le hX heq hw
+  have hmul := natDegree_mul_le_radical_add_wronskian hX hY hD
+    (by rw [hDdef, sub_eq_add_neg] : A ^ 3 + -B ^ 2 = D) hXY hXD hYD hw
+  rw [natDegree_mul (mul_ne_zero hX hY) hD, natDegree_mul hX hY] at hmul
+  omega
+
+/-- Original sixfold statement, retained for callers. -/
+theorem mordell_sixfold {A B : Polynomial F} (hA : A ≠ 0) (hB : B ≠ 0)
+    (hAB : IsCoprime A B) (hD : A ^ 3 - B ^ 2 ≠ 0)
+    (hne : A.natDegree ≠ 0 ∨ B.natDegree ≠ 0) :
+    (A ^ 3 - B ^ 2).natDegree ≤
+      6 * (radical (A ^ 3 - B ^ 2)).natDegree - 6 := by
+  have := mordell_sixfold_strict hA hB hAB hD hne
+  omega
 
 end
 

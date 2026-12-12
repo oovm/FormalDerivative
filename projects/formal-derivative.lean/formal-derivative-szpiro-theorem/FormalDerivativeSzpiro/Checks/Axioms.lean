@@ -160,3 +160,4 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.quintic_once_lower
 #print axioms FreyPowers.quintic_iff_sixthThreshold
 #print axioms FreyPowers.sixthThreshold_of_rational
+#print axioms mordell_sixfold_strict
