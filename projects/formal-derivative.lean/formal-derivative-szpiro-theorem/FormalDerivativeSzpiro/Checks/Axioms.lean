@@ -192,3 +192,7 @@ open FormalDerivative.Szpiro
 #print axioms PrimitiveDifference.commonIndex_log
 #print axioms PrimitiveDifference.coprime_entries
 #print axioms PrimitiveDifference.gap_attained
+#print axioms PrimitiveDifference.gap_nonzero
+#print axioms PrimitiveDifference.derivative_rad_dvd
+#print axioms PrimitiveDifference.gap_dvd
+#print axioms PrimitiveDifference.gap_lower
