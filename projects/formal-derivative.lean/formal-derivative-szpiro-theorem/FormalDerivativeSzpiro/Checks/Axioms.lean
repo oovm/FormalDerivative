@@ -502,3 +502,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.pure_product
 #print axioms FieldProfile.Line.pure_difference
 #print axioms FieldProfile.Line.pure_zero_iff
+#print axioms FieldProfile.Line.probe_face_test
+#print axioms FieldProfile.Line.probe_face_alternative
