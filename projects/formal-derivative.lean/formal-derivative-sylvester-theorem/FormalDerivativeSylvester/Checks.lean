@@ -176,6 +176,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_base_readout
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_base_dvd_iff
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_power_exclusion
+#print axioms FormalDerivativeSylvester.EulerSupplier.power_sum_nonsquare
+#print axioms FormalDerivativeSylvester.EulerSupplier.power_sum_no_plus
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
