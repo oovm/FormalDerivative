@@ -49,3 +49,4 @@ import FormalDerivativeSzpiro.BalancedTriple
 import FormalDerivativeSzpiro.BalancedGap
 import FormalDerivativeSzpiro.BalancedContent
 import FormalDerivativeSzpiro.BalancedSlack
+import FormalDerivativeSzpiro.BalancedRational

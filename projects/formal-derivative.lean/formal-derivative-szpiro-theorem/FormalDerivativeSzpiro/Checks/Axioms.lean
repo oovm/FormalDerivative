@@ -205,3 +205,6 @@ open FormalDerivative.Szpiro
 #print axioms PrimitiveDifference.Parts.budget_window
 #print axioms PrimitiveDifference.Parts.excess_eq
 #print axioms PrimitiveDifference.Parts.slope_window
+#print axioms smallGaps_of_rational
+#print axioms rational_of_smallGaps
+#print axioms rational_tame_iff_smallGaps
