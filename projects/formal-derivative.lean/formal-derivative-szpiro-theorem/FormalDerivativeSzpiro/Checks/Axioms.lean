@@ -532,3 +532,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.dense_jet_cutoff
 #print axioms FieldProfile.Line.slot_curve_degree
 #print axioms FieldProfile.Line.slot_curve_contact
+#print axioms FieldProfile.Line.slot_shift_read
+#print axioms FieldProfile.Line.slot_shift_contact
