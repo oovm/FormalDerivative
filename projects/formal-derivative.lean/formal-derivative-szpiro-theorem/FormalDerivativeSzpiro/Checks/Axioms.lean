@@ -190,3 +190,5 @@ open FormalDerivative.Szpiro
 #print axioms PrimitiveDifference.commonIndex_pos
 #print axioms PrimitiveDifference.commonIndex_gap
 #print axioms PrimitiveDifference.commonIndex_log
+#print axioms PrimitiveDifference.coprime_entries
+#print axioms PrimitiveDifference.gap_attained
