@@ -224,3 +224,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.sixth_of_curves
 #print axioms FieldProfile.field_sixth_iff
 #print axioms FieldProfile.field_sixth_endpoint_iff
+#print axioms Endpoint.log_approx
+#print axioms Endpoint.close_powers

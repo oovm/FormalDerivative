@@ -53,3 +53,4 @@ import FormalDerivativeSzpiro.BalancedRational
 import FormalDerivativeSzpiro.FieldSixth
 import FormalDerivativeSzpiro.FieldSixthNorm
 import FormalDerivativeSzpiro.FieldSixthBound
+import FormalDerivativeSzpiro.EndpointPowers
