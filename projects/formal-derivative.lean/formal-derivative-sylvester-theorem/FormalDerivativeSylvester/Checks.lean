@@ -109,6 +109,9 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.length_order
 #print axioms FormalDerivativeSylvester.EulerSupplier.length_order_self
 #print axioms FormalDerivativeSylvester.EulerSupplier.prime_length_witness
+#print axioms FormalDerivativeSylvester.EulerSupplier.coprime_length_rise
+#print axioms FormalDerivativeSylvester.EulerSupplier.residual_rise
+#print axioms FormalDerivativeSylvester.EulerSupplier.residual_max_allowed
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
