@@ -150,3 +150,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.curveSum_eq_log_norm
 #print axioms FieldProfile.curveSum_le_iff
 #print axioms FieldProfile.field_norm_iff_profile
+#print axioms FreyPowers.quintic_identity
+#print axioms FreyPowers.onQuintic_exists
+#print axioms FreyPowers.OnQuintic.rad_eq
+#print axioms FreyPowers.OnQuintic.size
