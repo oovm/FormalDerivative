@@ -105,3 +105,7 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.power_data
 #print axioms FreyPowers.curve_obstruction
 #print axioms FreyPowers.uniform_once_lower
+#print axioms FreyPowers.tangent_sum
+#print axioms FreyPowers.square_lift_iff
+#print axioms FreyPowers.repeated_iff
+#print axioms FreyPowers.once_eq_tangent
