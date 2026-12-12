@@ -332,3 +332,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.escaping_sequence
 #print axioms FieldProfile.Line.escape_finite
 #print axioms FieldProfile.Line.escape_polynomial
+#print axioms FieldProfile.Line.escape_rational_poly
+#print axioms FieldProfile.Line.eval_ne
+#print axioms FieldProfile.Line.evalGerm_injective
+#print axioms FieldProfile.Line.evalGerm_X
