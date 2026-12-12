@@ -2840,6 +2840,17 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.thetaError_mean
 #print axioms FormalDerivativeRiemann.Dedekind.degreeOneError_mean
 #print axioms FormalDerivativeRiemann.Dedekind.splitTheta_mean
+#print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
+#print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
+#print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
+#print axioms FormalDerivativeRiemann.Dedekind.heightBox_bounds
+#print axioms FormalDerivativeRiemann.Dedekind.regularZeta_variation
+#print axioms FormalDerivativeRiemann.Dedekind.regularZeta_boundary_min
+#print axioms FormalDerivativeRiemann.Dedekind.regularZeta_lower_horizontal
+#print axioms FormalDerivativeRiemann.Dedekind.regularZeta_lower_band
+#print axioms FormalDerivativeRiemann.Dedekind.primeBoundary_band_bound
+#print axioms FormalDerivativeRiemann.Dedekind.regularZeta_finite_band
+#print axioms FormalDerivativeRiemann.Dedekind.continuedZeta_zero_free_band
 #print axioms FormalDerivativeRiemann.Dedekind.heatTerm_bound
 #print axioms FormalDerivativeRiemann.Dedekind.heatTerm_summable
 #print axioms FormalDerivativeRiemann.Dedekind.primeHeat_continuous
