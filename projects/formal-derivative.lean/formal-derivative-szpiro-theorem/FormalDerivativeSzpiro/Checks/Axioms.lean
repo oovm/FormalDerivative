@@ -109,3 +109,6 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.square_lift_iff
 #print axioms FreyPowers.repeated_iff
 #print axioms FreyPowers.once_eq_tangent
+#print axioms FreyPowers.order_split
+#print axioms FreyPowers.exponentPart_dvd
+#print axioms FreyPowers.value_split
