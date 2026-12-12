@@ -14,6 +14,7 @@ import FormalDerivativeSchanuel.JetTransfer
 import FormalDerivativeSchanuel.JetBalance
 import FormalDerivativeSchanuel.FourierSeparation
 import FormalDerivativeSchanuel.PhaseTransfer
+import FormalDerivativeSchanuel.Positive.JetDirections
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
@@ -310,6 +311,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.PhaseTransfer.Near.add
 #print axioms FormalDerivativeSchanuel.PhaseTransfer.Reduced.near
 #print axioms FormalDerivativeSchanuel.PhaseTransfer.Reduced.difference
+#print axioms FormalDerivativeSchanuel.Positive.JetDirections.stride_choose
+#print axioms FormalDerivativeSchanuel.Positive.JetDirections.mem_span_of_algebraic
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.continuous_shift
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_exp
