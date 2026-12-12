@@ -126,3 +126,4 @@ import FormalDerivativeSzpiro.MarkedCongruence
 import FormalDerivativeSzpiro.MarkedMatrixLift
 import FormalDerivativeSzpiro.MarkedUnitLift
 import FormalDerivativeSzpiro.MarkedReductionNorm
+import FormalDerivativeSzpiro.MarkedFactor

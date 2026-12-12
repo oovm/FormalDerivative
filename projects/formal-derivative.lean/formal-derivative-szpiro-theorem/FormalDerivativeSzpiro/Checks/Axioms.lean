@@ -444,3 +444,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.zmod_kernel_norm
 #print axioms FieldProfile.Line.witt_kernel_norm
 #print axioms FieldProfile.Line.witt_kernel_gap
+#print axioms FieldProfile.Line.integral_relations
+#print axioms FieldProfile.Line.field_relations
+#print axioms FieldProfile.Line.factor_over_field
