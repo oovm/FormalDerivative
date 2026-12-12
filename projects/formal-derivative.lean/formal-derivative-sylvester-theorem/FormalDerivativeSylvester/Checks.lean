@@ -197,6 +197,9 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.rowSplit
 #print axioms FormalDerivativeSylvester.EulerSupplier.row_remainder_bound
 #print axioms FormalDerivativeSylvester.EulerSupplier.pure_row_length
+#print axioms FormalDerivativeSylvester.EulerSupplier.row_dvd_length
+#print axioms FormalDerivativeSylvester.EulerSupplier.prime_row_split_equal
+#print axioms FormalDerivativeSylvester.EulerSupplier.prime_row_length_shape
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
