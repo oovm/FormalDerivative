@@ -458,3 +458,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.jet_poly_degree
 #print axioms FieldProfile.Line.jet_poly_coeff
 #print axioms FieldProfile.Line.jet_poly_read
+#print axioms FieldProfile.Line.jet_table_read
+#print axioms FieldProfile.Line.jet_lift
