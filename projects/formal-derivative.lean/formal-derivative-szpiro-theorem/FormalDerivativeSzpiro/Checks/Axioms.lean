@@ -469,3 +469,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.jet_difference_iff
 #print axioms FieldProfile.Line.pair_jet_contract
 #print axioms FieldProfile.Line.scaled_jet_budget
+#print axioms FieldProfile.Line.ghost_slope
+#print axioms FieldProfile.Line.witt_slope_map
+#print axioms FieldProfile.Line.witt_slope_add
