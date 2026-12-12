@@ -59,7 +59,7 @@ theorem sift_insert {s : ℂ} (hs : 1 < s.re) {S : Finset (PrimeIdeal K)}
   have hm : ∀ J, f (P.val*J) = idealTerm K s P.val * sift K s S J := by
     intro J
     have hz : sift K s (insert P S) (P.val*J) = 0 := by
-      apply if_neg
+      apply ite_eq_right
       exact fun h => h P (mem_insert_self _ _) (dvd_mul_right _ _)
     simp only [f, hz, sub_zero, sift_mul K hP]
   have he := hi.tsum_eq hr
@@ -73,5 +73,54 @@ theorem sift_tsum {s : ℂ} (hs : 1 < s.re) (S : Finset (PrimeIdeal K)) :
   induction S using Finset.induction_on with
   | empty => simp [sift, dedekindZeta_eq_tsum_ideal K hs]
   | @insert P S hP ih => rw [sift_insert K hs hP, ih, prod_insert hP, mul_assoc]
+
+/-- 每个非零非单位理想最终都被筛掉；单位理想始终留下。 -/
+theorem sift_tendsto (s : ℂ) (J : Ideal (𝓞 K)) :
+    Tendsto (fun S => sift K s S J) atTop (𝓝 (if J = 1 then 1 else 0)) := by
+  refine tendsto_const_nhds.congr' ?_
+  by_cases h1 : J = 1
+  · subst J
+    refine Eventually.of_forall fun S => ?_
+    have h : ∀ P ∈ S, ¬ (P : PrimeIdeal K).val ∣ 1 :=
+      fun P _ hd => P.property.not_isUnit (isUnit_of_dvd_one hd)
+    simp only [sift, ite_true, idealTerm_one]
+    exact (ite_eq_left h).symm
+  by_cases h0 : J = 0
+  · subst J
+    exact Eventually.of_forall fun S => by simp only [sift, h1, ite_false, idealTerm_zero, ite_self]
+  have hu : ¬ IsUnit J := fun h => h1 (by simpa using (Ideal.isUnit_iff.mp h))
+  obtain ⟨P, hp, hd⟩ := WfDvdMonoid.exists_irreducible_factor hu h0
+  let p : PrimeIdeal K := ⟨P, hp.prime⟩
+  filter_upwards [eventually_ge_atTop ({p} : Finset (PrimeIdeal K))] with S hS
+  have hn : ¬ ∀ Q ∈ S, ¬ Q.val ∣ J := fun h => h p (hS (mem_singleton_self _)) hd
+  simp only [sift, hn, h1, ite_false]
+
+theorem sift_limit {s : ℂ} (hs : 1 < s.re) :
+    Tendsto (fun S => (∏ P ∈ S, (1 - idealTerm K s (P : PrimeIdeal K).val)) *
+      dedekindZeta K s) atTop (𝓝 1) := by
+  have h := tendsto_tsum_of_dominated_convergence
+    (f := sift K s) (g := fun J => if J = 1 then (1 : ℂ) else 0)
+    (idealTerm_summable K hs).norm (sift_tendsto K s)
+    (Eventually.of_forall (norm_sift_le K s))
+  have he : (∑' J : Ideal (𝓞 K), if J = 1 then (1 : ℂ) else 0) = 1 := by
+    rw [tsum_eq_single 1 (fun J hJ => ite_eq_right hJ), ite_eq_left rfl]
+  simpa only [sift_tsum K hs, he] using h
+
+theorem dedekindZeta_ne_zero {s : ℂ} (hs : 1 < s.re) : dedekindZeta K s ≠ 0 := by
+  intro hz
+  have h := sift_limit K hs
+  simp only [hz, mul_zero] at h
+  exact one_ne_zero (tendsto_nhds_unique h tendsto_const_nhds)
+
+theorem inverse_euler_product {s : ℂ} (hs : 1 < s.re) :
+    HasProd (fun P : PrimeIdeal K => 1 - idealTerm K s P.val) (dedekindZeta K s)⁻¹ := by
+  have h := (sift_limit K hs).div_const (dedekindZeta K s)
+  change Tendsto (fun S : Finset (PrimeIdeal K) =>
+    ∏ P ∈ S, (1 - idealTerm K s P.val)) atTop (𝓝 (dedekindZeta K s)⁻¹)
+  simpa only [mul_div_cancel_right₀ _ (dedekindZeta_ne_zero K hs), one_div] using h
+
+theorem normWeight_div_eq_neg_logDeriv {s : ℂ} (hs : 1 < s.re) :
+    LSeries (normWeight K) s / dedekindZeta K s = -logDeriv (dedekindZeta K) s := by
+  rw [logDeriv_apply, (dedekindZeta_hasDerivAt K hs).deriv, neg_div, neg_neg]
 
 end FormalDerivativeRiemann.Dedekind
