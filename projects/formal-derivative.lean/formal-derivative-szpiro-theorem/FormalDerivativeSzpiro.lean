@@ -168,3 +168,4 @@ import FormalDerivativeSzpiro.MarkedSlotCost
 import FormalDerivativeSzpiro.MarkedSlotShift
 import FormalDerivativeSzpiro.MarkedSlotCurve
 import FormalDerivativeSzpiro.MarkedSlotPair
+import FormalDerivativeSzpiro.MarkedSlotLoss
