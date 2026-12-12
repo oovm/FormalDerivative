@@ -152,6 +152,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.total_supply
 #print axioms FormalDerivativeSylvester.EulerSupplier.closed_group_cost
 #print axioms FormalDerivativeSylvester.EulerSupplier.half_crossing
+#print axioms FormalDerivativeSylvester.EulerSupplier.plus_crossing_or_collision
+#print axioms FormalDerivativeSylvester.EulerSupplier.squarefree_plus_crossing
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
