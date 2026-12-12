@@ -172,3 +172,8 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.Leibniz.expand
 #print axioms FreyPowers.Leibniz.content_dvd
 #print axioms FreyPowers.content_attained
+#print axioms FreyPowers.balanced_iff_content
+#print axioms FreyPowers.price_pos
+#print axioms FreyPowers.balanced_iff_price
+#print axioms FreyPowers.price_attained
+#print axioms FreyPowers.baseLoss_dvd_price
