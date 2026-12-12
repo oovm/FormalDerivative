@@ -116,6 +116,9 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.max_collision
 #print axioms FormalDerivativeSylvester.EulerSupplier.pure_single_threshold
 #print axioms FormalDerivativeSylvester.EulerSupplier.pure_no_plus_square
+#print axioms FormalDerivativeSylvester.EulerSupplier.first_block_target
+#print axioms FormalDerivativeSylvester.EulerSupplier.max_alternative
+#print axioms FormalDerivativeSylvester.EulerSupplier.away_from_repeated_plus
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
