@@ -273,3 +273,6 @@ open FormalDerivative.Szpiro
 #print axioms Slope.cusp_congruence
 #print axioms Slope.cusp_short
 #print axioms Slope.cusp_sharp
+#print axioms Slope.divisor_congruence
+#print axioms Slope.divisor_units
+#print axioms Slope.divisor_residues
