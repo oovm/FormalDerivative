@@ -380,3 +380,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.good_models
 #print axioms FieldProfile.Line.injective_reduction
 #print axioms FieldProfile.Line.bad_models
+#print axioms FieldProfile.Line.contact_coeff
+#print axioms FieldProfile.Line.contact_derivative_iff
+#print axioms FieldProfile.Line.reduced_contact
