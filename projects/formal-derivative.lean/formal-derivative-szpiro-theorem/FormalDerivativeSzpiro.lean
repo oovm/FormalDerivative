@@ -187,3 +187,4 @@ import FormalDerivativeSzpiro.MarkedCenterRow
 import FormalDerivativeSzpiro.MarkedCenterCurve
 import FormalDerivativeSzpiro.MarkedCenterHit
 import FormalDerivativeSzpiro.MarkedCenterBlock
+import FormalDerivativeSzpiro.MarkedCenterPair
