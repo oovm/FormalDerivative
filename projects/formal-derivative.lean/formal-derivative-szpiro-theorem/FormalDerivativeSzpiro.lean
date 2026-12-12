@@ -109,3 +109,4 @@ import FormalDerivativeSzpiro.MarkedContactBudget
 import FormalDerivativeSzpiro.MarkedChord
 import FormalDerivativeSzpiro.MarkedSecond
 import FormalDerivativeSzpiro.MarkedQuadratic
+import FormalDerivativeSzpiro.MarkedMoving

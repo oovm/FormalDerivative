@@ -398,3 +398,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.quadratic_keeps
 #print axioms FieldProfile.Line.quadratic_cost
 #print axioms FieldProfile.Line.quadratic_too_large
+#print axioms FieldProfile.Line.move_order
+#print axioms FieldProfile.Line.pole_resonance
+#print axioms FieldProfile.Line.moving_loss_le
