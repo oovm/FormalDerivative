@@ -374,3 +374,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.frame_iff_joint_at
 #print axioms FieldProfile.Line.frames_iff_joint
 #print axioms FieldProfile.Line.curves_of_frames
+#print axioms FieldProfile.Line.bad_above
+#print axioms FieldProfile.Line.bad_sequence
