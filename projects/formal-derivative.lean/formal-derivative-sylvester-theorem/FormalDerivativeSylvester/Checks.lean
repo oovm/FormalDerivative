@@ -63,6 +63,10 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.supplier_compression
 #print axioms FormalDerivativeSylvester.EulerSupplier.forced_lift
 #print axioms FormalDerivativeSylvester.EulerSupplier.failed_supply
+#print axioms FormalDerivativeSylvester.EulerSupplier.supplier_coordinate
+#print axioms FormalDerivativeSylvester.EulerSupplier.half_transfer_cost
+#print axioms FormalDerivativeSylvester.EulerSupplier.incoming_source
+#print axioms FormalDerivativeSylvester.EulerSupplier.half_transfer_source
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
