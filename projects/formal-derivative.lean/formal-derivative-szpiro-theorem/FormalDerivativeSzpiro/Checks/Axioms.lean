@@ -158,3 +158,5 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.OnQuintic.compare
 #print axioms FreyPowers.quintic_iff_excess
 #print axioms FreyPowers.quintic_once_lower
+#print axioms FreyPowers.quintic_iff_sixthThreshold
+#print axioms FreyPowers.sixthThreshold_of_rational
