@@ -305,3 +305,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Pair.marked_defect
 #print axioms FieldProfile.curves_of_three_points
 #print axioms FieldProfile.all_curves_of_three_points
+#print axioms FieldProfile.Line.regular
+#print axioms FieldProfile.Line.dlog_chart
+#print axioms FieldProfile.Line.recover
