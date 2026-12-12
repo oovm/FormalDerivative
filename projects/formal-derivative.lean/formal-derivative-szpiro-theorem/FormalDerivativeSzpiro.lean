@@ -64,3 +64,4 @@ import FormalDerivativeSzpiro.SlackGap
 import FormalDerivativeSzpiro.FieldCastNorm
 import FormalDerivativeSzpiro.FieldCastLocal
 import FormalDerivativeSzpiro.FieldCastBudget
+import FormalDerivativeSzpiro.FieldCastDescent

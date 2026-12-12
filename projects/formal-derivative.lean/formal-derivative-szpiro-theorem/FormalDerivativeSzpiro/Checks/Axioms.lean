@@ -249,3 +249,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.cast_charges
 #print axioms FieldProfile.cast_budget
 #print axioms FieldProfile.cast_term_le
+#print axioms FieldProfile.cast_profile
+#print axioms FieldProfile.rational_of_field
+#print axioms FieldProfile.no_field_six
+#print axioms FieldProfile.no_field_sixth_endpoint
