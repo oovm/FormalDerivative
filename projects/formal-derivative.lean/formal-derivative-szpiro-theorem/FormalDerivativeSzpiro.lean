@@ -99,3 +99,4 @@ import FormalDerivativeSzpiro.MarkedAffine
 import FormalDerivativeSzpiro.MarkedAffineHeight
 import FormalDerivativeSzpiro.MarkedExceptional
 import FormalDerivativeSzpiro.MarkedRotation
+import FormalDerivativeSzpiro.MarkedMean

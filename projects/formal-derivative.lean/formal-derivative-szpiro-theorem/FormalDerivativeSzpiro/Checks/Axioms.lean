@@ -359,3 +359,11 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.rotate_height
 #print axioms FieldProfile.Line.rotate_truncated
 #print axioms FieldProfile.Line.rotate_pair_height
+#print axioms FieldProfile.Line.sum_add
+#print axioms FieldProfile.Line.sum_sub
+#print axioms FieldProfile.Line.principal_terms
+#print axioms FieldProfile.Line.sum_principal
+#print axioms FieldProfile.Line.positive_terms
+#print axioms FieldProfile.Line.sum_positive
+#print axioms FieldProfile.Line.peak_terms
+#print axioms FieldProfile.Line.sum_peak
