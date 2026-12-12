@@ -161,3 +161,7 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.quintic_iff_sixthThreshold
 #print axioms FreyPowers.sixthThreshold_of_rational
 #print axioms mordell_sixfold_strict
+#print axioms FreyPowers.Leibniz.pow_succ
+#print axioms FreyPowers.Leibniz.local_orders
+#print axioms FreyPowers.Leibniz.order_at_base
+#print axioms FreyPowers.Leibniz.baseLoss_dvd

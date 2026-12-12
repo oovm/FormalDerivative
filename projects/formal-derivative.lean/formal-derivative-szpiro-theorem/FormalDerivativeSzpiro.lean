@@ -38,3 +38,4 @@ import FormalDerivativeSzpiro.FieldNorm
 import FormalDerivativeSzpiro.QuinticPowers
 import FormalDerivativeSzpiro.QuinticExcess
 import FormalDerivativeSzpiro.QuinticThreshold
+import FormalDerivativeSzpiro.IntegralTangent
