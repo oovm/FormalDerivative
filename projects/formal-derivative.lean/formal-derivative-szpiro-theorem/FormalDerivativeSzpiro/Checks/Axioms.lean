@@ -168,3 +168,7 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.prime_forced
 #print axioms FreyPowers.defeats_bounded
 #print axioms FreyPowers.Leibniz.eventually_zero
+#print axioms FreyPowers.coeff_leibniz
+#print axioms FreyPowers.Leibniz.expand
+#print axioms FreyPowers.Leibniz.content_dvd
+#print axioms FreyPowers.content_attained
