@@ -17,6 +17,10 @@ def slotCap (w : I → ℕ) (D : ℕ) (F : MvPolynomial I K) : Prop :=
 def slotHigh (w : I → ℕ) (R : ℕ) (F : MvPolynomial I K) : Prop :=
   ∀ a ∈ F.support, R < slotCost w a
 
+/-- Only terms short enough to affect contact through R-L need a bound. -/
+def slotLossCap (w : I → ℕ) (R L : ℕ) (F : MvPolynomial I K) : Prop :=
+  ∀ a ∈ F.support, (∑ i ∈ a.support, a i) + L ≤ R → slotCost (fun i => w i - 1) a ≤ L
+
 theorem slot_curve_degree {w : I → ℕ} {D : ℕ} {F : MvPolynomial I K}
     (hF : slotCap w D F) {g : I → K[X]} (hg : ∀ i, (g i).natDegree ≤ w i) :
     (MvPolynomial.eval₂Hom C g F).natDegree ≤ D := by
@@ -30,7 +34,7 @@ theorem slot_curve_degree {w : I → ℕ} {D : ℕ} {F : MvPolynomial I K}
 
 theorem slot_curve_contact {w : I → ℕ} {R L m : ℕ} {F : MvPolynomial I K}
     (hw : ∀ i, 1 ≤ w i) (hF : slotHigh w R F)
-    (hl : slotCap (fun i => w i - 1) L F) (hm : L + m ≤ R+1)
+    (hl : slotLossCap w R L F) (hm : L + m ≤ R+1)
     {g : I → K[X]} {z : K} (hg : ∀ i, eval z (g i) = 0) :
     (X-C z)^m ∣ MvPolynomial.eval₂Hom C g F := by
   rw [MvPolynomial.coe_eval₂Hom,MvPolynomial.eval₂_eq]
@@ -42,8 +46,10 @@ theorem slot_curve_contact {w : I → ℕ} {R L m : ℕ} {F : MvPolynomial I K}
     refine sum_congr rfl fun i _ => ?_
     rw [show (w i - 1)*a i + a i = (w i - 1 + 1)*a i by ring,Nat.sub_add_cancel (hw i)]
   have hh := hF a ha
-  have hb := hl a ha
-  have hle : m ≤ ∑ i ∈ a.support, a i := by omega
+  have hle : m ≤ ∑ i ∈ a.support, a i := by
+    by_contra! hshort
+    have hb := hl a ha (by omega)
+    omega
   apply dvd_mul_of_dvd_right
   apply (pow_dvd_pow (X-C z) hle).trans
   rw [← prod_pow_eq_pow_sum]

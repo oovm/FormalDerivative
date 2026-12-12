@@ -18,7 +18,7 @@ theorem slot_loss_forced (hn : 2 ≤ n) (hd : 2*d ≤ n*m)
       ∀ (P Q : MvPolynomial (I × ℕ) (ZMod p)) (t : Fin n) (s D R L : ℕ),
       D < (d+1)*p^s → slotCap w D P → slotCap w D Q →
       slotTests c (f ∘ x) (f ∘ y) P Q t (slotHigh (fun i => p^i.2) R) →
-      slotTests c (f ∘ x) (f ∘ y) P Q t (slotCap (fun i => p^i.2 - 1) L) →
+      slotTests c (f ∘ x) (f ∘ y) P Q t (slotLossCap (fun i => p^i.2) R L) →
       R+1 < L + (m+1)*p^s := by
   obtain ⟨N,hN⟩ := dense_jet_cutoff hn hd hz hx hr
   refine ⟨max N n,?_⟩

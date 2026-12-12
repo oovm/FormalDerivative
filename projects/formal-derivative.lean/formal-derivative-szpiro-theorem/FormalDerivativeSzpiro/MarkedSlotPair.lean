@@ -19,7 +19,7 @@ theorem slot_pair_restrict {R L D m : ℕ} {f : A →+* K} {z x y : Fin n → A}
     {w : I × ℕ → ℕ} (ha' : ∀ i : I × ℕ, ((a i.1).coeff i.2).natDegree ≤ w i)
     (hp : slotCap w D P) (hq : slotCap w D Q)
     (hjet : slotTests c (f ∘ x) (f ∘ y) P Q t (slotHigh (fun i => p^i.2) R))
-    (hl : slotTests c (f ∘ x) (f ∘ y) P Q t (slotCap (fun i => p^i.2 - 1) L))
+    (hl : slotTests c (f ∘ x) (f ∘ y) P Q t (slotLossCap (fun i => p^i.2) R L))
     (hm : L + m ≤ R+1) :
     pairJets f D z x y (fun _ => m) t := by
   refine ⟨slotRead a P,slotRead a Q,slot_curve_degree hp ha',slot_curve_degree hq ha',?_,?_⟩

@@ -43,7 +43,7 @@ theorem slot_shift_contact {a : I → WittVector p K[X]} {c : I → WittVector p
     {z : K} (ha : ∀ i, WittVector.map (evalRingHom z) (a i) = c i)
     {R L m : ℕ} {F : MvPolynomial (I × ℕ) K}
     (hF : slotHigh (fun i => p^i.2) R (slotShift c F))
-    (hl : slotCap (fun i => p^i.2 - 1) L (slotShift c F)) (hm : L + m ≤ R+1) :
+    (hl : slotLossCap (fun i => p^i.2) R L (slotShift c F)) (hm : L + m ≤ R+1) :
     (X-C z)^m ∣ slotRead a F := by
   rw [← slot_shift_read a c]
   refine slot_curve_contact (fun i => Nat.succ_le_of_lt (pow_pos (Fact.out : Nat.Prime p).pos _))

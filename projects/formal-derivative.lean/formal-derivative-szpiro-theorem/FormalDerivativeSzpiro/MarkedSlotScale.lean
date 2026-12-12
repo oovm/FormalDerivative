@@ -18,7 +18,7 @@ def slotFloor (I : Type*) (z x y : Fin n → 𝓞 K) (C ρ l : ℝ) (T : ℕ) : 
     slotTests c (fun j => f (x j ^ T)) (fun j => f (y j ^ T)) P Q t
       (slotHigh (fun i => p^i.2) R) →
     slotTests c (fun j => f (x j ^ T)) (fun j => f (y j ^ T)) P Q t
-      (slotCap (fun i => p^i.2 - 1) L) →
+      (slotLossCap (fun i => p^i.2) R L) →
     l*T*(p^s : ℕ) < L
 
 theorem slot_scale_loss (I : Type*) (hn : 2 ≤ n) {C ρ l : ℝ} (hc : 0 ≤ C)

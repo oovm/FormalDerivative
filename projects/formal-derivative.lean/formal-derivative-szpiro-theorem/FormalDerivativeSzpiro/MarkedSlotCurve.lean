@@ -24,10 +24,10 @@ theorem slot_interpolate {z : Fin n → K} (hz : Function.Injective z) (hn : n-1
     cases k with
     | zero => simpa only [a,WittVector.coeff_mk,ite_true] using hb j i
     | succ k =>
-      simp only [a,WittVector.coeff_mk,Nat.succ_ne_zero,ite_false,v]
+      simp only [a,Nat.succ_ne_zero,ite_false,v]
       exact Lagrange.eval_interpolate_at_node _ hz.injOn (mem_univ j)
   · intro i k
-    simp only [a,WittVector.coeff_mk,Nat.succ_ne_zero,ite_false,v]
+    simp only [a,Nat.succ_ne_zero,ite_false,v]
     apply (natDegree_le_of_degree_le (Lagrange.degree_interpolate_le _ hz.injOn)).trans
     rw [card_univ,Fintype.card_fin,pow_succ]
     exact hn.trans (le_mul_of_one_le_left (Nat.zero_le p)
