@@ -130,3 +130,4 @@ import FormalDerivativeSzpiro.MarkedFactor
 import FormalDerivativeSzpiro.MarkedDecoder
 import FormalDerivativeSzpiro.MarkedResidue
 import FormalDerivativeSzpiro.MarkedPairTest
+import FormalDerivativeSzpiro.MarkedJetRow
