@@ -12,6 +12,7 @@ import FormalDerivativeSchanuel.VariableBase
 import FormalDerivativeSchanuel.CurveObservation
 import FormalDerivativeSchanuel.QuadraticObservation
 import FormalDerivativeSchanuel.JetLift
+import FormalDerivativeSchanuel.JetConcentration
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing

@@ -9,6 +9,7 @@ import FormalDerivativeSchanuel.VariableBase
 import FormalDerivativeSchanuel.CurveObservation
 import FormalDerivativeSchanuel.QuadraticObservation
 import FormalDerivativeSchanuel.JetLift
+import FormalDerivativeSchanuel.JetConcentration
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
@@ -293,6 +294,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.JetLift.contact
 #print axioms FormalDerivativeSchanuel.JetLift.exists_nonzero
 #print axioms FormalDerivativeSchanuel.JetLift.degree_le
+#print axioms FormalDerivativeSchanuel.JetLift.vanishing_section
+#print axioms FormalDerivativeSchanuel.JetLift.concentrate
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.continuous_shift
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_exp
