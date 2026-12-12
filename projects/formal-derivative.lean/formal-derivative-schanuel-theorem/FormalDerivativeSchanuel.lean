@@ -9,6 +9,8 @@ import FormalDerivativeSchanuel.PadeWitness
 import FormalDerivativeSchanuel.WeightedMultiplicity
 import FormalDerivativeSchanuel.ExceptionalWeight
 import FormalDerivativeSchanuel.VariableBase
+import FormalDerivativeSchanuel.CurveObservation
+import FormalDerivativeSchanuel.QuadraticObservation
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
