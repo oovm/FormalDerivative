@@ -318,3 +318,9 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.height_places
 #print axioms FieldProfile.Line.select_infinite
 #print axioms FieldProfile.Line.select_score
+#print axioms FieldProfile.Line.finite_log_eq
+#print axioms FieldProfile.Line.prime_step
+#print axioms FieldProfile.Line.maximal_net
+#print axioms FieldProfile.Line.log_support
+#print axioms FieldProfile.Line.penalty_support
+#print axioms FieldProfile.Line.finite_net_le
