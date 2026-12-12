@@ -516,3 +516,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.expand_contact_difference
 #print axioms FieldProfile.Line.pair_jet_expand
 #print axioms FieldProfile.Line.pair_jet_scale_iff
+#print axioms FieldProfile.Line.pair_value_iff
+#print axioms FieldProfile.Line.free_pair_upper
