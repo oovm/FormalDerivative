@@ -146,6 +146,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.three_even_square_only
 #print axioms FormalDerivativeSylvester.EulerSupplier.odd_row_square_iff
 #print axioms FormalDerivativeSylvester.EulerSupplier.pure_exponent_odd
+#print axioms FormalDerivativeSylvester.EulerSupplier.pure_no_plus
+#print axioms FormalDerivativeSylvester.EulerSupplier.plus_exit
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
