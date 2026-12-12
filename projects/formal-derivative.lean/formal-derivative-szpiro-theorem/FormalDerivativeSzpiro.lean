@@ -128,3 +128,4 @@ import FormalDerivativeSzpiro.MarkedUnitLift
 import FormalDerivativeSzpiro.MarkedReductionNorm
 import FormalDerivativeSzpiro.MarkedFactor
 import FormalDerivativeSzpiro.MarkedDecoder
+import FormalDerivativeSzpiro.MarkedResidue
