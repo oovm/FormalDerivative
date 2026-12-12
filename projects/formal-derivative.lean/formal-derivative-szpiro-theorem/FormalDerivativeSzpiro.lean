@@ -189,3 +189,4 @@ import FormalDerivativeSzpiro.MarkedCenterHit
 import FormalDerivativeSzpiro.MarkedCenterBlock
 import FormalDerivativeSzpiro.MarkedCenterPair
 import FormalDerivativeSzpiro.MarkedCenterScale
+import FormalDerivativeSzpiro.MarkedCenterBatch
