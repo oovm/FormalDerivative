@@ -75,3 +75,4 @@ import FormalDerivativeSzpiro.SlopeBarrier
 import FormalDerivativeSzpiro.SlopeDivisor
 import FormalDerivativeSzpiro.SlopeRigidity
 import FormalDerivativeSzpiro.SlopeExact
+import FormalDerivativeSzpiro.InsepOrder

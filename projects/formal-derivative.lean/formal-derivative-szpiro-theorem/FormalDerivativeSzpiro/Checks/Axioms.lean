@@ -280,3 +280,5 @@ open FormalDerivative.Szpiro
 #print axioms Slope.low_cost_rigid
 #print axioms Slope.proper_witness
 #print axioms Slope.proper_iff
+#print axioms Insep.residue
+#print axioms Insep.local_power
