@@ -205,6 +205,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.irregular_length_pure
 #print axioms FormalDerivativeSylvester.EulerSupplier.row_order_witness
 #print axioms FormalDerivativeSylvester.EulerSupplier.square_row_orders
+#print axioms FormalDerivativeSylvester.EulerSupplier.square_target_orders
+#print axioms FormalDerivativeSylvester.EulerSupplier.square_length_constraints
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
