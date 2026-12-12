@@ -545,3 +545,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.slotCap.mul
 #print axioms FieldProfile.Line.slotCap.pow
 #print axioms FieldProfile.Line.slotCap.sum
+#print axioms FieldProfile.Line.slot_ghost_add
