@@ -315,3 +315,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.chart_ratio
 #print axioms FieldProfile.Line.maximal_unit
 #print axioms FieldProfile.Line.select_finite
+#print axioms FieldProfile.Line.height_places
+#print axioms FieldProfile.Line.select_infinite
+#print axioms FieldProfile.Line.select_score

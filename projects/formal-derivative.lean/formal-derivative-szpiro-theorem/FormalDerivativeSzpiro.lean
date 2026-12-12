@@ -89,3 +89,4 @@ import FormalDerivativeSzpiro.MarkedHeight
 import FormalDerivativeSzpiro.MarkedTriple
 import FormalDerivativeSzpiro.MarkedLine
 import FormalDerivativeSzpiro.MarkedSelect
+import FormalDerivativeSzpiro.MarkedAdelic
