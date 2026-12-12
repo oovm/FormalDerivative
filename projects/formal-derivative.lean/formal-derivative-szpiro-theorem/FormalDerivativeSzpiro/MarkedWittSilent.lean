@@ -36,7 +36,7 @@ theorem silent_decoder {D : Matrix J I K} {P : L → Matrix I J K}
   · rw [probeDiff, silent_product (h l₀), silent_product (h l), sub_self]
   · rw [silent_target (h l₀)]
     intro i hi
-    split <;> simp [coeff_X_pow, hi.ne, hi.ne']
+    split <;> simp [coeff_X_pow, hi.ne]
   · rw [← pure_product, silent_product (h l₀)]
     ext r c
     simp only [pureMatrix, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
