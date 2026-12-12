@@ -78,4 +78,80 @@ theorem LinesOver.diagonal_exp (h : LinesOver t) (ht : conj t = t)
   exact h.conjugate_obstruction ht hz hz0 (alg_I.add alg_I) twice_I_irr he
     (y := (1 + I) * z) (by rw [map_mul, map_add, map_one, conj_I, hr]; ring) hy
 
+/-- If the difference with the conjugate is a prescribed irrational
+multiple of t, the two original exponentials cannot both be algebraic over t. -/
+theorem LinesOver.difference_rank (h : LinesOver t) (ht : conj t = t)
+    (htx : Transcendental ℚ t) (hc : IsAlgebraic ℚ c) (hirr : ∀ q : ℚ, c ≠ (q : ℂ))
+    (hid : y - conj y = c * t) :
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ
+      ↥(IntermediateField.adjoin ℚ ({t, y, exp t, exp y} : Set ℂ)) := by
+  have ht0 : t ≠ 0 := fun he => htx (he.symm ▸ isAlgebraic_zero)
+  by_cases he : IsAlgebraic (base t) (exp t)
+  · have hy := h.conjugate_obstruction ht (alg_parameter t) ht0 hc hirr he hid
+    exact rank_from_value htx (IntermediateField.subset_adjoin ℚ _ (by simp))
+      hy (IntermediateField.subset_adjoin ℚ _ (by simp))
+  · exact rank_from_value htx (IntermediateField.subset_adjoin ℚ _ (by simp))
+      (show Transcendental (base t) (exp t) from he)
+      (IntermediateField.subset_adjoin ℚ _ (by simp))
+
+/-- The real component is unrestricted. In particular it may be t². -/
+theorem LinesOver.real_plus_I_rank (h : LinesOver t) (ht : conj t = t)
+    (htx : Transcendental ℚ t) (hr : conj z = z) :
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ
+      ↥(IntermediateField.adjoin ℚ ({t, z + I * t, exp t, exp (z + I * t)} : Set ℂ)) := by
+  apply h.difference_rank ht htx (alg_I.add alg_I) twice_I_irr
+  rw [map_add, map_mul, conj_I, ht, hr]
+  ring
+
+/-- Recover the moving base z+t by multiplying exp(y) by exp(t).
+Its conjugate is used only inside the proof. -/
+theorem LinesOver.moving_rank (h : LinesOver t) (ht : conj t = t)
+    (htx : Transcendental ℚ t) (hr : conj z = z) (hn : z + t ≠ 0) :
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ
+      ↥(IntermediateField.adjoin ℚ
+        ({t, z + I * (z + t), exp t, exp (z + I * (z + t))} : Set ℂ)) := by
+  let y := z + I * (z + t)
+  let L := IntermediateField.adjoin ℚ ({t, y, exp t, exp y} : Set ℂ)
+  have htL : t ∈ L := IntermediateField.subset_adjoin ℚ _ (by simp)
+  have hyL : y ∈ L := IntermediateField.subset_adjoin ℚ _ (by simp)
+  by_cases hy : IsAlgebraic (base t) y
+  · by_cases he : IsAlgebraic (base t) (exp t)
+    · have hsum : IsAlgebraic (base t) (z + t) := by
+        have hdiv := (hy.add (alg_parameter t)).mul
+          ((isAlgebraic_one.add alg_I).extendScalars (algebraMap ℚ (base t)).injective).inv
+        have hid : y + t = (z + t) * (1 + I) := by unfold y; ring
+        have hi : (1 : ℂ) + I ≠ 0 := by
+          intro ha
+          have hh := congrArg Complex.re ha
+          norm_num at hh
+        rwa [hid, mul_assoc, mul_inv_cancel₀ hi, mul_one] at hdiv
+      have hd := h.diagonal_exp ht hsum hn (by rw [map_add, hr, ht])
+      have hyexp : Transcendental (base t) (exp y) := by
+        intro ha
+        apply hd
+        rw [show (1 + I) * (z + t) = y + t by unfold y; ring, exp_add]
+        exact ha.mul he
+      exact rank_from_value htx htL hyexp (IntermediateField.subset_adjoin ℚ _ (by simp [y]))
+    · exact rank_from_value htx htL (show Transcendental (base t) (exp t) from he)
+        (IntermediateField.subset_adjoin ℚ _ (by simp))
+  · exact rank_from_value htx htL (show Transcendental (base t) y from hy) hyL
+
+/-- The two quadratic examples use different base directions. -/
+theorem LinesOver.quadratic_examples (h : LinesOver t) (ht : conj t = t)
+    (htx : Transcendental ℚ t) :
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ
+      ↥(IntermediateField.adjoin ℚ
+        ({t, t ^ 2 + I * t, exp t, exp (t ^ 2 + I * t)} : Set ℂ)) ∧
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ
+      ↥(IntermediateField.adjoin ℚ
+        ({t, t ^ 2 + I * (t ^ 2 + t), exp t, exp (t ^ 2 + I * (t ^ 2 + t))} : Set ℂ)) := by
+  have hr : conj (t ^ 2) = t ^ 2 := by rw [map_pow, ht]
+  refine ⟨h.real_plus_I_rank ht htx hr, h.moving_rank ht htx hr ?_⟩
+  intro hz
+  have hm : t * (t + 1) = 0 := by linear_combination hz
+  rcases mul_eq_zero.mp hm with he | he
+  · exact htx (he.symm ▸ isAlgebraic_zero)
+  · have ht1 : t = -1 := eq_neg_of_add_eq_zero_left he
+    exact htx (ht1.symm ▸ isAlgebraic_one.neg)
+
 end FormalDerivativeSchanuel.ExceptionalWeight
