@@ -184,3 +184,4 @@ import FormalDerivativeSzpiro.MarkedSlotMatrix
 import FormalDerivativeSzpiro.MarkedSlotOriginalFloor
 import FormalDerivativeSzpiro.MarkedCenter
 import FormalDerivativeSzpiro.MarkedCenterRow
+import FormalDerivativeSzpiro.MarkedCenterCurve
