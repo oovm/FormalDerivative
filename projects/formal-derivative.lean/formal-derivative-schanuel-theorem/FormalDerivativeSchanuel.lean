@@ -2,6 +2,12 @@
 根模块：Schanuel 方向的 Ax 配对面。
 -/
 import FormalDerivativeSchanuel.FieldTrdeg
+import FormalDerivativeSchanuel.ConjugatePair
+import FormalDerivativeSchanuel.OrbitSupport
+import FormalDerivativeSchanuel.HermiteWitness
+import FormalDerivativeSchanuel.PadeWitness
+import FormalDerivativeSchanuel.GraphRecovery
+import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
 import FormalDerivativeSchanuel.DifferentialForms
