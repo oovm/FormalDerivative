@@ -43,6 +43,6 @@ theorem slot_test_origin
   apply mem_support_iff.mp ha
   rcases hF with rfl|⟨_,rfl⟩
   · rw [coeff_sub,coeff_C_mul,coeff_C_mul,hp,hq,mul_zero,mul_zero,sub_zero]
-  · simp [coeff_sub,coeff_C_mul,hq,coeff_one,ha0,Ne.symm ha0]
+  · simp [coeff_C_mul,hq,coeff_one,Ne.symm ha0]
 
 end FormalDerivative.Szpiro.FieldProfile.Line
