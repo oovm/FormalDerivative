@@ -132,3 +132,4 @@ import FormalDerivativeSzpiro.MarkedResidue
 import FormalDerivativeSzpiro.MarkedPairTest
 import FormalDerivativeSzpiro.MarkedJetRow
 import FormalDerivativeSzpiro.MarkedJetSystem
+import FormalDerivativeSzpiro.MarkedJetPair
