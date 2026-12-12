@@ -23,7 +23,7 @@ variable (F K : Type*) [Field F] [Fintype F] [DecidableEq F] [Field K]
 
 variable {K}
 
-private theorem pole_mono {D E : Place F K →₀ ℤ} (h : D ≤ E) :
+theorem trueSection_mono {D E : Place F K →₀ ℤ} (h : D ≤ E) :
     trueRiemannRochSpace F K D ≤ trueRiemannRochSpace F K E := by
   intro x hx
   by_cases h0 : x = 0
@@ -35,7 +35,7 @@ private theorem pole_product {D : Place F K →₀ ℤ} (hD : 0 ≤ D) {a b c : 
     {x y : K} (hx : x ∈ trueRiemannRochSpace F K (a • D))
     (hy : y ∈ trueRiemannRochSpace F K (b • D)) (h : a + b ≤ c) :
     x*y ∈ trueRiemannRochSpace F K (c • D) := by
-  apply pole_mono F (show (a+b) • D ≤ c • D from nsmul_le_nsmul_left hD h)
+  apply trueSection_mono F (show (a+b) • D ≤ c • D from nsmul_le_nsmul_left hD h)
   rw [add_smul]
   simpa only [pow_one, one_smul] using graphTerm_mem F K hx hy (Q := 1) Nat.zero_lt_one
 
@@ -70,7 +70,7 @@ theorem linearTaylorPoles_X : LinearTaylorPoles F (X : PowerSeries K) := by
   refine ⟨D, hD, fun n => ?_⟩
   rw [coeff_X]
   split
-  · exact pole_mono F (by simpa using nsmul_le_nsmul_left hD (show 1 ≤ n+1 by omega)) hx
+  · exact trueSection_mono F (by simpa using nsmul_le_nsmul_left hD (show 1 ≤ n+1 by omega)) hx
   · exact Submodule.zero_mem _
 
 variable {F} {f g : PowerSeries K}
@@ -81,8 +81,8 @@ theorem LinearTaylorPoles.add (hf : LinearTaylorPoles F f) (hg : LinearTaylorPol
   obtain ⟨E, he, hg⟩ := hg
   refine ⟨D+E, add_nonneg hd he, fun n => ?_⟩
   rw [map_add, smul_add]
-  exact Submodule.add_mem _ (pole_mono F (le_add_of_nonneg_right (smul_nonneg (Nat.zero_le _) he)) (hf n))
-    (pole_mono F (le_add_of_nonneg_left (smul_nonneg (Nat.zero_le _) hd)) (hg n))
+  exact Submodule.add_mem _ (trueSection_mono F (le_add_of_nonneg_right (smul_nonneg (Nat.zero_le _) he)) (hf n))
+    (trueSection_mono F (le_add_of_nonneg_left (smul_nonneg (Nat.zero_le _) hd)) (hg n))
 
 theorem LinearTaylorPoles.mul (hf : LinearTaylorPoles F f) (hg : LinearTaylorPoles F g) :
     LinearTaylorPoles F (f*g) := by
@@ -93,8 +93,8 @@ theorem LinearTaylorPoles.mul (hf : LinearTaylorPoles F f) (hg : LinearTaylorPol
   apply Submodule.sum_mem
   intro p hp
   have ha := mem_antidiagonal.mp hp
-  have h₁ := pole_mono F (nsmul_le_nsmul_left hd (show p.1+1 ≤ n+1 by omega)) (hf p.1)
-  have h₂ := pole_mono F (nsmul_le_nsmul_left he (show p.2+1 ≤ n+1 by omega)) (hg p.2)
+  have h₁ := trueSection_mono F (nsmul_le_nsmul_left hd (show p.1+1 ≤ n+1 by omega)) (hf p.1)
+  have h₂ := trueSection_mono F (nsmul_le_nsmul_left he (show p.2+1 ≤ n+1 by omega)) (hg p.2)
   simpa only [pow_one, one_smul] using graphTerm_mem F K h₁ h₂ (Q := 1) Nat.zero_lt_one
 
 theorem LinearTaylorPoles.neg (hf : LinearTaylorPoles F f) : LinearTaylorPoles F (-f) := by
@@ -119,8 +119,8 @@ private theorem uniform_budget {ι : Type*} (s : Finset ι) (a : ι → PowerSer
     refine ⟨D+E, add_nonneg hd he, fun j hj n => ?_⟩
     rw [smul_add]
     rcases mem_insert.mp hj with rfl | hj
-    · exact pole_mono F (le_add_of_nonneg_left (smul_nonneg (Nat.zero_le _) hd)) (h' n)
-    · exact pole_mono F (le_add_of_nonneg_right (smul_nonneg (Nat.zero_le _) he)) (h j hj n)
+    · exact trueSection_mono F (le_add_of_nonneg_left (smul_nonneg (Nat.zero_le _) hd)) (h' n)
+    · exact trueSection_mono F (le_add_of_nonneg_right (smul_nonneg (Nat.zero_le _) he)) (h j hj n)
 
 private theorem pole_pow_zero (hf : constantCoeff f = 0) {i t : ℕ} (h : t < i) :
     coeff t (f^i) = 0 := by
@@ -188,7 +188,7 @@ theorem linearTaylorPoles_of_fixed_point (p : (PowerSeries K)[X])
         (pole_pow_budget hd hf ih i a.2 (by omega) (by omega)) (by omega)
   refine ⟨3 • D, smul_nonneg (by decide : 0 ≤ (3 : ℕ)) hd, fun n => ?_⟩
   rw [smul_smul]
-  exact pole_mono F (nsmul_le_nsmul_left hd (by omega)) (h n)
+  exact trueSection_mono F (nsmul_le_nsmul_left hd (by omega)) (h n)
 
 private theorem linearTaylorPoles_sum {ι : Type*} (s : Finset ι) (a : ι → PowerSeries K)
     (ha : ∀ i ∈ s, LinearTaylorPoles F (a i)) : LinearTaylorPoles F (∑ i ∈ s, a i) := by
