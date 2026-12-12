@@ -12,7 +12,7 @@ namespace FormalDerivativeSylvester.EulerSupplier
 
 open ArithmeticFunction
 
-private theorem euler_balance {p a j M D : ℕ} (hp : p.Prime) (ha : a+1 = 2*j)
+theorem euler_balance {p a j M D : ℕ} (hp : p.Prime) (ha : a+1 = 2*j)
     (hD : 2*D = p+1) (hpm : p.Coprime M)
     (hσ : sigma 1 (p^a*M) = 2*(p^a*M)) :
     ∃ H : ℕ, 2*H = sigma 1 (p^a) ∧ D ∣ H ∧ p.Coprime H ∧
@@ -40,7 +40,7 @@ private theorem euler_balance {p a j M D : ℕ} (hp : p.Prime) (ha : a+1 = 2*j)
   exact ⟨H,hH,dvd_mul_right _ _,hc,he,(hc.symm.pow_right a).dvd_of_dvd_mul_left
     (by rw [← he]; exact dvd_mul_right _ _)⟩
 
-private theorem disjoint_blocks (p M : ℕ) :
+theorem disjoint_blocks (p M : ℕ) :
     (block M (suppliers p M)).Coprime (block M (others p M)) := by
   apply Nat.coprime_prod_left_iff.mpr
   intro q hq

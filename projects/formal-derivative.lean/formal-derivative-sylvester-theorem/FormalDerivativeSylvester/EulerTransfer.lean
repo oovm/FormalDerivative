@@ -22,13 +22,13 @@ noncomputable def others (p M : ℕ) : Finset ℕ :=
 noncomputable def block (M : ℕ) (T : Finset ℕ) : ℕ :=
   ∏ r ∈ T, r ^ M.factorization r
 
-private theorem split_blocks {M : ℕ} (p : ℕ) (hM : M ≠ 0) :
+theorem split_blocks {M : ℕ} (p : ℕ) (hM : M ≠ 0) :
     block M (suppliers p M) * block M (others p M) = M := by
   unfold block suppliers others
   rw [Finset.prod_filter_mul_prod_filter_not]
   exact (Nat.prod_primeFactors_pow_factorization hM).symm
 
-private theorem block_sigma {M : ℕ} {T : Finset ℕ} (hT : T ⊆ M.primeFactors) :
+theorem block_sigma {M : ℕ} {T : Finset ℕ} (hT : T ⊆ M.primeFactors) :
     sigma 1 (block M T) = ∏ r ∈ T, sigma 1 (r ^ M.factorization r) := by
   apply isMultiplicative_sigma.map_prod
   intro r hr q hq hne
