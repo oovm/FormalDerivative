@@ -351,3 +351,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.finite_sup
 #print axioms FieldProfile.Line.arch_sup
 #print axioms FieldProfile.Line.affine_height
+#print axioms FieldProfile.Line.switch_outside_finite
+#print axioms FieldProfile.Line.switch_of_joint
+#print axioms FieldProfile.Line.curves_of_joint
