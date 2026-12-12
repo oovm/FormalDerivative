@@ -85,7 +85,7 @@ private theorem single_dvd [CharZero K] {i : Fin m} (hb : b i ≠ 0)
       have hz := h 0 (by omega)
       simp only [Function.iterate_zero_apply] at hz
       rw [Finset.sum_eq_single i] at hz
-      · simp only [col, if_true] at hz
+      · simp only [col, ite_true] at hz
         exact (mul_eq_zero.mp hz).resolve_right hb
       · intro j _ hji
         simp [col, Ne.symm hji]

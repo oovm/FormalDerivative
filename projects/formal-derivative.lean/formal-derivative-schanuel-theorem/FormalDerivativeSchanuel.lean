@@ -6,6 +6,7 @@ import FormalDerivativeSchanuel.ConjugatePair
 import FormalDerivativeSchanuel.OrbitSupport
 import FormalDerivativeSchanuel.HermiteWitness
 import FormalDerivativeSchanuel.PadeWitness
+import FormalDerivativeSchanuel.WeightedMultiplicity
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing

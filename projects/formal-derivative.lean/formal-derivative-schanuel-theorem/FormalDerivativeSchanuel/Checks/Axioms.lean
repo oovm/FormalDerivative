@@ -3,6 +3,7 @@ import FormalDerivativeSchanuel.ConjugatePair
 import FormalDerivativeSchanuel.OrbitSupport
 import FormalDerivativeSchanuel.HermiteWitness
 import FormalDerivativeSchanuel.PadeWitness
+import FormalDerivativeSchanuel.WeightedMultiplicity
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
@@ -261,6 +262,11 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.PadeWitness.det_eq_monomial
 #print axioms FormalDerivativeSchanuel.PadeWitness.exists_nonzero_at
 #print axioms FormalDerivativeSchanuel.PadeWitness.exists_nonzero_powers
+#print axioms FormalDerivativeSchanuel.WeightedWronskian.top_coefficient
+#print axioms FormalDerivativeSchanuel.WeightedWronskian.det_ne_zero
+#print axioms FormalDerivativeSchanuel.WeightedWronskian.degree_le
+#print axioms FormalDerivativeSchanuel.WeightedWronskian.point_power_dvd
+#print axioms FormalDerivativeSchanuel.WeightedWronskian.exists_nonzero_observation
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.continuous_shift
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_exp
