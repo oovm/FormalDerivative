@@ -171,3 +171,4 @@ import FormalDerivativeSzpiro.MarkedSlotPair
 import FormalDerivativeSzpiro.MarkedSlotLoss
 import FormalDerivativeSzpiro.MarkedSlotRound
 import FormalDerivativeSzpiro.MarkedSlotNodes
+import FormalDerivativeSzpiro.MarkedSlotScale

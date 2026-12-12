@@ -539,3 +539,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.slot_loss_forced
 #print axioms FieldProfile.Line.slot_round_budget
 #print axioms FieldProfile.Line.slot_node_cutoff
+#print axioms FieldProfile.Line.slot_scale_loss
