@@ -80,7 +80,7 @@ theorem residual_exception_budget (b : PowerBasis F⟮X⟯ K) {good : Place F K 
       rw [he, ite_eq_left hmem]
       exact hle.trans (le_add_of_nonneg_right (hi _))
     unfold S at hout
-    rw [Set.Finite.mem_toFinset, Set.mem_setOf_eq, not_not] at hout
+    rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_not] at hout
     obtain ⟨hgood, hreg⟩ := hout
     obtain ⟨heq, hdvd⟩ := hreg p rfl
     rw [heq] at hle

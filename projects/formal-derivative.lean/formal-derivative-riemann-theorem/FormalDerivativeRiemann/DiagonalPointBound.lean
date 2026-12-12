@@ -68,25 +68,24 @@ theorem fixed_exception_budget {good : Place F K → Prop} (hg : ∀ᶠ P in cof
     exact Or.inl (hd _)
 
 /-- 局部重数为 m；固定坏点的预算仅增加 m deg D。 -/
-theorem fixed_count_le_of_orders {r m c : ℕ} (hr : 0 < r) (hm : 0 < m)
+theorem count_le_of_exceptional_orders {T : Place F K →₀ ℤ} {t e m c : ℕ}
+    (ht : trueDegreeOf F K T = (t : ℤ)) (hm : 0 < m)
     {A B D : Place F K →₀ ℤ} {f : K} (hf : f ≠ 0)
     (hB : 0 ≤ B) (hD : 0 ≤ D) (hfmem : f ∈ trueRiemannRochSpace F K (A + m^2 • B))
-    (hdeg : trueDegreeOf F K (A + m^2 • B) ≤ ((m^2 - 1 + m^2 * (m*1+c) : ℕ) : ℤ))
-    (ho : ∀ P, fixedPlaceDivisor F K hr P ≤ D P ∨
-      (fixedPlaceDivisor F K hr P = 1 ∧ orderAtLeast F K P ((m : ℤ) - A P) f)) :
-    (∑ d ∈ r.divisors, d * placeCount F K d) ≤
-      m^2 + (c + (trueDegreeOf F K D).toNat + 1) * m := by
+    (hdeg : trueDegreeOf F K (A + m^2 • B) ≤ ((m^2 - 1 + m^2 * (m*e+c) : ℕ) : ℤ))
+    (ho : ∀ P, T P ≤ D P ∨
+      (T P = 1 ∧ orderAtLeast F K P ((m : ℤ) - A P) f)) :
+    t ≤ e * m^2 + (c + (trueDegreeOf F K D).toNat + 1) * m := by
   let g := (trueDegreeOf F K D).toNat
   have hd : trueDegreeOf F K (A + m^2 • B + m • D) ≤
-      ((m^2 - 1 + m^2 * (m*1+c+g) : ℕ) : ℤ) := by
-    rw [trueDegreeOf_add, trueDegreeOf_nsmul_graph, Nat.mul_add (m^2) (m*1+c) g,
+      ((m^2 - 1 + m^2 * (m*e+c+g) : ℕ) : ℤ) := by
+    rw [trueDegreeOf_add, trueDegreeOf_nsmul_graph, Nat.mul_add (m^2) (m*e+c) g,
       ← Nat.add_assoc, Nat.cast_add]
     apply add_le_add hdeg
     rw [Nat.cast_mul]
     exact mul_le_mul (by exact_mod_cast Nat.le_self_pow (by decide : 2 ≠ 0) m)
       (show trueDegreeOf F K D ≤ (g : ℤ) by unfold g; omega) (trueDegreeOf_nonneg F K hD) (by positivity)
-  have h := degree_bound_of_place_orders F K (m := m) (trueDegree_fixedPlaceDivisor F K hr) hd hf
-  rw [← one_mul (m^2)]
+  have h := degree_bound_of_place_orders F K (m := m) ht hd hf
   apply graph_intersection_le_of_multiplicity hm
   apply h
   intro P
@@ -100,6 +99,18 @@ theorem fixed_count_le_of_orders {r m c : ℕ} (hr : 0 < r) (hm : 0 < m)
     have hd' := mul_nonneg (Int.natCast_nonneg m) (show 0 ≤ D P from hD P)
     have hh := hv.resolve_left hf
     linarith
+
+/-- 局部重数为 m；固定坏点的预算仅增加 m deg D。 -/
+theorem fixed_count_le_of_orders {r m c : ℕ} (hr : 0 < r) (hm : 0 < m)
+    {A B D : Place F K →₀ ℤ} {f : K} (hf : f ≠ 0)
+    (hB : 0 ≤ B) (hD : 0 ≤ D) (hfmem : f ∈ trueRiemannRochSpace F K (A + m^2 • B))
+    (hdeg : trueDegreeOf F K (A + m^2 • B) ≤ ((m^2 - 1 + m^2 * (m*1+c) : ℕ) : ℤ))
+    (ho : ∀ P, fixedPlaceDivisor F K hr P ≤ D P ∨
+      (fixedPlaceDivisor F K hr P = 1 ∧ orderAtLeast F K P ((m : ℤ) - A P) f)) :
+    (∑ d ∈ r.divisors, d * placeCount F K d) ≤
+      m^2 + (c + (trueDegreeOf F K D).toNat + 1) * m := by
+  simpa only [one_mul] using count_le_of_exceptional_orders F K (e := 1)
+    (trueDegree_fixedPlaceDivisor F K hr) hm hf hB hD hfmem hdeg ho
 
 variable {K}
 
