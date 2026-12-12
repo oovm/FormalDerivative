@@ -436,3 +436,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.principal_arch_product
 #print axioms FieldProfile.Line.ideal_member_cost
 #print axioms FieldProfile.Line.lift_congruent
+#print axioms FieldProfile.Line.lift_matrix_entry
+#print axioms FieldProfile.Line.congruent_matrix_price
