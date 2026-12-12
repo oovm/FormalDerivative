@@ -246,3 +246,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.cast_sum
 #print axioms FieldProfile.cast_radical
 #print axioms FieldProfile.cast_data
+#print axioms FieldProfile.cast_charges
+#print axioms FieldProfile.cast_budget
+#print axioms FieldProfile.cast_term_le
