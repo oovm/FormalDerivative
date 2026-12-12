@@ -298,3 +298,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Pair.marked_sum
 #print axioms FieldProfile.Pair.marked_height
 #print axioms FieldProfile.sixth_of_marked
+#print axioms FieldProfile.pole_height
+#print axioms FieldProfile.Pair.total_le_height
