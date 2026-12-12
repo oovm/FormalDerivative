@@ -73,6 +73,10 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.empty_opposite
 #print axioms FormalDerivativeSylvester.EulerSupplier.pure_return_order
 #print axioms FormalDerivativeSylvester.EulerSupplier.pure_square_order
+#print axioms FormalDerivativeSylvester.EulerSupplier.prime_powers_dvd
+#print axioms FormalDerivativeSylvester.EulerSupplier.common_factor
+#print axioms FormalDerivativeSylvester.EulerSupplier.pure_coordinate
+#print axioms FormalDerivativeSylvester.EulerSupplier.pure_product
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top

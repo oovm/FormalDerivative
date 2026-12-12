@@ -11,7 +11,8 @@ namespace FormalDerivativeSylvester.EulerSupplier
 
 open ArithmeticFunction
 
-private theorem prime_powers_dvd {S : Finset ℕ} {f : ℕ → ℕ} {n : ℕ}
+/-- Combine bounds on distinct prime powers without requiring a ring. -/
+theorem prime_powers_dvd {S : Finset ℕ} {f : ℕ → ℕ} {n : ℕ}
     (hp : ∀ q ∈ S, Nat.Prime q) (hd : ∀ q ∈ S, q ^ f q ∣ n) :
     (∏ q ∈ S, q ^ f q) ∣ n := by
   induction S using Finset.induction_on with
