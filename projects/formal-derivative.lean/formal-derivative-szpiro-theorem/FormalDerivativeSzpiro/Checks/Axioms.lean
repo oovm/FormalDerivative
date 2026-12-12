@@ -440,3 +440,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.congruent_matrix_price
 #print axioms FieldProfile.Line.unit_error_bound
 #print axioms FieldProfile.Line.normalized_matrix_price
+#print axioms FieldProfile.Line.reduction_norm
+#print axioms FieldProfile.Line.zmod_kernel_norm
+#print axioms FieldProfile.Line.witt_kernel_norm
+#print axioms FieldProfile.Line.witt_kernel_gap
