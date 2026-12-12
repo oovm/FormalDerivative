@@ -2789,6 +2789,15 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.properMass_square_iff
 #print axioms FormalDerivativeRiemann.Dedekind.properFold_no_extension
 #print axioms FormalDerivativeRiemann.Dedekind.properFold_right_half_exclusion
+#print axioms FormalDerivativeRiemann.Dedekind.normMangoldt_le_vonMangoldt
+#print axioms FormalDerivativeRiemann.Dedekind.mangoldt_divisor_weight
+#print axioms FormalDerivativeRiemann.Dedekind.mangoldt_divisor_eventual
+#print axioms FormalDerivativeRiemann.Dedekind.normCount_log_le
+#print axioms FormalDerivativeRiemann.Dedekind.normCount_rpow_bound
+#print axioms FormalDerivativeRiemann.Dedekind.normCount_le_sq
+#print axioms FormalDerivativeRiemann.Dedekind.groupedMass_square_summable
+#print axioms FormalDerivativeRiemann.Dedekind.groupedMass_square_iff
+#print axioms FormalDerivativeRiemann.Dedekind.groupedMass_square_diverges
 #print axioms FormalDerivativeRiemann.Dedekind.heatTerm_bound
 #print axioms FormalDerivativeRiemann.Dedekind.heatTerm_summable
 #print axioms FormalDerivativeRiemann.Dedekind.primeHeat_continuous
