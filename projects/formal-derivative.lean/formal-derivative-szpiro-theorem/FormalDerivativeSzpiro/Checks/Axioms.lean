@@ -411,3 +411,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.exact_layer_point
 #print axioms FieldProfile.Line.second_minimum
 #print axioms FieldProfile.Line.second_iff_switch_at
+#print axioms FieldProfile.Line.lower_power
+#print axioms FieldProfile.Line.integral_ratio
+#print axioms FieldProfile.Line.bad_alternatives
