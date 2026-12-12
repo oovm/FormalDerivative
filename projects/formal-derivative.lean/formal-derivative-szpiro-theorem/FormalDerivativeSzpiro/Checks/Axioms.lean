@@ -324,3 +324,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.log_support
 #print axioms FieldProfile.Line.penalty_support
 #print axioms FieldProfile.Line.finite_net_le
+#print axioms FieldProfile.Line.score_le
+#print axioms FieldProfile.Line.score_max
+#print axioms FieldProfile.Line.switch_iff_three_points
+#print axioms FieldProfile.Line.curves_of_switch

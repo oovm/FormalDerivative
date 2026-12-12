@@ -56,7 +56,7 @@ theorem penalty_support {t : K} (ht : t ≠ 0) (hs : t+1 ≠ 0) (s : Place K →
   intro P hp
   refine Set.mem_iUnion.mpr ⟨s P,?_⟩
   intro h
-  exact hp (by change penalty t (s P) P = 0; rw [penalty,if_pos h])
+  exact hp (by change penalty t (s P) P = 0; rw [penalty,ite_eq_left h])
 
 theorem finite_net_le {t : K} (ht : t ≠ 0) (hs : t+1 ≠ 0) (s q : Place K → Fin 3)
     (hq : ∀ (P : Place K) j, P.valuation K (jac t j) ≤ P.valuation K (jac t (q P))) :
@@ -67,5 +67,70 @@ theorem finite_net_le {t : K} (ht : t ≠ 0) (hs : t+1 ≠ 0) (s q : Place K →
   exact finsum_le_finsum ((log_support ht hs s).sub (penalty_support ht hs s))
     ((log_support ht hs q).sub (penalty_support ht hs q))
     fun P => maximal_net P ht hs (hq P) (s P)
+
+theorem score_le {t : K} (ht : t ≠ 0) (hs : t+1 ≠ 0)
+    (r : InfinitePlace K → Fin 3) (s : Place K → Fin 3) :
+    score t r s ≤ logHeight (jac t) - truncated (jac t) := by
+  obtain ⟨q,hq,hp⟩ := select_finite ht hs
+  have hf := finite_net_le ht hs s q hq
+  rw [hp] at hf
+  have he (P : Place K) : (⨆ j, FinitePlace.mk P (jac t j)) =
+      FinitePlace.mk P (jac t (q P)) := by
+    refine ciSup_eq_of_forall_le_of_forall_lt_exists_gt ?_ (fun _ hw => ⟨q P,hw⟩)
+    intro j
+    rw [FinitePlace.mk_apply,FinitePlace.mk_apply,FinitePlace.norm_embedding',
+      FinitePlace.norm_embedding']
+    exact (WithZeroMulInt.toNNReal_strictMono
+      (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal P)).monotone (hq P j)
+  rw [score,height_places (regular ht hs 0).2,add_sub_assoc,add_sub_assoc]
+  simp_rw [he]
+  refine add_le_add (Finset.sum_le_sum fun v _ => ?_) hf
+  exact mul_le_mul_of_nonneg_left
+    (Real.log_le_log (v.val.pos (regular ht hs (r v)).2)
+      (le_ciSup (Finite.bddAbove_range (fun j : Fin 3 => v (jac t j))) (r v)))
+    (Nat.cast_nonneg _)
+
+theorem score_max {t : K} (ht : t ≠ 0) (hs : t+1 ≠ 0) :
+    IsGreatest {z : ℝ | ∃ r s, score t r s = z}
+      (logHeight (jac t) - truncated (jac t)) := by
+  refine ⟨select_score ht hs,?_⟩
+  rintro _ ⟨r,s,rfl⟩
+  exact score_le ht hs r s
+
+/-- The budget for changes of chart is stated entirely in terms of
+local logarithmic derivatives. It is not proved by the maximum formula. -/
+def SwitchBound (K : Type*) [Field K] [NumberField K] (δ : ℝ) : Prop :=
+  ∃ B : ℝ, ∀ t : K, t ≠ 0 → t+1 ≠ 0 → ∀ r s,
+    score t r s ≤ δ * logHeight (jac t) + B
+
+theorem switch_iff_three_points {η : ℝ} (hη : 0 < η) :
+    SwitchBound K (η/(1+η)) ↔ ThreePointBound K η := by
+  have hp : 0 < 1+η := by linarith
+  have he (H : ℝ) : (1+η) * (η/(1+η)*H) = η*H := by field_simp
+  constructor
+  · rintro ⟨B,hB⟩
+    refine ⟨(1+η)*B,fun a ha hn => ?_⟩
+    obtain ⟨t,ht,hs,hH,hT⟩ := recover_height ha hn
+    obtain ⟨r,s,h⟩ := select_score ht hs
+    have hmul := mul_le_mul_of_nonneg_left (hB t ht hs r s) hp.le
+    rw [h,mul_add (1+η) _ B,he] at hmul
+    rw [hH,hT]
+    linarith
+  · rintro ⟨B,hB⟩
+    refine ⟨B/(1+η),fun t ht hs r s => (score_le ht hs r s).trans ?_⟩
+    have hsum : ∑ i, jac t i = 0 := by
+      rw [Fin.sum_univ_three,add_assoc]
+      exact jac_sum ht hs 0
+    have h := hB _ hsum (fun i => (regular ht hs i).2)
+    apply le_of_mul_le_mul_left _ hp
+    rw [mul_add (1+η) _ (B/(1+η)),he,mul_div_cancel₀ _ hp.ne']
+    linarith
+
+theorem curves_of_switch (h : ∀ δ : ℝ, 0 < δ → δ < 1 → SwitchBound K δ) :
+    ∀ L : ℝ, 6 < L → CurveBound K L := by
+  apply all_curves_of_three_points
+  intro η hη
+  have hp : 0 < 1+η := by linarith
+  exact (switch_iff_three_points hη).mp (h _ (div_pos hη hp) ((div_lt_one hp).mpr (by linarith)))
 
 end FormalDerivative.Szpiro.FieldProfile.Line
