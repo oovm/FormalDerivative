@@ -131,3 +131,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.twist_identity
 #print axioms FieldProfile.common_twist
 #print axioms FieldProfile.simultaneous
+#print axioms special_disc_bound_at
+#print axioms special_no_mult_at
