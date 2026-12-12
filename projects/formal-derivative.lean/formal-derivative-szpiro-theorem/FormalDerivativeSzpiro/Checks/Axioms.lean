@@ -123,3 +123,7 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.family_iff_baseThreshold
 #print axioms prescribed_twist_orders
 #print axioms numberField_twist_orders
+#print axioms bestShift_dominates
+#print axioms bestShift_flip
+#print axioms FieldProfile.short_orders_at
+#print axioms FieldProfile.possible_shift
