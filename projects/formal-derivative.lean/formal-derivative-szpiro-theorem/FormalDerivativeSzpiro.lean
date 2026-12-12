@@ -33,3 +33,4 @@ import FormalDerivativeSzpiro.ClassSupport
 import FormalDerivativeSzpiro.FieldProfile
 import FormalDerivativeSzpiro.FieldTwist
 import FormalDerivativeSzpiro.FieldExcess
+import FormalDerivativeSzpiro.FieldBound

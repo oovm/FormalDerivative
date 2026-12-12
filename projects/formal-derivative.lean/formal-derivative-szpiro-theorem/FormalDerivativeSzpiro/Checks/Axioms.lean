@@ -139,3 +139,11 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.exceptional_compare
 #print axioms FieldProfile.regular_le
 #print axioms FieldProfile.special_le
+#print axioms FieldProfile.actual_finite
+#print axioms FieldProfile.target_finite
+#print axioms FieldProfile.cost_support
+#print axioms FieldProfile.errorSum_eq
+#print axioms FieldProfile.curve_le
+#print axioms FieldProfile.profile_le
+#print axioms FieldProfile.special_bound
+#print axioms FieldProfile.field_tame_iff_profile
