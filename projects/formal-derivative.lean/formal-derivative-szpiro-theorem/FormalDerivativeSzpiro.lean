@@ -110,3 +110,4 @@ import FormalDerivativeSzpiro.MarkedChord
 import FormalDerivativeSzpiro.MarkedSecond
 import FormalDerivativeSzpiro.MarkedQuadratic
 import FormalDerivativeSzpiro.MarkedMoving
+import FormalDerivativeSzpiro.MarkedMovingHeight

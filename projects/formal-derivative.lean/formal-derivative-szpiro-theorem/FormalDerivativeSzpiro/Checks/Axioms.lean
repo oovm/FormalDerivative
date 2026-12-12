@@ -401,3 +401,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.move_order
 #print axioms FieldProfile.Line.pole_resonance
 #print axioms FieldProfile.Line.moving_loss_le
+#print axioms FieldProfile.Line.moving_log_le
+#print axioms FieldProfile.Line.moving_height
+#print axioms FieldProfile.Line.coefficient_floor
