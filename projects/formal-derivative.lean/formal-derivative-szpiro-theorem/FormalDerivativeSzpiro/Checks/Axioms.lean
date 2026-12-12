@@ -290,3 +290,5 @@ open FormalDerivative.Szpiro
 #print axioms Insep.kernel_iff
 #print axioms Insep.power_generator
 #print axioms Insep.function_kernel
+#print axioms Insep.strict_power
+#print axioms Insep.extract_root
