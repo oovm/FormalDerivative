@@ -534,3 +534,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.slot_curve_contact
 #print axioms FieldProfile.Line.slot_shift_read
 #print axioms FieldProfile.Line.slot_shift_contact
+#print axioms FieldProfile.Line.slot_interpolate

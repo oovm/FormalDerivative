@@ -166,3 +166,4 @@ import FormalDerivativeSzpiro.MarkedFreeBatch
 import FormalDerivativeSzpiro.MarkedJetDensity
 import FormalDerivativeSzpiro.MarkedSlotCost
 import FormalDerivativeSzpiro.MarkedSlotShift
+import FormalDerivativeSzpiro.MarkedSlotCurve
