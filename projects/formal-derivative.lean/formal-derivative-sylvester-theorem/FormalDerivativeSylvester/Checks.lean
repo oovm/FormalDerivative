@@ -171,6 +171,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.length_escape
 #print axioms FormalDerivativeSylvester.EulerSupplier.no_common_prime_length
 #print axioms FormalDerivativeSylvester.EulerSupplier.third_escape
+#print axioms FormalDerivativeSylvester.EulerSupplier.third_square_or_cube
+#print axioms FormalDerivativeSylvester.EulerSupplier.squarefree_forces_cube
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
