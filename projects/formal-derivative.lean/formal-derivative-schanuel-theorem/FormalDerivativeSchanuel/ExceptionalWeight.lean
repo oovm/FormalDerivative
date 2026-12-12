@@ -81,4 +81,72 @@ theorem slope_transcendental (h : OneLine t) (ht : conj t = t) (ht0 : t ≠ 0)
   · apply hnu
     rw [hc, heq, neg_mul, Complex.exp_neg, ← he, mul_inv_cancel₀ (Complex.exp_ne_zero _)]
 
+/-- A known nonzero factor in the algebraic closure can be cancelled. -/
+theorem displaced_exp (h : OneLine t) (hθ : IsAlgebraic ℚ θ)
+    (hirr : ∀ q : ℚ, θ ≠ (q : ℂ)) (hu : exp u = γ)
+    (hg : IsAlgebraic (base t) γ) :
+    Transcendental (base t) (exp t) ∨ Transcendental (base t) (exp (θ * t + u)) := by
+  by_cases ht : IsAlgebraic (base t) (exp t)
+  · right
+    intro hy
+    have he : IsAlgebraic (base t) (exp (θ * t)) := by
+      have hm := hy.mul hg.inv
+      rw [exp_add, hu, mul_assoc, mul_inv_cancel₀ (hu ▸ exp_ne_zero u), mul_one] at hm
+      exact hm
+    obtain ⟨q, hq⟩ := h 1 θ isAlgebraic_one hθ one_ne_zero (by simpa using ht) he
+    exact hirr q (by simpa using hq)
+  · exact Or.inl ht
+
+private theorem rank_from_value {L : IntermediateField ℚ ℂ} {b : ℂ}
+    (ht : Transcendental ℚ t) (htL : t ∈ L) (hb : Transcendental (base t) b) (hbL : b ∈ L) :
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ L := by
+  let w : Option Unit → L := fun i => i.elim ⟨b, hbL⟩ (fun _ => ⟨t, htL⟩)
+  have hi : AlgebraicIndependent ℚ w := by
+    apply AlgebraicIndependent.of_comp L.val
+    have he : L.val ∘ w = fun i : Option Unit => i.elim b (fun _ => t) := by
+      funext i
+      cases i <;> rfl
+    rw [he]
+    apply AlgebraicIndependent.option_iff.mpr
+    exact ⟨(algebraicIndependent_singleton_iff ()).mpr ht, by rwa [Set.range_const]⟩
+  simpa only [Cardinal.mk_option, Cardinal.mk_eq_one Unit, one_add_one_eq_two]
+    using hi.cardinalMk_le_trdeg
+
+/-- The rank bound is for the actual four graph coordinates, with no need to
+adjoin the logarithmic factor or its value to the target field. -/
+theorem graph_rank (h : OneLine t) (ht : Transcendental ℚ t)
+    (hθ : IsAlgebraic ℚ θ) (hirr : ∀ q : ℚ, θ ≠ (q : ℂ))
+    (hu : exp u = γ) (hg : IsAlgebraic (base t) γ) :
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ
+      ↥(IntermediateField.adjoin ℚ ({t, θ * t + u, exp t, exp (θ * t + u)} : Set ℂ)) := by
+  rcases displaced_exp h hθ hirr hu hg with he | he
+  · exact rank_from_value ht (IntermediateField.subset_adjoin ℚ _ (by simp))
+      he (IntermediateField.subset_adjoin ℚ _ (by simp))
+  · exact rank_from_value ht (IntermediateField.subset_adjoin ℚ _ (by simp))
+      he (IntermediateField.subset_adjoin ℚ _ (by simp))
+
+/-- Every branch above t + i has transcendental slope and gives the rank bound. -/
+theorem shift_I (h : OneLine t) (ht : Transcendental ℚ t) (hr : conj t = t)
+    (hθ : IsAlgebraic ℚ θ) (hirr : ∀ q : ℚ, θ ≠ (q : ℂ)) (hu : exp u = t + I) :
+    Transcendental ℚ ((θ * t + u) / t) ∧
+    (2 : Cardinal) ≤ Algebra.trdeg ℚ
+      ↥(IntermediateField.adjoin ℚ ({t, θ * t + u, exp t, exp (θ * t + u)} : Set ℂ)) := by
+  have ht0 : t ≠ 0 := fun hz => ht (hz.symm ▸ isAlgebraic_zero)
+  have htb : IsAlgebraic (base t) t :=
+    isAlgebraic_algebraMap (⟨t, Algebra.subset_adjoin (Set.mem_singleton t)⟩ : base t)
+  have hi : IsAlgebraic (base t) I := by
+    apply IsAlgebraic.of_pow (show 0 < 2 by decide)
+    rw [I_sq]
+    exact isAlgebraic_one.neg
+  have hg := htb.add hi
+  refine ⟨slope_transcendental h hr ht0 hθ hu hg ?_ ?_, graph_rank h ht hθ hirr hu hg⟩
+  · rw [map_add, hr, conj_I]
+    intro he
+    have him := congrArg Complex.im (add_left_cancel he)
+    norm_num at him
+  · rw [map_add, hr, conj_I, ← sub_eq_add_neg, ← sq_sub_sq, I_sq]
+    intro he
+    have hz : t ^ 2 = 0 := by linear_combination he
+    exact pow_ne_zero 2 ht0 hz
+
 end FormalDerivativeSchanuel.ExceptionalWeight
