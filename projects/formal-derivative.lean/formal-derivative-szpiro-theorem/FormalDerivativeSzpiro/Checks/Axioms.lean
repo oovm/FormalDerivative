@@ -233,3 +233,5 @@ open FormalDerivative.Szpiro
 #print axioms Endpoint.triple_unbounded
 #print axioms Endpoint.curve_unbounded
 #print axioms Endpoint.no_uniform_six
+#print axioms Endpoint.all_gaps_fail
+#print axioms Endpoint.no_shared_constant
