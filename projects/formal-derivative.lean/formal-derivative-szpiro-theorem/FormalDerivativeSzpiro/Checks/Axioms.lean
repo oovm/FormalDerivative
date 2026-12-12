@@ -311,3 +311,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.generic_dlog
 #print axioms FieldProfile.Line.truncated_scale
 #print axioms FieldProfile.Line.recover_height
+#print axioms FieldProfile.Line.jac_sum
+#print axioms FieldProfile.Line.chart_ratio
+#print axioms FieldProfile.Line.maximal_unit
+#print axioms FieldProfile.Line.select_finite
