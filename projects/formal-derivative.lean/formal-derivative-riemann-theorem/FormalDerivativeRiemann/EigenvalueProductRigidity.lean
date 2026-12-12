@@ -97,11 +97,11 @@ theorem prod_norm_eq_of_leadingCoeff_eulerNumeratorPoly
     ‖s.prod‖ = q ^ g := by
   rwa [norm_leadingCoeff_eulerNumeratorPoly s hzero] at hlc
 
-/-- 标准函数方程的系数对称形式给出最高次系数 `q^g`。 -/
+/-- 系数配对只写到中点：后半边由同一等式反读，避免自然数减法截断负指数。 -/
 theorem leadingCoeff_eq_pow_of_coeff_symm
     {P : Polynomial ℂ} {q : ℝ} {g : ℕ}
     (hdeg : P.natDegree = 2 * g) (h0 : P.coeff 0 = 1)
-    (hsym : ∀ i ≤ 2 * g,
+    (hsym : ∀ i ≤ g,
       P.coeff (2 * g - i) = (q : ℂ) ^ (g - i) * P.coeff i) :
     P.leadingCoeff = (q : ℂ) ^ g := by
   rw [Polynomial.leadingCoeff, hdeg]
@@ -114,7 +114,7 @@ theorem prod_norm_eq_of_coeff_symm
     (hzero : ∀ c ∈ s, c ≠ 0)
     (hdeg : (eulerNumeratorPoly s).natDegree = 2 * g)
     (h0 : (eulerNumeratorPoly s).coeff 0 = 1)
-    (hsym : ∀ i ≤ 2 * g,
+    (hsym : ∀ i ≤ g,
       (eulerNumeratorPoly s).coeff (2 * g - i) =
         (q : ℂ) ^ (g - i) * (eulerNumeratorPoly s).coeff i) :
     ‖s.prod‖ = q ^ g := by
@@ -123,6 +123,35 @@ theorem prod_norm_eq_of_coeff_symm
   have hnorm : ‖(eulerNumeratorPoly s).leadingCoeff‖ = q ^ g := by
     rw [hlc, Complex.norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hq]
   exact prod_norm_eq_of_leadingCoeff_eulerNumeratorPoly hzero hnorm
+
+/-- 正亏格回归：F₉ 上重复的逆根 −3，两个因子均参与对称式和总乘积。 -/
+theorem double_neg_three_functionalEquation :
+    let s := (-3 : ℂ) ::ₘ {-3}
+    let P := eulerNumeratorPoly s
+    (∀ i : ℕ, i ≤ 1 → P.coeff (2 * 1 - i) = (9 : ℂ) ^ (1 - i) * P.coeff i) ∧
+      ‖s.prod‖ = (9 : ℝ) ^ 1 := by
+  intro s P
+  have hn : ∀ c ∈ s, c ≠ 0 := by
+    intro c hc
+    have : c = -3 := by simpa [s] using hc
+    rw [this]
+    norm_num
+  have hd : P.natDegree = 2 * 1 := by
+    rw [show P = eulerNumeratorPoly s from rfl, natDegree_eulerNumeratorPoly s hn]
+    simp [s]
+  have hs : ∀ i : ℕ, i ≤ 1 →
+      P.coeff (2 * 1 - i) = ((9 : ℝ) : ℂ) ^ (1 - i) * P.coeff i := by
+    intro i hi
+    interval_cases i
+    · have h0 : P.coeff 0 = 1 := coeff_zero_eulerNumeratorPoly s
+      have hl : P.leadingCoeff = 9 := by
+        rw [show P = eulerNumeratorPoly s from rfl, leadingCoeff_eulerNumeratorPoly s hn]
+        norm_num [s]
+      rw [Polynomial.leadingCoeff, hd] at hl
+      simpa [h0] using hl
+    · norm_num
+  exact ⟨by simpa using hs, prod_norm_eq_of_coeff_symm (by norm_num : (0 : ℝ) ≤ 9) hn hd
+    (coeff_zero_eulerNumeratorPoly s) hs⟩
 
 /-- 逐层点数误差直接给出 Frobenius 幂和的复范数界。
 `htrace` 中的负号来自 `N_r=q^r+1−Σα^r`。 -/
@@ -236,7 +265,7 @@ theorem eulerZeta_zero_normSq_of_functionalEquation
     {s : Multiset ℂ} {g : ℕ} {A : ℝ} {u : ℂ}
     (hA : 0 ≤ A) (hzero : ∀ c ∈ s, c ≠ 0)
     (hdeg : (eulerNumeratorPoly s).natDegree = 2 * g)
-    (hsym : ∀ i ≤ 2 * g,
+    (hsym : ∀ i ≤ g,
       (eulerNumeratorPoly s).coeff (2 * g - i) =
         ((Fintype.card F : ℝ) : ℂ) ^ (g - i) *
           (eulerNumeratorPoly s).coeff i)
@@ -267,7 +296,7 @@ theorem eulerZeta_critical_line_of_functionalEquation
     (hq : 1 < (Fintype.card F : ℝ))
     (hA : 0 ≤ A) (hzero : ∀ c ∈ s, c ≠ 0)
     (hdeg : (eulerNumeratorPoly s).natDegree = 2 * g)
-    (hsym : ∀ i ≤ 2 * g,
+    (hsym : ∀ i ≤ g,
       (eulerNumeratorPoly s).coeff (2 * g - i) =
         ((Fintype.card F : ℝ) : ℂ) ^ (g - i) *
           (eulerNumeratorPoly s).coeff i)
