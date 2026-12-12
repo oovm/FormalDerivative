@@ -452,3 +452,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.integral_decoder
 #print axioms FieldProfile.Line.reduce_decoder
 #print axioms FieldProfile.Line.decodes_iff
+#print axioms FieldProfile.Line.pair_test
+#print axioms FieldProfile.Line.pair_test_price
