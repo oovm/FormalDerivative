@@ -216,3 +216,11 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Pair.term_finite
 #print axioms FieldProfile.Pair.excess_eq
 #print axioms FieldProfile.Pair.excess_le_iff
+#print axioms FieldProfile.Pair.ratio_ne
+#print axioms FieldProfile.Pair.of_ratio
+#print axioms FieldProfile.Pair.compare
+#print axioms FieldProfile.Pair.critical_eq
+#print axioms FieldProfile.curves_of_sixth
+#print axioms FieldProfile.sixth_of_curves
+#print axioms FieldProfile.field_sixth_iff
+#print axioms FieldProfile.field_sixth_endpoint_iff
