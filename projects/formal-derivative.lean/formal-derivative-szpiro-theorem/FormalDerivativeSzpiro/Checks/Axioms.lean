@@ -340,3 +340,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.poly_growth
 #print axioms FieldProfile.Line.rational_growth
 #print axioms FieldProfile.Line.high_growth
+#print axioms FieldProfile.Line.specialize_fraction
+#print axioms FieldProfile.Line.specialize_chart
+#print axioms FieldProfile.Line.specialize_jac
+#print axioms FieldProfile.Line.specialize_dlog
