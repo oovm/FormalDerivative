@@ -118,3 +118,4 @@ import FormalDerivativeSzpiro.MarkedMinimum
 import FormalDerivativeSzpiro.MarkedAlternatives
 import FormalDerivativeSzpiro.MarkedMatching
 import FormalDerivativeSzpiro.MarkedPoweredList
+import FormalDerivativeSzpiro.MarkedIntegralBox
