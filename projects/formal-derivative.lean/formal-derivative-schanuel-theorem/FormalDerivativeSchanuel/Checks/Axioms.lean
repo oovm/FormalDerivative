@@ -12,6 +12,7 @@ import FormalDerivativeSchanuel.JetLift
 import FormalDerivativeSchanuel.JetConcentration
 import FormalDerivativeSchanuel.JetTransfer
 import FormalDerivativeSchanuel.JetBalance
+import FormalDerivativeSchanuel.FourierSeparation
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
@@ -302,6 +303,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.JetBalance.balance
 #print axioms FormalDerivativeSchanuel.JetBalance.minor
 #print axioms FormalDerivativeSchanuel.JetBalance.two_terms
+#print axioms FormalDerivativeSchanuel.FourierSeparation.sum_energy
+#print axioms FormalDerivativeSchanuel.FourierSeparation.separating_pair
+#print axioms FormalDerivativeSchanuel.FourierSeparation.short_witness
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.continuous_shift
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_exp
