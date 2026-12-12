@@ -208,3 +208,7 @@ open FormalDerivative.Szpiro
 #print axioms smallGaps_of_rational
 #print axioms rational_of_smallGaps
 #print axioms rational_tame_iff_smallGaps
+#print axioms FieldProfile.sixth_data
+#print axioms FieldProfile.sixth_nonneg
+#print axioms FieldProfile.target_eq_sixth
+#print axioms FieldProfile.sixth_compare
