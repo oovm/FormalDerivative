@@ -367,3 +367,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.sum_positive
 #print axioms FieldProfile.Line.peak_terms
 #print axioms FieldProfile.Line.sum_peak
+#print axioms FieldProfile.Line.frame_loss_eq
+#print axioms FieldProfile.Line.frame_loss_sum
+#print axioms FieldProfile.Line.frame_loss_window
