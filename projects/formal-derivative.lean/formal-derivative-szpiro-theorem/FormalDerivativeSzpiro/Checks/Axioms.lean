@@ -260,3 +260,6 @@ open FormalDerivative.Szpiro
 #print axioms FermatSix.positive_j
 #print axioms FermatSix.negative_j
 #print axioms FermatSix.six_bound
+#print axioms FermatSix.normalized
+#print axioms FermatSix.no_negative
+#print axioms FermatSix.positive_iff

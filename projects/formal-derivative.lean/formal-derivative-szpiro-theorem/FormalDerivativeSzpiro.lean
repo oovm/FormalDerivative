@@ -68,3 +68,4 @@ import FormalDerivativeSzpiro.FieldCastDescent
 import FormalDerivativeSzpiro.FieldCastSlack
 import FormalDerivativeSzpiro.FermatSix
 import FormalDerivativeSzpiro.FermatSixCurve
+import FormalDerivativeSzpiro.FermatSixPrimitive
