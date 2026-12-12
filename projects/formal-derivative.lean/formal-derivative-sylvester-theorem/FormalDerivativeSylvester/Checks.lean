@@ -30,6 +30,12 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.denominator_gap
 #print axioms FormalDerivativeSylvester.EulerSupplier.return_cost
 #print axioms FormalDerivativeSylvester.EulerSupplier.Pair.residual_share
+#print axioms FormalDerivativeSylvester.EulerSupplier.positive_return
+#print axioms FormalDerivativeSylvester.EulerSupplier.exceptional_exact
+#print axioms FormalDerivativeSylvester.EulerSupplier.split_half
+#print axioms FormalDerivativeSylvester.EulerSupplier.signed_return
+#print axioms FormalDerivativeSylvester.EulerSupplier.short_supply
+#print axioms FormalDerivativeSylvester.EulerSupplier.half_return
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
