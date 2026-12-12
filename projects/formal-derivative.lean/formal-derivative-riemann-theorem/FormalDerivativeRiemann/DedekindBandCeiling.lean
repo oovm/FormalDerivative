@@ -28,10 +28,10 @@ theorem heightBox_bound_floor {T M : ℝ} (hT : 0 ≤ T)
   have hM : 0 ≤ M := (norm_nonneg _).trans ha
   have hb : ‖regularZeta K (2+z)‖ ≤ M := h _ (by
     norm_num [heightBox,z]
-    <;> constructor <;> linarith)
+    constructor <;> linarith)
   have hc : ‖regularZeta K (2+(z+z))‖ ≤ M := h _ (by
     norm_num [heightBox,z]
-    <;> constructor <;> linarith)
+    constructor <;> linarith)
   have hx : z+z = ((↑(2*T):ℂ)*I) := by dsimp [z]; push_cast; ring
   have hd : ‖(2:ℂ)+(z+z)-1‖ = Real.sqrt (1+4*T^2) := by
     rw [hx, vertical_distance, show (2*T)^2 = 4*T^2 by ring]
