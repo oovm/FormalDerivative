@@ -180,3 +180,9 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.restored_order
 #print axioms FreyPowers.content_upper
 #print axioms FreyPowers.price_upper
+#print axioms FreyPowers.restored_pow_dvd
+#print axioms FreyPowers.restored_log
+#print axioms FreyPowers.five_log
+#print axioms FreyPowers.price_log
+#print axioms FreyPowers.smallReadings_iff_sixthThreshold
+#print axioms FreyPowers.quintic_iff_smallReadings
