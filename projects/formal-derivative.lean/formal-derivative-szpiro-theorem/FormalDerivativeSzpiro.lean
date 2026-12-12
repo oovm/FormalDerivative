@@ -48,3 +48,4 @@ import FormalDerivativeSzpiro.CommonIndex
 import FormalDerivativeSzpiro.BalancedTriple
 import FormalDerivativeSzpiro.BalancedGap
 import FormalDerivativeSzpiro.BalancedContent
+import FormalDerivativeSzpiro.BalancedSlack

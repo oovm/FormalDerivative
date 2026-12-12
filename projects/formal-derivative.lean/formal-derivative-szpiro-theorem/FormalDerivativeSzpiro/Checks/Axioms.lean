@@ -198,3 +198,6 @@ open FormalDerivative.Szpiro
 #print axioms PrimitiveDifference.gap_lower
 #print axioms PrimitiveDifference.content_power_dvd
 #print axioms PrimitiveDifference.multiplicity_log
+#print axioms PrimitiveDifference.content_log
+#print axioms PrimitiveDifference.gap_log_lower
+#print axioms PrimitiveDifference.gap_window
