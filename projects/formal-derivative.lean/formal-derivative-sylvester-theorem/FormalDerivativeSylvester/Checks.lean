@@ -166,6 +166,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.length_square
 #print axioms FormalDerivativeSylvester.EulerSupplier.first_plus_source
 #print axioms FormalDerivativeSylvester.EulerSupplier.common_length_square
+#print axioms FormalDerivativeSylvester.EulerSupplier.length_overlap
+#print axioms FormalDerivativeSylvester.EulerSupplier.euler_length_overlap
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
