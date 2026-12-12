@@ -108,6 +108,72 @@ theorem excess_six :
   rw [hp]
   ring
 
+/-- The conductor factor for the extremal integral profile. -/
+def conductor : ℕ := absRad T.C * P.r^2 * P.s^2 * P.t^2
+
+theorem conductor_pos : 0 < P.conductor := by
+  obtain ⟨hr,hs,ht,_,_⟩ := P.positive
+  have := absRad_pos T.C
+  unfold conductor
+  positivity
+
+theorem conductor_order (p : Nat.Primes) :
+    (P.conductor.factorization p : ℤ) = T.charge p := by
+  obtain ⟨hr,hs,ht,_,_⟩ := P.positive
+  have := absRad_pos T.C
+  unfold conductor
+  rw [Nat.factorization_mul (by positivity) (by positivity),
+    Nat.factorization_mul (by positivity) (by positivity),
+    Nat.factorization_mul (by positivity) (by positivity)]
+  simp only [Nat.factorization_pow,Finsupp.add_apply,Finsupp.smul_apply,
+    smul_eq_mul,absRad_order,P.ordR,P.ordS,P.ordT,charge,intOrder,profileCharge]
+  split_ifs <;> omega
+
+theorem budget_window : P.conductor ≤ P.budget ∧ P.budget ≤ P.conductor^6 := by
+  have hr : 1 ≤ P.r := P.positive.1
+  have hs : 1 ≤ P.s := P.positive.2.1
+  have ht : 1 ≤ P.t := P.positive.2.2.1
+  unfold conductor budget
+  constructor
+  · exact Nat.mul_le_mul (Nat.mul_le_mul_right _ (Nat.mul_le_mul
+      (Nat.le_self_pow (by decide) _) (Nat.pow_le_pow_right hr (by decide))))
+      (Nat.pow_le_pow_right ht (by decide))
+  · rw [mul_pow,mul_pow,mul_pow,← pow_mul,← pow_mul,← pow_mul]
+    exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _
+      (Nat.pow_le_pow_right hr (by decide))) (Nat.pow_le_pow_right hs (by decide)))
+      (Nat.pow_le_pow_right ht (by decide))
+
+theorem excess_eq (L : ℝ) :
+    T.excess L = Real.log T.C.natAbs - Real.log P.budget -
+      (L-6)*Real.log P.conductor := by
+  have h (n : ℕ) : Function.HasFiniteSupport (primeLog n) :=
+    (n.primeFactors.subtype Nat.Prime).finite_toSet.subset (primeLog_support n)
+  have hm : Function.HasFiniteSupport (fun p => (L-6) * primeLog P.conductor p) :=
+    (h P.conductor).subset fun p hp h0 => hp (by simp [show primeLog _ p = 0 from h0])
+  rw [← P.excess_six, ← sum_primeLog P.conductor_pos.ne', mul_finsum]
+  refine Eq.trans ?_ (finsum_sub_distrib (T.term_finite 6) hm)
+  unfold excess
+  congr 1
+  funext p
+  have hp : (P.conductor.factorization p : ℝ) = T.charge p := by
+    exact_mod_cast P.conductor_order p
+  unfold term primeLog
+  rw [hp]
+  ring
+
+theorem slope_window {d : ℝ} (hd : 0 ≤ d) :
+    T.excess (6+6*d) ≤ Real.log T.C.natAbs - (1+d)*Real.log P.budget ∧
+    Real.log T.C.natAbs - (1+d)*Real.log P.budget ≤ T.excess (6+d) := by
+  have hf := P.conductor_pos
+  have hq := P.budget_pos
+  have h₁ : Real.log P.conductor ≤ Real.log P.budget :=
+    Real.log_le_log (by positivity) (by exact_mod_cast P.budget_window.1)
+  have h₂ : Real.log P.budget ≤ Real.log ((P.conductor:ℝ)^6) :=
+    Real.log_le_log (by positivity) (by exact_mod_cast P.budget_window.2)
+  rw [Real.log_pow, Nat.cast_ofNat] at h₂
+  rw [P.excess_eq,P.excess_eq]
+  constructor <;> linarith [mul_le_mul_of_nonneg_left h₁ hd,mul_le_mul_of_nonneg_left h₂ hd]
+
 theorem six_iff : T.excess 6 ≤ 0 ↔ T.C.natAbs ≤ P.budget := by
   rw [P.excess_six, sub_nonpos, Real.log_le_log_iff
     (by exact_mod_cast Int.natAbs_pos.mpr T.hc) (by exact_mod_cast P.budget_pos)]

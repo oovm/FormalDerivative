@@ -201,3 +201,7 @@ open FormalDerivative.Szpiro
 #print axioms PrimitiveDifference.content_log
 #print axioms PrimitiveDifference.gap_log_lower
 #print axioms PrimitiveDifference.gap_window
+#print axioms PrimitiveDifference.Parts.conductor_order
+#print axioms PrimitiveDifference.Parts.budget_window
+#print axioms PrimitiveDifference.Parts.excess_eq
+#print axioms PrimitiveDifference.Parts.slope_window
