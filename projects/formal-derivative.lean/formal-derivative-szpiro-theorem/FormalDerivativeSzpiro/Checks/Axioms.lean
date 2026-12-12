@@ -266,3 +266,6 @@ open FormalDerivative.Szpiro
 #print axioms Slope.quadratic_dvd
 #print axioms Slope.zero_forces
 #print axioms Slope.transfer
+#print axioms Slope.cost_lower
+#print axioms Slope.curve_bound
+#print axioms Slope.gap_bound
