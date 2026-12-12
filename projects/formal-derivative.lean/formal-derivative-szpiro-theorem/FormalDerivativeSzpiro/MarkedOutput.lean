@@ -28,6 +28,7 @@ theorem output_cost {w : K} (hw : w ≠ 0) {f : AbsoluteValue K ℝ → ℝ}
 
 variable {ι : Type*}
 
+omit [NumberField K] in
 private theorem arch_sum_bound (v : InfinitePlace K) (a : ι → K)
     {B : ℝ} (ha : ∀ i, v (a i) ≤ B) (s : Finset ι) :
     v (∑ i ∈ s, a i) ≤ s.card * B := by
@@ -65,5 +66,43 @@ theorem expansion_cost {w : K} (hw : w ≠ 0) {f : AbsoluteValue K ℝ → ℝ}
     obtain ⟨a,he,ha⟩ := hex (FinitePlace.mk P).val
     rw [← he]
     exact finite_sum_bound (FinitePlace.mk P) a (Real.exp_pos _).le ha Finset.univ
+
+variable {L R C : Type*}
+
+/-- A local choice may change the entire probe matrix. The decoder G
+and one nonzero entry of every decoded matrix must stay fixed. -/
+theorem matrix_output_cost (G : Matrix R ι K) (P : L → Matrix ι C K)
+    (r : R) (c : C) {w : K} (hw : w ≠ 0) (he : ∀ l, (G * P l) r c = w)
+    {f g : AbsoluteValue K ℝ → ℝ} (hf : finiteTerms f) (hg : finiteTerms g)
+    (hp : ∀ v, ∃ l, ∀ i, v (P l i c) ≤ Real.exp (f v))
+    (hG : ∀ v, ∀ i, v (G r i) ≤ Real.exp (g v)) :
+    -placeSum f ≤ placeSum g + (totalWeight K : ℝ) * Real.log (Fintype.card ι) := by
+  have hs : finiteTerms (fun v => f v + g v) := hf.add hg
+  have h : 0 ≤ placeSum (fun v => f v + g v) +
+      (totalWeight K : ℝ) * Real.log (Fintype.card ι) := by
+    refine expansion_cost (ι := ι) hw hs fun v => ?_
+    obtain ⟨l,hl⟩ := hp v
+    refine ⟨fun i => G r i * P l i c, by simpa only [Matrix.mul_apply] using he l, ?_⟩
+    intro i
+    rw [map_mul,Real.exp_add,mul_comm (Real.exp (f v))]
+    exact mul_le_mul (hG v i) (hl i) (v.nonneg _) (Real.exp_pos _).le
+  rw [sum_add hf hg] at h
+  linarith only [h]
+
+/-- In a selected column supported on one row, no triangle inequality
+is needed. No factor depending on the ambient matrix dimensions remains. -/
+theorem single_output_cost {f g : AbsoluteValue K ℝ → ℝ}
+    (hf : finiteTerms f) (hg : finiteTerms g) {w : K} (hw : w ≠ 0)
+    (h : ∀ v, ∃ a b : K, a*b = w ∧ v a ≤ Real.exp (f v) ∧ v b ≤ Real.exp (g v)) :
+    -placeSum f ≤ placeSum g := by
+  have hs : finiteTerms (fun v => f v + g v) := hf.add hg
+  have hh (v : AbsoluteValue K ℝ) : v w ≤ Real.exp (f v + g v) := by
+    obtain ⟨a,b,he,ha,hb⟩ := h v
+    rw [← he,map_mul,Real.exp_add]
+    exact mul_le_mul ha hb (v.nonneg _) (Real.exp_pos _).le
+  have hn := output_cost hw hs 0 (fun v => by rw [add_zero]; exact hh v.val)
+    (fun P => hh (FinitePlace.mk P).val)
+  rw [sum_add hf hg,mul_zero,add_zero] at hn
+  linarith only [hn]
 
 end FormalDerivative.Szpiro.FieldProfile.Line
