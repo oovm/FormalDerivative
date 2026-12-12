@@ -80,3 +80,4 @@ import FormalDerivativeSzpiro.InsepDivisor
 import FormalDerivativeSzpiro.InsepRoot
 import FormalDerivativeSzpiro.InsepSixfold
 import FormalDerivativeSzpiro.InsepKernel
+import FormalDerivativeSzpiro.InsepGenerator
