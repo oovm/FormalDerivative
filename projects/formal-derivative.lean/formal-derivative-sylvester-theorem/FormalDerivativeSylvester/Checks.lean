@@ -56,6 +56,9 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.global_transfer
 #print axioms FormalDerivativeSylvester.EulerSupplier.exact_balance
 #print axioms FormalDerivativeSylvester.EulerSupplier.supplier_balance
+#print axioms FormalDerivativeSylvester.EulerSupplier.sigma_scaled
+#print axioms FormalDerivativeSylvester.EulerSupplier.square_remainder
+#print axioms FormalDerivativeSylvester.EulerSupplier.strict_compression
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
