@@ -391,3 +391,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.sum_lost
 #print axioms FieldProfile.Line.peak_order
 #print axioms FieldProfile.Line.lost_order
+#print axioms FieldProfile.Line.second_height
+#print axioms FieldProfile.Line.switch_of_second
+#print axioms FieldProfile.Line.bad_second_cost
