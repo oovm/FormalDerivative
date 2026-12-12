@@ -488,3 +488,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.witt_expand_order
 #print axioms FieldProfile.Line.witt_root_orders
 #print axioms FieldProfile.Line.witt_root_contact
+#print axioms FieldProfile.Line.witt_base_cost
+#print axioms FieldProfile.Line.witt_scale_cost
