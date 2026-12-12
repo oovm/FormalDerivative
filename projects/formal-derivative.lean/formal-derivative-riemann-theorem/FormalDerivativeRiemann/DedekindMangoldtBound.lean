@@ -6,7 +6,7 @@ import FormalDerivativeRiemann.DedekindHeatMellin
 
 namespace FormalDerivativeRiemann.Dedekind
 
-open NumberField Ideal Finset Complex Filter Topology Asymptotics MeasureTheory
+open ArithmeticFunction NumberField Ideal Finset Complex Filter Topology Asymptotics MeasureTheory
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
@@ -34,8 +34,8 @@ theorem powerNorm_fst_injective (n : ℕ) :
   obtain rfl := Nat.succ.inj ((pow_right_strictMono₀ (prime_norm_gt_one K P)).injective he)
   rfl
 
-theorem normMangoldt_le_log (n : ℕ) :
-    ‖normMangoldt K n‖ ≤ (Module.finrank ℚ K : ℝ) * Real.log n := by
+theorem normMangoldt_le_vonMangoldt (n : ℕ) :
+    ‖normMangoldt K n‖ ≤ (Module.finrank ℚ K : ℝ) * vonMangoldt n := by
   let X := {x : PowerIndex K // powerNorm K x = n}
   let _ : Finite X := powerNorm_finite K n
   let _ := Fintype.ofFinite X
@@ -44,15 +44,15 @@ theorem normMangoldt_le_log (n : ℕ) :
   rw [tsum_fintype]
   rcases isEmpty_or_nonempty X with he | hy
   · rw [Finset.sum_of_isEmpty, norm_zero]
-    by_cases hn : n = 0
-    · simp [hn]
-    exact mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn))
+    exact mul_nonneg (Nat.cast_nonneg _) vonMangoldt_nonneg
   let y : X := Classical.choice hy
   have hp := rationalBase_prime (f y)
-  have hn : 0 < n := (zero_lt_one.trans (powerNorm_gt_one K y.val)).trans_eq y.property
-  have hd : rationalBase (f y) ∣ n := by
-    have h := base_dvd_powerNorm K y.val
-    rwa [y.property] at h
+  have hy' : vonMangoldt n = Real.log (rationalBase (f y)) := by
+    have : (f y).val.IsPrime := isPrime_of_prime (f y).property
+    have hpw : absNorm ((f y).val ^ (y.val.2+1)) = n := y.property
+    rw [map_pow, ← rationalBase_pow, ← pow_mul] at hpw
+    rw [← hpw, vonMangoldt_apply_pow
+      (Nat.mul_pos ((f y).val.inertiaDeg_pos ℤ) (Nat.succ_pos _)).ne', vonMangoldt_apply_prime hp]
   have hh : ∀ P ∈ univ.image f, rationalBase P = rationalBase (f y) := by
     intro P hP
     obtain ⟨x,_,rfl⟩ := mem_image.mp hP
@@ -60,13 +60,17 @@ theorem normMangoldt_le_log (n : ℕ) :
   refine (norm_sum_le _ _).trans ?_
   have hm := local_log_mass_le (univ.image f) hp hh
   rw [sum_image (powerNorm_fst_injective K n).injOn] at hm
-  refine le_trans ?_ (hm.trans (mul_le_mul_of_nonneg_left
-    (Real.log_le_log (Nat.cast_pos.mpr hp.pos) (Nat.cast_le.mpr (Nat.le_of_dvd hn hd)))
-    (Nat.cast_nonneg _)))
+  rw [hy']
+  refine le_trans ?_ hm
   refine sum_le_sum fun x _ => ?_
   have hl : 0 ≤ Real.log (absNorm (f x).val) :=
     Real.log_nonneg (by exact_mod_cast (prime_norm_gt_one K (f x)).le)
   rw [← Complex.ofReal_natCast, ← Complex.ofReal_log (Nat.cast_nonneg _),
     Complex.norm_real, Real.norm_of_nonneg hl]
+
+theorem normMangoldt_le_log (n : ℕ) :
+    ‖normMangoldt K n‖ ≤ (Module.finrank ℚ K : ℝ) * Real.log n :=
+  (normMangoldt_le_vonMangoldt K n).trans (mul_le_mul_of_nonneg_left
+    (vonMangoldt_le_log (n := n)) (Nat.cast_nonneg _))
 
 end FormalDerivativeRiemann.Dedekind
