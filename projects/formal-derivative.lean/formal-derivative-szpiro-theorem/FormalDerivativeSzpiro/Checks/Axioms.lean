@@ -386,3 +386,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.contact_dvd_iff
 #print axioms FieldProfile.Line.contact_degree
 #print axioms FieldProfile.Line.contact_budget_iff
+#print axioms FieldProfile.Line.sum_boundary
+#print axioms FieldProfile.Line.sum_chord
+#print axioms FieldProfile.Line.sum_lost
+#print axioms FieldProfile.Line.peak_order
+#print axioms FieldProfile.Line.lost_order
