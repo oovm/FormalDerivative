@@ -255,3 +255,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.no_field_sixth_endpoint
 #print axioms FieldProfile.field_slack_lower
 #print axioms FieldProfile.field_constant_lower
+#print axioms FermatSix.positive
+#print axioms FermatSix.negative

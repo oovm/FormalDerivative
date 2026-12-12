@@ -66,3 +66,4 @@ import FormalDerivativeSzpiro.FieldCastLocal
 import FormalDerivativeSzpiro.FieldCastBudget
 import FormalDerivativeSzpiro.FieldCastDescent
 import FormalDerivativeSzpiro.FieldCastSlack
+import FormalDerivativeSzpiro.FermatSix
