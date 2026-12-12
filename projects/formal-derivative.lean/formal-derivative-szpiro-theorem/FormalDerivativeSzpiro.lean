@@ -162,3 +162,4 @@ import FormalDerivativeSzpiro.MarkedFreeHeight
 import FormalDerivativeSzpiro.MarkedFreeGap
 import FormalDerivativeSzpiro.MarkedFreePowers
 import FormalDerivativeSzpiro.MarkedFreePrimes
+import FormalDerivativeSzpiro.MarkedFreeBatch

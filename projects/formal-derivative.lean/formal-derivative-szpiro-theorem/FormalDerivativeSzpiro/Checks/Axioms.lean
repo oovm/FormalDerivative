@@ -528,3 +528,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.free_power_vanish
 #print axioms FieldProfile.Line.free_jet_cutoff
 #print axioms FieldProfile.Line.free_power_cutoff
+#print axioms FieldProfile.Line.free_boxed_batch
