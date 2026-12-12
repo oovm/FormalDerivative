@@ -520,3 +520,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.free_pair_upper
 #print axioms FieldProfile.Line.free_pair_bound
 #print axioms FieldProfile.Line.free_pair_exact
+#print axioms FieldProfile.Line.free_jet_exact
+#print axioms FieldProfile.Line.free_power_exact
