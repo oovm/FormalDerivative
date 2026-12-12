@@ -47,3 +47,4 @@ import FormalDerivativeSzpiro.TangentSlack
 import FormalDerivativeSzpiro.CommonIndex
 import FormalDerivativeSzpiro.BalancedTriple
 import FormalDerivativeSzpiro.BalancedGap
+import FormalDerivativeSzpiro.BalancedContent
