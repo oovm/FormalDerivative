@@ -510,3 +510,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.target_mask_degree
 #print axioms FieldProfile.Line.target_mask_contact
 #print axioms FieldProfile.Line.target_mask_minimum
+#print axioms FieldProfile.Line.batch_mask_degree
+#print axioms FieldProfile.Line.batch_mask_outputs
+#print axioms FieldProfile.Line.batch_mask_pure
