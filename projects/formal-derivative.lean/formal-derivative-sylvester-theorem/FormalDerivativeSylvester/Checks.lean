@@ -132,6 +132,9 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_shift
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_odd_multiple
 #print axioms FormalDerivativeSylvester.EulerSupplier.pell_first_large
+#print axioms FormalDerivativeSylvester.EulerSupplier.pell_not_prime_power
+#print axioms FormalDerivativeSylvester.EulerSupplier.prime_even_sum_nonsquare
+#print axioms FormalDerivativeSylvester.EulerSupplier.pure_odd_power
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
