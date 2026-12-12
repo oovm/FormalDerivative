@@ -1,5 +1,6 @@
 import FormalDerivativeElementary.FunctionField.RiemannRochSpace
 import FormalDerivativeElementary.FunctionField.TrueDegree
+import FormalDerivativeElementary.FunctionField.TrueRiemannRoch
 import FormalDerivativeElementary.FunctionField.RiemannRochCodim
 import FormalDerivativeElementary.FunctionField.ResidueFinite
 import FormalDerivativeElementary.FunctionField.RiemannInequality
@@ -19,6 +20,11 @@ open FormalDerivative
 #print axioms trueDegreeOf_add
 #print axioms trueDegreeOf_nonneg
 #print axioms trueDegreeOf_trueDivisorFinsupp
+#print axioms trueDivisorFinsupp_const
+#print axioms trueDivisorFinsupp_add_ge_min
+#print axioms mem_trueRiemannRochSpace_iff
+#print axioms infinityOrder_nonneg_on_overlap
+#print axioms mem_twoChartH0_of_trueDivisor_eq_zero
 #print axioms riemannRochSpace_eq_bot_of_trueDegreeOf_neg
 #print axioms codimPlaceOrderFull_pow
 #print axioms codimOrder_nonneg_iff_valuation_le_one
