@@ -147,3 +147,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.profile_le
 #print axioms FieldProfile.special_bound
 #print axioms FieldProfile.field_tame_iff_profile
+#print axioms FieldProfile.curveSum_eq_log_norm
+#print axioms FieldProfile.curveSum_le_iff
+#print axioms FieldProfile.field_norm_iff_profile
