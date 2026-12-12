@@ -230,3 +230,6 @@ open FormalDerivative.Szpiro
 #print axioms Endpoint.primitive
 #print axioms Endpoint.support_le
 #print axioms Endpoint.power_triple
+#print axioms Endpoint.triple_unbounded
+#print axioms Endpoint.curve_unbounded
+#print axioms Endpoint.no_uniform_six
