@@ -494,3 +494,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.contact_detect
 #print axioms FieldProfile.Line.contact_tail
 #print axioms FieldProfile.Line.contact_eval_detect
+#print axioms FieldProfile.Line.face_coeff_order
+#print axioms FieldProfile.Line.face_contact_iff
