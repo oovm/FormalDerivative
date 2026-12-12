@@ -154,3 +154,7 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.onQuintic_exists
 #print axioms FreyPowers.OnQuintic.rad_eq
 #print axioms FreyPowers.OnQuintic.size
+#print axioms FreyPowers.quintic_split
+#print axioms FreyPowers.OnQuintic.compare
+#print axioms FreyPowers.quintic_iff_excess
+#print axioms FreyPowers.quintic_once_lower

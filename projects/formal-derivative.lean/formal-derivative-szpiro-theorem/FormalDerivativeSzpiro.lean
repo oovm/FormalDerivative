@@ -36,3 +36,4 @@ import FormalDerivativeSzpiro.FieldExcess
 import FormalDerivativeSzpiro.FieldBound
 import FormalDerivativeSzpiro.FieldNorm
 import FormalDerivativeSzpiro.QuinticPowers
+import FormalDerivativeSzpiro.QuinticExcess
