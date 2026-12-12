@@ -18,14 +18,14 @@ noncomputable def discIdeal (E : WeierstrassCurve K) [E.IsElliptic] : Ideal (�
 noncomputable def tameIdeal (E : WeierstrassCurve K) [E.IsElliptic] : Ideal (𝓞 K) :=
   ∏ P ∈ bad E, P.asIdeal ^ condExp P E
 
-private theorem norm_pos (S : Finset (Place K)) (e : Place K → ℕ) :
+theorem norm_pos (S : Finset (Place K)) (e : Place K → ℕ) :
     0 < (Ideal.absNorm (∏ P ∈ S, P.asIdeal ^ e P) : ℝ) := by
   have h : (∏ P ∈ S, P.asIdeal ^ e P) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun P _ => pow_ne_zero _ P.prime.ne_zero
   exact_mod_cast (Nat.pos_of_ne_zero (fun he => h (Ideal.absNorm_eq_zero_iff.mp he)) :
     0 < Ideal.absNorm (∏ P ∈ S, P.asIdeal ^ e P))
 
-private theorem norm_log (S : Finset (Place K)) (e : Place K → ℕ) :
+theorem norm_log (S : Finset (Place K)) (e : Place K → ℕ) :
     Real.log (Ideal.absNorm (∏ P ∈ S, P.asIdeal ^ e P) : ℝ) =
       ∑ P ∈ S, (e P : ℝ) * weight P := by
   rw [map_prod, Nat.cast_prod, Real.log_prod]

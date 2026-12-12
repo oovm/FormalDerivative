@@ -212,3 +212,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.sixth_nonneg
 #print axioms FieldProfile.target_eq_sixth
 #print axioms FieldProfile.sixth_compare
+#print axioms FieldProfile.Pair.finite
+#print axioms FieldProfile.Pair.term_finite
+#print axioms FieldProfile.Pair.excess_eq
+#print axioms FieldProfile.Pair.excess_le_iff
