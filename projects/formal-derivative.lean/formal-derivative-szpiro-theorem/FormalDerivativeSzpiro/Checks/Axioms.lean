@@ -117,3 +117,7 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.loss_eq
 #print axioms FreyPowers.OnFrey.compare
 #print axioms FreyPowers.family_iff_loss
+#print axioms FreyPowers.exponent_log_bound
+#print axioms FreyPowers.baseThreshold_of_family
+#print axioms FreyPowers.family_of_baseThreshold
+#print axioms FreyPowers.family_iff_baseThreshold
