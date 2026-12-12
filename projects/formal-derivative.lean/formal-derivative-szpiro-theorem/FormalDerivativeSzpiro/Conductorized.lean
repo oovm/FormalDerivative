@@ -15,9 +15,8 @@ import FormalDerivativeSzpiro.GeneralField
 `poleDeg w ≤ rU + rV + rW + deg(𝔇_enl(cond) + E∞(cond'))`。
 
 右侧的除子次数完全由 Kähler 零化子（conductor）与整闭包不同
-决定，对应「极小判别式除子口径」：
-仿射次数界 `2g−2` 被替换为可逐位计算的导体校正量，
-一般亏格与分歧的代价全部显式进入常数侧。
+决定。该校正属于基函数域的分歧计算，不是椭圆曲线的导体，
+也未把 w 的主除子识别为曲线的极小判别式除子。
 -/
 
 namespace FormalDerivative.Szpiro
