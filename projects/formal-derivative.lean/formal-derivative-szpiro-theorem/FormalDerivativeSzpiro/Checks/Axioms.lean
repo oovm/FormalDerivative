@@ -447,3 +447,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.integral_relations
 #print axioms FieldProfile.Line.field_relations
 #print axioms FieldProfile.Line.factor_over_field
+#print axioms FieldProfile.Line.common_decoder
+#print axioms FieldProfile.Line.decoder_price
