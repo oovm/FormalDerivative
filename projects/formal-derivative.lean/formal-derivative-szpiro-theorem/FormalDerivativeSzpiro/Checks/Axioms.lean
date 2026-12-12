@@ -336,3 +336,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.eval_ne
 #print axioms FieldProfile.Line.evalGerm_injective
 #print axioms FieldProfile.Line.evalGerm_X
+#print axioms FieldProfile.Line.parameter_le
+#print axioms FieldProfile.Line.poly_growth
+#print axioms FieldProfile.Line.rational_growth
+#print axioms FieldProfile.Line.high_growth
