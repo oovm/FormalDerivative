@@ -278,3 +278,5 @@ open FormalDerivative.Szpiro
 #print axioms Slope.divisor_residues
 #print axioms Slope.opposite_factors
 #print axioms Slope.low_cost_rigid
+#print axioms Slope.proper_witness
+#print axioms Slope.proper_iff
