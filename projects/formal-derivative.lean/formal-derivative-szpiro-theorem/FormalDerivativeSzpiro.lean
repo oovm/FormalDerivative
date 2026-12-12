@@ -1,7 +1,7 @@
 /-
 Szpiro 猜想研究包，`formal-derivative-fermat-theorem` 的上级包。
 
-数学上是包含关系（Szpiro 六倍界 ⟹ 有效 abc ⟹ 费马大定理），
+函数域的六倍界、数域的极小判别式界与有效 abc 分别验收。
 架构上本包是上级理论包：只依赖核心包，永不依赖下级包
 `formal-derivative-fermat-theorem`；下级包可引入本包结论推导
 费马特例与衍生结论。费马大定理研究内容留在下级包。
@@ -15,4 +15,13 @@ import FormalDerivativeSzpiro.GeneralField
 import FormalDerivativeSzpiro.Multiplicity
 import FormalDerivativeSzpiro.WronskianLocal
 import FormalDerivativeSzpiro.Conductorized
+import FormalDerivativeSzpiro.HeightBounds
 import FormalDerivativeSzpiro.MordellReduction
+import FormalDerivativeSzpiro.IntegralLift
+import FormalDerivativeSzpiro.Elliptic
+import FormalDerivativeSzpiro.FibreComparison
+import FormalDerivativeSzpiro.GlobalExcess
+import FormalDerivativeSzpiro.SpecialFibre
+import FormalDerivativeSzpiro.Seventh
+import FormalDerivativeSzpiro.CubeGap
+import FormalDerivativeSzpiro.FreyPowers
