@@ -524,3 +524,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.free_power_exact
 #print axioms FieldProfile.Line.free_pair_step
 #print axioms FieldProfile.Line.cross_step_height
+#print axioms FieldProfile.Line.free_gap_vanish
