@@ -5,6 +5,7 @@ import FormalDerivativeSchanuel.HermiteWitness
 import FormalDerivativeSchanuel.PadeWitness
 import FormalDerivativeSchanuel.WeightedMultiplicity
 import FormalDerivativeSchanuel.ExceptionalWeight
+import FormalDerivativeSchanuel.VariableBase
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
@@ -273,6 +274,13 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.ExceptionalWeight.displaced_exp
 #print axioms FormalDerivativeSchanuel.ExceptionalWeight.graph_rank
 #print axioms FormalDerivativeSchanuel.ExceptionalWeight.shift_I
+#print axioms FormalDerivativeSchanuel.ExceptionalWeight.LinesOver.oneLine
+#print axioms FormalDerivativeSchanuel.ExceptionalWeight.LinesOver.conjugate_obstruction
+#print axioms FormalDerivativeSchanuel.ExceptionalWeight.LinesOver.diagonal_exp
+#print axioms FormalDerivativeSchanuel.ExceptionalWeight.LinesOver.difference_rank
+#print axioms FormalDerivativeSchanuel.ExceptionalWeight.LinesOver.real_plus_I_rank
+#print axioms FormalDerivativeSchanuel.ExceptionalWeight.LinesOver.moving_rank
+#print axioms FormalDerivativeSchanuel.ExceptionalWeight.LinesOver.quadratic_examples
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_theta
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.continuous_shift
 #print axioms FormalDerivativeSchanuel.Positive.OmegaGen.CarlitzTranslation.shift_exp
