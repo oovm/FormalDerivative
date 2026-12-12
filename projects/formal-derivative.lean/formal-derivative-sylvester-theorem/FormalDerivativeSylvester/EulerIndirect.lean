@@ -99,17 +99,17 @@ private theorem reduced_pair {p q a e k s R : ℕ} (hp : p.Prime) (hq : q.Prime)
   rw [hu, mul_comm (denominator R)] at h
   exact (Nat.eq_of_mul_eq_mul_left (Nat.mul_pos (pow_pos hp.pos a) (pow_pos hq.pos k)) h).symm
 
-/-- In particular the prime q cannot occur just in the Euler sum. It
-receives an odd contribution from the *same* R that supplies p^a. -/
-theorem indirect_return {p a j M : ℕ} (hp : p.Prime) (hp8 : p % 8 = 5)
-    (hj : Odd j) (ha : a+1 = 2*j) (hM : M ≠ 0) (hsq : IsSquare M)
-    (hpm : p.Coprime M) (hσ : sigma 1 (p^a*M) = 2*(p^a*M)) :
-    ∃ q e R s k : ℕ, q.Prime ∧ q % 4 = 3 ∧ M = q^e * R ∧ q.Coprime R ∧
-      Even e ∧ Odd s ∧ Odd k ∧ e = k+s ∧
-      s = (p^j+1).factorization q ∧ k = (sigma 1 R).factorization q ∧
+/-- Retain the specified prime q, including when its entire exponent
+comes from the Euler sum and the residual order is zero. -/
+theorem residual_at_plus {p a j M q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+    (ha : a+1 = 2*j) (hM : M ≠ 0) (hsq : IsSquare M)
+    (hpm : p.Coprime M) (hσ : sigma 1 (p^a*M) = 2*(p^a*M))
+    (hq : q.Prime) (hq2 : q ≠ 2) (hd : q ∣ p^j+1)
+    (hn : ∀ e : ℕ, Even e → ¬ p ∣ sigma 1 (q^e)) :
+    ∃ e R k : ℕ, M = q^e * R ∧ q.Coprime R ∧ Even e ∧
+      e = k + (p^j+1).factorization q ∧ k = (sigma 1 R).factorization q ∧
       ¬ p ∣ sigma 1 (q^e) ∧ numerator R = p^a*q^k ∧
-      denominator R = (sigma 1 (p^a) / q^s) * sigma 1 (q^e) := by
-  obtain ⟨q,hq,hq4,hd,ho,hn⟩ := one_way_witness hp hp8 hj
+      denominator R = (sigma 1 (p^a) / q^((p^j+1).factorization q)) * sigma 1 (q^e) := by
   let e := M.factorization q
   let R := M / q^e
   have hR : M = q^e*R := (Nat.ordProj_mul_ordCompl_eq_self M q).symm
@@ -121,8 +121,11 @@ theorem indirect_return {p a j M : ℕ} (hp : p.Prime) (hp8 : p % 8 = 5)
     unfold e
     rw [hm, ← sq, Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
     exact even_two_mul _
-  have hq2 : q ≠ 2 := by omega
-  have hne : p ≠ q := by omega
+  have hne : p ≠ q := by
+    intro heq
+    have hj0 : j ≠ 0 := by omega
+    rw [← heq, Nat.dvd_add_right (dvd_pow_self p hj0)] at hd
+    exact hp.not_dvd_one hd
   have hb : sigma 1 (p^a) * (sigma 1 (q^e) * sigma 1 R) = 2 * (p^a * (q^e * R)) := by
     rw [isMultiplicative_sigma.map_mul_of_coprime (hpm.pow_left a), hR,
       isMultiplicative_sigma.map_mul_of_coprime (hqr.pow_left e)] at hσ
@@ -132,14 +135,28 @@ theorem indirect_return {p a j M : ℕ} (hp : p.Prime) (hp8 : p % 8 = 5)
   have hs : s = (sigma 1 (p^a)).factorization q := (plus_order hp ha hq hq2 hd).symm
   have heq : e = k+s := by
     rw [hs, add_comm]; exact (residual_order hp hq hq2 hne hr hqr hb).symm
-  have hk : Odd k := by
-    have hh : Odd s := ho
-    rw [Nat.odd_iff] at hh ⊢
-    rw [Nat.even_iff] at he
-    omega
   have hp2 := (Nat.coprime_primes hp Nat.prime_two).mpr (by omega)
   have hq2' := (Nat.coprime_primes hq Nat.prime_two).mpr hq2
-  exact ⟨q,e,R,s,k,hq,hq4,hR,hqr,he,ho,hk,heq,rfl,rfl,hn e he,
+  exact ⟨e,R,k,hR,hqr,he,heq,rfl,hn e he,
     reduced_pair hp hq hr heq hs (hn e he) (hp2.mul_right hpr) (hq2'.mul_right hqr) hb⟩
+
+/-- In particular the prime q cannot occur just in the Euler sum. It
+receives an odd contribution from the *same* R that supplies p^a. -/
+theorem indirect_return {p a j M : ℕ} (hp : p.Prime) (hp8 : p % 8 = 5)
+    (hj : Odd j) (ha : a+1 = 2*j) (hM : M ≠ 0) (hsq : IsSquare M)
+    (hpm : p.Coprime M) (hσ : sigma 1 (p^a*M) = 2*(p^a*M)) :
+    ∃ q e R s k : ℕ, q.Prime ∧ q % 4 = 3 ∧ M = q^e * R ∧ q.Coprime R ∧
+      Even e ∧ Odd s ∧ Odd k ∧ e = k+s ∧
+      s = (p^j+1).factorization q ∧ k = (sigma 1 R).factorization q ∧
+      ¬ p ∣ sigma 1 (q^e) ∧ numerator R = p^a*q^k ∧
+      denominator R = (sigma 1 (p^a) / q^s) * sigma 1 (q^e) := by
+  obtain ⟨q,hq,hq4,hd,ho,hn⟩ := one_way_witness hp hp8 hj
+  obtain ⟨e,R,k,hR,hqr,he,heq,hkq,hno,hu,hv⟩ :=
+    residual_at_plus hp (by omega) ha hM hsq hpm hσ hq (by omega) hd hn
+  have hk : Odd k := by
+    rw [Nat.odd_iff] at ho ⊢
+    rw [Nat.even_iff] at he
+    omega
+  exact ⟨q,e,R,_,k,hq,hq4,hR,hqr,he,ho,hk,heq,rfl,hkq,hno,hu,hv⟩
 
 end FormalDerivativeSylvester.EulerSupplier
