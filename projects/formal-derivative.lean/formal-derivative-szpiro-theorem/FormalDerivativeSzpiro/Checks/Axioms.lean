@@ -242,3 +242,5 @@ open FormalDerivative.Szpiro
 #print axioms Endpoint.curve_slack_lower
 #print axioms Endpoint.all_gaps_slack_lower
 #print axioms Endpoint.curve_constant_lower
+#print axioms FieldProfile.cast_order
+#print axioms FieldProfile.cast_sum
