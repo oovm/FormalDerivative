@@ -112,6 +112,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.coprime_length_rise
 #print axioms FormalDerivativeSylvester.EulerSupplier.residual_rise
 #print axioms FormalDerivativeSylvester.EulerSupplier.residual_max_allowed
+#print axioms FormalDerivativeSylvester.EulerSupplier.row_max_exists
+#print axioms FormalDerivativeSylvester.EulerSupplier.max_collision
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
