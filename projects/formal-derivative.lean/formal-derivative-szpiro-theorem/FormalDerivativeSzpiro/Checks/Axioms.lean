@@ -414,3 +414,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.lower_power
 #print axioms FieldProfile.Line.integral_ratio
 #print axioms FieldProfile.Line.bad_alternatives
+#print axioms FieldProfile.Line.match_wronskian
+#print axioms FieldProfile.Line.match_degree
+#print axioms FieldProfile.Line.flat_target
+#print axioms FieldProfile.Line.matching_budget
