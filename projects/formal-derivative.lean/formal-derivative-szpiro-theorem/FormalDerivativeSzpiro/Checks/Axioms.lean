@@ -562,3 +562,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.center_row_lift
 #print axioms FieldProfile.Line.center_slot_value
 #print axioms FieldProfile.Line.center_curve_row
+#print axioms FieldProfile.Line.center_hit_of_loss
