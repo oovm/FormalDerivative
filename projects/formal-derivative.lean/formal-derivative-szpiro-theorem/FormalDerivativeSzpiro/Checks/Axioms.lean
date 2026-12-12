@@ -133,3 +133,9 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.simultaneous
 #print axioms special_disc_bound_at
 #print axioms special_no_mult_at
+#print axioms FieldProfile.weight_nonneg
+#print axioms FieldProfile.twelve_nonneg
+#print axioms FieldProfile.denominator
+#print axioms FieldProfile.exceptional_compare
+#print axioms FieldProfile.regular_le
+#print axioms FieldProfile.special_le
