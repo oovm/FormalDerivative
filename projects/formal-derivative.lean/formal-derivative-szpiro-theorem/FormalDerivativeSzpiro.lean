@@ -121,3 +121,4 @@ import FormalDerivativeSzpiro.MarkedPoweredList
 import FormalDerivativeSzpiro.MarkedIntegralBox
 import FormalDerivativeSzpiro.MarkedBoxedList
 import FormalDerivativeSzpiro.MarkedOutput
+import FormalDerivativeSzpiro.MarkedMatrixPrice

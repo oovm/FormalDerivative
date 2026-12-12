@@ -430,3 +430,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.expansion_cost
 #print axioms FieldProfile.Line.matrix_output_cost
 #print axioms FieldProfile.Line.single_output_cost
+#print axioms FieldProfile.Line.marked_matrix_price
+#print axioms FieldProfile.Line.pair_output_height
+#print axioms FieldProfile.Line.marked_pair_price
