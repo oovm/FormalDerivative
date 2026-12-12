@@ -565,3 +565,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.center_hit_of_loss
 #print axioms FieldProfile.Line.center_block
 #print axioms FieldProfile.Line.center_pair_no
+#print axioms FieldProfile.Line.center_scale

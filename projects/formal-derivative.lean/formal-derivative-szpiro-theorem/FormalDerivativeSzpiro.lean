@@ -188,3 +188,4 @@ import FormalDerivativeSzpiro.MarkedCenterCurve
 import FormalDerivativeSzpiro.MarkedCenterHit
 import FormalDerivativeSzpiro.MarkedCenterBlock
 import FormalDerivativeSzpiro.MarkedCenterPair
+import FormalDerivativeSzpiro.MarkedCenterScale
