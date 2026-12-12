@@ -1,5 +1,6 @@
 import FormalDerivativeSzpiro.MarkedTriple
 import FormalDerivative.Algebra.FunctionFieldWronskian
+import FormalDerivative.Algebra.FunctionFieldClassicalRatFunc
 
 /-! Logarithmic derivatives on the three-punctured line. The derivative
 acts on the parameter before the rational expressions are specialized. -/
@@ -30,11 +31,35 @@ theorem dlog_chart (D : K → K) (hD : IsDerivation D)
   · change D t⁻¹ / t⁻¹ = D t * -(1/t)
     rw [IsDerivation.map_inv' D hD ht]
     field_simp
-    <;> ring
   · change D (t/(t+1)) / (t/(t+1)) = D t * (1/(t*(t+1)))
     rw [div_eq_mul_inv t, hD.map_mul,IsDerivation.map_inv' D hD hs,hadd]
     field_simp
-    <;> ring
+    ring
+
+private theorem unit_derivative (D : K → K) (hd : IsDerivation D) {x : K} (hx : D x = 1)
+    (i : Fin 3) :
+    D (chart x i) / chart x i = jac x i ∧ jac x i ≠ 0 := by
+  have ht : x ≠ 0 := by
+    intro h
+    rw [h,hd.map_zero] at hx
+    exact zero_ne_one hx
+  have hs : x+1 ≠ 0 := by
+    intro h
+    have he := congrArg D h
+    rw [hd.map_add,hx,hd.map_one,add_zero,hd.map_zero] at he
+    exact one_ne_zero he
+  exact ⟨(dlog_chart _ hd ht hs i).trans (by rw [hx,one_mul]),(regular ht hs i).2⟩
+
+open scoped RatFunc Polynomial in
+theorem generic_dlog (F : Type*) [Field F] (i : Fin 3) :
+    let x : F⟮X⟯ := RatFunc.X
+    ratFuncDerivative (chart x i) / chart x i = jac x i ∧ jac x i ≠ 0 := by
+  let x : F⟮X⟯ := RatFunc.X
+  have hd := ratFuncDerivative_isDerivation F
+  have hx : ratFuncDerivative x = 1 := by
+    unfold x
+    rw [← RatFunc.algebraMap_X,ratFuncDerivative_algebraMap F,Polynomial.derivative_X,map_one]
+  exact unit_derivative _ hd hx i
 
 theorem recover {a : Fin 3 → K} (ha : ∑ i, a i = 0) (hn : ∀ i, a i ≠ 0) :
     ∃ t c : K, t ≠ 0 ∧ t+1 ≠ 0 ∧ c ≠ 0 ∧ a = c • jac t := by
@@ -57,5 +82,21 @@ theorem recover {a : Fin 3 → K} (ha : ∑ i, a i = 0) (hn : ∀ i, a i ≠ 0) 
     field_simp
   · change a 2 = t*(t+1)*a 2 * (1/(t*(t+1)))
     field_simp
+
+variable [NumberField K]
+
+theorem truncated_scale {c : K} (hc : c ≠ 0) (a : Fin 3 → K) :
+    truncated (c • a) = truncated a := by
+  unfold truncated
+  refine finsum_congr fun P => ?_
+  have hv := (P.valuation K).ne_zero_iff.mpr hc
+  simp only [Pi.smul_apply,smul_eq_mul,map_mul,mul_right_inj' hv]
+
+theorem recover_height {a : Fin 3 → K} (ha : ∑ i, a i = 0) (hn : ∀ i, a i ≠ 0) :
+    ∃ t : K, t ≠ 0 ∧ t+1 ≠ 0 ∧ logHeight a = logHeight (jac t) ∧
+      truncated a = truncated (jac t) := by
+  obtain ⟨t,c,ht,hs,hc,he⟩ := recover ha hn
+  rw [he]
+  exact ⟨t,ht,hs,logHeight_smul_eq_logHeight _ hc,truncated_scale hc _⟩
 
 end FormalDerivative.Szpiro.FieldProfile.Line

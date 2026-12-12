@@ -308,3 +308,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.regular
 #print axioms FieldProfile.Line.dlog_chart
 #print axioms FieldProfile.Line.recover
+#print axioms FieldProfile.Line.generic_dlog
+#print axioms FieldProfile.Line.truncated_scale
+#print axioms FieldProfile.Line.recover_height
