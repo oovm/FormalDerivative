@@ -263,3 +263,6 @@ open FormalDerivative.Szpiro
 #print axioms FermatSix.normalized
 #print axioms FermatSix.no_negative
 #print axioms FermatSix.positive_iff
+#print axioms Slope.quadratic_dvd
+#print axioms Slope.zero_forces
+#print axioms Slope.transfer

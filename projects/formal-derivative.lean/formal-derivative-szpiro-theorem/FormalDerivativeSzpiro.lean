@@ -69,3 +69,4 @@ import FormalDerivativeSzpiro.FieldCastSlack
 import FormalDerivativeSzpiro.FermatSix
 import FormalDerivativeSzpiro.FermatSixCurve
 import FormalDerivativeSzpiro.FermatSixPrimitive
+import FormalDerivativeSzpiro.SlopeTransfer
