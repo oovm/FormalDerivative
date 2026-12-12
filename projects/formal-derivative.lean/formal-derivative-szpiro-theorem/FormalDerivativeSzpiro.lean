@@ -144,3 +144,4 @@ import FormalDerivativeSzpiro.MarkedWittDegree
 import FormalDerivativeSzpiro.MarkedWittRoot
 import FormalDerivativeSzpiro.MarkedWittOrders
 import FormalDerivativeSzpiro.MarkedWittScale
+import FormalDerivativeSzpiro.MarkedWittDetect
