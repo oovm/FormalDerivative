@@ -73,3 +73,4 @@ import FormalDerivativeSzpiro.SlopeTransfer
 import FormalDerivativeSzpiro.SlopeBudget
 import FormalDerivativeSzpiro.SlopeBarrier
 import FormalDerivativeSzpiro.SlopeDivisor
+import FormalDerivativeSzpiro.SlopeRigidity

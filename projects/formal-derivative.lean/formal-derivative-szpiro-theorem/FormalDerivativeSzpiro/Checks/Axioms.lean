@@ -276,3 +276,5 @@ open FormalDerivative.Szpiro
 #print axioms Slope.divisor_congruence
 #print axioms Slope.divisor_units
 #print axioms Slope.divisor_residues
+#print axioms Slope.opposite_factors
+#print axioms Slope.low_cost_rigid
