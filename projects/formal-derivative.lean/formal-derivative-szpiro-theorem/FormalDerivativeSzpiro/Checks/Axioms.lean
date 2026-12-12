@@ -426,3 +426,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.boxed_power
 #print axioms FieldProfile.Line.boxed_saving
 #print axioms FieldProfile.Line.boxed_list
+#print axioms FieldProfile.Line.output_cost
+#print axioms FieldProfile.Line.expansion_cost
