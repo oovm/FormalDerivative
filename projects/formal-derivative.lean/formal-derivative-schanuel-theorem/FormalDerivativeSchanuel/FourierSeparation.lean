@@ -77,4 +77,32 @@ theorem separating_pair
   · rw [hspectral]
     exact mul_lt_mul_of_pos_right (hfar a) ha
 
+/-- An interior point minus a point of the one-step enlarged box has
+coordinate bound M, including the two boundary faces 0 and M+1. -/
+theorem short_witness {ν : Type*} {G : Type*} [AddCommGroup G]
+    (A : (ν → ℤ) →+ G) (e : (ν → ℤ) →+ ℝ) (p : ι → ν → ℤ)
+    (K : χ → ι → ι → ℝ) (c d : ι → ℝ) (L : χ → ℝ) (lam : ℝ) (M : ℕ)
+    (hbox : ∀ i k, 0 ≤ p i k ∧ p i k ≤ (M : ℤ) + 1)
+    (hinside : ∀ i, 0 < c i → ∀ k, 1 ≤ p i k ∧ p i k ≤ (M : ℤ))
+    (hc : ∀ i, 0 ≤ c i) (hd : ∀ j, d j ≤ lam * c j)
+    (horth : ∀ i j, A (p i) ≠ A (p j) → ∑ x, K x i j = 0)
+    (hphase : ∀ i j, A (p i) = A (p j) → e (p i) = e (p j) → 0 ≤ ∑ x, K x i j)
+    (hdiag : ∃ i, 0 < c i ∧ 0 < ∑ x, K x i i)
+    (hnorm : ∀ x, 0 ≤ energy K c c x)
+    (hspectral : ∀ x, energy K c d x = L x * energy K c c x)
+    (hfar : ∀ x, lam < L x) :
+    ∃ z : ν → ℤ, A z = 0 ∧ e z ≠ 0 ∧ ∀ k, |z k| ≤ (M : ℤ) := by
+  obtain ⟨i, j, hi, hij, he⟩ := separating_pair (A ∘ p) (e ∘ p) K c d L lam
+    hc hd horth hphase hdiag hnorm hspectral hfar
+  refine ⟨p i - p j, ?_, ?_, ?_⟩
+  · rw [map_sub]
+    exact sub_eq_zero.mpr hij
+  · rw [map_sub]
+    exact sub_ne_zero.mpr he
+  · intro k
+    obtain ⟨hi₁, hi₂⟩ := hinside i hi k
+    obtain ⟨hj₁, hj₂⟩ := hbox j k
+    rw [Pi.sub_apply, abs_le]
+    omega
+
 end FormalDerivativeSchanuel.FourierSeparation
