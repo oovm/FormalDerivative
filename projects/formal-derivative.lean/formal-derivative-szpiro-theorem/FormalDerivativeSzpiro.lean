@@ -141,3 +141,4 @@ import FormalDerivativeSzpiro.MarkedWittContact
 import FormalDerivativeSzpiro.MarkedWittLine
 import FormalDerivativeSzpiro.MarkedWittCartier
 import FormalDerivativeSzpiro.MarkedWittDegree
+import FormalDerivativeSzpiro.MarkedWittRoot
