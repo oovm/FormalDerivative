@@ -226,3 +226,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.field_sixth_endpoint_iff
 #print axioms Endpoint.log_approx
 #print axioms Endpoint.close_powers
+#print axioms Endpoint.homogeneous
+#print axioms Endpoint.primitive
+#print axioms Endpoint.support_le
+#print axioms Endpoint.power_triple
