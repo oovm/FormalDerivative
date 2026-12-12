@@ -409,3 +409,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.exists_layer_data
 #print axioms FieldProfile.Line.exact_layer_order
 #print axioms FieldProfile.Line.exact_layer_point
+#print axioms FieldProfile.Line.second_minimum
+#print axioms FieldProfile.Line.second_iff_switch_at

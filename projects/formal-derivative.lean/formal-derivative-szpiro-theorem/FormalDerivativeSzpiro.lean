@@ -114,3 +114,4 @@ import FormalDerivativeSzpiro.MarkedMovingHeight
 import FormalDerivativeSzpiro.MarkedCRT
 import FormalDerivativeSzpiro.MarkedLayerData
 import FormalDerivativeSzpiro.MarkedExactLayer
+import FormalDerivativeSzpiro.MarkedMinimum
