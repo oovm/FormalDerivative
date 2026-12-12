@@ -99,6 +99,9 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.awayThree_not_dvd
 #print axioms FormalDerivativeSylvester.EulerSupplier.no_third_power
 #print axioms FormalDerivativeSylvester.EulerSupplier.stripped_pure
+#print axioms FormalDerivativeSylvester.EulerSupplier.third_mem
+#print axioms FormalDerivativeSylvester.EulerSupplier.missing_collision
+#print axioms FormalDerivativeSylvester.EulerSupplier.third_collision
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
