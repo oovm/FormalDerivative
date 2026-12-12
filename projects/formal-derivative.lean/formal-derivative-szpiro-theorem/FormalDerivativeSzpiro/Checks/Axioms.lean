@@ -286,3 +286,5 @@ open FormalDerivative.Szpiro
 #print axioms Insep.power_degree
 #print axioms Insep.root_model
 #print axioms Insep.elliptic_power
+#print axioms Insep.power_rank
+#print axioms Insep.kernel_iff
