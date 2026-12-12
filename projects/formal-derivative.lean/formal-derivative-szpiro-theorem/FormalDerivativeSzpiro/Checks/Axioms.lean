@@ -177,3 +177,6 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.balanced_iff_price
 #print axioms FreyPowers.price_attained
 #print axioms FreyPowers.baseLoss_dvd_price
+#print axioms FreyPowers.restored_order
+#print axioms FreyPowers.content_upper
+#print axioms FreyPowers.price_upper

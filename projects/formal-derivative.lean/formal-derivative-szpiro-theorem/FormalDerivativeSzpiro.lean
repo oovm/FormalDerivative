@@ -42,3 +42,4 @@ import FormalDerivativeSzpiro.IntegralTangent
 import FormalDerivativeSzpiro.FixedTangent
 import FormalDerivativeSzpiro.TangentImage
 import FormalDerivativeSzpiro.TangentCost
+import FormalDerivativeSzpiro.TangentOverhead
