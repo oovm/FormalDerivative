@@ -383,3 +383,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.contact_coeff
 #print axioms FieldProfile.Line.contact_derivative_iff
 #print axioms FieldProfile.Line.reduced_contact
+#print axioms FieldProfile.Line.contact_dvd_iff
+#print axioms FieldProfile.Line.contact_degree
+#print axioms FieldProfile.Line.contact_budget_iff
