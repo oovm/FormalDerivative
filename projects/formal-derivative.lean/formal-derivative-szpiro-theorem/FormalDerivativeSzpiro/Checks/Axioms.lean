@@ -121,3 +121,5 @@ open FormalDerivative.Szpiro
 #print axioms FreyPowers.baseThreshold_of_family
 #print axioms FreyPowers.family_of_baseThreshold
 #print axioms FreyPowers.family_iff_baseThreshold
+#print axioms prescribed_twist_orders
+#print axioms numberField_twist_orders
