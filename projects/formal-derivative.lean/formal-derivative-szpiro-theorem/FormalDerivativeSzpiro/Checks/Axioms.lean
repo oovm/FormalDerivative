@@ -547,3 +547,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.slotCap.sum
 #print axioms FieldProfile.Line.slot_ghost_add
 #print axioms FieldProfile.Line.slot_shift_variable
+#print axioms FieldProfile.Line.slot_shift_monomial
+#print axioms FieldProfile.Line.slot_shift_source
