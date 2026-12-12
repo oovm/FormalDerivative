@@ -400,5 +400,145 @@ theorem card_trueEffectiveDivisorsOfDegree (n : ℕ) :
       Fintype.card (EffectiveDivisorsOfDegree F K n) :=
   Fintype.card_congr (effectiveDivisorsEquiv F K n).symm
 
+/-- 零次有效除子类型是单元素类型。 -/
+noncomputable instance subsingletonEffectiveDivisorsOfDegree_zero :
+    Subsingleton (EffectiveDivisorsOfDegree F K 0) := by
+  constructor
+  intro D E
+  apply Subtype.ext
+  funext P
+  apply Fin.ext
+  have := (D.1 P).isLt
+  have := (E.1 P).isLt
+  omega
+
+/-- 零次有效除子只有零除子。 -/
+theorem card_effectiveDivisorsOfDegree_zero :
+    Fintype.card (EffectiveDivisorsOfDegree F K 0) = 1 := by
+  exact Fintype.card_eq_one_iff.mpr
+    ⟨⟨fun P => 0, boundedDivisorDegree_zero F K 0⟩,
+      fun D => Subsingleton.elim D _⟩
+
+/-- 只在 `P` 处取一重的有效除子编码。 -/
+noncomputable def singleBoundedDivisor {n : ℕ} (P : AllowedPlace F K n) :
+    BoundedEffectiveDivisor F K n := by
+  classical
+  exact fun A => if A = P then ⟨1, by
+    have hp : 0 < P.1.val := P.degree_pos
+    have := P.1.isLt
+    omega⟩ else 0
+
+theorem boundedDivisorDegree_singleBoundedDivisor {n : ℕ}
+    (P : AllowedPlace F K n) (hP : P.degree = 1) :
+    boundedDivisorDegree F K (singleBoundedDivisor F K P) = 1 := by
+  classical
+  unfold boundedDivisorDegree singleBoundedDivisor
+  rw [Finset.sum_eq_single P]
+  · simp [hP]
+  · intro A _ hAP
+    simp [hAP]
+  · intro hPmem
+    exact (hPmem (Finset.mem_univ P)).elim
+
+/-- 总次数为一时，恰有一个位置的重数为一，其余位置全为零。 -/
+theorem degreeOne_unique_place {D : BoundedEffectiveDivisor F K 1}
+    (hD : boundedDivisorDegree F K D = 1) :
+    ∃ P : AllowedPlace F K 1, P.degree = 1 ∧ (D P).val = 1 ∧
+      ∀ A, A ≠ P → (D A).val = 0 := by
+  classical
+  have hex : ∃ P, (D P).val ≠ 0 := by
+    by_contra h
+    push Not at h
+    have hsum : boundedDivisorDegree F K D = 0 := by
+      simp [boundedDivisorDegree, h]
+    omega
+  obtain ⟨P, hPne⟩ := hex
+  have hterm_le (A : AllowedPlace F K 1) (hA : (D A).val ≠ 0) :
+      (D A).val * A.degree ≤ 1 := by
+    have hle := Finset.single_le_sum
+      (f := fun A => (D A).val * A.degree) (s := Finset.univ)
+      (fun A _ => Nat.zero_le _) (Finset.mem_univ A)
+    unfold boundedDivisorDegree at hD
+    omega
+  have hPpos : 0 < P.degree := P.degree_pos
+  have hPterm : (D P).val * P.degree = 1 := by
+    apply le_antisymm (hterm_le P hPne)
+    exact Nat.one_le_iff_ne_zero.mpr
+      (mul_ne_zero hPne (Nat.ne_of_gt hPpos))
+  have hPval : (D P).val = 1 := by
+    have := Nat.le_mul_of_pos_right (D P).val hPpos
+    omega
+  have hPdeg : P.degree = 1 := by simpa [hPval] using hPterm
+  have hsum_erase : ∑ A ∈ Finset.univ.erase P, (D A).val * A.degree = 0 := by
+    have hadd := Finset.add_sum_erase Finset.univ
+      (fun A => (D A).val * A.degree) (Finset.mem_univ P)
+    unfold boundedDivisorDegree at hD
+    omega
+  have hzero (A : AllowedPlace F K 1) (hAP : A ≠ P) : (D A).val = 0 := by
+    by_contra hA
+    have hmem : A ∈ Finset.univ.erase P :=
+      Finset.mem_erase.mpr ⟨hAP, Finset.mem_univ A⟩
+    have hpos : 0 < (D A).val * A.degree :=
+      Nat.mul_pos (Nat.pos_of_ne_zero hA) A.degree_pos
+    have hle := Finset.single_le_sum
+      (f := fun B => (D B).val * B.degree) (s := Finset.univ.erase P)
+      (fun B _ => Nat.zero_le _) hmem
+    omega
+  exact ⟨P, hPdeg, hPval, hzero⟩
+
+/-- 一次有效除子由唯一一个次数为一的位置及其重数一确定。 -/
+noncomputable def effectiveDivisorsOfDegreeOneEquiv :
+    EffectiveDivisorsOfDegree F K 1 ≃
+      ↥(placesOfDegree F K 1) ⊕ ↥(infinityZeroPlacesOfDegree F K 1) := by
+  classical
+  let e := allowedPlaceDegreeEquiv F K (Nat.le_refl 1)
+  refine
+    { toFun := fun D =>
+        e ⟨Classical.choose (degreeOne_unique_place F K D.2),
+          (Classical.choose_spec (degreeOne_unique_place F K D.2)).1⟩
+      invFun := fun Q =>
+        let P := (e.symm Q).1
+        ⟨singleBoundedDivisor F K P,
+          boundedDivisorDegree_singleBoundedDivisor F K P (e.symm Q).2⟩
+      left_inv := ?_
+      right_inv := ?_ }
+  · intro D
+    let P := Classical.choose (degreeOne_unique_place F K D.2)
+    obtain ⟨hPdeg, hPval, hPzero⟩ :=
+      Classical.choose_spec (degreeOne_unique_place F K D.2)
+    dsimp only
+    rw [e.symm_apply_apply]
+    change (⟨singleBoundedDivisor F K P, _⟩ : EffectiveDivisorsOfDegree F K 1) = D
+    apply Subtype.ext
+    funext A
+    apply Fin.ext
+    by_cases hAP : A = P
+    · subst A
+      simpa [singleBoundedDivisor] using (show (D.1 P).val = 1 from hPval).symm
+    · simp [singleBoundedDivisor, hAP, hPzero A hAP]
+  · intro Q
+    let P0 : {P : AllowedPlace F K 1 // P.degree = 1} := e.symm Q
+    let P : AllowedPlace F K 1 := P0.1
+    have hDP : (singleBoundedDivisor F K P P).val = 1 := by
+      simp [singleBoundedDivisor]
+    let P' := Classical.choose (degreeOne_unique_place F K
+        (boundedDivisorDegree_singleBoundedDivisor F K P P0.2))
+    obtain ⟨hP'deg, hP'val, hP'zero⟩ :=
+      Classical.choose_spec (degreeOne_unique_place F K
+        (boundedDivisorDegree_singleBoundedDivisor F K P P0.2))
+    have hP'P : P' = P := by
+      by_contra hne
+      have hzero := hP'zero P (Ne.symm hne)
+      rw [hDP] at hzero
+      exact one_ne_zero hzero
+    refine (congrArg e (Subtype.ext hP'P : (⟨P', hP'deg⟩ : {A : AllowedPlace F K 1 //
+      A.degree = 1}) = e.symm Q)).trans (e.apply_symm_apply Q)
+
+/-- 一次有效除子数等于一次闭点数。 -/
+theorem card_effectiveDivisorsOfDegree_one :
+    Fintype.card (EffectiveDivisorsOfDegree F K 1) = placeCount F K 1 := by
+  rw [Fintype.card_congr (effectiveDivisorsOfDegreeOneEquiv F K), Fintype.card_sum]
+  rfl
+
 end GeneralFunctionField
 end FormalDerivativeRiemann
