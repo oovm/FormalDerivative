@@ -32,12 +32,15 @@ theorem stride_split_order {p a j q k n e : ℕ} (hp : p.Prime) (hq : q.Prime)
     omega
   · exact pure_stride_order hp hq hq2 ha (by omega) hn hb
 
-theorem composite_stride_cost {p a j M q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+theorem composite_stride_budget {p a j M q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (ha : a+1 = 2*j) (ho : Odd M) (hsq : IsSquare M) (hpm : p.Coprime M)
     (hσ : sigma 1 (p^a*M) = 2*(p^a*M))
     (hq : q ∈ M.primeFactors) (hc : ¬ (M.factorization q+1).Prime)
     (hr : (residual p M q).Prime) :
-    5 + (p-1).factorization q ≤ j.factorization q + ((sigma 1 M).gcd M).factorization q := by
+    5 + (p-1).factorization q ≤ j.factorization q + ((sigma 1 M).gcd M).factorization q ∧
+    2*(M.factorization q+1) + 3*(p-1).factorization q ≤
+      3*(j.factorization q + ((sigma 1 M).gcd M).factorization q + 1) ∧
+    p ∣ sigma 1 (q^M.factorization q) := by
   obtain ⟨hqp,hqd,hM⟩ := Nat.mem_primeFactors.mp hq
   have hq2 : q ≠ 2 := by rintro rfl; exact ho.not_two_dvd_nat hqd
   have hpos := hqp.factorization_pos_of_dvd hM hqd
@@ -53,9 +56,7 @@ theorem composite_stride_cost {p a j M q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     have hle' := Nat.mul_le_mul_left k hle
     rw [mul_one] at hle'
     omega
-  have hsep : k+5 ≤ M.factorization q := by
-    have := Nat.mul_le_mul_left k (show 3 ≤ n by omega)
-    omega
+  have hsep := Nat.mul_le_mul_left k (show 3 ≤ n by omega)
   have horder := stride_split_order hp hqp hq2 ha hn hk2 hn2 hr
   have hG0 := (Nat.gcd_pos_of_pos_right (sigma 1 M) (Nat.pos_of_ne_zero hM)).ne'
   have hs0 := (sigma_pos 1 _ (pow_ne_zero a hp.ne_zero)).ne'
@@ -63,6 +64,26 @@ theorem composite_stride_cost {p a j M q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
   have hle := (Nat.factorization_le_iff_dvd hM (mul_ne_zero hs0 hG0)).mpr
     (show M ∣ sigma 1 (p^a) * (sigma 1 M).gcd M by rw [he]; exact dvd_mul_left _ _) q
   rw [Nat.factorization_mul hs0 hG0,Finsupp.add_apply] at hle
-  omega
+  refine ⟨by omega,by omega,?_⟩
+  by_contra hnot
+  have hprime : (sigma 1 (q^M.factorization q)).Prime := by
+    unfold residual at hr
+    simpa only [Nat.factorization_eq_zero_of_not_dvd hnot,pow_zero,Nat.div_one] using hr
+  rw [split_length_product hqp hk2 hn] at hprime
+  have hgt := one_lt_pow₀ hqp.one_lt (by omega : k-1 ≠ 0)
+  have hgt' : 1 < ∑ i ∈ Finset.range n, (q^k)^i := by
+    apply lt_of_lt_of_le (b := (q^k)^1)
+    · rw [pow_one]; exact one_lt_pow₀ hqp.one_lt (by omega)
+    · exact Finset.single_le_sum (f := fun i => (q^k)^i) (fun _ _ => Nat.zero_le _)
+        (Finset.mem_range.mpr hn2)
+  exact Nat.not_prime_mul (hgt.trans (sigma_gt hgt)).ne' hgt'.ne' hprime
+
+theorem composite_stride_cost {p a j M q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+    (ha : a+1 = 2*j) (ho : Odd M) (hsq : IsSquare M) (hpm : p.Coprime M)
+    (hσ : sigma 1 (p^a*M) = 2*(p^a*M))
+    (hq : q ∈ M.primeFactors) (hc : ¬ (M.factorization q+1).Prime)
+    (hr : (residual p M q).Prime) :
+    5 + (p-1).factorization q ≤ j.factorization q + ((sigma 1 M).gcd M).factorization q :=
+  (composite_stride_budget hp hp2 ha ho hsq hpm hσ hq hc hr).1
 
 end FormalDerivativeSylvester.EulerSupplier
