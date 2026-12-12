@@ -284,3 +284,4 @@ open FormalDerivative.Szpiro
 #print axioms Insep.local_power
 #print axioms Insep.power_place
 #print axioms Insep.power_degree
+#print axioms Insep.root_model
