@@ -394,3 +394,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.second_height
 #print axioms FieldProfile.Line.switch_of_second
 #print axioms FieldProfile.Line.bad_second_cost
+#print axioms FieldProfile.Line.quadratic_chord
+#print axioms FieldProfile.Line.quadratic_keeps
+#print axioms FieldProfile.Line.quadratic_cost
+#print axioms FieldProfile.Line.quadratic_too_large
