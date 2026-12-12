@@ -354,3 +354,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.switch_outside_finite
 #print axioms FieldProfile.Line.switch_of_joint
 #print axioms FieldProfile.Line.curves_of_joint
+#print axioms FieldProfile.Line.rotate_regular
+#print axioms FieldProfile.Line.affine_rotate
+#print axioms FieldProfile.Line.rotate_height
+#print axioms FieldProfile.Line.rotate_truncated
+#print axioms FieldProfile.Line.rotate_pair_height

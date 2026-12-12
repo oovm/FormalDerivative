@@ -98,3 +98,4 @@ import FormalDerivativeSzpiro.MarkedSpecialize
 import FormalDerivativeSzpiro.MarkedAffine
 import FormalDerivativeSzpiro.MarkedAffineHeight
 import FormalDerivativeSzpiro.MarkedExceptional
+import FormalDerivativeSzpiro.MarkedRotation
