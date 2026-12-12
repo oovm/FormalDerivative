@@ -269,3 +269,7 @@ open FormalDerivative.Szpiro
 #print axioms Slope.cost_lower
 #print axioms Slope.curve_bound
 #print axioms Slope.gap_bound
+#print axioms Slope.cusp_family
+#print axioms Slope.cusp_congruence
+#print axioms Slope.cusp_short
+#print axioms Slope.cusp_sharp
