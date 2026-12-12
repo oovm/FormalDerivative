@@ -46,6 +46,8 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.indirect_return
 #print axioms FormalDerivativeSylvester.EulerSupplier.odd_source
 #print axioms FormalDerivativeSylvester.EulerSupplier.indirect_sources
+#print axioms FormalDerivativeSylvester.EulerSupplier.supplier_odd_part
+#print axioms FormalDerivativeSylvester.EulerSupplier.order_witness
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
