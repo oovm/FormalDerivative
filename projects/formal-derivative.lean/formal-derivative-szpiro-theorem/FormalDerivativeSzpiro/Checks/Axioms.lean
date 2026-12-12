@@ -418,3 +418,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.match_degree
 #print axioms FieldProfile.Line.flat_target
 #print axioms FieldProfile.Line.matching_budget
+#print axioms FieldProfile.Line.powered_list
+#print axioms FieldProfile.Line.powered_matching
