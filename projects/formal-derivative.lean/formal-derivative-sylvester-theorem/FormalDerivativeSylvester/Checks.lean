@@ -1,5 +1,15 @@
 import FormalDerivativeSylvester
 
+#print axioms FormalDerivativeSylvester.BinaryCurve.equation
+#print axioms FormalDerivativeSylvester.BinaryCurve.degree_two
+#print axioms FormalDerivativeSylvester.BinaryCurve.integers
+#print axioms FormalDerivativeSylvester.BinaryCurve.full_constants
+#print axioms FormalDerivativeSylvester.BinaryCurve.no_binary_quotient
+#print axioms FormalDerivativeSylvester.BinaryCurve.divisors
+#print axioms FormalDerivativeSylvester.BinaryCurve.divisor_sum
+#print axioms FormalDerivativeSylvester.BinaryCurve.perfect_for_generators
+#print axioms FormalDerivativeSylvester.BinaryCurve.counterexample
+
 #print axioms FormalDerivativeSylvester.oddPerfect_exists_square_root
 #print axioms FormalDerivativeSylvester.polynomialPrimeDerivation_mul_single
 #print axioms FormalDerivativeSylvester.oddPerfect_multiplicity_even

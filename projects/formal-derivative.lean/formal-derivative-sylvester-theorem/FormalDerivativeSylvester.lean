@@ -87,6 +87,7 @@ import FormalDerivativeSylvester.NatGeomSumParity
 import FormalDerivativeSylvester.FiniteGeomProductParity
 import FormalDerivativeSylvester.IntEulerForm
 import FormalDerivativeSylvester.FunctionFieldContract
+import FormalDerivativeSylvester.BinaryCurveCounterexample
 import FormalDerivativeSylvester.F2IdealDivisorBridge
 import FormalDerivativeSylvester.ThreePrimeSum
 
