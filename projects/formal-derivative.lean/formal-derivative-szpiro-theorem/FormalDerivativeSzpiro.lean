@@ -153,3 +153,4 @@ import FormalDerivativeSzpiro.MarkedWittProbe
 import FormalDerivativeSzpiro.MarkedWittSilent
 import FormalDerivativeSzpiro.MarkedWittMask
 import FormalDerivativeSzpiro.MarkedWittBatch
+import FormalDerivativeSzpiro.MarkedFreeScale
