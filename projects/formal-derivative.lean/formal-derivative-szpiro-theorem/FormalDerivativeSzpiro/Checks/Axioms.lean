@@ -472,3 +472,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.ghost_slope
 #print axioms FieldProfile.Line.witt_slope_map
 #print axioms FieldProfile.Line.witt_slope_add
+#print axioms FieldProfile.Line.witt_slope_translate
+#print axioms FieldProfile.Line.witt_contact_order
+#print axioms FieldProfile.Line.witt_contact_product
