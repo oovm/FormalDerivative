@@ -28,7 +28,7 @@ theorem jet_matching_budget {d : ℕ} {z x y : J → 𝓞 K} {m : J → ℕ} {t 
   obtain ⟨P,Q,hP,hQ,he,hn⟩ := pair_jet_lift h
   have hb : eval (z t : K) Q ≠ 0 := by
     have h0 := hn 0 ht
-    rw [hasseDeriv_zero', if_pos rfl] at h0
+    rw [hasseDeriv_zero', ite_eq_left rfl] at h0
     exact right_ne_zero_of_mul (h0.trans_ne one_ne_zero)
   have hz' : Function.Injective (fun j => (z j : K)) :=
     (IsFractionRing.injective (𝓞 K) K).comp hz

@@ -463,3 +463,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.pair_jet_lift
 #print axioms FieldProfile.Line.jet_ratio_contact
 #print axioms FieldProfile.Line.jet_matching_budget
+#print axioms FieldProfile.Line.contract_degree_cap
+#print axioms FieldProfile.Line.contract_contact
+#print axioms FieldProfile.Line.contract_difference
