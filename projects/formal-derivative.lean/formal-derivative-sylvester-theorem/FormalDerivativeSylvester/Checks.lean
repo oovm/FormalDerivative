@@ -37,6 +37,9 @@ import FormalDerivativeSylvester
 #print axioms FormalDerivativeSylvester.EulerSupplier.short_supply
 #print axioms FormalDerivativeSylvester.EulerSupplier.half_return
 #print axioms FormalDerivativeSylvester.EulerSupplier.eisenstein_obstruction
+#print axioms FormalDerivativeSylvester.EulerSupplier.exceptional_base
+#print axioms FormalDerivativeSylvester.EulerSupplier.exceptional_no_sum
+#print axioms FormalDerivativeSylvester.EulerSupplier.half_return_bound
 #print axioms FormalDerivativeSylvester.odd_absNorm_of_dvd_absNorm_odd
 #print axioms FormalDerivativeSylvester.three_le_absNorm_of_odd_of_ne_top
 #print axioms FormalDerivativeSylvester.five_le_absNorm_of_mod_four_one_of_ne_top
