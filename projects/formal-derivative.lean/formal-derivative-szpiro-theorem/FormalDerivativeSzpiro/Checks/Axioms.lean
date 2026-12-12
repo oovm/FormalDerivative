@@ -558,3 +558,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.center_value
 #print axioms FieldProfile.Line.center_degree
 #print axioms FieldProfile.Line.center_contact
+#print axioms FieldProfile.Line.center_row_contract
+#print axioms FieldProfile.Line.center_row_lift
