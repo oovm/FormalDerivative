@@ -236,3 +236,5 @@ open FormalDerivative.Szpiro
 #print axioms Endpoint.all_gaps_fail
 #print axioms Endpoint.no_shared_constant
 #print axioms Endpoint.congruent_powers
+#print axioms Endpoint.repeated_five
+#print axioms Endpoint.slack_witness

@@ -58,3 +58,4 @@ import FormalDerivativeSzpiro.EndpointTriple
 import FormalDerivativeSzpiro.EndpointUnbounded
 import FormalDerivativeSzpiro.EndpointGap
 import FormalDerivativeSzpiro.CongruentPowers
+import FormalDerivativeSzpiro.SlackWitness
