@@ -226,3 +226,4 @@ import FormalDerivativeSzpiro.MarkedPointTable
 import FormalDerivativeSzpiro.MarkedPointReader
 import FormalDerivativeSzpiro.MarkedPointDiagonal
 import FormalDerivativeSzpiro.MarkedPointPacking
+import FormalDerivativeSzpiro.MarkedPointRatio
