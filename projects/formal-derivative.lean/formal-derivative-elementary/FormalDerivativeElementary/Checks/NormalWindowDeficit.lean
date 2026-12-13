@@ -1,0 +1,5 @@
+import FormalDerivativeElementary.NormalWindowDeficit
+
+open FormalDerivativeElementary
+#print axioms gaussian_shift_cover
+#print axioms normalWindow_central_deficit
