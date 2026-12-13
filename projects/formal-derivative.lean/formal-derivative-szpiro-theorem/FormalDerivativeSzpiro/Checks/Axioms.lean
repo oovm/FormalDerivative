@@ -608,3 +608,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_interpolate
 #print axioms FieldProfile.Line.point_slots
 #print axioms FieldProfile.Line.tagged_slots
+#print axioms FieldProfile.Line.point_shift_read
+#print axioms FieldProfile.Line.point_shift_contact
+#print axioms FieldProfile.Line.point_shift_value
