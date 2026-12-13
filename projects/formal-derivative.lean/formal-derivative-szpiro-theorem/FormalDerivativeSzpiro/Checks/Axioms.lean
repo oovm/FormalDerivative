@@ -587,3 +587,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.row_reader_zero
 #print axioms FieldProfile.Line.row_packing_bound
 #print axioms FieldProfile.Line.row_later_price
+#print axioms FieldProfile.Line.channel_contract
+#print axioms FieldProfile.Line.channel_lift
