@@ -646,3 +646,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_row_lift
 #print axioms FieldProfile.Line.point_block
 #print axioms FieldProfile.Line.point_forward_fork
+#print axioms FieldProfile.Line.point_scale_budget
