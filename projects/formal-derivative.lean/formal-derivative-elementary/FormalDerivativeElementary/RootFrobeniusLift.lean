@@ -27,6 +27,19 @@ def IsRootFrobenius (P : ℚ[X]) (p : ℕ) (g : P.Gal) : Prop :=
       Ideal.Quotient.mk Q (galRestrict ℤ ℚ P.SplittingField (𝓞 P.SplittingField) g y) =
         (Ideal.Quotient.mk Q y)^p
 
+theorem IsRootFrobenius.of_place {p : ℕ} {g : P.Gal}
+    (Q : Ideal (𝓞 P.SplittingField)) [Q.IsMaximal] (hu : Q.under ℤ = Ideal.span {(p:ℤ)})
+    (hf : let _ := IsIntegralClosure.MulSemiringAction ℤ ℚ P.SplittingField (𝓞 P.SplittingField)
+          IsArithFrobAt ℤ (show P.SplittingField ≃ₐ[ℚ] P.SplittingField from g) Q) :
+    IsRootFrobenius P p g := by
+  let _ := IsIntegralClosure.MulSemiringAction ℤ ℚ P.SplittingField (𝓞 P.SplittingField)
+  have hc : CharP (𝓞 P.SplittingField ⧸ Q) p := ringChar.of_eq (by
+    rw [Ideal.ringChar_quot,Ideal.absNorm_apply,Submodule.cardQuot_apply,hu,Int.card_ideal_quot])
+  refine ⟨Q,inferInstance,hu,hc,fun y => ?_⟩
+  have he := hf.mk_apply y
+  rw [hu,Int.card_ideal_quot] at he
+  exact he
+
 theorem IsRootFrobenius.place {p : ℕ} {g : P.Gal} (hg : IsRootFrobenius P p g) :
   ∃ Q : Ideal (𝓞 P.SplittingField), Q.IsMaximal ∧
     Q.under ℤ = Ideal.span {(p:ℤ)} ∧ CharP (𝓞 P.SplittingField ⧸ Q) p ∧
