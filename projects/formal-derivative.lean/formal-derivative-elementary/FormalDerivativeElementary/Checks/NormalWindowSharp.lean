@@ -1,0 +1,5 @@
+import FormalDerivativeElementary.NormalWindowSharp
+
+open FormalDerivativeElementary
+#print axioms normalWindow_sharp
+#print axioms normalWindow_sample_endpoint
