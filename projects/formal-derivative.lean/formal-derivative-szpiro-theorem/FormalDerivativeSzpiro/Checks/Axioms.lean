@@ -612,3 +612,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_shift_contact
 #print axioms FieldProfile.Line.point_shift_value
 #print axioms FieldProfile.Line.point_row_or_hit
+#print axioms FieldProfile.Line.point_translate_value
+#print axioms FieldProfile.Line.point_ideal_order
