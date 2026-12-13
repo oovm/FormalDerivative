@@ -268,3 +268,6 @@ import FormalDerivativeSzpiro.MarkedPrefixPrice
 import FormalDerivativeSzpiro.MarkedPrefixRank
 import FormalDerivativeSzpiro.MarkedPrefixNecessary
 import FormalDerivativeSzpiro.MarkedPrefixMarked
+import FormalDerivativeSzpiro.MarkedRankDemand
+import FormalDerivativeSzpiro.MarkedPrefixCumulative
+import FormalDerivativeSzpiro.MarkedCumulativeHit

@@ -8,7 +8,7 @@ open NumberField Height
 open scoped Classical WithZero
 
 variable {K V I A B S : Type*} [Field K] [NumberField K] [Fintype V] [Fintype I]
-variable [Nonempty I] [Fintype A] [Fintype B] [Nonempty B] [DecidableEq B] {n d m T : ℕ}
+variable [Nonempty I] [Fintype A] [Fintype B] [DecidableEq B] {n d m T : ℕ}
 
 theorem prefix_cumulative_hit (ι : S → V) (hT : 0 < T)
     {δ C₀ : ℝ} {W : Set K} {w : Fin n → K} {x y : Fin n → 𝓞 K}

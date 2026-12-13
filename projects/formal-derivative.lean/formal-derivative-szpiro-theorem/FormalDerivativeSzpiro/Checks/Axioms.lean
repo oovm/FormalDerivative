@@ -687,3 +687,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.minor_log_factorial
 #print axioms FieldProfile.Line.prefix_necessary
 #print axioms FieldProfile.Line.prefix_marked_hit
+#print axioms FieldProfile.Line.rankDemand_le
+#print axioms FieldProfile.Line.rankDemand_total
+#print axioms FieldProfile.Line.prefix_cumulative
+#print axioms FieldProfile.Line.prefix_cumulative_hit
