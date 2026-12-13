@@ -25,6 +25,7 @@ import FormalDerivativeSchanuel.GraphEnergyDrop
 import FormalDerivativeSchanuel.GraphEnergySupport
 import FormalDerivativeSchanuel.GraphExponentialSupport
 import FormalDerivativeSchanuel.GraphHermitianRank
+import FormalDerivativeSchanuel.GraphEnergySchanuel
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField

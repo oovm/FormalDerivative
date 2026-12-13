@@ -22,6 +22,7 @@ import FormalDerivativeSchanuel.GraphEnergyDrop
 import FormalDerivativeSchanuel.GraphEnergySupport
 import FormalDerivativeSchanuel.GraphExponentialSupport
 import FormalDerivativeSchanuel.GraphHermitianRank
+import FormalDerivativeSchanuel.GraphEnergySchanuel
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
@@ -285,6 +286,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.nonzero_graph_not_algebraic
 #print axioms FormalDerivativeSchanuel.GraphHermitian.rank_gain_of_escape
 #print axioms FormalDerivativeSchanuel.GraphHermitian.energy_rank_gain
+#print axioms FormalDerivativeSchanuel.GraphHermitian.split_energy_schanuel
+#print axioms FormalDerivativeSchanuel.GraphHermitian.algebraic_mem_graphClosure
+#print axioms FormalDerivativeSchanuel.GraphHermitian.algebraic_energy_schanuel
 #print axioms FormalDerivativeSchanuel.HermiteWitness.gain_order
 #print axioms FormalDerivativeSchanuel.HermiteWitness.multiplier_eq_zero
 #print axioms FormalDerivativeSchanuel.HermiteWitness.observations_isUnit
