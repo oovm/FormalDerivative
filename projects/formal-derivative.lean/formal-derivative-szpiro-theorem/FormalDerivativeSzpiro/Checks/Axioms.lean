@@ -864,3 +864,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.geometric_old_depth
 #print axioms FieldProfile.Line.geometric_old_mass
 #print axioms FieldProfile.Line.rough_degree_old_mass
+#print axioms FieldProfile.Line.arch_small_unique
+#print axioms FieldProfile.Line.common_arch_degree
+#print axioms FieldProfile.Line.powerArchMass_le
