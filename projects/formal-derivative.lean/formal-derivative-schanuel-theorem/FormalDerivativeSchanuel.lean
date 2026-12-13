@@ -22,6 +22,7 @@ import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.GraphPartials
 import FormalDerivativeSchanuel.GraphMixedPartial
 import FormalDerivativeSchanuel.GraphEnergyDrop
+import FormalDerivativeSchanuel.GraphEnergySupport
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
