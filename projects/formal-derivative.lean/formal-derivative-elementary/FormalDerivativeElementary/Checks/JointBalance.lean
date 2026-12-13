@@ -1,0 +1,3 @@
+import FormalDerivativeElementary.JointBalance
+open FormalDerivativeElementary
+#print axioms JointBalance.bounded_representation
