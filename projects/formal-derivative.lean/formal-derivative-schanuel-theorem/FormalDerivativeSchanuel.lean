@@ -38,6 +38,7 @@ import FormalDerivativeSchanuel.GraphCoordinateExchange
 import FormalDerivativeSchanuel.GraphEnergyTrace
 import FormalDerivativeSchanuel.GraphTupleRank
 import FormalDerivativeSchanuel.GraphMultiSchanuel
+import FormalDerivativeSchanuel.GraphRecoveredRank
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
