@@ -2841,6 +2841,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.degreeOneError_mean
 #print axioms FormalDerivativeRiemann.Dedekind.splitTheta_mean
 #print axioms FormalDerivativeRiemann.Dedekind.linear_prime_dyadic
+#print axioms FormalDerivativeRiemann.Dedekind.auxiliary_split_of_reduction
+#print axioms FormalDerivativeRiemann.Dedekind.split_prime_dyadic
+#print axioms FormalDerivativeRiemann.Dedekind.full_reductions_dyadic
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
