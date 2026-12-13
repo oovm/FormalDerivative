@@ -738,3 +738,16 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.chart_height_upper
 #print axioms FieldProfile.Line.squareBudget_of_switch
 #print axioms FieldProfile.Line.squareBudget_iff_switch
+#print axioms FieldProfile.Line.trace_firstLayer
+#print axioms FieldProfile.Line.trace_radical
+#print axioms FieldProfile.Line.trace_radical_window
+#print axioms FieldProfile.Line.trace_pair
+#print axioms FieldProfile.Line.repeat_square_exact
+#print axioms FieldProfile.Line.trace_repeat_lower
+#print axioms FieldProfile.Line.trace_heights
+#print axioms FieldProfile.Line.trace_orientation
+#print axioms FieldProfile.Line.trace_crowding
+#print axioms FieldProfile.Line.trace_crowding_failure
+#print axioms FieldProfile.Line.trace_power_large
+#print axioms FieldProfile.Line.trace_power_frame
+#print axioms FieldProfile.Line.trace_crowding_control
