@@ -684,3 +684,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.prefix_price
 #print axioms FieldProfile.Line.prefix_rank_bound
 #print axioms FieldProfile.Line.prefix_small_jump
+#print axioms FieldProfile.Line.minor_log_factorial
+#print axioms FieldProfile.Line.prefix_necessary
