@@ -923,3 +923,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.transport_budget
 #print axioms FieldProfile.Line.cm_moving_bound
 #print axioms FieldProfile.Line.cm_bad_moving_repeat
+#print axioms FieldProfile.Line.markDrop_inv
+#print axioms FieldProfile.Line.movingSupport_inv
+#print axioms FieldProfile.Line.inverse_drop_mass
