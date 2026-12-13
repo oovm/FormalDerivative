@@ -1,0 +1,3 @@
+import FormalDerivativeElementary.NormalWindowL1
+
+#print axioms FormalDerivativeElementary.normalWindow_l1_bound
