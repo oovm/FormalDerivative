@@ -860,3 +860,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.belowPrime_degree
 #print axioms FieldProfile.Line.large_prime_lifting
 #print axioms FieldProfile.Line.small_belowPrime_finite
+#print axioms FieldProfile.Line.rough_degree_lifting
+#print axioms FieldProfile.Line.geometric_old_depth
+#print axioms FieldProfile.Line.geometric_old_mass
+#print axioms FieldProfile.Line.rough_degree_old_mass
