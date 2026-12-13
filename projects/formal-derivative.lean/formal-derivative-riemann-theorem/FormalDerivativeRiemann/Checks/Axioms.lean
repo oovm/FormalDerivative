@@ -3004,6 +3004,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_summable
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_split
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_poisson
+#print axioms FormalDerivativeRiemann.Dedekind.sum_logFibre
+#print axioms FormalDerivativeRiemann.Dedekind.fibreScale_pos
+#print axioms FormalDerivativeRiemann.Dedekind.thetaScale_fibreScale
+#print axioms FormalDerivativeRiemann.Dedekind.fibreScale_dual
+#print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_reciprocal
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
