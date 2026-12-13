@@ -905,3 +905,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.transported_peak
 #print axioms FieldProfile.Line.transported_finite_peak
 #print axioms FieldProfile.Line.transported_finite_loss
+#print axioms FieldProfile.Line.conjugate_chord_bound
+#print axioms FieldProfile.Line.transportArch_le_of_isometry
+#print axioms FieldProfile.Line.cm_transportArch_le
