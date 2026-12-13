@@ -940,3 +940,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.cm_support_of_one_layer
 #print axioms FieldProfile.Line.cm_bad_moved_place
 #print axioms FieldProfile.Line.drop_on_orbit
+#print axioms FieldProfile.Line.chartRad_mul_le
+#print axioms FieldProfile.Line.traceSupport_mul_le
+#print axioms FieldProfile.Line.traceSupport_neg_power
+#print axioms FieldProfile.Line.traceSupport_shift_le
+#print axioms FieldProfile.Line.nat_height_formula
