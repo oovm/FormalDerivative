@@ -855,3 +855,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.contact_degree_part
 #print axioms FieldProfile.Line.deep_power_contact
 #print axioms FieldProfile.Line.stable_tower_from_ramification
+#print axioms FieldProfile.Line.belowPrime_prime
+#print axioms FieldProfile.Line.belowPrime_positive
+#print axioms FieldProfile.Line.belowPrime_degree
+#print axioms FieldProfile.Line.large_prime_lifting
+#print axioms FieldProfile.Line.small_belowPrime_finite
