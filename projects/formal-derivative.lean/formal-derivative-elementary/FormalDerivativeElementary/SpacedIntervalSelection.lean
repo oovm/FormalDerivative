@@ -17,7 +17,7 @@ set_option maxHeartbeats 1000000
 
 open scoped Classical
 
-def spacedStarts (S : Finset ℝ) (w : ℝ) : Prop :=
+@[expose] def spacedStarts (S : Finset ℝ) (w : ℝ) : Prop :=
   ∀ x ∈ S, ∀ y ∈ S, x < y → x+w < y
 
 theorem spacedStarts.subset {S U : Finset ℝ} {w : ℝ} (hs : spacedStarts S w)
