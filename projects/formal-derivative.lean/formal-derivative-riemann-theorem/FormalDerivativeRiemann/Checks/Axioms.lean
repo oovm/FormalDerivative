@@ -3043,6 +3043,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_cell_integrable
 #print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_cell_summable
 #print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_cell_hasSum
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_integrable
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_orbit_hasSum
+#print axioms FormalDerivativeRiemann.Dedekind.fibreAverage_cone_hasSum
+#print axioms FormalDerivativeRiemann.Dedekind.fibreAverage_cone
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
