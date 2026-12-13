@@ -205,3 +205,4 @@ import FormalDerivativeSzpiro.MarkedRowReader
 import FormalDerivativeSzpiro.MarkedRowPacking
 import FormalDerivativeSzpiro.MarkedRowLater
 import FormalDerivativeSzpiro.MarkedRowChannel
+import FormalDerivativeSzpiro.MarkedChannelCurve

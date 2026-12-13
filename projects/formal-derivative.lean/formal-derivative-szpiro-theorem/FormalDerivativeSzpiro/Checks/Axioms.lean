@@ -589,3 +589,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.row_later_price
 #print axioms FieldProfile.Line.channel_contract
 #print axioms FieldProfile.Line.channel_lift
+#print axioms FieldProfile.Line.channel_slot_value
+#print axioms FieldProfile.Line.channel_curve_row
