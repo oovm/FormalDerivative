@@ -3021,6 +3021,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.fibreScale_continuous
 #print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_majorant
 #print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_continuous
+#print axioms FormalDerivativeRiemann.Dedekind.logWeight_mul_integrable
+#print axioms FormalDerivativeRiemann.Dedekind.fibrePair_continuous
+#print axioms FormalDerivativeRiemann.Dedekind.fibrePair_reciprocal
+#print axioms FormalDerivativeRiemann.Dedekind.fibreAverage_reciprocal
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
