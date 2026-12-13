@@ -3017,6 +3017,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedUnitPerm_apply
 #print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_unit
 #print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_period
+#print axioms FormalDerivativeRiemann.Dedekind.mixedGaussian_scale_bound
+#print axioms FormalDerivativeRiemann.Dedekind.fibreScale_continuous
+#print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_majorant
+#print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_continuous
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
