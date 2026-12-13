@@ -290,3 +290,4 @@ import FormalDerivativeSzpiro.MarkedPowerContact
 import FormalDerivativeSzpiro.MarkedPowerOverlap
 import FormalDerivativeSzpiro.MarkedPowerOldPlace
 import FormalDerivativeSzpiro.MarkedPowerExactCost
+import FormalDerivativeSzpiro.MarkedPowerEquivalence

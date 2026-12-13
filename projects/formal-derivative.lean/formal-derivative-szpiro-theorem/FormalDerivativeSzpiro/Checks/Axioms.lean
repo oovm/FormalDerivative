@@ -839,3 +839,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.power_exact_cost
 #print axioms FieldProfile.Line.powerSum_height_lower
 #print axioms FieldProfile.Line.power_reverse_budget
+#print axioms FieldProfile.Line.joint_of_switch_at
+#print axioms FieldProfile.Line.power_cost_window
+#print axioms FieldProfile.Line.adaptive_power_iff_switch
