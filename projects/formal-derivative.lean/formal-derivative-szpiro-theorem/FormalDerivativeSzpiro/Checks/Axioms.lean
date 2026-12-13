@@ -672,3 +672,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.minor_weight_price
 #print axioms FieldProfile.Line.minor_factorial_price
 #print axioms FieldProfile.Line.minor_block_price
+#print axioms FieldProfile.Line.minor_extend_price
