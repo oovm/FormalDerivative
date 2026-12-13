@@ -2,6 +2,7 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Tactic
 
 public section
@@ -23,6 +24,13 @@ noncomputable def fixedPointShare (k : ℕ) : ℝ :=
 theorem fixedPointShare_nonneg (k : ℕ) : 0 ≤ fixedPointShare G X k := by
   unfold fixedPointShare
   exact div_nonneg (sum_nonneg fun _ _ => by split <;> norm_num) (Nat.cast_nonneg _)
+
+theorem fixedPointShare_pos (g : G) :
+    0 < fixedPointShare G X (Nat.card (fixedBy X g)) := by
+  unfold fixedPointShare
+  refine div_pos (sum_pos' (fun _ _ => by split <;> norm_num) ?_)
+    (by exact_mod_cast Fintype.card_pos)
+  exact ⟨g, mem_univ _, by simp [Nat.card_eq_fintype_card]⟩
 
 theorem fixedPointShare_sum (f : ℕ → ℝ) :
     (∑ k ∈ range (Fintype.card X + 1), f k * fixedPointShare G X k) =
