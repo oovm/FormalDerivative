@@ -39,3 +39,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.realizes_branchBlock
 #print axioms FormalDerivativeCollatz.branchBlock_separation
 #print axioms FormalDerivativeCollatz.branchBlock_injOn
+#print axioms FormalDerivativeCollatz.shifted_orbit_envelope
+#print axioms FormalDerivativeCollatz.full_block_count
+#print axioms FormalDerivativeCollatz.five_three_block_count

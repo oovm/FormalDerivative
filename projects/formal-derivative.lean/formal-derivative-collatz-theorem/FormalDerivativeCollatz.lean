@@ -15,3 +15,4 @@ import FormalDerivativeCollatz.OddPacking
 import FormalDerivativeCollatz.OrbitBudget
 import FormalDerivativeCollatz.Escape
 import FormalDerivativeCollatz.BranchBlock
+import FormalDerivativeCollatz.BlockCount
