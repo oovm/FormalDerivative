@@ -222,3 +222,4 @@ import FormalDerivativeSzpiro.MarkedPointRead
 import FormalDerivativeSzpiro.MarkedPointRow
 import FormalDerivativeSzpiro.MarkedPointOrder
 import FormalDerivativeSzpiro.MarkedPointLocal
+import FormalDerivativeSzpiro.MarkedPointTable

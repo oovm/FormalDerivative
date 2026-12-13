@@ -617,3 +617,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_translate_cancel
 #print axioms FieldProfile.Line.point_translate_cap
 #print axioms FieldProfile.Line.point_order_iff
+#print axioms FieldProfile.Line.point_index_mem
+#print axioms FieldProfile.Line.point_table_expand
