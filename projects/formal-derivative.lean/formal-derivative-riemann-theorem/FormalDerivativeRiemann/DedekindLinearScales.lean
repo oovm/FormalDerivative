@@ -15,11 +15,13 @@ variable {K : Type*} [Field K] [NumberField K]
 
 variable {ρ : ℂ} {b β δ : ℝ}
 
-theorem linearSharp_near_right_zero (hz : continuedZeta K ρ = 0)
+theorem linearGaussian_near_right_zero (hz : continuedZeta K ρ = 0)
     (hl : 1/2 < ρ.re) (hu : ρ.re < 1) (hb : 0 < b)
     (hβ : 1-ρ.re < β) (hβ' : β < 1/2) (hδ : 0 < δ) :
-    ∀ᶠ T : ℝ in atTop, ∃ X : ℝ, |X-T| ≤ δ*T ∧
-      Real.exp (-β*T) < |linearSharp K b X - b| := by
+    ∀ᶠ T : ℝ in atTop, ∃ (Y R : ℝ) (v : ℝ≥0), b ≤ R ∧ |Y-T| + 3*R ≤ δ*T ∧
+      1 ≤ (v:ℝ) ∧ Real.exp (-β*T) + 2*b*Real.exp (-(R^2)/(2*(v:ℝ))) <
+        |(∑ p ∈ logBandPrimes Y (2*R), linearLogWeight K p *
+          normalWindow v b (Real.log p - Y)) - b| := by
   let z := ρ - 1
   have hez : z.re = ρ.re - 1 := by simp [z]
   have hn : z ≠ 0 := sub_ne_zero.mpr (fun h => by simp [h] at hu)
@@ -41,15 +43,12 @@ theorem linearSharp_near_right_zero (hz : continuedZeta K ρ = 0)
   obtain ⟨F,hF,k,hk,hdev⟩ := h₁ c hc ha
   have hmargin := h₂ c hc hd (b+1) k (by positivity) hk
   filter_upwards [hdev,hmargin,logBand_large (frobThreshold θ),
-    eventually_ge_atTop (b/r),eventually_ge_atTop (2/δ),eventually_ge_atTop 1]
-    with T hT hm hlarge hbT hδT hT1
+    eventually_ge_atTop (b/r),eventually_ge_atTop (2/δ),eventually_ge_atTop 1,
+    eventually_ge_atTop (1/c)]
+    with T hT hm hlarge hbT hδT hT1 hcT
   have ht : 0 < T := zero_lt_one.trans_le hT1
   let v := (c*T).toNNReal
   have hv : (v:ℝ) = c*T := Real.coe_toNNReal _ (mul_pos hc ht).le
-  have hv' : v ≠ 0 := by
-    intro heq
-    rw [heq, NNReal.coe_zero] at hv
-    exact (mul_pos hc ht).ne hv
   obtain ⟨t,htF,hs⟩ := hT v 0 hv (by linarith) (by linarith)
   obtain ⟨ht0,ht1⟩ := hF t htF
   have hR := mul_pos hr ht
@@ -76,13 +75,28 @@ theorem linearSharp_near_right_zero (hz : continuedZeta K ρ = 0)
     nlinarith only [mul_le_mul_of_nonneg_left htail hb.le,
       mul_nonneg hb.le (Real.exp_pos (-β*T)).le,
       mul_nonneg hb.le (Real.exp_pos (-T)).le,Real.exp_pos (-T)]
-  obtain ⟨X,hX,hX'⟩ := linearSharp_of_deviation K hv' hb.le
-    (by linarith only [(div_le_iff₀ hr).mp hbT] : b ≤ r*T) (Real.exp_pos _).le
-    (hcost.trans_lt ((hm T le_rfl).trans_le hsignal))
-  refine ⟨X,abs_le.mpr ?_,hX'⟩
-  obtain ⟨hxl,hxu⟩ := abs_le.mp hX
-  constructor <;> linarith only [hxl,hxu,ht0,ht1,(div_le_iff₀ hδ).mp hδT,
-    mul_le_mul_of_nonneg_right hrδ ht.le]
+  refine ⟨T+t,r*T,v,?_,?_,?_,hcost.trans_lt ((hm T le_rfl).trans_le hsignal)⟩
+  · linarith only [(div_le_iff₀ hr).mp hbT]
+  · rw [add_sub_cancel_left, abs_of_nonneg ht0]
+    linarith only [ht1,(div_le_iff₀ hδ).mp hδT,mul_le_mul_of_nonneg_right hrδ ht.le]
+  · rw [hv]
+    linarith only [(div_le_iff₀ hc).mp hcT]
+
+theorem linearSharp_near_right_zero (hz : continuedZeta K ρ = 0)
+    (hl : 1/2 < ρ.re) (hu : ρ.re < 1) (hb : 0 < b)
+    (hβ : 1-ρ.re < β) (hβ' : β < 1/2) (hδ : 0 < δ) :
+    ∀ᶠ T : ℝ in atTop, ∃ X : ℝ, |X-T| ≤ δ*T ∧
+      Real.exp (-β*T) < |linearSharp K b X - b| := by
+  filter_upwards [linearGaussian_near_right_zero hz hl hu hb hβ hβ' hδ] with T hT
+  obtain ⟨Y,R,v,hbR,hD,hv,hs⟩ := hT
+  have hv' : v ≠ 0 := by
+    intro h
+    rw [h,NNReal.coe_zero] at hv
+    exact zero_lt_one.not_ge hv
+  obtain ⟨X,hX,hX'⟩ := linearSharp_of_deviation K hv' hb.le hbR (Real.exp_pos _).le hs
+  refine ⟨X,?_,hX'⟩
+  rw [← sub_add_sub_cancel X Y T, add_comm (X-Y)]
+  exact (abs_add_le _ _).trans ((add_le_add le_rfl hX).trans hD)
 
 theorem linearSharp_near_strip_zero (hz : continuedZeta K ρ = 0)
     (hp : 0 < ρ.re) (ht : ρ.re < 1) (hoff : ρ.re ≠ 1/2) (hb : 0 < b)
