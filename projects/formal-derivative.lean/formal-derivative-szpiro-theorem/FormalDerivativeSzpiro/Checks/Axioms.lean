@@ -872,3 +872,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.geometric_local_split
 #print axioms FieldProfile.Line.geometric_height_split
 #print axioms FieldProfile.Line.bounded_prime_new_depth
+#print axioms FieldProfile.Line.residuePeriod_pos
+#print axioms FieldProfile.Line.residuePeriod_unit
+#print axioms FieldProfile.Line.residuePeriod_contact
