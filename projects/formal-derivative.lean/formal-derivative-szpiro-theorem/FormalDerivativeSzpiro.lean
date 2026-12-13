@@ -281,3 +281,4 @@ import FormalDerivativeSzpiro.MarkedTraceControl
 import FormalDerivativeSzpiro.MarkedTraceTower
 import FormalDerivativeSzpiro.MarkedTraceEscape
 import FormalDerivativeSzpiro.MarkedTraceMoving
+import FormalDerivativeSzpiro.MarkedTraceProduct

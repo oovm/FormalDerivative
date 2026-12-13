@@ -794,3 +794,10 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.trace_uniform_places
 #print axioms FieldProfile.Line.trace_moving_support
 #print axioms FieldProfile.Line.trace_moving_mass
+#print axioms FieldProfile.Line.trace_transform_unit
+#print axioms FieldProfile.Line.trace_disjoint_rad
+#print axioms FieldProfile.Line.trace_product_support
+#print axioms FieldProfile.Line.trace_product_window
+#print axioms FieldProfile.Line.ProductSupportBound
+#print axioms FieldProfile.Line.trace_iff_product_support
+#print axioms FieldProfile.Line.curves_of_product_support
