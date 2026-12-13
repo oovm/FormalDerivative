@@ -3165,6 +3165,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_exact
 #print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_prime
 #print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_square
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogSum_sandwich
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogSum_cubic_error
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
