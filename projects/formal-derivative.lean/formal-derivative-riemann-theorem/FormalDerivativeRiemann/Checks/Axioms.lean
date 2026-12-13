@@ -3171,6 +3171,7 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.pairLogDeficit_near_strip_zero
 #print axioms FormalDerivativeRiemann.Dedekind.strip_bounds_of_pairLogDeficit
 #print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_pairLogDeficit
+#print axioms FormalDerivativeRiemann.Dedekind.normMangoldt_power_mono
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
