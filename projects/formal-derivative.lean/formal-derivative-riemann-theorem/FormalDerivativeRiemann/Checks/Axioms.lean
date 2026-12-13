@@ -2969,6 +2969,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.traceClass_inverseRep
 #print axioms FormalDerivativeRiemann.Dedekind.sum_traceClass_theta
 #print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity_of_classes
+#print axioms FormalDerivativeRiemann.Dedekind.traceVolume_pos
+#print axioms FormalDerivativeRiemann.Dedekind.thetaScale_pos
+#print axioms FormalDerivativeRiemann.Dedekind.thetaScale_dual
+#print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_coefficient
+#print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_dual_coefficient
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
