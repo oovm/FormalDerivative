@@ -1,0 +1,5 @@
+import FormalDerivativeElementary.ComplementResultant
+
+#print axioms FormalDerivativeElementary.complementResultant_mod
+#print axioms FormalDerivativeElementary.complementResultant_ne_zero
+#print axioms FormalDerivativeElementary.complementResultant_certificate
