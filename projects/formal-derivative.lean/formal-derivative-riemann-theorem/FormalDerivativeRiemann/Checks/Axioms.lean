@@ -3102,6 +3102,15 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.largePrime_cost
 #print axioms FormalDerivativeRiemann.Dedekind.inversePartial_allowance
 #print axioms FormalDerivativeRiemann.Dedekind.largePrime_uniform
+#print axioms FormalDerivativeRiemann.Dedekind.terminalPrime_mem
+#print axioms FormalDerivativeRiemann.Dedekind.terminalPrime_cofactor
+#print axioms FormalDerivativeRiemann.Dedekind.terminalMass_signed
+#print axioms FormalDerivativeRiemann.Dedekind.terminalMass_log
+#print axioms FormalDerivativeRiemann.Dedekind.terminalMass_lower
+#print axioms FormalDerivativeRiemann.Dedekind.terminalMass_exceeds
+#print axioms FormalDerivativeRiemann.Dedekind.terminal_decomposition
+#print axioms FormalDerivativeRiemann.Dedekind.terminal_row_lower
+#print axioms FormalDerivativeRiemann.Dedekind.terminal_interval_lower
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_analytic
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_series
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedInverse_mean
