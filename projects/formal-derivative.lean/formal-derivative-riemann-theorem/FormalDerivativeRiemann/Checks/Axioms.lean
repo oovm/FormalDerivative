@@ -2914,6 +2914,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.logCell_bounds
 #print axioms FormalDerivativeRiemann.Dedekind.centeredCell_bound
 #print axioms FormalDerivativeRiemann.Dedekind.centeredCell_diagonal
+#print axioms FormalDerivativeRiemann.Dedekind.endpointExcess.forces_pairs
+#print axioms FormalDerivativeRiemann.Dedekind.dyadic_partition_budget
+#print axioms FormalDerivativeRiemann.Dedekind.endpointExcess.pairs_uniform
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
