@@ -198,3 +198,4 @@ import FormalDerivativeSzpiro.MarkedRowBatch
 import FormalDerivativeSzpiro.MarkedRowFork
 import FormalDerivativeSzpiro.MarkedRowJet
 import FormalDerivativeSzpiro.MarkedRowVanish
+import FormalDerivativeSzpiro.MarkedRowDirection
