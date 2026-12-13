@@ -834,3 +834,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.powerSum_zero_unit
 #print axioms FieldProfile.Line.powerSum_reduces_to_degree
 #print axioms FieldProfile.Line.powerSum_first_split
+#print axioms FieldProfile.Line.powerOldFee_terms
+#print axioms FieldProfile.Line.powerOldSupport_le
+#print axioms FieldProfile.Line.power_exact_cost
+#print axioms FieldProfile.Line.powerSum_height_lower
+#print axioms FieldProfile.Line.power_reverse_budget
