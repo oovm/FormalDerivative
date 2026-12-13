@@ -2974,6 +2974,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.thetaScale_dual
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_coefficient
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_dual_coefficient
+#print axioms FormalDerivativeRiemann.Dedekind.dual_phase_translate
+#print axioms FormalDerivativeRiemann.Dedekind.idealPeriod_coefficient
+#print axioms FormalDerivativeRiemann.Dedekind.idealPeriod_basis_coefficient
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
