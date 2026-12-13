@@ -31,3 +31,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.no_uniform_descent_bound
 #print axioms FormalDerivativeCollatz.correction_six_le
 #print axioms FormalDerivativeCollatz.odd_correction_product
+#print axioms FormalDerivativeCollatz.orbit_product
+#print axioms FormalDerivativeCollatz.orbit_correction_bound
+#print axioms FormalDerivativeCollatz.non_descent_budget
