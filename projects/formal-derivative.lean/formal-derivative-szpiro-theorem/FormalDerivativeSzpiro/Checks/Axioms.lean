@@ -875,3 +875,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.residuePeriod_pos
 #print axioms FieldProfile.Line.residuePeriod_unit
 #print axioms FieldProfile.Line.residuePeriod_contact
+#print axioms FieldProfile.Line.residuePeriod_factor_unit
+#print axioms FieldProfile.Line.residuePeriod_exact
+#print axioms FieldProfile.Line.new_prime_fermat_depth
+#print axioms FieldProfile.Line.fermat_depth_at_one
+#print axioms FieldProfile.Line.fermat_depth_at_zero
