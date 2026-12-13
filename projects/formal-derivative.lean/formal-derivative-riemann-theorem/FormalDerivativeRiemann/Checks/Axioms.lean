@@ -2874,6 +2874,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.channel_generator_average
 #print axioms FormalDerivativeRiemann.Dedekind.generatorWindowExcess_eq
 #print axioms FormalDerivativeRiemann.Dedekind.channelExcess_generator_reconstruct
+#print axioms FormalDerivativeRiemann.Dedekind.generatorWindowPoly_degree
+#print axioms FormalDerivativeRiemann.Dedekind.generatorWindowPoly_error
+#print axioms FormalDerivativeRiemann.Dedekind.channelExcess_generator_witness
+#print axioms FormalDerivativeRiemann.Dedekind.generatorWindow_marked_selection
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
