@@ -1,0 +1,6 @@
+import FormalDerivativeElementary.SharedPrimeBudget
+
+open FormalDerivativeElementary.PrimeDefect
+#print axioms local_three_rows
+#print axioms corrected_three_rows
+#print axioms shared_balance_iff
