@@ -1,0 +1,5 @@
+import FormalDerivativeElementary.FiberPairBudget
+
+open FormalDerivativeElementary
+#print axioms withinFiberPairs_add_diag
+#print axioms sum_sq_le_fiber_pairs
