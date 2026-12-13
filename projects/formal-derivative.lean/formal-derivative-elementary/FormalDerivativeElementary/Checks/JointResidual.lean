@@ -1,0 +1,4 @@
+import FormalDerivativeElementary.JointResidual
+open FormalDerivativeElementary
+#print axioms JointBalance.simultaneous_iff
+#print axioms JointBalance.exact_balance_iff
