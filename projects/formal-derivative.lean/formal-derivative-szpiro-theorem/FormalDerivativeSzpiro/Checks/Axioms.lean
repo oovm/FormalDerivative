@@ -600,3 +600,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.row_test_height
 #print axioms FieldProfile.Line.row_test_budget
 #print axioms FieldProfile.Line.row_test_uniform
+#print axioms FieldProfile.Line.forward_growth
