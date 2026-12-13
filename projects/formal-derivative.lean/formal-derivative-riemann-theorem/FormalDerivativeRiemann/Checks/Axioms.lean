@@ -3038,6 +3038,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_translate
 #print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_hasSum
 #print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_orbits
+#print axioms FormalDerivativeRiemann.Dedekind.gaussian_scale_cont
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_continuous
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_cell_integrable
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_cell_summable
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_cell_hasSum
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos

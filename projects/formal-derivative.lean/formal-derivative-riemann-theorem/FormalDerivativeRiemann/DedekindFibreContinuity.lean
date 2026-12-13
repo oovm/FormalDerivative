@@ -62,7 +62,7 @@ theorem fibreTheta_majorant (t : ℝ) {s : Set (logSpace K)} (hs : IsCompact s)
   refine ⟨_, puncturedTheta_summable I a ha, fun u x hx => ?_⟩
   exact mixedGaussian_scale_bound ha (fun w => hz w hx) _
 
-private theorem gaussian_scale_cont (y : mixedSpace K) :
+theorem gaussian_scale_cont (y : mixedSpace K) :
     Continuous (fun a : InfinitePlace K → ℝ => mixedGaussian a y) := by
   have hr (z : ℝ) : Continuous (fun r : ℝ => realGaussian r z) := by
     exact Complex.continuous_exp.comp
