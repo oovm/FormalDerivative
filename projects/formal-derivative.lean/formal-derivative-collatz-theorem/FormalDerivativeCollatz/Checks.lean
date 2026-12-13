@@ -29,3 +29,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.pow_div_odd_unique
 #print axioms FormalDerivativeCollatz.realizes_word_unique_of_odd
 #print axioms FormalDerivativeCollatz.no_uniform_descent_bound
+#print axioms FormalDerivativeCollatz.correction_six_le
+#print axioms FormalDerivativeCollatz.odd_correction_product
