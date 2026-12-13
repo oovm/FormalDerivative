@@ -809,3 +809,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.product_iff_fourth
 #print axioms FieldProfile.Line.curves_of_fourth_points
 #print axioms FieldProfile.Line.fourth_obstruction
+#print axioms FieldProfile.Line.powerSum_factor
+#print axioms FieldProfile.Line.powerSum_ne_zero
+#print axioms FieldProfile.Line.powerSum_integral
+#print axioms FieldProfile.Line.markedFee_power
