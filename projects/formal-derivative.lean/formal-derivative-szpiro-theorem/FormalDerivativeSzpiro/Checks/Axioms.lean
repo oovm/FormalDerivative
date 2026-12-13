@@ -831,3 +831,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.powerNewFee_dvd
 #print axioms FieldProfile.Line.powerNewFee_coprime
 #print axioms FieldProfile.Line.powerNewSupport_union
+#print axioms FieldProfile.Line.powerSum_zero_unit
+#print axioms FieldProfile.Line.powerSum_reduces_to_degree
+#print axioms FieldProfile.Line.powerSum_first_split
