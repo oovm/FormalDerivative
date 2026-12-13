@@ -1,0 +1,38 @@
+module
+
+public import FormalDerivativeElementary.FixedPointDistribution
+public import Mathlib.FieldTheory.PolynomialGaloisGroup
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Tactic
+
+public section
+
+/-! Use the action on the complex roots to fix the two centering constants of an irreducible rational polynomial. -/
+namespace FormalDerivativeElementary
+open Finset
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+
+open Polynomial
+
+local instance complexSplitFact (P : ℚ[X]) : Fact ((P.map (algebraMap ℚ ℂ)).Splits) :=
+  ⟨IsAlgClosed.splits _⟩
+
+noncomputable def galoisRootShare (P : ℚ[X]) : ℕ → ℝ :=
+  fixedPointShare P.Gal (P.rootSet ℂ)
+
+theorem galoisRootShare_nonneg (P : ℚ[X]) (k : ℕ) : 0 ≤ galoisRootShare P k :=
+  fixedPointShare_nonneg _ _ _
+
+theorem galoisRootShare_moments {P : ℚ[X]} (hi : Irreducible P) :
+    (∑ k ∈ range (P.natDegree+1), galoisRootShare P k) = 1 ∧
+    (∑ k ∈ range (P.natDegree+1), (k:ℝ) * galoisRootShare P k) = 1 := by
+  have hc := card_rootSet_eq_natDegree hi.separable (IsAlgClosed.splits (P.map (algebraMap ℚ ℂ)))
+  have hn : Nonempty (P.rootSet ℂ) :=
+    Fintype.card_pos_iff.mp (hc.symm ▸ hi.natDegree_pos)
+  have ht := Polynomial.Gal.galAction_isPretransitive P ℂ hi
+  rw [← hc]
+  exact ⟨fixedPointShare_mass P.Gal (P.rootSet ℂ),
+    fixedPointShare_mean P.Gal (P.rootSet ℂ)⟩
+
+end FormalDerivativeElementary
