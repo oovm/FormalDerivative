@@ -264,3 +264,4 @@ import FormalDerivativeSzpiro.MarkedMinorPrefix
 import FormalDerivativeSzpiro.MarkedPrefixRows
 import FormalDerivativeSzpiro.MarkedPrefixJets
 import FormalDerivativeSzpiro.MarkedPrefixHeight
+import FormalDerivativeSzpiro.MarkedPrefixPrice
