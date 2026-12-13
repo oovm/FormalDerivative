@@ -8,14 +8,15 @@ set_option maxHeartbeats 1000000
 
 variable (K : Type*) [Field K] [NumberField K]
 
-theorem splitResidual_global_upper {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1)
-    (h : ¬ bandSurplus (primeBandError K) a) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 1 ≤ n → splitResidual K n ≤ C * (n:ℝ)^a := by
-  obtain ⟨D,_,N,hN⟩ := splitResidual_dyadic_upper K ha.le ha' h
+theorem band_dyadic_global_upper {a : ℝ} (ha : 0 < a) (F : ℕ → ℝ)
+    (h : ∃ D : ℝ, 0 ≤ D ∧ ∃ N : ℕ, ∀ n ≥ N, 2 ≤ n →
+      F n - F (n/2) ≤ D * (n:ℝ)^a) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 1 ≤ n → F n ≤ C * (n:ℝ)^a := by
+  obtain ⟨D,_,N,hN⟩ := h
   let q := (2:ℝ)^a
   have hq : 1 < q := Real.one_lt_rpow (by norm_num) ha
   have hq₀ := zero_lt_one.trans hq
-  let H := ∑ i ∈ range (N+2), |splitResidual K i|
+  let H := ∑ i ∈ range (N+2), |F i|
   let C := max H (q*D/(q-1))
   have hC : 0 ≤ C := (sum_nonneg (fun _ _ => abs_nonneg _)).trans (le_max_left H _)
   have hd : q*D ≤ C * (q-1) := (div_le_iff₀ (by linarith : 0 < q-1)).mp (le_max_right _ _)
@@ -25,7 +26,7 @@ theorem splitResidual_global_upper {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1)
   | ind n ih =>
     intro hn
     by_cases hsmall : n < N+2
-    · have he : |splitResidual K n| ≤ H := single_le_sum (f := fun i => |splitResidual K i|)
+    · have he : |F n| ≤ H := single_le_sum (f := fun i => |F i|)
         (fun i _ => abs_nonneg _) (mem_range.mpr hsmall)
       exact ((le_abs_self _).trans (he.trans (le_max_left H _))).trans
         (le_mul_of_one_le_right hC (Real.one_le_rpow (by exact_mod_cast hn) ha.le))
@@ -38,6 +39,11 @@ theorem splitResidual_global_upper {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1)
     apply le_of_mul_le_mul_left _ hq₀
     linarith only [mul_le_mul_of_nonneg_left hx hq₀.le, mul_le_mul_of_nonneg_left hm hq₀.le,
       mul_le_mul_of_nonneg_left hr hC, mul_le_mul_of_nonneg_right hd (Real.rpow_nonneg (Nat.cast_nonneg n) a)]
+
+theorem splitResidual_global_upper {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1)
+    (h : ¬ bandSurplus (primeBandError K) a) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 1 ≤ n → splitResidual K n ≤ C * (n:ℝ)^a :=
+  band_dyadic_global_upper ha _ (splitResidual_dyadic_upper K ha.le ha' h)
 
 theorem bandSurplus_of_unbounded_count {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1)
     (h : ∀ C : ℝ, 0 ≤ C → ∃ n : ℕ, 1 ≤ n ∧ C * (n:ℝ)^a < splitResidual K n) :
