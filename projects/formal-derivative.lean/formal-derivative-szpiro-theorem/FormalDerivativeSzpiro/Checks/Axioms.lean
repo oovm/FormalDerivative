@@ -591,3 +591,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.channel_lift
 #print axioms FieldProfile.Line.channel_slot_value
 #print axioms FieldProfile.Line.channel_curve_row
+#print axioms FieldProfile.Line.channel_block
