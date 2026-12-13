@@ -945,3 +945,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.traceSupport_neg_power
 #print axioms FieldProfile.Line.traceSupport_shift_le
 #print axioms FieldProfile.Line.nat_height_formula
+#print axioms FieldProfile.Line.cm_skew_element
+#print axioms FieldProfile.Line.splitCubic_difference
+#print axioms FieldProfile.Line.cm_shift_lower
+#print axioms FieldProfile.Line.splitCubic_lower
+#print axioms FieldProfile.Line.splitCubic_costs
