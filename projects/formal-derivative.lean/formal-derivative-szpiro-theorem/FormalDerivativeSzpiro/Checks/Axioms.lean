@@ -897,3 +897,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.complement_new_local
 #print axioms FieldProfile.Line.complement_overlap_terms
 #print axioms FieldProfile.Line.complement_overlap_bound
+#print axioms FieldProfile.Line.unsharedDepth_nonneg
+#print axioms FieldProfile.Line.unsharedDepth_disjoint
+#print axioms FieldProfile.Line.unsharedDepth_sum
+#print axioms FieldProfile.Line.disjoint_complement_depths
