@@ -783,3 +783,14 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.fresh_rational_cost
 #print axioms FieldProfile.Line.trace_escape
 #print axioms FieldProfile.Line.trace_fermat_escape
+#print axioms FieldProfile.Line.trace_two_le_one
+#print axioms FieldProfile.Line.trace_square_approx
+#print axioms FieldProfile.Line.trace_integer_lift
+#print axioms FieldProfile.Line.trace_modulus_mem
+#print axioms FieldProfile.Line.trace_minus_one_ne
+#print axioms FieldProfile.Line.trace_residue_order
+#print axioms FieldProfile.Line.trace_modulus_norm
+#print axioms FieldProfile.Line.trace_odd_divides
+#print axioms FieldProfile.Line.trace_uniform_places
+#print axioms FieldProfile.Line.trace_moving_support
+#print axioms FieldProfile.Line.trace_moving_mass
