@@ -236,3 +236,4 @@ import FormalDerivativeSzpiro.MarkedPointContact
 import FormalDerivativeSzpiro.MarkedPointContract
 import FormalDerivativeSzpiro.MarkedPointTest
 import FormalDerivativeSzpiro.MarkedPointSystem
+import FormalDerivativeSzpiro.MarkedPointLift
