@@ -48,18 +48,18 @@ theorem cover_local (P : Place K) {z : K} (hn : 1-z^2 ≠ 0) (hd : 1+z^2 ≠ 0) 
     split <;> first | exact hw | exact le_rfl
   by_cases hg : v z = 1 ∧ v (1-z) = 1
   · by_cases ha : 1 < v (1+z)⁻¹
-    · have h : firstLayer P (1+z)⁻¹ = weight P := if_pos ha
+    · have h : firstLayer P (1+z)⁻¹ = weight P := ite_eq_left ha
       linarith only [ht,hm,h,hf (1+z^2)⁻¹,hf (2:K)⁻¹]
     by_cases hb : 1 < v (1+z^2)⁻¹
-    · have h : firstLayer P (1+z^2)⁻¹ = weight P := if_pos hb
+    · have h : firstLayer P (1+z^2)⁻¹ = weight P := ite_eq_left hb
       linarith only [ht,hm,h,hf (1+z)⁻¹,hf (2:K)⁻¹]
     by_cases hc : 1 < v (2:K)⁻¹
-    · have h : firstLayer P (2:K)⁻¹ = weight P := if_pos hc
+    · have h : firstLayer P (2:K)⁻¹ = weight P := ite_eq_left hc
       linarith only [ht,hm,h,hf (1+z)⁻¹,hf (1+z^2)⁻¹]
-    have h : markedFee P (squareCover z) = 0 := if_pos (hgood hg ha hb hc)
+    have h : markedFee P (squareCover z) = 0 := ite_eq_left (hgood hg ha hb hc)
     rw [h]
     exact add_nonneg (add_nonneg (add_nonneg hm (hf _)) (hf _)) (hf _)
-  · have h : markedFee P z = weight P := if_neg hg
+  · have h : markedFee P z = weight P := ite_eq_right hg
     linarith only [ht,h,hf (1+z)⁻¹,hf (1+z^2)⁻¹,hf (2:K)⁻¹]
 
 end FormalDerivative.Szpiro.FieldProfile.Line
