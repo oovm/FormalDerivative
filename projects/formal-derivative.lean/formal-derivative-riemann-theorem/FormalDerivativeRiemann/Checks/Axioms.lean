@@ -2994,6 +2994,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.traceCharacter_mul
 #print axioms FormalDerivativeRiemann.Dedekind.traceCharacter_star
 #print axioms FormalDerivativeRiemann.Dedekind.traceCharacter_span_dense
+#print axioms FormalDerivativeRiemann.Dedekind.trace_tests_extend
+#print axioms FormalDerivativeRiemann.Dedekind.trace_period_unique
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
