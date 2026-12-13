@@ -3071,6 +3071,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.classAverage_eq_orbit
 #print axioms FormalDerivativeRiemann.Dedekind.classOrbit_hasSum
 #print axioms FormalDerivativeRiemann.Dedekind.classOrbit_reciprocal
+#print axioms FormalDerivativeRiemann.Dedekind.realPlaceProfile_axis
+#print axioms FormalDerivativeRiemann.Dedekind.complexPlaceProfile_axis
+#print axioms FormalDerivativeRiemann.Dedekind.placeDensity_product
+#print axioms FormalDerivativeRiemann.Dedekind.radialGaussian_product
+#print axioms FormalDerivativeRiemann.Dedekind.orbitProfile_place_integral
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
