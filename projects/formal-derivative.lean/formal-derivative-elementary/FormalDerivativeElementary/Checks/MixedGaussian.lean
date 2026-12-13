@@ -1,0 +1,6 @@
+import FormalDerivativeElementary.MixedGaussian
+open FormalDerivativeElementary
+#print axioms tracePhase_sum
+#print axioms archScale_pos
+#print axioms mixedGaussian_fourier
+#print axioms mixedGaussian_integrable
