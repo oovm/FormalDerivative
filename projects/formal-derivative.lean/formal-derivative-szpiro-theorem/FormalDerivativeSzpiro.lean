@@ -256,3 +256,4 @@ import FormalDerivativeSzpiro.MarkedMinorSelect
 import FormalDerivativeSzpiro.MarkedMinorSeparate
 import FormalDerivativeSzpiro.MarkedMinorHeight
 import FormalDerivativeSzpiro.MarkedMinorJet
+import FormalDerivativeSzpiro.MarkedMinorFrame

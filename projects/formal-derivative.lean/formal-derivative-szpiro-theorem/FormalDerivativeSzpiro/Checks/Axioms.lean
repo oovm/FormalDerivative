@@ -667,3 +667,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.minor_height_price
 #print axioms FieldProfile.Line.minor_jet_pair
 #print axioms FieldProfile.Line.minor_jet_zero
+#print axioms FieldProfile.Line.minor_frame_entry
+#print axioms FieldProfile.Line.minor_frame_zero
