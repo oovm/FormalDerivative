@@ -658,3 +658,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_power_budget
 #print axioms FieldProfile.Line.point_power_ratio
 #print axioms FieldProfile.Line.point_power_dimension
+#print axioms FieldProfile.Line.minor_switch

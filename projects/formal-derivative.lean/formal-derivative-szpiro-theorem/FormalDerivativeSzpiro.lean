@@ -249,3 +249,4 @@ import FormalDerivativeSzpiro.MarkedPointGrowth
 import FormalDerivativeSzpiro.MarkedPointMarked
 import FormalDerivativeSzpiro.MarkedPointScale
 import FormalDerivativeSzpiro.MarkedPointDimension
+import FormalDerivativeSzpiro.MarkedMinorSwitch
