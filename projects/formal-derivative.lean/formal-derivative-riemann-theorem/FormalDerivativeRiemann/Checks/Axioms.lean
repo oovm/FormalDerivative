@@ -3152,6 +3152,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.normInterval_integrableOn
 #print axioms FormalDerivativeRiemann.Dedekind.mangoldt_deficit_integrable
 #print axioms FormalDerivativeRiemann.Dedekind.mangoldt_deficit_compare
+#print axioms FormalDerivativeRiemann.Dedekind.mangoldtDeficit_mono
+#print axioms FormalDerivativeRiemann.Dedekind.mangoldtDeficit_near_strip_zero
+#print axioms FormalDerivativeRiemann.Dedekind.strip_bounds_of_mangoldtDeficit
+#print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_mangoldtDeficit
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
