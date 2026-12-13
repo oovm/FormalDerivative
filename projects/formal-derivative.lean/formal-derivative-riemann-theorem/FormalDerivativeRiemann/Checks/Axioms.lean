@@ -3059,6 +3059,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.fibreGaussian_principal
 #print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_principal
 #print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_class_translate
+#print axioms FormalDerivativeRiemann.Dedekind.fibreAverage_same_class
+#print axioms FormalDerivativeRiemann.Dedekind.classAverage_of_label
+#print axioms FormalDerivativeRiemann.Dedekind.classAverage_reciprocal
+#print axioms FormalDerivativeRiemann.Dedekind.classAverage_cone_hasSum
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
