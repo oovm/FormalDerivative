@@ -17,6 +17,7 @@ import FormalDerivativeSchanuel.PhaseTransfer
 import FormalDerivativeSchanuel.Positive.JetDirections
 import FormalDerivativeSchanuel.GraphRecovery
 import FormalDerivativeSchanuel.GraphPartials
+import FormalDerivativeSchanuel.GraphMixedPartial
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
@@ -267,6 +268,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.mem_graphClosure
 #print axioms FormalDerivativeSchanuel.GraphHermitian.kills_graphClosure
 #print axioms FormalDerivativeSchanuel.GraphHermitian.exists_graph_partial
+#print axioms FormalDerivativeSchanuel.GraphHermitian.reflected_apply
+#print axioms FormalDerivativeSchanuel.GraphHermitian.mixed_graph_zero
+#print axioms FormalDerivativeSchanuel.GraphHermitian.mixed_normSq
 #print axioms FormalDerivativeSchanuel.HermiteWitness.gain_order
 #print axioms FormalDerivativeSchanuel.HermiteWitness.multiplier_eq_zero
 #print axioms FormalDerivativeSchanuel.HermiteWitness.observations_isUnit
