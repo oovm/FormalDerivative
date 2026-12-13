@@ -889,3 +889,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.period_packet_bound
 #print axioms FieldProfile.Line.period_packet_unique
 #print axioms FieldProfile.Line.shared_geometric_depth_bound
+#print axioms FieldProfile.Line.integral_polynomial_value
+#print axioms FieldProfile.Line.complement_resultant_local
+#print axioms FieldProfile.Line.complement_depth_local
