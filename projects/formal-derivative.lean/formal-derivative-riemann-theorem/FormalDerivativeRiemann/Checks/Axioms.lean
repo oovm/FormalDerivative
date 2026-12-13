@@ -2962,6 +2962,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.completedZeta_residue
 #print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.constant_eq
 #print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity_exists_iff
+#print axioms FormalDerivativeRiemann.Dedekind.idealTheta_hasSum
+#print axioms FormalDerivativeRiemann.Dedekind.sum_classTheta
+#print axioms FormalDerivativeRiemann.Dedekind.classTheta_cone
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
