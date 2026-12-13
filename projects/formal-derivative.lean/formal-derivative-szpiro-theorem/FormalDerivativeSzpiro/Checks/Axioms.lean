@@ -867,3 +867,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.arch_small_unique
 #print axioms FieldProfile.Line.common_arch_degree
 #print axioms FieldProfile.Line.powerArchMass_le
+#print axioms FieldProfile.Line.uniform_prime_selection
+#print axioms FieldProfile.Line.simultaneous_old_arch_bound
