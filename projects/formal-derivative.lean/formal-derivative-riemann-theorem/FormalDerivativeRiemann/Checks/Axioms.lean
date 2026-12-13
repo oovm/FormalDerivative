@@ -2863,6 +2863,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.coset_moment_sum
 #print axioms FormalDerivativeRiemann.Dedekind.splitting_coset_means
 #print axioms FormalDerivativeRiemann.Dedekind.conjugate_generator_interval_lower
+#print axioms FormalDerivativeRiemann.Dedekind.sameGenerators_pos
+#print axioms FormalDerivativeRiemann.Dedekind.generator_theta_mean
+#print axioms FormalDerivativeRiemann.Dedekind.generator_interval_of_cosets
+#print axioms FormalDerivativeRiemann.Dedekind.generator_interval_lower
+#print axioms FormalDerivativeRiemann.Dedekind.exists_generator_interval
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
