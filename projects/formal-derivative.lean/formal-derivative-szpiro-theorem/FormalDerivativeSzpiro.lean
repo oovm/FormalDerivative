@@ -232,3 +232,4 @@ import FormalDerivativeSzpiro.MarkedPointCut
 import FormalDerivativeSzpiro.MarkedPointFrobenius
 import FormalDerivativeSzpiro.MarkedPointDivision
 import FormalDerivativeSzpiro.MarkedPointCenter
+import FormalDerivativeSzpiro.MarkedPointContact

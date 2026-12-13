@@ -635,3 +635,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_center_value
 #print axioms FieldProfile.Line.point_center_degree
 #print axioms FieldProfile.Line.point_center_frobenius
+#print axioms FieldProfile.Line.point_center_contact
