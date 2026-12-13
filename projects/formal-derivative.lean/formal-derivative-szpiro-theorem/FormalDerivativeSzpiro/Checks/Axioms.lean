@@ -823,3 +823,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.switch_of_adaptive_power
 #print axioms FieldProfile.Line.curves_of_adaptive_powers
 #print axioms FieldProfile.Line.curves_of_fixed_powers
+#print axioms FieldProfile.Line.contact_dvd_le
+#print axioms FieldProfile.Line.contact_gcd
+#print axioms FieldProfile.Line.power_contact_coprime
