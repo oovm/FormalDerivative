@@ -2952,6 +2952,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.idealTheta_bound
 #print axioms FormalDerivativeRiemann.Dedekind.idealTheta_locallyIntegrable
 #print axioms FormalDerivativeRiemann.Dedekind.idealTheta_rapid
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.all_positive
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.self_dual
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.samples
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.reflect
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.zero_iff
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.strip_line
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
