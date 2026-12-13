@@ -199,3 +199,4 @@ import FormalDerivativeSzpiro.MarkedRowFork
 import FormalDerivativeSzpiro.MarkedRowJet
 import FormalDerivativeSzpiro.MarkedRowVanish
 import FormalDerivativeSzpiro.MarkedRowDirection
+import FormalDerivativeSzpiro.MarkedRowDirectionPrice
