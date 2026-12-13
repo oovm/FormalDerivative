@@ -847,3 +847,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.prime_step_linear_or_power
 #print axioms FieldProfile.Line.depth_pos_iff
 #print axioms FieldProfile.Line.prime_step_depth
+#print axioms FieldProfile.Line.tower_depth_step
+#print axioms FieldProfile.Line.tower_depth_growth
+#print axioms FieldProfile.Line.tower_exception_unique
+#print axioms FieldProfile.Line.tower_linear_tail
