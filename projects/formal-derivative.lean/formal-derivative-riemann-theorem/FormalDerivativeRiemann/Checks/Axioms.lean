@@ -3076,6 +3076,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.placeDensity_product
 #print axioms FormalDerivativeRiemann.Dedekind.radialGaussian_product
 #print axioms FormalDerivativeRiemann.Dedekind.orbitProfile_place_integral
+#print axioms FormalDerivativeRiemann.Dedekind.mellinProduct_log_right
+#print axioms FormalDerivativeRiemann.Dedekind.mellinProduct_log_left
+#print axioms FormalDerivativeRiemann.Dedekind.mellinProduct_exp_comm
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
