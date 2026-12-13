@@ -2934,6 +2934,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.idealDilation_norm_integral
 #print axioms FormalDerivativeRiemann.Dedekind.idealDilation_mellin
 #print axioms FormalDerivativeRiemann.Dedekind.matches_of_idealDilation
+#print axioms FormalDerivativeRiemann.Dedekind.right_of_strip_zero
+#print axioms FormalDerivativeRiemann.Dedekind.pair_rich_primes_of_strip_zero
+#print axioms FormalDerivativeRiemann.Dedekind.rational_pairs_of_strip_zero
+#print axioms FormalDerivativeRiemann.Dedekind.strip_line_of_idealDilation_capacity
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
