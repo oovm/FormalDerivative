@@ -36,3 +36,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.non_descent_budget
 #print axioms FormalDerivativeCollatz.escape_window
 #print axioms FormalDerivativeCollatz.escape_unbounded_multiplier
+#print axioms FormalDerivativeCollatz.realizes_branchBlock
+#print axioms FormalDerivativeCollatz.branchBlock_separation
+#print axioms FormalDerivativeCollatz.branchBlock_injOn
