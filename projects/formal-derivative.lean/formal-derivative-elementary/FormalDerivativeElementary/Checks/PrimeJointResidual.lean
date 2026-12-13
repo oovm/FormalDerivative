@@ -1,0 +1,3 @@
+import FormalDerivativeElementary.PrimeJointResidual
+open FormalDerivativeElementary
+#print axioms PrimeDefect.joint_entropy_iff
