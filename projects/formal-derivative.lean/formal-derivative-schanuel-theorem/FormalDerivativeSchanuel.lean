@@ -29,6 +29,7 @@ import FormalDerivativeSchanuel.GraphEnergySchanuel
 import FormalDerivativeSchanuel.GraphEnergyArc
 import FormalDerivativeSchanuel.GraphEnergyInputs
 import FormalDerivativeSchanuel.GraphExpSpan
+import FormalDerivativeSchanuel.GraphConjugateCore
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
