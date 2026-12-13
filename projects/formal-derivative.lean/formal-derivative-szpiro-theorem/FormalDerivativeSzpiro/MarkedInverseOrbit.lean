@@ -34,6 +34,16 @@ theorem cm_inverse_base (K : Type*) [Field K] [NumberField K] [IsCMField K] :
   exact unbounded_inverse_pairs (IsCMField.complexConj K).toRingEquiv
     (IsCMField.complexConj_apply_apply K) ha 0
 
+theorem cm_inverse_arch {x : K} (hx : x ≠ 0) (hi : IsCMField.complexConj K x = x⁻¹)
+    (v : InfinitePlace K) : v x = 1 := by
+  have he : v x * v x = 1 := by
+    calc
+      _ = v x * v (IsCMField.complexConj K x) := by rw [IsCMField.infinitePlace_complexConj]
+      _ = 1 := by rw [hi,← map_mul,mul_inv_cancel₀ hx,map_one]
+  have hv : 0 < v x := v.val.pos hx
+  have hf : (v x - 1) * (v x + 1) = 0 := by nlinarith only [he]
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hf).resolve_right (by positivity))
+
 theorem cm_inverse_mass {x : K} (hx : x ≠ 0) (hi : IsCMField.complexConj K x = x⁻¹)
     (hh : 0 < logHeight₁ x) :
     x ≠ IsCMField.complexConj K x ∧ x+1 ≠ 0 ∧
@@ -46,15 +56,7 @@ theorem cm_inverse_mass {x : K} (hx : x ≠ 0) (hi : IsCMField.complexConj K x =
     intro he
     have hm : x = -1 := eq_neg_of_add_eq_zero_left he
     exact hn (by simp [hm])
-  have harch (v : InfinitePlace K) : v x = 1 := by
-    have he : v x * v x = 1 := by
-      calc
-        _ = v x * v (IsCMField.complexConj K x) := by rw [IsCMField.infinitePlace_complexConj]
-        _ = 1 := by rw [hi,← map_mul,mul_inv_cancel₀ hx,map_one]
-    have hv : 0 < v x := v.val.pos hx
-    have hf : (v x - 1) * (v x + 1) = 0 := by nlinarith only [he]
-    exact sub_eq_zero.mp ((mul_eq_zero.mp hf).resolve_right (by positivity))
-  have h := inverse_drop_mass hx hs harch
+  have h := inverse_drop_mass hx hs (cm_inverse_arch hx hi)
   rw [movingSupport_inv hx hs] at h
   exact ⟨hn,hs,by rw [hi]; linarith only [h]⟩
 
