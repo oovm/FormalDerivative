@@ -2943,6 +2943,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.normExponential_mellin
 #print axioms FormalDerivativeRiemann.Dedekind.realPlaceProfile_mellin
 #print axioms FormalDerivativeRiemann.Dedekind.complexPlaceProfile_mellin
+#print axioms FormalDerivativeRiemann.Dedekind.signatureProfile_mellin
+#print axioms FormalDerivativeRiemann.Dedekind.archProfile_mellin
+#print axioms FormalDerivativeRiemann.Dedekind.idealArchProfile_mellin
+#print axioms FormalDerivativeRiemann.Dedekind.matches_of_archProfile
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
