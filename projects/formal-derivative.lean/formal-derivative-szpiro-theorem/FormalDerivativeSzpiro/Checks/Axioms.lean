@@ -655,3 +655,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_table_log
 #print axioms FieldProfile.Line.point_paid_growth
 #print axioms FieldProfile.Line.point_marked_fork
+#print axioms FieldProfile.Line.point_power_budget
+#print axioms FieldProfile.Line.point_power_ratio
