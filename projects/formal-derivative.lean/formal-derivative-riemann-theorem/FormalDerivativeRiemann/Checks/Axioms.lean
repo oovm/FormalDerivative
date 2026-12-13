@@ -3177,6 +3177,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_nested_loss
 #print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_cube_loss
 #print axioms FormalDerivativeRiemann.Dedekind.degreeOneSum_eventually_gt
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogSum_cube_lower
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogSum_cubic_sharp
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
