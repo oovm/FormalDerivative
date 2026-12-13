@@ -936,3 +936,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.inverse_credit_bound
 #print axioms FieldProfile.Line.inverse_single_credit_gap
 #print axioms FieldProfile.Line.cm_fourth_single_credit_fails
+#print axioms FieldProfile.Line.support_of_one_layer_transport
+#print axioms FieldProfile.Line.cm_support_of_one_layer
+#print axioms FieldProfile.Line.cm_bad_moved_place
+#print axioms FieldProfile.Line.drop_on_orbit
