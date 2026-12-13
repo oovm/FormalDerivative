@@ -627,3 +627,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_index_ratio
 #print axioms FieldProfile.Line.point_dimension_gap
 #print axioms FieldProfile.Line.point_later_read
+#print axioms FieldProfile.Line.point_cut_coeff
+#print axioms FieldProfile.Line.point_cut_degree
