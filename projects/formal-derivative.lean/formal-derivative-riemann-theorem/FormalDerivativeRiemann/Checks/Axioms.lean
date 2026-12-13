@@ -3051,6 +3051,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.traceVolume_principal
 #print axioms FormalDerivativeRiemann.Dedekind.principalLatticeEquiv_apply
 #print axioms FormalDerivativeRiemann.Dedekind.idealSum_principal
+#print axioms FormalDerivativeRiemann.Dedekind.sum_placeLog
+#print axioms FormalDerivativeRiemann.Dedekind.logFibre_displace
+#print axioms FormalDerivativeRiemann.Dedekind.archAxes_displace
+#print axioms FormalDerivativeRiemann.Dedekind.fibreScale_principal
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
