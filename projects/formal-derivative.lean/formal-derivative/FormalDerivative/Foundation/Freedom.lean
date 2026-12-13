@@ -25,6 +25,19 @@ end LogMap
 
 namespace Freedom
 open Module LinearMap
+
+/-- The target is constant on each attained fiber of the observation.
+The domain is the set of admissible candidates, not a larger ambient set. -/
+def Determines {X Y Z : Type*} (observe : X → Y) (target : X → Z) : Prop :=
+  ∀ ⦃x y⦄, observe x = observe y → target x = target y
+
+/-- Losing information at any intermediate representation cannot be repaired
+by further processing that representation alone. -/
+theorem Determines.trans {X Y Z : Type*} {f : X → Y} {g : X → Z}
+    {T : Type*} {h : X → T} (hfg : Determines f g) (hgh : Determines g h) :
+    Determines f h :=
+  fun _ _ he => hgh (hfg he)
+
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
   [AddCommGroup W] [Module K W]
 
