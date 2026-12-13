@@ -2925,6 +2925,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.completedZeta_differentiable
 #print axioms FormalDerivativeRiemann.Dedekind.completedZeta_zero_iff
 #print axioms FormalDerivativeRiemann.Dedekind.completedZeta_zero_iff_readout
+#print axioms FormalDerivativeRiemann.Dedekind.matchesIdealSeries.continue_strip
+#print axioms FormalDerivativeRiemann.Dedekind.matchesIdealSeries.reflect
+#print axioms FormalDerivativeRiemann.Dedekind.matchesIdealSeries.zero_iff
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
