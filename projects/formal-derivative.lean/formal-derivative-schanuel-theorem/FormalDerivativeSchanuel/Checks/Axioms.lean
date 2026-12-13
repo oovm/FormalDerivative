@@ -280,6 +280,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.mixed_graph_zero
 #print axioms FormalDerivativeSchanuel.GraphHermitian.mixed_normSq
 #print axioms FormalDerivativeSchanuel.GraphHermitian.energy_partial_zero
+#print axioms FormalDerivativeSchanuel.GraphHermitian.energy_delete_free
+#print axioms FormalDerivativeSchanuel.GraphHermitian.energy_over_subset
 #print axioms FormalDerivativeSchanuel.GraphHermitian.energy_delete
 #print axioms FormalDerivativeSchanuel.GraphHermitian.energy_over_common
 #print axioms FormalDerivativeSchanuel.GraphHermitian.algebraic_of_empty_support

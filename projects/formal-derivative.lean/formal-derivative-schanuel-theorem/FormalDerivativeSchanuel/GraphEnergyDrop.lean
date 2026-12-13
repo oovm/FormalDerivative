@@ -27,19 +27,18 @@ theorem energy_partial_zero (D : Derivation ℤ ℂ ℂ)
   exact Complex.normSq_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg
     (fun j _ => Complex.normSq_nonneg (D (x j)))).mp hreal i (Finset.mem_univ i))
 
-theorem energy_delete (hi : (matroid ℚ ℂ).Indep (S ∪ conj '' S))
+theorem energy_delete_free
     (hx : ∀ i, x i ∈ graphClosure S) (hw : w ∈ graphClosure S) (hv : v ∈ graphClosure S)
-    (he : ∑ i, x i * conj (x i) = w + conj v) {s : ℂ} (hs : s ∈ S) (hns : s ∉ conj '' S)
+    (he : ∑ i, x i * conj (x i) = w + conj v) {s : ℂ} (hs : s ∈ S)
+    (hfree : s ∉ graphClosure ((S \ {s}) ∪ conj '' S))
     (i : ι) : x i ∈ graphClosure (S \ {s}) := by
-  obtain ⟨D,hd,hkill⟩ := exists_graph_partial
-    (hi.notMem_closure_sdiff_of_mem (show s ∈ S ∪ conj '' S from .inl hs))
-  have hbar (a : ℂ) (ha : a ∈ S) : D (conj a) = 0 := by
-    have hmem : conj a ∈ conj '' S := ⟨a,ha,rfl⟩
-    exact hkill _ ⟨.inr hmem,fun e => hns ((Set.mem_singleton_iff.mp e) ▸ hmem)⟩
+  obtain ⟨D,hd,hkill⟩ := exists_graph_partial hfree
+  have hbar (a : ℂ) (ha : a ∈ S) : D (conj a) = 0 :=
+    hkill _ (.inr ⟨a,ha,rfl⟩)
   have hdir (a : ℂ) (ha : a ∈ S) : D a = 0 ∨ D a = 1 := by
     by_cases h : a = s
     · exact .inr (h.symm ▸ hd)
-    exact .inl (hkill _ ⟨.inl ha,h⟩)
+    exact .inl (hkill _ (.inl ⟨ha,h⟩))
   have hzero := energy_partial_zero D hbar hdir hx hw hv he i
   by_contra hn
   have hmem : x i ∈ graphClosure (insert s (S \ {s})) := by
@@ -50,7 +49,15 @@ theorem energy_delete (hi : (matroid ℚ ℂ).Indep (S ∪ conj '' S))
     refine kills_graphClosure D (fun a ha => ?_) hs'
     rcases ha with rfl | ha
     · exact hzero
-    · exact hkill _ ⟨.inl ha.1,ha.2⟩
+    · exact hkill _ (.inl ha)
   exact zero_ne_one (hk.symm.trans hd)
+
+theorem energy_delete (hi : (matroid ℚ ℂ).Indep (S ∪ conj '' S))
+    (hx : ∀ i, x i ∈ graphClosure S) (hw : w ∈ graphClosure S) (hv : v ∈ graphClosure S)
+    (he : ∑ i, x i * conj (x i) = w + conj v) {s : ℂ} (hs : s ∈ S) (hns : s ∉ conj '' S)
+    (i : ι) : x i ∈ graphClosure (S \ {s}) := by
+  refine energy_delete_free hx hw hv he hs (fun h => ?_) i
+  apply hi.notMem_closure_sdiff_of_mem (show s ∈ S ∪ conj '' S from .inl hs)
+  exact (matroid ℚ ℂ).closure_subset_closure (by grind) h
 
 end FormalDerivativeSchanuel.GraphHermitian
