@@ -24,6 +24,10 @@ noncomputable def galoisRootShare (P : ℚ[X]) : ℕ → ℝ :=
 theorem galoisRootShare_nonneg (P : ℚ[X]) (k : ℕ) : 0 ≤ galoisRootShare P k :=
   fixedPointShare_nonneg _ _ _
 
+theorem galoisRootShare_pos {P : ℚ[X]} (g : P.Gal) :
+    0 < galoisRootShare P (Nat.card (MulAction.fixedBy (P.rootSet ℂ) g)) :=
+  fixedPointShare_pos P.Gal (P.rootSet ℂ) g
+
 theorem galoisRootShare_moments {P : ℚ[X]} (hi : Irreducible P) :
     (∑ k ∈ range (P.natDegree+1), galoisRootShare P k) = 1 ∧
     (∑ k ∈ range (P.natDegree+1), (k:ℝ) * galoisRootShare P k) = 1 := by
