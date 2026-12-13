@@ -2868,6 +2868,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.generator_interval_of_cosets
 #print axioms FormalDerivativeRiemann.Dedekind.generator_interval_lower
 #print axioms FormalDerivativeRiemann.Dedekind.exists_generator_interval
+#print axioms FormalDerivativeRiemann.Dedekind.generatorLogWeight_mem
+#print axioms FormalDerivativeRiemann.Dedekind.generatorLogWeight_interval
+#print axioms FormalDerivativeRiemann.Dedekind.channelMultiplicity_generators
+#print axioms FormalDerivativeRiemann.Dedekind.channel_generator_average
+#print axioms FormalDerivativeRiemann.Dedekind.generatorWindowExcess_eq
+#print axioms FormalDerivativeRiemann.Dedekind.channelExcess_generator_reconstruct
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
