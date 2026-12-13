@@ -3086,6 +3086,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.logSection_step_integrable
 #print axioms FormalDerivativeRiemann.Dedekind.logSection_step
 #print axioms FormalDerivativeRiemann.Dedekind.logSection_empty
+#print axioms FormalDerivativeRiemann.Dedekind.realAxes_remove
+#print axioms FormalDerivativeRiemann.Dedekind.complexAxes_remove
+#print axioms FormalDerivativeRiemann.Dedekind.logSection_iterate
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
