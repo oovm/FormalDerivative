@@ -926,3 +926,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.markDrop_inv
 #print axioms FieldProfile.Line.movingSupport_inv
 #print axioms FieldProfile.Line.inverse_drop_mass
+#print axioms FieldProfile.Line.chartRad_pos_power
+#print axioms FieldProfile.Line.cm_inverse_base
+#print axioms FieldProfile.Line.cm_inverse_mass
+#print axioms FieldProfile.Line.cm_inverse_orbit
