@@ -13,7 +13,7 @@ set_option maxHeartbeats 850000
 
 variable {K : Type*} [Field K] [NumberField K]
 
-private theorem eval_natAbs_power (P : ℤ[X]) :
+theorem eval_natAbs_power (P : ℤ[X]) :
     ∃ D : ℕ, ∀ H : ℕ, 2 ≤ H → ∀ k : ℤ, k.natAbs ≤ H → (P.eval k).natAbs ≤ H ^ D := by
   induction P using Polynomial.induction_on' with
   | add P Q hP hQ =>
