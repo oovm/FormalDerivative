@@ -955,3 +955,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.fourth_chord_upper
 #print axioms FieldProfile.Line.high_peak_bound
 #print axioms FieldProfile.Line.fourth_signed_upper
+#print axioms FieldProfile.Line.splitCubic_signed_sum
+#print axioms FieldProfile.Line.transport_double_credit_lower
