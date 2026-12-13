@@ -679,3 +679,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.prefix_jets_step
 #print axioms FieldProfile.Line.prefix_jets_finite
 #print axioms FieldProfile.Line.prefix_jet_zero
+#print axioms FieldProfile.Line.minor_jet_height
+#print axioms FieldProfile.Line.node_jet_height
