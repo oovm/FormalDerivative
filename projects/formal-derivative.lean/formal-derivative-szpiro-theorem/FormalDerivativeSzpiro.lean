@@ -271,3 +271,6 @@ import FormalDerivativeSzpiro.MarkedPrefixMarked
 import FormalDerivativeSzpiro.MarkedRankDemand
 import FormalDerivativeSzpiro.MarkedPrefixCumulative
 import FormalDerivativeSzpiro.MarkedCumulativeHit
+import FormalDerivativeSzpiro.MarkedAxisColumn
+import FormalDerivativeSzpiro.MarkedAxisPrefix
+import FormalDerivativeSzpiro.MarkedAxisBatch

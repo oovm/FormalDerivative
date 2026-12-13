@@ -691,3 +691,9 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.rankDemand_total
 #print axioms FieldProfile.Line.prefix_cumulative
 #print axioms FieldProfile.Line.prefix_cumulative_hit
+#print axioms FieldProfile.Line.axis_select
+#print axioms FieldProfile.Line.axis_normalize
+#print axioms FieldProfile.Line.axis_height
+#print axioms FieldProfile.Line.axis_cost
+#print axioms FieldProfile.Line.axis_prefix_hit
+#print axioms FieldProfile.Line.axis_batch
