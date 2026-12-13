@@ -632,3 +632,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_cut_monomial
 #print axioms FieldProfile.Line.point_cut_frobenius
 #print axioms FieldProfile.Line.point_index_division
+#print axioms FieldProfile.Line.point_center_value
+#print axioms FieldProfile.Line.point_center_degree
+#print axioms FieldProfile.Line.point_center_frobenius
