@@ -3105,6 +3105,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.continuedZeta_strip_zero_iff
 #print axioms FormalDerivativeRiemann.Dedekind.off_line_pair_rich_primes
 #print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_endpoint_bounds
+#print axioms FormalDerivativeRiemann.Dedekind.generator_prime_total
+#print axioms FormalDerivativeRiemann.Dedekind.generator_endpoint_total
+#print axioms FormalDerivativeRiemann.Dedekind.rational_endpoint_total
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
