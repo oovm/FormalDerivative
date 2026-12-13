@@ -801,3 +801,11 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.ProductSupportBound
 #print axioms FieldProfile.Line.trace_iff_product_support
 #print axioms FieldProfile.Line.curves_of_product_support
+#print axioms FieldProfile.Line.trace_fourth_unit
+#print axioms FieldProfile.Line.trace_layer_pair
+#print axioms FieldProfile.Line.trace_fourth_fee
+#print axioms FieldProfile.Line.trace_fourth_budget
+#print axioms FieldProfile.Line.FourthPointBound
+#print axioms FieldProfile.Line.product_iff_fourth
+#print axioms FieldProfile.Line.curves_of_fourth_points
+#print axioms FieldProfile.Line.fourth_obstruction
