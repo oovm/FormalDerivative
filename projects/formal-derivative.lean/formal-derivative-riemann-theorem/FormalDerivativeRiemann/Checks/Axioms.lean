@@ -2859,6 +2859,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.place_interval_lower_of_cosets
 #print axioms FormalDerivativeRiemann.Dedekind.coset_fixed_linear
 #print axioms FormalDerivativeRiemann.Dedekind.coset_prime_eq_linear
+#print axioms FormalDerivativeRiemann.Dedekind.coset_moment_reference
+#print axioms FormalDerivativeRiemann.Dedekind.coset_moment_sum
+#print axioms FormalDerivativeRiemann.Dedekind.splitting_coset_means
+#print axioms FormalDerivativeRiemann.Dedekind.conjugate_generator_interval_lower
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
