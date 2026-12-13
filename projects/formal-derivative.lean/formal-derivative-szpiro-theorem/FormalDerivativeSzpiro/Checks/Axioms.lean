@@ -596,3 +596,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.forward_marked_price
 #print axioms FieldProfile.Line.forward_marked_fork
 #print axioms FieldProfile.Line.row_peak_upper
+#print axioms FieldProfile.Line.row_test_entry
+#print axioms FieldProfile.Line.row_test_height
