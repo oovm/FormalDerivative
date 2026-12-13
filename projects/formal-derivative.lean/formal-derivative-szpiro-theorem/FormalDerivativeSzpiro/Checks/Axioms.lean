@@ -950,3 +950,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.cm_shift_lower
 #print axioms FieldProfile.Line.splitCubic_lower
 #print axioms FieldProfile.Line.splitCubic_costs
+#print axioms FieldProfile.Line.fourth_separation
+#print axioms FieldProfile.Line.splitCubic_regular
