@@ -3131,6 +3131,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.permutationResidue_real_neg
 #print axioms FormalDerivativeRiemann.Dedekind.permutation_deficit_interval
 #print axioms FormalDerivativeRiemann.Dedekind.linearGaussian_deficit_near_right_zero
+#print axioms FormalDerivativeRiemann.Dedekind.linearSharp_deficit_integrable
+#print axioms FormalDerivativeRiemann.Dedekind.linearSharp_deficit_bound
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
