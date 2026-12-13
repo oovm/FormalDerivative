@@ -1,0 +1,4 @@
+import FormalDerivativeElementary.MangoldtCubic
+
+#print axioms FormalDerivativeElementary.psi_after_squares
+#print axioms FormalDerivativeElementary.mangoldt_remainder_bound
