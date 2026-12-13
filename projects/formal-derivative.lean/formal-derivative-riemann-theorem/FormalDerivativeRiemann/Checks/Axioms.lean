@@ -3149,6 +3149,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.normInterval_primes
 #print axioms FormalDerivativeRiemann.Dedekind.mangoldtSum_split
 #print axioms FormalDerivativeRiemann.Dedekind.mangoldtSum_sqrt_error
+#print axioms FormalDerivativeRiemann.Dedekind.normInterval_integrableOn
+#print axioms FormalDerivativeRiemann.Dedekind.mangoldt_deficit_integrable
+#print axioms FormalDerivativeRiemann.Dedekind.mangoldt_deficit_compare
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
