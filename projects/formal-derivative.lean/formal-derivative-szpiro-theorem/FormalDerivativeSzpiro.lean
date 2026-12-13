@@ -278,3 +278,4 @@ import FormalDerivativeSzpiro.MarkedPrimeControl
 import FormalDerivativeSzpiro.MarkedPythagorean
 import FormalDerivativeSzpiro.MarkedSquareEquivalence
 import FormalDerivativeSzpiro.MarkedTraceControl
+import FormalDerivativeSzpiro.MarkedTraceTower
