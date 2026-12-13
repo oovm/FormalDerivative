@@ -3659,6 +3659,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.trimmed_prime_reindex
 #print axioms FormalDerivativeRiemann.Dedekind.trimmed_prime_comparison
 #print axioms FormalDerivativeRiemann.Dedekind.smoothPrimeBand.choose_trimmed_lifts
+#print axioms FormalDerivativeRiemann.Dedekind.commonPrimeSample
+#print axioms FormalDerivativeRiemann.Dedekind.commonPrimeSample_card
+#print axioms FormalDerivativeRiemann.Dedekind.commonPrimeSample_covers
+#print axioms FormalDerivativeRiemann.Dedekind.commonPrimeSample_bounds
+#print axioms FormalDerivativeRiemann.Dedekind.smoothPrimeBand.choose_sample_lifts
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_analytic
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_series
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedInverse_mean
