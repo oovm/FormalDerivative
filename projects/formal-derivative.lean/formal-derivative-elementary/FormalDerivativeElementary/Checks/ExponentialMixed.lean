@@ -1,0 +1,7 @@
+import FormalDerivativeElementary.ExponentialPositiveInterval
+
+#print axioms FormalDerivativeElementary.expReadout_reverse_nonneg
+#print axioms FormalDerivativeElementary.expReadout_positive_peak_nonneg
+#print axioms FormalDerivativeElementary.expReadout_positive_interval_nonneg
+#print axioms FormalDerivativeElementary.expReadout_positive_peak
+#print axioms FormalDerivativeElementary.expReadout_positive_interval
