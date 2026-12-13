@@ -2892,6 +2892,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.prime_endpoint_excess_of_right_zero
 #print axioms FormalDerivativeRiemann.Dedekind.primeEndpointCapacity.excludes
 #print axioms FormalDerivativeRiemann.Dedekind.no_right_zero_of_endpoint_capacity
+#print axioms FormalDerivativeRiemann.Dedekind.generatorLogWeight_prime
+#print axioms FormalDerivativeRiemann.Dedekind.primeEndpoint_bad_mass
+#print axioms FormalDerivativeRiemann.Dedekind.mem_supportingEndpoints
+#print axioms FormalDerivativeRiemann.Dedekind.supportingEndpoints_mass
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
