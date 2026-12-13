@@ -27,8 +27,7 @@ theorem normInverse_derivation :
       Real.log_mul (by exact_mod_cast ha) (by exact_mod_cast hb),ofReal_add]
   have h₁ : FormalDerivative.convolutionDerivation ℓ (1 : ArithmeticFunction ℂ) = 0 := by
     ext n
-    by_cases hn : n = 1 <;> simp [FormalDerivative.convolutionDerivation,ℓ,hn,
-      ArithmeticFunction.one_apply]
+    by_cases hn : n = 1 <;> simp [FormalDerivative.convolutionDerivation,ℓ,hn]
   have h := FormalDerivative.convolutionDerivation_mul ℓ hlog (normCount K) (normInverse K)
   rw [(normCount_inverse K).1,h₁] at h
   have he : FormalDerivative.convolutionDerivation ℓ (normCount K) * normInverse K =
@@ -43,6 +42,6 @@ theorem normInverse_divisor_sum (n : ℕ) :
     Complex.log n * normInverse K n =
       -(∑ x ∈ n.divisorsAntidiagonal, normMangoldt K x.1 * normInverse K x.2) := by
   change FormalDerivative.convolutionDerivation (fun n => Complex.log n) (normInverse K) n = _
-  rw [normInverse_derivation,ArithmeticFunction.neg_apply,ArithmeticFunction.mul_apply]
+  rw [normInverse_derivation,_root_.neg_apply,ArithmeticFunction.mul_apply]
 
 end FormalDerivativeRiemann.Dedekind
