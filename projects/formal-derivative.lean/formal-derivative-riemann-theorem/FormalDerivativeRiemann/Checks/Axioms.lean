@@ -3160,6 +3160,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.earlierFactors_before
 #print axioms FormalDerivativeRiemann.Dedekind.normCount_log_split
 #print axioms FormalDerivativeRiemann.Dedekind.idealLogMass_split
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_nonneg
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_bound
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_exact
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_prime
+#print axioms FormalDerivativeRiemann.Dedekind.pairLogWeight_square
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
