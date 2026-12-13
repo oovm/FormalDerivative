@@ -662,3 +662,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.minor_expansion_cost
 #print axioms FieldProfile.Line.minor_place_sum
 #print axioms FieldProfile.Line.minor_switch_price
+#print axioms FieldProfile.Line.minor_select

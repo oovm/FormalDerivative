@@ -252,3 +252,4 @@ import FormalDerivativeSzpiro.MarkedPointDimension
 import FormalDerivativeSzpiro.MarkedMinorSwitch
 import FormalDerivativeSzpiro.MarkedMinorCost
 import FormalDerivativeSzpiro.MarkedMinorPrice
+import FormalDerivativeSzpiro.MarkedMinorSelect
