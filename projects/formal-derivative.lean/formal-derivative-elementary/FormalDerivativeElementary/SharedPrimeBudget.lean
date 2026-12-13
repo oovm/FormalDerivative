@@ -62,4 +62,29 @@ theorem shared_balance_iff {a b : ℕ} (hw : 0 < a+b) (r : ℝ) :
     exact ⟨fun _ => -1, fun _ => by simpa using hr, by simp [corrected],
       by simp [corrected], by simp [corrected]⟩
 
+/-- Even approximate balance costs a positive fraction of the output scale.
+Only the correction on the isolated coordinate is needed. -/
+theorem shared_residual {a b : ℕ} (hw : 0 < a+b) (t : ℕ → ℝ)
+    {r : ℝ} (ht : |t 2| ≤ r) :
+    (1-r) * (2 * ((a+b : ℕ) : ℝ) * Real.log 2) ≤
+      |corrected t a (b+(a+b))| + |corrected t a b| + |corrected t b (a+b)| := by
+  have hlo : 1-r ≤ 1+t 2 := by linarith [(abs_le.mp ht).1]
+  have hpos : 0 < 2 * ((a+b : ℕ) : ℝ) * Real.log 2 :=
+    mul_pos (mul_pos two_pos (by exact_mod_cast hw)) (Real.log_pos (by norm_num))
+  refine (mul_le_mul_of_nonneg_right hlo hpos.le).trans ?_
+  rw [← corrected_three_rows t hw, sub_eq_add_neg]
+  exact add_le_add (add_le_add (le_abs_self _) (neg_le_abs _)) (le_abs_self _)
+
+theorem shared_normalized_obstruction {a b : ℕ} (hw : 0 < a+b) (t : ℕ → ℝ)
+    {r δ : ℝ} (ht : |t 2| ≤ r) (hd : 0 ≤ δ)
+    (h₁ : |corrected t a b| ≤ δ * ((a+b : ℕ) : ℝ))
+    (h₂ : |corrected t b (a+b)| ≤ δ * ((b+(a+b) : ℕ) : ℝ))
+    (h₃ : |corrected t a (b+(a+b))| ≤ δ * ((a+(b+(a+b)) : ℕ) : ℝ)) :
+    2 / 5 * (1-r) * Real.log 2 ≤ δ := by
+  have h := (shared_residual hw t ht).trans (add_le_add (add_le_add h₃ h₁) h₂)
+  push_cast at h
+  have hp : 0 < (a : ℝ) + b := by exact_mod_cast hw
+  apply (mul_le_mul_iff_left₀ hp).mp
+  linarith only [h, mul_nonneg hd (Nat.cast_nonneg a : 0 ≤ (a : ℝ))]
+
 end FormalDerivativeElementary.PrimeDefect

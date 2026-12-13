@@ -4,3 +4,5 @@ open FormalDerivativeElementary.PrimeDefect
 #print axioms local_three_rows
 #print axioms corrected_three_rows
 #print axioms shared_balance_iff
+#print axioms shared_residual
+#print axioms shared_normalized_obstruction
