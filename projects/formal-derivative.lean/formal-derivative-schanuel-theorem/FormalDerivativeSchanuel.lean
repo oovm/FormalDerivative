@@ -34,6 +34,7 @@ import FormalDerivativeSchanuel.GraphEnergyDescent
 import FormalDerivativeSchanuel.GraphRankCeiling
 import FormalDerivativeSchanuel.GraphRankTest
 import FormalDerivativeSchanuel.GraphFailureCore
+import FormalDerivativeSchanuel.GraphCoordinateExchange
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
