@@ -1,4 +1,5 @@
 import FormalDerivativeRiemann.DedekindLinearIntegral
+import FormalDerivativeRiemann.DedekindLinearScales
 
 /-! A degree-one prime weight is the corresponding logarithmic derivative
 coefficient with its convergent correction. Reflection preserves the same

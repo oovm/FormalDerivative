@@ -1,4 +1,5 @@
 import FormalDerivativeRiemann.DedekindLinearSharp
+import FormalDerivativeRiemann.DedekindFixedEndpoint
 
 /-! The degree-one contribution to the logarithmic derivative already
 detects the original zero. The sign is free, but neither the field nor

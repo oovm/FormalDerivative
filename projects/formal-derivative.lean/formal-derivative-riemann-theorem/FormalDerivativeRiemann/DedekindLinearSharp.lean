@@ -1,4 +1,5 @@
-import FormalDerivativeRiemann.DedekindFixedEndpoint
+import FormalDerivativeRiemann.DedekindLinearContinuation
+import FormalDerivativeRiemann.DedekindFrobFiniteCut
 import FormalDerivativeElementary.NormalWindowDeficit
 
 /-! Keep all degree-one prime ideals of K on the half-open interval.

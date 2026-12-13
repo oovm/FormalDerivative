@@ -1,4 +1,4 @@
-import FormalDerivativeRiemann.DedekindLinearScales
+import FormalDerivativeRiemann.DedekindLinearSharp
 import FormalDerivativeElementary.NormalWindowL1
 
 /-! On bounded sets the sharp sum is a finite sum of step functions.
