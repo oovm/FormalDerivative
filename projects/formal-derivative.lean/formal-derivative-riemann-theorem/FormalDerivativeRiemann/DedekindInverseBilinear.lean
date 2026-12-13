@@ -20,7 +20,7 @@ theorem inversePrefix_sum {U N : ℕ} (hu : U ≤ N) (f : ℕ → ℂ) :
       intro i hi hout
       have h : ¬ i ≤ U := fun h => hout (mem_Icc.mpr ⟨(mem_Icc.mp hi).1,h⟩)
       simp [inversePrefix_apply,h])]
-  exact sum_congr rfl fun i hi => by rw [inversePrefix_apply,if_pos (mem_Icc.mp hi).2]
+  exact sum_congr rfl fun i hi => by rw [inversePrefix_apply,ite_eq_left (mem_Icc.mp hi).2]
 
 theorem inversePrefix_convolution_sum {U N : ℕ} (hu : U ≤ N) (f : ArithmeticFunction ℂ) :
     ∑ n ∈ Icc 1 N, (inversePrefix K U * f) n =

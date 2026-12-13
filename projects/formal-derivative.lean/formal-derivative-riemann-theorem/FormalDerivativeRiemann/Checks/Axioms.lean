@@ -3055,6 +3055,15 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedInverse_nat_mean
 #print axioms FormalDerivativeRiemann.Dedekind.inversePartial_mean
 #print axioms FormalDerivativeRiemann.Dedekind.inversePartial_mean_three_quarters
+#print axioms FormalDerivativeRiemann.Dedekind.inversePrefix_apply
+#print axioms FormalDerivativeRiemann.Dedekind.inverseTail_square_vanish
+#print axioms FormalDerivativeRiemann.Dedekind.inversePrefix_reconstruct
+#print axioms FormalDerivativeRiemann.Dedekind.inversePrefix_sum
+#print axioms FormalDerivativeRiemann.Dedekind.inversePrefix_convolution_sum
+#print axioms FormalDerivativeRiemann.Dedekind.inversePartial_sqrt
+#print axioms FormalDerivativeRiemann.Dedekind.inversePartial_short
+#print axioms FormalDerivativeRiemann.Dedekind.inverseBilinear_exceeds
+#print axioms FormalDerivativeRiemann.Dedekind.inverseBilinear_three_quarters
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_analytic
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_series
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedInverse_mean
