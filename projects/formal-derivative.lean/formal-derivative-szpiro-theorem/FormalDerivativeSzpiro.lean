@@ -200,3 +200,4 @@ import FormalDerivativeSzpiro.MarkedRowJet
 import FormalDerivativeSzpiro.MarkedRowVanish
 import FormalDerivativeSzpiro.MarkedRowDirection
 import FormalDerivativeSzpiro.MarkedRowDirectionPrice
+import FormalDerivativeSzpiro.MarkedRowTriangular
