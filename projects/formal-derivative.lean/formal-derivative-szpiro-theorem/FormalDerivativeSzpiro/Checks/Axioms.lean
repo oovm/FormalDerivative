@@ -901,3 +901,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.unsharedDepth_disjoint
 #print axioms FieldProfile.Line.unsharedDepth_sum
 #print axioms FieldProfile.Line.disjoint_complement_depths
+#print axioms FieldProfile.Line.transported_order
+#print axioms FieldProfile.Line.transported_peak
+#print axioms FieldProfile.Line.transported_finite_peak
+#print axioms FieldProfile.Line.transported_finite_loss
