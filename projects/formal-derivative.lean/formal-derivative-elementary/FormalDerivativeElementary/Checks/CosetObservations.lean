@@ -1,0 +1,10 @@
+import FormalDerivativeElementary.CosetObservations
+
+open FormalDerivativeElementary
+#print axioms fixedBy_same_generators
+#print axioms cosetMoment_eq
+#print axioms subgroupMass_split
+#print axioms generatorMass_determined
+#print axioms fixedMoment_determined
+#print axioms cosetMoment_iff_generatorMass
+#print axioms element_determined_of_generators_conjugate
