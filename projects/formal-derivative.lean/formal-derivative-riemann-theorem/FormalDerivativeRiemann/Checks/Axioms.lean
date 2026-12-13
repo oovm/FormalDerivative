@@ -3172,6 +3172,12 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.bandRadius_le
 #print axioms FormalDerivativeRiemann.Dedekind.primeBand_shift
 #print axioms FormalDerivativeRiemann.Dedekind.primeBand_persistent
+#print axioms FormalDerivativeRiemann.Dedekind.rational_linear_one
+#print axioms FormalDerivativeRiemann.Dedekind.complementBand_formula
+#print axioms FormalDerivativeRiemann.Dedekind.ordinary_deficit_rectangle
+#print axioms FormalDerivativeRiemann.Dedekind.ordinary_deficit_bound
+#print axioms FormalDerivativeRiemann.Dedekind.complementBand_transfer
+#print axioms FormalDerivativeRiemann.Dedekind.bandSurplus_trichotomy
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_analytic
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_series
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedInverse_mean
