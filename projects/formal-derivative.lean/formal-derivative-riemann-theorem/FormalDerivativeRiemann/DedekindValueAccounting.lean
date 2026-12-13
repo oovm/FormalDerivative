@@ -31,7 +31,7 @@ theorem valuationHit_eq (S : Finset ℕ) (w : ℕ → ℝ) (a : ℤ) :
   · simp [ha,valuationHit,firstHit_zero,extraHit]
   have h := value_factor_split S w ha
   rw [← sum_filter_add_sum_filter_not _ (fun p => p ∈ S)] at h
-  rw [valuationHit,if_neg ha]
+  rw [valuationHit,ite_eq_right ha]
   exact add_right_cancel h
 
 theorem valueWindow_exact (P : ℤ[X]) (c : ℝ) (n : ℕ) :
@@ -47,6 +47,6 @@ theorem value_log_with_zero (S : Finset ℕ) (a : ℤ) :
       valuationHit S (fun p => Real.log p) a + outsideHit S (fun p => Real.log p) a := by
   by_cases ha : a = 0
   · simp [ha,valuationHit,outsideHit]
-  rw [if_neg ha,valuationHit_eq,value_log_split S ha]
+  rw [ite_eq_right ha,valuationHit_eq,value_log_split S ha]
 
 end FormalDerivativeRiemann.Dedekind
