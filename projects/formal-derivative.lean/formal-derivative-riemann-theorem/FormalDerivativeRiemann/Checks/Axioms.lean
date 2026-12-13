@@ -3000,6 +3000,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.traceSeries_coset
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_fourier_inversion
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_poisson
+#print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_zero
+#print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_summable
+#print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_split
+#print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_poisson
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
