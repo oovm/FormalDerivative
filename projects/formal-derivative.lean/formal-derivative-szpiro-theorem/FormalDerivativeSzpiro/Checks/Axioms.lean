@@ -918,3 +918,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.dropTail_terms
 #print axioms FieldProfile.Line.diagonalGain_terms
 #print axioms FieldProfile.Line.drop_decomposition
+#print axioms FieldProfile.Line.movingSupport_le_joint
+#print axioms FieldProfile.Line.extraContact_nonneg
+#print axioms FieldProfile.Line.transport_budget
+#print axioms FieldProfile.Line.cm_moving_bound
+#print axioms FieldProfile.Line.cm_bad_moving_repeat
