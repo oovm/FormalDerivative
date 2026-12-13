@@ -623,3 +623,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_reader_zero
 #print axioms FieldProfile.Line.point_factor_degree
 #print axioms FieldProfile.Line.point_reader_factor
+#print axioms FieldProfile.Line.point_packing_bound
