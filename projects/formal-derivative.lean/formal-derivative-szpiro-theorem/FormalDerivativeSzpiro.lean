@@ -246,3 +246,4 @@ import FormalDerivativeSzpiro.MarkedPointPrice
 import FormalDerivativeSzpiro.MarkedPointPricedFork
 import FormalDerivativeSzpiro.MarkedPointSize
 import FormalDerivativeSzpiro.MarkedPointGrowth
+import FormalDerivativeSzpiro.MarkedPointMarked
