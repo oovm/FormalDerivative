@@ -908,3 +908,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.conjugate_chord_bound
 #print axioms FieldProfile.Line.transportArch_le_of_isometry
 #print axioms FieldProfile.Line.cm_transportArch_le
+#print axioms FieldProfile.Line.markDrop_eq_loss
+#print axioms FieldProfile.Line.markDrop_eq_zero_of_agreement
+#print axioms FieldProfile.Line.markDrop_eq_zero_at_fixed_place
