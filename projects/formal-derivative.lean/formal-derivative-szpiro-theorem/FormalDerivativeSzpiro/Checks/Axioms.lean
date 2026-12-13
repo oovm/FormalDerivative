@@ -818,3 +818,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.powerNewSupport_le
 #print axioms FieldProfile.Line.joint_power_budget
 #print axioms FieldProfile.Line.power_deficit_transfer
+#print axioms FieldProfile.Line.positive_height_power_ne_one
+#print axioms FieldProfile.Line.simultaneous_power_obstruction
+#print axioms FieldProfile.Line.switch_of_adaptive_power
+#print axioms FieldProfile.Line.curves_of_adaptive_powers
+#print axioms FieldProfile.Line.curves_of_fixed_powers
