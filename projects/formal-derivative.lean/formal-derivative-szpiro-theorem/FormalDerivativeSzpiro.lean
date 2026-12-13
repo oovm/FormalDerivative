@@ -253,3 +253,4 @@ import FormalDerivativeSzpiro.MarkedMinorSwitch
 import FormalDerivativeSzpiro.MarkedMinorCost
 import FormalDerivativeSzpiro.MarkedMinorPrice
 import FormalDerivativeSzpiro.MarkedMinorSelect
+import FormalDerivativeSzpiro.MarkedMinorSeparate
