@@ -606,3 +606,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.slot_ideal_contact
 #print axioms FieldProfile.Line.point_basis
 #print axioms FieldProfile.Line.point_interpolate
+#print axioms FieldProfile.Line.point_slots
+#print axioms FieldProfile.Line.tagged_slots
