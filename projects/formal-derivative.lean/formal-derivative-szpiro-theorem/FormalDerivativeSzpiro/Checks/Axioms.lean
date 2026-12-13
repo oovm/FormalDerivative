@@ -845,3 +845,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.power_nat_integral
 #print axioms FieldProfile.Line.prime_step_remainder
 #print axioms FieldProfile.Line.prime_step_linear_or_power
+#print axioms FieldProfile.Line.depth_pos_iff
+#print axioms FieldProfile.Line.prime_step_depth
