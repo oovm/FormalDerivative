@@ -842,3 +842,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.joint_of_switch_at
 #print axioms FieldProfile.Line.power_cost_window
 #print axioms FieldProfile.Line.adaptive_power_iff_switch
+#print axioms FieldProfile.Line.power_nat_integral
+#print axioms FieldProfile.Line.prime_step_remainder
+#print axioms FieldProfile.Line.prime_step_linear_or_power
