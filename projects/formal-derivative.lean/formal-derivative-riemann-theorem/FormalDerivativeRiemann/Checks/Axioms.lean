@@ -2904,6 +2904,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.frequentEndpointScales.many_fixed_group
 #print axioms FormalDerivativeRiemann.Dedekind.hasPrimeEndpointExcess.many
 #print axioms FormalDerivativeRiemann.Dedekind.many_prime_endpoints_of_right_zero
+#print axioms FormalDerivativeRiemann.Dedekind.frequentEndpointScales.many_near
+#print axioms FormalDerivativeRiemann.Dedekind.sparseEndpointCapacity.excludes
+#print axioms FormalDerivativeRiemann.Dedekind.no_right_zero_of_sparse_endpoint_capacity
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
