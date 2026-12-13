@@ -2931,6 +2931,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.rational_completion_factor
 #print axioms FormalDerivativeRiemann.Dedekind.rational_theta_matches
 #print axioms FormalDerivativeRiemann.Dedekind.rational_ideal_reflection
+#print axioms FormalDerivativeRiemann.Dedekind.idealDilation_norm_integral
+#print axioms FormalDerivativeRiemann.Dedekind.idealDilation_mellin
+#print axioms FormalDerivativeRiemann.Dedekind.matches_of_idealDilation
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
