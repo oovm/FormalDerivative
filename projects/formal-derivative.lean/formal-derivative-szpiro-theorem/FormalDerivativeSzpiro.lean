@@ -219,3 +219,4 @@ import FormalDerivativeSzpiro.MarkedSlotIdeal
 import FormalDerivativeSzpiro.MarkedPointBasis
 import FormalDerivativeSzpiro.MarkedPointSlots
 import FormalDerivativeSzpiro.MarkedPointRead
+import FormalDerivativeSzpiro.MarkedPointRow
