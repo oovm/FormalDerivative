@@ -3130,6 +3130,7 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_linearSharpError
 #print axioms FormalDerivativeRiemann.Dedekind.permutationResidue_real_neg
 #print axioms FormalDerivativeRiemann.Dedekind.permutation_deficit_interval
+#print axioms FormalDerivativeRiemann.Dedekind.linearGaussian_deficit_near_right_zero
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
