@@ -2920,6 +2920,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.excessPrimeSet_subset_pairRich
 #print axioms FormalDerivativeRiemann.Dedekind.hasManyPrimeEndpoints.pair_rich
 #print axioms FormalDerivativeRiemann.Dedekind.pair_rich_primes_of_right_zero
+#print axioms FormalDerivativeRiemann.Dedekind.completionFactor_ne_zero
+#print axioms FormalDerivativeRiemann.Dedekind.completionFactor_differentiable
+#print axioms FormalDerivativeRiemann.Dedekind.completedZeta_differentiable
+#print axioms FormalDerivativeRiemann.Dedekind.completedZeta_zero_iff
+#print axioms FormalDerivativeRiemann.Dedekind.completedZeta_zero_iff_readout
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
