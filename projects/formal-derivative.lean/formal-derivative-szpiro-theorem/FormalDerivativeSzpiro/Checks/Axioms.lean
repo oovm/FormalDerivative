@@ -880,3 +880,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.new_prime_fermat_depth
 #print axioms FieldProfile.Line.fermat_depth_at_one
 #print axioms FieldProfile.Line.fermat_depth_at_zero
+#print axioms FieldProfile.Line.fermat_depth_at_pole
+#print axioms FieldProfile.Line.poleFermatFee_eq
+#print axioms FieldProfile.Line.poleFermatMass_eq
+#print axioms FieldProfile.Line.switch_of_fermat_chart
