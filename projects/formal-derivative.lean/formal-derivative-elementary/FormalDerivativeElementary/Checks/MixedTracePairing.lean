@@ -1,0 +1,4 @@
+import FormalDerivativeElementary.MixedTracePairing
+open FormalDerivativeElementary
+#print axioms mixedTrace_embedding
+#print axioms traceReadout_embedding
