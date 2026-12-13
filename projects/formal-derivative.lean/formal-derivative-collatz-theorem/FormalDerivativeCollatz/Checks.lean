@@ -42,3 +42,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shifted_orbit_envelope
 #print axioms FormalDerivativeCollatz.full_block_count
 #print axioms FormalDerivativeCollatz.five_three_block_count
+#print axioms FormalDerivativeCollatz.repeated_block_multiplier
