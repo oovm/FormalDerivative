@@ -2938,6 +2938,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.pair_rich_primes_of_strip_zero
 #print axioms FormalDerivativeRiemann.Dedekind.rational_pairs_of_strip_zero
 #print axioms FormalDerivativeRiemann.Dedekind.strip_line_of_idealDilation_capacity
+#print axioms FormalDerivativeRiemann.Dedekind.measurable_realPlaceProfile
+#print axioms FormalDerivativeRiemann.Dedekind.measurable_complexPlaceProfile
+#print axioms FormalDerivativeRiemann.Dedekind.normExponential_mellin
+#print axioms FormalDerivativeRiemann.Dedekind.realPlaceProfile_mellin
+#print axioms FormalDerivativeRiemann.Dedekind.complexPlaceProfile_mellin
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
