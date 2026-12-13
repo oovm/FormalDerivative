@@ -2857,6 +2857,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.placeThetaClass
 #print axioms FormalDerivativeRiemann.Dedekind.generator_mean_of_cosets
 #print axioms FormalDerivativeRiemann.Dedekind.place_interval_lower_of_cosets
+#print axioms FormalDerivativeRiemann.Dedekind.coset_fixed_linear
+#print axioms FormalDerivativeRiemann.Dedekind.coset_prime_eq_linear
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
