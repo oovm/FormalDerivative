@@ -826,3 +826,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.contact_dvd_le
 #print axioms FieldProfile.Line.contact_gcd
 #print axioms FieldProfile.Line.power_contact_coprime
+#print axioms FieldProfile.Line.powerNewFee_nonneg
+#print axioms FieldProfile.Line.powerNewFee_gcd
+#print axioms FieldProfile.Line.powerNewFee_dvd
+#print axioms FieldProfile.Line.powerNewFee_coprime
+#print axioms FieldProfile.Line.powerNewSupport_union
