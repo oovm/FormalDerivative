@@ -3108,6 +3108,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.generator_prime_total
 #print axioms FormalDerivativeRiemann.Dedekind.generator_endpoint_total
 #print axioms FormalDerivativeRiemann.Dedekind.rational_endpoint_total
+#print axioms FormalDerivativeRiemann.Dedekind.endpointExcess_transfer
+#print axioms FormalDerivativeRiemann.Dedekind.frequentEndpointScales.of_rational
+#print axioms FormalDerivativeRiemann.Dedekind.hasPrimeEndpointExcess.of_rational
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
