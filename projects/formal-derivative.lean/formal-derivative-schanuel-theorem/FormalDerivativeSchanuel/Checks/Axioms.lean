@@ -34,6 +34,7 @@ import FormalDerivativeSchanuel.GraphFailureCore
 import FormalDerivativeSchanuel.GraphCoordinateExchange
 import FormalDerivativeSchanuel.GraphEnergyTrace
 import FormalDerivativeSchanuel.GraphTupleRank
+import FormalDerivativeSchanuel.GraphMultiSchanuel
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
@@ -325,6 +326,7 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.energy_trace_independent
 #print axioms FormalDerivativeSchanuel.GraphHermitian.independent_mixed_inputs
 #print axioms FormalDerivativeSchanuel.GraphHermitian.rank_of_graph_readings
+#print axioms FormalDerivativeSchanuel.GraphHermitian.energy_trace_schanuel
 #print axioms FormalDerivativeSchanuel.HermiteWitness.gain_order
 #print axioms FormalDerivativeSchanuel.HermiteWitness.multiplier_eq_zero
 #print axioms FormalDerivativeSchanuel.HermiteWitness.observations_isUnit
