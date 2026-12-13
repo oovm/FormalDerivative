@@ -851,3 +851,7 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.tower_depth_growth
 #print axioms FieldProfile.Line.tower_exception_unique
 #print axioms FieldProfile.Line.tower_linear_tail
+#print axioms FieldProfile.Line.contact_unit_degree
+#print axioms FieldProfile.Line.contact_degree_part
+#print axioms FieldProfile.Line.deep_power_contact
+#print axioms FieldProfile.Line.stable_tower_from_ramification
