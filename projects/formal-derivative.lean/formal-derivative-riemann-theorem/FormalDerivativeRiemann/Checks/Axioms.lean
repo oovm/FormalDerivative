@@ -2948,6 +2948,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.idealArchProfile_mellin
 #print axioms FormalDerivativeRiemann.Dedekind.matches_of_archProfile
 #print axioms FormalDerivativeRiemann.Dedekind.archProfile_power_bound
+#print axioms FormalDerivativeRiemann.Dedekind.idealTheta_measurable
+#print axioms FormalDerivativeRiemann.Dedekind.idealTheta_bound
+#print axioms FormalDerivativeRiemann.Dedekind.idealTheta_locallyIntegrable
+#print axioms FormalDerivativeRiemann.Dedekind.idealTheta_rapid
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
