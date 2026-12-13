@@ -567,3 +567,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.center_pair_no
 #print axioms FieldProfile.Line.center_scale
 #print axioms FieldProfile.Line.center_boxed_batch
+#print axioms FieldProfile.Line.row_peak_terms
+#print axioms FieldProfile.Line.sum_row_peak
+#print axioms FieldProfile.Line.row_peak_bound
