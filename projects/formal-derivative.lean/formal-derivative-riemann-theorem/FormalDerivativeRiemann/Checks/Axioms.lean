@@ -3063,6 +3063,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.classAverage_of_label
 #print axioms FormalDerivativeRiemann.Dedekind.classAverage_reciprocal
 #print axioms FormalDerivativeRiemann.Dedekind.classAverage_cone_hasSum
+#print axioms FormalDerivativeRiemann.Dedekind.cone_radius_eq
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_radial
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_integral_radial
+#print axioms FormalDerivativeRiemann.Dedekind.classAverage_radial_hasSum
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
