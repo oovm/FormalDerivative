@@ -637,3 +637,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_center_frobenius
 #print axioms FieldProfile.Line.point_center_contact
 #print axioms FieldProfile.Line.point_row_contract
+#print axioms FieldProfile.Line.point_test_map
+#print axioms FieldProfile.Line.point_expand_cap
+#print axioms FieldProfile.Line.point_expand_read
