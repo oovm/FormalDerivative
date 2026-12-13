@@ -2917,6 +2917,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.endpointExcess.forces_pairs
 #print axioms FormalDerivativeRiemann.Dedekind.dyadic_partition_budget
 #print axioms FormalDerivativeRiemann.Dedekind.endpointExcess.pairs_uniform
+#print axioms FormalDerivativeRiemann.Dedekind.excessPrimeSet_subset_pairRich
+#print axioms FormalDerivativeRiemann.Dedekind.hasManyPrimeEndpoints.pair_rich
+#print axioms FormalDerivativeRiemann.Dedekind.pair_rich_primes_of_right_zero
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
