@@ -2907,6 +2907,13 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.frequentEndpointScales.many_near
 #print axioms FormalDerivativeRiemann.Dedekind.sparseEndpointCapacity.excludes
 #print axioms FormalDerivativeRiemann.Dedekind.no_right_zero_of_sparse_endpoint_capacity
+#print axioms FormalDerivativeRiemann.Dedekind.mem_dyadicCells
+#print axioms FormalDerivativeRiemann.Dedekind.dyadicCells_eq
+#print axioms FormalDerivativeRiemann.Dedekind.dyadicCells_log_sum
+#print axioms FormalDerivativeRiemann.Dedekind.centeredCell_sum
+#print axioms FormalDerivativeRiemann.Dedekind.logCell_bounds
+#print axioms FormalDerivativeRiemann.Dedekind.centeredCell_bound
+#print axioms FormalDerivativeRiemann.Dedekind.centeredCell_diagonal
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
