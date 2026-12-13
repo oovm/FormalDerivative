@@ -3047,6 +3047,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_orbit_hasSum
 #print axioms FormalDerivativeRiemann.Dedekind.fibreAverage_cone_hasSum
 #print axioms FormalDerivativeRiemann.Dedekind.fibreAverage_cone
+#print axioms FormalDerivativeRiemann.Dedekind.principal_of_same_class
+#print axioms FormalDerivativeRiemann.Dedekind.traceVolume_principal
+#print axioms FormalDerivativeRiemann.Dedekind.principalLatticeEquiv_apply
+#print axioms FormalDerivativeRiemann.Dedekind.idealSum_principal
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
