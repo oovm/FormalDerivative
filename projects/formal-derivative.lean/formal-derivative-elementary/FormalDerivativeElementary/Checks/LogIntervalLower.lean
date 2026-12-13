@@ -1,0 +1,6 @@
+import FormalDerivativeElementary.LogIntervalLower
+
+open FormalDerivativeElementary
+#print axioms shiftedMean_limit
+#print axioms log_interval_lower
+#print axioms log_interval_eventually
