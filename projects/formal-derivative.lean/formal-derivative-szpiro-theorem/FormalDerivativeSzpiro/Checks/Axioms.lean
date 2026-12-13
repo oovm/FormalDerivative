@@ -602,3 +602,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.row_test_uniform
 #print axioms FieldProfile.Line.forward_growth
 #print axioms FieldProfile.Line.forward_amplification_batch
+#print axioms FieldProfile.Line.slotCap.substitute
