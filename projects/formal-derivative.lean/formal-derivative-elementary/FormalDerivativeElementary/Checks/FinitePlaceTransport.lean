@@ -1,0 +1,6 @@
+import FormalDerivativeElementary.FinitePlaceTransport
+
+#print axioms FormalDerivativeElementary.transportPlace_ideal
+#print axioms FormalDerivativeElementary.transportPlace_norm
+#print axioms FormalDerivativeElementary.transportPlace_integral
+#print axioms FormalDerivativeElementary.transportPlace_valuation
