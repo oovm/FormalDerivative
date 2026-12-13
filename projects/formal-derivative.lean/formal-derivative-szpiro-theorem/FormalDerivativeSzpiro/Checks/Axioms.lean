@@ -884,3 +884,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.poleFermatFee_eq
 #print axioms FieldProfile.Line.poleFermatMass_eq
 #print axioms FieldProfile.Line.switch_of_fermat_chart
+#print axioms FieldProfile.Line.period_isometry
+#print axioms FieldProfile.Line.shared_period_depth
