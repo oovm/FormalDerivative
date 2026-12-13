@@ -3119,6 +3119,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.mem_linearIntervalPrimes
 #print axioms FormalDerivativeRiemann.Dedekind.linearSharp_sample
 #print axioms FormalDerivativeRiemann.Dedekind.linearSharp_of_deviation
+#print axioms FormalDerivativeRiemann.Dedekind.linearSharp_near_right_zero
+#print axioms FormalDerivativeRiemann.Dedekind.linearSharp_near_strip_zero
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
