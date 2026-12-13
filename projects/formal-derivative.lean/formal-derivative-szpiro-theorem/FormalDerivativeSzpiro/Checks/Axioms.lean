@@ -577,3 +577,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.row_batch_price
 #print axioms FieldProfile.Line.row_price_or_hit
 #print axioms FieldProfile.Line.row_jet_price
+#print axioms FieldProfile.Line.row_price_or_vanish
