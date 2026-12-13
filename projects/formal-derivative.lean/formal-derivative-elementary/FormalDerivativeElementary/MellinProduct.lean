@@ -72,4 +72,32 @@ theorem hasMellin_product {f g : ℝ → ℂ} {s a b : ℂ} (hf : Measurable f) 
         rw [integral_mul_const, mul_comm]
         exact congrArg (a * ·) hb.2
 
+/-- Control one weighted supremum by the same supremum of the first factor
+and a single absolute moment of the second. -/
+theorem mellinProduct_bound {f g : ℝ → ℂ} (n : ℕ) {C : ℝ} (hC : 0 ≤ C)
+    (hf : ∀ x : ℝ, 0 < x → ‖f x‖ * x^(n+1) ≤ C)
+    (hg : MellinConvergent g ((n : ℂ)+1)) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ x : ℝ, 0 < x → ‖mellinProduct f g x‖ * x^(n+1) ≤ B := by
+  let w := fun y : ℝ => ‖(y : ℂ)^n * g y‖
+  have hi : IntegrableOn w (Ioi 0) := by
+    simp only [MellinConvergent, add_sub_cancel_right, cpow_natCast, smul_eq_mul] at hg
+    exact hg.norm
+  refine ⟨∫ y in Ioi (0 : ℝ), C * w y,
+    integral_nonneg (fun y => mul_nonneg hC (norm_nonneg _)), ?_⟩
+  intro x hx
+  rw [mellinProduct, ← Complex.norm_of_nonneg (pow_nonneg hx.le (n+1)), ← norm_mul,
+    ← integral_mul_const]
+  apply norm_integral_le_of_norm_le (hi.const_mul C)
+  filter_upwards [ae_restrict_mem measurableSet_Ioi] with y hy
+  change 0 < y at hy
+  dsimp only [w]
+  rw [norm_mul, norm_mul, norm_div, norm_mul, norm_pow, Complex.norm_of_nonneg hy.le,
+    Complex.norm_of_nonneg (pow_nonneg hx.le _)]
+  have h := mul_le_mul_of_nonneg_right (hf (y⁻¹*x) (mul_pos (inv_pos.mpr hy) hx))
+    (mul_nonneg (pow_nonneg hy.le n) (norm_nonneg (g y)))
+  apply le_trans _ h
+  rw [mul_pow, inv_pow, pow_succ y]
+  field_simp
+  exact le_rfl
+
 end FormalDerivativeElementary

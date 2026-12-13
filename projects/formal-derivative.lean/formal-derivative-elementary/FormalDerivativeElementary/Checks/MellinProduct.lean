@@ -3,3 +3,4 @@ import FormalDerivativeElementary.MellinProduct
 open FormalDerivativeElementary
 #print axioms measurable_mellinProduct
 #print axioms hasMellin_product
+#print axioms mellinProduct_bound
