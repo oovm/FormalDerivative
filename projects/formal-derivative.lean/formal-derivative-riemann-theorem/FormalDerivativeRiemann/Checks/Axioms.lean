@@ -2958,6 +2958,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.reflect
 #print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.zero_iff
 #print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.strip_line
+#print axioms FormalDerivativeRiemann.Dedekind.thetaConstant_ne_zero
+#print axioms FormalDerivativeRiemann.Dedekind.completedZeta_residue
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity.constant_eq
+#print axioms FormalDerivativeRiemann.Dedekind.thetaReciprocity_exists_iff
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
