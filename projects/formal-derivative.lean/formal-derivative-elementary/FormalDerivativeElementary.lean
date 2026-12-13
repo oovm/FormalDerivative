@@ -2,6 +2,7 @@
 根模块：基础问题证明包，单向依赖核心包 `formalDerivative`。
 -/
 import FormalDerivativeElementary.Factorization
+import FormalDerivativeElementary.Freedom
 import FormalDerivativeElementary.PrimeMultiplicity
 import FormalDerivativeElementary.PolynomialContent
 import FormalDerivativeElementary.ContentExamples
