@@ -208,3 +208,4 @@ import FormalDerivativeSzpiro.MarkedRowChannel
 import FormalDerivativeSzpiro.MarkedChannelCurve
 import FormalDerivativeSzpiro.MarkedChannelBlock
 import FormalDerivativeSzpiro.MarkedForwardRows
+import FormalDerivativeSzpiro.MarkedForwardPrice
