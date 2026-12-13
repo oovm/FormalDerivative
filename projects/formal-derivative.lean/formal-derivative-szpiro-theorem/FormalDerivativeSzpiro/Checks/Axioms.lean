@@ -934,3 +934,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.joint_trace_chart
 #print axioms FieldProfile.Line.third_support_le_height
 #print axioms FieldProfile.Line.inverse_credit_bound
+#print axioms FieldProfile.Line.inverse_single_credit_gap
+#print axioms FieldProfile.Line.cm_fourth_single_credit_fails
