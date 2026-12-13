@@ -651,3 +651,5 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.point_test_height
 #print axioms FieldProfile.Line.point_read_price
 #print axioms FieldProfile.Line.point_priced_fork
+#print axioms FieldProfile.Line.point_table_size
+#print axioms FieldProfile.Line.point_table_log
