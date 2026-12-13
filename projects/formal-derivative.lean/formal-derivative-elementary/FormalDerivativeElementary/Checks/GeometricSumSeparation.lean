@@ -1,0 +1,4 @@
+import FormalDerivativeElementary.GeometricSumSeparation
+
+#print axioms FormalDerivativeElementary.geom_subtractive
+#print axioms FormalDerivativeElementary.geom_coprime_separation
