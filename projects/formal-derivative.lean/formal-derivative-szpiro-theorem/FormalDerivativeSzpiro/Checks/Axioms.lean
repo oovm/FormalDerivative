@@ -869,3 +869,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.powerArchMass_le
 #print axioms FieldProfile.Line.uniform_prime_selection
 #print axioms FieldProfile.Line.simultaneous_old_arch_bound
+#print axioms FieldProfile.Line.geometric_local_split
+#print axioms FieldProfile.Line.geometric_height_split
+#print axioms FieldProfile.Line.bounded_prime_new_depth
