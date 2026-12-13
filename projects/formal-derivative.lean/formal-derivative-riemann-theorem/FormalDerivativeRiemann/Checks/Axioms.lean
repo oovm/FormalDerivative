@@ -2988,6 +2988,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.reciprocalCoeffs_summable
 #print axioms FormalDerivativeRiemann.Dedekind.reciprocalSeries_matching
 #print axioms FormalDerivativeRiemann.Dedekind.reciprocalSeries_zero
+#print axioms FormalDerivativeRiemann.Dedekind.trace_phase_coset_iff
+#print axioms FormalDerivativeRiemann.Dedekind.idealTorus_compact
+#print axioms FormalDerivativeRiemann.Dedekind.traceCharacter_separates
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
