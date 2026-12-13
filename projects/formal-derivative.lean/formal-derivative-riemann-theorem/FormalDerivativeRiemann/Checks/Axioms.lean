@@ -3081,6 +3081,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.bilinearInterval_scale
 #print axioms FormalDerivativeRiemann.Dedekind.bilinearInterval_exclusion
 #print axioms FormalDerivativeRiemann.Dedekind.bilinearInterval_exceeds
+#print axioms FormalDerivativeRiemann.Dedekind.bilinear_split
+#print axioms FormalDerivativeRiemann.Dedekind.bilinearDiagonal_lower
+#print axioms FormalDerivativeRiemann.Dedekind.bilinear_signed_small
+#print axioms FormalDerivativeRiemann.Dedekind.bilinear_opposite_linear
+#print axioms FormalDerivativeRiemann.Dedekind.bilinear_separate_interval
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_analytic
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_series
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedInverse_mean
