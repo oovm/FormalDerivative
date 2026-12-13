@@ -957,3 +957,4 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.fourth_signed_upper
 #print axioms FieldProfile.Line.splitCubic_signed_sum
 #print axioms FieldProfile.Line.transport_double_credit_lower
+#print axioms FieldProfile.Line.cm_fourth_double_credit_fails

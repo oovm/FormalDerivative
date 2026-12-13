@@ -323,3 +323,4 @@ import FormalDerivativeSzpiro.MarkedSplitCubic
 import FormalDerivativeSzpiro.MarkedFourthSeparation
 import FormalDerivativeSzpiro.MarkedSignedChord
 import FormalDerivativeSzpiro.MarkedSplitArch
+import FormalDerivativeSzpiro.MarkedDoubleCreditBarrier
