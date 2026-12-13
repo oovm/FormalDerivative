@@ -213,3 +213,4 @@ import FormalDerivativeSzpiro.MarkedRowUpper
 import FormalDerivativeSzpiro.MarkedTestHeight
 import FormalDerivativeSzpiro.MarkedTestBudget
 import FormalDerivativeSzpiro.MarkedForwardGrowth
+import FormalDerivativeSzpiro.MarkedForwardBatch
