@@ -32,6 +32,12 @@ theorem conjugate_aeval (x : P.rootSet ℂ) :
 noncomputable def integralConjugate (x : P.rootSet ℂ) : 𝓞 P.SplittingField :=
   ⟨((Polynomial.Gal.rootsEquivRootsAux P ℂ).symm x).val, A, hm, conjugate_aeval hP x⟩
 
+theorem integralConjugate_val (x : P.rootSet ℂ) :
+    algebraMap (𝓞 P.SplittingField) P.SplittingField (integralConjugate hm hP x) =
+      ((Polynomial.Gal.rootsEquivRootsAux P ℂ).symm x).val := by
+  unfold integralConjugate
+  rfl
+
 theorem integralConjugate_injective : Function.Injective (integralConjugate hm hP) := by
   intro x y he
   exact (Polynomial.Gal.rootsEquivRootsAux P ℂ).symm.injective (Subtype.ext
