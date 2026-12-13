@@ -27,6 +27,13 @@ def IsRootFrobenius (P : ℚ[X]) (p : ℕ) (g : P.Gal) : Prop :=
       Ideal.Quotient.mk Q (galRestrict ℤ ℚ P.SplittingField (𝓞 P.SplittingField) g y) =
         (Ideal.Quotient.mk Q y)^p
 
+theorem IsRootFrobenius.place {p : ℕ} {g : P.Gal} (hg : IsRootFrobenius P p g) :
+  ∃ Q : Ideal (𝓞 P.SplittingField), Q.IsMaximal ∧
+    Q.under ℤ = Ideal.span {(p:ℤ)} ∧ CharP (𝓞 P.SplittingField ⧸ Q) p ∧
+    ∀ y : 𝓞 P.SplittingField,
+      Ideal.Quotient.mk Q (galRestrict ℤ ℚ P.SplittingField (𝓞 P.SplittingField) g y) =
+        (Ideal.Quotient.mk Q y)^p := hg
+
 theorem rootFrobenius_exists (hi : Irreducible P) (p : ℕ) [Fact p.Prime] :
     ∃ g : P.Gal, IsRootFrobenius P p g := by
   have hg : IsGalois ℚ P.SplittingField := IsGalois.of_separable_splitting_field hi.separable
