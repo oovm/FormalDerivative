@@ -30,7 +30,6 @@ theorem sampling_loss_budget {c g h : ℝ} (hc : 4 < c) (hg : 0 < g)
     (by positivity : 0 ≤ (n.factorial:ℝ)/(c-1+g)^(n+1)) he)
   rw [div_pow,div_pow,mul_pow]
   field_simp
-  <;> ring
 
 def ValueGain (P : ℤ[X]) (c g : ℝ) : Prop :=
   ∀ᶠ n : ℕ in atTop, (n.factorial:ℝ)/(c-1)^(n+1) - n.factorial/(c-1+g)^(n+1) ≤
