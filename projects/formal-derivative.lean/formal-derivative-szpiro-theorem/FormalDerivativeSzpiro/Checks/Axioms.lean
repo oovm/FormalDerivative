@@ -911,3 +911,10 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.markDrop_eq_loss
 #print axioms FieldProfile.Line.markDrop_eq_zero_of_agreement
 #print axioms FieldProfile.Line.markDrop_eq_zero_at_fixed_place
+#print axioms FieldProfile.Line.markDrop_off_support
+#print axioms FieldProfile.Line.dropHead_le_fee
+#print axioms FieldProfile.Line.markDrop_terms
+#print axioms FieldProfile.Line.dropHead_terms
+#print axioms FieldProfile.Line.dropTail_terms
+#print axioms FieldProfile.Line.diagonalGain_terms
+#print axioms FieldProfile.Line.drop_decomposition
