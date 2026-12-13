@@ -3033,6 +3033,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.logWeight_integral_neg
 #print axioms FormalDerivativeRiemann.Dedekind.fibreAverage_eq_domain
 #print axioms FormalDerivativeRiemann.Dedekind.fibreDomain_reciprocal
+#print axioms FormalDerivativeRiemann.Dedekind.archLattice_norm_nonzero
+#print axioms FormalDerivativeRiemann.Dedekind.coneUnitEquiv_apply
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_translate
+#print axioms FormalDerivativeRiemann.Dedekind.coneGaussian_hasSum
+#print axioms FormalDerivativeRiemann.Dedekind.fibreTheta_orbits
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
