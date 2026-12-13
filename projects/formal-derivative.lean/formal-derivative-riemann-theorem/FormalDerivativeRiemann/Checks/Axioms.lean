@@ -2880,6 +2880,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.generatorWindow_marked_selection
 #print axioms FormalDerivativeRiemann.Dedekind.generatorIntervalFamily_of_run
 #print axioms FormalDerivativeRiemann.Dedekind.generatorSmooth_of_family
+#print axioms FormalDerivativeRiemann.Dedekind.recurring_generator_bands_of_run
+#print axioms FormalDerivativeRiemann.Dedekind.recurring_generator_bands_of_right_zero
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
