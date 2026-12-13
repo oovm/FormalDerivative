@@ -813,3 +813,8 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.powerSum_ne_zero
 #print axioms FieldProfile.Line.powerSum_integral
 #print axioms FieldProfile.Line.markedFee_power
+#print axioms FieldProfile.Line.powerNewFee_terms
+#print axioms FieldProfile.Line.joint_power_eq
+#print axioms FieldProfile.Line.powerNewSupport_le
+#print axioms FieldProfile.Line.joint_power_budget
+#print axioms FieldProfile.Line.power_deficit_transfer

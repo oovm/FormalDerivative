@@ -284,3 +284,4 @@ import FormalDerivativeSzpiro.MarkedTraceMoving
 import FormalDerivativeSzpiro.MarkedTraceProduct
 import FormalDerivativeSzpiro.MarkedTraceFourthCriterion
 import FormalDerivativeSzpiro.MarkedPowerLocal
+import FormalDerivativeSzpiro.MarkedPowerBudget
