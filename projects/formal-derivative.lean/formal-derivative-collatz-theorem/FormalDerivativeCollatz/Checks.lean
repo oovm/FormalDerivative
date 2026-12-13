@@ -34,3 +34,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.orbit_product
 #print axioms FormalDerivativeCollatz.orbit_correction_bound
 #print axioms FormalDerivativeCollatz.non_descent_budget
+#print axioms FormalDerivativeCollatz.escape_window
+#print axioms FormalDerivativeCollatz.escape_unbounded_multiplier
