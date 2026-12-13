@@ -34,7 +34,7 @@ theorem shiftedBoundary_series {s : ℂ} (hs : 1 < s.re) :
     normCount_LSeries,← continuedZeta_eq_series K hs,normInverse_eq_reciprocal K hs,
     shiftedBoundary,dslope_of_ne _ hn,slope_def_field,regularZeta_one,(regularZeta_near K hn).eq_of_nhds]
   field_simp
-  <;> ring
+  ring
 
 theorem shiftedInverse_mean :
     Tendsto (fun x : ℝ => (∑ k ∈ Icc 0 ⌊x⌋₊, shiftedInverse K k) / x)
