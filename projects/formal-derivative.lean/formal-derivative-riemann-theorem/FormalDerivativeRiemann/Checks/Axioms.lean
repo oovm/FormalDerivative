@@ -2846,6 +2846,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.full_reductions_dyadic
 #print axioms FormalDerivativeRiemann.Dedekind.all_local_degrees_one
 #print axioms FormalDerivativeRiemann.Dedekind.auxiliary_split_scale
+#print axioms FormalDerivativeRiemann.Dedekind.mem_scaledInterval
+#print axioms FormalDerivativeRiemann.Dedekind.interval_weight_of_theta
+#print axioms FormalDerivativeRiemann.Dedekind.linear_interval_lower
+#print axioms FormalDerivativeRiemann.Dedekind.permutation_interval_lower
+#print axioms FormalDerivativeRiemann.Dedekind.place_interval_lower_of_mean
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
