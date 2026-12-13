@@ -886,3 +886,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.switch_of_fermat_chart
 #print axioms FieldProfile.Line.period_isometry
 #print axioms FieldProfile.Line.shared_period_depth
+#print axioms FieldProfile.Line.period_packet_bound
+#print axioms FieldProfile.Line.period_packet_unique
+#print axioms FieldProfile.Line.shared_geometric_depth_bound
