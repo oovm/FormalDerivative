@@ -1,0 +1,3 @@
+import FormalDerivativeElementary.NormalWindowShortfall
+
+#print axioms FormalDerivativeElementary.normalWindow_l1_deficit
