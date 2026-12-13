@@ -3350,6 +3350,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.coreMass_lower
 #print axioms FormalDerivativeRiemann.Dedekind.disjointCores_of_bandChain
 #print axioms FormalDerivativeRiemann.Dedekind.disjointCores_of_zero
+#print axioms FormalDerivativeElementary.dilation_packing
+#print axioms FormalDerivativeRiemann.Dedekind.stretch_fixed_prime_packing
+#print axioms FormalDerivativeRiemann.Dedekind.stretch_log_budget
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_analytic
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedBoundary_series
 #print axioms FormalDerivativeRiemann.Dedekind.shiftedInverse_mean
