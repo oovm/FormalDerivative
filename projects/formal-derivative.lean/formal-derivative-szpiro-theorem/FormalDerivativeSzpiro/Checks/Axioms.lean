@@ -697,3 +697,6 @@ open FormalDerivative.Szpiro
 #print axioms FieldProfile.Line.axis_cost
 #print axioms FieldProfile.Line.axis_prefix_hit
 #print axioms FieldProfile.Line.axis_batch
+#print axioms FieldProfile.Line.axis_height_control
+#print axioms FieldProfile.Line.prime_height_gaps
+#print axioms FieldProfile.Line.axis_prime_control
