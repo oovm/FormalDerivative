@@ -3137,6 +3137,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.degreeOneSum_integrableOn
 #print axioms FormalDerivativeRiemann.Dedekind.degreeOne_deficit_integrable
 #print axioms FormalDerivativeRiemann.Dedekind.degreeOne_deficit_compare
+#print axioms FormalDerivativeRiemann.Dedekind.linearSharpDeficit_near_right_zero
+#print axioms FormalDerivativeRiemann.Dedekind.linearSharpDeficit_near_strip_zero
+#print axioms FormalDerivativeRiemann.Dedekind.strip_bounds_of_linearSharpDeficit
+#print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_linearSharpDeficit
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
