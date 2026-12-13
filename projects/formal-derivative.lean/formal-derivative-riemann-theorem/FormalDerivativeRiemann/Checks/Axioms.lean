@@ -3111,6 +3111,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.endpointExcess_transfer
 #print axioms FormalDerivativeRiemann.Dedekind.frequentEndpointScales.of_rational
 #print axioms FormalDerivativeRiemann.Dedekind.hasPrimeEndpointExcess.of_rational
+#print axioms FormalDerivativeRiemann.Dedekind.fixedEndpointCapacity.excludes
+#print axioms FormalDerivativeRiemann.Dedekind.fixedEndpointCapacity.rational_right
+#print axioms FormalDerivativeRiemann.Dedekind.fixedEndpointCapacity.field_right
+#print axioms FormalDerivativeRiemann.Dedekind.fixedEndpointCapacity.strip
+#print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_field_capacity
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_compact
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_convex
 #print axioms FormalDerivativeRiemann.Dedekind.heightBox_pos
