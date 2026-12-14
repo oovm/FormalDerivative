@@ -33,6 +33,11 @@ open FormalDerivativeParity
 #print axioms FrobeniusRational.rigid
 #print axioms FrobeniusRational.finrank_readings
 #print axioms FrobeniusRational.hasGoldbach_iff_extra
+#print axioms TernaryQuarticFailure.locally_admissible
+#print axioms TernaryQuarticFailure.forced_low
+#print axioms TernaryQuarticFailure.no_pair
+#print axioms TernaryQuarticFailure.exactly_one_direction
+#print axioms TernaryQuarticFailure.threshold_ge_five
 
 #print axioms omega_mul
 #print axioms omega_pow
