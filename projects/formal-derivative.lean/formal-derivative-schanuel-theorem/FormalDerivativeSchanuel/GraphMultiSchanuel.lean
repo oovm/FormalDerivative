@@ -23,7 +23,7 @@ theorem energy_trace_schanuel {a : Fin n → ℂ} {z : Fin m → ℂ}
   have h := energy_trace_independent ha ht he hi
   refine ⟨independent_mixed_inputs ha (hi.comp Sum.inl Sum.inl_injective)
     (h.comp Sum.inr Sum.inr_injective),?_⟩
-  rw [show (n : Cardinal) + m = Cardinal.mk (Fin n ⊕ Fin m) by simp [Cardinal.mk_sum]]
+  rw [show (n : Cardinal) + m = Cardinal.mk (Fin n ⊕ Fin m) by simp]
   apply rank_of_graph_readings K h
   rintro (i|j)
   · exact .inr ⟨.inl i,rfl⟩

@@ -21,7 +21,7 @@ noncomputable def expWeight (D : Derivation ℤ ℂ ℂ) : ℂ →ₗ[ℚ] ℂ :
         intro x y
         rw [exp_add,Derivation.leibniz,smul_eq_mul,smul_eq_mul]
         field_simp [exp_ne_zero]
-        <;> ring }
+        ring }
 
 theorem exp_mem_of_span {A : Set ℂ} {z : ℂ} (hz : z ∈ Submodule.span ℚ A) :
     exp z ∈ graphClosure (exp '' A) := by

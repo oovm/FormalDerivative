@@ -15,8 +15,8 @@ open Complex
 theorem trace_exp_recovery {z : ℂ} (ht : IsAlgebraic ℚ (z + conj z))
     (he : IsAlgebraic ℚ ((normSq z + normSq (exp z) : ℝ) : ℂ)) :
     exp (z + conj z) ∈ graphClosure {z} := by
-  have hz := mem_graphClosure.mp (show z ∈ graphClosure {z} from
-    (show ({z} : Set ℂ) ⊆ graphClosure {z} from (matroid ℚ ℂ).subset_closure _) (Set.mem_singleton z))
+  have hz := mem_graphClosure.mp (Set.singleton_subset_iff.mp
+    ((matroid ℚ ℂ).subset_closure {z}))
   have hc := (mem_graphClosure.mp (algebraic_mem_graphClosure ht {z})).sub hz
   rw [add_sub_cancel_left] at hc
   have h := (mem_graphClosure.mp (algebraic_mem_graphClosure he {z})).sub (hz.mul hc)
