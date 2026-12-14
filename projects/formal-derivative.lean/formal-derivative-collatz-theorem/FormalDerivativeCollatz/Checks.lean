@@ -919,3 +919,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.companion_iff_summable
 #print axioms FormalDerivativeCollatz.escape_iff_companion
 #print axioms FormalDerivativeCollatz.MinusCompanion.block_obstruction
+#print axioms FormalDerivativeCollatz.MinusCompanion.one_le
+#print axioms FormalDerivativeCollatz.MinusCompanion.close_prefix_dvd

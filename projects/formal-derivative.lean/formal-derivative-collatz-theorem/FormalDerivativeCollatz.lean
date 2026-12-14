@@ -257,3 +257,4 @@ import FormalDerivativeCollatz.JoinPhase
 import FormalDerivativeCollatz.JoinLag
 import FormalDerivativeCollatz.ScaleCarry
 import FormalDerivativeCollatz.MinusCompanion
+import FormalDerivativeCollatz.CompanionSpacing
