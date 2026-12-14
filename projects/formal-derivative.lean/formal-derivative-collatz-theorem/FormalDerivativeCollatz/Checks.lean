@@ -241,3 +241,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.gapInput_bounds
 #print axioms FormalDerivativeCollatz.gap_affine_remainder
 #print axioms FormalDerivativeCollatz.gap_affine_error
+#print axioms FormalDerivativeCollatz.orbit_two_gap_error
