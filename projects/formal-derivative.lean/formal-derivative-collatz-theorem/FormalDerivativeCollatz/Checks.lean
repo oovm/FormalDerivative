@@ -709,3 +709,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.escape_log_floors
 #print axioms FormalDerivativeCollatz.addition_log_step
 #print axioms FormalDerivativeCollatz.addition_log_mono
+#print axioms FormalDerivativeCollatz.record_telescope
+#print axioms FormalDerivativeCollatz.log_addition_budget
+#print axioms FormalDerivativeCollatz.record_gap_budget
+#print axioms FormalDerivativeCollatz.contraction_flat
+#print axioms FormalDerivativeCollatz.contracting_record_budget
+#print axioms FormalDerivativeCollatz.contracting_record_summable
