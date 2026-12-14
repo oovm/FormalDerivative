@@ -618,3 +618,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.RotationDenominator.pos
 #print axioms FormalDerivativeCollatz.rotation_mesh_hit
 #print axioms FormalDerivativeCollatz.rotation_denominators_unbounded
+#print axioms FormalDerivativeCollatz.odd_phase_step
+#print axioms FormalDerivativeCollatz.odd_phase_drift
+#print axioms FormalDerivativeCollatz.high_odd_phase_hit
