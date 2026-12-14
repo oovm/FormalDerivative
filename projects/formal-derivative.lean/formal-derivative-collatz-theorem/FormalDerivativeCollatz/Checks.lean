@@ -647,3 +647,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.dyadic_low_shadow
 #print axioms FormalDerivativeCollatz.dyadic_shadow_gap
 #print axioms FormalDerivativeCollatz.dyadic_section_no_short_return
+#print axioms FormalDerivativeCollatz.FirstOddVisit.unique
+#print axioms FormalDerivativeCollatz.ThinSection.subset
+#print axioms FormalDerivativeCollatz.OddSection.thin
+#print axioms FormalDerivativeCollatz.floor_candidate_card
+#print axioms FormalDerivativeCollatz.thin_section_card
