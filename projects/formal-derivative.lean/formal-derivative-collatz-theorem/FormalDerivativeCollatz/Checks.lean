@@ -111,3 +111,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.commonStart_large_slopes
 #print axioms FormalDerivativeCollatz.escape_power_excess
 #print axioms FormalDerivativeCollatz.no_slow_summable_start
+#print axioms FormalDerivativeCollatz.track_slope_by_one_two

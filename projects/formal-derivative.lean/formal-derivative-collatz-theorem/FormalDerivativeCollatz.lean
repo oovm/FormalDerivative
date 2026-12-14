@@ -41,3 +41,4 @@ import FormalDerivativeCollatz.CommonStart
 import FormalDerivativeCollatz.DyadicDivergence
 import FormalDerivativeCollatz.SlopeFrequency
 import FormalDerivativeCollatz.EscapePower
+import FormalDerivativeCollatz.SlopeTracking
