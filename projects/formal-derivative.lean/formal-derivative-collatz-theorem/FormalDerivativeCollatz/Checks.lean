@@ -588,3 +588,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ProgressionReturns.bounded
 #print axioms FormalDerivativeCollatz.bounded_returns_iff_six_denominator
 #print axioms FormalDerivativeCollatz.prefix_endpoint_tendsto_of_not_six
+#print axioms FormalDerivativeCollatz.triadic_multiple_in_interval
+#print axioms FormalDerivativeCollatz.prescribed_returns_in_interval
+#print axioms FormalDerivativeCollatz.counterexample_periodic_pairs
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_triadic_pair_windows
