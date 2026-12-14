@@ -60,3 +60,4 @@ import FormalDerivativeCollatz.PairContrast
 import FormalDerivativeCollatz.ColumnSum
 import FormalDerivativeCollatz.PairComplement
 import FormalDerivativeCollatz.ComplementWindows
+import FormalDerivativeCollatz.DigitPair

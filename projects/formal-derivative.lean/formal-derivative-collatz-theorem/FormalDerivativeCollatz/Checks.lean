@@ -146,3 +146,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.complementary_prefix_height
 #print axioms FormalDerivativeCollatz.complementary_windows_bounded
 #print axioms FormalDerivativeCollatz.complementary_pair_contrast
+#print axioms FormalDerivativeCollatz.digitPair_even
+#print axioms FormalDerivativeCollatz.digitPair_odd
+#print axioms FormalDerivativeCollatz.digitPair_range
+#print axioms FormalDerivativeCollatz.digitPair_complement
+#print axioms FormalDerivativeCollatz.digitPair_changes
+#print axioms FormalDerivativeCollatz.digitPair_contrast
