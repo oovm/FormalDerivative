@@ -432,3 +432,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.descendant_tendsto
 #print axioms FormalDerivativeCollatz.OrbitInvariant.descendant_partial
 #print axioms FormalDerivativeCollatz.OrbitInvariant.deviation_bound
+#print axioms FormalDerivativeCollatz.bitDeviation_nonneg
+#print axioms FormalDerivativeCollatz.bitDeviation_lower
+#print axioms FormalDerivativeCollatz.OrbitInvariant.dyadic_deviation_zero
+#print axioms FormalDerivativeCollatz.OrbitInvariant.zero_one_limit
