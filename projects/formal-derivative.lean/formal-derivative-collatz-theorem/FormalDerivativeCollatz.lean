@@ -17,3 +17,4 @@ import FormalDerivativeCollatz.Escape
 import FormalDerivativeCollatz.BranchBlock
 import FormalDerivativeCollatz.BlockCount
 import FormalDerivativeCollatz.RepeatCost
+import FormalDerivativeCollatz.Shortcut

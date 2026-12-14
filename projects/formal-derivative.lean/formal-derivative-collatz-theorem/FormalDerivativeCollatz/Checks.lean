@@ -43,3 +43,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.full_block_count
 #print axioms FormalDerivativeCollatz.five_three_block_count
 #print axioms FormalDerivativeCollatz.repeated_block_multiplier
+#print axioms FormalDerivativeCollatz.twice_shortcut
+#print axioms FormalDerivativeCollatz.shortcut_pos
+#print axioms FormalDerivativeCollatz.shortcut_add_pair
+#print axioms FormalDerivativeCollatz.oddSteps_succ
+#print axioms FormalDerivativeCollatz.shortcut_lift
