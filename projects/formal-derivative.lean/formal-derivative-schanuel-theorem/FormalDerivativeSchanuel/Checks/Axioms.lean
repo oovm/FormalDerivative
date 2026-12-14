@@ -41,6 +41,7 @@ import FormalDerivativeSchanuel.GraphSignedEnergy
 import FormalDerivativeSchanuel.GraphEnergyFold
 import FormalDerivativeSchanuel.GraphTripleCapacity
 import FormalDerivativeSchanuel.GraphTripleEscape
+import FormalDerivativeSchanuel.GraphTripleSchanuel
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
@@ -347,6 +348,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.folded_readings
 #print axioms FormalDerivativeSchanuel.GraphHermitian.triple_escape
 #print axioms FormalDerivativeSchanuel.GraphHermitian.rank_of_three_escapes
+#print axioms FormalDerivativeSchanuel.GraphHermitian.triple_input_escape
+#print axioms FormalDerivativeSchanuel.GraphHermitian.triple_energy_schanuel
 #print axioms FormalDerivativeSchanuel.HermiteWitness.gain_order
 #print axioms FormalDerivativeSchanuel.HermiteWitness.multiplier_eq_zero
 #print axioms FormalDerivativeSchanuel.HermiteWitness.observations_isUnit
