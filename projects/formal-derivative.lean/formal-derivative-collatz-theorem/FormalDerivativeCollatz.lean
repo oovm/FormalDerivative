@@ -262,3 +262,4 @@ import FormalDerivativeCollatz.CompanionVisits
 import FormalDerivativeCollatz.CompanionSwap
 import FormalDerivativeCollatz.CompanionTriple
 import FormalDerivativeCollatz.CompanionGap
+import FormalDerivativeCollatz.CompanionMismatch

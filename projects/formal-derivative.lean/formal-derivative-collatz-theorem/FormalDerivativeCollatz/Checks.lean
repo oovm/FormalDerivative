@@ -920,6 +920,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.escape_iff_companion
 #print axioms FormalDerivativeCollatz.MinusCompanion.block_obstruction
 #print axioms FormalDerivativeCollatz.MinusCompanion.one_le
+#print axioms FormalDerivativeCollatz.companion_ordered_gap
 #print axioms FormalDerivativeCollatz.MinusCompanion.close_prefix_dvd
 #print axioms FormalDerivativeCollatz.MinusCompanion.height_step
 #print axioms FormalDerivativeCollatz.MinusCompanion.height_window
@@ -930,3 +931,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.MinusCompanion.close_block_scale
 #print axioms FormalDerivativeCollatz.MinusCompanion.three_point_repeat
 #print axioms FormalDerivativeCollatz.MinusCompanion.triple_height_gap
+#print axioms FormalDerivativeCollatz.MinusCompanion.shift_disagreement
+#print axioms FormalDerivativeCollatz.MinusCompanion.fourfold_gap

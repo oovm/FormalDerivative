@@ -26,7 +26,7 @@ theorem MinusCompanion.one_le (hc : MinusCompanion a c)
   obtain ⟨k,hk⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr h) (by norm_num : (2:ℝ)/3 < 1)
   linarith [hl k i]
 
-private theorem ordered_gap (hc : MinusCompanion a c) (ha : ∀ i, 0 < a i)
+theorem companion_ordered_gap (hc : MinusCompanion a c) (ha : ∀ i, 0 < a i)
     {i j : ℕ} {C : ℝ} (hC : C < 2) (hi : c (i+1) ≤ C) (he : a i < a j) :
     (2/3:ℝ) * (2-C) ≤ c j - c i := by
   have ht : (2:ℝ) ≤ 2^a i := by
@@ -59,9 +59,9 @@ theorem MinusCompanion.close_prefix_dvd (hc : MinusCompanion a c)
     have hs := abs_lt.mp (hd.trans_le hu)
     have he : a i = a j := by
       rcases lt_trichotomy (a i) (a j) with hl|hl|hl
-      · linarith [ordered_gap hc ha hC (hi 0 (by omega)) hl]
+      · linarith [companion_ordered_gap hc ha hC (hi 0 (by omega)) hl]
       · exact hl
-      · linarith [ordered_gap hc ha hC (hj 0 (by omega)) hl]
+      · linarith [companion_ordered_gap hc ha hC (hj 0 (by omega)) hl]
     have hnext : |c (i+1) - c (j+1)| < (2/3:ℝ)^r * (2-C) := by
       have h1 := hc.step i
       have h2 := hc.step j
