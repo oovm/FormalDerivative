@@ -74,3 +74,4 @@ import FormalDerivativeCollatz.FineRepeat
 import FormalDerivativeCollatz.FineSpacing
 import FormalDerivativeCollatz.FineDistance
 import FormalDerivativeCollatz.ClockDifference
+import FormalDerivativeCollatz.ClockCorrection

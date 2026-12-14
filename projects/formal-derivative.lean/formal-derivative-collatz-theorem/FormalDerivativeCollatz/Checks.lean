@@ -201,3 +201,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.parity_distance_budget
 #print axioms FormalDerivativeCollatz.clock_difference_step
 #print axioms FormalDerivativeCollatz.clock_difference_block
+#print axioms FormalDerivativeCollatz.clock_offset_lt
+#print axioms FormalDerivativeCollatz.clock_correction_lt
