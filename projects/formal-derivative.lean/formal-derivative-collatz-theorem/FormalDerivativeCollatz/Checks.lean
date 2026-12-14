@@ -785,3 +785,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.rebound_pair
 #print axioms FormalDerivativeCollatz.rebound_digit
 #print axioms FormalDerivativeCollatz.rebound_shift
+#print axioms FormalDerivativeCollatz.rebound_run_succ
+#print axioms FormalDerivativeCollatz.rebound_run_iff
+#print axioms FormalDerivativeCollatz.rebound_exit
