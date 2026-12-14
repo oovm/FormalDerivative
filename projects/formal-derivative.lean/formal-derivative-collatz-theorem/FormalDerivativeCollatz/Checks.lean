@@ -788,3 +788,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.rebound_run_succ
 #print axioms FormalDerivativeCollatz.rebound_run_iff
 #print axioms FormalDerivativeCollatz.rebound_exit
+#print axioms FormalDerivativeCollatz.ReboundRun.record
+#print axioms FormalDerivativeCollatz.ReboundRun.history
+#print axioms FormalDerivativeCollatz.ReboundRun.first_returns
