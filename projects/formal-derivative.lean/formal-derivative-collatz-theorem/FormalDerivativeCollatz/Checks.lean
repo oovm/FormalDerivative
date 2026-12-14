@@ -644,3 +644,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.dyadic_level_gap
 #print axioms FormalDerivativeCollatz.escape_dyadic_jump
 #print axioms FormalDerivativeCollatz.no_escape_iff_dyadic_return_bound
+#print axioms FormalDerivativeCollatz.dyadic_low_shadow
+#print axioms FormalDerivativeCollatz.dyadic_shadow_gap
+#print axioms FormalDerivativeCollatz.dyadic_section_no_short_return
