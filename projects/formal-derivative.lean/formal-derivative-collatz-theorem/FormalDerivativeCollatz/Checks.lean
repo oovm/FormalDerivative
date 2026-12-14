@@ -113,3 +113,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.no_slow_summable_start
 #print axioms FormalDerivativeCollatz.track_slope_by_one_two
 #print axioms FormalDerivativeCollatz.summable_power_schedule
+#print axioms FormalDerivativeCollatz.branchBlock_snoc
+#print axioms FormalDerivativeCollatz.branchBlock_sum_zero
+#print axioms FormalDerivativeCollatz.prefixSlope_eq_marked
+#print axioms FormalDerivativeCollatz.markedOffset_eq_weight
+#print axioms FormalDerivativeCollatz.commonStart_iff_every_prefix

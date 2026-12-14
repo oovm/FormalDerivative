@@ -43,3 +43,4 @@ import FormalDerivativeCollatz.SlopeFrequency
 import FormalDerivativeCollatz.EscapePower
 import FormalDerivativeCollatz.SlopeTracking
 import FormalDerivativeCollatz.PowerSchedule
+import FormalDerivativeCollatz.MarkedPrefix
