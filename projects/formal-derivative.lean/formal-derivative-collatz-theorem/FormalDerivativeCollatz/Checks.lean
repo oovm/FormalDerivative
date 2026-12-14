@@ -416,3 +416,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.splitMass_nonneg
 #print axioms FormalDerivativeCollatz.OrbitInvariant.split_series_partial
 #print axioms FormalDerivativeCollatz.OrbitInvariant.split_series
+#print axioms FormalDerivativeCollatz.OrbitInvariant.scaled_step
+#print axioms FormalDerivativeCollatz.OrbitInvariant.scaled_tendsto
+#print axioms FormalDerivativeCollatz.OrbitInvariant.limit_double
+#print axioms FormalDerivativeCollatz.bitVariation_mono
+#print axioms FormalDerivativeCollatz.OrbitInvariant.limit_triple
+#print axioms FormalDerivativeCollatz.OrbitInvariant.limit_lipschitz
