@@ -482,3 +482,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.thinIsolatedMisses_iff_adjacent
 #print axioms FormalDerivativeCollatz.ThinIsolatedMisses.thin_jumps
 #print axioms FormalDerivativeCollatz.missesOne_density_of_thin_isolated
+#print axioms FormalDerivativeCollatz.relay_of_exponent
+#print axioms FormalDerivativeCollatz.two_unit_relays
+#print axioms FormalDerivativeCollatz.UnitRelay.next_seven
+#print axioms FormalDerivativeCollatz.binary_unit_relays
