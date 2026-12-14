@@ -765,3 +765,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_next_mod_iff
 #print axioms FormalDerivativeCollatz.scale_block_inj
 #print axioms FormalDerivativeCollatz.scale_block_image
+#print axioms FormalDerivativeCollatz.scale_peak_class
+#print axioms FormalDerivativeCollatz.scale_word_unique
+#print axioms FormalDerivativeCollatz.scale_many_odd
