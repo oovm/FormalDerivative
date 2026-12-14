@@ -384,3 +384,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.one_fast_phase_iff_bounded_first_crossings
 #print axioms FormalDerivativeCollatz.fixed_unit_relay
 #print axioms FormalDerivativeCollatz.iterated_unit_relay
+#print axioms FormalDerivativeCollatz.steer_odd_intervals
