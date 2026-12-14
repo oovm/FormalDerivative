@@ -133,3 +133,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shift_defect_bound
 #print axioms FormalDerivativeCollatz.shift_defects_eventually
 #print axioms FormalDerivativeCollatz.sparse_shift_no_common_start
+#print axioms FormalDerivativeCollatz.pair_prefix_slope
+#print axioms FormalDerivativeCollatz.pair_inverse_summable
+#print axioms FormalDerivativeCollatz.pair_shift_defects
+#print axioms FormalDerivativeCollatz.sparse_pair_contrast
