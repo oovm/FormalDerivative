@@ -197,3 +197,4 @@ import FormalDerivativeCollatz.RecordEnvelope
 import FormalDerivativeCollatz.RecordBudget
 import FormalDerivativeCollatz.RecordCrossing
 import FormalDerivativeCollatz.ArrivalWords
+import FormalDerivativeCollatz.ArrivalStrip

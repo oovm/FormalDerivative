@@ -720,3 +720,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_record_bands_and_cycles
 #print axioms FormalDerivativeCollatz.mem_arrivalWords
 #print axioms FormalDerivativeCollatz.arrivalWords_card
+#print axioms FormalDerivativeCollatz.arrival_unique
+#print axioms FormalDerivativeCollatz.arrival_strip_card
+#print axioms FormalDerivativeCollatz.arrival_sum_bound
+#print axioms FormalDerivativeCollatz.arrival_of_crossing
