@@ -776,3 +776,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.HistoryPeak.last_step
 #print axioms FormalDerivativeCollatz.HistoryPeak.high_residue
 #print axioms FormalDerivativeCollatz.quarter_step_not_history
+#print axioms FormalDerivativeCollatz.quarter_run_transport
+#print axioms FormalDerivativeCollatz.quarter_run_avoids_history
