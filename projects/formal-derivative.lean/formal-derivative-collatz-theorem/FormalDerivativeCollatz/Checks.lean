@@ -250,3 +250,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.prefix_residue_bound
 #print axioms FormalDerivativeCollatz.shortcut_first_hit_inj
 #print axioms FormalDerivativeCollatz.first_hit_residue_bound
+#print axioms FormalDerivativeCollatz.shortcut_ordinary_counts
+#print axioms FormalDerivativeCollatz.ordinary_first_hit_counts
+#print axioms FormalDerivativeCollatz.ordinary_first_hit_residue
