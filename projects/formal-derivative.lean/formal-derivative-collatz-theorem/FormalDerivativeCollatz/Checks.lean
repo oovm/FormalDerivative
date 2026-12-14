@@ -54,3 +54,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shortcut_small_of_few_odd
 #print axioms FormalDerivativeCollatz.many_odd_card
 #print axioms FormalDerivativeCollatz.shortcut_visit_bound
+#print axioms FormalDerivativeCollatz.ShiftSeparated.mono
+#print axioms FormalDerivativeCollatz.shell_reciprocal_bound
+#print axioms FormalDerivativeCollatz.separated_reciprocal_bound
