@@ -40,7 +40,7 @@ theorem prefix_orbit_estimate {x : ℝ} (hx : 0 < x) (k l : ℕ) :
   constructor <;> apply le_of_mul_le_mul_left _ (by positivity : (0:ℝ) < 2^k) <;>
     linarith only [hu,hb,hl,hr]
 
-private theorem zero_odd_steps {l n : ℕ} (h : oddSteps l n = 0) :
+theorem zero_odd_steps {l n : ℕ} (h : oddSteps l n = 0) :
     n = 2^l*shortcut^[l] n := by
   induction l generalizing n with
   | zero => simp

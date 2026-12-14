@@ -597,3 +597,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.crossDistance_bound
 #print axioms FormalDerivativeCollatz.distinct_endpoints_cost
 #print axioms FormalDerivativeCollatz.adjacent_merge_of_few_odd
+#print axioms FormalDerivativeCollatz.zero_odd_steps
+#print axioms FormalDerivativeCollatz.right_gap_oddSteps
+#print axioms FormalDerivativeCollatz.right_gap_endpoint
+#print axioms FormalDerivativeCollatz.strict_upper_prefix_tendsto
+#print axioms FormalDerivativeCollatz.scaled_low_endpoint_gap
