@@ -374,3 +374,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.crossing_family_bound
 #print axioms FormalDerivativeCollatz.crossing_lap_summable
 #print axioms FormalDerivativeCollatz.finite_fast_crossing_laps
+#print axioms FormalDerivativeCollatz.ratio_loss_laps
+#print axioms FormalDerivativeCollatz.crossed_laps_force_low_visit
+#print axioms FormalDerivativeCollatz.finite_crossings_within_laps
