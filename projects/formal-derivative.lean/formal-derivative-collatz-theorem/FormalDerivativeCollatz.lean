@@ -219,3 +219,4 @@ import FormalDerivativeCollatz.ReboundRun
 import FormalDerivativeCollatz.ReboundLength
 import FormalDerivativeCollatz.ReboundRecord
 import FormalDerivativeCollatz.ReboundSection
+import FormalDerivativeCollatz.ScaleRebound

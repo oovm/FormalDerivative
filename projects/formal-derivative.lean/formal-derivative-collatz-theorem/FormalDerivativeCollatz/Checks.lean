@@ -796,3 +796,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.exit_peak_section
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_exit_peak_descent
 #print axioms FormalDerivativeCollatz.no_escape_iff_exit_peak_contraction
+#print axioms FormalDerivativeCollatz.scale_rebound_digit_unique
+#print axioms FormalDerivativeCollatz.scale_rebound_returns
