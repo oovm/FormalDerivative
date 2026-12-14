@@ -232,3 +232,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shift_chain_witness
 #print axioms FormalDerivativeCollatz.ArcCover.multiple
 #print axioms FormalDerivativeCollatz.transported_arc_totals
+#print axioms FormalDerivativeCollatz.word_offset_upper
+#print axioms FormalDerivativeCollatz.prefix_division_upper
+#print axioms FormalDerivativeCollatz.return_height
