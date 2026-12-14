@@ -684,3 +684,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.tree_floor_large
 #print axioms FormalDerivativeCollatz.tree_floor_power_gap
 #print axioms FormalDerivativeCollatz.tree_root_block_bound
+#print axioms FormalDerivativeCollatz.PreimageInterval.full_floor
+#print axioms FormalDerivativeCollatz.PreimageInterval.tree_exception
+#print axioms FormalDerivativeCollatz.escape_tree_target
+#print axioms FormalDerivativeCollatz.escape_dyadic_exception_tree
+#print axioms FormalDerivativeCollatz.escape_dyadic_exception_cluster

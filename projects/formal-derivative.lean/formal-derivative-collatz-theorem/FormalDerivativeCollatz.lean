@@ -189,3 +189,4 @@ import FormalDerivativeCollatz.ThinPowerBand
 import FormalDerivativeCollatz.GrowingVisit
 import FormalDerivativeCollatz.TreePhase
 import FormalDerivativeCollatz.TreeHeight
+import FormalDerivativeCollatz.TreeException
