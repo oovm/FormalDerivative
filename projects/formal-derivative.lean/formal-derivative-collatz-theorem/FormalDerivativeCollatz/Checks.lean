@@ -808,3 +808,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PairSteps.reconstruct
 #print axioms FormalDerivativeCollatz.mixed_word_of_pairs
 #print axioms FormalDerivativeCollatz.MixedWord.pairs
+#print axioms FormalDerivativeCollatz.mixed_entry_iff
+#print axioms FormalDerivativeCollatz.MixedEntry.escape
