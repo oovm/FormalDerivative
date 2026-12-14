@@ -724,3 +724,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.arrival_strip_card
 #print axioms FormalDerivativeCollatz.arrival_sum_bound
 #print axioms FormalDerivativeCollatz.arrival_of_crossing
+#print axioms FormalDerivativeCollatz.peak_strip_card
+#print axioms FormalDerivativeCollatz.peak_height_index
+#print axioms FormalDerivativeCollatz.peak_of_block
