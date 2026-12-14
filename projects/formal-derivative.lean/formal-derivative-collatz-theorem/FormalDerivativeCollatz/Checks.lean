@@ -300,3 +300,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.consecutive_unit_meeting
 #print axioms FormalDerivativeCollatz.ternary_turn
 #print axioms FormalDerivativeCollatz.hit_ternary_target
+#print axioms FormalDerivativeCollatz.hitsOne_iff_iterate
+#print axioms FormalDerivativeCollatz.consecutive_to_target
+#print axioms FormalDerivativeCollatz.orbit_unit_target
+#print axioms FormalDerivativeCollatz.counterexample_intervals
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_bounded_gaps
