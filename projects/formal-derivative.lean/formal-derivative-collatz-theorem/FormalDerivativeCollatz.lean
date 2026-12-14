@@ -130,3 +130,4 @@ import FormalDerivativeCollatz.BoundaryMass
 import FormalDerivativeCollatz.BoundaryScales
 import FormalDerivativeCollatz.BoundarySeries
 import FormalDerivativeCollatz.BoundaryLimit
+import FormalDerivativeCollatz.BoundaryLinear

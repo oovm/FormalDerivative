@@ -422,3 +422,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.bitVariation_mono
 #print axioms FormalDerivativeCollatz.OrbitInvariant.limit_triple
 #print axioms FormalDerivativeCollatz.OrbitInvariant.limit_lipschitz
+#print axioms FormalDerivativeCollatz.irrational_log_two_over_three
+#print axioms FormalDerivativeCollatz.linear_of_two_three
+#print axioms FormalDerivativeCollatz.OrbitInvariant.limit_linear
