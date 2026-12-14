@@ -305,3 +305,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.orbit_unit_target
 #print axioms FormalDerivativeCollatz.counterexample_intervals
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_bounded_gaps
+#print axioms FormalDerivativeCollatz.bounded_ternary_representatives
+#print axioms FormalDerivativeCollatz.one_odd_bridge
+#print axioms FormalDerivativeCollatz.uniform_one_odd_bridge

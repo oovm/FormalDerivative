@@ -105,3 +105,4 @@ import FormalDerivativeCollatz.GapInduction
 import FormalDerivativeCollatz.ConsecutiveMeeting
 import FormalDerivativeCollatz.TernaryTarget
 import FormalDerivativeCollatz.BoundedGaps
+import FormalDerivativeCollatz.UniformBridge
