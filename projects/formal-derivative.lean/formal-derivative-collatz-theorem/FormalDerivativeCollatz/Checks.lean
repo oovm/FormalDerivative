@@ -805,3 +805,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PairSteps.adjacent_bit
 #print axioms FormalDerivativeCollatz.PairSteps.dual_iff
 #print axioms FormalDerivativeCollatz.paired_dual_iff
+#print axioms FormalDerivativeCollatz.PairSteps.reconstruct
