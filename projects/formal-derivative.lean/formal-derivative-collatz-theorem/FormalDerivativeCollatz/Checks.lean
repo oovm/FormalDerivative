@@ -677,3 +677,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.growing_band_seed
 #print axioms FormalDerivativeCollatz.growing_prefix_of_dvd
 #print axioms FormalDerivativeCollatz.growing_after_first_visit
+#print axioms FormalDerivativeCollatz.PreimageInterval.phase_loss
+#print axioms FormalDerivativeCollatz.phase_target_block
+#print axioms FormalDerivativeCollatz.PreimageInterval.phase_window
