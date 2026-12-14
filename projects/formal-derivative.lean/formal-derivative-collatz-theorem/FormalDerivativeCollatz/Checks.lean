@@ -65,3 +65,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_visits_separated
 #print axioms FormalDerivativeCollatz.odd_reciprocal_tail
 #print axioms FormalDerivativeCollatz.odd_reciprocal_summable
+#print axioms FormalDerivativeCollatz.prefixSlope_pos
+#print axioms FormalDerivativeCollatz.prefixSlope_succ
+#print axioms FormalDerivativeCollatz.normalized_step
+#print axioms FormalDerivativeCollatz.normalized_prefix
+#print axioms FormalDerivativeCollatz.normalized_upper

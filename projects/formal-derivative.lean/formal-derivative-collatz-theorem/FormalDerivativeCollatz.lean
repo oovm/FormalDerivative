@@ -24,3 +24,4 @@ import FormalDerivativeCollatz.VisitCount
 import FormalDerivativeCollatz.ReciprocalMass
 import FormalDerivativeCollatz.OddClock
 import FormalDerivativeCollatz.OddVisitSeries
+import FormalDerivativeCollatz.NormalizedHeight
