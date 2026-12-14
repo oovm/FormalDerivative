@@ -220,3 +220,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_weight_cons
 #print axioms FormalDerivativeCollatz.word_of_sum_weight
 #print axioms FormalDerivativeCollatz.normalized_offset_injective
+#print axioms FormalDerivativeCollatz.odd_affine_endpoint_iff
+#print axioms FormalDerivativeCollatz.affine_cross_ne_of_odd_endpoint
