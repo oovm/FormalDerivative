@@ -352,3 +352,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.bounded_start_first_cross
 #print axioms FormalDerivativeCollatz.repeated_prefix_returns
 #print axioms FormalDerivativeCollatz.first_cross_bounded_or_periodic
+#print axioms FormalDerivativeCollatz.periodic_odd_crosses
+#print axioms FormalDerivativeCollatz.periodic_visits_crossing_bound
+#print axioms FormalDerivativeCollatz.periodic_low_visits_finite
+#print axioms FormalDerivativeCollatz.bounded_first_crossings_iff_finite_periodic

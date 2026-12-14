@@ -115,3 +115,4 @@ import FormalDerivativeCollatz.RegisterTick
 import FormalDerivativeCollatz.RegisterTail
 import FormalDerivativeCollatz.RegisterEscape
 import FormalDerivativeCollatz.FirstCrossingHeight
+import FormalDerivativeCollatz.CrossingCycles
