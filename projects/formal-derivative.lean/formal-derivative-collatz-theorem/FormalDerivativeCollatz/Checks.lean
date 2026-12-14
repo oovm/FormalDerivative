@@ -238,3 +238,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.recover_gap_endpoint
 #print axioms FormalDerivativeCollatz.propagate_gap_error
 #print axioms FormalDerivativeCollatz.two_gap_elimination
+#print axioms FormalDerivativeCollatz.gapInput_bounds
+#print axioms FormalDerivativeCollatz.gap_affine_remainder
+#print axioms FormalDerivativeCollatz.gap_affine_error
