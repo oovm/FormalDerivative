@@ -328,3 +328,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.sparse_index_bound
 #print axioms FormalDerivativeCollatz.invariant_frequent_windows
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_sparse_windows
+#print axioms FormalDerivativeCollatz.frTick_project
+#print axioms FormalDerivativeCollatz.frTick_valid
+#print axioms FormalDerivativeCollatz.frTick_ordinary
+#print axioms FormalDerivativeCollatz.frTick_clock
+#print axioms FormalDerivativeCollatz.frStep_crossing_tick
+#print axioms FormalDerivativeCollatz.frRatio_tick

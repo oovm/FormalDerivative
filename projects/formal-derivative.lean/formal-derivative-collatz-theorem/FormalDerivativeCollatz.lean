@@ -111,3 +111,4 @@ import FormalDerivativeCollatz.WindowTransfer
 import FormalDerivativeCollatz.OddMass
 import FormalDerivativeCollatz.WindowScales
 import FormalDerivativeCollatz.RelativeWindows
+import FormalDerivativeCollatz.RegisterTick
