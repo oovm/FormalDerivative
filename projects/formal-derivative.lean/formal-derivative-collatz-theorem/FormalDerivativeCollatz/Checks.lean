@@ -295,3 +295,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.join_equal_slopes
 #print axioms FormalDerivativeCollatz.join_any_gap
 #print axioms FormalDerivativeCollatz.affine_meeting_powers
+#print axioms FormalDerivativeCollatz.consecutive_meeting
+#print axioms FormalDerivativeCollatz.meeting_equal_counts
+#print axioms FormalDerivativeCollatz.consecutive_unit_meeting
