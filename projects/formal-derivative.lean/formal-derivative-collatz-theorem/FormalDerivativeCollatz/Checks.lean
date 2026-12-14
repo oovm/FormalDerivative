@@ -152,3 +152,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.digitPair_complement
 #print axioms FormalDerivativeCollatz.digitPair_changes
 #print axioms FormalDerivativeCollatz.digitPair_contrast
+#print axioms FormalDerivativeCollatz.digitPair_double_defects
+#print axioms FormalDerivativeCollatz.digitPair_odd_defects
+#print axioms FormalDerivativeCollatz.digitPair_linear_defects
