@@ -229,3 +229,4 @@ import FormalDerivativeCollatz.MixedPairWord
 import FormalDerivativeCollatz.MixedPairCriterion
 import FormalDerivativeCollatz.PairReadout
 import FormalDerivativeCollatz.PairReadoutSeparation
+import FormalDerivativeCollatz.MixedPairReadout

@@ -815,3 +815,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PairSteps.readout_mod
 #print axioms FormalDerivativeCollatz.PairSteps.readout_separation
 #print axioms FormalDerivativeCollatz.PairSteps.prefix_separation
+#print axioms FormalDerivativeCollatz.DualPair.separates
+#print axioms FormalDerivativeCollatz.MixedEntry.two_readouts
