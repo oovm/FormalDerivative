@@ -50,6 +50,7 @@ import FormalDerivativeSchanuel.GraphDifferenceSchanuel
 import FormalDerivativeSchanuel.GraphProjectionEscape
 import FormalDerivativeSchanuel.GraphJoinedRank
 import FormalDerivativeSchanuel.GraphRationalShear
+import FormalDerivativeSchanuel.GraphProjected
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
@@ -381,6 +382,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.independent_of_full_recovery
 #print axioms FormalDerivativeSchanuel.GraphHermitian.independent_exp_of_span
 #print axioms FormalDerivativeSchanuel.GraphHermitian.rational_shear_exp
+#print axioms FormalDerivativeSchanuel.GraphHermitian.two_rank_round_up
+#print axioms FormalDerivativeSchanuel.GraphHermitian.projected_graph_budget
+#print axioms FormalDerivativeSchanuel.GraphHermitian.projected_graph_schanuel
 #print axioms FormalDerivativeSchanuel.HermiteWitness.gain_order
 #print axioms FormalDerivativeSchanuel.HermiteWitness.multiplier_eq_zero
 #print axioms FormalDerivativeSchanuel.HermiteWitness.observations_isUnit
