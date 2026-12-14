@@ -928,3 +928,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.equal_words_of_swap
 #print axioms FormalDerivativeCollatz.MinusCompanion.block_weight
 #print axioms FormalDerivativeCollatz.MinusCompanion.close_block_scale
+#print axioms FormalDerivativeCollatz.MinusCompanion.three_point_repeat

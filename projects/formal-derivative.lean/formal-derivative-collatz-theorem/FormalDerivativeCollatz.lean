@@ -260,3 +260,4 @@ import FormalDerivativeCollatz.MinusCompanion
 import FormalDerivativeCollatz.CompanionSpacing
 import FormalDerivativeCollatz.CompanionVisits
 import FormalDerivativeCollatz.CompanionSwap
+import FormalDerivativeCollatz.CompanionTriple
