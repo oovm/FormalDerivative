@@ -144,3 +144,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.complementary_pair_dvd
 #print axioms FormalDerivativeCollatz.pair_envelope
 #print axioms FormalDerivativeCollatz.complementary_prefix_height
+#print axioms FormalDerivativeCollatz.complementary_windows_bounded
+#print axioms FormalDerivativeCollatz.complementary_pair_contrast

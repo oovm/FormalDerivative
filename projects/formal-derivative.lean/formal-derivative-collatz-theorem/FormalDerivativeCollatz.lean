@@ -59,3 +59,4 @@ import FormalDerivativeCollatz.SparseShift
 import FormalDerivativeCollatz.PairContrast
 import FormalDerivativeCollatz.ColumnSum
 import FormalDerivativeCollatz.PairComplement
+import FormalDerivativeCollatz.ComplementWindows
