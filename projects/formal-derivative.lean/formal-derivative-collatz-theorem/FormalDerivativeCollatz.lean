@@ -138,3 +138,4 @@ import FormalDerivativeCollatz.QuietBand
 import FormalDerivativeCollatz.QuietCriterion
 import FormalDerivativeCollatz.ConePreimage
 import FormalDerivativeCollatz.FirstMissingLevel
+import FormalDerivativeCollatz.DenseIsolatedMiss
