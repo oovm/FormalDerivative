@@ -62,3 +62,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_clock_realization
 #print axioms FormalDerivativeCollatz.shortcut_repeat_bounded
 #print axioms FormalDerivativeCollatz.odd_orbit_forces_injective
+#print axioms FormalDerivativeCollatz.odd_visits_separated
+#print axioms FormalDerivativeCollatz.odd_reciprocal_tail
+#print axioms FormalDerivativeCollatz.odd_reciprocal_summable
