@@ -19,9 +19,9 @@ local notation "K" => ZMod 2
 local notation "R" => (ZMod 2)[X]
 
 /-- The stored coordinates. All other entries of a reading are extended by zero. -/
-def Recorded (H : R) (m : ℕ) (F : R) : Prop :=
+def Recorded {k : Type*} [Field k] (H : k[X]) (m : ℕ) (F : k[X]) : Prop :=
   (F.Monic ∧ F.natDegree ≤ m) ∨ F = H ∨
-    ∃ P : R, P.Monic ∧ P.natDegree = m ∧ F = H - P
+    ∃ P : k[X], P.Monic ∧ P.natDegree = m ∧ F = H - P
 
 /-- Removing the degree direction means setting the reading at X to zero.
 The product and fixed-sum equations use no prescribed successful position. -/
@@ -54,22 +54,25 @@ def residual (H : R) (m : ℕ) : Submodule K (R → K) where
       simp [fr P p d h]
 
 /-- One coordinate for each actual high endpoint, with its original partner. -/
-def Good (H : R) (m : ℕ) (Q : R) : Prop :=
+def Good {k : Type*} [Field k] (H : k[X]) (m : ℕ) (Q : k[X]) : Prop :=
   Q.Monic ∧ Q.natDegree = m + 1 ∧ Irreducible Q ∧
     (H - Q).Monic ∧ (H - Q).natDegree = m ∧ Irreducible (H - Q)
 
-variable {H : R} {m : ℕ}
+section Alignment
 
-theorem product_not_irred {A B : R} (a : A.Monic) (b : B.Monic)
+variable {k : Type*} [Field k] {H : k[X]} {m : ℕ}
+
+theorem product_not_irred {A B : k[X]} (a : A.Monic) (b : B.Monic)
     (da : 0 < A.natDegree) (db : 0 < B.natDegree) : ¬ Irreducible (A * B) := by
   intro h
   exact ((a.mul b).irreducible_iff_natDegree.mp h).2 A B a b rfl |>.elim
     (by omega) (by omega)
 
 /-- The coefficient immediately below the leading one picks a unique linear factor. -/
-theorem align (hH : H.Monic) (dH : H.natDegree = m + 1)
-    {A : R} (hA : A.Monic) (dA : A.natDegree = m) :
-    ∃ a : K, (H - (X + C a) * A).Monic ∧ (H - (X + C a) * A).natDegree = m := by
+theorem alignAt (hH : H.Monic) (dH : H.natDegree = m + 1)
+    {A : k[X]} (hA : A.Monic) (dA : A.natDegree = m) :
+    let a := H.coeff m - (X * A).coeff m - 1
+    (H - (X + C a) * A).Monic ∧ (H - (X + C a) * A).natDegree = m := by
   let a := H.coeff m - (X * A).coeff m - 1
   let Q := (X + C a) * A
   have hQ : Q.Monic := (monic_X_add_C a).mul hA
@@ -91,8 +94,17 @@ theorem align (hH : H.Monic) (dH : H.natDegree = m + 1)
       coeff_C_mul, hc, mul_one]
     dsimp [a]
     ring
-  exact ⟨a, monic_of_natDegree_le_of_coeff_eq_one m upper at_m,
+  exact ⟨monic_of_natDegree_le_of_coeff_eq_one m upper at_m,
     natDegree_eq_of_le_of_coeff_ne_zero upper (by rw [at_m]; exact one_ne_zero)⟩
+
+theorem align (hH : H.Monic) (dH : H.natDegree = m + 1)
+    {A : k[X]} (hA : A.Monic) (dA : A.natDegree = m) :
+    ∃ a : k, (H - (X + C a) * A).Monic ∧ (H - (X + C a) * A).natDegree = m :=
+  ⟨_, alignAt hH dH hA dA⟩
+
+end Alignment
+
+variable {H : R} {m : ℕ}
 
 private theorem low_zero (hH : H.Monic) (dH : H.natDegree = m + 1) (hm : 1 ≤ m)
     (hlocal : GoldbachLocallyAdmissible H) {w : R → K} (hw : w ∈ residual H m) :
@@ -228,12 +240,13 @@ def restrictEquiv (hH : H.Monic) (dH : H.natDegree = m + 1) (hm : 1 ≤ m)
         funext Q
         simp [Q.property] }
 
-instance goodFinite (H : R) (m : ℕ) : Finite {Q // Good H m Q} :=
-  Finite.of_injective
+instance goodFinite {k : Type*} [Field k] [Finite k] (H : k[X]) (m : ℕ) : Finite {Q // Good H m Q} := by
+  let _ := Fintype.ofFinite k
+  exact Finite.of_injective
     (fun q => (⟨q.val, q.property.1, q.property.2.1⟩ :
-      {Q : R // Q.Monic ∧ Q.natDegree = m + 1}))
+      {Q : k[X] // Q.Monic ∧ Q.natDegree = m + 1}))
     (fun _ _ e => Subtype.ext (congrArg
-      (fun r : {Q : R // Q.Monic ∧ Q.natDegree = m + 1} => r.val) e))
+      (fun r : {Q : k[X] // Q.Monic ∧ Q.natDegree = m + 1} => r.val) e))
 
 /-- Dimension after subtracting the ordinary degree direction. -/
 theorem finrank_residual (hH : H.Monic) (dH : H.natDegree = m + 1) (hm : 1 ≤ m)
