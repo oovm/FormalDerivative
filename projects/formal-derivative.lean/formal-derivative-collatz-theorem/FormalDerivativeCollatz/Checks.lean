@@ -118,3 +118,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.prefixSlope_eq_marked
 #print axioms FormalDerivativeCollatz.markedOffset_eq_weight
 #print axioms FormalDerivativeCollatz.commonStart_iff_every_prefix
+#print axioms FormalDerivativeCollatz.positive_prefix_realized
+#print axioms FormalDerivativeCollatz.power_schedule_contrast

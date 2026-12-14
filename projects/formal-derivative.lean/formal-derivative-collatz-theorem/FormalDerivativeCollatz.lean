@@ -44,3 +44,4 @@ import FormalDerivativeCollatz.EscapePower
 import FormalDerivativeCollatz.SlopeTracking
 import FormalDerivativeCollatz.PowerSchedule
 import FormalDerivativeCollatz.MarkedPrefix
+import FormalDerivativeCollatz.PowerContrast
