@@ -205,3 +205,4 @@ import FormalDerivativeCollatz.ExactArrival
 import FormalDerivativeCollatz.HistorySection
 import FormalDerivativeCollatz.ArrivalFamily
 import FormalDerivativeCollatz.ArrivalLift
+import FormalDerivativeCollatz.ArrivalFuture

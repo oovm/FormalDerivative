@@ -754,3 +754,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_power_odd
 #print axioms FormalDerivativeCollatz.scale_digit_lift
 #print axioms FormalDerivativeCollatz.arrival_every_odd_class
+#print axioms FormalDerivativeCollatz.exact_arrival_future
+#print axioms FormalDerivativeCollatz.exact_arrival_same_orbit
+#print axioms FormalDerivativeCollatz.exact_arrival_long_growth
