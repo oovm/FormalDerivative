@@ -129,3 +129,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.runRatio_gt_one
 #print axioms FormalDerivativeCollatz.unit_run_log_height
 #print axioms FormalDerivativeCollatz.unit_run_potential
+#print axioms FormalDerivativeCollatz.equal_word_potential
+#print axioms FormalDerivativeCollatz.shift_defect_bound
