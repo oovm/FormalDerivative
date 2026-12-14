@@ -360,3 +360,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.fr_sandwich
 #print axioms FormalDerivativeCollatz.crossing_derivative_upper
 #print axioms FormalDerivativeCollatz.before_crossing_derivative_lower
+#print axioms FormalDerivativeCollatz.oddSteps_concat
+#print axioms FormalDerivativeCollatz.oddSteps_laps
+#print axioms FormalDerivativeCollatz.fr_crossed_iff_ratio
+#print axioms FormalDerivativeCollatz.fr_crossed_later
+#print axioms FormalDerivativeCollatz.first_crossing_lap
+#print axioms FormalDerivativeCollatz.crossing_lap_sandwich

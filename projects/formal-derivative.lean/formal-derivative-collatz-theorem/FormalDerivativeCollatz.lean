@@ -117,3 +117,4 @@ import FormalDerivativeCollatz.RegisterEscape
 import FormalDerivativeCollatz.FirstCrossingHeight
 import FormalDerivativeCollatz.CrossingCycles
 import FormalDerivativeCollatz.RegisterSandwich
+import FormalDerivativeCollatz.CrossingLaps
