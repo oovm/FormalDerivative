@@ -522,3 +522,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.odd_right_pair
 #print axioms FormalDerivativeCollatz.OrbitInvariant.pair_persists
 #print axioms FormalDerivativeCollatz.OrbitInvariant.quarter_stable
+#print axioms FormalDerivativeCollatz.prefix_inner_ball
+#print axioms FormalDerivativeCollatz.prefix_near_ball
+#print axioms FormalDerivativeCollatz.prefixRadius_limit
+#print axioms FormalDerivativeCollatz.null_of_missing_prefix_cells
