@@ -568,3 +568,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.oddSteps_head
 #print axioms FormalDerivativeCollatz.fineOffset_head
 #print axioms FormalDerivativeCollatz.fineOffset_subunit
+#print axioms FormalDerivativeCollatz.prefix_nat_fraction
+#print axioms FormalDerivativeCollatz.exact_shortcut_of_complement
+#print axioms FormalDerivativeCollatz.triadic_return_iff
