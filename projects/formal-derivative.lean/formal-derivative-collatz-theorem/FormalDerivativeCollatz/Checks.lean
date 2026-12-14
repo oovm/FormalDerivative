@@ -493,3 +493,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.coneMass_nonneg
 #print axioms FormalDerivativeCollatz.cone_variation_step
 #print axioms FormalDerivativeCollatz.ThinCone.variation
+#print axioms FormalDerivativeCollatz.bit_distance_le_variation
+#print axioms FormalDerivativeCollatz.relayCut_mono
+#print axioms FormalDerivativeCollatz.relay_representative
+#print axioms FormalDerivativeCollatz.pair_relay_bound
+#print axioms FormalDerivativeCollatz.relay_block_bound
