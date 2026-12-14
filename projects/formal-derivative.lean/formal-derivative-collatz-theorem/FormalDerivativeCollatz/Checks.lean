@@ -174,3 +174,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.pairHeight_total
 #print axioms FormalDerivativeCollatz.paired_orbit_short_order
 #print axioms FormalDerivativeCollatz.paired_orbit_short_unique
+#print axioms FormalDerivativeCollatz.PairSteps.strict_forward
+#print axioms FormalDerivativeCollatz.PairSteps.equal_backward
+#print axioms FormalDerivativeCollatz.PairSteps.split_extremes
+#print axioms FormalDerivativeCollatz.PairSteps.strict_of_height
+#print axioms FormalDerivativeCollatz.PairSteps.weak_of_numerator
