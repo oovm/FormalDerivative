@@ -140,3 +140,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.block_transport
 #print axioms FormalDerivativeCollatz.column_sum_dvd
 #print axioms FormalDerivativeCollatz.column_sum_height
+#print axioms FormalDerivativeCollatz.pair_weight
+#print axioms FormalDerivativeCollatz.complementary_pair_dvd
+#print axioms FormalDerivativeCollatz.pair_envelope
+#print axioms FormalDerivativeCollatz.complementary_prefix_height
