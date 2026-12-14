@@ -526,3 +526,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.prefix_near_ball
 #print axioms FormalDerivativeCollatz.prefixRadius_limit
 #print axioms FormalDerivativeCollatz.null_of_missing_prefix_cells
+#print axioms FormalDerivativeCollatz.OrbitInvariant.opposite
+#print axioms FormalDerivativeCollatz.OrbitInvariant.odd_entries
+#print axioms FormalDerivativeCollatz.OrbitInvariant.null_avoiding_tail
+#print axioms FormalDerivativeCollatz.OrbitInvariant.ae_repeated
+#print axioms FormalDerivativeCollatz.OrbitInvariant.ae_both_patterns
+#print axioms FormalDerivativeCollatz.ae_prefix_neighbors
