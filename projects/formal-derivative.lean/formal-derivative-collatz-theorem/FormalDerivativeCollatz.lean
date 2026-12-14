@@ -150,3 +150,4 @@ import FormalDerivativeCollatz.PrefixStability
 import FormalDerivativeCollatz.PrefixDensity
 import FormalDerivativeCollatz.PrefixOscillation
 import FormalDerivativeCollatz.PrefixDilation
+import FormalDerivativeCollatz.PrefixZeroOne

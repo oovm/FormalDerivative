@@ -541,3 +541,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.pulls_three
 #print axioms FormalDerivativeCollatz.pulls_two
 #print axioms FormalDerivativeCollatz.OrbitInvariant.dense_prefix_scales
+#print axioms FormalDerivativeCollatz.PullsInto.ball_ratio
+#print axioms FormalDerivativeCollatz.OrbitInvariant.prefix_scales_at
+#print axioms FormalDerivativeCollatz.OrbitInvariant.stableSet_zero_one
