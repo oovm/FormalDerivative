@@ -652,3 +652,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OddSection.thin
 #print axioms FormalDerivativeCollatz.floor_candidate_card
 #print axioms FormalDerivativeCollatz.thin_section_card
+#print axioms FormalDerivativeCollatz.parity_tilt_pair
+#print axioms FormalDerivativeCollatz.parity_tilt_sum
+#print axioms FormalDerivativeCollatz.parity_upper_tail

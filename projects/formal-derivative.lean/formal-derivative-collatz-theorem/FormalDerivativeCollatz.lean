@@ -180,3 +180,4 @@ import FormalDerivativeCollatz.DyadicLift
 import FormalDerivativeCollatz.DyadicJump
 import FormalDerivativeCollatz.DyadicShadow
 import FormalDerivativeCollatz.ThinSection
+import FormalDerivativeCollatz.ParityTilt
