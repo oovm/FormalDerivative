@@ -592,3 +592,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.prescribed_returns_in_interval
 #print axioms FormalDerivativeCollatz.counterexample_periodic_pairs
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_triadic_pair_windows
+#print axioms FormalDerivativeCollatz.crossDistance_pos
+#print axioms FormalDerivativeCollatz.crossDistance_step
+#print axioms FormalDerivativeCollatz.crossDistance_bound
+#print axioms FormalDerivativeCollatz.distinct_endpoints_cost
+#print axioms FormalDerivativeCollatz.adjacent_merge_of_few_odd

@@ -163,3 +163,4 @@ import FormalDerivativeCollatz.RationalSpectrum
 import FormalDerivativeCollatz.SparsePrefixes
 import FormalDerivativeCollatz.RealRaySpectrum
 import FormalDerivativeCollatz.PrescribedReturns
+import FormalDerivativeCollatz.CrossDistance
