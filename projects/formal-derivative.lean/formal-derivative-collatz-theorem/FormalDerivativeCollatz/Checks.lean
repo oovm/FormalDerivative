@@ -324,3 +324,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_window_mono
 #print axioms FormalDerivativeCollatz.single_window_bound
 #print axioms FormalDerivativeCollatz.invariant_thin_scales
+#print axioms FormalDerivativeCollatz.missesOne_invariant
+#print axioms FormalDerivativeCollatz.sparse_index_bound
+#print axioms FormalDerivativeCollatz.invariant_frequent_windows
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_sparse_windows
