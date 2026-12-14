@@ -49,6 +49,7 @@ import FormalDerivativeSchanuel.GraphNormDifference
 import FormalDerivativeSchanuel.GraphDifferenceSchanuel
 import FormalDerivativeSchanuel.GraphProjectionEscape
 import FormalDerivativeSchanuel.GraphJoinedRank
+import FormalDerivativeSchanuel.GraphRationalShear
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
@@ -377,6 +378,9 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.conjugate_rank_le
 #print axioms FormalDerivativeSchanuel.GraphHermitian.graph_rank_le_trdeg
 #print axioms FormalDerivativeSchanuel.GraphHermitian.joined_rank_budget
+#print axioms FormalDerivativeSchanuel.GraphHermitian.independent_of_full_recovery
+#print axioms FormalDerivativeSchanuel.GraphHermitian.independent_exp_of_span
+#print axioms FormalDerivativeSchanuel.GraphHermitian.rational_shear_exp
 #print axioms FormalDerivativeSchanuel.HermiteWitness.gain_order
 #print axioms FormalDerivativeSchanuel.HermiteWitness.multiplier_eq_zero
 #print axioms FormalDerivativeSchanuel.HermiteWitness.observations_isUnit
