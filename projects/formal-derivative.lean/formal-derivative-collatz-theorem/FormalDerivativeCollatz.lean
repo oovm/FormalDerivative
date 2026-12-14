@@ -221,3 +221,4 @@ import FormalDerivativeCollatz.ReboundRecord
 import FormalDerivativeCollatz.ReboundSection
 import FormalDerivativeCollatz.ScaleRebound
 import FormalDerivativeCollatz.HistoryTriple
+import FormalDerivativeCollatz.FourReturns

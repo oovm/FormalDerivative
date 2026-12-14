@@ -799,3 +799,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_rebound_digit_unique
 #print axioms FormalDerivativeCollatz.scale_rebound_returns
 #print axioms FormalDerivativeCollatz.history_triple_obstruction
+#print axioms FormalDerivativeCollatz.four_returns_of_word
