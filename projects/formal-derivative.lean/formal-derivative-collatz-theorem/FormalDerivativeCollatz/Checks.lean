@@ -718,3 +718,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.escape_crossing_budget
 #print axioms FormalDerivativeCollatz.no_escape_iff_cofinal_record_bands
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_record_bands_and_cycles
+#print axioms FormalDerivativeCollatz.mem_arrivalWords
+#print axioms FormalDerivativeCollatz.arrivalWords_card
