@@ -261,3 +261,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.contracting_prefix_of_no_escape
 #print axioms FormalDerivativeCollatz.no_escape_iff_eventual_slope_glide
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_slope_glide_and_cycles
+#print axioms FormalDerivativeCollatz.OddPreimage.unique
+#print axioms FormalDerivativeCollatz.OddPreimage.height
+#print axioms FormalDerivativeCollatz.OddPreimage.ordinary_path
+#print axioms FormalDerivativeCollatz.odd_preimage_pair
