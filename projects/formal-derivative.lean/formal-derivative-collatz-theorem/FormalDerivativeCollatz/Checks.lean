@@ -206,3 +206,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_match_height
 #print axioms FormalDerivativeCollatz.odd_match_potential
 #print axioms FormalDerivativeCollatz.odd_distance_bound
+#print axioms FormalDerivativeCollatz.inverseInput_pos
+#print axioms FormalDerivativeCollatz.inverseInput_succ
+#print axioms FormalDerivativeCollatz.inverseInput_step
+#print axioms FormalDerivativeCollatz.match_invariants
+#print axioms FormalDerivativeCollatz.match_readout
