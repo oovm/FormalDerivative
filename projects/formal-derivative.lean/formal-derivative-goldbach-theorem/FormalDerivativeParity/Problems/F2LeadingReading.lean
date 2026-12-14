@@ -60,14 +60,14 @@ def Good (H : R) (m : ℕ) (Q : R) : Prop :=
 
 variable {H : R} {m : ℕ}
 
-private theorem product_not_irred {A B : R} (a : A.Monic) (b : B.Monic)
+theorem product_not_irred {A B : R} (a : A.Monic) (b : B.Monic)
     (da : 0 < A.natDegree) (db : 0 < B.natDegree) : ¬ Irreducible (A * B) := by
   intro h
   exact ((a.mul b).irreducible_iff_natDegree.mp h).2 A B a b rfl |>.elim
     (by omega) (by omega)
 
 /-- The coefficient immediately below the leading one picks a unique linear factor. -/
-private theorem align (hH : H.Monic) (dH : H.natDegree = m + 1)
+theorem align (hH : H.Monic) (dH : H.natDegree = m + 1)
     {A : R} (hA : A.Monic) (dA : A.natDegree = m) :
     ∃ a : K, (H - (X + C a) * A).Monic ∧ (H - (X + C a) * A).natDegree = m := by
   let a := H.coeff m - (X * A).coeff m - 1
