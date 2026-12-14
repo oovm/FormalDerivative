@@ -442,3 +442,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.count_density_distance
 #print axioms FormalDerivativeCollatz.OrbitInvariant.natural_density_zero_one
 #print axioms FormalDerivativeCollatz.missesOne_density_zero_one
+#print axioms FormalDerivativeCollatz.QuietBand.copies
+#print axioms FormalDerivativeCollatz.QuietBand.triples
+#print axioms FormalDerivativeCollatz.QuietBand.halve
+#print axioms FormalDerivativeCollatz.QuietBand.move_boundary
+#print axioms FormalDerivativeCollatz.QuietBand.boundary_divisible
+#print axioms FormalDerivativeCollatz.QuietBand.flat

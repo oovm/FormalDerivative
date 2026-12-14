@@ -134,3 +134,4 @@ import FormalDerivativeCollatz.BoundaryLinear
 import FormalDerivativeCollatz.BoundaryBlocks
 import FormalDerivativeCollatz.BoundaryZeroOne
 import FormalDerivativeCollatz.BoundaryDensity
+import FormalDerivativeCollatz.QuietBand
