@@ -732,3 +732,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.triadic_peak_section
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_triadic_descent
 #print axioms FormalDerivativeCollatz.no_escape_iff_triadic_contraction
+#print axioms FormalDerivativeCollatz.block_endpoint
+#print axioms FormalDerivativeCollatz.block_affine_reading
+#print axioms FormalDerivativeCollatz.suffix_cap_iff
+#print axioms FormalDerivativeCollatz.wordHistory_of_block
+#print axioms FormalDerivativeCollatz.wordHistory_iff
