@@ -550,3 +550,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.prefix_trichotomy
 #print axioms FormalDerivativeCollatz.OrbitInvariant.stable_of_avoidance
 #print axioms FormalDerivativeCollatz.hitsOne_prefix_trichotomy
+#print axioms FormalDerivativeCollatz.prefixCell_iff
+#print axioms FormalDerivativeCollatz.prefixCell_subset
+#print axioms FormalDerivativeCollatz.prefixTest_sum
+#print axioms FormalDerivativeCollatz.prefixTest_integral
+#print axioms FormalDerivativeCollatz.prefixTest_tendsto
