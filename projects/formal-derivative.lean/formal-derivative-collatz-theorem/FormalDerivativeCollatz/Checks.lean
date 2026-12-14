@@ -877,3 +877,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.firstOutside_not_two_mod_three
 #print axioms FormalDerivativeCollatz.firstOutside_below_double_iff
 #print axioms FormalDerivativeCollatz.firstOutside_one_mod_three
+#print axioms FormalDerivativeCollatz.outside_passed_iff
+#print axioms FormalDerivativeCollatz.outside_lag_iff
+#print axioms FormalDerivativeCollatz.plateau_excludes_smaller
