@@ -42,6 +42,7 @@ import FormalDerivativeParity.Problems.F2AdjacentCount
 import FormalDerivativeParity.Problems.F2LocalMass
 import FormalDerivativeParity.Problems.F2RationalReading
 import FormalDerivativeParity.Problems.F2OccurrenceCount
+import FormalDerivativeParity.Problems.OccurrenceParity
 import FormalDerivativeParity.Problems.CharTwoRational
 import FormalDerivativeParity.Problems.FrobeniusRational
 import FormalDerivativeParity.Problems.TernaryQuarticFailure
