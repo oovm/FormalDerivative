@@ -203,3 +203,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.clock_difference_block
 #print axioms FormalDerivativeCollatz.clock_offset_lt
 #print axioms FormalDerivativeCollatz.clock_correction_lt
+#print axioms FormalDerivativeCollatz.odd_match_height
+#print axioms FormalDerivativeCollatz.odd_match_potential
+#print axioms FormalDerivativeCollatz.odd_distance_bound
