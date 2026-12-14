@@ -625,3 +625,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_phase_above_floor
 #print axioms FormalDerivativeCollatz.escaping_phase_band
 #print axioms FormalDerivativeCollatz.no_escape_of_phase_bands
+#print axioms FormalDerivativeCollatz.OddSection.hit_after
+#print axioms FormalDerivativeCollatz.OddSection.escape_returns
+#print axioms FormalDerivativeCollatz.OddSection.no_escape_iff_contraction
+#print axioms FormalDerivativeCollatz.OddSection.collatz_iff_descent
