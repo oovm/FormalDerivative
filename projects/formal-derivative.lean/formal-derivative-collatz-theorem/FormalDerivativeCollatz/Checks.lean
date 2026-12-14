@@ -165,3 +165,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PairSteps.propagate_lt
 #print axioms FormalDerivativeCollatz.PairSteps.numerator_le
 #print axioms FormalDerivativeCollatz.PairSteps.numerator_eq
+#print axioms FormalDerivativeCollatz.pairNumerator_mod
+#print axioms FormalDerivativeCollatz.pairNumerator_digits
+#print axioms FormalDerivativeCollatz.pairNumerator_short_inj
+#print axioms FormalDerivativeCollatz.PairSteps.unique_sum
+#print axioms FormalDerivativeCollatz.PairSteps.short_order
