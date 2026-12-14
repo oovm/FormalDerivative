@@ -791,3 +791,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ReboundRun.record
 #print axioms FormalDerivativeCollatz.ReboundRun.history
 #print axioms FormalDerivativeCollatz.ReboundRun.first_returns
+#print axioms FormalDerivativeCollatz.bounded_exit_peak
+#print axioms FormalDerivativeCollatz.high_exit_peak
+#print axioms FormalDerivativeCollatz.exit_peak_section
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_exit_peak_descent
+#print axioms FormalDerivativeCollatz.no_escape_iff_exit_peak_contraction
