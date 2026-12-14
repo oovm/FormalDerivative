@@ -79,3 +79,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.injective_iff_inverse_slope_summable
 #print axioms FormalDerivativeCollatz.injective_iff_slope_tendsto
 #print axioms FormalDerivativeCollatz.slope_unbounded_iff_tendsto
+#print axioms FormalDerivativeCollatz.separated_of_period
+#print axioms FormalDerivativeCollatz.odd_cycle_reciprocal_bound
