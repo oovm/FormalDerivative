@@ -184,3 +184,4 @@ import FormalDerivativeCollatz.ParityTilt
 import FormalDerivativeCollatz.PowerMiss
 import FormalDerivativeCollatz.PowerDensity
 import FormalDerivativeCollatz.ShortPhase
+import FormalDerivativeCollatz.FirstVisitPower

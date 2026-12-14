@@ -667,3 +667,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.one_sided_phase_hit
 #print axioms FormalDerivativeCollatz.dyadic_of_one_sided_phase
 #print axioms FormalDerivativeCollatz.short_first_dyadic_visit
+#print axioms FormalDerivativeCollatz.four_fifths_above_korec
+#print axioms FormalDerivativeCollatz.short_visit_power_gap
+#print axioms FormalDerivativeCollatz.first_visit_power_miss
+#print axioms FormalDerivativeCollatz.escape_forces_thin_power_miss
