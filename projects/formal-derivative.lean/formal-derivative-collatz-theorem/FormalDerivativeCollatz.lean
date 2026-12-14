@@ -39,3 +39,4 @@ import FormalDerivativeCollatz.FirstReturn
 import FormalDerivativeCollatz.IntegerCriterion
 import FormalDerivativeCollatz.CommonStart
 import FormalDerivativeCollatz.DyadicDivergence
+import FormalDerivativeCollatz.SlopeFrequency

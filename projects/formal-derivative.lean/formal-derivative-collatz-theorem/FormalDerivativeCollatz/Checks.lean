@@ -107,3 +107,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.commonStart_iff_orbit
 #print axioms FormalDerivativeCollatz.noSummableEscape_iff_dyadic
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_dyadic_and_cycles
+#print axioms FormalDerivativeCollatz.small_slope_count
+#print axioms FormalDerivativeCollatz.commonStart_large_slopes
