@@ -197,3 +197,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.fine_word_gap
 #print axioms FormalDerivativeCollatz.fine_height_shift
 #print axioms FormalDerivativeCollatz.fine_match_height
+#print axioms FormalDerivativeCollatz.fine_match_budget
+#print axioms FormalDerivativeCollatz.parity_distance_budget

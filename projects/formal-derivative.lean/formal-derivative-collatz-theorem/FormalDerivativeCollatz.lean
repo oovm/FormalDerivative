@@ -72,3 +72,4 @@ import FormalDerivativeCollatz.PairWindowOrder
 import FormalDerivativeCollatz.FineCenter
 import FormalDerivativeCollatz.FineRepeat
 import FormalDerivativeCollatz.FineSpacing
+import FormalDerivativeCollatz.FineDistance
