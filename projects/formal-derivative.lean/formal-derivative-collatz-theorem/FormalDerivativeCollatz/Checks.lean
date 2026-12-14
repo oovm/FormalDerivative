@@ -914,3 +914,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PureScale.no_carry
 #print axioms FormalDerivativeCollatz.PureScale.block_dvd
 #print axioms FormalDerivativeCollatz.PureScale.forced_carry
+#print axioms FormalDerivativeCollatz.MinusCompanion.scale
+#print axioms FormalDerivativeCollatz.MinusCompanion.normalized
+#print axioms FormalDerivativeCollatz.companion_iff_summable
+#print axioms FormalDerivativeCollatz.escape_iff_companion
+#print axioms FormalDerivativeCollatz.MinusCompanion.block_obstruction
