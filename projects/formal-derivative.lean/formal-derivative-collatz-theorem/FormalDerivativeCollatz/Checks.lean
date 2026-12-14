@@ -191,3 +191,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.fine_same_word
 #print axioms FormalDerivativeCollatz.fineCentered_initial
 #print axioms FormalDerivativeCollatz.fineCentered_step
+#print axioms FormalDerivativeCollatz.RepeatedParity.transport
+#print axioms FormalDerivativeCollatz.RepeatedParity.endpoint_ne
+#print axioms FormalDerivativeCollatz.RepeatedParity.nonzero_multiple
