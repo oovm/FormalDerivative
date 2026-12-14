@@ -271,3 +271,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PreimageInterval.prepend
 #print axioms FormalDerivativeCollatz.odd_preimage_tree
 #print axioms FormalDerivativeCollatz.common_preimage_cluster
+#print axioms FormalDerivativeCollatz.odd_floor_ordinary
+#print axioms FormalDerivativeCollatz.odd_successor_unit
+#print axioms FormalDerivativeCollatz.odd_tail_minimum
+#print axioms FormalDerivativeCollatz.escape_tail_minimum
