@@ -6,6 +6,11 @@ import FormalDerivativeParity
 
 open FormalDerivativeParity
 
+#print axioms F2Leading.mem_readings_iff
+#print axioms F2Leading.restrictEquiv
+#print axioms F2Leading.finrank_readings
+#print axioms F2Leading.exists_iff
+
 #print axioms omega_mul
 #print axioms omega_pow
 #print axioms omega_prime
