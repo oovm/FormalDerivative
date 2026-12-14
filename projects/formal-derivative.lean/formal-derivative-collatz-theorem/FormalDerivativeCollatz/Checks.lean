@@ -385,3 +385,12 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.fixed_unit_relay
 #print axioms FormalDerivativeCollatz.iterated_unit_relay
 #print axioms FormalDerivativeCollatz.steer_odd_intervals
+#print axioms FormalDerivativeCollatz.orbitBit_eq_iff
+#print axioms FormalDerivativeCollatz.OrbitInvariant.double_bit
+#print axioms FormalDerivativeCollatz.OrbitInvariant.odd_bit
+#print axioms FormalDerivativeCollatz.OrbitInvariant.left_bit
+#print axioms FormalDerivativeCollatz.OrbitInvariant.left_jump
+#print axioms FormalDerivativeCollatz.OrbitInvariant.right_jump
+#print axioms FormalDerivativeCollatz.OrbitInvariant.third_bit
+#print axioms FormalDerivativeCollatz.OrbitInvariant.constant_of_zero_jumps
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_zero_pair_jumps
