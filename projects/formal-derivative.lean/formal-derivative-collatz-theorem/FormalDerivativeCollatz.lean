@@ -63,3 +63,4 @@ import FormalDerivativeCollatz.ComplementWindows
 import FormalDerivativeCollatz.DigitPair
 import FormalDerivativeCollatz.DigitPairDensity
 import FormalDerivativeCollatz.PairSumTransport
+import FormalDerivativeCollatz.PairSumBounds

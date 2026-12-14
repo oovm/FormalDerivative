@@ -159,3 +159,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.pairHeight_steps
 #print axioms FormalDerivativeCollatz.PairSteps.total_step
 #print axioms FormalDerivativeCollatz.PairSteps.propagate
+#print axioms FormalDerivativeCollatz.PairSteps.sandwich
+#print axioms FormalDerivativeCollatz.PairSteps.total_bounds
+#print axioms FormalDerivativeCollatz.PairSteps.growth
+#print axioms FormalDerivativeCollatz.PairSteps.propagate_lt
+#print axioms FormalDerivativeCollatz.PairSteps.numerator_le
+#print axioms FormalDerivativeCollatz.PairSteps.numerator_eq
