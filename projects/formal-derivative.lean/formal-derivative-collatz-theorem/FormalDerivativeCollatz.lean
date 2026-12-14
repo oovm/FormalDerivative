@@ -250,3 +250,4 @@ import FormalDerivativeCollatz.OddSource
 import FormalDerivativeCollatz.SourceParameters
 import FormalDerivativeCollatz.SourceBlock
 import FormalDerivativeCollatz.SourceDepth
+import FormalDerivativeCollatz.SourceRigidity

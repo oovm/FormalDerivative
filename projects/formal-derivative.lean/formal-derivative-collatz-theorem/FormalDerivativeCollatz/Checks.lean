@@ -896,3 +896,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.source_before_block
 #print axioms FormalDerivativeCollatz.source_after_block
 #print axioms FormalDerivativeCollatz.prescribed_source_depth
+#print axioms FormalDerivativeCollatz.shifted_path_dichotomy
+#print axioms FormalDerivativeCollatz.short_source_rigid
+#print axioms FormalDerivativeCollatz.short_source_iff
+#print axioms FormalDerivativeCollatz.even_entry_cost
+#print axioms FormalDerivativeCollatz.short_source_forces_jump
+#print axioms FormalDerivativeCollatz.third_slot_mixed_witness
