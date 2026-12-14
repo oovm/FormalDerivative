@@ -454,3 +454,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_quiet_windows
 #print axioms FormalDerivativeCollatz.dyadic_ternary_bracket
 #print axioms FormalDerivativeCollatz.unit_inside_dyadic_interval
+#print axioms FormalDerivativeCollatz.hitsOne_double
+#print axioms FormalDerivativeCollatz.first_missing_level
+#print axioms FormalDerivativeCollatz.counterexample_inside_dyadic_interval
+#print axioms FormalDerivativeCollatz.isolated_miss_in_every_hit_interval
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_one_adjacent_pair
