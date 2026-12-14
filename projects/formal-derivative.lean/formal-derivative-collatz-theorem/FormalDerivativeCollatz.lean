@@ -236,3 +236,4 @@ import FormalDerivativeCollatz.FinitePairCost
 import FormalDerivativeCollatz.PairSeed
 import FormalDerivativeCollatz.SeedMinimum
 import FormalDerivativeCollatz.SeedStabilization
+import FormalDerivativeCollatz.SeedPredecessor

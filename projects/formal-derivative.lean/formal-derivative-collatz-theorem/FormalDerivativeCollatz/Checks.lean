@@ -840,3 +840,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.minSeed_stable_iff
 #print axioms FormalDerivativeCollatz.mixed_exists_iff_bounded_minSeed
 #print axioms FormalDerivativeCollatz.no_mixed_iff_minSeed_jumps
+#print axioms FormalDerivativeCollatz.SeedPrefix.prepend_short
+#print axioms FormalDerivativeCollatz.SeedPrefix.prepend_long
+#print axioms FormalDerivativeCollatz.minSeed_no_predecessor
