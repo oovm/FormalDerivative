@@ -13,6 +13,8 @@ open FormalDerivativeParity
 #print axioms F2Leading.admissible_iff_dvd
 #print axioms F2Leading.finrank_eq_shortCount
 #print axioms F2Leading.fixedField_of_shortCount
+#print axioms F2Leading.four_copies
+#print axioms F2Leading.total_deficit
 
 #print axioms omega_mul
 #print axioms omega_pow
