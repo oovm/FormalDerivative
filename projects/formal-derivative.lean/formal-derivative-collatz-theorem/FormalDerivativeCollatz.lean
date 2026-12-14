@@ -214,3 +214,4 @@ import FormalDerivativeCollatz.ScaleDescent
 import FormalDerivativeCollatz.HistoryLastStep
 import FormalDerivativeCollatz.QuarterRun
 import FormalDerivativeCollatz.ScaleReturnGap
+import FormalDerivativeCollatz.HistoryRecord
