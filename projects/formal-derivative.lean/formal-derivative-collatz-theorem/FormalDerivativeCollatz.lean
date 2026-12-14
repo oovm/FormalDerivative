@@ -20,3 +20,4 @@ import FormalDerivativeCollatz.RepeatCost
 import FormalDerivativeCollatz.Shortcut
 import FormalDerivativeCollatz.BranchMoment
 import FormalDerivativeCollatz.ShortcutEnvelope
+import FormalDerivativeCollatz.VisitCount
