@@ -234,3 +234,4 @@ import FormalDerivativeCollatz.ReadoutRank
 import FormalDerivativeCollatz.BinaryReadoutRank
 import FormalDerivativeCollatz.FinitePairCost
 import FormalDerivativeCollatz.PairSeed
+import FormalDerivativeCollatz.SeedMinimum

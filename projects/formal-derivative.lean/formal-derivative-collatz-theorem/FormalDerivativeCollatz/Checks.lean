@@ -829,3 +829,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.SeedPrefix.shorten
 #print axioms FormalDerivativeCollatz.seed_all_iff
 #print axioms FormalDerivativeCollatz.mixed_entry_iff_seed
+#print axioms FormalDerivativeCollatz.seed_zero_path
+#print axioms FormalDerivativeCollatz.seed_zero_exists
+#print axioms FormalDerivativeCollatz.seed_nonempty
+#print axioms FormalDerivativeCollatz.minSeed_spec
+#print axioms FormalDerivativeCollatz.minSeed_le
+#print axioms FormalDerivativeCollatz.minSeed_mono
+#print axioms FormalDerivativeCollatz.minSeed_plateau
