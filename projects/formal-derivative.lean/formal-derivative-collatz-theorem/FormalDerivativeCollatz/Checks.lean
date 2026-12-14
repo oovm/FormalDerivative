@@ -782,3 +782,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.history_time_bound
 #print axioms FormalDerivativeCollatz.history_record
 #print axioms FormalDerivativeCollatz.history_first_recovery
+#print axioms FormalDerivativeCollatz.rebound_pair
+#print axioms FormalDerivativeCollatz.rebound_digit
+#print axioms FormalDerivativeCollatz.rebound_shift
