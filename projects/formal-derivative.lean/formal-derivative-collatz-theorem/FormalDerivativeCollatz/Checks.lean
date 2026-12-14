@@ -757,3 +757,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.exact_arrival_future
 #print axioms FormalDerivativeCollatz.exact_arrival_same_orbit
 #print axioms FormalDerivativeCollatz.exact_arrival_long_growth
+#print axioms FormalDerivativeCollatz.scale_peak_spec
+#print axioms FormalDerivativeCollatz.scale_peak_arrival
+#print axioms FormalDerivativeCollatz.scale_peak_lower
+#print axioms FormalDerivativeCollatz.scale_peak_shift
+#print axioms FormalDerivativeCollatz.scale_next_shift
