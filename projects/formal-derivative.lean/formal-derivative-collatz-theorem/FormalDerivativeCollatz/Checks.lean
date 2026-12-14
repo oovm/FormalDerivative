@@ -121,3 +121,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.commonStart_iff_every_prefix
 #print axioms FormalDerivativeCollatz.positive_prefix_realized
 #print axioms FormalDerivativeCollatz.power_schedule_contrast
+#print axioms FormalDerivativeCollatz.unit_run_transport
+#print axioms FormalDerivativeCollatz.unit_run_factor
+#print axioms FormalDerivativeCollatz.unit_run_height
