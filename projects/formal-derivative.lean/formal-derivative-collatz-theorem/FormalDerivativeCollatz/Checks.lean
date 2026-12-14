@@ -436,3 +436,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.bitDeviation_lower
 #print axioms FormalDerivativeCollatz.OrbitInvariant.dyadic_deviation_zero
 #print axioms FormalDerivativeCollatz.OrbitInvariant.zero_one_limit
+#print axioms FormalDerivativeCollatz.bitDeviation_mono
+#print axioms FormalDerivativeCollatz.bitDeviation_next_power
+#print axioms FormalDerivativeCollatz.OrbitInvariant.mean_deviation_zero
+#print axioms FormalDerivativeCollatz.count_density_distance
+#print axioms FormalDerivativeCollatz.OrbitInvariant.natural_density_zero_one
+#print axioms FormalDerivativeCollatz.missesOne_density_zero_one
