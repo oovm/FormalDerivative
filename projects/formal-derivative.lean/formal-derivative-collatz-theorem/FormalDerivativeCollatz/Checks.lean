@@ -902,3 +902,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.even_entry_cost
 #print axioms FormalDerivativeCollatz.short_source_forces_jump
 #print axioms FormalDerivativeCollatz.third_slot_mixed_witness
+#print axioms FormalDerivativeCollatz.sourceBand_odd_iff
+#print axioms FormalDerivativeCollatz.new_source_after_two_halvings
+#print axioms FormalDerivativeCollatz.SourceBand.record_jump
