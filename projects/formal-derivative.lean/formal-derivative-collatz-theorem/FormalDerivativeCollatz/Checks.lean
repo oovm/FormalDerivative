@@ -800,3 +800,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_rebound_returns
 #print axioms FormalDerivativeCollatz.history_triple_obstruction
 #print axioms FormalDerivativeCollatz.four_returns_of_word
+#print axioms FormalDerivativeCollatz.exact_arrival_four_returns
