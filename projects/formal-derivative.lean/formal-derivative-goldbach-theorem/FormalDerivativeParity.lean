@@ -44,6 +44,7 @@ import FormalDerivativeParity.Problems.F2RationalReading
 import FormalDerivativeParity.Problems.CharTwoRational
 import FormalDerivativeParity.Problems.FrobeniusRational
 import FormalDerivativeParity.Problems.TernaryQuarticFailure
+import FormalDerivativeParity.Problems.PrescribedLeading
 import FormalDerivativeParity.Problems.FiniteFieldDerivStrata
 import FormalDerivativeParity.Problems.WindowReductionGeneral
 import FormalDerivativeParity.Problems.WindowApClass

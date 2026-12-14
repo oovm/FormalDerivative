@@ -148,6 +148,54 @@ theorem finrank_eq [Finite k] (p : ℕ) [Fact p.Prime] [CharP k p]
   exact FrobeniusRational.finrank_readings p (monic_target hb hc lf df)
     ((degree_normalize hb hc m F).trans df) hm
 
+/-- Restore the leading coefficient of each place separately. This is a permutation,
+not the common map used for the two summands. -/
+def place (hr : r ≠ 0) (P : k[X]) : k[X] :=
+  change hr (inv_ne_zero (pow_ne_zero P.natDegree hr)) P
+
+theorem degree_place (hr : r ≠ 0) (P : k[X]) : (place hr P).natDegree = P.natDegree :=
+  degree_change _ _ _
+
+theorem leading_place (hr : r ≠ 0) (P : k[X]) :
+    (place hr P).leadingCoeff = P.leadingCoeff := by
+  rw [place, leading_change, mul_comm P.leadingCoeff, ← mul_assoc,
+    inv_mul_cancel₀ (pow_ne_zero _ hr), one_mul]
+
+theorem irreducible_place (hr : r ≠ 0) (P : k[X]) :
+    Irreducible (place hr P) ↔ Irreducible P := irreducible_change _ _ _
+
+private theorem undo_place (hr : r ≠ 0) (P : k[X]) :
+    place (inv_ne_zero hr) (place hr P) = P := by
+  unfold place
+  rw [change_apply, degree_change, change_apply, stretch_apply, stretch_apply,
+    mul_comp, C_comp, comp_assoc, mul_comp, C_comp, X_comp, ← mul_assoc (C r),
+    ← map_mul, mul_inv_cancel₀ hr, C_1, one_mul, comp_X,
+    inv_pow, inv_inv, ← mul_assoc, ← map_mul, mul_inv_cancel₀ (pow_ne_zero _ hr), C_1, one_mul]
+
+def placeEquiv (hr : r ≠ 0) : k[X] ≃ k[X] where
+  toFun := place hr
+  invFun := place (inv_ne_zero hr)
+  left_inv := undo_place hr
+  right_inv P := by simpa only [inv_inv] using undo_place (inv_ne_zero hr) P
+
+theorem place_dvd (hr : r ≠ 0) (hd : d ≠ 0) (P F : k[X]) :
+    place hr P ∣ change hr hd F ↔ P ∣ F := by
+  have u : IsUnit (C ((r ^ P.natDegree)⁻¹)) :=
+    isUnit_C.mpr (isUnit_iff_ne_zero.mpr (inv_ne_zero (pow_ne_zero _ hr)))
+  have v : IsUnit (C d) := isUnit_C.mpr (isUnit_iff_ne_zero.mpr hd)
+  rw [place, change_apply, change_apply, v.dvd_mul_left,
+    mul_comm _ (stretch hr P), (associated_mul_unit_left _ _ u).dvd_iff_dvd_left,
+    map_dvd_iff (stretch hr)]
+
+/-- Positive cardinality supplies a pair with the original two coefficients. -/
+theorem exists_of_count_pos (h : 0 < count F m b c) :
+    ∃ P : k[X], P.leadingCoeff = c ∧ P.natDegree = m ∧ Irreducible P ∧
+      (F - P).leadingCoeff = b ∧ (F - P).natDegree = m + 1 ∧ Irreducible (F - P) := by
+  obtain ⟨⟨⟨Q, lq, dq, iq, lp, dp, ip⟩⟩, _⟩ := Nat.card_pos_iff.mp h
+  refine ⟨F - Q, lp, dp, ip, ?_⟩
+  rw [sub_sub_cancel]
+  exact ⟨lq, dq, iq⟩
+
 end
 
 end FormalDerivativeParity.PrescribedLeading

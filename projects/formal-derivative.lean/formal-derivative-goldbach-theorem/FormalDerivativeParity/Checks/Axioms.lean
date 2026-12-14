@@ -38,6 +38,12 @@ open FormalDerivativeParity
 #print axioms TernaryQuarticFailure.no_pair
 #print axioms TernaryQuarticFailure.exactly_one_direction
 #print axioms TernaryQuarticFailure.threshold_ge_five
+#print axioms PrescribedLeading.admissible_normalize
+#print axioms PrescribedLeading.pairEquiv
+#print axioms PrescribedLeading.finrank_eq
+#print axioms PrescribedLeading.placeEquiv
+#print axioms PrescribedLeading.place_dvd
+#print axioms PrescribedLeading.exists_of_count_pos
 
 #print axioms omega_mul
 #print axioms omega_pow
