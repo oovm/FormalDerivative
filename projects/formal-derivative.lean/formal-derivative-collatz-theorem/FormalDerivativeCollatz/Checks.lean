@@ -170,3 +170,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.pairNumerator_short_inj
 #print axioms FormalDerivativeCollatz.PairSteps.unique_sum
 #print axioms FormalDerivativeCollatz.PairSteps.short_order
+#print axioms FormalDerivativeCollatz.pairNumerator_eq_slopes
+#print axioms FormalDerivativeCollatz.pairHeight_total
+#print axioms FormalDerivativeCollatz.paired_orbit_short_order
+#print axioms FormalDerivativeCollatz.paired_orbit_short_unique
