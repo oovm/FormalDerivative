@@ -377,3 +377,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ratio_loss_laps
 #print axioms FormalDerivativeCollatz.crossed_laps_force_low_visit
 #print axioms FormalDerivativeCollatz.finite_crossings_within_laps
+#print axioms FormalDerivativeCollatz.bounded_laps_of_finite_periodic
+#print axioms FormalDerivativeCollatz.one_fast_phase_of_bounded_laps
+#print axioms FormalDerivativeCollatz.finite_periodic_of_one_fast_phase
+#print axioms FormalDerivativeCollatz.bounded_laps_iff_finite_periodic
+#print axioms FormalDerivativeCollatz.one_fast_phase_iff_bounded_first_crossings
