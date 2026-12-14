@@ -394,3 +394,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.third_bit
 #print axioms FormalDerivativeCollatz.OrbitInvariant.constant_of_zero_jumps
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_zero_pair_jumps
+#print axioms FormalDerivativeCollatz.OrbitInvariant.left_even
+#print axioms FormalDerivativeCollatz.OrbitInvariant.left_odd
+#print axioms FormalDerivativeCollatz.OrbitInvariant.right_even
+#print axioms FormalDerivativeCollatz.OrbitInvariant.right_odd
+#print axioms FormalDerivativeCollatz.OrbitInvariant.left_ray
+#print axioms FormalDerivativeCollatz.OrbitInvariant.right_ray
+#print axioms FormalDerivativeCollatz.OrbitInvariant.full_jump
