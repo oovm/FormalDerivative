@@ -222,3 +222,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.normalized_offset_injective
 #print axioms FormalDerivativeCollatz.odd_affine_endpoint_iff
 #print axioms FormalDerivativeCollatz.affine_cross_ne_of_odd_endpoint
+#print axioms FormalDerivativeCollatz.match_end_height
+#print axioms FormalDerivativeCollatz.ReachedWithin.bound
+#print axioms FormalDerivativeCollatz.match_gap_budget
+#print axioms FormalDerivativeCollatz.two_gap_budget
