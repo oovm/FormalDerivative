@@ -889,3 +889,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.exclude_shallow_source
 #print axioms FormalDerivativeCollatz.odd_source_of_height
 #print axioms FormalDerivativeCollatz.plateau_odd_source_bound
+#print axioms FormalDerivativeCollatz.source_halving_length
+#print axioms FormalDerivativeCollatz.source_power_bracket
+#print axioms FormalDerivativeCollatz.source_congruence
