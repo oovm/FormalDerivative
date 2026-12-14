@@ -425,3 +425,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.irrational_log_two_over_three
 #print axioms FormalDerivativeCollatz.linear_of_two_three
 #print axioms FormalDerivativeCollatz.OrbitInvariant.limit_linear
+#print axioms FormalDerivativeCollatz.OrbitInvariant.signed_double
+#print axioms FormalDerivativeCollatz.OrbitInvariant.interval_double
+#print axioms FormalDerivativeCollatz.OrbitInvariant.descendant_step
+#print axioms FormalDerivativeCollatz.OrbitInvariant.descendant_cost
+#print axioms FormalDerivativeCollatz.OrbitInvariant.descendant_tendsto
+#print axioms FormalDerivativeCollatz.OrbitInvariant.descendant_partial
+#print axioms FormalDerivativeCollatz.OrbitInvariant.deviation_bound
