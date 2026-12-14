@@ -186,3 +186,4 @@ import FormalDerivativeCollatz.PowerDensity
 import FormalDerivativeCollatz.ShortPhase
 import FormalDerivativeCollatz.FirstVisitPower
 import FormalDerivativeCollatz.ThinPowerBand
+import FormalDerivativeCollatz.GrowingVisit

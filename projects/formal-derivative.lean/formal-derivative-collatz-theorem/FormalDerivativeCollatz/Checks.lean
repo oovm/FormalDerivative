@@ -674,3 +674,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.minimum_power_miss_block
 #print axioms FormalDerivativeCollatz.no_escape_of_clear_thin_bands
 #print axioms FormalDerivativeCollatz.collatz_iff_clear_thin_bands_and_cycles
+#print axioms FormalDerivativeCollatz.growing_band_seed
+#print axioms FormalDerivativeCollatz.growing_prefix_of_dvd
+#print axioms FormalDerivativeCollatz.growing_after_first_visit
