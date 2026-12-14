@@ -85,3 +85,4 @@ import FormalDerivativeCollatz.GapBudget
 import FormalDerivativeCollatz.CoveredPrefix
 import FormalDerivativeCollatz.ArcTransport
 import FormalDerivativeCollatz.ReturnHeight
+import FormalDerivativeCollatz.GapElimination

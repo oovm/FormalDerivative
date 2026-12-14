@@ -235,3 +235,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.word_offset_upper
 #print axioms FormalDerivativeCollatz.prefix_division_upper
 #print axioms FormalDerivativeCollatz.return_height
+#print axioms FormalDerivativeCollatz.recover_gap_endpoint
+#print axioms FormalDerivativeCollatz.propagate_gap_error
+#print axioms FormalDerivativeCollatz.two_gap_elimination
