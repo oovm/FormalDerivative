@@ -99,3 +99,4 @@ import FormalDerivativeCollatz.PreimageCluster
 import FormalDerivativeCollatz.TailMinimum
 import FormalDerivativeCollatz.CommonMinimum
 import FormalDerivativeCollatz.DyadicCluster
+import FormalDerivativeCollatz.AffineMeeting

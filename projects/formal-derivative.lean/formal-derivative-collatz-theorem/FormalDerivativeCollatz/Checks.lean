@@ -282,3 +282,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.escape_minimum_cluster
 #print axioms FormalDerivativeCollatz.CommonMinimum.close
 #print axioms FormalDerivativeCollatz.escape_dyadic_cluster
+#print axioms FormalDerivativeCollatz.affine_meeting_step
+#print axioms FormalDerivativeCollatz.JoinGap.flip
+#print axioms FormalDerivativeCollatz.shifted_gap
+#print axioms FormalDerivativeCollatz.shifted_gap_parity
