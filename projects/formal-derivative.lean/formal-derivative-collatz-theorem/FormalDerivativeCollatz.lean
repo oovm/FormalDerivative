@@ -34,3 +34,4 @@ import FormalDerivativeCollatz.PrimitiveCycle
 import FormalDerivativeCollatz.CycleFamily
 import FormalDerivativeCollatz.OrdinaryOrbit
 import FormalDerivativeCollatz.OrdinaryEquivalence
+import FormalDerivativeCollatz.OddDeterminism

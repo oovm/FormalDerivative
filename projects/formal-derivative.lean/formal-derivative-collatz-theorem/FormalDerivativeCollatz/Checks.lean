@@ -97,3 +97,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ordinary_reaches_odd
 #print axioms FormalDerivativeCollatz.ordinary_hit_implies_odd_hit
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_odd
+#print axioms FormalDerivativeCollatz.odd_successor_unique
+#print axioms FormalDerivativeCollatz.odd_repeat_shift
+#print axioms FormalDerivativeCollatz.odd_hit_persists
+#print axioms FormalDerivativeCollatz.PrimitiveCycle.start_eq_one_of_hit
