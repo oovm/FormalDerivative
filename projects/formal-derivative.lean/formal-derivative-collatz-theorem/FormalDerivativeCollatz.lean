@@ -188,3 +188,4 @@ import FormalDerivativeCollatz.FirstVisitPower
 import FormalDerivativeCollatz.ThinPowerBand
 import FormalDerivativeCollatz.GrowingVisit
 import FormalDerivativeCollatz.TreePhase
+import FormalDerivativeCollatz.TreeHeight

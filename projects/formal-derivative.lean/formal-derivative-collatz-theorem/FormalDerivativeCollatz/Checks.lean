@@ -680,3 +680,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PreimageInterval.phase_loss
 #print axioms FormalDerivativeCollatz.phase_target_block
 #print axioms FormalDerivativeCollatz.PreimageInterval.phase_window
+#print axioms FormalDerivativeCollatz.tree_floor_scale
+#print axioms FormalDerivativeCollatz.tree_floor_large
+#print axioms FormalDerivativeCollatz.tree_floor_power_gap
+#print axioms FormalDerivativeCollatz.tree_root_block_bound
