@@ -884,3 +884,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shortcut_before_four
 #print axioms FormalDerivativeCollatz.nextJump_iff_record_meeting
 #print axioms FormalDerivativeCollatz.nextJump_unique
+#print axioms FormalDerivativeCollatz.odd_shift_run
+#print axioms FormalDerivativeCollatz.odd_shift_prefix
+#print axioms FormalDerivativeCollatz.exclude_shallow_source
+#print axioms FormalDerivativeCollatz.odd_source_of_height
+#print axioms FormalDerivativeCollatz.plateau_odd_source_bound
