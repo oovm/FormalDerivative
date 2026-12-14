@@ -83,3 +83,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_cycle_reciprocal_bound
 #print axioms FormalDerivativeCollatz.odd_cycle_slope
 #print axioms FormalDerivativeCollatz.odd_cycle_log_gap
+#print axioms FormalDerivativeCollatz.periodic_visits_separated
+#print axioms FormalDerivativeCollatz.periodic_mass_bound
+#print axioms FormalDerivativeCollatz.periodic_mass_summable
