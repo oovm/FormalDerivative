@@ -203,3 +203,4 @@ import FormalDerivativeCollatz.TriadicSection
 import FormalDerivativeCollatz.SuffixHistory
 import FormalDerivativeCollatz.ExactArrival
 import FormalDerivativeCollatz.HistorySection
+import FormalDerivativeCollatz.ArrivalFamily

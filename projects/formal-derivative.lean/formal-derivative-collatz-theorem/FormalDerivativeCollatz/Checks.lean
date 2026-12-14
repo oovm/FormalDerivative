@@ -749,3 +749,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.history_peak_section
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_history_peak_descent
 #print axioms FormalDerivativeCollatz.no_escape_iff_history_peak_contraction
+#print axioms FormalDerivativeCollatz.arrival_family_path
+#print axioms FormalDerivativeCollatz.arrival_family
