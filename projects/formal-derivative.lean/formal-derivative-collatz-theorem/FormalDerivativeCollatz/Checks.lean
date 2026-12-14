@@ -214,3 +214,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.match_endpoint_difference
 #print axioms FormalDerivativeCollatz.ternary_before_change
 #print axioms FormalDerivativeCollatz.binary_after_change
+#print axioms FormalDerivativeCollatz.prefix_input_bound
+#print axioms FormalDerivativeCollatz.minimum_quotient_bound
+#print axioms FormalDerivativeCollatz.shared_minimum_window

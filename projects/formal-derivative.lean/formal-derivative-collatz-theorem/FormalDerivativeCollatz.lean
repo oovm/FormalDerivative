@@ -78,3 +78,4 @@ import FormalDerivativeCollatz.ClockCorrection
 import FormalDerivativeCollatz.OddDistance
 import FormalDerivativeCollatz.MatchInvariants
 import FormalDerivativeCollatz.MinimumWindow
+import FormalDerivativeCollatz.MinimumHeight
