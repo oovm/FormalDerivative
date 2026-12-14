@@ -858,3 +858,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.SeedOrigin.unique
 #print axioms FormalDerivativeCollatz.SeedOrigin.extend
 #print axioms FormalDerivativeCollatz.seed_origin_all
+#print axioms FormalDerivativeCollatz.shortcut_phases
+#print axioms FormalDerivativeCollatz.smaller_meeting_of_unit
+#print axioms FormalDerivativeCollatz.SmallerMeeting.later
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_smaller_meeting
