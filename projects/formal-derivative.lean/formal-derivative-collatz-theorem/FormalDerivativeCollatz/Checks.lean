@@ -583,3 +583,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.bounded_prefix_iff_ternary
 #print axioms FormalDerivativeCollatz.prefix_orbit_estimate
 #print axioms FormalDerivativeCollatz.SparsePrefixes.six_denominator
+#print axioms FormalDerivativeCollatz.BoundedReturns.sparse
+#print axioms FormalDerivativeCollatz.SixDenominator.progression
+#print axioms FormalDerivativeCollatz.ProgressionReturns.bounded
+#print axioms FormalDerivativeCollatz.bounded_returns_iff_six_denominator
+#print axioms FormalDerivativeCollatz.prefix_endpoint_tendsto_of_not_six

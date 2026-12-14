@@ -161,3 +161,4 @@ import FormalDerivativeCollatz.RationalDiscrepancy
 import FormalDerivativeCollatz.TriadicPhases
 import FormalDerivativeCollatz.RationalSpectrum
 import FormalDerivativeCollatz.SparsePrefixes
+import FormalDerivativeCollatz.RealRaySpectrum
