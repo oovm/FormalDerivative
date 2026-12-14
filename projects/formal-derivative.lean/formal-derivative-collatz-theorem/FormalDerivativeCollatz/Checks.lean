@@ -182,3 +182,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.pairNumerator_head
 #print axioms FormalDerivativeCollatz.pairNumerator_nine
 #print axioms FormalDerivativeCollatz.PairSteps.equal_late
+#print axioms FormalDerivativeCollatz.pairNumerator_bound
+#print axioms FormalDerivativeCollatz.PairSteps.grow_nineteen
+#print axioms FormalDerivativeCollatz.PairSteps.lower_at
+#print axioms FormalDerivativeCollatz.PairSteps.window_order

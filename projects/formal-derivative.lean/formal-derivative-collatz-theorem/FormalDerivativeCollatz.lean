@@ -68,3 +68,4 @@ import FormalDerivativeCollatz.PairSumOrder
 import FormalDerivativeCollatz.PairOrbitOrder
 import FormalDerivativeCollatz.PairCarry
 import FormalDerivativeCollatz.PairNine
+import FormalDerivativeCollatz.PairWindowOrder
