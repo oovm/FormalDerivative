@@ -810,3 +810,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.MixedWord.pairs
 #print axioms FormalDerivativeCollatz.mixed_entry_iff
 #print axioms FormalDerivativeCollatz.MixedEntry.escape
+#print axioms FormalDerivativeCollatz.PairSteps.readout
+#print axioms FormalDerivativeCollatz.PairSteps.total_cap
+#print axioms FormalDerivativeCollatz.PairSteps.readout_mod

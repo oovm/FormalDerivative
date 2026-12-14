@@ -227,3 +227,4 @@ import FormalDerivativeCollatz.PairDual
 import FormalDerivativeCollatz.PairReconstruction
 import FormalDerivativeCollatz.MixedPairWord
 import FormalDerivativeCollatz.MixedPairCriterion
+import FormalDerivativeCollatz.PairReadout
