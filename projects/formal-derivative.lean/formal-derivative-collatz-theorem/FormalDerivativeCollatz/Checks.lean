@@ -911,3 +911,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.joinError_small
 #print axioms FormalDerivativeCollatz.forbidden_join_lag
 #print axioms FormalDerivativeCollatz.no_high_join_lag_one
+#print axioms FormalDerivativeCollatz.PureScale.no_carry
+#print axioms FormalDerivativeCollatz.PureScale.block_dvd
+#print axioms FormalDerivativeCollatz.PureScale.forced_carry
