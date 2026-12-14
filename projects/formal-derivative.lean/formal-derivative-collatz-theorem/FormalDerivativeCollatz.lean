@@ -158,3 +158,4 @@ import FormalDerivativeCollatz.SurvivingPair
 import FormalDerivativeCollatz.SubunitOffset
 import FormalDerivativeCollatz.TriadicReturn
 import FormalDerivativeCollatz.RationalDiscrepancy
+import FormalDerivativeCollatz.TriadicPhases

@@ -574,3 +574,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.rational_discrepancy_bound
 #print axioms FormalDerivativeCollatz.rational_prefix_scale
 #print axioms FormalDerivativeCollatz.rational_endpoint_growth
+#print axioms FormalDerivativeCollatz.ternary_return_progression
+#print axioms FormalDerivativeCollatz.triadic_consecutive_returns
