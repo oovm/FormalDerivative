@@ -118,3 +118,4 @@ import FormalDerivativeCollatz.FirstCrossingHeight
 import FormalDerivativeCollatz.CrossingCycles
 import FormalDerivativeCollatz.RegisterSandwich
 import FormalDerivativeCollatz.CrossingLaps
+import FormalDerivativeCollatz.CrossingFamily

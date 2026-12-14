@@ -366,3 +366,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.fr_crossed_later
 #print axioms FormalDerivativeCollatz.first_crossing_lap
 #print axioms FormalDerivativeCollatz.crossing_lap_sandwich
+#print axioms FormalDerivativeCollatz.oddSteps_even_run
+#print axioms FormalDerivativeCollatz.oddSteps_odd_run
+#print axioms FormalDerivativeCollatz.PrimitiveCycle.tick_counts
+#print axioms FormalDerivativeCollatz.PrimitiveCycle.crossing_lap_exists
+#print axioms FormalDerivativeCollatz.PrimitiveCycle.crossing_gap
+#print axioms FormalDerivativeCollatz.crossing_family_bound
