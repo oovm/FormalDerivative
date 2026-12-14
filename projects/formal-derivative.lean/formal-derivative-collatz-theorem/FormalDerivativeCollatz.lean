@@ -33,3 +33,4 @@ import FormalDerivativeCollatz.PeriodicMass
 import FormalDerivativeCollatz.PrimitiveCycle
 import FormalDerivativeCollatz.CycleFamily
 import FormalDerivativeCollatz.OrdinaryOrbit
+import FormalDerivativeCollatz.OrdinaryEquivalence

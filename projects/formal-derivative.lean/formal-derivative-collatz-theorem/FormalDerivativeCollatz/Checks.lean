@@ -95,3 +95,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ordinary_hit_from_even_run
 #print axioms FormalDerivativeCollatz.odd_orbit_exists
 #print axioms FormalDerivativeCollatz.ordinary_reaches_odd
+#print axioms FormalDerivativeCollatz.ordinary_hit_implies_odd_hit
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_odd
