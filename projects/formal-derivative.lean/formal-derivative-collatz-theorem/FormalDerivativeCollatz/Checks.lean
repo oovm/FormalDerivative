@@ -179,3 +179,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PairSteps.split_extremes
 #print axioms FormalDerivativeCollatz.PairSteps.strict_of_height
 #print axioms FormalDerivativeCollatz.PairSteps.weak_of_numerator
+#print axioms FormalDerivativeCollatz.pairNumerator_head
+#print axioms FormalDerivativeCollatz.pairNumerator_nine
+#print axioms FormalDerivativeCollatz.PairSteps.equal_late
