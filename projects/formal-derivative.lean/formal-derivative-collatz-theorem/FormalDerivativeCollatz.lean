@@ -100,3 +100,4 @@ import FormalDerivativeCollatz.TailMinimum
 import FormalDerivativeCollatz.CommonMinimum
 import FormalDerivativeCollatz.DyadicCluster
 import FormalDerivativeCollatz.AffineMeeting
+import FormalDerivativeCollatz.GapTransitions

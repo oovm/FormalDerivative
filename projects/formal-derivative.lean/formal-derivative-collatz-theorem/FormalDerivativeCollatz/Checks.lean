@@ -286,3 +286,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.JoinGap.flip
 #print axioms FormalDerivativeCollatz.shifted_gap
 #print axioms FormalDerivativeCollatz.shifted_gap_parity
+#print axioms FormalDerivativeCollatz.join_gap_even
+#print axioms FormalDerivativeCollatz.join_gap_reduce
+#print axioms FormalDerivativeCollatz.join_gap_zero_shift
+#print axioms FormalDerivativeCollatz.join_gap_raise
+#print axioms FormalDerivativeCollatz.join_gap_same
+#print axioms FormalDerivativeCollatz.join_gap_one
