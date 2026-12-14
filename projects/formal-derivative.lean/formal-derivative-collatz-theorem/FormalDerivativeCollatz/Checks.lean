@@ -228,3 +228,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.two_gap_budget
 #print axioms FormalDerivativeCollatz.gap_length_of_height
 #print axioms FormalDerivativeCollatz.GapCover.prefix_bound
+#print axioms FormalDerivativeCollatz.ArcCover.reverse
+#print axioms FormalDerivativeCollatz.shift_chain_witness
+#print axioms FormalDerivativeCollatz.ArcCover.multiple
+#print axioms FormalDerivativeCollatz.transported_arc_totals
