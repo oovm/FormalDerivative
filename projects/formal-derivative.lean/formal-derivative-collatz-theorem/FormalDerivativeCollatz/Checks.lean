@@ -907,3 +907,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.SourceBand.record_jump
 #print axioms FormalDerivativeCollatz.HighJoin.entrance
 #print axioms FormalDerivativeCollatz.record_high_join
+#print axioms FormalDerivativeCollatz.HighJoin.phase_window
