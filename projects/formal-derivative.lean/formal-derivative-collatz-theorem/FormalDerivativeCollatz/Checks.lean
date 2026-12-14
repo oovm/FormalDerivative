@@ -513,3 +513,12 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ThinIsolatedMisses.cone
 #print axioms FormalDerivativeCollatz.local_isolated_iff_global
 #print axioms FormalDerivativeCollatz.local_isolated_iff_pair_jumps
+#print axioms FormalDerivativeCollatz.prefix_parent
+#print axioms FormalDerivativeCollatz.prefix_triple
+#print axioms FormalDerivativeCollatz.prefix_stable_double
+#print axioms FormalDerivativeCollatz.OrbitInvariant.even_iff
+#print axioms FormalDerivativeCollatz.OrbitInvariant.stable_of_odd_prefixes
+#print axioms FormalDerivativeCollatz.OrbitInvariant.stable_third
+#print axioms FormalDerivativeCollatz.OrbitInvariant.odd_right_pair
+#print axioms FormalDerivativeCollatz.OrbitInvariant.pair_persists
+#print axioms FormalDerivativeCollatz.OrbitInvariant.quarter_stable

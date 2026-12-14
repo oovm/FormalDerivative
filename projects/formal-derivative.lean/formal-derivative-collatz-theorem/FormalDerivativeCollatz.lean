@@ -146,3 +146,4 @@ import FormalDerivativeCollatz.ConeVariation
 import FormalDerivativeCollatz.OrderedRelay
 import FormalDerivativeCollatz.ConeTransfer
 import FormalDerivativeCollatz.LocalIsolatedDensity
+import FormalDerivativeCollatz.PrefixStability
