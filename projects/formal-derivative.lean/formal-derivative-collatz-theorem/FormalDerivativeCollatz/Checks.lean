@@ -308,3 +308,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.bounded_ternary_representatives
 #print axioms FormalDerivativeCollatz.one_odd_bridge
 #print axioms FormalDerivativeCollatz.uniform_one_odd_bridge
+#print axioms FormalDerivativeCollatz.uniform_interval_formula
+#print axioms FormalDerivativeCollatz.uniform_target_intervals
+#print axioms FormalDerivativeCollatz.disjoint_target_intervals
