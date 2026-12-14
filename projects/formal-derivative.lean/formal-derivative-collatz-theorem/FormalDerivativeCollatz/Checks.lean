@@ -560,3 +560,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.density_zero_of_stable_opposite
 #print axioms FormalDerivativeCollatz.OrbitInvariant.density_of_avoidance
 #print axioms FormalDerivativeCollatz.missesOne_density_of_path_avoidance
+#print axioms FormalDerivativeCollatz.OrbitInvariant.stable_of_surviving_pair
+#print axioms FormalDerivativeCollatz.prefix_mul_pow
+#print axioms FormalDerivativeCollatz.AlmostStable.exists_surviving_pair
+#print axioms FormalDerivativeCollatz.OrbitInvariant.stable_iff_surviving_pair
+#print axioms FormalDerivativeCollatz.missesOne_density_zero_of_surviving_pair
