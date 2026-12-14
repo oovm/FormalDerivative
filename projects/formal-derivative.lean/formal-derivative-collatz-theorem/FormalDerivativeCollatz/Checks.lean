@@ -700,3 +700,12 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.delayed_tree_run
 #print axioms FormalDerivativeCollatz.PreimageInterval.delayed_section
 #print axioms FormalDerivativeCollatz.delayed_dyadic_tree
+#print axioms FormalDerivativeCollatz.TailFloor.mono
+#print axioms FormalDerivativeCollatz.TailFloor.active
+#print axioms FormalDerivativeCollatz.TailFloor.gap_lower
+#print axioms FormalDerivativeCollatz.TailFloor.gap_mono
+#print axioms FormalDerivativeCollatz.TailFloor.gap_control
+#print axioms FormalDerivativeCollatz.log_floor_exists
+#print axioms FormalDerivativeCollatz.escape_log_floors
+#print axioms FormalDerivativeCollatz.addition_log_step
+#print axioms FormalDerivativeCollatz.addition_log_mono

@@ -193,3 +193,4 @@ import FormalDerivativeCollatz.TreeException
 import FormalDerivativeCollatz.TreeThreshold
 import FormalDerivativeCollatz.DelayedSeed
 import FormalDerivativeCollatz.DelayedTree
+import FormalDerivativeCollatz.RecordEnvelope
