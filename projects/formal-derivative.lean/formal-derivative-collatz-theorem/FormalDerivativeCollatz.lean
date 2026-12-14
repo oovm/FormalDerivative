@@ -195,3 +195,4 @@ import FormalDerivativeCollatz.DelayedSeed
 import FormalDerivativeCollatz.DelayedTree
 import FormalDerivativeCollatz.RecordEnvelope
 import FormalDerivativeCollatz.RecordBudget
+import FormalDerivativeCollatz.RecordCrossing

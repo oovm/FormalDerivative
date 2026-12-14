@@ -715,3 +715,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.contraction_flat
 #print axioms FormalDerivativeCollatz.contracting_record_budget
 #print axioms FormalDerivativeCollatz.contracting_record_summable
+#print axioms FormalDerivativeCollatz.escape_crossing_budget
+#print axioms FormalDerivativeCollatz.no_escape_iff_cofinal_record_bands
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_record_bands_and_cycles
