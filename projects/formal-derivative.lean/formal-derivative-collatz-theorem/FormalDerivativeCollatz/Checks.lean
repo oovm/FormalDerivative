@@ -211,3 +211,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.inverseInput_step
 #print axioms FormalDerivativeCollatz.match_invariants
 #print axioms FormalDerivativeCollatz.match_readout
+#print axioms FormalDerivativeCollatz.match_endpoint_difference
+#print axioms FormalDerivativeCollatz.ternary_before_change
+#print axioms FormalDerivativeCollatz.binary_after_change

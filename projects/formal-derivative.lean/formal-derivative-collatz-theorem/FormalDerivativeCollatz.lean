@@ -77,3 +77,4 @@ import FormalDerivativeCollatz.ClockDifference
 import FormalDerivativeCollatz.ClockCorrection
 import FormalDerivativeCollatz.OddDistance
 import FormalDerivativeCollatz.MatchInvariants
+import FormalDerivativeCollatz.MinimumWindow
