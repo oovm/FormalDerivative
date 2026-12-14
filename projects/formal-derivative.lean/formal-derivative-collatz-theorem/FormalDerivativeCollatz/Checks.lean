@@ -472,3 +472,13 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.variation_by_recoveries
 #print axioms FormalDerivativeCollatz.defectPotential_nonneg
 #print axioms FormalDerivativeCollatz.one_sided_variation_step
+#print axioms FormalDerivativeCollatz.isolatedBit_nonneg
+#print axioms FormalDerivativeCollatz.isolatedCount_mono
+#print axioms FormalDerivativeCollatz.isolated_block_cost
+#print axioms FormalDerivativeCollatz.adjacent_block_cost
+#print axioms FormalDerivativeCollatz.harmonicPotential_step
+#print axioms FormalDerivativeCollatz.harmonicPotential_dyadic
+#print axioms FormalDerivativeCollatz.ThinIsolatedMisses.adjacent
+#print axioms FormalDerivativeCollatz.thinIsolatedMisses_iff_adjacent
+#print axioms FormalDerivativeCollatz.ThinIsolatedMisses.thin_jumps
+#print axioms FormalDerivativeCollatz.missesOne_density_of_thin_isolated

@@ -140,3 +140,4 @@ import FormalDerivativeCollatz.ConePreimage
 import FormalDerivativeCollatz.FirstMissingLevel
 import FormalDerivativeCollatz.DenseIsolatedMiss
 import FormalDerivativeCollatz.OneSidedVariation
+import FormalDerivativeCollatz.IsolatedDensity
