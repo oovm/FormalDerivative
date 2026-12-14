@@ -486,3 +486,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.two_unit_relays
 #print axioms FormalDerivativeCollatz.UnitRelay.next_seven
 #print axioms FormalDerivativeCollatz.binary_unit_relays
+#print axioms FormalDerivativeCollatz.variation_mono
+#print axioms FormalDerivativeCollatz.potential_mono
+#print axioms FormalDerivativeCollatz.recovery_increment
+#print axioms FormalDerivativeCollatz.variation_slack_mono
+#print axioms FormalDerivativeCollatz.coneMass_nonneg
+#print axioms FormalDerivativeCollatz.cone_variation_step
+#print axioms FormalDerivativeCollatz.ThinCone.variation

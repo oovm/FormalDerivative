@@ -142,3 +142,4 @@ import FormalDerivativeCollatz.DenseIsolatedMiss
 import FormalDerivativeCollatz.OneSidedVariation
 import FormalDerivativeCollatz.IsolatedDensity
 import FormalDerivativeCollatz.BinaryUnitRelay
+import FormalDerivativeCollatz.ConeVariation
