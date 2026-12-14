@@ -854,3 +854,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.SeedRoot.meeting
 #print axioms FormalDerivativeCollatz.minSeed_meeting
 #print axioms FormalDerivativeCollatz.seedRoots_disjoint
+#print axioms FormalDerivativeCollatz.SeedPrefix.origin
+#print axioms FormalDerivativeCollatz.SeedOrigin.unique
+#print axioms FormalDerivativeCollatz.SeedOrigin.extend
+#print axioms FormalDerivativeCollatz.seed_origin_all
