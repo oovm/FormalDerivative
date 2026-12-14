@@ -581,3 +581,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.triadic_nonreturn_growth
 #print axioms FormalDerivativeCollatz.bounded_prefix_forces_ternary
 #print axioms FormalDerivativeCollatz.bounded_prefix_iff_ternary
+#print axioms FormalDerivativeCollatz.prefix_orbit_estimate
+#print axioms FormalDerivativeCollatz.SparsePrefixes.six_denominator
