@@ -69,6 +69,85 @@ theorem admissible_change (hr : r ≠ 0) (hd : d ≠ 0) (H : k[X]) :
   push Not at third
   rw [change_apply, stretch_apply, third _ hr, third _ hd, C_1, one_mul, one_mul, comp_X]
 
+variable {b c : k} {F : k[X]} {m : ℕ}
+
+/-- b is the leading coefficient of F and the high endpoint; c belongs to the low endpoint. -/
+def Pair (F : k[X]) (m : ℕ) (b c : k) (Q : k[X]) : Prop :=
+  Q.leadingCoeff = b ∧ Q.natDegree = m + 1 ∧ Irreducible Q ∧
+    (F - Q).leadingCoeff = c ∧ (F - Q).natDegree = m ∧ Irreducible (F - Q)
+
+def count (F : k[X]) (m : ℕ) (b c : k) : ℕ := Nat.card {Q // Pair F m b c Q}
+
+/-- Ratio c/b works precisely because the endpoint degrees differ by one. -/
+def normalize (hb : b ≠ 0) (hc : c ≠ 0) (m : ℕ) : k[X] ≃+ k[X] :=
+  change (div_ne_zero hc hb) (inv_ne_zero (mul_ne_zero hb (pow_ne_zero (m + 1) (div_ne_zero hc hb))))
+
+theorem degree_normalize (hb : b ≠ 0) (hc : c ≠ 0) (m : ℕ) (A : k[X]) :
+    (normalize hb hc m A).natDegree = A.natDegree :=
+  degree_change _ _ _
+
+theorem admissible_normalize (hb : b ≠ 0) (hc : c ≠ 0) (m : ℕ) (F : k[X]) :
+    GoldbachLocallyAdmissible (normalize hb hc m F) ↔ GoldbachLocallyAdmissible F :=
+  admissible_change _ _ _
+
+private theorem monic_iff (hb : b ≠ 0) (hc : c ≠ 0) {A : k[X]} {i : ℕ} {u : k}
+    (deg : A.natDegree = i) (h : u * (c / b) ^ i = b * (c / b) ^ (m + 1)) :
+    (normalize hb hc m A).Monic ↔ A.leadingCoeff = u := by
+  have hr := div_ne_zero hc hb
+  have hd := mul_ne_zero hb (pow_ne_zero (m + 1) hr)
+  rw [Monic, normalize, leading_change, deg, ← inv_mul_cancel₀ hd,
+    mul_right_inj' (inv_ne_zero hd), ← h, mul_left_inj' (pow_ne_zero i hr)]
+
+theorem monic_target (hb : b ≠ 0) (hc : c ≠ 0)
+    (lf : F.leadingCoeff = b) (df : F.natDegree = m + 1) :
+    (normalize hb hc m F).Monic :=
+  (monic_iff hb hc df rfl).mpr lf
+
+private theorem end_iff (hb : b ≠ 0) (hc : c ≠ 0) (A : k[X]) {i : ℕ} {u : k}
+    (h : u * (c / b) ^ i = b * (c / b) ^ (m + 1)) :
+    (normalize hb hc m A).Monic ∧ (normalize hb hc m A).natDegree = i ∧
+      Irreducible (normalize hb hc m A) ↔
+    A.leadingCoeff = u ∧ A.natDegree = i ∧ Irreducible A := by
+  have ir : Irreducible (normalize hb hc m A) ↔ Irreducible A := irreducible_change _ _ _
+  rw [degree_normalize, ir]
+  by_cases da : A.natDegree = i
+  · rw [monic_iff hb hc da h]
+  · simp [da]
+
+theorem pair_iff (hb : b ≠ 0) (hc : c ≠ 0) (F Q : k[X]) (m : ℕ) :
+    Pair F m b c Q ↔ Good (normalize hb hc m F) m (normalize hb hc m Q) := by
+  have ratio : c * (c / b) ^ m = b * (c / b) ^ (m + 1) := by
+    rw [pow_succ', ← mul_assoc, mul_div_cancel₀ _ hb]
+  have high := end_iff hb hc Q (m := m) (u := b) (i := m + 1) rfl
+  have low := end_iff hb hc (F - Q) ratio
+  unfold Pair Good
+  rw [← map_sub]
+  constructor
+  · rintro ⟨a, b', d', rest⟩
+    obtain ⟨x, y, z⟩ := high.mpr ⟨a, b', d'⟩
+    exact ⟨x, y, z, low.mpr rest⟩
+  · rintro ⟨a, b', d', rest⟩
+    obtain ⟨x, y, z⟩ := high.mp ⟨a, b', d'⟩
+    exact ⟨x, y, z, low.mp rest⟩
+
+/-- The inverse acts on the same high endpoint and automatically restores F-Q. -/
+def pairEquiv (hb : b ≠ 0) (hc : c ≠ 0) (F : k[X]) (m : ℕ) :
+    {Q // Pair F m b c Q} ≃ {Q // Good (normalize hb hc m F) m Q} :=
+  (normalize hb hc m).toEquiv.subtypeEquiv (fun Q => pair_iff hb hc F Q m)
+
+theorem count_eq (hb : b ≠ 0) (hc : c ≠ 0) (F : k[X]) (m : ℕ) :
+    count F m b c = Nat.card {Q // Good (normalize hb hc m F) m Q} :=
+  Nat.card_congr (pairEquiv hb hc F m)
+
+theorem finrank_eq [Finite k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hb : b ≠ 0) (hc : c ≠ 0) (lf : F.leadingCoeff = b) (df : F.natDegree = m + 1)
+    (hm : p ≤ m) :
+    Module.finrank (RatFunc k) (F2Rational.readings (normalize hb hc m F) m) =
+      1 + count F m b c := by
+  rw [count_eq hb hc]
+  exact FrobeniusRational.finrank_readings p (monic_target hb hc lf df)
+    ((degree_normalize hb hc m F).trans df) hm
+
 end
 
 end FormalDerivativeParity.PrescribedLeading
