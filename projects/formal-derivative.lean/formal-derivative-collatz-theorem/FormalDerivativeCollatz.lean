@@ -28,3 +28,4 @@ import FormalDerivativeCollatz.NormalizedHeight
 import FormalDerivativeCollatz.InverseDerivative
 import FormalDerivativeCollatz.EscapeCriterion
 import FormalDerivativeCollatz.CycleVisits
+import FormalDerivativeCollatz.CycleMismatch

@@ -81,3 +81,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.slope_unbounded_iff_tendsto
 #print axioms FormalDerivativeCollatz.separated_of_period
 #print axioms FormalDerivativeCollatz.odd_cycle_reciprocal_bound
+#print axioms FormalDerivativeCollatz.odd_cycle_slope
+#print axioms FormalDerivativeCollatz.odd_cycle_log_gap
