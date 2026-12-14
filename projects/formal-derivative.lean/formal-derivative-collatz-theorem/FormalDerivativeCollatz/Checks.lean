@@ -101,3 +101,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_repeat_shift
 #print axioms FormalDerivativeCollatz.odd_hit_persists
 #print axioms FormalDerivativeCollatz.PrimitiveCycle.start_eq_one_of_hit
+#print axioms FormalDerivativeCollatz.primitive_cycle_of_repeat
