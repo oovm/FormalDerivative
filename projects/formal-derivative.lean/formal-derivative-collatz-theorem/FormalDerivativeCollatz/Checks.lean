@@ -372,3 +372,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PrimitiveCycle.crossing_lap_exists
 #print axioms FormalDerivativeCollatz.PrimitiveCycle.crossing_gap
 #print axioms FormalDerivativeCollatz.crossing_family_bound
+#print axioms FormalDerivativeCollatz.crossing_lap_summable
+#print axioms FormalDerivativeCollatz.finite_fast_crossing_laps
