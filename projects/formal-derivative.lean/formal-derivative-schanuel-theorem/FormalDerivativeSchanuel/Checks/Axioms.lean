@@ -46,6 +46,7 @@ import FormalDerivativeSchanuel.GraphPairOverlap
 import FormalDerivativeSchanuel.GraphPairSchanuel
 import FormalDerivativeSchanuel.GraphSharedReading
 import FormalDerivativeSchanuel.GraphNormDifference
+import FormalDerivativeSchanuel.GraphDifferenceSchanuel
 import FormalDerivativeSchanuel.Positive.CarlitzTranslation
 import FormalDerivativeSchanuel.Pairing
 import FormalDerivativeSchanuel.ConstantField
@@ -365,6 +366,8 @@ import FormalDerivativeSchanuel.SixExponentials.SixExpGolden
 #print axioms FormalDerivativeSchanuel.GraphHermitian.curve_input_schanuel
 #print axioms FormalDerivativeSchanuel.GraphHermitian.difference_partial_zero
 #print axioms FormalDerivativeSchanuel.GraphHermitian.difference_delete
+#print axioms FormalDerivativeSchanuel.GraphHermitian.difference_algebraic
+#print axioms FormalDerivativeSchanuel.GraphHermitian.difference_schanuel
 #print axioms FormalDerivativeSchanuel.HermiteWitness.gain_order
 #print axioms FormalDerivativeSchanuel.HermiteWitness.multiplier_eq_zero
 #print axioms FormalDerivativeSchanuel.HermiteWitness.observations_isUnit
