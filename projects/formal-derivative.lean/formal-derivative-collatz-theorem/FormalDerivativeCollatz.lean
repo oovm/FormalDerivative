@@ -55,3 +55,4 @@ import FormalDerivativeCollatz.ShiftedRun
 import FormalDerivativeCollatz.RunJunction
 import FormalDerivativeCollatz.RunPotential
 import FormalDerivativeCollatz.ShiftDefects
+import FormalDerivativeCollatz.SparseShift

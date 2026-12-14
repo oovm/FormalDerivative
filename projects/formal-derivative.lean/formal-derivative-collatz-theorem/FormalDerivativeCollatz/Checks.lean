@@ -131,3 +131,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.unit_run_potential
 #print axioms FormalDerivativeCollatz.equal_word_potential
 #print axioms FormalDerivativeCollatz.shift_defect_bound
+#print axioms FormalDerivativeCollatz.shift_defects_eventually
+#print axioms FormalDerivativeCollatz.sparse_shift_no_common_start
