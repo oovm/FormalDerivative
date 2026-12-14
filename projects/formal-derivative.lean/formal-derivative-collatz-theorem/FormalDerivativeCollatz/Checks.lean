@@ -137,3 +137,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.pair_inverse_summable
 #print axioms FormalDerivativeCollatz.pair_shift_defects
 #print axioms FormalDerivativeCollatz.sparse_pair_contrast
+#print axioms FormalDerivativeCollatz.block_transport
+#print axioms FormalDerivativeCollatz.column_sum_dvd
+#print axioms FormalDerivativeCollatz.column_sum_height

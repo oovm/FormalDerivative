@@ -57,3 +57,4 @@ import FormalDerivativeCollatz.RunPotential
 import FormalDerivativeCollatz.ShiftDefects
 import FormalDerivativeCollatz.SparseShift
 import FormalDerivativeCollatz.PairContrast
+import FormalDerivativeCollatz.ColumnSum
