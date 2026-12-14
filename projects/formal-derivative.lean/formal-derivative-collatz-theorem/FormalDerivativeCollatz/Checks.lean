@@ -671,3 +671,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.short_visit_power_gap
 #print axioms FormalDerivativeCollatz.first_visit_power_miss
 #print axioms FormalDerivativeCollatz.escape_forces_thin_power_miss
+#print axioms FormalDerivativeCollatz.minimum_power_miss_block
+#print axioms FormalDerivativeCollatz.no_escape_of_clear_thin_bands
+#print axioms FormalDerivativeCollatz.collatz_iff_clear_thin_bands_and_cycles

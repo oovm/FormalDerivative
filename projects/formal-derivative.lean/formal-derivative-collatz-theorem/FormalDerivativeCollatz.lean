@@ -185,3 +185,4 @@ import FormalDerivativeCollatz.PowerMiss
 import FormalDerivativeCollatz.PowerDensity
 import FormalDerivativeCollatz.ShortPhase
 import FormalDerivativeCollatz.FirstVisitPower
+import FormalDerivativeCollatz.ThinPowerBand
