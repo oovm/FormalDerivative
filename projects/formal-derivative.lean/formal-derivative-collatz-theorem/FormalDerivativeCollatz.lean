@@ -177,3 +177,4 @@ import FormalDerivativeCollatz.OddSection
 import FormalDerivativeCollatz.DyadicSection
 import FormalDerivativeCollatz.DyadicDensity
 import FormalDerivativeCollatz.DyadicLift
+import FormalDerivativeCollatz.DyadicJump

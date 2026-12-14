@@ -640,3 +640,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.dyadic_section_residue
 #print axioms FormalDerivativeCollatz.dyadic_section_word
 #print axioms FormalDerivativeCollatz.dyadic_section_long_growth
+#print axioms FormalDerivativeCollatz.escape_slope_comparison
+#print axioms FormalDerivativeCollatz.dyadic_level_gap
+#print axioms FormalDerivativeCollatz.escape_dyadic_jump
+#print axioms FormalDerivativeCollatz.no_escape_iff_dyadic_return_bound
