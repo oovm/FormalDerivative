@@ -870,3 +870,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.firstOutside_fiber
 #print axioms FormalDerivativeCollatz.firstOutside_mono
 #print axioms FormalDerivativeCollatz.firstOutside_double
+#print axioms FormalDerivativeCollatz.firstOutside_jump
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_unbounded_outside
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_cofinal_fours
