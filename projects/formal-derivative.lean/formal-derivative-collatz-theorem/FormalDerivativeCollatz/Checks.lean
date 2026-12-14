@@ -614,3 +614,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.paired_prefix_endpoints
 #print axioms FormalDerivativeCollatz.scaled_preimage_separation
 #print axioms FormalDerivativeCollatz.scaled_closure_unique
+#print axioms FormalDerivativeCollatz.binaryAngle_irrational
+#print axioms FormalDerivativeCollatz.RotationDenominator.pos
+#print axioms FormalDerivativeCollatz.rotation_mesh_hit
+#print axioms FormalDerivativeCollatz.rotation_denominators_unbounded
