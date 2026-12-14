@@ -109,3 +109,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_dyadic_and_cycles
 #print axioms FormalDerivativeCollatz.small_slope_count
 #print axioms FormalDerivativeCollatz.commonStart_large_slopes
+#print axioms FormalDerivativeCollatz.escape_power_excess
+#print axioms FormalDerivativeCollatz.no_slow_summable_start
