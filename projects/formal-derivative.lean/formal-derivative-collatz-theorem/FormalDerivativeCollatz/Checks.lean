@@ -410,3 +410,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.double_error
 #print axioms FormalDerivativeCollatz.OrbitInvariant.triple_error
 #print axioms FormalDerivativeCollatz.bitTotal_lipschitz
+#print axioms FormalDerivativeCollatz.jump_block_cost
+#print axioms FormalDerivativeCollatz.jump_series_partial
+#print axioms FormalDerivativeCollatz.ThinJumps.jump_series
+#print axioms FormalDerivativeCollatz.splitMass_nonneg
+#print axioms FormalDerivativeCollatz.OrbitInvariant.split_series_partial
+#print axioms FormalDerivativeCollatz.OrbitInvariant.split_series
