@@ -356,3 +356,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.periodic_visits_crossing_bound
 #print axioms FormalDerivativeCollatz.periodic_low_visits_finite
 #print axioms FormalDerivativeCollatz.bounded_first_crossings_iff_finite_periodic
+#print axioms FormalDerivativeCollatz.frTick_sandwich
+#print axioms FormalDerivativeCollatz.fr_sandwich
+#print axioms FormalDerivativeCollatz.crossing_derivative_upper
+#print axioms FormalDerivativeCollatz.before_crossing_derivative_lower
