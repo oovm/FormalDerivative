@@ -86,3 +86,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.periodic_visits_separated
 #print axioms FormalDerivativeCollatz.periodic_mass_bound
 #print axioms FormalDerivativeCollatz.periodic_mass_summable
+#print axioms FormalDerivativeCollatz.PrimitiveCycle.returns
+#print axioms FormalDerivativeCollatz.PrimitiveCycle.gap_pos
+#print axioms FormalDerivativeCollatz.PrimitiveCycle.gap_le_mass
