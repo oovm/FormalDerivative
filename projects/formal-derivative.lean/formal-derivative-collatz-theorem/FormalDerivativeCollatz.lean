@@ -211,3 +211,4 @@ import FormalDerivativeCollatz.ScalePermutation
 import FormalDerivativeCollatz.ScaleFrequency
 import FormalDerivativeCollatz.FloorDescent
 import FormalDerivativeCollatz.ScaleDescent
+import FormalDerivativeCollatz.HistoryLastStep

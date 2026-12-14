@@ -773,3 +773,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_drop_of_few_odd
 #print axioms FormalDerivativeCollatz.scale_miss_card
 #print axioms FormalDerivativeCollatz.scale_no_descent_card
+#print axioms FormalDerivativeCollatz.HistoryPeak.last_step
+#print axioms FormalDerivativeCollatz.HistoryPeak.high_residue
+#print axioms FormalDerivativeCollatz.quarter_step_not_history
