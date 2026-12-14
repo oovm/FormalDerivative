@@ -452,3 +452,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.QuietBand.initial_segment
 #print axioms FormalDerivativeCollatz.quiet_window_implies_hits
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_quiet_windows
+#print axioms FormalDerivativeCollatz.dyadic_ternary_bracket
+#print axioms FormalDerivativeCollatz.unit_inside_dyadic_interval

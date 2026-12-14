@@ -136,3 +136,4 @@ import FormalDerivativeCollatz.BoundaryZeroOne
 import FormalDerivativeCollatz.BoundaryDensity
 import FormalDerivativeCollatz.QuietBand
 import FormalDerivativeCollatz.QuietCriterion
+import FormalDerivativeCollatz.ConePreimage
