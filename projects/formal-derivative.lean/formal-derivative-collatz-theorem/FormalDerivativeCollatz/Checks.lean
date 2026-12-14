@@ -253,3 +253,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shortcut_ordinary_counts
 #print axioms FormalDerivativeCollatz.ordinary_first_hit_counts
 #print axioms FormalDerivativeCollatz.ordinary_first_hit_residue
+#print axioms FormalDerivativeCollatz.xor_add_one_dvd
+#print axioms FormalDerivativeCollatz.gray_branch_dvd
+#print axioms FormalDerivativeCollatz.gray_odd_successor
