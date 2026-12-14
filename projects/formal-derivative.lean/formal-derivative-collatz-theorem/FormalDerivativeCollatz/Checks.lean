@@ -311,3 +311,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.uniform_interval_formula
 #print axioms FormalDerivativeCollatz.uniform_target_intervals
 #print axioms FormalDerivativeCollatz.disjoint_target_intervals
+#print axioms FormalDerivativeCollatz.OrbitInvariant.iterates
+#print axioms FormalDerivativeCollatz.mem_windows
+#print axioms FormalDerivativeCollatz.mem_single_window
+#print axioms FormalDerivativeCollatz.odd_window_transfer

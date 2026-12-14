@@ -107,3 +107,4 @@ import FormalDerivativeCollatz.TernaryTarget
 import FormalDerivativeCollatz.BoundedGaps
 import FormalDerivativeCollatz.UniformBridge
 import FormalDerivativeCollatz.UniformIntervals
+import FormalDerivativeCollatz.WindowTransfer
