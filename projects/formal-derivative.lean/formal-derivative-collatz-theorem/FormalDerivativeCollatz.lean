@@ -249,3 +249,4 @@ import FormalDerivativeCollatz.ConsecutiveJump
 import FormalDerivativeCollatz.OddSource
 import FormalDerivativeCollatz.SourceParameters
 import FormalDerivativeCollatz.SourceBlock
+import FormalDerivativeCollatz.SourceDepth

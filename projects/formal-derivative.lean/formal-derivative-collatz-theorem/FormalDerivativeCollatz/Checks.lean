@@ -893,3 +893,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.source_power_bracket
 #print axioms FormalDerivativeCollatz.source_congruence
 #print axioms FormalDerivativeCollatz.source_block_exists
+#print axioms FormalDerivativeCollatz.source_before_block
+#print axioms FormalDerivativeCollatz.source_after_block
+#print axioms FormalDerivativeCollatz.prescribed_source_depth
