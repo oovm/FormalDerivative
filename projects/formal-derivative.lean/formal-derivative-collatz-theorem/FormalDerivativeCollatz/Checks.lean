@@ -762,3 +762,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_peak_lower
 #print axioms FormalDerivativeCollatz.scale_peak_shift
 #print axioms FormalDerivativeCollatz.scale_next_shift
+#print axioms FormalDerivativeCollatz.scale_next_mod_iff
+#print axioms FormalDerivativeCollatz.scale_block_inj
+#print axioms FormalDerivativeCollatz.scale_block_image
