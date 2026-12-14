@@ -242,3 +242,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.gap_affine_remainder
 #print axioms FormalDerivativeCollatz.gap_affine_error
 #print axioms FormalDerivativeCollatz.orbit_two_gap_error
+#print axioms FormalDerivativeCollatz.prefix_visit_bound
+#print axioms FormalDerivativeCollatz.prefix_reciprocal_tail
