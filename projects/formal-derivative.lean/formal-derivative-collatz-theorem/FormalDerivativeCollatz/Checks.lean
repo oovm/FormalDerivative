@@ -636,3 +636,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.collatz_iff_dyadic_descent
 #print axioms FormalDerivativeCollatz.dyadic_sample_bound
 #print axioms FormalDerivativeCollatz.dyadic_section_density_zero
+#print axioms FormalDerivativeCollatz.dyadic_section_lift
+#print axioms FormalDerivativeCollatz.dyadic_section_residue
+#print axioms FormalDerivativeCollatz.dyadic_section_word
+#print axioms FormalDerivativeCollatz.dyadic_section_long_growth
