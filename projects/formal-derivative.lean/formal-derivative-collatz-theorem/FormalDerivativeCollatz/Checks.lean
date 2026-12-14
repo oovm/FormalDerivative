@@ -843,3 +843,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.SeedPrefix.prepend_short
 #print axioms FormalDerivativeCollatz.SeedPrefix.prepend_long
 #print axioms FormalDerivativeCollatz.minSeed_no_predecessor
+#print axioms FormalDerivativeCollatz.seedStep_strict
+#print axioms FormalDerivativeCollatz.seedPath_strict
+#print axioms FormalDerivativeCollatz.seedPath_concat
+#print axioms FormalDerivativeCollatz.seedPath_aligned
+#print axioms FormalDerivativeCollatz.seedPath_increasing
+#print axioms FormalDerivativeCollatz.seedPath_gap
