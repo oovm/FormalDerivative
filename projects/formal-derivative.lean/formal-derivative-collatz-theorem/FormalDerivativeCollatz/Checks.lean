@@ -655,3 +655,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.parity_tilt_pair
 #print axioms FormalDerivativeCollatz.parity_tilt_sum
 #print axioms FormalDerivativeCollatz.parity_upper_tail
+#print axioms FormalDerivativeCollatz.power_gap
+#print axioms FormalDerivativeCollatz.endpoint_power_bound
+#print axioms FormalDerivativeCollatz.power_miss_tail
+#print axioms FormalDerivativeCollatz.power_miss_bound
