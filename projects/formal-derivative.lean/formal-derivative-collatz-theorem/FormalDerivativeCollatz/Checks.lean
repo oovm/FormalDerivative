@@ -629,3 +629,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OddSection.escape_returns
 #print axioms FormalDerivativeCollatz.OddSection.no_escape_iff_contraction
 #print axioms FormalDerivativeCollatz.OddSection.collatz_iff_descent
+#print axioms FormalDerivativeCollatz.dyadic_bounds
+#print axioms FormalDerivativeCollatz.right_phase_offset
+#print axioms FormalDerivativeCollatz.dyadic_section
+#print axioms FormalDerivativeCollatz.no_escape_iff_dyadic_contraction
+#print axioms FormalDerivativeCollatz.collatz_iff_dyadic_descent

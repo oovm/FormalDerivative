@@ -174,3 +174,4 @@ import FormalDerivativeCollatz.RotationMesh
 import FormalDerivativeCollatz.OddPhase
 import FormalDerivativeCollatz.PhaseBand
 import FormalDerivativeCollatz.OddSection
+import FormalDerivativeCollatz.DyadicSection
