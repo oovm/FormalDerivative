@@ -696,3 +696,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.escape_section_miss_count
 #print axioms FormalDerivativeCollatz.no_escape_of_sparse_power_scales
 #print axioms FormalDerivativeCollatz.collatz_iff_sparse_power_scales_and_cycles
+#print axioms FormalDerivativeCollatz.delayed_tree_seed
+#print axioms FormalDerivativeCollatz.delayed_tree_run
+#print axioms FormalDerivativeCollatz.PreimageInterval.delayed_section
+#print axioms FormalDerivativeCollatz.delayed_dyadic_tree
