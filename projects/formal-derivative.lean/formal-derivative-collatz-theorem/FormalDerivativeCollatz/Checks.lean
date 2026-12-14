@@ -751,3 +751,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.no_escape_iff_history_peak_contraction
 #print axioms FormalDerivativeCollatz.arrival_family_path
 #print axioms FormalDerivativeCollatz.arrival_family
+#print axioms FormalDerivativeCollatz.scale_power_odd
+#print axioms FormalDerivativeCollatz.scale_digit_lift
+#print axioms FormalDerivativeCollatz.arrival_every_odd_class
