@@ -50,3 +50,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shortcut_lift
 #print axioms FormalDerivativeCollatz.branch_pair_weight
 #print axioms FormalDerivativeCollatz.branch_weight_sum
+#print axioms FormalDerivativeCollatz.shortcut_affine_upper
+#print axioms FormalDerivativeCollatz.shortcut_small_of_few_odd

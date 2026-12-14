@@ -19,3 +19,4 @@ import FormalDerivativeCollatz.BlockCount
 import FormalDerivativeCollatz.RepeatCost
 import FormalDerivativeCollatz.Shortcut
 import FormalDerivativeCollatz.BranchMoment
+import FormalDerivativeCollatz.ShortcutEnvelope
