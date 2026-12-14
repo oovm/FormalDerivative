@@ -880,3 +880,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.outside_passed_iff
 #print axioms FormalDerivativeCollatz.outside_lag_iff
 #print axioms FormalDerivativeCollatz.plateau_excludes_smaller
+#print axioms FormalDerivativeCollatz.nextJump_iff_four
+#print axioms FormalDerivativeCollatz.shortcut_before_four
+#print axioms FormalDerivativeCollatz.nextJump_iff_record_meeting
+#print axioms FormalDerivativeCollatz.nextJump_unique
