@@ -53,3 +53,4 @@ import FormalDerivativeCollatz.MarkedPrefix
 import FormalDerivativeCollatz.PowerContrast
 import FormalDerivativeCollatz.ShiftedRun
 import FormalDerivativeCollatz.RunJunction
+import FormalDerivativeCollatz.RunPotential

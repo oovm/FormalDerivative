@@ -126,3 +126,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.unit_run_height
 #print axioms FormalDerivativeCollatz.unit_run_exit
 #print axioms FormalDerivativeCollatz.unit_run_junction
+#print axioms FormalDerivativeCollatz.runRatio_gt_one
+#print axioms FormalDerivativeCollatz.unit_run_log_height
+#print axioms FormalDerivativeCollatz.unit_run_potential
