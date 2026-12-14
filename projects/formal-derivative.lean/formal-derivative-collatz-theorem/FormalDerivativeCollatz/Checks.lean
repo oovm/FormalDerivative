@@ -155,3 +155,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.digitPair_double_defects
 #print axioms FormalDerivativeCollatz.digitPair_odd_defects
 #print axioms FormalDerivativeCollatz.digitPair_linear_defects
+#print axioms FormalDerivativeCollatz.pairHeight_step
+#print axioms FormalDerivativeCollatz.pairHeight_steps
+#print axioms FormalDerivativeCollatz.PairSteps.total_step
+#print axioms FormalDerivativeCollatz.PairSteps.propagate
