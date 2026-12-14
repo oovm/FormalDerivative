@@ -52,3 +52,4 @@ import FormalDerivativeCollatz.PowerSchedule
 import FormalDerivativeCollatz.MarkedPrefix
 import FormalDerivativeCollatz.PowerContrast
 import FormalDerivativeCollatz.ShiftedRun
+import FormalDerivativeCollatz.RunJunction

@@ -124,3 +124,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.unit_run_transport
 #print axioms FormalDerivativeCollatz.unit_run_factor
 #print axioms FormalDerivativeCollatz.unit_run_height
+#print axioms FormalDerivativeCollatz.unit_run_exit
+#print axioms FormalDerivativeCollatz.unit_run_junction
