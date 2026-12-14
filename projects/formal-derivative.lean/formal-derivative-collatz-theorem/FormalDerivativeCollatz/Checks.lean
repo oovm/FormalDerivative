@@ -770,3 +770,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_many_odd
 #print axioms FormalDerivativeCollatz.shortcut_floor_bound
 #print axioms FormalDerivativeCollatz.ordinary_floor_or_decay
+#print axioms FormalDerivativeCollatz.scale_drop_of_few_odd
+#print axioms FormalDerivativeCollatz.scale_miss_card
+#print axioms FormalDerivativeCollatz.scale_no_descent_card
