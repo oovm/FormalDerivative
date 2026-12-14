@@ -849,3 +849,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.seedPath_aligned
 #print axioms FormalDerivativeCollatz.seedPath_increasing
 #print axioms FormalDerivativeCollatz.seedPath_gap
+#print axioms FormalDerivativeCollatz.SeedPrefix.digit
+#print axioms FormalDerivativeCollatz.SeedPrefix.has_ancestor
+#print axioms FormalDerivativeCollatz.SeedRoot.meeting
+#print axioms FormalDerivativeCollatz.minSeed_meeting
+#print axioms FormalDerivativeCollatz.seedRoots_disjoint

@@ -238,3 +238,4 @@ import FormalDerivativeCollatz.SeedMinimum
 import FormalDerivativeCollatz.SeedStabilization
 import FormalDerivativeCollatz.SeedPredecessor
 import FormalDerivativeCollatz.SeedOrder
+import FormalDerivativeCollatz.SeedAncestry
