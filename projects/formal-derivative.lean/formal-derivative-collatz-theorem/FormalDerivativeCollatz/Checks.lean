@@ -280,3 +280,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PreimageInterval.synchronize
 #print axioms FormalDerivativeCollatz.synchronized_minimum_cluster
 #print axioms FormalDerivativeCollatz.escape_minimum_cluster
+#print axioms FormalDerivativeCollatz.CommonMinimum.close
+#print axioms FormalDerivativeCollatz.escape_dyadic_cluster
