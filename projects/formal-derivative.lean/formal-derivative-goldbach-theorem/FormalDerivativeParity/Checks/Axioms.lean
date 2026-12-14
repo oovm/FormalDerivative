@@ -22,6 +22,10 @@ open FormalDerivativeParity
 #print axioms F2Rational.splitOrdinary
 #print axioms F2Rational.finrank_readings
 #print axioms F2Rational.hasGoldbach_iff_extra
+#print axioms CharTwoRational.square_partner
+#print axioms CharTwoRational.rigid
+#print axioms CharTwoRational.finrank_readings
+#print axioms CharTwoRational.hasGoldbach_iff_extra
 
 #print axioms omega_mul
 #print axioms omega_pow
