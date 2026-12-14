@@ -862,3 +862,11 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.smaller_meeting_of_unit
 #print axioms FormalDerivativeCollatz.SmallerMeeting.later
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_smaller_meeting
+#print axioms FormalDerivativeCollatz.outside_exists
+#print axioms FormalDerivativeCollatz.firstOutside_spec
+#print axioms FormalDerivativeCollatz.firstOutside_le
+#print axioms FormalDerivativeCollatz.below_firstOutside
+#print axioms FormalDerivativeCollatz.firstOutside_gt_two
+#print axioms FormalDerivativeCollatz.firstOutside_fiber
+#print axioms FormalDerivativeCollatz.firstOutside_mono
+#print axioms FormalDerivativeCollatz.firstOutside_double
