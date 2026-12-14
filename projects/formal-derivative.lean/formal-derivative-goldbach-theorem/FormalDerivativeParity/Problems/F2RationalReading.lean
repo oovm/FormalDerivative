@@ -96,7 +96,7 @@ def Rigid (H : R) (m : ℕ) : Prop :=
     D H = 0 ∧ ∀ A : R, A.Monic → A.natDegree ≤ m → D A = 0
 
 private theorem supported (hH : H.Monic) (dH : H.natDegree = m + 1)
-    (hm : 1 ≤ m) (hr : Rigid H m) (hw : D ∈ residual H m)
+    (hr : Rigid H m) (hw : D ∈ residual H m)
     (F : R) (hn : ¬ Good H m F) : D F = 0 := by
   obtain ⟨dh, low⟩ := hr hw
   by_cases hf : Recorded H m F
@@ -171,7 +171,7 @@ def restrictEquivOfRigid (hH : H.Monic) (dH : H.natDegree = m + 1)
         funext Q
         by_cases h : Good H m Q
         · simp [h]
-        · simp [h, supported hH dH hm hr D.property Q h]
+        · simp [h, supported hH dH hr D.property Q h]
       right_inv := by
         intro f
         funext Q
