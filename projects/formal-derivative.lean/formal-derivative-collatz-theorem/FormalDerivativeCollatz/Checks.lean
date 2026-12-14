@@ -606,3 +606,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.orbit_lower_real
 #print axioms FormalDerivativeCollatz.gap_from_naturals
 #print axioms FormalDerivativeCollatz.LeftReturns.source
+#print axioms FormalDerivativeCollatz.LeftSource.returns
+#print axioms FormalDerivativeCollatz.left_returns_iff
+#print axioms FormalDerivativeCollatz.LeftReturns.unique

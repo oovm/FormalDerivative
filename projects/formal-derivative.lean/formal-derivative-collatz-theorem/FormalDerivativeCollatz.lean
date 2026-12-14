@@ -166,3 +166,4 @@ import FormalDerivativeCollatz.PrescribedReturns
 import FormalDerivativeCollatz.CrossDistance
 import FormalDerivativeCollatz.RightGap
 import FormalDerivativeCollatz.LeftSource
+import FormalDerivativeCollatz.LeftReturns
