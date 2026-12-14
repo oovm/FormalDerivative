@@ -823,3 +823,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.finite_pair_envelope
 #print axioms FormalDerivativeCollatz.finite_zero_run_cost
 #print axioms FormalDerivativeCollatz.finite_pair_nonzero
+#print axioms FormalDerivativeCollatz.seedPath_step
+#print axioms FormalDerivativeCollatz.seedPath_tail
+#print axioms FormalDerivativeCollatz.PairSteps.seedPath
+#print axioms FormalDerivativeCollatz.SeedPrefix.shorten
+#print axioms FormalDerivativeCollatz.seed_all_iff
+#print axioms FormalDerivativeCollatz.mixed_entry_iff_seed
