@@ -89,3 +89,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PrimitiveCycle.returns
 #print axioms FormalDerivativeCollatz.PrimitiveCycle.gap_pos
 #print axioms FormalDerivativeCollatz.PrimitiveCycle.gap_le_mass
+#print axioms FormalDerivativeCollatz.cycle_family_gap_bound
+#print axioms FormalDerivativeCollatz.cycle_family_gap_summable
