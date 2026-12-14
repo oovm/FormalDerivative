@@ -256,3 +256,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.xor_add_one_dvd
 #print axioms FormalDerivativeCollatz.gray_branch_dvd
 #print axioms FormalDerivativeCollatz.gray_odd_successor
+#print axioms FormalDerivativeCollatz.prefixSlope_concat
+#print axioms FormalDerivativeCollatz.escape_noncontracting_tails
+#print axioms FormalDerivativeCollatz.contracting_prefix_of_no_escape
+#print axioms FormalDerivativeCollatz.no_escape_iff_eventual_slope_glide
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_slope_glide_and_cycles
