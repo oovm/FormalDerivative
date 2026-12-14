@@ -801,3 +801,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.history_triple_obstruction
 #print axioms FormalDerivativeCollatz.four_returns_of_word
 #print axioms FormalDerivativeCollatz.exact_arrival_four_returns
+#print axioms FormalDerivativeCollatz.PairSteps.bit
+#print axioms FormalDerivativeCollatz.PairSteps.adjacent_bit
+#print axioms FormalDerivativeCollatz.PairSteps.dual_iff
+#print axioms FormalDerivativeCollatz.paired_dual_iff
