@@ -182,3 +182,4 @@ import FormalDerivativeCollatz.DyadicShadow
 import FormalDerivativeCollatz.ThinSection
 import FormalDerivativeCollatz.ParityTilt
 import FormalDerivativeCollatz.PowerMiss
+import FormalDerivativeCollatz.PowerDensity

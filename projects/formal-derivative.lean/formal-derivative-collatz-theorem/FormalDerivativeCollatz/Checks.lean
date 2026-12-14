@@ -659,3 +659,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.endpoint_power_bound
 #print axioms FormalDerivativeCollatz.power_miss_tail
 #print axioms FormalDerivativeCollatz.power_miss_bound
+#print axioms FormalDerivativeCollatz.dyadic_sample_lift_count
+#print axioms FormalDerivativeCollatz.dyadic_sample_lower
+#print axioms FormalDerivativeCollatz.power_miss_relative
+#print axioms FormalDerivativeCollatz.korec_natural_density
+#print axioms FormalDerivativeCollatz.korec_dyadic_relative_density
