@@ -37,3 +37,4 @@ import FormalDerivativeCollatz.OrdinaryEquivalence
 import FormalDerivativeCollatz.OddDeterminism
 import FormalDerivativeCollatz.FirstReturn
 import FormalDerivativeCollatz.IntegerCriterion
+import FormalDerivativeCollatz.CommonStart
