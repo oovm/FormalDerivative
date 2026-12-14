@@ -48,3 +48,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.shortcut_add_pair
 #print axioms FormalDerivativeCollatz.oddSteps_succ
 #print axioms FormalDerivativeCollatz.shortcut_lift
+#print axioms FormalDerivativeCollatz.branch_pair_weight
+#print axioms FormalDerivativeCollatz.branch_weight_sum
