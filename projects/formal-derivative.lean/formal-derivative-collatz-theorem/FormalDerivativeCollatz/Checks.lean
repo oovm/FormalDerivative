@@ -194,3 +194,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.RepeatedParity.transport
 #print axioms FormalDerivativeCollatz.RepeatedParity.endpoint_ne
 #print axioms FormalDerivativeCollatz.RepeatedParity.nonzero_multiple
+#print axioms FormalDerivativeCollatz.fine_word_gap
+#print axioms FormalDerivativeCollatz.fine_height_shift
+#print axioms FormalDerivativeCollatz.fine_match_height
