@@ -101,3 +101,4 @@ import FormalDerivativeCollatz.CommonMinimum
 import FormalDerivativeCollatz.DyadicCluster
 import FormalDerivativeCollatz.AffineMeeting
 import FormalDerivativeCollatz.GapTransitions
+import FormalDerivativeCollatz.GapInduction

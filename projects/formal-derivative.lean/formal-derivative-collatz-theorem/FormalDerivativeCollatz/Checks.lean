@@ -292,3 +292,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.join_gap_raise
 #print axioms FormalDerivativeCollatz.join_gap_same
 #print axioms FormalDerivativeCollatz.join_gap_one
+#print axioms FormalDerivativeCollatz.join_equal_slopes
+#print axioms FormalDerivativeCollatz.join_any_gap
+#print axioms FormalDerivativeCollatz.affine_meeting_powers
