@@ -382,3 +382,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.finite_periodic_of_one_fast_phase
 #print axioms FormalDerivativeCollatz.bounded_laps_iff_finite_periodic
 #print axioms FormalDerivativeCollatz.one_fast_phase_iff_bounded_first_crossings
+#print axioms FormalDerivativeCollatz.fixed_unit_relay
+#print axioms FormalDerivativeCollatz.iterated_unit_relay
