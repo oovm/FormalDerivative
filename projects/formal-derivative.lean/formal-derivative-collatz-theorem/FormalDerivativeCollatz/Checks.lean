@@ -112,3 +112,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.escape_power_excess
 #print axioms FormalDerivativeCollatz.no_slow_summable_start
 #print axioms FormalDerivativeCollatz.track_slope_by_one_two
+#print axioms FormalDerivativeCollatz.summable_power_schedule
