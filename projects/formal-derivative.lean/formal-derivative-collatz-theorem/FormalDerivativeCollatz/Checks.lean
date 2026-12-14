@@ -905,3 +905,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.sourceBand_odd_iff
 #print axioms FormalDerivativeCollatz.new_source_after_two_halvings
 #print axioms FormalDerivativeCollatz.SourceBand.record_jump
+#print axioms FormalDerivativeCollatz.HighJoin.entrance
+#print axioms FormalDerivativeCollatz.record_high_join
