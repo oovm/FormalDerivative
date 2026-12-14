@@ -612,3 +612,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.clear_positive_error
 #print axioms FormalDerivativeCollatz.positive_error_orbit
 #print axioms FormalDerivativeCollatz.paired_prefix_endpoints
+#print axioms FormalDerivativeCollatz.scaled_preimage_separation
+#print axioms FormalDerivativeCollatz.scaled_closure_unique
