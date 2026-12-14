@@ -664,3 +664,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.power_miss_relative
 #print axioms FormalDerivativeCollatz.korec_natural_density
 #print axioms FormalDerivativeCollatz.korec_dyadic_relative_density
+#print axioms FormalDerivativeCollatz.one_sided_phase_hit
+#print axioms FormalDerivativeCollatz.dyadic_of_one_sided_phase
+#print axioms FormalDerivativeCollatz.short_first_dyadic_visit
