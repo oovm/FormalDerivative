@@ -465,3 +465,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.isolated_miss_in_every_cell
 #print axioms FormalDerivativeCollatz.isolated_miss_at_arbitrary_depth
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_eventual_midpoints
+#print axioms FormalDerivativeCollatz.recovery_controls_children
+#print axioms FormalDerivativeCollatz.recover_right_of_odd_hit
+#print axioms FormalDerivativeCollatz.one_sided_cell_bound
+#print axioms FormalDerivativeCollatz.defect_balance
+#print axioms FormalDerivativeCollatz.variation_by_recoveries
+#print axioms FormalDerivativeCollatz.defectPotential_nonneg
+#print axioms FormalDerivativeCollatz.one_sided_variation_step
