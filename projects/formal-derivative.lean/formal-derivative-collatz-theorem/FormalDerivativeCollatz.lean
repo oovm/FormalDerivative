@@ -127,3 +127,4 @@ import FormalDerivativeCollatz.SteeredIntervals
 import FormalDerivativeCollatz.OddBoundary
 import FormalDerivativeCollatz.BoundaryLift
 import FormalDerivativeCollatz.BoundaryMass
+import FormalDerivativeCollatz.BoundaryScales

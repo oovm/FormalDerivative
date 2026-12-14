@@ -406,3 +406,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.jumpMass_mono
 #print axioms FormalDerivativeCollatz.OrbitInvariant.split_mass_step
 #print axioms FormalDerivativeCollatz.OrbitInvariant.split_mass_dyadic
+#print axioms FormalDerivativeCollatz.triple_blocks_sum
+#print axioms FormalDerivativeCollatz.OrbitInvariant.double_error
+#print axioms FormalDerivativeCollatz.OrbitInvariant.triple_error
+#print axioms FormalDerivativeCollatz.bitTotal_lipschitz
