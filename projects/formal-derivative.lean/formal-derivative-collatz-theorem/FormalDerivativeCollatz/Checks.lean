@@ -571,3 +571,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.prefix_nat_fraction
 #print axioms FormalDerivativeCollatz.exact_shortcut_of_complement
 #print axioms FormalDerivativeCollatz.triadic_return_iff
+#print axioms FormalDerivativeCollatz.rational_discrepancy_bound
+#print axioms FormalDerivativeCollatz.rational_prefix_scale
+#print axioms FormalDerivativeCollatz.rational_endpoint_growth

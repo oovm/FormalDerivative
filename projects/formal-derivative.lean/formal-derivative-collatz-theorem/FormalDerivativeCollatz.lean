@@ -157,3 +157,4 @@ import FormalDerivativeCollatz.PrefixNaturalDensity
 import FormalDerivativeCollatz.SurvivingPair
 import FormalDerivativeCollatz.SubunitOffset
 import FormalDerivativeCollatz.TriadicReturn
+import FormalDerivativeCollatz.RationalDiscrepancy
