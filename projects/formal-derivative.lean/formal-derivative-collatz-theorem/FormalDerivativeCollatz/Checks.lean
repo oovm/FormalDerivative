@@ -199,3 +199,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.fine_match_height
 #print axioms FormalDerivativeCollatz.fine_match_budget
 #print axioms FormalDerivativeCollatz.parity_distance_budget
+#print axioms FormalDerivativeCollatz.clock_difference_step
+#print axioms FormalDerivativeCollatz.clock_difference_block
