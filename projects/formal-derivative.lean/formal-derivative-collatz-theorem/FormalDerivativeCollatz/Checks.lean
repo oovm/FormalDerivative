@@ -334,3 +334,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.frTick_clock
 #print axioms FormalDerivativeCollatz.frStep_crossing_tick
 #print axioms FormalDerivativeCollatz.frRatio_tick
+#print axioms FormalDerivativeCollatz.fr_valid_iterate
+#print axioms FormalDerivativeCollatz.frRatio_prefix
+#print axioms FormalDerivativeCollatz.frStart_valid
+#print axioms FormalDerivativeCollatz.fr_high_simple_prefix
+#print axioms FormalDerivativeCollatz.escape_without_register_crossing

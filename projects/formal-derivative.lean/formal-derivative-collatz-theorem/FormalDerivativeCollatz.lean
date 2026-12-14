@@ -112,3 +112,4 @@ import FormalDerivativeCollatz.OddMass
 import FormalDerivativeCollatz.WindowScales
 import FormalDerivativeCollatz.RelativeWindows
 import FormalDerivativeCollatz.RegisterTick
+import FormalDerivativeCollatz.RegisterTail
