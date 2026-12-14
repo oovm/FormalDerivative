@@ -155,3 +155,4 @@ import FormalDerivativeCollatz.PrefixTrichotomy
 import FormalDerivativeCollatz.PrefixIntegral
 import FormalDerivativeCollatz.PrefixNaturalDensity
 import FormalDerivativeCollatz.SurvivingPair
+import FormalDerivativeCollatz.SubunitOffset

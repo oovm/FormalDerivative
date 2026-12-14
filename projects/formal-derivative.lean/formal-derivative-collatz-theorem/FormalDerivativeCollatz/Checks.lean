@@ -565,3 +565,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.AlmostStable.exists_surviving_pair
 #print axioms FormalDerivativeCollatz.OrbitInvariant.stable_iff_surviving_pair
 #print axioms FormalDerivativeCollatz.missesOne_density_zero_of_surviving_pair
+#print axioms FormalDerivativeCollatz.oddSteps_head
+#print axioms FormalDerivativeCollatz.fineOffset_head
+#print axioms FormalDerivativeCollatz.fineOffset_subunit
