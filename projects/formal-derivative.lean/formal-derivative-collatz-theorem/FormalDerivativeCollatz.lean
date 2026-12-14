@@ -261,3 +261,4 @@ import FormalDerivativeCollatz.CompanionSpacing
 import FormalDerivativeCollatz.CompanionVisits
 import FormalDerivativeCollatz.CompanionSwap
 import FormalDerivativeCollatz.CompanionTriple
+import FormalDerivativeCollatz.CompanionGap
