@@ -70,3 +70,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.normalized_step
 #print axioms FormalDerivativeCollatz.normalized_prefix
 #print axioms FormalDerivativeCollatz.normalized_upper
+#print axioms FormalDerivativeCollatz.normalized_uniform
+#print axioms FormalDerivativeCollatz.inverse_slope_summable
+#print axioms FormalDerivativeCollatz.slope_tendsto_of_summable
+#print axioms FormalDerivativeCollatz.normalized_tendsto
