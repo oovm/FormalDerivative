@@ -5,6 +5,12 @@
 `Marked` 在带标记的仿射表达上读出两种形式导数，`Realization` 证明每个正指数词恰好
 由一个奇剩余类实现，`Descent` 给出整类下降判据，`Families` 交付一对结果：
 可证明下降的分支族与任意久不下降的分支族。
+
+全轨道入口：`VisitCount` 与 `ReciprocalMass` 用时间平移的单射性控制不同高度
+的访问次数。`EscapeCriterion` 证明逃逸等价于偏导倒数可和，`CycleFamily`
+对所有不交周期共用一次对数差预算。`IntegerCriterion` 与 `DyadicDivergence`
+给出标准整数原题的双向归约，未证明右侧两项。`MarkedPrefix` 对齐原标记
+偏导，`PowerContrast` 区分每个有限前缀有实现与全序列有共同正整数起点。
 -/
 import FormalDerivativeCollatz.Word
 import FormalDerivativeCollatz.Marked
