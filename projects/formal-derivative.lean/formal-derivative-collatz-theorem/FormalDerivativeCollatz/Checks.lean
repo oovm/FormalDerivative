@@ -265,3 +265,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OddPreimage.height
 #print axioms FormalDerivativeCollatz.OddPreimage.ordinary_path
 #print axioms FormalDerivativeCollatz.odd_preimage_pair
+#print axioms FormalDerivativeCollatz.ordinaryOdds_concat
+#print axioms FormalDerivativeCollatz.OddPreimage.ordinary_count
+#print axioms FormalDerivativeCollatz.PreimageInterval.self
+#print axioms FormalDerivativeCollatz.PreimageInterval.prepend

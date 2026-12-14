@@ -94,3 +94,4 @@ import FormalDerivativeCollatz.OrdinaryResidue
 import FormalDerivativeCollatz.GrayBranch
 import FormalDerivativeCollatz.SlopeGlide
 import FormalDerivativeCollatz.OddPreimages
+import FormalDerivativeCollatz.PreimageInterval
