@@ -15,6 +15,13 @@ open FormalDerivativeParity
 #print axioms F2Leading.fixedField_of_shortCount
 #print axioms F2Leading.four_copies
 #print axioms F2Leading.total_deficit
+#print axioms F2Rational.low_zero
+#print axioms F2Rational.restrictEquiv
+#print axioms F2Rational.finrank_eq_leading
+#print axioms F2Rational.mem_readings_iff
+#print axioms F2Rational.splitOrdinary
+#print axioms F2Rational.finrank_readings
+#print axioms F2Rational.hasGoldbach_iff_extra
 
 #print axioms omega_mul
 #print axioms omega_pow
