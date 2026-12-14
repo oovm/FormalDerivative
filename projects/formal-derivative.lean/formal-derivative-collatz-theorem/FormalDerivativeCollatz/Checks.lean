@@ -186,3 +186,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PairSteps.grow_nineteen
 #print axioms FormalDerivativeCollatz.PairSteps.lower_at
 #print axioms FormalDerivativeCollatz.PairSteps.window_order
+#print axioms FormalDerivativeCollatz.fine_affine
+#print axioms FormalDerivativeCollatz.fineOffset_bound
+#print axioms FormalDerivativeCollatz.fine_same_word
+#print axioms FormalDerivativeCollatz.fineCentered_initial
+#print axioms FormalDerivativeCollatz.fineCentered_step
