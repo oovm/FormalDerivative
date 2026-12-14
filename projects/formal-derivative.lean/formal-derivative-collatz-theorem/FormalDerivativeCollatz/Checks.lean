@@ -401,3 +401,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.left_ray
 #print axioms FormalDerivativeCollatz.OrbitInvariant.right_ray
 #print axioms FormalDerivativeCollatz.OrbitInvariant.full_jump
+#print axioms FormalDerivativeCollatz.split_pairs_sum
+#print axioms FormalDerivativeCollatz.OrbitInvariant.variation_exact
+#print axioms FormalDerivativeCollatz.jumpMass_mono
+#print axioms FormalDerivativeCollatz.OrbitInvariant.split_mass_step
+#print axioms FormalDerivativeCollatz.OrbitInvariant.split_mass_dyadic
