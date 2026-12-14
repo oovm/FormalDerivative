@@ -243,3 +243,4 @@ import FormalDerivativeCollatz.SeedOrigin
 import FormalDerivativeCollatz.SmallerMeeting
 import FormalDerivativeCollatz.FirstOutside
 import FormalDerivativeCollatz.OutsideJump
+import FormalDerivativeCollatz.OutsidePredecessor

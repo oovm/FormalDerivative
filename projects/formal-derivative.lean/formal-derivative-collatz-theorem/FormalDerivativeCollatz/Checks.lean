@@ -873,3 +873,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.firstOutside_jump
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_unbounded_outside
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_cofinal_fours
+#print axioms FormalDerivativeCollatz.outside_odd_preimage
+#print axioms FormalDerivativeCollatz.firstOutside_not_two_mod_three
+#print axioms FormalDerivativeCollatz.firstOutside_below_double_iff
+#print axioms FormalDerivativeCollatz.firstOutside_one_mod_three
