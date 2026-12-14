@@ -576,3 +576,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.rational_endpoint_growth
 #print axioms FormalDerivativeCollatz.ternary_return_progression
 #print axioms FormalDerivativeCollatz.triadic_consecutive_returns
+#print axioms FormalDerivativeCollatz.shortcut_unit_of_odd_step
+#print axioms FormalDerivativeCollatz.triadic_zero_discrepancy
+#print axioms FormalDerivativeCollatz.triadic_nonreturn_growth
+#print axioms FormalDerivativeCollatz.bounded_prefix_forces_ternary
+#print axioms FormalDerivativeCollatz.bounded_prefix_iff_ternary
