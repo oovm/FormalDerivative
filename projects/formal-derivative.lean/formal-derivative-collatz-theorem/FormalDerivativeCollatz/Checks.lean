@@ -609,3 +609,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.LeftSource.returns
 #print axioms FormalDerivativeCollatz.left_returns_iff
 #print axioms FormalDerivativeCollatz.LeftReturns.unique
+#print axioms FormalDerivativeCollatz.clear_positive_error
+#print axioms FormalDerivativeCollatz.positive_error_orbit
