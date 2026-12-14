@@ -737,3 +737,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.suffix_cap_iff
 #print axioms FormalDerivativeCollatz.wordHistory_of_block
 #print axioms FormalDerivativeCollatz.wordHistory_iff
+#print axioms FormalDerivativeCollatz.capped_word_budget
+#print axioms FormalDerivativeCollatz.capped_arrival_iff
+#print axioms FormalDerivativeCollatz.CappedArrival.residue
+#print axioms FormalDerivativeCollatz.exact_arrival_iff
+#print axioms FormalDerivativeCollatz.ExactArrival.mem_strip
+#print axioms FormalDerivativeCollatz.capped_at_time
