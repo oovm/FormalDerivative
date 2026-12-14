@@ -778,3 +778,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.quarter_step_not_history
 #print axioms FormalDerivativeCollatz.quarter_run_transport
 #print axioms FormalDerivativeCollatz.quarter_run_avoids_history
+#print axioms FormalDerivativeCollatz.scale_return_gap
