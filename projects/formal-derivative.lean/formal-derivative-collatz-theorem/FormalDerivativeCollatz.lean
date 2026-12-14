@@ -82,3 +82,4 @@ import FormalDerivativeCollatz.MinimumHeight
 import FormalDerivativeCollatz.OffsetRigidity
 import FormalDerivativeCollatz.OddEndpoint
 import FormalDerivativeCollatz.GapBudget
+import FormalDerivativeCollatz.CoveredPrefix

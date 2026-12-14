@@ -226,3 +226,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ReachedWithin.bound
 #print axioms FormalDerivativeCollatz.match_gap_budget
 #print axioms FormalDerivativeCollatz.two_gap_budget
+#print axioms FormalDerivativeCollatz.gap_length_of_height
+#print axioms FormalDerivativeCollatz.GapCover.prefix_bound
