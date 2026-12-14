@@ -602,3 +602,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.right_gap_endpoint
 #print axioms FormalDerivativeCollatz.strict_upper_prefix_tendsto
 #print axioms FormalDerivativeCollatz.scaled_low_endpoint_gap
+#print axioms FormalDerivativeCollatz.orbit_upper_real
+#print axioms FormalDerivativeCollatz.orbit_lower_real
+#print axioms FormalDerivativeCollatz.gap_from_naturals
+#print axioms FormalDerivativeCollatz.LeftReturns.source

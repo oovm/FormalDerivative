@@ -10,7 +10,7 @@ open Function
 set_option autoImplicit false
 set_option maxHeartbeats 900000
 
-private theorem orbit_upper_real (j n : ℕ) :
+theorem orbit_upper_real (j n : ℕ) :
     (shortcut^[j] n : ℝ) < 3^oddSteps j n * ((n:ℝ)/2^j+1) := by
   have hu : (2:ℝ)^j*shortcut^[j] n < 3^oddSteps j n*((n:ℝ)+2^j) := by
     exact_mod_cast shortcut_affine_upper j n
@@ -18,7 +18,7 @@ private theorem orbit_upper_real (j n : ℕ) :
   convert hu using 1
   field_simp
 
-private theorem orbit_lower_real (j n : ℕ) :
+theorem orbit_lower_real (j n : ℕ) :
     (3:ℝ)^oddSteps j n * ((n:ℝ)/2^j) ≤ shortcut^[j] n := by
   rw [← mul_div_assoc,div_le_iff₀ (by positivity),mul_comm (shortcut^[j] n:ℝ)]
   exact_mod_cast (show 3^oddSteps j n*n ≤ 2^j*shortcut^[j] n by rw [fine_affine]; omega)

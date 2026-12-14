@@ -50,7 +50,7 @@ theorem zero_odd_steps {l n : ℕ} (h : oddSteps l n = 0) :
     rw [show n%2 = 0 by omega,pow_zero,one_mul,add_zero] at ht
     rw [iterate_succ_apply,pow_succ',mul_assoc,← ih (by omega),ht]
 
-private theorem gap_from_naturals {u : ℝ} (hu : 0 < u) (h : ∀ m : ℕ, u ≠ m) :
+theorem gap_from_naturals {u : ℝ} (hu : 0 < u) (h : ∀ m : ℕ, u ≠ m) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ m : ℕ, ε ≤ |u-(m:ℝ)| := by
   have hm := Nat.floor_le hu.le
   have hp := Nat.lt_floor_add_one u
