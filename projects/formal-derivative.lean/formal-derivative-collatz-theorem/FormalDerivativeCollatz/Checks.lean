@@ -924,3 +924,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.MinusCompanion.height_step
 #print axioms FormalDerivativeCollatz.MinusCompanion.height_window
 #print axioms FormalDerivativeCollatz.MinusCompanion.scattered_visits
+#print axioms FormalDerivativeCollatz.swap_weight_append
+#print axioms FormalDerivativeCollatz.equal_words_of_swap
+#print axioms FormalDerivativeCollatz.MinusCompanion.block_weight
+#print axioms FormalDerivativeCollatz.MinusCompanion.close_block_scale

@@ -259,3 +259,4 @@ import FormalDerivativeCollatz.ScaleCarry
 import FormalDerivativeCollatz.MinusCompanion
 import FormalDerivativeCollatz.CompanionSpacing
 import FormalDerivativeCollatz.CompanionVisits
+import FormalDerivativeCollatz.CompanionSwap
