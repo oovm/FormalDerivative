@@ -103,3 +103,4 @@ import FormalDerivativeCollatz.AffineMeeting
 import FormalDerivativeCollatz.GapTransitions
 import FormalDerivativeCollatz.GapInduction
 import FormalDerivativeCollatz.ConsecutiveMeeting
+import FormalDerivativeCollatz.TernaryTarget

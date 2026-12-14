@@ -298,3 +298,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.consecutive_meeting
 #print axioms FormalDerivativeCollatz.meeting_equal_counts
 #print axioms FormalDerivativeCollatz.consecutive_unit_meeting
+#print axioms FormalDerivativeCollatz.ternary_turn
+#print axioms FormalDerivativeCollatz.hit_ternary_target
