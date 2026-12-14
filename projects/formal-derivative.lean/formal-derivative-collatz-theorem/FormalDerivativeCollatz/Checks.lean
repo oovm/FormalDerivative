@@ -555,3 +555,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.prefixTest_sum
 #print axioms FormalDerivativeCollatz.prefixTest_integral
 #print axioms FormalDerivativeCollatz.prefixTest_tendsto
+#print axioms FormalDerivativeCollatz.density_of_stable_bits
+#print axioms FormalDerivativeCollatz.AlmostStable.density_one
+#print axioms FormalDerivativeCollatz.density_zero_of_stable_opposite
+#print axioms FormalDerivativeCollatz.OrbitInvariant.density_of_avoidance
+#print axioms FormalDerivativeCollatz.missesOne_density_of_path_avoidance

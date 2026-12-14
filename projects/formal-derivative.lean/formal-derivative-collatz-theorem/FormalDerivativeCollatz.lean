@@ -153,3 +153,4 @@ import FormalDerivativeCollatz.PrefixDilation
 import FormalDerivativeCollatz.PrefixZeroOne
 import FormalDerivativeCollatz.PrefixTrichotomy
 import FormalDerivativeCollatz.PrefixIntegral
+import FormalDerivativeCollatz.PrefixNaturalDensity
