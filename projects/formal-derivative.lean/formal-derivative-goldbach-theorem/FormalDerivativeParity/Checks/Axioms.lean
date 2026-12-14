@@ -10,6 +10,9 @@ open FormalDerivativeParity
 #print axioms F2Leading.restrictEquiv
 #print axioms F2Leading.finrank_readings
 #print axioms F2Leading.exists_iff
+#print axioms F2Leading.admissible_iff_dvd
+#print axioms F2Leading.finrank_eq_shortCount
+#print axioms F2Leading.fixedField_of_shortCount
 
 #print axioms omega_mul
 #print axioms omega_pow
