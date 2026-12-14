@@ -743,3 +743,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.exact_arrival_iff
 #print axioms FormalDerivativeCollatz.ExactArrival.mem_strip
 #print axioms FormalDerivativeCollatz.capped_at_time
+#print axioms FormalDerivativeCollatz.HistoryPeak.subset
+#print axioms FormalDerivativeCollatz.high_exact_arrival
+#print axioms FormalDerivativeCollatz.bounded_history_peak
+#print axioms FormalDerivativeCollatz.history_peak_section
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_history_peak_descent
+#print axioms FormalDerivativeCollatz.no_escape_iff_history_peak_contraction
