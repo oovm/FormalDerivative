@@ -22,6 +22,11 @@ open FormalDerivativeParity
 #print axioms F2Rational.splitOrdinary
 #print axioms F2Rational.finrank_readings
 #print axioms F2Rational.hasGoldbach_iff_extra
+#print axioms OccurrenceGap.first_eq
+#print axioms OccurrenceGap.pair_eq
+#print axioms OccurrenceGap.total_eq_count
+#print axioms OccurrenceGap.total_eq_dimension
+#print axioms OccurrenceGap.negative_iff
 #print axioms CharTwoRational.square_partner
 #print axioms CharTwoRational.rigid
 #print axioms CharTwoRational.finrank_readings
