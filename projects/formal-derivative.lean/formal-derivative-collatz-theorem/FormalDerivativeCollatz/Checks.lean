@@ -244,3 +244,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.orbit_two_gap_error
 #print axioms FormalDerivativeCollatz.prefix_visit_bound
 #print axioms FormalDerivativeCollatz.prefix_reciprocal_tail
+#print axioms FormalDerivativeCollatz.tickError_bounds
+#print axioms FormalDerivativeCollatz.shortcut_pos_iterate
+#print axioms FormalDerivativeCollatz.shortcut_residue_product
+#print axioms FormalDerivativeCollatz.prefix_residue_bound
+#print axioms FormalDerivativeCollatz.shortcut_first_hit_inj
+#print axioms FormalDerivativeCollatz.first_hit_residue_bound
