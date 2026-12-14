@@ -109,3 +109,4 @@ import FormalDerivativeCollatz.UniformBridge
 import FormalDerivativeCollatz.UniformIntervals
 import FormalDerivativeCollatz.WindowTransfer
 import FormalDerivativeCollatz.OddMass
+import FormalDerivativeCollatz.WindowScales

@@ -320,3 +320,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.dyadic_mass_split
 #print axioms FormalDerivativeCollatz.invariant_odd_mass
 #print axioms FormalDerivativeCollatz.invariant_window_transfer
+#print axioms FormalDerivativeCollatz.window_mono
+#print axioms FormalDerivativeCollatz.odd_window_mono
+#print axioms FormalDerivativeCollatz.single_window_bound
+#print axioms FormalDerivativeCollatz.invariant_thin_scales
