@@ -105,3 +105,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_escape_and_cycles
 #print axioms FormalDerivativeCollatz.orbit_offset
 #print axioms FormalDerivativeCollatz.commonStart_iff_orbit
+#print axioms FormalDerivativeCollatz.noSummableEscape_iff_dyadic
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_dyadic_and_cycles
