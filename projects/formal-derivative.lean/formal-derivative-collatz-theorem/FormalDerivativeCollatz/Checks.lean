@@ -503,3 +503,13 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.cone_pair_transfer
 #print axioms FormalDerivativeCollatz.ThinCone.pair_cell
 #print axioms FormalDerivativeCollatz.ThinCone.pair_interval
+#print axioms FormalDerivativeCollatz.prefixMass_mono
+#print axioms FormalDerivativeCollatz.reciprocal_block
+#print axioms FormalDerivativeCollatz.ThinCone.reciprocal
+#print axioms FormalDerivativeCollatz.ThinCone.thin_jumps
+#print axioms FormalDerivativeCollatz.ThinJumps.adjacent
+#print axioms FormalDerivativeCollatz.missesOne_density_of_local_isolated
+#print axioms FormalDerivativeCollatz.isolated_series_partial
+#print axioms FormalDerivativeCollatz.ThinIsolatedMisses.cone
+#print axioms FormalDerivativeCollatz.local_isolated_iff_global
+#print axioms FormalDerivativeCollatz.local_isolated_iff_pair_jumps

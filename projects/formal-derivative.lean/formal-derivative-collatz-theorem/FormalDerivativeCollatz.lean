@@ -145,3 +145,4 @@ import FormalDerivativeCollatz.BinaryUnitRelay
 import FormalDerivativeCollatz.ConeVariation
 import FormalDerivativeCollatz.OrderedRelay
 import FormalDerivativeCollatz.ConeTransfer
+import FormalDerivativeCollatz.LocalIsolatedDensity
