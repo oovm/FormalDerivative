@@ -448,3 +448,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.QuietBand.move_boundary
 #print axioms FormalDerivativeCollatz.QuietBand.boundary_divisible
 #print axioms FormalDerivativeCollatz.QuietBand.flat
+#print axioms FormalDerivativeCollatz.QuietBand.unit_bit
+#print axioms FormalDerivativeCollatz.QuietBand.initial_segment
+#print axioms FormalDerivativeCollatz.quiet_window_implies_hits
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_quiet_windows
