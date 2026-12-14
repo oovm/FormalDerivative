@@ -22,3 +22,4 @@ import FormalDerivativeCollatz.BranchMoment
 import FormalDerivativeCollatz.ShortcutEnvelope
 import FormalDerivativeCollatz.VisitCount
 import FormalDerivativeCollatz.ReciprocalMass
+import FormalDerivativeCollatz.OddClock

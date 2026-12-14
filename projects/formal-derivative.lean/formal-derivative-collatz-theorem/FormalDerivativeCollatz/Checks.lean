@@ -57,3 +57,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ShiftSeparated.mono
 #print axioms FormalDerivativeCollatz.shell_reciprocal_bound
 #print axioms FormalDerivativeCollatz.separated_reciprocal_bound
+#print axioms FormalDerivativeCollatz.shortcut_even_run
+#print axioms FormalDerivativeCollatz.shortcut_odd_run
+#print axioms FormalDerivativeCollatz.odd_clock_realization
+#print axioms FormalDerivativeCollatz.shortcut_repeat_bounded
+#print axioms FormalDerivativeCollatz.odd_orbit_forces_injective
