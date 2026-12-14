@@ -498,3 +498,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.relay_representative
 #print axioms FormalDerivativeCollatz.pair_relay_bound
 #print axioms FormalDerivativeCollatz.relay_block_bound
+#print axioms FormalDerivativeCollatz.relay_window_bracket
+#print axioms FormalDerivativeCollatz.relay_window_cuts
+#print axioms FormalDerivativeCollatz.cone_pair_transfer
+#print axioms FormalDerivativeCollatz.ThinCone.pair_cell
+#print axioms FormalDerivativeCollatz.ThinCone.pair_interval
