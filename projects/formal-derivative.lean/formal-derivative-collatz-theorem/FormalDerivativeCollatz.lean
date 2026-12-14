@@ -231,3 +231,4 @@ import FormalDerivativeCollatz.PairReadout
 import FormalDerivativeCollatz.PairReadoutSeparation
 import FormalDerivativeCollatz.MixedPairReadout
 import FormalDerivativeCollatz.ReadoutRank
+import FormalDerivativeCollatz.BinaryReadoutRank

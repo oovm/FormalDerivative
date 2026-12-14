@@ -818,3 +818,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.DualPair.separates
 #print axioms FormalDerivativeCollatz.MixedEntry.two_readouts
 #print axioms FormalDerivativeCollatz.readout_rank_capacity
+#print axioms FormalDerivativeCollatz.SeparatesTables.rank_bound
+#print axioms FormalDerivativeCollatz.MixedEntry.rank_bounds
