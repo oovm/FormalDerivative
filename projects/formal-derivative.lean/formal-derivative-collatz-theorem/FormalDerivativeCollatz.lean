@@ -254,3 +254,4 @@ import FormalDerivativeCollatz.SourceRigidity
 import FormalDerivativeCollatz.SourceBand
 import FormalDerivativeCollatz.HighJoin
 import FormalDerivativeCollatz.JoinPhase
+import FormalDerivativeCollatz.JoinLag

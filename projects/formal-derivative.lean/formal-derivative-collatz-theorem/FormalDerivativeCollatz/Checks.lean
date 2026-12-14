@@ -908,3 +908,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.HighJoin.entrance
 #print axioms FormalDerivativeCollatz.record_high_join
 #print axioms FormalDerivativeCollatz.HighJoin.phase_window
+#print axioms FormalDerivativeCollatz.joinError_small
+#print axioms FormalDerivativeCollatz.forbidden_join_lag
+#print axioms FormalDerivativeCollatz.no_high_join_lag_one
