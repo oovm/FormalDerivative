@@ -806,3 +806,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PairSteps.dual_iff
 #print axioms FormalDerivativeCollatz.paired_dual_iff
 #print axioms FormalDerivativeCollatz.PairSteps.reconstruct
+#print axioms FormalDerivativeCollatz.mixed_word_of_pairs
+#print axioms FormalDerivativeCollatz.MixedWord.pairs

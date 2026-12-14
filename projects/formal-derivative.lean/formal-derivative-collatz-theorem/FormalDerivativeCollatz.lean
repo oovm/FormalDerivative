@@ -225,3 +225,4 @@ import FormalDerivativeCollatz.FourReturns
 import FormalDerivativeCollatz.ArrivalFourReturns
 import FormalDerivativeCollatz.PairDual
 import FormalDerivativeCollatz.PairReconstruction
+import FormalDerivativeCollatz.MixedPairWord
