@@ -544,3 +544,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.PullsInto.ball_ratio
 #print axioms FormalDerivativeCollatz.OrbitInvariant.prefix_scales_at
 #print axioms FormalDerivativeCollatz.OrbitInvariant.stableSet_zero_one
+#print axioms FormalDerivativeCollatz.PrefixNeighbors.no_repeated
+#print axioms FormalDerivativeCollatz.AlmostStable.no_repeated
+#print axioms FormalDerivativeCollatz.ae_not_stable_of_null
+#print axioms FormalDerivativeCollatz.OrbitInvariant.prefix_trichotomy
+#print axioms FormalDerivativeCollatz.OrbitInvariant.stable_of_avoidance
+#print axioms FormalDerivativeCollatz.hitsOne_prefix_trichotomy
