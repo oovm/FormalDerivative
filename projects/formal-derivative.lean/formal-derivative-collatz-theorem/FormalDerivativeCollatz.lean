@@ -209,3 +209,4 @@ import FormalDerivativeCollatz.ArrivalFuture
 import FormalDerivativeCollatz.ScaleEndpoint
 import FormalDerivativeCollatz.ScalePermutation
 import FormalDerivativeCollatz.ScaleFrequency
+import FormalDerivativeCollatz.FloorDescent

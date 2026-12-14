@@ -768,3 +768,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.scale_peak_class
 #print axioms FormalDerivativeCollatz.scale_word_unique
 #print axioms FormalDerivativeCollatz.scale_many_odd
+#print axioms FormalDerivativeCollatz.shortcut_floor_bound
+#print axioms FormalDerivativeCollatz.ordinary_floor_or_decay
