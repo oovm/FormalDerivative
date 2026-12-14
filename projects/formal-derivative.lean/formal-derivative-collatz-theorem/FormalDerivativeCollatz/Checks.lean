@@ -921,3 +921,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.MinusCompanion.block_obstruction
 #print axioms FormalDerivativeCollatz.MinusCompanion.one_le
 #print axioms FormalDerivativeCollatz.MinusCompanion.close_prefix_dvd
+#print axioms FormalDerivativeCollatz.MinusCompanion.height_step
+#print axioms FormalDerivativeCollatz.MinusCompanion.height_window
+#print axioms FormalDerivativeCollatz.MinusCompanion.scattered_visits
