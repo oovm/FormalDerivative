@@ -217,3 +217,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.prefix_input_bound
 #print axioms FormalDerivativeCollatz.minimum_quotient_bound
 #print axioms FormalDerivativeCollatz.shared_minimum_window
+#print axioms FormalDerivativeCollatz.odd_weight_cons
+#print axioms FormalDerivativeCollatz.word_of_sum_weight
+#print axioms FormalDerivativeCollatz.normalized_offset_injective
