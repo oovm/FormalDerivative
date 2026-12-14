@@ -199,3 +199,4 @@ import FormalDerivativeCollatz.RecordCrossing
 import FormalDerivativeCollatz.ArrivalWords
 import FormalDerivativeCollatz.ArrivalStrip
 import FormalDerivativeCollatz.ArrivalPeaks
+import FormalDerivativeCollatz.TriadicSection

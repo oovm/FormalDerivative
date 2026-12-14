@@ -727,3 +727,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.peak_strip_card
 #print axioms FormalDerivativeCollatz.peak_height_index
 #print axioms FormalDerivativeCollatz.peak_of_block
+#print axioms FormalDerivativeCollatz.high_arrival
+#print axioms FormalDerivativeCollatz.bounded_peak
+#print axioms FormalDerivativeCollatz.triadic_peak_section
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_triadic_descent
+#print axioms FormalDerivativeCollatz.no_escape_iff_triadic_contraction
