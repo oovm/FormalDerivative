@@ -275,3 +275,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_successor_unit
 #print axioms FormalDerivativeCollatz.odd_tail_minimum
 #print axioms FormalDerivativeCollatz.escape_tail_minimum
+#print axioms FormalDerivativeCollatz.even_run_count
+#print axioms FormalDerivativeCollatz.ordinary_even_lower
+#print axioms FormalDerivativeCollatz.PreimageInterval.synchronize
+#print axioms FormalDerivativeCollatz.synchronized_minimum_cluster
+#print axioms FormalDerivativeCollatz.escape_minimum_cluster

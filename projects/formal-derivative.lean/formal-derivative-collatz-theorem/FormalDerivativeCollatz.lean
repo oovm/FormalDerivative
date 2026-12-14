@@ -97,3 +97,4 @@ import FormalDerivativeCollatz.OddPreimages
 import FormalDerivativeCollatz.PreimageInterval
 import FormalDerivativeCollatz.PreimageCluster
 import FormalDerivativeCollatz.TailMinimum
+import FormalDerivativeCollatz.CommonMinimum

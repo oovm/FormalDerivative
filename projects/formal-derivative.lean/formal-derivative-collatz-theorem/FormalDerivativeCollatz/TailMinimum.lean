@@ -11,7 +11,7 @@ set_option maxHeartbeats 700000
 
 variable {x a : ℕ → ℕ}
 
-private theorem ordinary_even_lower (b y j : ℕ) (hj : j ≤ b) :
+theorem ordinary_even_lower (b y j : ℕ) (hj : j ≤ b) :
     y ≤ ordinary^[j] (2^b * y) := by
   conv_rhs => rw [← Nat.add_sub_of_le hj, pow_add, mul_assoc, ordinary_even_run]
   exact Nat.le_mul_of_pos_left _ (by positivity)

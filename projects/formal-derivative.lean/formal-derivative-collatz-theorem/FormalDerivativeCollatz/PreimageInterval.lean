@@ -32,7 +32,7 @@ theorem ordinaryOdds_concat (x b c : ℕ) :
   intro i _
   rw [add_comm b,iterate_add_apply]
 
-private theorem even_run_count (n k : ℕ) : ordinaryOdds k (2^k*n) = 0 := by
+theorem even_run_count (n k : ℕ) : ordinaryOdds k (2^k*n) = 0 := by
   induction k with
   | zero => simp [ordinaryOdds]
   | succ k ih =>
