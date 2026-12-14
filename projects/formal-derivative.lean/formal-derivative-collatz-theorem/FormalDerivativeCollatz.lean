@@ -248,3 +248,4 @@ import FormalDerivativeCollatz.OutsideLag
 import FormalDerivativeCollatz.ConsecutiveJump
 import FormalDerivativeCollatz.OddSource
 import FormalDerivativeCollatz.SourceParameters
+import FormalDerivativeCollatz.SourceBlock
