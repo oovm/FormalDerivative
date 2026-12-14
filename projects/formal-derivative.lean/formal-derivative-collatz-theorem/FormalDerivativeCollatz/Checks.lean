@@ -348,3 +348,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.no_escape_iff_register_crossing
 #print axioms FormalDerivativeCollatz.no_escape_iff_register_exhaustion
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_register_crossing_and_cycles
+#print axioms FormalDerivativeCollatz.FirstCross.shift
+#print axioms FormalDerivativeCollatz.bounded_start_first_cross
+#print axioms FormalDerivativeCollatz.repeated_prefix_returns
+#print axioms FormalDerivativeCollatz.first_cross_bounded_or_periodic

@@ -114,3 +114,4 @@ import FormalDerivativeCollatz.RelativeWindows
 import FormalDerivativeCollatz.RegisterTick
 import FormalDerivativeCollatz.RegisterTail
 import FormalDerivativeCollatz.RegisterEscape
+import FormalDerivativeCollatz.FirstCrossingHeight
