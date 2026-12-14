@@ -102,3 +102,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.odd_hit_persists
 #print axioms FormalDerivativeCollatz.PrimitiveCycle.start_eq_one_of_hit
 #print axioms FormalDerivativeCollatz.primitive_cycle_of_repeat
+#print axioms FormalDerivativeCollatz.integerCollatz_iff_escape_and_cycles
