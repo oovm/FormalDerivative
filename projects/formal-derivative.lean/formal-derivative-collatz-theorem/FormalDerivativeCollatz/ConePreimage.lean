@@ -11,7 +11,7 @@ open Real Function
 set_option autoImplicit false
 set_option maxHeartbeats 900000
 
-private theorem rotate_into {l u : ℝ} (h : l < u) :
+theorem dyadic_ternary_log_bracket {l u : ℝ} (h : l < u) :
     ∃ q i j : ℕ, l < (j:ℝ)*log 2 - (i:ℝ)*log 2 - (q:ℝ)*log 3 ∧
       (j:ℝ)*log 2 - (i:ℝ)*log 2 - (q:ℝ)*log 3 < u := by
   let _ : Fact (0 < log 2) := ⟨log_pos (by norm_num)⟩
@@ -37,7 +37,7 @@ theorem dyadic_ternary_bracket {a b y : ℕ} (ha : 0 < a) (hab : a < b) (hy : 0 
   have hb := ha.trans hab
   have hl : log (a:ℝ) - log y < log (b:ℝ) - log y :=
     by linarith [log_lt_log (show (0:ℝ) < a by positivity) (show (a:ℝ) < b by exact_mod_cast hab)]
-  obtain ⟨q,i,j,h₁,h₂⟩ := rotate_into hl
+  obtain ⟨q,i,j,h₁,h₂⟩ := dyadic_ternary_log_bracket hl
   have aux (x : ℕ) (hx : 0 < x) :
       log ((2:ℝ)^i*3^q*x) = i*log 2 + q*log 3 + log x := by
     rw [log_mul (by positivity) (by positivity),log_mul (by positivity) (by positivity),

@@ -452,6 +452,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.QuietBand.initial_segment
 #print axioms FormalDerivativeCollatz.quiet_window_implies_hits
 #print axioms FormalDerivativeCollatz.integerCollatz_iff_quiet_windows
+#print axioms FormalDerivativeCollatz.dyadic_ternary_log_bracket
 #print axioms FormalDerivativeCollatz.dyadic_ternary_bracket
 #print axioms FormalDerivativeCollatz.unit_inside_dyadic_interval
 #print axioms FormalDerivativeCollatz.hitsOne_double
@@ -532,3 +533,11 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OrbitInvariant.ae_repeated
 #print axioms FormalDerivativeCollatz.OrbitInvariant.ae_both_patterns
 #print axioms FormalDerivativeCollatz.ae_prefix_neighbors
+#print axioms FormalDerivativeCollatz.measurable_stableSet
+#print axioms FormalDerivativeCollatz.ae_mul_transfer
+#print axioms FormalDerivativeCollatz.PullsInto.mul
+#print axioms FormalDerivativeCollatz.PullsInto.pow
+#print axioms FormalDerivativeCollatz.ae_odd_prefixes
+#print axioms FormalDerivativeCollatz.OrbitInvariant.pulls_three
+#print axioms FormalDerivativeCollatz.pulls_two
+#print axioms FormalDerivativeCollatz.OrbitInvariant.dense_prefix_scales
