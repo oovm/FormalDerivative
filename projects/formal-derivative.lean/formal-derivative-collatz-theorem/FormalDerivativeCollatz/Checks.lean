@@ -74,3 +74,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.inverse_slope_summable
 #print axioms FormalDerivativeCollatz.slope_tendsto_of_summable
 #print axioms FormalDerivativeCollatz.normalized_tendsto
+#print axioms FormalDerivativeCollatz.slope_le_endpoint
+#print axioms FormalDerivativeCollatz.injective_of_unbounded_slope
+#print axioms FormalDerivativeCollatz.injective_iff_inverse_slope_summable
+#print axioms FormalDerivativeCollatz.injective_iff_slope_tendsto
+#print axioms FormalDerivativeCollatz.slope_unbounded_iff_tendsto
