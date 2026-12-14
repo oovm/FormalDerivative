@@ -689,3 +689,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.escape_tree_target
 #print axioms FormalDerivativeCollatz.escape_dyadic_exception_tree
 #print axioms FormalDerivativeCollatz.escape_dyadic_exception_cluster
+#print axioms FormalDerivativeCollatz.orbitBottom_spec
+#print axioms FormalDerivativeCollatz.PreimageInterval.same_bottom
+#print axioms FormalDerivativeCollatz.PreimageInterval.power_miss_iff
+#print axioms FormalDerivativeCollatz.preimage_family_threshold
+#print axioms FormalDerivativeCollatz.escape_section_miss_count
+#print axioms FormalDerivativeCollatz.no_escape_of_sparse_power_scales
+#print axioms FormalDerivativeCollatz.collatz_iff_sparse_power_scales_and_cycles

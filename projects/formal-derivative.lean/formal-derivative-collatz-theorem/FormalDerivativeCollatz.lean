@@ -190,3 +190,4 @@ import FormalDerivativeCollatz.GrowingVisit
 import FormalDerivativeCollatz.TreePhase
 import FormalDerivativeCollatz.TreeHeight
 import FormalDerivativeCollatz.TreeException
+import FormalDerivativeCollatz.TreeThreshold
