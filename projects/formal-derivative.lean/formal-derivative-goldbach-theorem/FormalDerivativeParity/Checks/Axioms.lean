@@ -26,6 +26,13 @@ open FormalDerivativeParity
 #print axioms CharTwoRational.rigid
 #print axioms CharTwoRational.finrank_readings
 #print axioms CharTwoRational.hasGoldbach_iff_extra
+#print axioms FixedSumTransport.rigid_of_cover
+#print axioms FrobeniusRational.advance
+#print axioms FrobeniusRational.reach
+#print axioms FrobeniusRational.start
+#print axioms FrobeniusRational.rigid
+#print axioms FrobeniusRational.finrank_readings
+#print axioms FrobeniusRational.hasGoldbach_iff_extra
 
 #print axioms omega_mul
 #print axioms omega_pow

@@ -109,6 +109,79 @@ theorem reach (hH : H.Monic) (dH : H.natDegree = m + 1)
     | succ i _ ih => exact advance hH dH hw lt short (ih (by omega))
   exact finish hH dH (by omega) (all (m - 1) (by omega) (by omega))
 
+/-- Multiplication suffices for the power rule, within the recorded degree bound. -/
+private theorem linear_power (hw : D ∈ F2Rational.residual H m) (u : k)
+    (i : ℕ) (hi : i + 1 ≤ m) :
+    D ((X + C u) ^ (i + 1)) = ((i + 1 : ℕ) : K) * ι (X + C u) ^ i * D (X + C u) := by
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    have ml := monic_X_add_C u
+    rw [pow_succ (X + C u) (i + 1), hw.2.2.1 _ _ (ml.pow _) ml (Or.inl
+      ⟨(ml.pow _).mul ml, by rw [← pow_succ, natDegree_pow, natDegree_X_add_C, mul_one]; exact hi⟩),
+      ih (by omega), map_pow]
+    simp only [Nat.cast_succ]
+    ring
+
+variable (p : ℕ) [Fact p.Prime] [CharP k p]
+
+/-- The characteristic annihilates the coefficient of the linear p-th power. -/
+private theorem frobenius_zero (hw : D ∈ F2Rational.residual H m) (hp : p ≤ m)
+    (u : k) : D ((X + C u) ^ p) = 0 := by
+  have pos : 0 < p := (Fact.out : Nat.Prime p).pos
+  have e := linear_power hw u (p - 1) (by omega)
+  rw [Nat.sub_add_cancel pos, CharP.cast_eq_zero K p, zero_mul, zero_mul] at e
+  exact e
+
+variable [Finite k]
+
+/-- Every t is realized with both readings zero; no relation for a general sum is used. -/
+theorem start (hw : D ∈ F2Rational.residual H m) (hp : p ≤ m) (V : Submodule k K) :
+    Moving m (m - p) D V := by
+  refine ⟨X ^ m, monic_X_pow _, natDegree_X_pow _, ?_⟩
+  intro t
+  obtain ⟨u, hu⟩ := Finite.surjective_of_injective (frobenius_inj k p) t
+  rw [frobenius_def] at hu
+  let P : k[X] := X ^ (m - p) * (X + C u) ^ p
+  have ml := monic_X_add_C u
+  have mp : P.Monic := (monic_X_pow _).mul (ml.pow _)
+  have dp : P.natDegree = m := by
+    unfold P
+    rw [(monic_X_pow _).natDegree_mul (ml.pow _), natDegree_X_pow,
+      natDegree_pow, natDegree_X_add_C, mul_one, Nat.sub_add_cancel hp]
+  have delta : P - X ^ m = C t * X ^ (m - p) := by
+    unfold P
+    rw [add_pow_char, ← map_pow, hu, mul_add, ← pow_add, Nat.sub_add_cancel hp]
+    ring
+  have z : D P = 0 := by
+    unfold P
+    rw [hw.2.2.1 _ _ (monic_X_pow _) (ml.pow _) (Or.inl ⟨mp, dp.le⟩),
+      powers hw _ (by omega), frobenius_zero p hw hp, mul_zero, mul_zero, add_zero]
+  refine ⟨P, mp, dp, ?_, ?_, ?_⟩
+  · rw [delta]
+    apply natDegree_mul_le.trans
+    simp
+  · rw [delta, coeff_C_mul]; simp [coeff_X_pow]
+  · intro L _
+    rw [powers hw _ le_rfl, z, sub_self, mul_zero]
+    exact V.zero_mem
+
+/-- Full low-degree rigidity over any fixed finite field with m at least its characteristic. -/
+theorem rigid (hH : H.Monic) (dH : H.natDegree = m + 1) (hp : p ≤ m) : Rigid H m := by
+  have h2 : 2 ≤ p := (Fact.out : Nat.Prime p).two_le
+  apply rigid_of_cover hH dH (by omega)
+  intro D hw V short
+  exact reach hH dH hw (by omega : m - p < m) short (start p hw hp V)
+
+theorem finrank_readings (hH : H.Monic) (dH : H.natDegree = m + 1) (hp : p ≤ m) :
+    Module.finrank K (F2Rational.readings H m) = 1 + Nat.card {Q // Good H m Q} :=
+  F2Rational.finrank_of_rigid hH dH ((Fact.out : Nat.Prime p).pos.trans_le hp) (rigid p hH dH hp)
+
+theorem hasGoldbach_iff_extra (hH : H.Monic) (dH : H.natDegree = m + 1) (hp : p ≤ m) :
+    HasGoldbachAtDegree H m ↔ 1 < Module.finrank K (F2Rational.readings H m) :=
+  F2Rational.hasGoldbach_of_rigid_iff hH dH ((Fact.out : Nat.Prime p).pos.trans_le hp)
+    (rigid p hH dH hp)
+
 end
 
 end FormalDerivativeParity.FrobeniusRational
