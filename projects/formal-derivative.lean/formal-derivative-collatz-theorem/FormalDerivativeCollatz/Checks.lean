@@ -269,3 +269,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.OddPreimage.ordinary_count
 #print axioms FormalDerivativeCollatz.PreimageInterval.self
 #print axioms FormalDerivativeCollatz.PreimageInterval.prepend
+#print axioms FormalDerivativeCollatz.odd_preimage_tree
+#print axioms FormalDerivativeCollatz.common_preimage_cluster
