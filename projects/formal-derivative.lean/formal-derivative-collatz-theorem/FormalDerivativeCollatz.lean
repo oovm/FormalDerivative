@@ -347,3 +347,4 @@ import FormalDerivativeCollatz.CoupledMergePairs
 import FormalDerivativeCollatz.CoupledMergeRatio
 import FormalDerivativeCollatz.CoupledLateError
 import FormalDerivativeCollatz.CoupledLateBalance
+import FormalDerivativeCollatz.CoupledLateMeeting

@@ -1229,3 +1229,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.log_width
 #print axioms FormalDerivativeCollatz.Coupling.meet_same_time_cost
 #print axioms FormalDerivativeCollatz.Coupling.meet_same_time_floor
+#print axioms FormalDerivativeCollatz.Coupling.meet_same_time_drop
+#print axioms FormalDerivativeCollatz.Coupling.meet_below_clock
+#print axioms FormalDerivativeCollatz.Coupling.meet_above_floor
+#print axioms FormalDerivativeCollatz.Coupling.meet_no_cycle_needed
