@@ -1220,3 +1220,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pack_same_gap
 #print axioms FormalDerivativeCollatz.Coupling.merge_ratio
 #print axioms FormalDerivativeCollatz.Coupling.same_time_separate
+#print axioms FormalDerivativeCollatz.Coupling.pathError_sum
+#print axioms FormalDerivativeCollatz.Coupling.pathError_between
+#print axioms FormalDerivativeCollatz.Coupling.pathError_high
+#print axioms FormalDerivativeCollatz.Coupling.pathError_tail
