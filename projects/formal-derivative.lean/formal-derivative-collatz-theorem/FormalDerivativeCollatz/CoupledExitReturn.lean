@@ -48,9 +48,9 @@ theorem SectionExit.odd_return {y k w : ℕ} (hy : SectionExit y) (hk : 2 ≤ k)
   rw [mul_assoc] at hm
   exact ⟨⟨hy,by omega,hn,by rwa [SectionExit,hu]⟩,by omega,by omega⟩
 
-/-- 对未归出口，第一次返回不论何种分支都受同一幂次上界限制。
+/-- 对任意出口，第一次返回不论何种分支都受同一幂次上界限制。
 在返回前最后一次中间除二后，余段只可能是全奇再除二。 -/
-theorem NextSectionExit.last_run {y n : ℕ} (h : NextSectionExit y n) (hm : ¬HitsOne y) :
+theorem NextSectionExit.last_run_all {y n : ℕ} (h : NextSectionExit y n) :
     ∃ i k w : ℕ, n = i+k+1 ∧ (i = 0 ∨ shortcut^[i] y < y) ∧
       shortcut^[i] y + 1 = 2^k*w ∧ 2*shortcut^[n] y + 1 = 3^k*w ∧ w%2 = 1 := by
   classical
@@ -72,7 +72,7 @@ theorem NextSectionExit.last_run {y n : ℕ} (h : NextSectionExit y n) (hm : ¬H
     | succ j ih =>
       rcases Nat.mod_two_eq_zero_or_one (shortcut^[j] y) with hv|hv
       · exact ⟨j+1,0,shortcut^[j+1] y+1,rfl,
-          Or.inr (hy.intermediate_drop hm hb (by omega) hv),by simp,by simp⟩
+          Or.inr (hy.intermediate_drop_all hb (by omega) hv),by simp,by simp⟩
       obtain ⟨i,k,w,hj',hi,hw,ht⟩ := ih (by omega)
       have hpar : w%2 = 0 := by
         have hmod : (3^k*w)%2 = w%2 := by simp [Nat.mul_mod,Nat.pow_mod]
@@ -89,9 +89,9 @@ theorem NextSectionExit.last_run {y n : ℕ} (h : NextSectionExit y n) (hm : ¬H
   exact ⟨i,k,w,by omega,hi,hw,by omega,by omega⟩
 
 /-- 以五次幂与八次幂比较，保留平移后的精确整数。 -/
-theorem NextSectionExit.power_bound {y n : ℕ} (h : NextSectionExit y n) (hm : ¬HitsOne y) :
+theorem NextSectionExit.power_bound_all {y n : ℕ} (h : NextSectionExit y n) :
     (2*shortcut^[n] y+1)^5 ≤ (y+1)^8 := by
-  obtain ⟨i,k,w,_,hi,hw,ht,hp⟩ := h.last_run hm
+  obtain ⟨i,k,w,_,hi,hw,ht,hp⟩ := h.last_run_all
   have hl : shortcut^[i] y ≤ y := by rcases hi with rfl|hi; exact le_rfl; exact hi.le
   rw [ht]
   calc
@@ -100,5 +100,16 @@ theorem NextSectionExit.power_bound {y n : ℕ} (h : NextSectionExit y n) (hm : 
       (Nat.pow_le_pow_right (by omega) (by decide))
     _ = (shortcut^[i] y+1)^8 := by rw [hw,mul_pow,← pow_mul,← pow_mul,mul_comm 8 k]
     _ ≤ _ := Nat.pow_le_pow_left (by omega) _
+
+theorem NextSectionExit.last_run {y n : ℕ} (h : NextSectionExit y n) (hm : ¬HitsOne y) :
+    ∃ i k w : ℕ, n = i+k+1 ∧ (i = 0 ∨ shortcut^[i] y < y) ∧
+      shortcut^[i] y + 1 = 2^k*w ∧ 2*shortcut^[n] y + 1 = 3^k*w ∧ w%2 = 1 := by
+  clear hm
+  exact h.last_run_all
+
+theorem NextSectionExit.power_bound {y n : ℕ} (h : NextSectionExit y n) (hm : ¬HitsOne y) :
+    (2*shortcut^[n] y+1)^5 ≤ (y+1)^8 := by
+  clear hm
+  exact h.power_bound_all
 
 end FormalDerivativeCollatz.Coupling

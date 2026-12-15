@@ -1817,3 +1817,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.step
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.grow
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.fork
+#print axioms FormalDerivativeCollatz.Coupling.nonpositive_score_drop_of_floor
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.small
+#print axioms FormalDerivativeCollatz.Coupling.sectionExit_121
+#print axioms FormalDerivativeCollatz.Coupling.BeforeNextExit.low_even
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.intermediate_drop_all
+#print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.last_run_all
+#print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.power_bound_all
