@@ -1175,3 +1175,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.first_four_lift
 #print axioms FormalDerivativeCollatz.Coupling.extreme_family
 #print axioms FormalDerivativeCollatz.Coupling.high_at_first
+#print axioms FormalDerivativeCollatz.Coupling.invWeight_bounds
+#print axioms FormalDerivativeCollatz.Coupling.invFactor_cube
+#print axioms FormalDerivativeCollatz.Coupling.invRow_lower
