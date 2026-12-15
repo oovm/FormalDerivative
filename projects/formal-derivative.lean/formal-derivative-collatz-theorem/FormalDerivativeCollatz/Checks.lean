@@ -1040,3 +1040,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.level_sqrt
 #print axioms FormalDerivativeCollatz.Coupling.offset_relaxation
 #print axioms FormalDerivativeCollatz.Coupling.small_after_digits
+#print axioms FormalDerivativeCollatz.Coupling.wide_shift
+#print axioms FormalDerivativeCollatz.Coupling.pair_interval
+#print axioms FormalDerivativeCollatz.Coupling.uniform_shift
