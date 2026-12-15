@@ -1837,3 +1837,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.exit_factor_prepend
 #print axioms FormalDerivativeCollatz.Coupling.sectionExit_pair_band
 #print axioms FormalDerivativeCollatz.Coupling.exit_pair_chain_band
+#print axioms FormalDerivativeCollatz.Coupling.leastMissExit_of_failure
+#print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.root
+#print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.foreign_source
+#print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.window
+#print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.nonrise_root
