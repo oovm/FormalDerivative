@@ -1047,3 +1047,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.block_mono
 #print axioms FormalDerivativeCollatz.Coupling.block_head
 #print axioms FormalDerivativeCollatz.Coupling.charge_windows
+#print axioms FormalDerivativeCollatz.Coupling.failure_nonneg
+#print axioms FormalDerivativeCollatz.Coupling.failure_triangle
+#print axioms FormalDerivativeCollatz.Coupling.localLoss_nonneg
+#print axioms FormalDerivativeCollatz.Coupling.overlap_loss
+#print axioms FormalDerivativeCollatz.Coupling.adaptive_loss
+#print axioms FormalDerivativeCollatz.Coupling.scale_count
