@@ -1021,3 +1021,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.charge_budget
 #print axioms FormalDerivativeCollatz.Coupling.visits_drop
 #print axioms FormalDerivativeCollatz.Coupling.reserve_exists
+#print axioms FormalDerivativeCollatz.Coupling.roof_curve
+#print axioms FormalDerivativeCollatz.Coupling.account_bound
+#print axioms FormalDerivativeCollatz.Coupling.account_drop
