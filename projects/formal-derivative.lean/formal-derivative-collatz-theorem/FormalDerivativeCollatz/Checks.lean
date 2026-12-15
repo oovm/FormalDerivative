@@ -1233,3 +1233,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.meet_below_clock
 #print axioms FormalDerivativeCollatz.Coupling.meet_above_floor
 #print axioms FormalDerivativeCollatz.Coupling.meet_no_cycle_needed
+#print axioms FormalDerivativeCollatz.Coupling.many_common_bits
+#print axioms FormalDerivativeCollatz.Coupling.same_bits_two_rows
