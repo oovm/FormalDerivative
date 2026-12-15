@@ -1906,3 +1906,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.crestSum_le_runTotal
 #print axioms FormalDerivativeCollatz.Coupling.runTotal_disjoint
 #print axioms FormalDerivativeCollatz.Coupling.gapOffset_join
+#print axioms FormalDerivativeCollatz.Coupling.gapOffset_majorant
+#print axioms FormalDerivativeCollatz.Coupling.gapOffset_bound

@@ -575,3 +575,4 @@ import FormalDerivativeCollatz.CoupledExitCrest
 import FormalDerivativeCollatz.CoupledCrestSum
 import FormalDerivativeCollatz.CoupledCrestInterior
 import FormalDerivativeCollatz.CoupledGapOffset
+import FormalDerivativeCollatz.CoupledGapBound
