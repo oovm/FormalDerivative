@@ -1595,3 +1595,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.return_gain_nonpos
 #print axioms FormalDerivativeCollatz.Coupling.earlier_arrival_gain
 #print axioms FormalDerivativeCollatz.Coupling.endpoint_gain_max
+#print axioms FormalDerivativeCollatz.Coupling.bestGain_spec
+#print axioms FormalDerivativeCollatz.Coupling.bestClocks_eq
+#print axioms FormalDerivativeCollatz.Coupling.bestGain_step
+#print axioms FormalDerivativeCollatz.Coupling.bestGain_tight_clocks
