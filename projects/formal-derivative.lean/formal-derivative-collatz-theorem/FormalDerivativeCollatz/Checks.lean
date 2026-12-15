@@ -1704,3 +1704,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.fixed_rank_distinct
 #print axioms FormalDerivativeCollatz.Coupling.low_rank_card
 #print axioms FormalDerivativeCollatz.Coupling.low_rank_block
+#print axioms FormalDerivativeCollatz.Coupling.low_rank_reciprocal
