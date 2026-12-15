@@ -1857,3 +1857,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ExitLedger.score
 #print axioms FormalDerivativeCollatz.Coupling.ExitLedger.endpoints
 #print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.ledger
+#print axioms FormalDerivativeCollatz.Coupling.late_fast_section
+#print axioms FormalDerivativeCollatz.Coupling.HistoryStart.even_before
+#print axioms FormalDerivativeCollatz.Coupling.HistoryStart.first_order
+#print axioms FormalDerivativeCollatz.Coupling.exitWeightSum_split
+#print axioms FormalDerivativeCollatz.Coupling.HistoryStart.even_prefix
