@@ -269,3 +269,4 @@ import FormalDerivativeCollatz.OrderCompanion
 import FormalDerivativeCollatz.FiniteFork
 import FormalDerivativeCollatz.OrderContrast
 import FormalDerivativeCollatz.TranslatedVisits
+import FormalDerivativeCollatz.LocalSlopeBand

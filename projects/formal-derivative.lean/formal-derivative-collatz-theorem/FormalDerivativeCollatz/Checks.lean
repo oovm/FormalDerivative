@@ -943,3 +943,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.orderWord_no_common_start
 #print axioms FormalDerivativeCollatz.orderWord_contrast
 #print axioms FormalDerivativeCollatz.translated_visit_bound
+#print axioms FormalDerivativeCollatz.periodic_interval_count
+#print axioms FormalDerivativeCollatz.local_slope_count
+#print axioms FormalDerivativeCollatz.slope_floor_count
