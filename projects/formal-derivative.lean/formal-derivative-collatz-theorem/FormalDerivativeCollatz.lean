@@ -549,3 +549,4 @@ import FormalDerivativeCollatz.CoupledTernaryTargets
 import FormalDerivativeCollatz.CoupledTernarySection
 import FormalDerivativeCollatz.CoupledTernaryFrequency
 import FormalDerivativeCollatz.CoupledTernaryOneEven
+import FormalDerivativeCollatz.CoupledTernaryClocks
