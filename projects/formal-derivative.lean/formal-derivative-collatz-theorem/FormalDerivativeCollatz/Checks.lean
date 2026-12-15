@@ -1376,3 +1376,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.word_prefix_iff
 #print axioms FormalDerivativeCollatz.Coupling.word_count_eq
 #print axioms FormalDerivativeCollatz.Coupling.necessary_word_budget
+#print axioms FormalDerivativeCollatz.Coupling.WordScale.mixed_words
