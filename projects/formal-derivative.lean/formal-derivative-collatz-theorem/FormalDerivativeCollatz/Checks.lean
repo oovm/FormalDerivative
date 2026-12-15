@@ -947,3 +947,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.local_slope_count
 #print axioms FormalDerivativeCollatz.slope_floor_count
 #print axioms FormalDerivativeCollatz.commonStart_band_cost
+#print axioms FormalDerivativeCollatz.commonStart_extra_visit

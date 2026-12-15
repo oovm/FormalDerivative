@@ -271,3 +271,4 @@ import FormalDerivativeCollatz.OrderContrast
 import FormalDerivativeCollatz.TranslatedVisits
 import FormalDerivativeCollatz.LocalSlopeBand
 import FormalDerivativeCollatz.SlopeCrowding
+import FormalDerivativeCollatz.SlopeExcursions
