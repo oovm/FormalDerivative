@@ -995,3 +995,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.survival_bounds
 #print axioms FormalDerivativeCollatz.Coupling.survival_antitone
 #print axioms FormalDerivativeCollatz.Coupling.survival_tendsto_zero
+#print axioms FormalDerivativeCollatz.Coupling.rows_symm
+#print axioms FormalDerivativeCollatz.Coupling.rows_split
