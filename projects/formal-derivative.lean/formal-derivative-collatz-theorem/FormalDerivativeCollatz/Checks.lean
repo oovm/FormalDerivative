@@ -1784,3 +1784,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FastSection.next_odd
 #print axioms FormalDerivativeCollatz.Coupling.section_run_divides
 #print axioms FormalDerivativeCollatz.Coupling.section_run_height
+#print axioms FormalDerivativeCollatz.Coupling.FastSection.flexible
+#print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.restrict
+#print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.gt_two
+#print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.mod_three
+#print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.next_iff
+#print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.run_iff
