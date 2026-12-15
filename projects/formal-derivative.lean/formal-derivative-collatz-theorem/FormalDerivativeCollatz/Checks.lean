@@ -1332,3 +1332,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.left_early_floor
 #print axioms FormalDerivativeCollatz.Coupling.inverse_multiple_three
 #print axioms FormalDerivativeCollatz.Coupling.triple_no_early_meeting
+#print axioms FormalDerivativeCollatz.Coupling.byTick_ceiling
+#print axioms FormalDerivativeCollatz.Coupling.left_before_peak
+#print axioms FormalDerivativeCollatz.Coupling.triple_delayed_meeting
+#print axioms FormalDerivativeCollatz.Coupling.triple_far_from_one
