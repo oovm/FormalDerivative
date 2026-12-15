@@ -1684,3 +1684,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_origin_limit
 #print axioms FormalDerivativeCollatz.Coupling.FirstEntry.decode_clocks
 #print axioms FormalDerivativeCollatz.Coupling.DistinctEntries.sources
+#print axioms FormalDerivativeCollatz.Coupling.prefix_odds_le
+#print axioms FormalDerivativeCollatz.Coupling.spectrum_card
