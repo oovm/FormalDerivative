@@ -278,3 +278,4 @@ import FormalDerivativeCollatz.WindowEscape
 import FormalDerivativeCollatz.WindowGain
 import FormalDerivativeCollatz.TerminalLift
 import FormalDerivativeCollatz.FirstOneWord
+import FormalDerivativeCollatz.FirstOneShadow
