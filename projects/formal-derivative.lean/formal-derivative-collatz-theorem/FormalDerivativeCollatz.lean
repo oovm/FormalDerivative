@@ -440,3 +440,4 @@ import FormalDerivativeCollatz.CoupledShadowSharp
 import FormalDerivativeCollatz.CoupledShadowPrefix
 import FormalDerivativeCollatz.CoupledShadowMinimum
 import FormalDerivativeCollatz.CoupledShadowExact
+import FormalDerivativeCollatz.CoupledShadowLift
