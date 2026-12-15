@@ -1270,3 +1270,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.grid_cuts
 #print axioms FormalDerivativeCollatz.Coupling.grid_tail
 #print axioms FormalDerivativeCollatz.Coupling.grid_budget
+#print axioms FormalDerivativeCollatz.Coupling.simple_cover
+#print axioms FormalDerivativeCollatz.Coupling.visits_error
+#print axioms FormalDerivativeCollatz.Coupling.visits_of_simple
