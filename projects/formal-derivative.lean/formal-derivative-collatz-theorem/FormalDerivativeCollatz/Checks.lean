@@ -1795,3 +1795,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.miss_late_exit
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_exit_descent
 #print axioms FormalDerivativeCollatz.Coupling.sectionExit_any_future
+#print axioms FormalDerivativeCollatz.Coupling.Arrival.follow_exit
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.record_enters
+#print axioms FormalDerivativeCollatz.Coupling.BeforeNextExit.persist
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.above_budget
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.even_budget
