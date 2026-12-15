@@ -1029,3 +1029,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.visit_bound
 #print axioms FormalDerivativeCollatz.Coupling.visits_sqrt
 #print axioms FormalDerivativeCollatz.Coupling.survival_upper
+#print axioms FormalDerivativeCollatz.Coupling.chain_step
+#print axioms FormalDerivativeCollatz.Coupling.chain_misses
+#print axioms FormalDerivativeCollatz.Coupling.chain_period
+#print axioms FormalDerivativeCollatz.Coupling.chain_interval
+#print axioms FormalDerivativeCollatz.Coupling.growing_segments
+#print axioms FormalDerivativeCollatz.Coupling.invariant_segments
