@@ -1729,3 +1729,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.arrival_ternary_iff
 #print axioms FormalDerivativeCollatz.Coupling.Arrival.extend
 #print axioms FormalDerivativeCollatz.Coupling.Arrival.trim
+#print axioms FormalDerivativeCollatz.Coupling.unit_predecessor
+#print axioms FormalDerivativeCollatz.Coupling.arrival_exists_unit
