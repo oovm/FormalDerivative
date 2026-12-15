@@ -470,3 +470,4 @@ import FormalDerivativeCollatz.CoupledRootTarget
 import FormalDerivativeCollatz.CoupledRootTower
 import FormalDerivativeCollatz.CoupledRootGap
 import FormalDerivativeCollatz.CoupledRootPrevious
+import FormalDerivativeCollatz.CoupledSlopeOrder

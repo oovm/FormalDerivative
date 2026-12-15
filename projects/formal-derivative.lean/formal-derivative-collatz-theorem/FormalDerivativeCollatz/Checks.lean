@@ -1548,3 +1548,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.root_earlier_gap
 #print axioms FormalDerivativeCollatz.Coupling.root_previous
 #print axioms FormalDerivativeCollatz.Coupling.root_previous_deep
+#print axioms FormalDerivativeCollatz.Coupling.gain_zero
+#print axioms FormalDerivativeCollatz.Coupling.gain_add
+#print axioms FormalDerivativeCollatz.Coupling.clockForm_eq_gain
+#print axioms FormalDerivativeCollatz.Coupling.gain_meet_comp
+#print axioms FormalDerivativeCollatz.Coupling.gain_meet_unique
