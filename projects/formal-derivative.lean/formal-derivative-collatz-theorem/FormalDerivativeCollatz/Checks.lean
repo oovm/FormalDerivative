@@ -1747,3 +1747,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.odd_drift
 #print axioms FormalDerivativeCollatz.Coupling.fastTimes_budget
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.frequent_fastTimes
+#print axioms FormalDerivativeCollatz.Coupling.fastTimes_suffix
+#print axioms FormalDerivativeCollatz.Coupling.fastResidues_card
+#print axioms FormalDerivativeCollatz.Coupling.fastTimes_residue
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.ternary_visits
