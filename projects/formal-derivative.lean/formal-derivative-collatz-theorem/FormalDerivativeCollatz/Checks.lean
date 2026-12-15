@@ -1043,3 +1043,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.wide_shift
 #print axioms FormalDerivativeCollatz.Coupling.pair_interval
 #print axioms FormalDerivativeCollatz.Coupling.uniform_shift
+#print axioms FormalDerivativeCollatz.Coupling.block_add
+#print axioms FormalDerivativeCollatz.Coupling.block_mono
+#print axioms FormalDerivativeCollatz.Coupling.block_head
+#print axioms FormalDerivativeCollatz.Coupling.charge_windows

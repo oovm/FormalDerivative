@@ -302,3 +302,4 @@ import FormalDerivativeCollatz.CoupledUpper
 import FormalDerivativeCollatz.CoupledSegments
 import FormalDerivativeCollatz.CoupledRelaxation
 import FormalDerivativeCollatz.CoupledShift
+import FormalDerivativeCollatz.CoupledWindows
