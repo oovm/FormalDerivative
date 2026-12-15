@@ -1098,3 +1098,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.outward_four_one
 #print axioms FormalDerivativeCollatz.Coupling.outward_six_three
 #print axioms FormalDerivativeCollatz.Coupling.outward_twentyfour_last
+#print axioms FormalDerivativeCollatz.Coupling.shift_trade
+#print axioms FormalDerivativeCollatz.Coupling.return_offset
+#print axioms FormalDerivativeCollatz.Coupling.return_even
+#print axioms FormalDerivativeCollatz.Coupling.return_odd
+#print axioms FormalDerivativeCollatz.Coupling.choose_return
