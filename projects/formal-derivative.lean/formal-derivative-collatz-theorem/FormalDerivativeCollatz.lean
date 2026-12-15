@@ -552,3 +552,4 @@ import FormalDerivativeCollatz.CoupledTernaryOneEven
 import FormalDerivativeCollatz.CoupledTernaryClocks
 import FormalDerivativeCollatz.CoupledTernaryRun
 import FormalDerivativeCollatz.CoupledTernaryFlexible
+import FormalDerivativeCollatz.CoupledTernaryExit

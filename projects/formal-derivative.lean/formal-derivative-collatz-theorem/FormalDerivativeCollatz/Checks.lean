@@ -1790,3 +1790,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.mod_three
 #print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.next_iff
 #print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.run_iff
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.spec
+#print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.reaches_exit
+#print axioms FormalDerivativeCollatz.Coupling.miss_late_exit
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_exit_descent
+#print axioms FormalDerivativeCollatz.Coupling.sectionExit_any_future
