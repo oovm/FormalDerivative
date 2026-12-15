@@ -1183,3 +1183,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.invChild_unique
 #print axioms FormalDerivativeCollatz.Coupling.invSize_cube
 #print axioms FormalDerivativeCollatz.Coupling.invChild_size
+#print axioms FormalDerivativeCollatz.Coupling.invPoint_factor
+#print axioms FormalDerivativeCollatz.Coupling.invPoint_row
+#print axioms FormalDerivativeCollatz.Coupling.invMass_growth
