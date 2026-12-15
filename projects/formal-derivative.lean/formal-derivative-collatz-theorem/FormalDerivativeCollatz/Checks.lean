@@ -1290,3 +1290,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.failure_separated_family
 #print axioms FormalDerivativeCollatz.Coupling.target_mesh
 #print axioms FormalDerivativeCollatz.Coupling.target_mesh_width
+#print axioms FormalDerivativeCollatz.Coupling.target_block_size
+#print axioms FormalDerivativeCollatz.Coupling.target_label_bounds
+#print axioms FormalDerivativeCollatz.Coupling.target_cut_position
+#print axioms FormalDerivativeCollatz.Coupling.place_target_cut
