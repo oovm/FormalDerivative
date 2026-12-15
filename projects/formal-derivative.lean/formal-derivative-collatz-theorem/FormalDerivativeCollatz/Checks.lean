@@ -1981,3 +1981,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_phase_jump
 #print axioms FormalDerivativeCollatz.Coupling.tile_flow_crossing
 #print axioms FormalDerivativeCollatz.Coupling.tile_clock_path
+#print axioms FormalDerivativeCollatz.Coupling.tile_dip_tail
+#print axioms FormalDerivativeCollatz.Coupling.tile_high_window
