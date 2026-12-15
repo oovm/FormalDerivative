@@ -1934,3 +1934,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.repeated_lag_odds
 #print axioms FormalDerivativeCollatz.Coupling.repeated_lag_witness
 #print axioms FormalDerivativeCollatz.Coupling.lagWitness_after_gap
+#print axioms FormalDerivativeCollatz.Coupling.lag_nonreturn_shift
+#print axioms FormalDerivativeCollatz.Coupling.lag_trim_witness

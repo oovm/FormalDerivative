@@ -39,7 +39,7 @@ theorem repeated_lag_witness {x r m : ℕ} (hr : 0 < r)
     have hh : (3:ℕ)^oddSteps r x = 2^r := by exact_mod_cast he
     obtain ⟨a,ha⟩ := Nat.exists_eq_succ_of_ne_zero hr.ne'
     have hm := congrArg (fun z : ℕ => z % 2) hh
-    simp [ha,pow_succ 2 a,Nat.mul_mod,Nat.pow_mod] at hm
+    simp [ha,pow_succ 2 a,Nat.pow_mod] at hm
   have ht := hw.transport
   rw [← repeated_lag_odds hw] at ht
   unfold fineCentered at ht
@@ -65,5 +65,43 @@ theorem lagWitness_after_gap {x g l : ℕ} {d A B : ℤ}
     mul_ne_zero (by positivity) (sub_ne_zero.mpr hw.2.2), dvd_mul_right _ _, ?_⟩
   rw [pow_add,mul_assoc,lagWitness_transport hw,← hf]
   ring
+
+/-- 两份重叠轨道的首段具有相同偏导和相同偏移。因此截掉左端
+若干步，原有的不回返不会在新起点消失。 -/
+theorem lag_nonreturn_shift {x r a : ℕ} (hn : shortcut^[r] x ≠ x)
+    (hw : ∀ i < a, shortcut^[i] x % 2 = shortcut^[i+r] x % 2) :
+    shortcut^[r] (shortcut^[a] x) ≠ shortcut^[a] x := by
+  have he : ∀ i < a, shortcut^[i] x % 2 = shortcut^[i] (shortcut^[r] x) % 2 := by
+    intro i hi
+    rw [← iterate_add_apply]
+    exact hw i hi
+  obtain ⟨ho,hf⟩ := fine_same_word he
+  intro h
+  rw [← iterate_add_apply,add_comm r a,iterate_add_apply] at h
+  have hz := fine_affine a (shortcut^[r] x)
+  rw [h,← ho,← hf,fine_affine] at hz
+  exact hn (Nat.eq_of_mul_eq_mul_left (by positivity) (Nat.add_right_cancel hz.symm))
+
+/-- 原区间不要求整周期。修剪左端后任取能容纳的整数个周期，
+直接得到末端非零的有理平移见证。 -/
+theorem lag_trim_witness {x l r a m : ℕ} (hr : 0 < r) (hn : shortcut^[r] x ≠ x)
+    (hw : ∀ i, i+r < l → shortcut^[i] x % 2 = shortcut^[i+r] x % 2)
+    (hm : 0 < m) (ha : a+m*r ≤ l) :
+    let v := shortcut^[a] x
+    LagWitness v (m*r) ((3:ℤ)^oddSteps r v - 2^r)
+      (-(fineOffset r v : ℤ)) (-(fineOffset r v : ℤ)) := by
+  have hb : r ≤ m*r := Nat.le_mul_of_pos_left _ hm
+  have hne := lag_nonreturn_shift (a := a) hn (fun i hi => hw i (by omega))
+  apply repeated_lag_witness hr _ hne
+  intro j hj i hi
+  simp only [← iterate_add_apply]
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    have hle := Nat.mul_le_mul_right r (show j+1+1 ≤ m by omega)
+    rw [Nat.succ_mul,Nat.succ_mul] at hle
+    rw [Nat.succ_mul,show i+(j*r+r+a) = i+(j*r+a)+r by omega,
+      ← hw (i+(j*r+a)) (by omega)]
+    exact ih (by omega)
 
 end FormalDerivativeCollatz.Coupling
