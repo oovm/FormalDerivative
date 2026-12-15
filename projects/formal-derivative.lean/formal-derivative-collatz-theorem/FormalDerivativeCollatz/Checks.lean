@@ -1669,3 +1669,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.escape_missing_scale
 #print axioms FormalDerivativeCollatz.Coupling.same_word_larger
 #print axioms FormalDerivativeCollatz.Coupling.same_word_power_iff
+#print axioms FormalDerivativeCollatz.Coupling.copied_fork_arrival
+#print axioms FormalDerivativeCollatz.Coupling.copied_fork_loss
