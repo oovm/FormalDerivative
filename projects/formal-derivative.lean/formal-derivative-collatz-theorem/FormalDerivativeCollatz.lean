@@ -372,3 +372,4 @@ import FormalDerivativeCollatz.CoupledTargetOrigin
 import FormalDerivativeCollatz.CoupledTargetFamily
 import FormalDerivativeCollatz.CoupledTargetPacking
 import FormalDerivativeCollatz.CoupledTargetCriterion
+import FormalDerivativeCollatz.CoupledPackingParity

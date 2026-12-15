@@ -1311,3 +1311,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.finite_hit_bound
 #print axioms FormalDerivativeCollatz.Coupling.no_packing_of_collatz
 #print axioms FormalDerivativeCollatz.Coupling.collatz_iff_no_packing
+#print axioms FormalDerivativeCollatz.Coupling.long_ticks
+#print axioms FormalDerivativeCollatz.Coupling.long_opposite
+#print axioms FormalDerivativeCollatz.Coupling.long_equal_time
+#print axioms FormalDerivativeCollatz.Coupling.long_readings
