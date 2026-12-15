@@ -504,3 +504,4 @@ import FormalDerivativeCollatz.CoupledTreeCycle
 import FormalDerivativeCollatz.CoupledTreeRatio
 import FormalDerivativeCollatz.CoupledTreeCriterion
 import FormalDerivativeCollatz.CoupledTreeGate
+import FormalDerivativeCollatz.CoupledTreeDecode

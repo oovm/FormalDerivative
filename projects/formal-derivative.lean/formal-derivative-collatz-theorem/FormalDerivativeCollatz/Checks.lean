@@ -1653,3 +1653,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.fork_cycle_gate
 #print axioms FormalDerivativeCollatz.Coupling.orbit_gate_unique
 #print axioms FormalDerivativeCollatz.Coupling.orbit_fork_exception
+#print axioms FormalDerivativeCollatz.Coupling.off_fork_label
+#print axioms FormalDerivativeCollatz.Coupling.off_fork_decode
