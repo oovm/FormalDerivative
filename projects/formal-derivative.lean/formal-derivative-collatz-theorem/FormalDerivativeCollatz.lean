@@ -467,3 +467,4 @@ import FormalDerivativeCollatz.CoupledRootExact
 import FormalDerivativeCollatz.CoupledRootDisjoint
 import FormalDerivativeCollatz.CoupledRootFresh
 import FormalDerivativeCollatz.CoupledRootTarget
+import FormalDerivativeCollatz.CoupledRootTower
