@@ -475,3 +475,4 @@ import FormalDerivativeCollatz.CoupledSlopeFinite
 import FormalDerivativeCollatz.CoupledSlopeOptimal
 import FormalDerivativeCollatz.CoupledSlopeSync
 import FormalDerivativeCollatz.CoupledSlopeCriterion
+import FormalDerivativeCollatz.CoupledSlopeProducts

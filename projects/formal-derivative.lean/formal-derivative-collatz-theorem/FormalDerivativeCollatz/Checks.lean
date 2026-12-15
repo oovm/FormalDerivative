@@ -1565,3 +1565,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.odd
 #print axioms FormalDerivativeCollatz.Coupling.no_escape_iff_no_slopeOptimal
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_slope_competition
+#print axioms FormalDerivativeCollatz.Coupling.gain_le_iff_products
+#print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.products
+#print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.time_min
+#print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.odd_max
