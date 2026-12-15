@@ -1630,3 +1630,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FirstEntry.decode
 #print axioms FormalDerivativeCollatz.Coupling.entry_source_card
 #print axioms FormalDerivativeCollatz.Coupling.entry_source_power
+#print axioms FormalDerivativeCollatz.Coupling.entry_weight_shell
+#print axioms FormalDerivativeCollatz.Coupling.entry_weight_tail

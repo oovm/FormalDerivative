@@ -497,3 +497,4 @@ import FormalDerivativeCollatz.CoupledSlopeReturn
 import FormalDerivativeCollatz.CoupledSlopeAlternative
 import FormalDerivativeCollatz.CoupledTreeEntry
 import FormalDerivativeCollatz.CoupledTreeCount
+import FormalDerivativeCollatz.CoupledTreeTail
