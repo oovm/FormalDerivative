@@ -1810,3 +1810,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.power_bound
 #print axioms FormalDerivativeCollatz.Coupling.flexible_of_odd_history
 #print axioms FormalDerivativeCollatz.Coupling.sectionExit_binary_band
+#print axioms FormalDerivativeCollatz.Coupling.exit_word_prepend
+#print axioms FormalDerivativeCollatz.Coupling.exit_chain_word
+#print axioms FormalDerivativeCollatz.Coupling.exit_chain_band

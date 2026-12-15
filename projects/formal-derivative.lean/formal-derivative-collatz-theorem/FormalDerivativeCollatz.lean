@@ -557,3 +557,4 @@ import FormalDerivativeCollatz.CoupledExitBudget
 import FormalDerivativeCollatz.CoupledExitHeight
 import FormalDerivativeCollatz.CoupledExitReturn
 import FormalDerivativeCollatz.CoupledExitBand
+import FormalDerivativeCollatz.CoupledExitChain
