@@ -8,7 +8,7 @@ set_option maxHeartbeats 1000000
 
 /-- Every target in this ternary class admits the sharp four-step
 representation, without a supplementary binary condition on the target. -/
-theorem root_decode {z E w : ℕ} (hz : 0 < z) (he : 4 ≤ E)
+theorem root_decode {z E w : ℕ} (hz : 0 < z)
     (hw : 64*z-11 = 3^(E+3)*w) :
     ∃ n : ℕ, 16 ∣ n+5 ∧ 4*n+3 = 3^E*w ∧ 16*z = 27*n+23 ∧
       shortcut^[4] n = z ∧ oddSteps 4 n = 3 := by
@@ -28,7 +28,7 @@ theorem target_root_minimum {z E w : ℕ} (hz : 0 < z) (he : 4 ≤ E)
       v ≤ u ∧ (v = u → oddSteps s u = E+3)) ∧
     ∃ n : ℕ, 3 ∣ n ∧ v < n ∧ shortcut^[4] n = z ∧
       FreshMeeting n 4 v (E+6) ∧ ∀ a y : ℕ, shortcut^[a] y = n → n ≤ y := by
-  obtain ⟨n,hd,hq,_,ht,_⟩ := root_decode hz he hw
+  obtain ⟨n,hd,hq,_,ht,_⟩ := root_decode hz hw
   obtain ⟨hn,hv,hl,_,hm,ho,hb⟩ := root_minimum hd he hq
   rw [ht] at hm hb
   rw [add_comm 3] at ho hb
