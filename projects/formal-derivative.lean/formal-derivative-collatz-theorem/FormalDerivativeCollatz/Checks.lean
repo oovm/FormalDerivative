@@ -1757,3 +1757,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.many_visits
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_sparse_visits
 #print axioms FormalDerivativeCollatz.Coupling.fastVisitSet_full_control
+#print axioms FormalDerivativeCollatz.Coupling.front_mass_bound
+#print axioms FormalDerivativeCollatz.Coupling.front_mean_decay
