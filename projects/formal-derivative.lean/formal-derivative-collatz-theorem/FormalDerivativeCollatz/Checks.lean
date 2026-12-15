@@ -972,3 +972,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.terminal_at_value
 #print axioms FormalDerivativeCollatz.terminal_period_cut
 #print axioms FormalDerivativeCollatz.terminal_period_hit
+#print axioms FormalDerivativeCollatz.Coupling.closed_contains_zero

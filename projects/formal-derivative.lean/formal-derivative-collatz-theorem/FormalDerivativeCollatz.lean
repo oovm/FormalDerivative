@@ -284,3 +284,4 @@ import FormalDerivativeCollatz.TernaryOrder
 import FormalDerivativeCollatz.TerminalAbove
 import FormalDerivativeCollatz.TerminalDigit
 import FormalDerivativeCollatz.TerminalCut
+import FormalDerivativeCollatz.CoupledGap
