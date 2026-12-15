@@ -1574,3 +1574,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.root_shadow_parameters
 #print axioms FormalDerivativeCollatz.Coupling.shadow_slope_positive
 #print axioms FormalDerivativeCollatz.Coupling.root_shadow_competition
+#print axioms FormalDerivativeCollatz.Coupling.competitive_source_bound
+#print axioms FormalDerivativeCollatz.Coupling.injective_meet_lag
+#print axioms FormalDerivativeCollatz.Coupling.competitive_common_suffix
