@@ -1350,3 +1350,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.contact_family
 #print axioms FormalDerivativeCollatz.Coupling.graph_time_necessary
 #print axioms FormalDerivativeCollatz.Coupling.graph_time_and_hits
+#print axioms FormalDerivativeCollatz.Coupling.affine_word_bijective
+#print axioms FormalDerivativeCollatz.Coupling.inputWord_lift
+#print axioms FormalDerivativeCollatz.Coupling.complementary_count

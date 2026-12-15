@@ -385,3 +385,4 @@ import FormalDerivativeCollatz.CoupledContactSpacing
 import FormalDerivativeCollatz.CoupledContactLocation
 import FormalDerivativeCollatz.CoupledContactHorizon
 import FormalDerivativeCollatz.CoupledContactCriterion
+import FormalDerivativeCollatz.CoupledPeakWord
