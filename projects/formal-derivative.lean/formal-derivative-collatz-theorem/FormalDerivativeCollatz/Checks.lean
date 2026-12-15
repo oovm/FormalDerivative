@@ -939,3 +939,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.companion_of_barrier
 #print axioms FormalDerivativeCollatz.orderWord_least_companion
 #print axioms FormalDerivativeCollatz.finite_fork_height
+#print axioms FormalDerivativeCollatz.orderWord_input_height
+#print axioms FormalDerivativeCollatz.orderWord_no_common_start
+#print axioms FormalDerivativeCollatz.orderWord_contrast

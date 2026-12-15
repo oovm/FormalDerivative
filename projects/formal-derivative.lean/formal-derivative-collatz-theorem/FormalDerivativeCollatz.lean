@@ -267,3 +267,4 @@ import FormalDerivativeCollatz.OrderWord
 import FormalDerivativeCollatz.CompanionBarrier
 import FormalDerivativeCollatz.OrderCompanion
 import FormalDerivativeCollatz.FiniteFork
+import FormalDerivativeCollatz.OrderContrast
