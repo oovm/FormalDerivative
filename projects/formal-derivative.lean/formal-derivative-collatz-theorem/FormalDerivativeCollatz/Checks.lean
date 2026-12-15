@@ -1759,3 +1759,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.fastVisitSet_full_control
 #print axioms FormalDerivativeCollatz.Coupling.front_mass_bound
 #print axioms FormalDerivativeCollatz.Coupling.front_mean_decay
+#print axioms FormalDerivativeCollatz.Coupling.record_height_bound
+#print axioms FormalDerivativeCollatz.Coupling.miss_crosses_record
+#print axioms FormalDerivativeCollatz.Coupling.before_record_lt_modulus

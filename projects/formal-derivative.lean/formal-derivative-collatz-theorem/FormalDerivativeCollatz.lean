@@ -543,3 +543,4 @@ import FormalDerivativeCollatz.CoupledTernaryVisits
 import FormalDerivativeCollatz.CoupledTernaryTest
 import FormalDerivativeCollatz.CoupledTernaryCriterion
 import FormalDerivativeCollatz.CoupledTernaryMean
+import FormalDerivativeCollatz.CoupledTernaryScale
