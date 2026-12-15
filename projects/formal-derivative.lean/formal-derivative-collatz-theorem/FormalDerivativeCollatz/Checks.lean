@@ -1617,3 +1617,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.advantage_budget
 #print axioms FormalDerivativeCollatz.Coupling.competitive_last_edge
 #print axioms FormalDerivativeCollatz.Coupling.odd_fork_gap
+#print axioms FormalDerivativeCollatz.Coupling.return_gain_negative
+#print axioms FormalDerivativeCollatz.Coupling.return_gain_laps
+#print axioms FormalDerivativeCollatz.Coupling.repeat_gain_decay
