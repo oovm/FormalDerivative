@@ -1965,3 +1965,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_reuse
 #print axioms FormalDerivativeCollatz.Coupling.tile_collision
 #print axioms FormalDerivativeCollatz.Coupling.tile_prefix_rank
+#print axioms FormalDerivativeCollatz.Coupling.tile_context_count
+#print axioms FormalDerivativeCollatz.Coupling.tile_phase_transfer
+#print axioms FormalDerivativeCollatz.Coupling.tile_exchange_cost
