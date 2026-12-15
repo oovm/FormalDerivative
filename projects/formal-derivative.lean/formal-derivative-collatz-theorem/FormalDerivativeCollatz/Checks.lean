@@ -1126,3 +1126,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.octave_miss
 #print axioms FormalDerivativeCollatz.Coupling.outward_isolated_choice
 #print axioms FormalDerivativeCollatz.Coupling.octave_to_outward
+#print axioms FormalDerivativeCollatz.Coupling.octave_route_6
+#print axioms FormalDerivativeCollatz.Coupling.octave_route_16
+#print axioms FormalDerivativeCollatz.Coupling.octave_route_8
+#print axioms FormalDerivativeCollatz.Coupling.octave_route_144
