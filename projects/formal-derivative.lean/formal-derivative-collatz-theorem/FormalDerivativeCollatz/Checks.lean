@@ -1503,3 +1503,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadowSync_spec
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.alignment
 #print axioms FormalDerivativeCollatz.Coupling.shadow_uniform_cutoff
+#print axioms FormalDerivativeCollatz.Coupling.five_next
+#print axioms FormalDerivativeCollatz.Coupling.five_iterate
+#print axioms FormalDerivativeCollatz.Coupling.five_cancel
+#print axioms FormalDerivativeCollatz.Coupling.five_floor
+#print axioms FormalDerivativeCollatz.Coupling.five_late
