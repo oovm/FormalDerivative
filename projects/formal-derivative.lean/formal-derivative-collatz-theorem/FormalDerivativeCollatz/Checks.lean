@@ -999,3 +999,11 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.rows_split
 #print axioms FormalDerivativeCollatz.Coupling.rows_exact
 #print axioms FormalDerivativeCollatz.Coupling.pair_exact
+#print axioms FormalDerivativeCollatz.Coupling.misses_sum
+#print axioms FormalDerivativeCollatz.Coupling.misses_le
+#print axioms FormalDerivativeCollatz.Coupling.misses_add
+#print axioms FormalDerivativeCollatz.Coupling.risk_zero
+#print axioms FormalDerivativeCollatz.Coupling.block_bound
+#print axioms FormalDerivativeCollatz.Coupling.synced_density
+#print axioms FormalDerivativeCollatz.Coupling.translated_bound
+#print axioms FormalDerivativeCollatz.Coupling.uniform_sync
