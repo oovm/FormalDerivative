@@ -1696,3 +1696,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.spine_spectrum_sum
 #print axioms FormalDerivativeCollatz.Coupling.spine_spectrum_summable
 #print axioms FormalDerivativeCollatz.Coupling.cycle_spectrum_summable
+#print axioms FormalDerivativeCollatz.Coupling.orbit_spectrum_summable
