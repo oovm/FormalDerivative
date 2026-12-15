@@ -1526,3 +1526,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.triple_root
 #print axioms FormalDerivativeCollatz.Coupling.cut_at_odd
 #print axioms FormalDerivativeCollatz.Coupling.cut_endpoint_bound
+#print axioms FormalDerivativeCollatz.Coupling.root_phase

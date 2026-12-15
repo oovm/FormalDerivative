@@ -458,3 +458,4 @@ import FormalDerivativeCollatz.CoupledShadowBypass
 import FormalDerivativeCollatz.CoupledShadowFresh
 import FormalDerivativeCollatz.CoupledShadowDominance
 import FormalDerivativeCollatz.CoupledRootCut
+import FormalDerivativeCollatz.CoupledRootPhase
