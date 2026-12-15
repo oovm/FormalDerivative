@@ -605,3 +605,4 @@ import FormalDerivativeCollatz.CoupledTileMass
 import FormalDerivativeCollatz.CoupledTileGrowth
 import FormalDerivativeCollatz.CoupledTileVocabulary
 import FormalDerivativeCollatz.CoupledTileAlignment
+import FormalDerivativeCollatz.CoupledTernaryPhase

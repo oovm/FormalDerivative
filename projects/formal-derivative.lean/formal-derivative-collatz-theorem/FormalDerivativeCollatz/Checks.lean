@@ -2008,3 +2008,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_alignment_low
 #print axioms FormalDerivativeCollatz.Coupling.tile_alignment_distinct
 #print axioms FormalDerivativeCollatz.Coupling.tile_colored_cover
+#print axioms FormalDerivativeCollatz.Coupling.ternary_drift
+#print axioms FormalDerivativeCollatz.Coupling.ternary_log_gap
+#print axioms FormalDerivativeCollatz.Coupling.ternary_turn_gap
