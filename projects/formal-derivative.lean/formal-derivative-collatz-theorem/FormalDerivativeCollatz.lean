@@ -277,3 +277,4 @@ import FormalDerivativeCollatz.WindowSlope
 import FormalDerivativeCollatz.WindowEscape
 import FormalDerivativeCollatz.WindowGain
 import FormalDerivativeCollatz.TerminalLift
+import FormalDerivativeCollatz.FirstOneWord
