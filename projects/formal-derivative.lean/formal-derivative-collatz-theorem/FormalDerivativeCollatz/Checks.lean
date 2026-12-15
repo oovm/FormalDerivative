@@ -1130,3 +1130,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.octave_route_16
 #print axioms FormalDerivativeCollatz.Coupling.octave_route_8
 #print axioms FormalDerivativeCollatz.Coupling.octave_route_144
+#print axioms FormalDerivativeCollatz.Coupling.octave_step
+#print axioms FormalDerivativeCollatz.Coupling.octave_terminal
+#print axioms FormalDerivativeCollatz.Coupling.outward_to_octave
+#print axioms FormalDerivativeCollatz.Coupling.relay_bounds
+#print axioms FormalDerivativeCollatz.Coupling.collatz_iff_octave
+#print axioms FormalDerivativeCollatz.Coupling.collatz_iff_no_nine
