@@ -1762,3 +1762,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.record_height_bound
 #print axioms FormalDerivativeCollatz.Coupling.miss_crosses_record
 #print axioms FormalDerivativeCollatz.Coupling.before_record_lt_modulus
+#print axioms FormalDerivativeCollatz.Coupling.exactVisits_mem
+#print axioms FormalDerivativeCollatz.Coupling.miss_exactVisits
+#print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_few_exactVisits
