@@ -1345,3 +1345,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.BranchPoint.no_contact
 #print axioms FormalDerivativeCollatz.Coupling.BranchPoint.interval
 #print axioms FormalDerivativeCollatz.Coupling.contact_mesh
+#print axioms FormalDerivativeCollatz.Coupling.contact_log_loss
+#print axioms FormalDerivativeCollatz.Coupling.contact_time_bound
+#print axioms FormalDerivativeCollatz.Coupling.contact_family
