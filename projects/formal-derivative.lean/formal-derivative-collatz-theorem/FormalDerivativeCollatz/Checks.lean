@@ -1690,3 +1690,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.spectrum_power
 #print axioms FormalDerivativeCollatz.Coupling.shell_sum_bound
 #print axioms FormalDerivativeCollatz.Coupling.spectrum_sum
+#print axioms FormalDerivativeCollatz.Coupling.ForkSpectrum.gain
+#print axioms FormalDerivativeCollatz.Coupling.ForkSpectrum.unique
+#print axioms FormalDerivativeCollatz.Coupling.spectrum_witness
