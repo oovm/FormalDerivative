@@ -1444,3 +1444,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.Allowance.entrance
 #print axioms FormalDerivativeCollatz.Coupling.sourceCost_two_even
 #print axioms FormalDerivativeCollatz.Coupling.consecutive_failure
+#print axioms FormalDerivativeCollatz.Coupling.separated_arbitrary_order
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.common_floor
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.separated_visit
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.consecutive_visit
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.separated_clock

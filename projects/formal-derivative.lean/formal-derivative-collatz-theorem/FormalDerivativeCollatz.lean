@@ -426,3 +426,4 @@ import FormalDerivativeCollatz.CoupledSingleEven
 import FormalDerivativeCollatz.CoupledEvenAllowance
 import FormalDerivativeCollatz.CoupledTwoEven
 import FormalDerivativeCollatz.CoupledEntranceClasses
+import FormalDerivativeCollatz.CoupledEntranceVisit
