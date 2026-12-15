@@ -509,3 +509,4 @@ import FormalDerivativeCollatz.CoupledTreePrefix
 import FormalDerivativeCollatz.CoupledTreeBlock
 import FormalDerivativeCollatz.CoupledTreeCertificate
 import FormalDerivativeCollatz.CoupledTreeScale
+import FormalDerivativeCollatz.CoupledTreeCopy
