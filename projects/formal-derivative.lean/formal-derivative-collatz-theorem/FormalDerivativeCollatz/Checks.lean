@@ -1539,3 +1539,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.root_first_four
 #print axioms FormalDerivativeCollatz.Coupling.root_minimum_fresh
 #print axioms FormalDerivativeCollatz.Coupling.root_four_iff
+#print axioms FormalDerivativeCollatz.Coupling.root_decode
+#print axioms FormalDerivativeCollatz.Coupling.target_root_minimum
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.root_height
