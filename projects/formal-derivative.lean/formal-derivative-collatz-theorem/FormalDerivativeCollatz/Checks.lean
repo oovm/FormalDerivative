@@ -1776,3 +1776,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FastSection.gt_two
 #print axioms FormalDerivativeCollatz.Coupling.hitsOne_sectionTimes_bounded
 #print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_sectionTimes_bounded
+#print axioms FormalDerivativeCollatz.Coupling.one_even_arrival
+#print axioms FormalDerivativeCollatz.Coupling.one_even_section
