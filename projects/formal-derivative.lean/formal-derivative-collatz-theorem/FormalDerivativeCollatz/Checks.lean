@@ -1563,3 +1563,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.injective
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.positive
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.odd
+#print axioms FormalDerivativeCollatz.Coupling.no_escape_iff_no_slopeOptimal
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_slope_competition
