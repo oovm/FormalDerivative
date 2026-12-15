@@ -507,3 +507,4 @@ import FormalDerivativeCollatz.CoupledTreeGate
 import FormalDerivativeCollatz.CoupledTreeDecode
 import FormalDerivativeCollatz.CoupledTreePrefix
 import FormalDerivativeCollatz.CoupledTreeBlock
+import FormalDerivativeCollatz.CoupledTreeCertificate

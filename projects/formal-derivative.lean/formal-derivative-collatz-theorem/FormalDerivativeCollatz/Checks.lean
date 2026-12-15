@@ -1660,3 +1660,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.forkLimit_power
 #print axioms FormalDerivativeCollatz.Coupling.small_fork_count
 #print axioms FormalDerivativeCollatz.Coupling.sparse_fork_block
+#print axioms FormalDerivativeCollatz.Coupling.ForkCertificate.collision
+#print axioms FormalDerivativeCollatz.Coupling.late_odd_samples
+#print axioms FormalDerivativeCollatz.Coupling.repeat_fork_certificate
+#print axioms FormalDerivativeCollatz.Coupling.repeat_iff_fork_certificate
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_fork_certificate
