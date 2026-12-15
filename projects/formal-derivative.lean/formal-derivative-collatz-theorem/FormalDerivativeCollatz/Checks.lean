@@ -1241,3 +1241,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.integer_clock_gap
 #print axioms FormalDerivativeCollatz.Coupling.high_first_lag
 #print axioms FormalDerivativeCollatz.Coupling.separate_until_drop
+#print axioms FormalDerivativeCollatz.Coupling.cost_triple
+#print axioms FormalDerivativeCollatz.Coupling.evenCost_sum
+#print axioms FormalDerivativeCollatz.Coupling.evenCost_blocks
+#print axioms FormalDerivativeCollatz.Coupling.early_drop_cost
+#print axioms FormalDerivativeCollatz.Coupling.early_drop_count
+#print axioms FormalDerivativeCollatz.Coupling.early_drop_margin
