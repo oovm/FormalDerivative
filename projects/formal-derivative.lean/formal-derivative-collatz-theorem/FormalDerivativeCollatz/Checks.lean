@@ -1389,3 +1389,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ninthSum_mod
 #print axioms FormalDerivativeCollatz.Coupling.ninth_word_mod
 #print axioms FormalDerivativeCollatz.Coupling.ninth_word_block
+#print axioms FormalDerivativeCollatz.Coupling.ninth_orbits
+#print axioms FormalDerivativeCollatz.Coupling.ninth_block_orbits
