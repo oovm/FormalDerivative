@@ -334,3 +334,4 @@ import FormalDerivativeCollatz.CoupledInverseWeights
 import FormalDerivativeCollatz.CoupledInverseEdges
 import FormalDerivativeCollatz.CoupledInverseMass
 import FormalDerivativeCollatz.CoupledInverseBand
+import FormalDerivativeCollatz.CoupledInverseSeed
