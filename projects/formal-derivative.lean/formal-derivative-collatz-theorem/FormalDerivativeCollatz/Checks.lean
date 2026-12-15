@@ -1800,3 +1800,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.BeforeNextExit.persist
 #print axioms FormalDerivativeCollatz.Coupling.SectionExit.above_budget
 #print axioms FormalDerivativeCollatz.Coupling.SectionExit.even_budget
+#print axioms FormalDerivativeCollatz.Coupling.nonpositive_score_drop
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.intermediate_drop
+#print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.exit_by
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.early_entry
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.next_by
