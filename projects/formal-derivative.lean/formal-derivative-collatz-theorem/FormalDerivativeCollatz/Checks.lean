@@ -1607,3 +1607,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.advantage_nonneg
 #print axioms FormalDerivativeCollatz.Coupling.advantage_source
 #print axioms FormalDerivativeCollatz.Coupling.strict_step_fresh
+#print axioms FormalDerivativeCollatz.Coupling.bestGain_last
+#print axioms FormalDerivativeCollatz.Coupling.strict_step_iff
+#print axioms FormalDerivativeCollatz.Coupling.strict_step_iff_advantage

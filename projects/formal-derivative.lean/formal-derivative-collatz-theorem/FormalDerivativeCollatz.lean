@@ -489,3 +489,4 @@ import FormalDerivativeCollatz.CoupledSlopeEndpoint
 import FormalDerivativeCollatz.CoupledSlopeClock
 import FormalDerivativeCollatz.CoupledSlopeDichotomy
 import FormalDerivativeCollatz.CoupledSlopeRecord
+import FormalDerivativeCollatz.CoupledSlopeBellman
