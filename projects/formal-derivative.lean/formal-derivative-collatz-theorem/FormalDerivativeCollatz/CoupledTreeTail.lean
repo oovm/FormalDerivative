@@ -64,6 +64,6 @@ theorem entry_weight_tail {S : Set ℕ} (hs : ForwardSpine S)
     apply (add_le_add ht hs').trans_eq
     rw [pow_succ]
     field_simp
-    <;> ring
+    ring
 
 end FormalDerivativeCollatz.Coupling

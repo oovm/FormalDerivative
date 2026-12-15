@@ -52,7 +52,8 @@ theorem forkMass_sum {x : ℕ} (hx : 0 < x)
     symm
     apply sum_subset (filter_subset _ _)
     intro i hi h
-    exact if_neg (fun ho => h (mem_filter.mpr ⟨hi, ho⟩))
+    have hn : shortcut^[i] x % 2 ≠ 1 := fun ho => h (mem_filter.mpr ⟨hi, ho⟩)
+    simp [forkMass, hn]
   rw [he]
   have h := escape_tree_sum hi B (fun _ hi => (mem_filter.mp hi).2) hq hb
   apply le_trans _ (mul_le_mul_of_nonneg_left h (exp_pos _).le)
