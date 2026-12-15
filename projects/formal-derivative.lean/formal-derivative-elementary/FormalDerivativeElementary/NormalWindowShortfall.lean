@@ -14,12 +14,14 @@ open scoped NNReal Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
-theorem normalWindow_l1_deficit {ι : Type*} (s : Finset ι) (x w : ι → ℝ)
+/-- Only outside the central interval must the majorant be nonnegative. -/
+theorem normalWindow_weighted_majorant {ι : Type*} (s : Finset ι) (x w : ι → ℝ)
     (hw : ∀ i ∈ s, 0 ≤ w i) {v : ℝ≥0} (hv : 1 ≤ (v:ℝ))
     {b R : ℝ} (hb : 0 ≤ b) (hr : 0 ≤ R)
-    (E : ℝ → ℝ) (hi : Integrable E) (hn : ∀ t, 0 ≤ E t)
+    (E : ℝ → ℝ) (hi : Integrable E) (hn : ∀ t, R < |t| → 0 ≤ E t)
     (hl : ∀ t : ℝ, |t| ≤ R →
-      b - (∑ i ∈ s.filter (fun i => t ∈ Set.Ioc (x i) (x i + b)), w i) ≤ E t) :
+      (b - ∑ i ∈ s.filter (fun i => t ∈ Set.Ioc (x i) (x i + b)), w i) *
+        gaussianPDFReal 0 v t ≤ E t) :
     b - (∑ i ∈ s, w i * normalWindow v b (x i)) ≤
       (∫ t, E t) + 2*b*Real.exp (-(R^2)/(2*(v:ℝ))) := by
   have hv' : v ≠ 0 := by intro h; rw [h, NNReal.coe_zero] at hv; exact zero_lt_one.not_ge hv
@@ -46,17 +48,16 @@ theorem normalWindow_l1_deficit {ι : Type*} (s : Finset ι) (x w : ι → ℝ)
   have hmajor (t : ℝ) : b*f t - (∑ i ∈ s, g i t) ≤ E t + b*c*H t := by
     rw [hsum, ← sub_mul]
     have hf0 : 0 ≤ f t := gaussianPDFReal_nonneg _ _ _
-    have hE := mul_le_of_le_one_right (hn t) (normalDensity_le_one hv t)
     have hx : 0 ≤ b*c*H t :=
       mul_nonneg (mul_nonneg hb (Real.exp_pos _).le)
         (add_nonneg (gaussianPDFReal_nonneg _ _ _) (gaussianPDFReal_nonneg _ _ _))
     by_cases ht : |t| ≤ R
-    · exact ((mul_le_mul_of_nonneg_right (hl t ht) hf0).trans hE).trans (le_add_of_nonneg_right hx)
+    · exact (hl t ht).trans (le_add_of_nonneg_right hx)
     have hw0 : 0 ≤ W t := sum_nonneg fun i hmem => hw i (mem_filter.mp hmem).1
     rw [mul_assoc b]
     exact ((mul_le_mul_of_nonneg_right (sub_le_self b hw0) hf0).trans
       (mul_le_mul_of_nonneg_left (gaussian_shift_cover hr (le_of_not_ge ht)) hb)).trans
-        (le_add_of_nonneg_left (hn t))
+        (le_add_of_nonneg_left (hn t (lt_of_not_ge ht)))
   have hnorm : (∫ t, b*f t - ∑ i ∈ s, g i t) ≤ ∫ t, E t + b*c*H t :=
     integral_mono ((hf.const_mul b).sub hF) (hi.add (hH.const_mul (b*c))) hmajor
   have hHi : (∫ t, H t) = 2 := by
@@ -69,5 +70,18 @@ theorem normalWindow_l1_deficit {ι : Type*} (s : Finset ι) (x w : ι → ℝ)
     integral_const_mul, hHi] at hnorm
   simp only [he] at hnorm
   exact hnorm.trans_eq (by unfold c; ring)
+
+theorem normalWindow_l1_deficit {ι : Type*} (s : Finset ι) (x w : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) {v : ℝ≥0} (hv : 1 ≤ (v:ℝ))
+    {b R : ℝ} (hb : 0 ≤ b) (hr : 0 ≤ R)
+    (E : ℝ → ℝ) (hi : Integrable E) (hn : ∀ t, 0 ≤ E t)
+    (hl : ∀ t : ℝ, |t| ≤ R →
+      b - (∑ i ∈ s.filter (fun i => t ∈ Set.Ioc (x i) (x i + b)), w i) ≤ E t) :
+    b - (∑ i ∈ s, w i * normalWindow v b (x i)) ≤
+      (∫ t, E t) + 2*b*Real.exp (-(R^2)/(2*(v:ℝ))) := by
+  refine normalWindow_weighted_majorant s x w hw hv hb hr E hi (fun t _ => hn t) ?_
+  intro t ht
+  exact (mul_le_mul_of_nonneg_right (hl t ht) (gaussianPDFReal_nonneg _ _ _)).trans
+    (mul_le_of_le_one_right (hn t) (normalDensity_le_one hv t))
 
 end FormalDerivativeElementary
