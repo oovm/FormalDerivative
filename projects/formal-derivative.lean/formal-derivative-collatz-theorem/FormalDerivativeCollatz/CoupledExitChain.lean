@@ -9,10 +9,9 @@ set_option maxHeartbeats 1200000
 
 /-- 把预定出口的二进低位向前移过 k 个奇步及一个偶步。
 不给出任何关于该出口是否归一的假设。 -/
-theorem exit_word_prepend (k d a : ℕ) (hk : 2 ≤ k) :
-    ∃ c : ℕ, ∀ y : ℕ, SectionExit y → y ≡ c [MOD 2^(k+1+d)] →
-      NextSectionExit y (k+1) ∧ y < shortcut^[k+1] y ∧
-      shortcut^[k+1] y ≡ a [MOD 2^d] := by
+theorem exit_factor_prepend (k d a : ℕ) :
+    ∃ c : ℕ, ∀ y : ℕ, y ≡ c [MOD 2^(k+1+d)] →
+      ∃ u, y+1 = 2^k*u ∧ u%2 = 1 ∧ 3^k*u ≡ 2*a+1 [MOD 2^(d+1)] := by
   have cop := (coprime_two_pow_three (d+1)).pow_right k
   obtain ⟨v,hv,hd⟩ := Nat.chineseRemainder cop (2*a+1) 0
   obtain ⟨w,hw⟩ := Nat.modEq_zero_iff_dvd.mp hd
@@ -25,7 +24,7 @@ theorem exit_word_prepend (k d a : ℕ) (hk : 2 ≤ k) :
   have hw' : 0 < w := by have := hodd hv; omega
   have hp : 0 < 2^k*w := by positivity
   refine ⟨2^k*w-1,?_⟩
-  intro y hy hc
+  intro y hc
   have hh := hc.add_right 1
   rw [Nat.sub_add_cancel hp,show k+1+d = k+(d+1) by omega,pow_add] at hh
   have hd' : 2^k ∣ y+1 :=
@@ -36,7 +35,17 @@ theorem exit_word_prepend (k d a : ℕ) (hk : 2 ≤ k) :
   have hc' : u ≡ w [MOD 2^(d+1)] :=
     (Nat.ModEq.mul_left_cancel_iff' (by positivity : 2^k ≠ 0)).mp hh
   have hmod := (hc'.mul_left (3^k)).trans hv
-  obtain ⟨hn,he,hg⟩ := hy.odd_return hk hu (hodd hmod)
+  exact ⟨u,hu,hodd hmod,hmod⟩
+
+theorem exit_word_prepend (k d a : ℕ) (hk : 2 ≤ k) :
+    ∃ c : ℕ, ∀ y : ℕ, SectionExit y → y ≡ c [MOD 2^(k+1+d)] →
+      NextSectionExit y (k+1) ∧ y < shortcut^[k+1] y ∧
+      shortcut^[k+1] y ≡ a [MOD 2^d] := by
+  obtain ⟨c,hc⟩ := exit_factor_prepend k d a
+  refine ⟨c,?_⟩
+  intro y hy heq
+  obtain ⟨u,hu,ho,hmod⟩ := hc y heq
+  obtain ⟨hn,he,hg⟩ := hy.odd_return hk hu ho
   rw [← he,pow_succ' 2 d] at hmod
   exact ⟨hn,hg,(Nat.ModEq.mul_left_cancel_iff' (by decide : 2 ≠ 0)).mp
     (Nat.ModEq.add_right_cancel' 1 hmod)⟩

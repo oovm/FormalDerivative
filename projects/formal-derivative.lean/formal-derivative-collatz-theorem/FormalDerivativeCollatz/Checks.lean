@@ -1834,3 +1834,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.threshold
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.short_drop
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.rising_fork
+#print axioms FormalDerivativeCollatz.Coupling.exit_factor_prepend
+#print axioms FormalDerivativeCollatz.Coupling.sectionExit_pair_band
+#print axioms FormalDerivativeCollatz.Coupling.exit_pair_chain_band
