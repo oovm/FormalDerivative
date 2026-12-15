@@ -1146,3 +1146,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.new_cell_jump
 #print axioms FormalDerivativeCollatz.Coupling.added_variation
 #print axioms FormalDerivativeCollatz.Coupling.collatz_iff_signed_quarter
+#print axioms FormalDerivativeCollatz.Coupling.sandwich_four
+#print axioms FormalDerivativeCollatz.Coupling.hits_shortcut
+#print axioms FormalDerivativeCollatz.Coupling.sandwich_hits
+#print axioms FormalDerivativeCollatz.Coupling.collatz_iff_nine_pred
