@@ -1740,3 +1740,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.relativeClock_front
 #print axioms FormalDerivativeCollatz.Coupling.front_summable_iff
 #print axioms FormalDerivativeCollatz.Coupling.front_iff_escape
+#print axioms FormalDerivativeCollatz.Coupling.arrival_residue_bound
+#print axioms FormalDerivativeCollatz.Coupling.front_residue_bound
+#print axioms FormalDerivativeCollatz.Coupling.short_front_sum
