@@ -1369,3 +1369,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.word_point
 #print axioms FormalDerivativeCollatz.Coupling.word_scale
 #print axioms FormalDerivativeCollatz.Coupling.WordScale.targets
+#print axioms FormalDerivativeCollatz.Coupling.WordScale.exceptions
+#print axioms FormalDerivativeCollatz.Coupling.WordScale.complete_rows
+#print axioms FormalDerivativeCollatz.Coupling.eventual_word_scales
