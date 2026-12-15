@@ -289,3 +289,4 @@ import FormalDerivativeCollatz.CoupledDelay
 import FormalDerivativeCollatz.CoupledWeight
 import FormalDerivativeCollatz.CoupledDrift
 import FormalDerivativeCollatz.CoupledMaximum
+import FormalDerivativeCollatz.CoupledSurvival

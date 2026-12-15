@@ -991,3 +991,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.potential_box
 #print axioms FormalDerivativeCollatz.Coupling.drift_exception
 #print axioms FormalDerivativeCollatz.Coupling.harmonic_zero
+#print axioms FormalDerivativeCollatz.Coupling.survival_zero
+#print axioms FormalDerivativeCollatz.Coupling.survival_bounds
+#print axioms FormalDerivativeCollatz.Coupling.survival_antitone
+#print axioms FormalDerivativeCollatz.Coupling.survival_tendsto_zero
