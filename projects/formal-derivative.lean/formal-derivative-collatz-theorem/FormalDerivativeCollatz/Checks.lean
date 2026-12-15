@@ -981,3 +981,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.size_nonneg
 #print axioms FormalDerivativeCollatz.Coupling.size_sq
 #print axioms FormalDerivativeCollatz.Coupling.weight_drift
+#print axioms FormalDerivativeCollatz.Coupling.cap_succ
+#print axioms FormalDerivativeCollatz.Coupling.weight_nonneg
+#print axioms FormalDerivativeCollatz.Coupling.potential_lower
+#print axioms FormalDerivativeCollatz.Coupling.potential_zero
+#print axioms FormalDerivativeCollatz.Coupling.potential_drift_pos
+#print axioms FormalDerivativeCollatz.Coupling.potential_drift_zero
