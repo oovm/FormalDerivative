@@ -44,7 +44,9 @@ private theorem large_zero (e : ℤ) (he : 300000000 < potential (0,e)) :
   rw [show scale 0 = 1 by norm_num [scale]] at hw
   linarith only [hl,hr,hw,h0,he]
 
-theorem reserve_exists : ∃ U : Gap → ℝ, Reserve U := by
+/-- Keep the dependence on the initial separation when constructing a reserve. -/
+theorem controlled_reserve : ∃ (U : Gap → ℝ) (B : ℝ), Reserve U ∧ 0 ≤ B ∧
+    ∀ s, U s ≤ 13*s.1 + weight s + B := by
   obtain ⟨E,hE⟩ := potential_box 300000000
   have hz := hE (0,0) (by rw [potential_zero]; norm_num)
   let cost := fun s => potential (left s) + potential (right s) + 2
@@ -71,25 +73,41 @@ theorem reserve_exists : ∃ U : Gap → ℝ, Reserve U := by
         mul_le_mul_of_nonneg_left hs.le hpos]
     · linarith only [large_zero e (lt_of_not_ge hb),congrArg (cost u * ·) hv,
         mul_le_mul_of_nonneg_left (survival_bounds L (0,e)).2 hpos]
-  refine ⟨U,?_,?_,h0⟩
-  · intro s
-    have hv : 0 ≤ visits L s := sum_nonneg fun j _ => (survival_bounds j s).1
-    dsimp [U]
-    linarith only [potential_lower s,weight_nonneg s,mul_nonneg hpos hv]
-  · rintro ⟨d,e⟩
-    cases d with
-    | zero =>
-      by_cases he : e = 0
-      · subst e
-        rw [show left (0,0) = (0,0) by decide,show right (0,0) = (0,0) by decide]
-        exact (two_mul _).symm.le
-      · linarith only [h0 e he]
-    | succ d =>
-      have h := survival_antitone (d+1,e) (Nat.zero_le L)
-      have hv : visits L (left (d+1,e)) + visits L (right (d+1,e)) ≤ 2*visits L (d+1,e) :=
-        by rw [visits_drop]; linarith only [h]
+  refine ⟨U,400000000 + cost u * L,?_,by positivity,?_⟩
+  · refine ⟨?_,?_,h0⟩
+    · intro s
+      have hv : 0 ≤ visits L s := sum_nonneg fun j _ => (survival_bounds j s).1
       dsimp [U]
-      linarith only [potential_drift_pos (d+1) e (by omega),mul_le_mul_of_nonneg_left hv hpos]
+      linarith only [potential_lower s,weight_nonneg s,mul_nonneg hpos hv]
+    · rintro ⟨d,e⟩
+      cases d with
+      | zero =>
+        by_cases he : e = 0
+        · subst e
+          rw [show left (0,0) = (0,0) by decide,show right (0,0) = (0,0) by decide]
+          exact (two_mul _).symm.le
+        · linarith only [h0 e he]
+      | succ d =>
+        have h := survival_antitone (d+1,e) (Nat.zero_le L)
+        have hv : visits L (left (d+1,e)) + visits L (right (d+1,e)) ≤ 2*visits L (d+1,e) :=
+          by rw [visits_drop]; linarith only [h]
+        dsimp [U]
+        linarith only [potential_drift_pos (d+1) e (by omega),mul_le_mul_of_nonneg_left hv hpos]
+  · intro s
+    have hV : visits L s ≤ (L:ℝ) := by
+      have h := sum_le_sum (s := range L) (f := fun j => survival j s) (g := fun _ => (1:ℝ))
+        (fun j _ => (survival_bounds j s).2)
+      simpa [visits] using h
+    have hs : scale s.1 ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+    have hj : (joint s.1 s.2:ℝ) ≤ 2*s.1 := by exact_mod_cast joint_le _ _
+    have hc : 0 ≤ cap s.1 := by unfold cap; positivity
+    dsimp [U,potential,curve,delay]
+    linarith only [hc,hj,mul_le_mul_of_nonneg_left hV hpos,
+      mul_le_mul_of_nonneg_right hs (Nat.cast_nonneg (joint s.1 s.2) : (0:ℝ) ≤ _)]
+
+theorem reserve_exists : ∃ U : Gap → ℝ, Reserve U := by
+  obtain ⟨U,_,hu,_⟩ := controlled_reserve
+  exact ⟨U,hu⟩
 
 end
 
