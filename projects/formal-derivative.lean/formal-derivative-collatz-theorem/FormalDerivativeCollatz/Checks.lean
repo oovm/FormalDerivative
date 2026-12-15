@@ -1868,3 +1868,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.hits_exitWeightSum_constant
 #print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_exitWeightSum
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_exitWeightSum
+#print axioms FormalDerivativeCollatz.Coupling.exitWeight_pos_iff
+#print axioms FormalDerivativeCollatz.Coupling.miss_weight_window
+#print axioms FormalDerivativeCollatz.Coupling.shortcut_binary_height
+#print axioms FormalDerivativeCollatz.Coupling.miss_weight_windows
+#print axioms FormalDerivativeCollatz.Coupling.miss_many_weight_visits
+#print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_empty_weight_window
