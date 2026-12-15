@@ -1513,3 +1513,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_outside_growth
 #print axioms FormalDerivativeCollatz.Coupling.shadow_rate
 #print axioms FormalDerivativeCollatz.Coupling.shadow_log_bound
+#print axioms FormalDerivativeCollatz.Coupling.shadow_first_linear
+#print axioms FormalDerivativeCollatz.Coupling.shadow_linear_window
