@@ -1161,3 +1161,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.sandwich_loss
 #print axioms FormalDerivativeCollatz.Coupling.height_from_loss
 #print axioms FormalDerivativeCollatz.Coupling.paired_loss_mono
+#print axioms FormalDerivativeCollatz.Coupling.joint_lifts
+#print axioms FormalDerivativeCollatz.Coupling.loss_at_most
+#print axioms FormalDerivativeCollatz.Coupling.loss_weight_pair
+#print axioms FormalDerivativeCollatz.Coupling.loss_weight_sum
+#print axioms FormalDerivativeCollatz.Coupling.low_loss_count
