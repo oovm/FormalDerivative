@@ -1930,3 +1930,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lagSplit_count
 #print axioms FormalDerivativeCollatz.Coupling.miss_lag_odd_floor
 #print axioms FormalDerivativeCollatz.Coupling.miss_lagSplit_residual
+#print axioms FormalDerivativeCollatz.Coupling.lagWitness_transport
+#print axioms FormalDerivativeCollatz.Coupling.repeated_lag_odds
+#print axioms FormalDerivativeCollatz.Coupling.repeated_lag_witness
+#print axioms FormalDerivativeCollatz.Coupling.lagWitness_after_gap

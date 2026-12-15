@@ -583,3 +583,4 @@ import FormalDerivativeCollatz.CoupledKeptWindow
 import FormalDerivativeCollatz.CoupledLagPairs
 import FormalDerivativeCollatz.CoupledLagOffset
 import FormalDerivativeCollatz.CoupledLagSplit
+import FormalDerivativeCollatz.CoupledLagWitness
