@@ -1400,3 +1400,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ninthIndex_expensive
 #print axioms FormalDerivativeCollatz.Coupling.leastMiss_exists
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.ternary_height
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.ternary_exclusion
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.not_ninth
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.index_cost
