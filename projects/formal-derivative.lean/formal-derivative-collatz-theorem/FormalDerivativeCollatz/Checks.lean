@@ -1824,3 +1824,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.SectionExit.intermediate_drop_all
 #print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.last_run_all
 #print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.power_bound_all
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.factor
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.adjacent
+#print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.inner_one
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.competitor
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.gap
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.unique
