@@ -1679,3 +1679,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.originMin_fork_tendsto
 #print axioms FormalDerivativeCollatz.Coupling.originMin_error_tendsto
 #print axioms FormalDerivativeCollatz.Coupling.originMin_ratio_tendsto
+#print axioms FormalDerivativeCollatz.Coupling.escape_error_limit
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_factor
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_origin_limit
