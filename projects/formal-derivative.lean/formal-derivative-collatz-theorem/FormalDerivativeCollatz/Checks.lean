@@ -1178,3 +1178,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.invWeight_bounds
 #print axioms FormalDerivativeCollatz.Coupling.invFactor_cube
 #print axioms FormalDerivativeCollatz.Coupling.invRow_lower
+#print axioms FormalDerivativeCollatz.Coupling.invChild_step
+#print axioms FormalDerivativeCollatz.Coupling.invChild_color
+#print axioms FormalDerivativeCollatz.Coupling.invChild_unique
+#print axioms FormalDerivativeCollatz.Coupling.invSize_cube
+#print axioms FormalDerivativeCollatz.Coupling.invChild_size

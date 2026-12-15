@@ -331,3 +331,4 @@ import FormalDerivativeCollatz.CoupledLossCount
 import FormalDerivativeCollatz.CoupledHighMiddle
 import FormalDerivativeCollatz.CoupledMiddleFirst
 import FormalDerivativeCollatz.CoupledInverseWeights
+import FormalDerivativeCollatz.CoupledInverseEdges
