@@ -1485,3 +1485,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_prefix_minimum
 #print axioms FormalDerivativeCollatz.Coupling.shadow_target_minimum
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.shadow_height
+#print axioms FormalDerivativeCollatz.Coupling.shadow_one_extra
+#print axioms FormalDerivativeCollatz.Coupling.shadow_exact_family
