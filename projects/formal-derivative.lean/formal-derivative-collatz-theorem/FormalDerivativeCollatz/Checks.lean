@@ -1496,3 +1496,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.surplus_cut
 #print axioms FormalDerivativeCollatz.Coupling.surplus_growth
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.surplus
+#print axioms FormalDerivativeCollatz.Coupling.shadow_sum_step
+#print axioms FormalDerivativeCollatz.Coupling.shadow_sum_tail
+#print axioms FormalDerivativeCollatz.Coupling.shadow_pair_injective
