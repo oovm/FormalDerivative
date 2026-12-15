@@ -2014,3 +2014,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ternary_cut_unique
 #print axioms FormalDerivativeCollatz.Coupling.ternary_crossing_count
 #print axioms FormalDerivativeCollatz.Coupling.ternary_replay
+#print axioms FormalDerivativeCollatz.Coupling.ternary_descent_chain
+#print axioms FormalDerivativeCollatz.Coupling.ternary_geometric_mistakes
+#print axioms FormalDerivativeCollatz.Coupling.ternary_odd_sharp

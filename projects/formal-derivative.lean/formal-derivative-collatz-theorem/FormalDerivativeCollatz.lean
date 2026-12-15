@@ -607,3 +607,4 @@ import FormalDerivativeCollatz.CoupledTileVocabulary
 import FormalDerivativeCollatz.CoupledTileAlignment
 import FormalDerivativeCollatz.CoupledTernaryPhase
 import FormalDerivativeCollatz.CoupledTernaryReadout
+import FormalDerivativeCollatz.CoupledTernaryDescent
