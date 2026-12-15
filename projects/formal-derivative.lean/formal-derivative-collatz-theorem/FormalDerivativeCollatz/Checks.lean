@@ -1213,3 +1213,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shortcut_read_count
 #print axioms FormalDerivativeCollatz.Coupling.remainder_read_count
 #print axioms FormalDerivativeCollatz.Coupling.pack_orbits
+#print axioms FormalDerivativeCollatz.Coupling.loneRows_card
+#print axioms FormalDerivativeCollatz.Coupling.same_gap_slopes
