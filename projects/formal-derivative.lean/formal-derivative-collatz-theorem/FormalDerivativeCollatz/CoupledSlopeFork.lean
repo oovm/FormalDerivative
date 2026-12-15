@@ -38,7 +38,8 @@ theorem odd_fork_gap {x : ℕ} (hx : 0 < x)
   have h₀ : w % 2 = 0 := by change u%2 = 1 at ho; unfold w; omega
   have hh : shortcut w = shortcut u := by
     change u%2 = 1 at ho
-    simp [shortcut, h₀, ho, show w = 3*u+1 from rfl] <;> omega
+    simp [shortcut, ho, show w = 3*u+1 from rfl]
+    omega
   obtain ⟨v, hv, he, hg⟩ := (bestGain_spec hw).1
   let s := (bestClocks w).1
   have hm : shortcut^[s+1] v = shortcut^[t+1] x := by
