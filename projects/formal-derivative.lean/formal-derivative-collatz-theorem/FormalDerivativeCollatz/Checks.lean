@@ -1962,3 +1962,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cutLayer_order
 #print axioms FormalDerivativeCollatz.Coupling.cutLayer_boundary
 #print axioms FormalDerivativeCollatz.Coupling.cutLayer_link
+#print axioms FormalDerivativeCollatz.Coupling.tile_reuse
+#print axioms FormalDerivativeCollatz.Coupling.tile_collision
+#print axioms FormalDerivativeCollatz.Coupling.tile_prefix_rank
