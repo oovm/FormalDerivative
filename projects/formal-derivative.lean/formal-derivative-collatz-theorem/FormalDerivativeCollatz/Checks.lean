@@ -1141,3 +1141,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.octave_outward_count
 #print axioms FormalDerivativeCollatz.Coupling.larger_octave
 #print axioms FormalDerivativeCollatz.Coupling.crossing_octave
+#print axioms FormalDerivativeCollatz.Coupling.octave_jump
+#print axioms FormalDerivativeCollatz.Coupling.isolated_jump
+#print axioms FormalDerivativeCollatz.Coupling.new_cell_jump
+#print axioms FormalDerivativeCollatz.Coupling.added_variation
+#print axioms FormalDerivativeCollatz.Coupling.collatz_iff_signed_quarter
