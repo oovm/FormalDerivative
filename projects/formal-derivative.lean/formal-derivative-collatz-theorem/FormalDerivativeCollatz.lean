@@ -428,3 +428,4 @@ import FormalDerivativeCollatz.CoupledTwoEven
 import FormalDerivativeCollatz.CoupledEntranceClasses
 import FormalDerivativeCollatz.CoupledEntranceVisit
 import FormalDerivativeCollatz.CoupledRunPeriod
+import FormalDerivativeCollatz.CoupledRunSource
