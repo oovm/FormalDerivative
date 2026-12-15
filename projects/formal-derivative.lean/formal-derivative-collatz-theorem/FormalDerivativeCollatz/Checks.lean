@@ -1955,3 +1955,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cutRank_step
 #print axioms FormalDerivativeCollatz.Coupling.cutRank_length
 #print axioms FormalDerivativeCollatz.Coupling.cutRank_time
+#print axioms FormalDerivativeCollatz.Coupling.cut_shift_link
+#print axioms FormalDerivativeCollatz.Coupling.cut_shift_cost
+#print axioms FormalDerivativeCollatz.Coupling.cut_switch
+#print axioms FormalDerivativeCollatz.Coupling.cut_local_copy
