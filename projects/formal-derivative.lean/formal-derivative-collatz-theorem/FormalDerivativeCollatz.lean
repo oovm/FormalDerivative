@@ -291,3 +291,4 @@ import FormalDerivativeCollatz.CoupledDrift
 import FormalDerivativeCollatz.CoupledMaximum
 import FormalDerivativeCollatz.CoupledSurvival
 import FormalDerivativeCollatz.CoupledRows
+import FormalDerivativeCollatz.CoupledCounting

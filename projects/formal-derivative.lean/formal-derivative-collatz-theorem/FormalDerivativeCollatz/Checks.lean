@@ -997,3 +997,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.survival_tendsto_zero
 #print axioms FormalDerivativeCollatz.Coupling.rows_symm
 #print axioms FormalDerivativeCollatz.Coupling.rows_split
+#print axioms FormalDerivativeCollatz.Coupling.rows_exact
+#print axioms FormalDerivativeCollatz.Coupling.pair_exact
