@@ -1968,3 +1968,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_context_count
 #print axioms FormalDerivativeCollatz.Coupling.tile_phase_transfer
 #print axioms FormalDerivativeCollatz.Coupling.tile_exchange_cost
+#print axioms FormalDerivativeCollatz.Coupling.tile_chain_word
+#print axioms FormalDerivativeCollatz.Coupling.tile_chain_pair
+#print axioms FormalDerivativeCollatz.Coupling.tile_chain_witness
