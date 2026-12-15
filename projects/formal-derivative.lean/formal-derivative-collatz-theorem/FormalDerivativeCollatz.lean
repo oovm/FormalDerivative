@@ -463,3 +463,4 @@ import FormalDerivativeCollatz.CoupledRootThreshold
 import FormalDerivativeCollatz.CoupledRootFour
 import FormalDerivativeCollatz.CoupledRootContact
 import FormalDerivativeCollatz.CoupledRootMinimum
+import FormalDerivativeCollatz.CoupledRootExact
