@@ -1944,3 +1944,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pairDelta_constant_iff
 #print axioms FormalDerivativeCollatz.Coupling.balancedGap_identity
 #print axioms FormalDerivativeCollatz.Coupling.balancedGap_copy
+#print axioms FormalDerivativeCollatz.Coupling.pairGapCost_bound
+#print axioms FormalDerivativeCollatz.Coupling.balancedGap_then_copy
+#print axioms FormalDerivativeCollatz.Coupling.balancedGap_copy_height
