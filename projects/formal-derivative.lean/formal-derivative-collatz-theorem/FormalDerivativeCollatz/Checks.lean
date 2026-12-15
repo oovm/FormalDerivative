@@ -1952,3 +1952,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cutError_size
 #print axioms FormalDerivativeCollatz.Coupling.cutError_shared
 #print axioms FormalDerivativeCollatz.Coupling.cutValue_crossing
+#print axioms FormalDerivativeCollatz.Coupling.cutRank_step
+#print axioms FormalDerivativeCollatz.Coupling.cutRank_length
+#print axioms FormalDerivativeCollatz.Coupling.cutRank_time
