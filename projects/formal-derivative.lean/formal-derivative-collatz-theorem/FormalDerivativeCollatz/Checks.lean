@@ -1254,3 +1254,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.separate_scaled_paths
 #print axioms FormalDerivativeCollatz.Coupling.same_column_bounds
 #print axioms FormalDerivativeCollatz.Coupling.separate_column
+#print axioms FormalDerivativeCollatz.Coupling.formGap_integer
+#print axioms FormalDerivativeCollatz.Coupling.label_meeting_bound
+#print axioms FormalDerivativeCollatz.Coupling.label_meeting_unique
