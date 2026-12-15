@@ -1523,3 +1523,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.fresh_two_dominated
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.no_fresh_two
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.fresh_two_previous
+#print axioms FormalDerivativeCollatz.Coupling.triple_root
+#print axioms FormalDerivativeCollatz.Coupling.cut_at_odd
+#print axioms FormalDerivativeCollatz.Coupling.cut_endpoint_bound
