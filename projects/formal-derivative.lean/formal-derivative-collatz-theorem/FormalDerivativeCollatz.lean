@@ -519,3 +519,4 @@ import FormalDerivativeCollatz.CoupledSpectrumCount
 import FormalDerivativeCollatz.CoupledSpectrumBound
 import FormalDerivativeCollatz.CoupledSpectrumSum
 import FormalDerivativeCollatz.CoupledSpectrumFork
+import FormalDerivativeCollatz.CoupledSpectrumWeight

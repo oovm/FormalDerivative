@@ -1693,3 +1693,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ForkSpectrum.gain
 #print axioms FormalDerivativeCollatz.Coupling.ForkSpectrum.unique
 #print axioms FormalDerivativeCollatz.Coupling.spectrum_witness
+#print axioms FormalDerivativeCollatz.Coupling.spine_spectrum_sum
+#print axioms FormalDerivativeCollatz.Coupling.spine_spectrum_summable
+#print axioms FormalDerivativeCollatz.Coupling.cycle_spectrum_summable
