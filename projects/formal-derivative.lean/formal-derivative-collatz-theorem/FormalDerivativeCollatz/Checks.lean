@@ -1993,3 +1993,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_cut_prefix
 #print axioms FormalDerivativeCollatz.Coupling.tile_cut_gain
 #print axioms FormalDerivativeCollatz.Coupling.tile_edit_stretch
+#print axioms FormalDerivativeCollatz.Coupling.tile_overlap_period
+#print axioms FormalDerivativeCollatz.Coupling.tile_period_high
+#print axioms FormalDerivativeCollatz.Coupling.tile_tight_colors
+#print axioms FormalDerivativeCollatz.Coupling.tile_window_tail
