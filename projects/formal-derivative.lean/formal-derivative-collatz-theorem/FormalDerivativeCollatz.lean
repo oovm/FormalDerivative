@@ -533,3 +533,4 @@ import FormalDerivativeCollatz.CoupledSpectrumCover
 import FormalDerivativeCollatz.CoupledSpectrumDerivative
 import FormalDerivativeCollatz.CoupledSpectrumCritical
 import FormalDerivativeCollatz.CoupledTernaryBlock
+import FormalDerivativeCollatz.CoupledTernaryFiber
