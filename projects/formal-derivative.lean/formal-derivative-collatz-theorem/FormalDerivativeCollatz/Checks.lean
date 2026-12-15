@@ -1166,3 +1166,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.loss_weight_pair
 #print axioms FormalDerivativeCollatz.Coupling.loss_weight_sum
 #print axioms FormalDerivativeCollatz.Coupling.low_loss_count
+#print axioms FormalDerivativeCollatz.Coupling.side_upper
+#print axioms FormalDerivativeCollatz.Coupling.side_clock_band
+#print axioms FormalDerivativeCollatz.Coupling.high_middle_low_loss
+#print axioms FormalDerivativeCollatz.Coupling.high_middle_count
