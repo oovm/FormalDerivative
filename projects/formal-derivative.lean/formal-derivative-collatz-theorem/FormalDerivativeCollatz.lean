@@ -300,3 +300,4 @@ import FormalDerivativeCollatz.CoupledReserve
 import FormalDerivativeCollatz.CoupledAccount
 import FormalDerivativeCollatz.CoupledUpper
 import FormalDerivativeCollatz.CoupledSegments
+import FormalDerivativeCollatz.CoupledRelaxation

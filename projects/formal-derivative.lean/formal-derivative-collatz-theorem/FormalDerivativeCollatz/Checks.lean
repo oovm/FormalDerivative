@@ -1036,3 +1036,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.chain_interval
 #print axioms FormalDerivativeCollatz.Coupling.growing_segments
 #print axioms FormalDerivativeCollatz.Coupling.invariant_segments
+#print axioms FormalDerivativeCollatz.Coupling.level_second
+#print axioms FormalDerivativeCollatz.Coupling.level_sqrt
+#print axioms FormalDerivativeCollatz.Coupling.offset_relaxation
+#print axioms FormalDerivativeCollatz.Coupling.small_after_digits
