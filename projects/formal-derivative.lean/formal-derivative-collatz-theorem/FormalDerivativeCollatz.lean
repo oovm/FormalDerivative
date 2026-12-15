@@ -573,3 +573,4 @@ import FormalDerivativeCollatz.CoupledExitWindows
 import FormalDerivativeCollatz.CoupledExitEarned
 import FormalDerivativeCollatz.CoupledExitCrest
 import FormalDerivativeCollatz.CoupledCrestSum
+import FormalDerivativeCollatz.CoupledCrestInterior

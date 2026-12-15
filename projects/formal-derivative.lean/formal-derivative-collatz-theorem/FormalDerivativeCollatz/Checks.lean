@@ -1894,3 +1894,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.crest_even_height
 #print axioms FormalDerivativeCollatz.Coupling.miss_crestSum
 #print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_crestSum
+#print axioms FormalDerivativeCollatz.Coupling.oddTail_local
+#print axioms FormalDerivativeCollatz.Coupling.crestSum_split_inner
+#print axioms FormalDerivativeCollatz.Coupling.miss_innerCrest
+#print axioms FormalDerivativeCollatz.Coupling.miss_innerCrest_window
+#print axioms FormalDerivativeCollatz.Coupling.miss_innerCrest_visit
