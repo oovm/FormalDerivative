@@ -1830,3 +1830,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.competitor
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.gap
 #print axioms FormalDerivativeCollatz.Coupling.OddExitRun.unique
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.twin
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.threshold
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.short_drop
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.rising_fork

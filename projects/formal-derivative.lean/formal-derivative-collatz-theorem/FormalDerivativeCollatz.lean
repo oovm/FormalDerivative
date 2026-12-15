@@ -560,3 +560,4 @@ import FormalDerivativeCollatz.CoupledExitBand
 import FormalDerivativeCollatz.CoupledExitChain
 import FormalDerivativeCollatz.CoupledExitFork
 import FormalDerivativeCollatz.CoupledExitGap
+import FormalDerivativeCollatz.CoupledExitTwin
