@@ -1473,3 +1473,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_odd
 #print axioms FormalDerivativeCollatz.Coupling.shadow_origin
 #print axioms FormalDerivativeCollatz.Coupling.shadow_back
+#print axioms FormalDerivativeCollatz.Coupling.shadow_comparison
+#print axioms FormalDerivativeCollatz.Coupling.shadow_odd_budget
