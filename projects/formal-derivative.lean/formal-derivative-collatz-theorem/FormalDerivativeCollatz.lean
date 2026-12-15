@@ -285,3 +285,4 @@ import FormalDerivativeCollatz.TerminalAbove
 import FormalDerivativeCollatz.TerminalDigit
 import FormalDerivativeCollatz.TerminalCut
 import FormalDerivativeCollatz.CoupledGap
+import FormalDerivativeCollatz.CoupledDelay

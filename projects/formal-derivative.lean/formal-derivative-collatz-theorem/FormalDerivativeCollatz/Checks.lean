@@ -973,3 +973,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.terminal_period_cut
 #print axioms FormalDerivativeCollatz.terminal_period_hit
 #print axioms FormalDerivativeCollatz.Coupling.closed_contains_zero
+#print axioms FormalDerivativeCollatz.Coupling.joint_le
+#print axioms FormalDerivativeCollatz.Coupling.joint_spec
+#print axioms FormalDerivativeCollatz.Coupling.joint_delay
