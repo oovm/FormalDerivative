@@ -1012,3 +1012,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.sync_same_hits
 #print axioms FormalDerivativeCollatz.Coupling.uniform_of_sync
 #print axioms FormalDerivativeCollatz.Coupling.uniform_hits
+#print axioms FormalDerivativeCollatz.Coupling.cubic_barrier
+#print axioms FormalDerivativeCollatz.Coupling.adjacent_tail
+#print axioms FormalDerivativeCollatz.Coupling.adjacent_exact
+#print axioms FormalDerivativeCollatz.Coupling.adjacent_lower
