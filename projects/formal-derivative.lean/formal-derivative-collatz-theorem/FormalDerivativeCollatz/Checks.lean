@@ -1264,3 +1264,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.relay_label_bound
 #print axioms FormalDerivativeCollatz.Coupling.PhaseCut.tag
 #print axioms FormalDerivativeCollatz.Coupling.phase_cut_sync
+#print axioms FormalDerivativeCollatz.Coupling.gridTime_bounds
+#print axioms FormalDerivativeCollatz.Coupling.gridTime_step
+#print axioms FormalDerivativeCollatz.Coupling.grid_interval
+#print axioms FormalDerivativeCollatz.Coupling.grid_cuts
