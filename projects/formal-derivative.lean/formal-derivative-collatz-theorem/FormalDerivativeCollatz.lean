@@ -341,3 +341,4 @@ import FormalDerivativeCollatz.CoupledBinaryWords
 import FormalDerivativeCollatz.CoupledMergeWeights
 import FormalDerivativeCollatz.CoupledMergeFiber
 import FormalDerivativeCollatz.CoupledMergePacking
+import FormalDerivativeCollatz.CoupledMergeOrbits

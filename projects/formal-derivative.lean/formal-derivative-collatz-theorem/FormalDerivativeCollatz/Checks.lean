@@ -1210,3 +1210,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.mergeFiber_bound
 #print axioms FormalDerivativeCollatz.Coupling.mergeFiber_square
 #print axioms FormalDerivativeCollatz.Coupling.pack_reads
+#print axioms FormalDerivativeCollatz.Coupling.shortcut_read_count
+#print axioms FormalDerivativeCollatz.Coupling.remainder_read_count
+#print axioms FormalDerivativeCollatz.Coupling.pack_orbits
