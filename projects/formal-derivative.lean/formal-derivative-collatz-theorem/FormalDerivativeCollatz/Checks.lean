@@ -933,3 +933,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.MinusCompanion.triple_height_gap
 #print axioms FormalDerivativeCollatz.MinusCompanion.shift_disagreement
 #print axioms FormalDerivativeCollatz.MinusCompanion.fourfold_gap
+#print axioms FormalDerivativeCollatz.orderWord_pos
+#print axioms FormalDerivativeCollatz.orderWord_mismatch
+#print axioms FormalDerivativeCollatz.orderWord_prefix_copy

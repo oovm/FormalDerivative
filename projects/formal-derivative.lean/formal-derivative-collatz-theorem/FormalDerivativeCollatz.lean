@@ -263,3 +263,4 @@ import FormalDerivativeCollatz.CompanionSwap
 import FormalDerivativeCollatz.CompanionTriple
 import FormalDerivativeCollatz.CompanionGap
 import FormalDerivativeCollatz.CompanionMismatch
+import FormalDerivativeCollatz.OrderWord
