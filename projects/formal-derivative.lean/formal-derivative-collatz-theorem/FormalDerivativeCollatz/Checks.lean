@@ -1752,3 +1752,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.fastTimes_residue
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.ternary_visits
 #print axioms FormalDerivativeCollatz.Coupling.fastVisits_finite_control
+#print axioms FormalDerivativeCollatz.Coupling.fastResidues_one_gt_two
+#print axioms FormalDerivativeCollatz.Coupling.fastVisitSet_bounded
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.many_visits
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_sparse_visits
+#print axioms FormalDerivativeCollatz.Coupling.fastVisitSet_full_control
