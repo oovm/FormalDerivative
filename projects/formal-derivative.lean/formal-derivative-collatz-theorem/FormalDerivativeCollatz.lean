@@ -395,3 +395,4 @@ import FormalDerivativeCollatz.CoupledPeakSpan
 import FormalDerivativeCollatz.CoupledPeakPoint
 import FormalDerivativeCollatz.CoupledPeakScale
 import FormalDerivativeCollatz.CoupledPeakRows
+import FormalDerivativeCollatz.CoupledPeakBudget

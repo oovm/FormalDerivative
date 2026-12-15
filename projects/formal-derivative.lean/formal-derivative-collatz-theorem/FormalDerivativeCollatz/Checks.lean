@@ -1372,3 +1372,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.WordScale.exceptions
 #print axioms FormalDerivativeCollatz.Coupling.WordScale.complete_rows
 #print axioms FormalDerivativeCollatz.Coupling.eventual_word_scales
+#print axioms FormalDerivativeCollatz.Coupling.inputWord_eq_iff
+#print axioms FormalDerivativeCollatz.Coupling.word_prefix_iff
+#print axioms FormalDerivativeCollatz.Coupling.word_count_eq
+#print axioms FormalDerivativeCollatz.Coupling.necessary_word_budget
