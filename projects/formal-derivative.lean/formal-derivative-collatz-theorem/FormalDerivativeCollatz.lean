@@ -325,3 +325,4 @@ import FormalDerivativeCollatz.CoupledOctaveRelay
 import FormalDerivativeCollatz.CoupledOctaveCount
 import FormalDerivativeCollatz.CoupledOctaveSigned
 import FormalDerivativeCollatz.CoupledSandwich
+import FormalDerivativeCollatz.CoupledSharp

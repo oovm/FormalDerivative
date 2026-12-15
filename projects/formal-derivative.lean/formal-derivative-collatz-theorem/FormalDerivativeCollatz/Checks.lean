@@ -1150,3 +1150,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.hits_shortcut
 #print axioms FormalDerivativeCollatz.Coupling.sandwich_hits
 #print axioms FormalDerivativeCollatz.Coupling.collatz_iff_nine_pred
+#print axioms FormalDerivativeCollatz.Coupling.middle_envelope
+#print axioms FormalDerivativeCollatz.Coupling.side_envelope
+#print axioms FormalDerivativeCollatz.Coupling.sandwich_envelope
+#print axioms FormalDerivativeCollatz.Coupling.shifted_odd_run
+#print axioms FormalDerivativeCollatz.Coupling.joint_run
+#print axioms FormalDerivativeCollatz.Coupling.side_pure
+#print axioms FormalDerivativeCollatz.Coupling.sandwich_extreme
