@@ -514,3 +514,4 @@ import FormalDerivativeCollatz.CoupledTreeLoss
 import FormalDerivativeCollatz.CoupledTreeOrigin
 import FormalDerivativeCollatz.CoupledTreeAsymptotic
 import FormalDerivativeCollatz.CoupledTreeLimit
+import FormalDerivativeCollatz.CoupledSpectrumDecode

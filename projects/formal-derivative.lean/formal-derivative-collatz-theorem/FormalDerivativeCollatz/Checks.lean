@@ -1682,3 +1682,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.escape_error_limit
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_factor
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_origin_limit
+#print axioms FormalDerivativeCollatz.Coupling.FirstEntry.decode_clocks
+#print axioms FormalDerivativeCollatz.Coupling.DistinctEntries.sources
