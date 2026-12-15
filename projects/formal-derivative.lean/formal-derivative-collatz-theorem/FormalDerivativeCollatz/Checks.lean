@@ -1016,3 +1016,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.adjacent_tail
 #print axioms FormalDerivativeCollatz.Coupling.adjacent_exact
 #print axioms FormalDerivativeCollatz.Coupling.adjacent_lower
+#print axioms FormalDerivativeCollatz.Coupling.joint_fee
+#print axioms FormalDerivativeCollatz.Coupling.fee_budget
+#print axioms FormalDerivativeCollatz.Coupling.charge_budget
