@@ -1469,3 +1469,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.prefix_shifted_bound
 #print axioms FormalDerivativeCollatz.Coupling.gain_after_any_prefix
 #print axioms FormalDerivativeCollatz.Coupling.low_visit_exclusion
+#print axioms FormalDerivativeCollatz.Coupling.shadow_even
+#print axioms FormalDerivativeCollatz.Coupling.shadow_odd
+#print axioms FormalDerivativeCollatz.Coupling.shadow_origin
+#print axioms FormalDerivativeCollatz.Coupling.shadow_back
