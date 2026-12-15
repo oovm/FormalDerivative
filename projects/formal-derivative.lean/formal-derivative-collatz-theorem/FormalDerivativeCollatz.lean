@@ -402,3 +402,4 @@ import FormalDerivativeCollatz.CoupledPeakTable
 import FormalDerivativeCollatz.CoupledNinthSum
 import FormalDerivativeCollatz.CoupledNinthBlock
 import FormalDerivativeCollatz.CoupledNinthOrbits
+import FormalDerivativeCollatz.CoupledNinthIndex
