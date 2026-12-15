@@ -1508,3 +1508,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.five_cancel
 #print axioms FormalDerivativeCollatz.Coupling.five_floor
 #print axioms FormalDerivativeCollatz.Coupling.five_late
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.two_extra
