@@ -1238,3 +1238,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.integer_log_gap
 #print axioms FormalDerivativeCollatz.Coupling.late_positive_lag
 #print axioms FormalDerivativeCollatz.Coupling.late_lag_gap
+#print axioms FormalDerivativeCollatz.Coupling.integer_clock_gap
+#print axioms FormalDerivativeCollatz.Coupling.high_first_lag
+#print axioms FormalDerivativeCollatz.Coupling.separate_until_drop

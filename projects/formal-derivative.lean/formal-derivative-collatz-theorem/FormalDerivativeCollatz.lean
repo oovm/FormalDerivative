@@ -350,3 +350,4 @@ import FormalDerivativeCollatz.CoupledLateBalance
 import FormalDerivativeCollatz.CoupledLateMeeting
 import FormalDerivativeCollatz.CoupledLateColumn
 import FormalDerivativeCollatz.CoupledLateLag
+import FormalDerivativeCollatz.CoupledLateStop
