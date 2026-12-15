@@ -1639,3 +1639,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.best_tree_source
 #print axioms FormalDerivativeCollatz.Coupling.treeWeight_shell
 #print axioms FormalDerivativeCollatz.Coupling.off_spine_sum
+#print axioms FormalDerivativeCollatz.Coupling.odd_tree_sum
+#print axioms FormalDerivativeCollatz.Coupling.periodic_tree_summable
+#print axioms FormalDerivativeCollatz.Coupling.escape_tree_sum
