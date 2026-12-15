@@ -1257,3 +1257,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.formGap_integer
 #print axioms FormalDerivativeCollatz.Coupling.label_meeting_bound
 #print axioms FormalDerivativeCollatz.Coupling.label_meeting_unique
+#print axioms FormalDerivativeCollatz.Coupling.adjacent_cut
+#print axioms FormalDerivativeCollatz.Coupling.octave_cut
+#print axioms FormalDerivativeCollatz.Coupling.relay_adjacent_cut
+#print axioms FormalDerivativeCollatz.Coupling.octave_cut_all
