@@ -276,3 +276,4 @@ import FormalDerivativeCollatz.TwoSidedWindow
 import FormalDerivativeCollatz.WindowSlope
 import FormalDerivativeCollatz.WindowEscape
 import FormalDerivativeCollatz.WindowGain
+import FormalDerivativeCollatz.TerminalLift
