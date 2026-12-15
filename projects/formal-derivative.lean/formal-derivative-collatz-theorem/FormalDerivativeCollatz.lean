@@ -568,3 +568,4 @@ import FormalDerivativeCollatz.CoupledExitRootPairs
 import FormalDerivativeCollatz.CoupledWeightedHigh
 import FormalDerivativeCollatz.CoupledExitLedger
 import FormalDerivativeCollatz.CoupledExitPrefix
+import FormalDerivativeCollatz.CoupledExitWeight

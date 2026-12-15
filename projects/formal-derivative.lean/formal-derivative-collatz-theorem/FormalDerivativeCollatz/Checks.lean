@@ -1862,3 +1862,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.HistoryStart.first_order
 #print axioms FormalDerivativeCollatz.Coupling.exitWeightSum_split
 #print axioms FormalDerivativeCollatz.Coupling.HistoryStart.even_prefix
+#print axioms FormalDerivativeCollatz.Coupling.unfinished_odd_tail
+#print axioms FormalDerivativeCollatz.Coupling.exitWeightSum_mono
+#print axioms FormalDerivativeCollatz.Coupling.miss_exitWeightSum
+#print axioms FormalDerivativeCollatz.Coupling.hits_exitWeightSum_constant
+#print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_exitWeightSum
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_exitWeightSum
