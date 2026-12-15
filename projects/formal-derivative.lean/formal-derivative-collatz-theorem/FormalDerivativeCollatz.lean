@@ -590,3 +590,4 @@ import FormalDerivativeCollatz.CoupledPairGapCost
 import FormalDerivativeCollatz.CoupledCutValue
 import FormalDerivativeCollatz.CoupledCutRank
 import FormalDerivativeCollatz.CoupledCutShift
+import FormalDerivativeCollatz.CoupledCutLayers

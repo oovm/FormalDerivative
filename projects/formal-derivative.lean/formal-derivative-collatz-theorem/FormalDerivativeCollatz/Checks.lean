@@ -1959,3 +1959,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cut_shift_cost
 #print axioms FormalDerivativeCollatz.Coupling.cut_switch
 #print axioms FormalDerivativeCollatz.Coupling.cut_local_copy
+#print axioms FormalDerivativeCollatz.Coupling.cutLayer_order
+#print axioms FormalDerivativeCollatz.Coupling.cutLayer_boundary
+#print axioms FormalDerivativeCollatz.Coupling.cutLayer_link
