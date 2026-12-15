@@ -57,7 +57,8 @@ theorem sparse_even_height {v s R : ℕ} (hr : s ≤ oddSteps s v + R) :
     rw [add_comm (j+1), iterate_add_apply]
     have hu : shortcut^[j+1] v + 1 ≤ (v+1)^2 := by
       apply le_trans _ (pure_odd_height ho)
-      rw [iterate_succ_apply', shortcut, if_pos he]
+      rw [iterate_succ_apply', shortcut]
+      simp only [he, ↓reduceIte]
       omega
     refine (ih (v := shortcut^[j+1] v) (s := b) (by omega)).trans ?_
     rw [pow_succ' 2 (R+1), pow_mul]
