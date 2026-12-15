@@ -311,3 +311,4 @@ import FormalDerivativeCollatz.CoupledPermanent
 import FormalDerivativeCollatz.CoupledTriples
 import FormalDerivativeCollatz.CoupledDescent
 import FormalDerivativeCollatz.CoupledGate
+import FormalDerivativeCollatz.CoupledBridges

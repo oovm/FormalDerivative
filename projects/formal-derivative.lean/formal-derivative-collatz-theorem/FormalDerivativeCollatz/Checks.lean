@@ -1086,3 +1086,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.collatz_iff_gate
 #print axioms FormalDerivativeCollatz.Coupling.triple_witness
 #print axioms FormalDerivativeCollatz.Coupling.permanent_obstruction
+#print axioms FormalDerivativeCollatz.Coupling.join_odd
+#print axioms FormalDerivativeCollatz.Coupling.affine_lift
+#print axioms FormalDerivativeCollatz.Coupling.first_bridge
+#print axioms FormalDerivativeCollatz.Coupling.second_bridge
+#print axioms FormalDerivativeCollatz.Coupling.last_bridge
