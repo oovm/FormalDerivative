@@ -963,3 +963,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.ternary_turn_multiple
 #print axioms FormalDerivativeCollatz.ternary_order_two
 #print axioms FormalDerivativeCollatz.ternary_power_gap
+#print axioms FormalDerivativeCollatz.terminal_above_iff
+#print axioms FormalDerivativeCollatz.TerminalAbove.later_iff
+#print axioms FormalDerivativeCollatz.least_terminal_above
