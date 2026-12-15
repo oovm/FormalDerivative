@@ -310,3 +310,4 @@ import FormalDerivativeCollatz.CoupledThreshold
 import FormalDerivativeCollatz.CoupledPermanent
 import FormalDerivativeCollatz.CoupledTriples
 import FormalDerivativeCollatz.CoupledDescent
+import FormalDerivativeCollatz.CoupledGate

@@ -1080,3 +1080,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.times_three_successor
 #print axioms FormalDerivativeCollatz.Coupling.seven_mod_twelve
 #print axioms FormalDerivativeCollatz.Coupling.triple_descent
+#print axioms FormalDerivativeCollatz.Coupling.gate_descent
+#print axioms FormalDerivativeCollatz.Coupling.constant_of_triples
+#print axioms FormalDerivativeCollatz.Coupling.hit_invariant
+#print axioms FormalDerivativeCollatz.Coupling.collatz_iff_gate
+#print axioms FormalDerivativeCollatz.Coupling.triple_witness
+#print axioms FormalDerivativeCollatz.Coupling.permanent_obstruction
