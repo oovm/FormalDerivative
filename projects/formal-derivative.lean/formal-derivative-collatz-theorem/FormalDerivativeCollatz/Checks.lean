@@ -1974,3 +1974,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_exit_exact
 #print axioms FormalDerivativeCollatz.Coupling.tile_exit_separation
 #print axioms FormalDerivativeCollatz.Coupling.tile_phase_ternary
+#print axioms FormalDerivativeCollatz.Coupling.tile_pivot_independent
+#print axioms FormalDerivativeCollatz.Coupling.tile_clock_extend
+#print axioms FormalDerivativeCollatz.Coupling.tile_monomial_cap
+#print axioms FormalDerivativeCollatz.Coupling.tile_endpoint_cap
