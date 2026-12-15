@@ -1842,3 +1842,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.foreign_source
 #print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.window
 #print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.nonrise_root
+#print axioms FormalDerivativeCollatz.Coupling.exitRoot_iff_factor
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.not_seven
+#print axioms FormalDerivativeCollatz.Coupling.exitRoot_pair_of_residue
