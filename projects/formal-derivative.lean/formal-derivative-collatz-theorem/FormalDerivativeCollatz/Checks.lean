@@ -1581,3 +1581,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.competitive_even_inputs
 #print axioms FormalDerivativeCollatz.Coupling.sparse_even_gain_gap
 #print axioms FormalDerivativeCollatz.Coupling.escape_ternary_margins
+#print axioms FormalDerivativeCollatz.Coupling.pure_odd_height
+#print axioms FormalDerivativeCollatz.Coupling.initial_odd_or_even
+#print axioms FormalDerivativeCollatz.Coupling.sparse_even_height
