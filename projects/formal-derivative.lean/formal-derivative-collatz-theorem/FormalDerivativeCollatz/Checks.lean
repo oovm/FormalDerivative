@@ -1881,3 +1881,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.earned_le_weight
 #print axioms FormalDerivativeCollatz.Coupling.earnedSum_le_weight
 #print axioms FormalDerivativeCollatz.Coupling.earnedSum_disjoint
+#print axioms FormalDerivativeCollatz.Coupling.timeHeight_add
+#print axioms FormalDerivativeCollatz.Coupling.timeHeight_even
+#print axioms FormalDerivativeCollatz.Coupling.timeHeight_odd
+#print axioms FormalDerivativeCollatz.Coupling.earlier_even_of_not_high
+#print axioms FormalDerivativeCollatz.Coupling.oddTail_segment
+#print axioms FormalDerivativeCollatz.Coupling.actual_segment_height
