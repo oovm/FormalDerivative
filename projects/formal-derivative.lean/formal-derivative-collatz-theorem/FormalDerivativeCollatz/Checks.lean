@@ -1517,3 +1517,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_linear_window
 #print axioms FormalDerivativeCollatz.Coupling.nine_delay
 #print axioms FormalDerivativeCollatz.Coupling.fresh_two_necessary
+#print axioms FormalDerivativeCollatz.Coupling.fresh_two_family
+#print axioms FormalDerivativeCollatz.Coupling.fresh_two_iff
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.fresh_two_height
