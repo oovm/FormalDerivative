@@ -3045,6 +3045,9 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_prime_bracket
 #print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_prime_pair
 #print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_prime_eq
+#print axioms FormalDerivativeRiemann.Dedekind.primePairCut_near_strip_zero
+#print axioms FormalDerivativeRiemann.Dedekind.cutBound_of_primePairs
+#print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_primePairs
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_zero
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_summable
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_split
