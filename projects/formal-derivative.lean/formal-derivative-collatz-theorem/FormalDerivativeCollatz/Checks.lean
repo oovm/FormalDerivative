@@ -1117,3 +1117,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pair_three_one
 #print axioms FormalDerivativeCollatz.Coupling.pair_scale
 #print axioms FormalDerivativeCollatz.Coupling.pair_to_triple
+#print axioms FormalDerivativeCollatz.Coupling.ticket_parent
+#print axioms FormalDerivativeCollatz.Coupling.triple_to_outward
+#print axioms FormalDerivativeCollatz.Coupling.jump_parents_bound
+#print axioms FormalDerivativeCollatz.Coupling.jump_to_outward
+#print axioms FormalDerivativeCollatz.Coupling.jump_band_bound
