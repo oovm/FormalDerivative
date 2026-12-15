@@ -1288,3 +1288,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.RelayGrid.same_cut
 #print axioms FormalDerivativeCollatz.Coupling.RelayGrid.spaced
 #print axioms FormalDerivativeCollatz.Coupling.failure_separated_family
+#print axioms FormalDerivativeCollatz.Coupling.target_mesh
+#print axioms FormalDerivativeCollatz.Coupling.target_mesh_width
