@@ -535,3 +535,4 @@ import FormalDerivativeCollatz.CoupledSpectrumCritical
 import FormalDerivativeCollatz.CoupledTernaryBlock
 import FormalDerivativeCollatz.CoupledTernaryFiber
 import FormalDerivativeCollatz.CoupledTernaryUnit
+import FormalDerivativeCollatz.CoupledTernaryFront

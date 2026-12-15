@@ -1731,3 +1731,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.Arrival.trim
 #print axioms FormalDerivativeCollatz.Coupling.unit_predecessor
 #print axioms FormalDerivativeCollatz.Coupling.arrival_exists_unit
+#print axioms FormalDerivativeCollatz.Coupling.Arrival.time_le
+#print axioms FormalDerivativeCollatz.Coupling.arrivalTime_spec
+#print axioms FormalDerivativeCollatz.Coupling.arrival_iff_time
+#print axioms FormalDerivativeCollatz.Coupling.arrivalTime_bounds
+#print axioms FormalDerivativeCollatz.Coupling.arrivalTime_slope
+#print axioms FormalDerivativeCollatz.Coupling.arrivalTime_mod
