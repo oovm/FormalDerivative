@@ -1075,3 +1075,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.dyadic_color
 #print axioms FormalDerivativeCollatz.Coupling.triple_dissent
 #print axioms FormalDerivativeCollatz.Coupling.triple_obstruction
+#print axioms FormalDerivativeCollatz.Coupling.color_double
+#print axioms FormalDerivativeCollatz.Coupling.color_odd
+#print axioms FormalDerivativeCollatz.Coupling.times_three_successor
+#print axioms FormalDerivativeCollatz.Coupling.seven_mod_twelve
+#print axioms FormalDerivativeCollatz.Coupling.triple_descent

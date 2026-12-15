@@ -309,3 +309,4 @@ import FormalDerivativeCollatz.CoupledVariance
 import FormalDerivativeCollatz.CoupledThreshold
 import FormalDerivativeCollatz.CoupledPermanent
 import FormalDerivativeCollatz.CoupledTriples
+import FormalDerivativeCollatz.CoupledDescent
