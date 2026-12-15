@@ -1249,3 +1249,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.early_drop_margin
 #print axioms FormalDerivativeCollatz.Coupling.scaled_drop_time
 #print axioms FormalDerivativeCollatz.Coupling.earlySet_card
+#print axioms FormalDerivativeCollatz.Coupling.paired_early_bound
+#print axioms FormalDerivativeCollatz.Coupling.paired_common_bits
