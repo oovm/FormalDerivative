@@ -942,3 +942,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.orderWord_input_height
 #print axioms FormalDerivativeCollatz.orderWord_no_common_start
 #print axioms FormalDerivativeCollatz.orderWord_contrast
+#print axioms FormalDerivativeCollatz.translated_visit_bound

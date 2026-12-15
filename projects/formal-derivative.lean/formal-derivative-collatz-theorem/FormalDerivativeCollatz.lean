@@ -268,3 +268,4 @@ import FormalDerivativeCollatz.CompanionBarrier
 import FormalDerivativeCollatz.OrderCompanion
 import FormalDerivativeCollatz.FiniteFork
 import FormalDerivativeCollatz.OrderContrast
+import FormalDerivativeCollatz.TranslatedVisits
