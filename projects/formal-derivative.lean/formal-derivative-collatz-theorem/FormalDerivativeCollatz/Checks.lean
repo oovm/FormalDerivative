@@ -1205,3 +1205,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.mergeWeight_step
 #print axioms FormalDerivativeCollatz.Coupling.mergeParent_cases
 #print axioms FormalDerivativeCollatz.Coupling.merge_weight_sqrt
+#print axioms FormalDerivativeCollatz.Coupling.mem_mergeFiber
+#print axioms FormalDerivativeCollatz.Coupling.mergeMass_bound
+#print axioms FormalDerivativeCollatz.Coupling.mergeFiber_bound
+#print axioms FormalDerivativeCollatz.Coupling.mergeFiber_square

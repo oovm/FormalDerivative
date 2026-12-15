@@ -339,3 +339,4 @@ import FormalDerivativeCollatz.CoupledBinaryRows
 import FormalDerivativeCollatz.CoupledBinarySlopes
 import FormalDerivativeCollatz.CoupledBinaryWords
 import FormalDerivativeCollatz.CoupledMergeWeights
+import FormalDerivativeCollatz.CoupledMergeFiber
