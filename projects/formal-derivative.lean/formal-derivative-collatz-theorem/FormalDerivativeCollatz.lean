@@ -421,3 +421,4 @@ import FormalDerivativeCollatz.CoupledSeparatedFamily
 import FormalDerivativeCollatz.CoupledEntrance
 import FormalDerivativeCollatz.CoupledEntranceBlock
 import FormalDerivativeCollatz.CoupledEntranceRigid
+import FormalDerivativeCollatz.CoupledEntranceStep
