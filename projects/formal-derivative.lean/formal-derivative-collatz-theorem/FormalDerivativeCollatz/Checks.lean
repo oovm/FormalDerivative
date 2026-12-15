@@ -960,3 +960,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.first_one_shadow
 #print axioms FormalDerivativeCollatz.window_pass_congr
 #print axioms FormalDerivativeCollatz.first_one_window_table
+#print axioms FormalDerivativeCollatz.ternary_turn_multiple
+#print axioms FormalDerivativeCollatz.ternary_order_two
+#print axioms FormalDerivativeCollatz.ternary_power_gap
