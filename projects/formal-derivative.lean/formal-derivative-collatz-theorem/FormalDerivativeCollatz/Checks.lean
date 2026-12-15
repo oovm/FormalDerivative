@@ -1197,3 +1197,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.common_rows_with_slopes
 #print axioms FormalDerivativeCollatz.Coupling.row_prefix_shift
 #print axioms FormalDerivativeCollatz.Coupling.row_pair_shift
+#print axioms FormalDerivativeCollatz.Coupling.parity_word_mod
+#print axioms FormalDerivativeCollatz.Coupling.distinct_row_words
+#print axioms FormalDerivativeCollatz.Coupling.distinct_middle_words
+#print axioms FormalDerivativeCollatz.Coupling.two_row_collision

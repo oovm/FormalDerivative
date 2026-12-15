@@ -337,3 +337,4 @@ import FormalDerivativeCollatz.CoupledInverseBand
 import FormalDerivativeCollatz.CoupledInverseSeed
 import FormalDerivativeCollatz.CoupledBinaryRows
 import FormalDerivativeCollatz.CoupledBinarySlopes
+import FormalDerivativeCollatz.CoupledBinaryWords
