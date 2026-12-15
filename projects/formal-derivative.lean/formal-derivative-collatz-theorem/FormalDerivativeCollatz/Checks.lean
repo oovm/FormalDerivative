@@ -1398,3 +1398,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ninthIndex_constant_iff
 #print axioms FormalDerivativeCollatz.Coupling.ninthIndex_jumps
 #print axioms FormalDerivativeCollatz.Coupling.ninthIndex_expensive
+#print axioms FormalDerivativeCollatz.Coupling.leastMiss_exists
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.ternary_height

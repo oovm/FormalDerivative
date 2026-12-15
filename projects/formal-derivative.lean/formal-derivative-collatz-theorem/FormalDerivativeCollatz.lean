@@ -404,3 +404,4 @@ import FormalDerivativeCollatz.CoupledNinthBlock
 import FormalDerivativeCollatz.CoupledNinthOrbits
 import FormalDerivativeCollatz.CoupledNinthIndex
 import FormalDerivativeCollatz.CoupledNinthJump
+import FormalDerivativeCollatz.CoupledTernaryHeight
