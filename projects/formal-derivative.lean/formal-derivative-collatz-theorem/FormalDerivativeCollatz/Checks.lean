@@ -1218,3 +1218,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pairStarts_card
 #print axioms FormalDerivativeCollatz.Coupling.pairStarts_inj
 #print axioms FormalDerivativeCollatz.Coupling.pack_same_gap
+#print axioms FormalDerivativeCollatz.Coupling.merge_ratio
+#print axioms FormalDerivativeCollatz.Coupling.same_time_separate
