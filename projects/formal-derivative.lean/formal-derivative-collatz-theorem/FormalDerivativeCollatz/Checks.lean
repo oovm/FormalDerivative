@@ -1302,3 +1302,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gridOrder_eventually
 #print axioms FormalDerivativeCollatz.Coupling.failure_target_source
 #print axioms FormalDerivativeCollatz.Coupling.TargetSource.place
+#print axioms FormalDerivativeCollatz.Coupling.meshOrder_tendsto
+#print axioms FormalDerivativeCollatz.Coupling.meshOrder_spec
+#print axioms FormalDerivativeCollatz.Coupling.TargetCut.separate
+#print axioms FormalDerivativeCollatz.Coupling.failure_prescribed_targets
