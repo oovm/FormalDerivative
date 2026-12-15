@@ -1284,3 +1284,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.grid_scale
 #print axioms FormalDerivativeCollatz.Coupling.grid_at_scale
 #print axioms FormalDerivativeCollatz.Coupling.failure_grids
+#print axioms FormalDerivativeCollatz.Coupling.RelayGrid.initial
+#print axioms FormalDerivativeCollatz.Coupling.RelayGrid.same_cut
+#print axioms FormalDerivativeCollatz.Coupling.RelayGrid.spaced
+#print axioms FormalDerivativeCollatz.Coupling.failure_separated_family
