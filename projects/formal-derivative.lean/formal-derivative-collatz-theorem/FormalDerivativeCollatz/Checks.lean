@@ -1624,3 +1624,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.repeat_odd_fork_gap
 #print axioms FormalDerivativeCollatz.Coupling.escape_iff_odd_fork
 #print axioms FormalDerivativeCollatz.Coupling.no_escape_iff_odd_fork
+#print axioms FormalDerivativeCollatz.Coupling.ForwardSpine.iter
+#print axioms FormalDerivativeCollatz.Coupling.FirstEntry.unique
+#print axioms FormalDerivativeCollatz.Coupling.FirstEntry.shift
+#print axioms FormalDerivativeCollatz.Coupling.FirstEntry.decode

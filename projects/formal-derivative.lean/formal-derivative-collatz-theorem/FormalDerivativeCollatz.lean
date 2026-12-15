@@ -495,3 +495,4 @@ import FormalDerivativeCollatz.CoupledSlopeBudget
 import FormalDerivativeCollatz.CoupledSlopeFork
 import FormalDerivativeCollatz.CoupledSlopeReturn
 import FormalDerivativeCollatz.CoupledSlopeAlternative
+import FormalDerivativeCollatz.CoupledTreeEntry
