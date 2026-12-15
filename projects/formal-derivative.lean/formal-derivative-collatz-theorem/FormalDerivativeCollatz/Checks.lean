@@ -1360,3 +1360,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.bridge_room
 #print axioms FormalDerivativeCollatz.Coupling.bridge_input_bound
 #print axioms FormalDerivativeCollatz.Coupling.bridge_envelope
+#print axioms FormalDerivativeCollatz.Coupling.word_to_target
