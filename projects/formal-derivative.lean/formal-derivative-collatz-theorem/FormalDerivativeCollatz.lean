@@ -502,3 +502,4 @@ import FormalDerivativeCollatz.CoupledTreeSpine
 import FormalDerivativeCollatz.CoupledTreeWeight
 import FormalDerivativeCollatz.CoupledTreeCycle
 import FormalDerivativeCollatz.CoupledTreeRatio
+import FormalDerivativeCollatz.CoupledTreeCriterion

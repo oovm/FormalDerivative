@@ -1646,3 +1646,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_le
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_sum
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_summable
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_iff_escape
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_forkMass
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_one
