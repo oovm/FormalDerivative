@@ -579,3 +579,4 @@ import FormalDerivativeCollatz.CoupledGapBound
 import FormalDerivativeCollatz.CoupledGapCut
 import FormalDerivativeCollatz.CoupledCrestReserve
 import FormalDerivativeCollatz.CoupledKeptCrest
+import FormalDerivativeCollatz.CoupledKeptWindow

@@ -1919,3 +1919,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.keptCrest_erase
 #print axioms FormalDerivativeCollatz.Coupling.miss_keptCrest_budget
 #print axioms FormalDerivativeCollatz.Coupling.miss_keptCrest
+#print axioms FormalDerivativeCollatz.Coupling.keptCrest_split
+#print axioms FormalDerivativeCollatz.Coupling.miss_keptInner_window
