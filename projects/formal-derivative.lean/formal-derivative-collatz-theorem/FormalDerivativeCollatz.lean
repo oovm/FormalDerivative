@@ -298,3 +298,4 @@ import FormalDerivativeCollatz.CoupledTail
 import FormalDerivativeCollatz.CoupledFees
 import FormalDerivativeCollatz.CoupledReserve
 import FormalDerivativeCollatz.CoupledAccount
+import FormalDerivativeCollatz.CoupledUpper

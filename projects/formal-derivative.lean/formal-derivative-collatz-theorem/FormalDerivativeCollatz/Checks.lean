@@ -1024,3 +1024,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.roof_curve
 #print axioms FormalDerivativeCollatz.Coupling.account_bound
 #print axioms FormalDerivativeCollatz.Coupling.account_drop
+#print axioms FormalDerivativeCollatz.Coupling.budget_bounds
+#print axioms FormalDerivativeCollatz.Coupling.budget_drop
+#print axioms FormalDerivativeCollatz.Coupling.visit_bound
+#print axioms FormalDerivativeCollatz.Coupling.visits_sqrt
+#print axioms FormalDerivativeCollatz.Coupling.survival_upper
