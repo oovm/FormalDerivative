@@ -1323,3 +1323,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.grid_log_exclusion
 #print axioms FormalDerivativeCollatz.Coupling.grid_distance_exclusion
 #print axioms FormalDerivativeCollatz.Coupling.no_contact_of_gap
+#print axioms FormalDerivativeCollatz.Coupling.edge_transmits_hit
+#print axioms FormalDerivativeCollatz.Coupling.independent_unmerged_bound
+#print axioms FormalDerivativeCollatz.Coupling.highContact_symm
+#print axioms FormalDerivativeCollatz.Coupling.no_packing_few_late
