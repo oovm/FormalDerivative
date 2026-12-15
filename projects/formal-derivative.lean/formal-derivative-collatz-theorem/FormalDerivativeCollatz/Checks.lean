@@ -1261,3 +1261,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.octave_cut
 #print axioms FormalDerivativeCollatz.Coupling.relay_adjacent_cut
 #print axioms FormalDerivativeCollatz.Coupling.octave_cut_all
+#print axioms FormalDerivativeCollatz.Coupling.relay_label_bound
+#print axioms FormalDerivativeCollatz.Coupling.PhaseCut.tag
+#print axioms FormalDerivativeCollatz.Coupling.phase_cut_sync
