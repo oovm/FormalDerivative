@@ -1577,3 +1577,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.competitive_source_bound
 #print axioms FormalDerivativeCollatz.Coupling.injective_meet_lag
 #print axioms FormalDerivativeCollatz.Coupling.competitive_common_suffix
+#print axioms FormalDerivativeCollatz.Coupling.even_inputs_unbounded
+#print axioms FormalDerivativeCollatz.Coupling.competitive_even_inputs

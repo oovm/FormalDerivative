@@ -479,3 +479,4 @@ import FormalDerivativeCollatz.CoupledSlopeProducts
 import FormalDerivativeCollatz.CoupledSlopeTargets
 import FormalDerivativeCollatz.CoupledSlopeExample
 import FormalDerivativeCollatz.CoupledSlopeSuffix
+import FormalDerivativeCollatz.CoupledSlopeEven
