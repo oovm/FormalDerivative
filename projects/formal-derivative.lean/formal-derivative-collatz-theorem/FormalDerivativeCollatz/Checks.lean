@@ -1915,3 +1915,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.miss_oddTail_reserve
 #print axioms FormalDerivativeCollatz.Coupling.miss_runCharge_reserve
 #print axioms FormalDerivativeCollatz.Coupling.miss_crestPay_reserve
+#print axioms FormalDerivativeCollatz.Coupling.keptCrest_step
+#print axioms FormalDerivativeCollatz.Coupling.keptCrest_erase
+#print axioms FormalDerivativeCollatz.Coupling.miss_keptCrest_budget
+#print axioms FormalDerivativeCollatz.Coupling.miss_keptCrest
