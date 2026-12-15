@@ -1780,3 +1780,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.one_even_section
 #print axioms FormalDerivativeCollatz.Coupling.one_even_clocks
 #print axioms FormalDerivativeCollatz.Coupling.section_run_any_future
+#print axioms FormalDerivativeCollatz.Coupling.FastSection.mod_three
+#print axioms FormalDerivativeCollatz.Coupling.FastSection.next_odd
+#print axioms FormalDerivativeCollatz.Coupling.section_run_divides
+#print axioms FormalDerivativeCollatz.Coupling.section_run_height
