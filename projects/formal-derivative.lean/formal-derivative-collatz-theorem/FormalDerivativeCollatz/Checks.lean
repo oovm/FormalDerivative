@@ -1315,3 +1315,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.long_opposite
 #print axioms FormalDerivativeCollatz.Coupling.long_equal_time
 #print axioms FormalDerivativeCollatz.Coupling.long_readings
+#print axioms FormalDerivativeCollatz.Coupling.trial_long
+#print axioms FormalDerivativeCollatz.Coupling.trial_injective
+#print axioms FormalDerivativeCollatz.Coupling.trial_interval
+#print axioms FormalDerivativeCollatz.Coupling.trial_packing
+#print axioms FormalDerivativeCollatz.Coupling.no_packing_requires_time
