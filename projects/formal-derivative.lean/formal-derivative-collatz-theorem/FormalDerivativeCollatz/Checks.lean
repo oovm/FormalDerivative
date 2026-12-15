@@ -1294,3 +1294,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.target_label_bounds
 #print axioms FormalDerivativeCollatz.Coupling.target_cut_position
 #print axioms FormalDerivativeCollatz.Coupling.place_target_cut
+#print axioms FormalDerivativeCollatz.Coupling.target_label_spacing
+#print axioms FormalDerivativeCollatz.Coupling.TargetCut.colors
+#print axioms FormalDerivativeCollatz.Coupling.TargetCut.excludes
+#print axioms FormalDerivativeCollatz.Coupling.TargetCut.same

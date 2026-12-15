@@ -367,3 +367,4 @@ import FormalDerivativeCollatz.CoupledRelayScale
 import FormalDerivativeCollatz.CoupledRelayFamily
 import FormalDerivativeCollatz.CoupledTargetMesh
 import FormalDerivativeCollatz.CoupledTargetBlock
+import FormalDerivativeCollatz.CoupledTargetSeparation
