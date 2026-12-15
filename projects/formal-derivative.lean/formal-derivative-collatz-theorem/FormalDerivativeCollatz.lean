@@ -282,3 +282,4 @@ import FormalDerivativeCollatz.FirstOneShadow
 import FormalDerivativeCollatz.FirstOneWindows
 import FormalDerivativeCollatz.TernaryOrder
 import FormalDerivativeCollatz.TerminalAbove
+import FormalDerivativeCollatz.TerminalDigit

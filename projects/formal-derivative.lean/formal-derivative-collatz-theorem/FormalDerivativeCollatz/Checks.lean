@@ -966,3 +966,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.terminal_above_iff
 #print axioms FormalDerivativeCollatz.TerminalAbove.later_iff
 #print axioms FormalDerivativeCollatz.least_terminal_above
+#print axioms FormalDerivativeCollatz.least_terminal_exists
+#print axioms FormalDerivativeCollatz.terminal_digit_test
+#print axioms FormalDerivativeCollatz.least_terminal_digit
