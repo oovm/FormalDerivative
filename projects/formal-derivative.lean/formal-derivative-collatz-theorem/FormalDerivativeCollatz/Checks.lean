@@ -1650,3 +1650,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_iff_escape
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_forkMass
 #print axioms FormalDerivativeCollatz.Coupling.forkMass_one
+#print axioms FormalDerivativeCollatz.Coupling.fork_cycle_gate
+#print axioms FormalDerivativeCollatz.Coupling.orbit_gate_unique
+#print axioms FormalDerivativeCollatz.Coupling.orbit_fork_exception
