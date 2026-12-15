@@ -1341,3 +1341,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.BranchPoint.location
 #print axioms FormalDerivativeCollatz.Coupling.BranchPoint.hit
 #print axioms FormalDerivativeCollatz.Coupling.BranchPoint.delay
+#print axioms FormalDerivativeCollatz.Coupling.BranchPoint.spacing
+#print axioms FormalDerivativeCollatz.Coupling.BranchPoint.no_contact
