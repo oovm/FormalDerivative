@@ -1461,3 +1461,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.run_balance
 #print axioms FormalDerivativeCollatz.Coupling.balanced_run_endpoint
 #print axioms FormalDerivativeCollatz.Coupling.run_floor
+#print axioms FormalDerivativeCollatz.Coupling.gain_depth
+#print axioms FormalDerivativeCollatz.Coupling.balanced_gain
