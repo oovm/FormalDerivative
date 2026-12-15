@@ -1908,3 +1908,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gapOffset_join
 #print axioms FormalDerivativeCollatz.Coupling.gapOffset_majorant
 #print axioms FormalDerivativeCollatz.Coupling.gapOffset_bound
+#print axioms FormalDerivativeCollatz.Coupling.oddTail_restart
+#print axioms FormalDerivativeCollatz.Coupling.runTotal_restart
+#print axioms FormalDerivativeCollatz.Coupling.runTotal_even_cut
+#print axioms FormalDerivativeCollatz.Coupling.gapOffset_after_cut
