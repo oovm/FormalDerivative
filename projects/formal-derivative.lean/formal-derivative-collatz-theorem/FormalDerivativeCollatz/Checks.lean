@@ -1899,3 +1899,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.miss_innerCrest
 #print axioms FormalDerivativeCollatz.Coupling.miss_innerCrest_window
 #print axioms FormalDerivativeCollatz.Coupling.miss_innerCrest_visit
+#print axioms FormalDerivativeCollatz.Coupling.runTotal_step
+#print axioms FormalDerivativeCollatz.Coupling.gapOffset_identity
+#print axioms FormalDerivativeCollatz.Coupling.gapOffset_zero_of_odd
+#print axioms FormalDerivativeCollatz.Coupling.crestPay_le_runCharge
+#print axioms FormalDerivativeCollatz.Coupling.crestSum_le_runTotal
+#print axioms FormalDerivativeCollatz.Coupling.runTotal_disjoint
+#print axioms FormalDerivativeCollatz.Coupling.gapOffset_join
