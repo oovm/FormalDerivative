@@ -522,3 +522,4 @@ import FormalDerivativeCollatz.CoupledSpectrumFork
 import FormalDerivativeCollatz.CoupledSpectrumWeight
 import FormalDerivativeCollatz.CoupledSpectrumOrbit
 import FormalDerivativeCollatz.CoupledSpectrumCriterion
+import FormalDerivativeCollatz.CoupledSpectrumRank

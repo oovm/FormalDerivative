@@ -1699,3 +1699,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.orbit_spectrum_summable
 #print axioms FormalDerivativeCollatz.Coupling.orbit_spectrum_iff
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_spectrum
+#print axioms FormalDerivativeCollatz.Coupling.earlierSources_mem
+#print axioms FormalDerivativeCollatz.Coupling.earlierSources_lt
+#print axioms FormalDerivativeCollatz.Coupling.fixed_rank_distinct
