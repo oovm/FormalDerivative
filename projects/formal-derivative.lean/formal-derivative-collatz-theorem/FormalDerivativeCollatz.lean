@@ -451,3 +451,4 @@ import FormalDerivativeCollatz.CoupledShadowAlign
 import FormalDerivativeCollatz.CoupledShadowWitness
 import FormalDerivativeCollatz.CoupledShadowPhase
 import FormalDerivativeCollatz.CoupledShadowTwo
+import FormalDerivativeCollatz.CoupledShadowOutside

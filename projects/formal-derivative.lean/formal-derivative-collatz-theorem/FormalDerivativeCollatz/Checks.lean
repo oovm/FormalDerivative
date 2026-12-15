@@ -1509,3 +1509,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.five_floor
 #print axioms FormalDerivativeCollatz.Coupling.five_late
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.two_extra
+#print axioms FormalDerivativeCollatz.Coupling.shadow_before
+#print axioms FormalDerivativeCollatz.Coupling.shadow_outside_growth
