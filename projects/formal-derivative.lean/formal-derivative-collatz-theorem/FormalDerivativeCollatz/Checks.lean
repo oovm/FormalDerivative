@@ -1209,3 +1209,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.mergeMass_bound
 #print axioms FormalDerivativeCollatz.Coupling.mergeFiber_bound
 #print axioms FormalDerivativeCollatz.Coupling.mergeFiber_square
+#print axioms FormalDerivativeCollatz.Coupling.pack_reads
