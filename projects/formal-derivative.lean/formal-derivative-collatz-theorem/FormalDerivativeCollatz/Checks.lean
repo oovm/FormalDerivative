@@ -1592,3 +1592,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.source_bound
 #print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.same_slot
 #print axioms FormalDerivativeCollatz.Coupling.fresh_competition_count
+#print axioms FormalDerivativeCollatz.Coupling.return_gain_nonpos
+#print axioms FormalDerivativeCollatz.Coupling.earlier_arrival_gain
+#print axioms FormalDerivativeCollatz.Coupling.endpoint_gain_max
