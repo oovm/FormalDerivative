@@ -1603,3 +1603,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.escape_eventually_tight
 #print axioms FormalDerivativeCollatz.Coupling.escape_iff_bestClock
 #print axioms FormalDerivativeCollatz.Coupling.escape_iff_eventually_tight
+#print axioms FormalDerivativeCollatz.Coupling.advantage_mono
+#print axioms FormalDerivativeCollatz.Coupling.advantage_nonneg
+#print axioms FormalDerivativeCollatz.Coupling.advantage_source
+#print axioms FormalDerivativeCollatz.Coupling.strict_step_fresh
