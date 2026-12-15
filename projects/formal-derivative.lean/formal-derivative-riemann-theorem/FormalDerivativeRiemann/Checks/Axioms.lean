@@ -3040,6 +3040,10 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.cutBound_iff_intervals
 #print axioms FormalDerivativeRiemann.Dedekind.strip_bounds_of_cutBound
 #print axioms FormalDerivativeRiemann.Dedekind.critical_line_of_cutBound
+#print axioms FormalDerivativeElementary.prime_in_log_unit
+#print axioms FormalDerivativeElementary.prime_log_bracket
+#print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_prime_bracket
+#print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_prime_pair
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_zero
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_summable
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_split
