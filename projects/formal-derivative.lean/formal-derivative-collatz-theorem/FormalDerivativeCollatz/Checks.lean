@@ -2011,3 +2011,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ternary_drift
 #print axioms FormalDerivativeCollatz.Coupling.ternary_log_gap
 #print axioms FormalDerivativeCollatz.Coupling.ternary_turn_gap
+#print axioms FormalDerivativeCollatz.Coupling.ternary_cut_unique
+#print axioms FormalDerivativeCollatz.Coupling.ternary_crossing_count
+#print axioms FormalDerivativeCollatz.Coupling.ternary_replay
