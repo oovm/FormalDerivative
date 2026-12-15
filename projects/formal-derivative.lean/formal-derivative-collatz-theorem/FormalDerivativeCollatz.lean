@@ -274,3 +274,4 @@ import FormalDerivativeCollatz.SlopeCrowding
 import FormalDerivativeCollatz.SlopeExcursions
 import FormalDerivativeCollatz.TwoSidedWindow
 import FormalDerivativeCollatz.WindowSlope
+import FormalDerivativeCollatz.WindowEscape
