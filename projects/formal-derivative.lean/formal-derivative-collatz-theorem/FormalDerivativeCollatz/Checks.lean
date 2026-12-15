@@ -1057,3 +1057,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.separation_step
 #print axioms FormalDerivativeCollatz.Coupling.mass_grows
 #print axioms FormalDerivativeCollatz.Coupling.cubic_mass
+#print axioms FormalDerivativeCollatz.Coupling.centered_count
+#print axioms FormalDerivativeCollatz.Coupling.square_total
+#print axioms FormalDerivativeCollatz.Coupling.square_le_mass
+#print axioms FormalDerivativeCollatz.Coupling.mass_le_survival
