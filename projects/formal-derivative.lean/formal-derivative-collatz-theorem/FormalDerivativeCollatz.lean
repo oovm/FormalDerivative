@@ -283,3 +283,4 @@ import FormalDerivativeCollatz.FirstOneWindows
 import FormalDerivativeCollatz.TernaryOrder
 import FormalDerivativeCollatz.TerminalAbove
 import FormalDerivativeCollatz.TerminalDigit
+import FormalDerivativeCollatz.TerminalCut
