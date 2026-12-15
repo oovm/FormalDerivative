@@ -1449,3 +1449,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.separated_visit
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.consecutive_visit
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.separated_clock
+#print axioms FormalDerivativeCollatz.Coupling.turn_digit
+#print axioms FormalDerivativeCollatz.Coupling.ternary_period_exact
