@@ -3030,6 +3030,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeElementary.normalWindow_signed_interval
 #print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_near_right_zero
 #print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_near_strip_zero
+#print axioms FormalDerivativeElementary.integral_event_interval
+#print axioms FormalDerivativeRiemann.Dedekind.deficitPrime_of_window
+#print axioms FormalDerivativeRiemann.Dedekind.deficit_falls_between_exits
+#print axioms FormalDerivativeRiemann.Dedekind.deficit_rises_between_entries
+#print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_events
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_zero
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_summable
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_split
