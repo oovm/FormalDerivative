@@ -1327,3 +1327,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.independent_unmerged_bound
 #print axioms FormalDerivativeCollatz.Coupling.highContact_symm
 #print axioms FormalDerivativeCollatz.Coupling.no_packing_few_late
+#print axioms FormalDerivativeCollatz.Coupling.ordinary_implies_byTick
+#print axioms FormalDerivativeCollatz.Coupling.adjacent_hit_tree
+#print axioms FormalDerivativeCollatz.Coupling.left_early_floor
