@@ -1201,3 +1201,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.distinct_row_words
 #print axioms FormalDerivativeCollatz.Coupling.distinct_middle_words
 #print axioms FormalDerivativeCollatz.Coupling.two_row_collision
+#print axioms FormalDerivativeCollatz.Coupling.mergeWeight_bounds
+#print axioms FormalDerivativeCollatz.Coupling.mergeWeight_step
+#print axioms FormalDerivativeCollatz.Coupling.mergeParent_cases
+#print axioms FormalDerivativeCollatz.Coupling.merge_weight_sqrt
