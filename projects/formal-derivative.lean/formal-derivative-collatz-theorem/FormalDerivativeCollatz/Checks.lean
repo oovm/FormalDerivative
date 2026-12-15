@@ -951,3 +951,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.two_sided_window_count
 #print axioms FormalDerivativeCollatz.window_of_slope_steps
 #print axioms FormalDerivativeCollatz.escape_window_tail
+#print axioms FormalDerivativeCollatz.slope_grid_upper
+#print axioms FormalDerivativeCollatz.window_inside_gain
