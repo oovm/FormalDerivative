@@ -1983,3 +1983,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_clock_path
 #print axioms FormalDerivativeCollatz.Coupling.tile_dip_tail
 #print axioms FormalDerivativeCollatz.Coupling.tile_high_window
+#print axioms FormalDerivativeCollatz.Coupling.tile_minor_bound
+#print axioms FormalDerivativeCollatz.Coupling.tile_tail_transport
+#print axioms FormalDerivativeCollatz.Coupling.tile_no_small_reconstruction
