@@ -582,3 +582,4 @@ import FormalDerivativeCollatz.CoupledKeptCrest
 import FormalDerivativeCollatz.CoupledKeptWindow
 import FormalDerivativeCollatz.CoupledLagPairs
 import FormalDerivativeCollatz.CoupledLagOffset
+import FormalDerivativeCollatz.CoupledLagSplit

@@ -1927,3 +1927,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lagPairs_suffix_score
 #print axioms FormalDerivativeCollatz.Coupling.fineOffset_dominant_suffix
 #print axioms FormalDerivativeCollatz.Coupling.fineOffset_lag_bound
+#print axioms FormalDerivativeCollatz.Coupling.lagSplit_count
+#print axioms FormalDerivativeCollatz.Coupling.miss_lag_odd_floor
+#print axioms FormalDerivativeCollatz.Coupling.miss_lagSplit_residual
