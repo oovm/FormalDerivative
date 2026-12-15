@@ -413,3 +413,4 @@ import FormalDerivativeCollatz.CoupledTernaryRemainder
 import FormalDerivativeCollatz.CoupledTernaryCompare
 import FormalDerivativeCollatz.CoupledTernaryDelay
 import FormalDerivativeCollatz.CoupledTernaryExample
+import FormalDerivativeCollatz.CoupledMixedSuffix

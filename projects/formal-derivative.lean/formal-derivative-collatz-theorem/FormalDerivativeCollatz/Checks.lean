@@ -1416,3 +1416,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ternary_no_smaller
 #print axioms FormalDerivativeCollatz.Coupling.small_run_targets
 #print axioms FormalDerivativeCollatz.Coupling.no_run_before_descent_27
+#print axioms FormalDerivativeCollatz.Coupling.offset_below_odd
+#print axioms FormalDerivativeCollatz.Coupling.strict_block_endpoint
+#print axioms FormalDerivativeCollatz.Coupling.suffix_comparison
