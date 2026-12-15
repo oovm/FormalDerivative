@@ -1115,3 +1115,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pair_three_two
 #print axioms FormalDerivativeCollatz.Coupling.pair_three_zero
 #print axioms FormalDerivativeCollatz.Coupling.pair_three_one
+#print axioms FormalDerivativeCollatz.Coupling.pair_scale
+#print axioms FormalDerivativeCollatz.Coupling.pair_to_triple
