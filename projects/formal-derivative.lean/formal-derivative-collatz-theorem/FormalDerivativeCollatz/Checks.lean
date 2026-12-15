@@ -1686,3 +1686,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.DistinctEntries.sources
 #print axioms FormalDerivativeCollatz.Coupling.prefix_odds_le
 #print axioms FormalDerivativeCollatz.Coupling.spectrum_card
+#print axioms FormalDerivativeCollatz.Coupling.clock_label_bound
+#print axioms FormalDerivativeCollatz.Coupling.spectrum_power
