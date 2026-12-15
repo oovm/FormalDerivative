@@ -1414,3 +1414,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ternary_run_compare
 #print axioms FormalDerivativeCollatz.Coupling.ternary_run_delay
 #print axioms FormalDerivativeCollatz.Coupling.ternary_no_smaller
+#print axioms FormalDerivativeCollatz.Coupling.small_run_targets
+#print axioms FormalDerivativeCollatz.Coupling.no_run_before_descent_27
