@@ -1520,3 +1520,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.fresh_two_family
 #print axioms FormalDerivativeCollatz.Coupling.fresh_two_iff
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.fresh_two_height
+#print axioms FormalDerivativeCollatz.Coupling.fresh_two_dominated
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.no_fresh_two
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.fresh_two_previous
