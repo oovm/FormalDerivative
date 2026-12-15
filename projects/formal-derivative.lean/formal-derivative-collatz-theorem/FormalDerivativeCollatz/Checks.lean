@@ -1091,3 +1091,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.first_bridge
 #print axioms FormalDerivativeCollatz.Coupling.second_bridge
 #print axioms FormalDerivativeCollatz.Coupling.last_bridge
+#print axioms FormalDerivativeCollatz.Coupling.outward_six
+#print axioms FormalDerivativeCollatz.Coupling.larger_outward
+#print axioms FormalDerivativeCollatz.Coupling.crossing_outward
+#print axioms FormalDerivativeCollatz.Coupling.collatz_iff_empty_bands
