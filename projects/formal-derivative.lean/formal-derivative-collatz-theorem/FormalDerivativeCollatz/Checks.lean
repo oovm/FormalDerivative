@@ -1675,3 +1675,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.originMin_spec
 #print axioms FormalDerivativeCollatz.Coupling.originMin_path
 #print axioms FormalDerivativeCollatz.Coupling.originMin_sandwich
+#print axioms FormalDerivativeCollatz.Coupling.originMin_fork_inj
+#print axioms FormalDerivativeCollatz.Coupling.originMin_fork_tendsto
+#print axioms FormalDerivativeCollatz.Coupling.originMin_error_tendsto
+#print axioms FormalDerivativeCollatz.Coupling.originMin_ratio_tendsto
