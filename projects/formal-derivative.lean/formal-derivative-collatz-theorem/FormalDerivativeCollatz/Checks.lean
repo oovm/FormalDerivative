@@ -1529,3 +1529,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.root_phase
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_cut
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_lower
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_four

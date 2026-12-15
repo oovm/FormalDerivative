@@ -460,3 +460,4 @@ import FormalDerivativeCollatz.CoupledShadowDominance
 import FormalDerivativeCollatz.CoupledRootCut
 import FormalDerivativeCollatz.CoupledRootPhase
 import FormalDerivativeCollatz.CoupledRootThreshold
+import FormalDerivativeCollatz.CoupledRootFour
