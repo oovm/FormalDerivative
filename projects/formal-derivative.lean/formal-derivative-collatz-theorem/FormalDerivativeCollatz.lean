@@ -528,3 +528,4 @@ import FormalDerivativeCollatz.CoupledSpectrumSparse
 import FormalDerivativeCollatz.CoupledSpectrumDiscount
 import FormalDerivativeCollatz.CoupledSpectrumAll
 import FormalDerivativeCollatz.CoupledSpectrumThreshold
+import FormalDerivativeCollatz.CoupledSpectrumClass

@@ -1710,3 +1710,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.all_rank_summable
 #print axioms FormalDerivativeCollatz.Coupling.entry_rank_le
 #print axioms FormalDerivativeCollatz.Coupling.all_rank_iff
+#print axioms FormalDerivativeCollatz.Coupling.CoHit.refl
+#print axioms FormalDerivativeCollatz.Coupling.CoHit.symm
+#print axioms FormalDerivativeCollatz.Coupling.CoHit.trans
+#print axioms FormalDerivativeCollatz.Coupling.classRoot_mem
+#print axioms FormalDerivativeCollatz.Coupling.CoHit.root_eq
+#print axioms FormalDerivativeCollatz.Coupling.tail_spine_exists
