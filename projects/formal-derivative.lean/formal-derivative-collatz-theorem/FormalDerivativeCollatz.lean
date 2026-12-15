@@ -306,3 +306,4 @@ import FormalDerivativeCollatz.CoupledWindows
 import FormalDerivativeCollatz.CoupledMajority
 import FormalDerivativeCollatz.CoupledMoments
 import FormalDerivativeCollatz.CoupledVariance
+import FormalDerivativeCollatz.CoupledThreshold

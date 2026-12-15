@@ -1061,3 +1061,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.square_total
 #print axioms FormalDerivativeCollatz.Coupling.square_le_mass
 #print axioms FormalDerivativeCollatz.Coupling.mass_le_survival
+#print axioms FormalDerivativeCollatz.Coupling.normalized_mass
+#print axioms FormalDerivativeCollatz.Coupling.early_variance_bound
+#print axioms FormalDerivativeCollatz.Coupling.shift_lower
+#print axioms FormalDerivativeCollatz.Coupling.local_lower
