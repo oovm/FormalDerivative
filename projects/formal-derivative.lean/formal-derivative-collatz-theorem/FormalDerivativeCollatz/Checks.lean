@@ -1071,3 +1071,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.future_majority
 #print axioms FormalDerivativeCollatz.Coupling.color_majority
 #print axioms FormalDerivativeCollatz.Coupling.permanent_bound
+#print axioms FormalDerivativeCollatz.Coupling.dissent_sample
+#print axioms FormalDerivativeCollatz.Coupling.dyadic_color
+#print axioms FormalDerivativeCollatz.Coupling.triple_dissent
+#print axioms FormalDerivativeCollatz.Coupling.triple_obstruction
