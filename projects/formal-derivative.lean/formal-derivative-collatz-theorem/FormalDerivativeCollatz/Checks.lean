@@ -1353,3 +1353,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.affine_word_bijective
 #print axioms FormalDerivativeCollatz.Coupling.inputWord_lift
 #print axioms FormalDerivativeCollatz.Coupling.complementary_count
+#print axioms FormalDerivativeCollatz.Coupling.shifted_word_lift
+#print axioms FormalDerivativeCollatz.Coupling.balanced_word
