@@ -599,3 +599,4 @@ import FormalDerivativeCollatz.CoupledTilePivot
 import FormalDerivativeCollatz.CoupledTileFlow
 import FormalDerivativeCollatz.CoupledTileHigh
 import FormalDerivativeCollatz.CoupledTileStable
+import FormalDerivativeCollatz.CoupledTileLabels

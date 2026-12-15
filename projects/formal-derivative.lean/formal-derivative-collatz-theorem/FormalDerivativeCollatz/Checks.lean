@@ -1986,3 +1986,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_minor_bound
 #print axioms FormalDerivativeCollatz.Coupling.tile_tail_transport
 #print axioms FormalDerivativeCollatz.Coupling.tile_no_small_reconstruction
+#print axioms FormalDerivativeCollatz.Coupling.tile_dyadic_hits
+#print axioms FormalDerivativeCollatz.Coupling.tile_label_offset
+#print axioms FormalDerivativeCollatz.Coupling.tile_label_correction
