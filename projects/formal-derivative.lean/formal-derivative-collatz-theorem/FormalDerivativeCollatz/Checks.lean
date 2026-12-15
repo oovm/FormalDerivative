@@ -1586,3 +1586,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.sparse_even_height
 #print axioms FormalDerivativeCollatz.Coupling.competitive_height
 #print axioms FormalDerivativeCollatz.Coupling.competitive_root_height
+#print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.simple
+#print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.reverse_order
+#print axioms FormalDerivativeCollatz.Coupling.no_three_fresh
