@@ -1170,3 +1170,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.side_clock_band
 #print axioms FormalDerivativeCollatz.Coupling.high_middle_low_loss
 #print axioms FormalDerivativeCollatz.Coupling.high_middle_count
+#print axioms FormalDerivativeCollatz.Coupling.fine_first_of_hit
+#print axioms FormalDerivativeCollatz.Coupling.first_power
+#print axioms FormalDerivativeCollatz.Coupling.first_four_lift
+#print axioms FormalDerivativeCollatz.Coupling.extreme_family
+#print axioms FormalDerivativeCollatz.Coupling.high_at_first

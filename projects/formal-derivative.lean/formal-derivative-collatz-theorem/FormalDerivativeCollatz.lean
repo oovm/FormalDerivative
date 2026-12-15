@@ -329,3 +329,4 @@ import FormalDerivativeCollatz.CoupledSharp
 import FormalDerivativeCollatz.CoupledMiddleLoss
 import FormalDerivativeCollatz.CoupledLossCount
 import FormalDerivativeCollatz.CoupledHighMiddle
+import FormalDerivativeCollatz.CoupledMiddleFirst
