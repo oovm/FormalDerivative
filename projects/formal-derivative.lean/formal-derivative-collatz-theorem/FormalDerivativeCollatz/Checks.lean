@@ -976,3 +976,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.joint_le
 #print axioms FormalDerivativeCollatz.Coupling.joint_spec
 #print axioms FormalDerivativeCollatz.Coupling.joint_delay
+#print axioms FormalDerivativeCollatz.Coupling.scale_pos
+#print axioms FormalDerivativeCollatz.Coupling.scale_succ
+#print axioms FormalDerivativeCollatz.Coupling.size_nonneg
+#print axioms FormalDerivativeCollatz.Coupling.size_sq
+#print axioms FormalDerivativeCollatz.Coupling.weight_drift
