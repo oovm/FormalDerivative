@@ -1569,3 +1569,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.products
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.time_min
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.odd_max
+#print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.all_odd_bound
+#print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.root_bound
+#print axioms FormalDerivativeCollatz.Coupling.root_shadow_parameters
