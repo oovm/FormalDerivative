@@ -1320,3 +1320,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.trial_interval
 #print axioms FormalDerivativeCollatz.Coupling.trial_packing
 #print axioms FormalDerivativeCollatz.Coupling.no_packing_requires_time
+#print axioms FormalDerivativeCollatz.Coupling.grid_log_exclusion
+#print axioms FormalDerivativeCollatz.Coupling.grid_distance_exclusion
+#print axioms FormalDerivativeCollatz.Coupling.no_contact_of_gap

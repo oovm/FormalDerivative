@@ -374,3 +374,4 @@ import FormalDerivativeCollatz.CoupledTargetPacking
 import FormalDerivativeCollatz.CoupledTargetCriterion
 import FormalDerivativeCollatz.CoupledPackingParity
 import FormalDerivativeCollatz.CoupledPackingScale
+import FormalDerivativeCollatz.CoupledContactGap
