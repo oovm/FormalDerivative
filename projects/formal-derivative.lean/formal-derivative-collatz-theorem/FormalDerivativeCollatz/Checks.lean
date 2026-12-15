@@ -1845,3 +1845,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.exitRoot_iff_factor
 #print axioms FormalDerivativeCollatz.Coupling.SectionExit.not_seven
 #print axioms FormalDerivativeCollatz.Coupling.exitRoot_pair_of_residue
+#print axioms FormalDerivativeCollatz.Coupling.sectionExit_long_history
+#print axioms FormalDerivativeCollatz.Coupling.exitRoot_pair_band
+#print axioms FormalDerivativeCollatz.Coupling.exitRoot_pair_chain

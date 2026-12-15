@@ -564,3 +564,4 @@ import FormalDerivativeCollatz.CoupledExitTwin
 import FormalDerivativeCollatz.CoupledExitPairs
 import FormalDerivativeCollatz.CoupledExitRoot
 import FormalDerivativeCollatz.CoupledExitInverse
+import FormalDerivativeCollatz.CoupledExitRootPairs

@@ -7,6 +7,23 @@ set_option autoImplicit false
 
 set_option maxHeartbeats 1200000
 
+/-- 平移后含一层额外三因子，倒退 m 个奇步得到与三互素的真实来源。 -/
+theorem sectionExit_long_history {m j y r : ℕ} (hm : 4*j < m) (hd : 5 ≤ m+j)
+    (hr : 0 < r) (hb : 3*r < 3^j) (hy : 2*y+1 = 3^m*(3*r)) :
+    SectionExit y ∧ 2*y+1 < 3^(m+j) := by
+  have hu : 2*y+1 < 3^(m+j) := by
+    rw [hy,pow_add]
+    exact Nat.mul_lt_mul_of_pos_left hb (by positivity)
+  let u := 2^m*(3*r)-1
+  have heq : u+1 = 2^m*(3*r) :=
+    Nat.sub_add_cancel (Nat.succ_le_of_lt (by positivity : 0 < 2^m*(3*r)))
+  have hmod : u%3 ≠ 0 := by
+    have hd' : 3 ∣ u+1 := by rw [heq]; exact dvd_mul_of_dvd_right (dvd_mul_right _ _) _
+    omega
+  obtain ⟨hz,ho⟩ := shifted_odd_run m heq
+  refine ⟨flexible_of_odd_history (j := j) hmod (by omega : shortcut^[m] u = 2*y)
+    ho (by omega) hm hd,hu⟩
+
 /-- 在同一个高度带同时实现 x 和 3x+1 的出口资格，保留 x 的任意低位。
 两个终点的平移坐标相差三倍，故可以共用同一段全奇历史的长度。 -/
 theorem sectionExit_pair_band (d a j : ℕ) (hj : d+3 ≤ j) :
@@ -37,19 +54,8 @@ theorem sectionExit_pair_band (d a j : ℕ) (hj : d+3 ≤ j) :
     ring
   have make (y r : ℕ) (hr : 0 < r) (hb : 3*r < 3^j) (hy : 2*y+1 = 3^m*(3*r)) :
       SectionExit y ∧ 2*y+1 < 3^(6*j) := by
-    have hu : 2*y+1 < 3^(m+j) := by
-      rw [hy,pow_add]
-      exact Nat.mul_lt_mul_of_pos_left hb (by positivity)
-    let u := 2^m*(3*r)-1
-    have heq : u+1 = 2^m*(3*r) :=
-      Nat.sub_add_cancel (Nat.succ_le_of_lt (by positivity : 0 < 2^m*(3*r)))
-    have hmod : u%3 ≠ 0 := by
-      have hd' : 3 ∣ u+1 := by rw [heq]; exact dvd_mul_of_dvd_right (dvd_mul_right _ _) _
-      omega
-    obtain ⟨hz,ho⟩ := shifted_odd_run m heq
-    refine ⟨flexible_of_odd_history (j := j) hmod (by omega : shortcut^[m] u = 2*y)
-      ho (by omega) hm (by omega),?_⟩
-    rwa [show 6*j = m+j by unfold m; omega]
+    rw [show 6*j = m+j by unfold m; omega]
+    exact sectionExit_long_history hm (by omega) hr hb hy
   obtain ⟨hy,hup⟩ := make (3*x+1) (3*w) (by omega) hs ht
   refine ⟨x,?_,hup,(make x w hp (by omega) he).1,hy,?_⟩
   · rw [he]
