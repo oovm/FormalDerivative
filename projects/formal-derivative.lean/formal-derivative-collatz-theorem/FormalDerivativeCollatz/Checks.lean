@@ -1268,3 +1268,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gridTime_step
 #print axioms FormalDerivativeCollatz.Coupling.grid_interval
 #print axioms FormalDerivativeCollatz.Coupling.grid_cuts
+#print axioms FormalDerivativeCollatz.Coupling.grid_tail
+#print axioms FormalDerivativeCollatz.Coupling.grid_budget
