@@ -1706,3 +1706,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.low_rank_block
 #print axioms FormalDerivativeCollatz.Coupling.low_rank_reciprocal
 #print axioms FormalDerivativeCollatz.Coupling.high_rank_sum
+#print axioms FormalDerivativeCollatz.Coupling.rank_sum
+#print axioms FormalDerivativeCollatz.Coupling.all_rank_summable
