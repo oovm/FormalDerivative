@@ -1912,3 +1912,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.runTotal_restart
 #print axioms FormalDerivativeCollatz.Coupling.runTotal_even_cut
 #print axioms FormalDerivativeCollatz.Coupling.gapOffset_after_cut
+#print axioms FormalDerivativeCollatz.Coupling.miss_oddTail_reserve
+#print axioms FormalDerivativeCollatz.Coupling.miss_runCharge_reserve
+#print axioms FormalDerivativeCollatz.Coupling.miss_crestPay_reserve
