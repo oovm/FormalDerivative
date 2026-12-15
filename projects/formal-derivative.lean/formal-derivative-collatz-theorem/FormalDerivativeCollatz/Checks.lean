@@ -1723,3 +1723,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FirstEntry.derivative_bounds
 #print axioms FormalDerivativeCollatz.Coupling.rank_derivative_iff
 #print axioms FormalDerivativeCollatz.Coupling.log_rank_threshold
+#print axioms FormalDerivativeCollatz.Coupling.terminal_block
+#print axioms FormalDerivativeCollatz.Coupling.terminal_word_transfer
