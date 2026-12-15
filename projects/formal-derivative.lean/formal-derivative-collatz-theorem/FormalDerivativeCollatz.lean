@@ -293,3 +293,4 @@ import FormalDerivativeCollatz.CoupledSurvival
 import FormalDerivativeCollatz.CoupledRows
 import FormalDerivativeCollatz.CoupledCounting
 import FormalDerivativeCollatz.CoupledDensity
+import FormalDerivativeCollatz.CoupledHits

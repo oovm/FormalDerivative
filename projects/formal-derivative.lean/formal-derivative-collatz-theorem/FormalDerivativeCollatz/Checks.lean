@@ -1007,3 +1007,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.synced_density
 #print axioms FormalDerivativeCollatz.Coupling.translated_bound
 #print axioms FormalDerivativeCollatz.Coupling.uniform_sync
+#print axioms FormalDerivativeCollatz.Coupling.sync_clock
+#print axioms FormalDerivativeCollatz.Coupling.no_early_hit
+#print axioms FormalDerivativeCollatz.Coupling.sync_same_hits
+#print axioms FormalDerivativeCollatz.Coupling.uniform_of_sync
+#print axioms FormalDerivativeCollatz.Coupling.uniform_hits
