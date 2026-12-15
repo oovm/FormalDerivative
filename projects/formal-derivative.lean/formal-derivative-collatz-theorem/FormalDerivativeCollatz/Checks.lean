@@ -1273,3 +1273,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.simple_cover
 #print axioms FormalDerivativeCollatz.Coupling.visits_error
 #print axioms FormalDerivativeCollatz.Coupling.visits_of_simple
+#print axioms FormalDerivativeCollatz.Coupling.grid_repeat_budget
+#print axioms FormalDerivativeCollatz.Coupling.GridWindow.error
+#print axioms FormalDerivativeCollatz.Coupling.GridWindow.of_simple
+#print axioms FormalDerivativeCollatz.Coupling.GridWindow.of_hit
