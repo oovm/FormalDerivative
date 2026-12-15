@@ -1940,3 +1940,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lowAnchor_witness
 #print axioms FormalDerivativeCollatz.Coupling.lowAnchor_of_copy
 #print axioms FormalDerivativeCollatz.Coupling.lagWitness_end_bound
+#print axioms FormalDerivativeCollatz.Coupling.pairDelta_return_iff
+#print axioms FormalDerivativeCollatz.Coupling.pairDelta_constant_iff
+#print axioms FormalDerivativeCollatz.Coupling.balancedGap_identity
+#print axioms FormalDerivativeCollatz.Coupling.balancedGap_copy
