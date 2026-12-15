@@ -1192,3 +1192,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.invBand_from_seed
 #print axioms FormalDerivativeCollatz.Coupling.invMass_exists
 #print axioms FormalDerivativeCollatz.Coupling.invBand_supercritical
+#print axioms FormalDerivativeCollatz.Coupling.row_overlap_bound
+#print axioms FormalDerivativeCollatz.Coupling.two_common_rows
