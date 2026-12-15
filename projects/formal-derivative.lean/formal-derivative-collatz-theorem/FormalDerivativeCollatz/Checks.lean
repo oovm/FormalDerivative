@@ -1589,3 +1589,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.simple
 #print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.reverse_order
 #print axioms FormalDerivativeCollatz.Coupling.no_three_fresh
+#print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.source_bound
+#print axioms FormalDerivativeCollatz.Coupling.FreshMeeting.same_slot
+#print axioms FormalDerivativeCollatz.Coupling.fresh_competition_count
