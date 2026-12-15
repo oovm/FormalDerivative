@@ -1251,3 +1251,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.earlySet_card
 #print axioms FormalDerivativeCollatz.Coupling.paired_early_bound
 #print axioms FormalDerivativeCollatz.Coupling.paired_common_bits
+#print axioms FormalDerivativeCollatz.Coupling.separate_scaled_paths
+#print axioms FormalDerivativeCollatz.Coupling.same_column_bounds
+#print axioms FormalDerivativeCollatz.Coupling.separate_column
