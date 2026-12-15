@@ -1463,3 +1463,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.run_floor
 #print axioms FormalDerivativeCollatz.Coupling.gain_depth
 #print axioms FormalDerivativeCollatz.Coupling.balanced_gain
+#print axioms FormalDerivativeCollatz.Coupling.prefix_odd_divisor
+#print axioms FormalDerivativeCollatz.Coupling.prefix_even_divisor
+#print axioms FormalDerivativeCollatz.Coupling.prescribed_run_class
