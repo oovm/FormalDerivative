@@ -296,3 +296,4 @@ import FormalDerivativeCollatz.CoupledDensity
 import FormalDerivativeCollatz.CoupledHits
 import FormalDerivativeCollatz.CoupledTail
 import FormalDerivativeCollatz.CoupledFees
+import FormalDerivativeCollatz.CoupledReserve

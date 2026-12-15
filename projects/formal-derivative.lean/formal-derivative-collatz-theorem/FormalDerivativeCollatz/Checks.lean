@@ -1019,3 +1019,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.joint_fee
 #print axioms FormalDerivativeCollatz.Coupling.fee_budget
 #print axioms FormalDerivativeCollatz.Coupling.charge_budget
+#print axioms FormalDerivativeCollatz.Coupling.visits_drop
+#print axioms FormalDerivativeCollatz.Coupling.reserve_exists
