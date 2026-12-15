@@ -1495,3 +1495,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.one_extra
 #print axioms FormalDerivativeCollatz.Coupling.surplus_cut
 #print axioms FormalDerivativeCollatz.Coupling.surplus_growth
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.surplus
