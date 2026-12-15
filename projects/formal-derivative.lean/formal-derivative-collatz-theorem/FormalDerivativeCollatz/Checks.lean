@@ -1337,3 +1337,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.triple_delayed_meeting
 #print axioms FormalDerivativeCollatz.Coupling.triple_far_from_one
 #print axioms FormalDerivativeCollatz.Coupling.three_hit_tree
+#print axioms FormalDerivativeCollatz.Coupling.branch_set
+#print axioms FormalDerivativeCollatz.Coupling.BranchPoint.location
+#print axioms FormalDerivativeCollatz.Coupling.BranchPoint.hit
+#print axioms FormalDerivativeCollatz.Coupling.BranchPoint.delay
