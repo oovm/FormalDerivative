@@ -1306,3 +1306,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.meshOrder_spec
 #print axioms FormalDerivativeCollatz.Coupling.TargetCut.separate
 #print axioms FormalDerivativeCollatz.Coupling.failure_prescribed_targets
+#print axioms FormalDerivativeCollatz.Coupling.target_integer_interval
+#print axioms FormalDerivativeCollatz.Coupling.failure_edge_packings

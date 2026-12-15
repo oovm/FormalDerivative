@@ -370,3 +370,4 @@ import FormalDerivativeCollatz.CoupledTargetBlock
 import FormalDerivativeCollatz.CoupledTargetSeparation
 import FormalDerivativeCollatz.CoupledTargetOrigin
 import FormalDerivativeCollatz.CoupledTargetFamily
+import FormalDerivativeCollatz.CoupledTargetPacking
