@@ -1481,3 +1481,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_triple
 #print axioms FormalDerivativeCollatz.Coupling.shadow_turns
 #print axioms FormalDerivativeCollatz.Coupling.shadow_prefix
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.minimum
+#print axioms FormalDerivativeCollatz.Coupling.shadow_prefix_minimum
+#print axioms FormalDerivativeCollatz.Coupling.shadow_target_minimum
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.shadow_height
