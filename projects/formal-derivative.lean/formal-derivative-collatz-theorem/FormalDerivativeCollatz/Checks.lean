@@ -1771,3 +1771,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FastSection.residue
 #print axioms FormalDerivativeCollatz.Coupling.sectionInterval_card
 #print axioms FormalDerivativeCollatz.Coupling.sectionInterval_uniform
+#print axioms FormalDerivativeCollatz.Coupling.exactVisits_subset_sectionTimes
+#print axioms FormalDerivativeCollatz.Coupling.miss_sectionTimes
+#print axioms FormalDerivativeCollatz.Coupling.FastSection.gt_two
+#print axioms FormalDerivativeCollatz.Coupling.hitsOne_sectionTimes_bounded
+#print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_sectionTimes_bounded
