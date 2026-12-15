@@ -545,3 +545,4 @@ import FormalDerivativeCollatz.CoupledTernaryCriterion
 import FormalDerivativeCollatz.CoupledTernaryMean
 import FormalDerivativeCollatz.CoupledTernaryScale
 import FormalDerivativeCollatz.CoupledTernaryExact
+import FormalDerivativeCollatz.CoupledTernaryTargets

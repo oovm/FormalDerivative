@@ -1765,3 +1765,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.exactVisits_mem
 #print axioms FormalDerivativeCollatz.Coupling.miss_exactVisits
 #print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_few_exactVisits
+#print axioms FormalDerivativeCollatz.Coupling.exactTargets_subset
+#print axioms FormalDerivativeCollatz.Coupling.repeat_exactTargets_bounded
+#print axioms FormalDerivativeCollatz.Coupling.escape_iff_many_exactTargets
