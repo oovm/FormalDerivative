@@ -538,3 +538,4 @@ import FormalDerivativeCollatz.CoupledTernaryUnit
 import FormalDerivativeCollatz.CoupledTernaryFront
 import FormalDerivativeCollatz.CoupledTernarySeries
 import FormalDerivativeCollatz.CoupledTernaryCount
+import FormalDerivativeCollatz.CoupledTernaryDrift
