@@ -1095,3 +1095,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.larger_outward
 #print axioms FormalDerivativeCollatz.Coupling.crossing_outward
 #print axioms FormalDerivativeCollatz.Coupling.collatz_iff_empty_bands
+#print axioms FormalDerivativeCollatz.Coupling.outward_four_one
+#print axioms FormalDerivativeCollatz.Coupling.outward_six_three
+#print axioms FormalDerivativeCollatz.Coupling.outward_twentyfour_last
