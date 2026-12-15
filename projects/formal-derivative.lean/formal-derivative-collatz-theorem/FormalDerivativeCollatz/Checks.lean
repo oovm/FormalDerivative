@@ -1281,3 +1281,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.grid_clocks
 #print axioms FormalDerivativeCollatz.Coupling.grid_separation
 #print axioms FormalDerivativeCollatz.Coupling.grid_first_clocks
+#print axioms FormalDerivativeCollatz.Coupling.grid_scale
+#print axioms FormalDerivativeCollatz.Coupling.grid_at_scale
+#print axioms FormalDerivativeCollatz.Coupling.failure_grids
