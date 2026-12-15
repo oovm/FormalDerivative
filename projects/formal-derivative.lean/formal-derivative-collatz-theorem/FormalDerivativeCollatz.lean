@@ -415,3 +415,4 @@ import FormalDerivativeCollatz.CoupledTernaryDelay
 import FormalDerivativeCollatz.CoupledTernaryExample
 import FormalDerivativeCollatz.CoupledMixedSuffix
 import FormalDerivativeCollatz.CoupledMixedBlock
+import FormalDerivativeCollatz.CoupledMixedCost
