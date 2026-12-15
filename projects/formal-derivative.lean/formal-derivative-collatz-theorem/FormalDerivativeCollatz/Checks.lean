@@ -1657,3 +1657,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.off_fork_decode
 #print axioms FormalDerivativeCollatz.Coupling.internal_fork_eq
 #print axioms FormalDerivativeCollatz.Coupling.finite_fork_count
+#print axioms FormalDerivativeCollatz.Coupling.forkLimit_power
+#print axioms FormalDerivativeCollatz.Coupling.small_fork_count
+#print axioms FormalDerivativeCollatz.Coupling.sparse_fork_block
