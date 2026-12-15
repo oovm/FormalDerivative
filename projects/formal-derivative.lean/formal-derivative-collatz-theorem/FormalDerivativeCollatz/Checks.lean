@@ -1546,3 +1546,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.root_target_arbitrarily_large
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.early_cut
 #print axioms FormalDerivativeCollatz.Coupling.root_earlier_gap
+#print axioms FormalDerivativeCollatz.Coupling.root_previous
+#print axioms FormalDerivativeCollatz.Coupling.root_previous_deep
