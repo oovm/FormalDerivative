@@ -26,7 +26,7 @@ theorem rank_derivative_iff {S : Set ℕ} (hs : ForwardSpine S)
     intro i
     by_cases hi : i = 0
     · simp [hi, rankTerm, rankDerivative]
-    rw [rankTerm, rankDerivative, if_neg hi, div_eq_mul_inv, mul_left_comm]
+    rw [rankTerm, rankDerivative, ite_eq_right hi, div_eq_mul_inv, mul_left_comm]
     exact mul_le_mul_of_nonneg_left ((he i (Nat.pos_of_ne_zero hi)).derivative_bounds
       (Nat.pos_of_ne_zero hi)).2 (hn _)
   · intro ht
@@ -39,7 +39,7 @@ theorem rank_derivative_iff {S : Set ℕ} (hs : ForwardSpine S)
     intro i
     by_cases hi : i = 0
     · simp [hi, rankTerm, rankDerivative]
-    rw [rankTerm, rankDerivative, if_neg hi, div_eq_mul_inv]
+    rw [rankTerm, rankDerivative, ite_eq_right hi, div_eq_mul_inv]
     exact mul_le_mul_of_nonneg_left ((he i (Nat.pos_of_ne_zero hi)).derivative_bounds
       (Nat.pos_of_ne_zero hi)).1 (hn _)
 
