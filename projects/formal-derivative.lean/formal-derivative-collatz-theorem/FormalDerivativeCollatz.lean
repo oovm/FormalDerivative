@@ -352,3 +352,4 @@ import FormalDerivativeCollatz.CoupledLateColumn
 import FormalDerivativeCollatz.CoupledLateLag
 import FormalDerivativeCollatz.CoupledLateStop
 import FormalDerivativeCollatz.CoupledLateEarly
+import FormalDerivativeCollatz.CoupledLateScale

@@ -1247,3 +1247,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.early_drop_cost
 #print axioms FormalDerivativeCollatz.Coupling.early_drop_count
 #print axioms FormalDerivativeCollatz.Coupling.early_drop_margin
+#print axioms FormalDerivativeCollatz.Coupling.scaled_drop_time
+#print axioms FormalDerivativeCollatz.Coupling.earlySet_card
