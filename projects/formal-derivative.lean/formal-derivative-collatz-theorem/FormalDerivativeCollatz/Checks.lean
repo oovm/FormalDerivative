@@ -1478,3 +1478,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.start
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.odd
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.even
+#print axioms FormalDerivativeCollatz.Coupling.shadow_triple
+#print axioms FormalDerivativeCollatz.Coupling.shadow_turns
+#print axioms FormalDerivativeCollatz.Coupling.shadow_prefix

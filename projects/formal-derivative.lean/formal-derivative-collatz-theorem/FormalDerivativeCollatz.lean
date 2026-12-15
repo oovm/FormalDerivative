@@ -437,3 +437,4 @@ import FormalDerivativeCollatz.CoupledRunCylinder
 import FormalDerivativeCollatz.CoupledShadowWeight
 import FormalDerivativeCollatz.CoupledShadowComparison
 import FormalDerivativeCollatz.CoupledShadowSharp
+import FormalDerivativeCollatz.CoupledShadowPrefix
