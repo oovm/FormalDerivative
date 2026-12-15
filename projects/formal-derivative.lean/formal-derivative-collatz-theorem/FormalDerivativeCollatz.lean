@@ -407,3 +407,4 @@ import FormalDerivativeCollatz.CoupledNinthJump
 import FormalDerivativeCollatz.CoupledTernaryHeight
 import FormalDerivativeCollatz.CoupledNinthExclusion
 import FormalDerivativeCollatz.CoupledTernaryBudget
+import FormalDerivativeCollatz.CoupledTernaryGain
