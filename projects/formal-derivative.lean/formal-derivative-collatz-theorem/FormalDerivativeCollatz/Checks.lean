@@ -1665,3 +1665,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.repeat_fork_certificate
 #print axioms FormalDerivativeCollatz.Coupling.repeat_iff_fork_certificate
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_fork_certificate
+#print axioms FormalDerivativeCollatz.Coupling.escape_missing_blocks
+#print axioms FormalDerivativeCollatz.Coupling.escape_missing_scale
