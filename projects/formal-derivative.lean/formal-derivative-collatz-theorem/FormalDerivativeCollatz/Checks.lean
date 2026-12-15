@@ -1642,3 +1642,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.odd_tree_sum
 #print axioms FormalDerivativeCollatz.Coupling.periodic_tree_summable
 #print axioms FormalDerivativeCollatz.Coupling.escape_tree_sum
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_nonneg
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_le
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_sum
+#print axioms FormalDerivativeCollatz.Coupling.forkMass_summable
