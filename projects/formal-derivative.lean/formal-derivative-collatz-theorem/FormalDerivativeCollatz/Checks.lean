@@ -1365,3 +1365,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.TimedSpan.comp
 #print axioms FormalDerivativeCollatz.Coupling.six_step_unit
 #print axioms FormalDerivativeCollatz.Coupling.six_step_chain
+#print axioms FormalDerivativeCollatz.Coupling.fixed_word_span
+#print axioms FormalDerivativeCollatz.Coupling.word_point
