@@ -1103,3 +1103,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.return_even
 #print axioms FormalDerivativeCollatz.Coupling.return_odd
 #print axioms FormalDerivativeCollatz.Coupling.choose_return
+#print axioms FormalDerivativeCollatz.Coupling.ticket_bounds
+#print axioms FormalDerivativeCollatz.Coupling.unit_return
+#print axioms FormalDerivativeCollatz.Coupling.reverse_to_outward
