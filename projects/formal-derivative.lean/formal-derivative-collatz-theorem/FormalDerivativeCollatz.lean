@@ -482,3 +482,4 @@ import FormalDerivativeCollatz.CoupledSlopeSuffix
 import FormalDerivativeCollatz.CoupledSlopeEven
 import FormalDerivativeCollatz.CoupledSlopeMargins
 import FormalDerivativeCollatz.CoupledSlopeHeight
+import FormalDerivativeCollatz.CoupledSlopeCutoff

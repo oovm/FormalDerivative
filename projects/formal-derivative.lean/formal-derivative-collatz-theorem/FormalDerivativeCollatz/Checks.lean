@@ -1584,3 +1584,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pure_odd_height
 #print axioms FormalDerivativeCollatz.Coupling.initial_odd_or_even
 #print axioms FormalDerivativeCollatz.Coupling.sparse_even_height
+#print axioms FormalDerivativeCollatz.Coupling.competitive_height
+#print axioms FormalDerivativeCollatz.Coupling.competitive_root_height
