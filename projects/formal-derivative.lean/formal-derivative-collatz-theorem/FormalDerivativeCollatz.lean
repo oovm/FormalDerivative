@@ -343,3 +343,4 @@ import FormalDerivativeCollatz.CoupledMergeFiber
 import FormalDerivativeCollatz.CoupledMergePacking
 import FormalDerivativeCollatz.CoupledMergeOrbits
 import FormalDerivativeCollatz.CoupledMergeGaps
+import FormalDerivativeCollatz.CoupledMergePairs

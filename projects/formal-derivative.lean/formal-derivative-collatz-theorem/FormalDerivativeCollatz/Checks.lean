@@ -1215,3 +1215,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pack_orbits
 #print axioms FormalDerivativeCollatz.Coupling.loneRows_card
 #print axioms FormalDerivativeCollatz.Coupling.same_gap_slopes
+#print axioms FormalDerivativeCollatz.Coupling.pairStarts_card
+#print axioms FormalDerivativeCollatz.Coupling.pairStarts_inj
+#print axioms FormalDerivativeCollatz.Coupling.pack_same_gap
