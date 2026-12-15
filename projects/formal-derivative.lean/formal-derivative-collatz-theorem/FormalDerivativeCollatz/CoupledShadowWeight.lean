@@ -12,7 +12,7 @@ def shadowWeight (c : ℕ) : ℕ := c^2 + if c = 7 then 1 else 0
 
 theorem shadow_even (c : ℕ) : shadowWeight (2*c) ≤ 4*shadowWeight c := by
   unfold shadowWeight
-  rw [if_neg (by omega : 2*c ≠ 7)]
+  rw [ite_eq_right (by omega : 2*c ≠ 7)]
   split <;> nlinarith
 
 theorem shadow_odd {c d : ℕ} (hc : 5 ≤ c) (he : 3*d = 2*c+1) :
@@ -27,7 +27,7 @@ theorem shadow_odd {c d : ℕ} (hc : 5 ≤ c) (he : 3*d = 2*c+1) :
     decide
   have hh : 9 ≤ d := by omega
   unfold shadowWeight
-  rw [if_neg h',if_neg (by omega : c ≠ 7)]
+  rw [ite_eq_right h',ite_eq_right (by omega : c ≠ 7)]
   nlinarith [congrArg (fun t : ℕ => t^2) he, Nat.mul_le_mul hh hh]
 
 theorem shadow_origin {c : ℕ} (hc : 5 ≤ c) (v : ℕ) :
