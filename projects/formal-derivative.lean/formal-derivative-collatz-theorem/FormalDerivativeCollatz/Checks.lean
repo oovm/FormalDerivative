@@ -1805,3 +1805,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FlexibleSection.exit_by
 #print axioms FormalDerivativeCollatz.Coupling.SectionExit.early_entry
 #print axioms FormalDerivativeCollatz.Coupling.SectionExit.next_by
+#print axioms FormalDerivativeCollatz.Coupling.SectionExit.odd_return
+#print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.last_run
+#print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.power_bound

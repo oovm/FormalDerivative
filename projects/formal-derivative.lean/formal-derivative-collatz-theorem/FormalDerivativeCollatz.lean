@@ -555,3 +555,4 @@ import FormalDerivativeCollatz.CoupledTernaryFlexible
 import FormalDerivativeCollatz.CoupledTernaryExit
 import FormalDerivativeCollatz.CoupledExitBudget
 import FormalDerivativeCollatz.CoupledExitHeight
+import FormalDerivativeCollatz.CoupledExitReturn
