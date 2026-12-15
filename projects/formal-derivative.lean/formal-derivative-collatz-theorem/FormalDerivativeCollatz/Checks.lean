@@ -1186,3 +1186,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.invPoint_factor
 #print axioms FormalDerivativeCollatz.Coupling.invPoint_row
 #print axioms FormalDerivativeCollatz.Coupling.invMass_growth
+#print axioms FormalDerivativeCollatz.Coupling.invMass_seed
+#print axioms FormalDerivativeCollatz.Coupling.invMass_iterate
+#print axioms FormalDerivativeCollatz.Coupling.invMass_band
+#print axioms FormalDerivativeCollatz.Coupling.invBand_from_seed
