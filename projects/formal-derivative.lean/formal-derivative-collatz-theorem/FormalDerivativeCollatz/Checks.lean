@@ -1887,3 +1887,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.earlier_even_of_not_high
 #print axioms FormalDerivativeCollatz.Coupling.oddTail_segment
 #print axioms FormalDerivativeCollatz.Coupling.actual_segment_height
+#print axioms FormalDerivativeCollatz.Coupling.crestSum_mono
+#print axioms FormalDerivativeCollatz.Coupling.crestSum_le_earned
+#print axioms FormalDerivativeCollatz.Coupling.crestSum_bound
+#print axioms FormalDerivativeCollatz.Coupling.crestPay_pos_iff
+#print axioms FormalDerivativeCollatz.Coupling.crest_even_height
+#print axioms FormalDerivativeCollatz.Coupling.miss_crestSum
+#print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_crestSum
