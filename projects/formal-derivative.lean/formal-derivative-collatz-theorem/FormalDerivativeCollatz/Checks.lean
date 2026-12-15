@@ -1403,3 +1403,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.ternary_exclusion
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.not_ninth
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.index_cost
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.floor
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.shifted_budget
