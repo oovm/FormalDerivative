@@ -1357,3 +1357,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.balanced_word
 #print axioms FormalDerivativeCollatz.Coupling.ternary_period_cover
 #print axioms FormalDerivativeCollatz.Coupling.timed_bridge
+#print axioms FormalDerivativeCollatz.Coupling.bridge_room
+#print axioms FormalDerivativeCollatz.Coupling.bridge_input_bound
+#print axioms FormalDerivativeCollatz.Coupling.bridge_envelope

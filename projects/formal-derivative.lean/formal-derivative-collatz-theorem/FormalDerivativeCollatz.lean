@@ -388,3 +388,4 @@ import FormalDerivativeCollatz.CoupledContactCriterion
 import FormalDerivativeCollatz.CoupledPeakWord
 import FormalDerivativeCollatz.CoupledPeakBalance
 import FormalDerivativeCollatz.CoupledPeakBridge
+import FormalDerivativeCollatz.CoupledPeakEnvelope
