@@ -1381,3 +1381,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.offset_residue_iff
 #print axioms FormalDerivativeCollatz.Coupling.WordPoint.offset_iff
 #print axioms FormalDerivativeCollatz.Coupling.WordScale.offset_table
+#print axioms FormalDerivativeCollatz.Coupling.ninthSum_eq
+#print axioms FormalDerivativeCollatz.Coupling.ninthSum_add
+#print axioms FormalDerivativeCollatz.Coupling.ninthSum_parity
+#print axioms FormalDerivativeCollatz.Coupling.ninthSum_double
+#print axioms FormalDerivativeCollatz.Coupling.ninthSum_dvd

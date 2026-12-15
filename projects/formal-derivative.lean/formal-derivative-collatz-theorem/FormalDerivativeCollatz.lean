@@ -399,3 +399,4 @@ import FormalDerivativeCollatz.CoupledPeakBudget
 import FormalDerivativeCollatz.CoupledPeakMixed
 import FormalDerivativeCollatz.CoupledPeakOffset
 import FormalDerivativeCollatz.CoupledPeakTable
+import FormalDerivativeCollatz.CoupledNinthSum
