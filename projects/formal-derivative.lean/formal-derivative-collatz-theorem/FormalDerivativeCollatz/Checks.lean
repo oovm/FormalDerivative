@@ -1997,3 +1997,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_period_high
 #print axioms FormalDerivativeCollatz.Coupling.tile_tight_colors
 #print axioms FormalDerivativeCollatz.Coupling.tile_window_tail
+#print axioms FormalDerivativeCollatz.Coupling.tile_suffix_growth
+#print axioms FormalDerivativeCollatz.Coupling.tile_offset_valley
+#print axioms FormalDerivativeCollatz.Coupling.tile_offset_slope
+#print axioms FormalDerivativeCollatz.Coupling.tile_copy_slope
