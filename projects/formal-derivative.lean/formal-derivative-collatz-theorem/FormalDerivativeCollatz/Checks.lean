@@ -1688,3 +1688,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.spectrum_card
 #print axioms FormalDerivativeCollatz.Coupling.clock_label_bound
 #print axioms FormalDerivativeCollatz.Coupling.spectrum_power
+#print axioms FormalDerivativeCollatz.Coupling.shell_sum_bound
+#print axioms FormalDerivativeCollatz.Coupling.spectrum_sum

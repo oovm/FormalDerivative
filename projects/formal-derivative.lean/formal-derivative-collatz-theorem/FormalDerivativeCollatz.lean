@@ -517,3 +517,4 @@ import FormalDerivativeCollatz.CoupledTreeLimit
 import FormalDerivativeCollatz.CoupledSpectrumDecode
 import FormalDerivativeCollatz.CoupledSpectrumCount
 import FormalDerivativeCollatz.CoupledSpectrumBound
+import FormalDerivativeCollatz.CoupledSpectrumSum
