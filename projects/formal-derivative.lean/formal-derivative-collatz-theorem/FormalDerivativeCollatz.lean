@@ -570,3 +570,4 @@ import FormalDerivativeCollatz.CoupledExitLedger
 import FormalDerivativeCollatz.CoupledExitPrefix
 import FormalDerivativeCollatz.CoupledExitWeight
 import FormalDerivativeCollatz.CoupledExitWindows
+import FormalDerivativeCollatz.CoupledExitEarned

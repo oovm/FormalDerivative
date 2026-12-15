@@ -1874,3 +1874,10 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.miss_weight_windows
 #print axioms FormalDerivativeCollatz.Coupling.miss_many_weight_visits
 #print axioms FormalDerivativeCollatz.Coupling.hitsOne_iff_empty_weight_window
+#print axioms FormalDerivativeCollatz.Coupling.oddTail_start
+#print axioms FormalDerivativeCollatz.Coupling.oddTail_le
+#print axioms FormalDerivativeCollatz.Coupling.exit_input_even
+#print axioms FormalDerivativeCollatz.Coupling.exitOrder_exact
+#print axioms FormalDerivativeCollatz.Coupling.earned_le_weight
+#print axioms FormalDerivativeCollatz.Coupling.earnedSum_le_weight
+#print axioms FormalDerivativeCollatz.Coupling.earnedSum_disjoint
