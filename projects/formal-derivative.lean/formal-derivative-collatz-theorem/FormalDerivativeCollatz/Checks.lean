@@ -1530,3 +1530,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_cut
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_lower
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_four
+#print axioms FormalDerivativeCollatz.Coupling.root_entry
+#print axioms FormalDerivativeCollatz.Coupling.root_contact
