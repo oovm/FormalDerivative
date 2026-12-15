@@ -443,3 +443,4 @@ import FormalDerivativeCollatz.CoupledShadowExact
 import FormalDerivativeCollatz.CoupledShadowLift
 import FormalDerivativeCollatz.CoupledShadowScale
 import FormalDerivativeCollatz.CoupledShadowSpacing
+import FormalDerivativeCollatz.CoupledShadowFirst

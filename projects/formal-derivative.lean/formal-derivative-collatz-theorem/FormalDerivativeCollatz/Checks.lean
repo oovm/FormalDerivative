@@ -1492,3 +1492,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.transport
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.spacing
 #print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.first_gap
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.one_extra
