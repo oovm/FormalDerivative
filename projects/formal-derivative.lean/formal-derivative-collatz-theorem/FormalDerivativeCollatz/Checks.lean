@@ -1432,3 +1432,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.offset_scaled_upper
 #print axioms FormalDerivativeCollatz.Coupling.entrance_block_lower
 #print axioms FormalDerivativeCollatz.Coupling.entrance_block_upper
+#print axioms FormalDerivativeCollatz.Coupling.entrance_rigid
+#print axioms FormalDerivativeCollatz.Coupling.alternate_entrance_cost
