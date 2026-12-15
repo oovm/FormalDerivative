@@ -3025,6 +3025,11 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeElementary.mixedGaussian_periodization
 #print axioms FormalDerivativeRiemann.Dedekind.modulated_sample
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_twisted
+#print axioms FormalDerivativeElementary.symmetric_second_mean
+#print axioms FormalDerivativeElementary.normalWindow_weighted_majorant
+#print axioms FormalDerivativeElementary.normalWindow_signed_interval
+#print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_near_right_zero
+#print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_near_strip_zero
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_zero
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_summable
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_split
