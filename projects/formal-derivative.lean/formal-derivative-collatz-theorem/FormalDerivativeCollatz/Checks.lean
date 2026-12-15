@@ -1380,3 +1380,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.WordPoint.offset
 #print axioms FormalDerivativeCollatz.Coupling.offset_residue_iff
 #print axioms FormalDerivativeCollatz.Coupling.WordPoint.offset_iff
+#print axioms FormalDerivativeCollatz.Coupling.WordScale.offset_table

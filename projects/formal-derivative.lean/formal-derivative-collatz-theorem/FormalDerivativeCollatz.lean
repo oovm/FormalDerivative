@@ -398,3 +398,4 @@ import FormalDerivativeCollatz.CoupledPeakRows
 import FormalDerivativeCollatz.CoupledPeakBudget
 import FormalDerivativeCollatz.CoupledPeakMixed
 import FormalDerivativeCollatz.CoupledPeakOffset
+import FormalDerivativeCollatz.CoupledPeakTable
