@@ -1419,3 +1419,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.offset_below_odd
 #print axioms FormalDerivativeCollatz.Coupling.strict_block_endpoint
 #print axioms FormalDerivativeCollatz.Coupling.suffix_comparison
+#print axioms FormalDerivativeCollatz.Coupling.mixed_block_lower
+#print axioms FormalDerivativeCollatz.Coupling.mixed_block_rigid
