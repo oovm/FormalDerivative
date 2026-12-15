@@ -1438,3 +1438,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.SourceCost.even
 #print axioms FormalDerivativeCollatz.Coupling.sourceCost_all_odd
 #print axioms FormalDerivativeCollatz.Coupling.sourceCost_single_even
+#print axioms FormalDerivativeCollatz.Coupling.Allowance.odd
+#print axioms FormalDerivativeCollatz.Coupling.Allowance.even
+#print axioms FormalDerivativeCollatz.Coupling.allowance_of_floor

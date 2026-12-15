@@ -423,3 +423,4 @@ import FormalDerivativeCollatz.CoupledEntranceBlock
 import FormalDerivativeCollatz.CoupledEntranceRigid
 import FormalDerivativeCollatz.CoupledEntranceStep
 import FormalDerivativeCollatz.CoupledSingleEven
+import FormalDerivativeCollatz.CoupledEvenAllowance
