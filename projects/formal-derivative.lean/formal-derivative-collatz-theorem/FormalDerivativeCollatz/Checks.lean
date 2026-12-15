@@ -1716,3 +1716,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.classRoot_mem
 #print axioms FormalDerivativeCollatz.Coupling.CoHit.root_eq
 #print axioms FormalDerivativeCollatz.Coupling.tail_spine_exists
+#print axioms FormalDerivativeCollatz.Coupling.covering_spine
+#print axioms FormalDerivativeCollatz.Coupling.all_first_entries
+#print axioms FormalDerivativeCollatz.Coupling.universal_rank_criterion
