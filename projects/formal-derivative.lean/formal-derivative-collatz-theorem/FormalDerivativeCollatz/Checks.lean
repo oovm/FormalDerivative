@@ -987,3 +987,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.potential_zero
 #print axioms FormalDerivativeCollatz.Coupling.potential_drift_pos
 #print axioms FormalDerivativeCollatz.Coupling.potential_drift_zero
+#print axioms FormalDerivativeCollatz.Coupling.potential_nonneg
+#print axioms FormalDerivativeCollatz.Coupling.potential_box
+#print axioms FormalDerivativeCollatz.Coupling.drift_exception
+#print axioms FormalDerivativeCollatz.Coupling.harmonic_zero
