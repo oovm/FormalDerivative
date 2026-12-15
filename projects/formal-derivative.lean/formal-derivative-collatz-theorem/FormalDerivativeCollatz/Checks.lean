@@ -1136,3 +1136,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.relay_bounds
 #print axioms FormalDerivativeCollatz.Coupling.collatz_iff_octave
 #print axioms FormalDerivativeCollatz.Coupling.collatz_iff_no_nine
+#print axioms FormalDerivativeCollatz.Coupling.relay_parent
+#print axioms FormalDerivativeCollatz.Coupling.outward_octave_count
+#print axioms FormalDerivativeCollatz.Coupling.octave_outward_count
+#print axioms FormalDerivativeCollatz.Coupling.larger_octave
+#print axioms FormalDerivativeCollatz.Coupling.crossing_octave
