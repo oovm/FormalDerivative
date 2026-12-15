@@ -1411,3 +1411,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ternary_start
 #print axioms FormalDerivativeCollatz.Coupling.ternary_run_cost
 #print axioms FormalDerivativeCollatz.Coupling.ternary_run_remainder
+#print axioms FormalDerivativeCollatz.Coupling.ternary_run_compare

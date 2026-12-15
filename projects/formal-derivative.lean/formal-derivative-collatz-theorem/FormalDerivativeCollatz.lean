@@ -410,3 +410,4 @@ import FormalDerivativeCollatz.CoupledTernaryBudget
 import FormalDerivativeCollatz.CoupledTernaryGain
 import FormalDerivativeCollatz.CoupledTernaryStart
 import FormalDerivativeCollatz.CoupledTernaryRemainder
+import FormalDerivativeCollatz.CoupledTernaryCompare
