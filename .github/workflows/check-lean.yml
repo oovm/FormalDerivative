@@ -6,9 +6,18 @@ on:
   pull_request:
     branches: [ master, dev ]
 
+# Keep one active build and only the newest pending build per branch or PR.
+# Pushes to the research branch arrive much faster than the three-platform
+# Lean matrix can complete; without concurrency, every old commit waits for a
+# runner until GitHub expires it after 24 hours.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
