@@ -1556,3 +1556,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.meetGains_zero
 #print axioms FormalDerivativeCollatz.Coupling.gain_source_bound
 #print axioms FormalDerivativeCollatz.Coupling.meetGains_finite_above
+#print axioms FormalDerivativeCollatz.Coupling.meetGains_max
+#print axioms FormalDerivativeCollatz.Coupling.escape_has_slopeOptimal

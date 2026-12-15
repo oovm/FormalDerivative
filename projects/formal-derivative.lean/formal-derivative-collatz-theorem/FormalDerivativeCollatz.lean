@@ -472,3 +472,4 @@ import FormalDerivativeCollatz.CoupledRootGap
 import FormalDerivativeCollatz.CoupledRootPrevious
 import FormalDerivativeCollatz.CoupledSlopeOrder
 import FormalDerivativeCollatz.CoupledSlopeFinite
+import FormalDerivativeCollatz.CoupledSlopeOptimal
