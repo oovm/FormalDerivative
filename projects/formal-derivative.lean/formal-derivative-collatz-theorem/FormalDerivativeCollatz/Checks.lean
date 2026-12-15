@@ -1501,3 +1501,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_pair_injective
 #print axioms FormalDerivativeCollatz.Coupling.shadow_meet_iff
 #print axioms FormalDerivativeCollatz.Coupling.shadowSync_spec
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.alignment
+#print axioms FormalDerivativeCollatz.Coupling.shadow_uniform_cutoff
