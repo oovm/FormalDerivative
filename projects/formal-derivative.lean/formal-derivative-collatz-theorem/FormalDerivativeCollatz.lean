@@ -307,3 +307,4 @@ import FormalDerivativeCollatz.CoupledMajority
 import FormalDerivativeCollatz.CoupledMoments
 import FormalDerivativeCollatz.CoupledVariance
 import FormalDerivativeCollatz.CoupledThreshold
+import FormalDerivativeCollatz.CoupledPermanent

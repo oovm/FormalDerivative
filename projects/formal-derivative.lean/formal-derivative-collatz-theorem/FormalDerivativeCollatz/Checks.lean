@@ -1065,3 +1065,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.early_variance_bound
 #print axioms FormalDerivativeCollatz.Coupling.shift_lower
 #print axioms FormalDerivativeCollatz.Coupling.local_lower
+#print axioms FormalDerivativeCollatz.Coupling.majority_of_scales
+#print axioms FormalDerivativeCollatz.Coupling.common_prefix
+#print axioms FormalDerivativeCollatz.Coupling.majority_visits
+#print axioms FormalDerivativeCollatz.Coupling.future_majority
+#print axioms FormalDerivativeCollatz.Coupling.color_majority
+#print axioms FormalDerivativeCollatz.Coupling.permanent_bound
