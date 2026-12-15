@@ -1426,3 +1426,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.separated_collision
 #print axioms FormalDerivativeCollatz.Coupling.separated_lift
 #print axioms FormalDerivativeCollatz.Coupling.separated_family
+#print axioms FormalDerivativeCollatz.Coupling.split_entrance
+#print axioms FormalDerivativeCollatz.Coupling.offset_min
+#print axioms FormalDerivativeCollatz.Coupling.terminal_two_even
