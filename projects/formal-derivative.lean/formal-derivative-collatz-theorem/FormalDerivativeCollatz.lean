@@ -487,3 +487,4 @@ import FormalDerivativeCollatz.CoupledSlopeFresh
 import FormalDerivativeCollatz.CoupledSlopePacking
 import FormalDerivativeCollatz.CoupledSlopeEndpoint
 import FormalDerivativeCollatz.CoupledSlopeClock
+import FormalDerivativeCollatz.CoupledSlopeDichotomy

@@ -1599,3 +1599,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.bestClocks_eq
 #print axioms FormalDerivativeCollatz.Coupling.bestGain_step
 #print axioms FormalDerivativeCollatz.Coupling.bestGain_tight_clocks
+#print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.attains
+#print axioms FormalDerivativeCollatz.Coupling.escape_eventually_tight
+#print axioms FormalDerivativeCollatz.Coupling.escape_iff_bestClock
+#print axioms FormalDerivativeCollatz.Coupling.escape_iff_eventually_tight
