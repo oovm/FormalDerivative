@@ -433,3 +433,4 @@ import FormalDerivativeCollatz.CoupledRunThreshold
 import FormalDerivativeCollatz.CoupledRunBalance
 import FormalDerivativeCollatz.CoupledRunGain
 import FormalDerivativeCollatz.CoupledRunClass
+import FormalDerivativeCollatz.CoupledRunCylinder
