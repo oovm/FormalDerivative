@@ -1813,3 +1813,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.exit_word_prepend
 #print axioms FormalDerivativeCollatz.Coupling.exit_chain_word
 #print axioms FormalDerivativeCollatz.Coupling.exit_chain_band
+#print axioms FormalDerivativeCollatz.Coupling.oddExitRun_of_factor
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.step
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.grow
+#print axioms FormalDerivativeCollatz.Coupling.OddExitRun.fork
