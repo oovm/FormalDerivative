@@ -1719,3 +1719,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.covering_spine
 #print axioms FormalDerivativeCollatz.Coupling.all_first_entries
 #print axioms FormalDerivativeCollatz.Coupling.universal_rank_criterion
+#print axioms FormalDerivativeCollatz.Coupling.FirstEntry.simple
+#print axioms FormalDerivativeCollatz.Coupling.FirstEntry.derivative_bounds
