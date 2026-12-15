@@ -3035,6 +3035,8 @@ open FormalDerivativeRiemann
 #print axioms FormalDerivativeRiemann.Dedekind.deficit_falls_between_exits
 #print axioms FormalDerivativeRiemann.Dedekind.deficit_rises_between_entries
 #print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_events
+#print axioms FormalDerivativeRiemann.Dedekind.signedDeficit_eq_cut
+#print axioms FormalDerivativeRiemann.Dedekind.deficitCut_near_strip_zero
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_zero
 #print axioms FormalDerivativeRiemann.Dedekind.puncturedTheta_summable
 #print axioms FormalDerivativeRiemann.Dedekind.idealGaussian_split
