@@ -511,3 +511,4 @@ import FormalDerivativeCollatz.CoupledTreeCertificate
 import FormalDerivativeCollatz.CoupledTreeScale
 import FormalDerivativeCollatz.CoupledTreeCopy
 import FormalDerivativeCollatz.CoupledTreeLoss
+import FormalDerivativeCollatz.CoupledTreeOrigin

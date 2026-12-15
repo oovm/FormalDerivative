@@ -1671,3 +1671,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.same_word_power_iff
 #print axioms FormalDerivativeCollatz.Coupling.copied_fork_arrival
 #print axioms FormalDerivativeCollatz.Coupling.copied_fork_loss
+#print axioms FormalDerivativeCollatz.Coupling.originMin_le
+#print axioms FormalDerivativeCollatz.Coupling.originMin_spec
+#print axioms FormalDerivativeCollatz.Coupling.originMin_path
+#print axioms FormalDerivativeCollatz.Coupling.originMin_sandwich
