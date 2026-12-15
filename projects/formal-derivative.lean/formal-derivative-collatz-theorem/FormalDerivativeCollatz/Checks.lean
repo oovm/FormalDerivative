@@ -937,3 +937,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.orderWord_mismatch
 #print axioms FormalDerivativeCollatz.orderWord_prefix_copy
 #print axioms FormalDerivativeCollatz.companion_of_barrier
+#print axioms FormalDerivativeCollatz.orderWord_least_companion
