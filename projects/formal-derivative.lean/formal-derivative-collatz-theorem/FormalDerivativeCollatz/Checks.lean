@@ -1499,3 +1499,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_sum_step
 #print axioms FormalDerivativeCollatz.Coupling.shadow_sum_tail
 #print axioms FormalDerivativeCollatz.Coupling.shadow_pair_injective
+#print axioms FormalDerivativeCollatz.Coupling.shadow_meet_iff
+#print axioms FormalDerivativeCollatz.Coupling.shadowSync_spec
