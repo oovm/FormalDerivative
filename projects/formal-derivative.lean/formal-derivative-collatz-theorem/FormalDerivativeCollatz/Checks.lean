@@ -1615,3 +1615,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_clock_break
 #print axioms FormalDerivativeCollatz.Coupling.strict_step_count
 #print axioms FormalDerivativeCollatz.Coupling.advantage_budget
+#print axioms FormalDerivativeCollatz.Coupling.competitive_last_edge
+#print axioms FormalDerivativeCollatz.Coupling.odd_fork_gap
