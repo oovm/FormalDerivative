@@ -1527,3 +1527,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cut_at_odd
 #print axioms FormalDerivativeCollatz.Coupling.cut_endpoint_bound
 #print axioms FormalDerivativeCollatz.Coupling.root_phase
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_cut
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.root_lower
