@@ -1572,3 +1572,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.all_odd_bound
 #print axioms FormalDerivativeCollatz.Coupling.SlopeOptimal.root_bound
 #print axioms FormalDerivativeCollatz.Coupling.root_shadow_parameters
+#print axioms FormalDerivativeCollatz.Coupling.shadow_slope_positive
+#print axioms FormalDerivativeCollatz.Coupling.root_shadow_competition
