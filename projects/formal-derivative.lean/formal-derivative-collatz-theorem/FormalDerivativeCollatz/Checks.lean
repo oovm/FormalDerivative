@@ -1751,3 +1751,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.fastResidues_card
 #print axioms FormalDerivativeCollatz.Coupling.fastTimes_residue
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.ternary_visits
+#print axioms FormalDerivativeCollatz.Coupling.fastVisits_finite_control

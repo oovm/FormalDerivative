@@ -540,3 +540,4 @@ import FormalDerivativeCollatz.CoupledTernarySeries
 import FormalDerivativeCollatz.CoupledTernaryCount
 import FormalDerivativeCollatz.CoupledTernaryDrift
 import FormalDerivativeCollatz.CoupledTernaryVisits
+import FormalDerivativeCollatz.CoupledTernaryTest
