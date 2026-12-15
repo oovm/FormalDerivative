@@ -1620,3 +1620,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.return_gain_negative
 #print axioms FormalDerivativeCollatz.Coupling.return_gain_laps
 #print axioms FormalDerivativeCollatz.Coupling.repeat_gain_decay
+#print axioms FormalDerivativeCollatz.Coupling.late_odd_input
+#print axioms FormalDerivativeCollatz.Coupling.repeat_odd_fork_gap
+#print axioms FormalDerivativeCollatz.Coupling.escape_iff_odd_fork
+#print axioms FormalDerivativeCollatz.Coupling.no_escape_iff_odd_fork
