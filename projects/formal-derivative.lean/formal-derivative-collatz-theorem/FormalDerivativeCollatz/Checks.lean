@@ -1458,3 +1458,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.run_gain_iff
 #print axioms FormalDerivativeCollatz.Coupling.run_optimal_source
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.run_height
+#print axioms FormalDerivativeCollatz.Coupling.run_balance
+#print axioms FormalDerivativeCollatz.Coupling.balanced_run_endpoint
+#print axioms FormalDerivativeCollatz.Coupling.run_floor

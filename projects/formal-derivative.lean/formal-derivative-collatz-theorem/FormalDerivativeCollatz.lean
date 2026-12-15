@@ -430,3 +430,4 @@ import FormalDerivativeCollatz.CoupledEntranceVisit
 import FormalDerivativeCollatz.CoupledRunPeriod
 import FormalDerivativeCollatz.CoupledRunSource
 import FormalDerivativeCollatz.CoupledRunThreshold
+import FormalDerivativeCollatz.CoupledRunBalance
