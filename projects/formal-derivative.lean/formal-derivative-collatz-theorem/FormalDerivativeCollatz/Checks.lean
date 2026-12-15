@@ -1308,3 +1308,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.failure_prescribed_targets
 #print axioms FormalDerivativeCollatz.Coupling.target_integer_interval
 #print axioms FormalDerivativeCollatz.Coupling.failure_edge_packings
+#print axioms FormalDerivativeCollatz.Coupling.finite_hit_bound
+#print axioms FormalDerivativeCollatz.Coupling.no_packing_of_collatz
+#print axioms FormalDerivativeCollatz.Coupling.collatz_iff_no_packing
