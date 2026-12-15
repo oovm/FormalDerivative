@@ -1971,3 +1971,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_chain_word
 #print axioms FormalDerivativeCollatz.Coupling.tile_chain_pair
 #print axioms FormalDerivativeCollatz.Coupling.tile_chain_witness
+#print axioms FormalDerivativeCollatz.Coupling.tile_exit_exact
+#print axioms FormalDerivativeCollatz.Coupling.tile_exit_separation
+#print axioms FormalDerivativeCollatz.Coupling.tile_phase_ternary
