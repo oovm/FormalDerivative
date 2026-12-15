@@ -1936,3 +1936,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lagWitness_after_gap
 #print axioms FormalDerivativeCollatz.Coupling.lag_nonreturn_shift
 #print axioms FormalDerivativeCollatz.Coupling.lag_trim_witness
+#print axioms FormalDerivativeCollatz.Coupling.lowAnchor_prefix
+#print axioms FormalDerivativeCollatz.Coupling.lowAnchor_witness
+#print axioms FormalDerivativeCollatz.Coupling.lowAnchor_of_copy
+#print axioms FormalDerivativeCollatz.Coupling.lagWitness_end_bound
