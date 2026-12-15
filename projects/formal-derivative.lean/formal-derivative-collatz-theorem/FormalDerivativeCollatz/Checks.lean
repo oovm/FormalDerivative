@@ -1424,3 +1424,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.mixed_source_cost
 #print axioms FormalDerivativeCollatz.Coupling.mixed_source_family
 #print axioms FormalDerivativeCollatz.Coupling.separated_collision
+#print axioms FormalDerivativeCollatz.Coupling.separated_lift
+#print axioms FormalDerivativeCollatz.Coupling.separated_family

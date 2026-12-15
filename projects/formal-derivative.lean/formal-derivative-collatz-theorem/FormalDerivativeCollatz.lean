@@ -417,3 +417,4 @@ import FormalDerivativeCollatz.CoupledMixedSuffix
 import FormalDerivativeCollatz.CoupledMixedBlock
 import FormalDerivativeCollatz.CoupledMixedCost
 import FormalDerivativeCollatz.CoupledSeparatedExample
+import FormalDerivativeCollatz.CoupledSeparatedFamily
