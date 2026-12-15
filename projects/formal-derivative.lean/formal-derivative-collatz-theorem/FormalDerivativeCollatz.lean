@@ -382,3 +382,4 @@ import FormalDerivativeCollatz.CoupledContactDelay
 import FormalDerivativeCollatz.CoupledContactBranch
 import FormalDerivativeCollatz.CoupledContactPairs
 import FormalDerivativeCollatz.CoupledContactSpacing
+import FormalDerivativeCollatz.CoupledContactLocation
