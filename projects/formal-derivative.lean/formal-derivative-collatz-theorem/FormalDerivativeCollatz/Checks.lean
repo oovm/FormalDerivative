@@ -1224,3 +1224,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pathError_between
 #print axioms FormalDerivativeCollatz.Coupling.pathError_high
 #print axioms FormalDerivativeCollatz.Coupling.pathError_tail
+#print axioms FormalDerivativeCollatz.Coupling.meet_error_balance
+#print axioms FormalDerivativeCollatz.Coupling.meet_clock_bound
+#print axioms FormalDerivativeCollatz.Coupling.log_width
+#print axioms FormalDerivativeCollatz.Coupling.meet_same_time_cost
+#print axioms FormalDerivativeCollatz.Coupling.meet_same_time_floor
