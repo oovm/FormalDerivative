@@ -47,17 +47,14 @@ theorem label_meeting_bound {x y l m : ℕ} (a b c d : ℕ) (z : ℝ)
   push_cast
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 
-theorem label_meeting_unique {x y l m a b c d p J : ℕ} {z r g : ℝ}
+theorem label_meeting_of_error {x y l m a b c d p J : ℕ} {z r g : ℝ}
     (hx : 0 < x) (hy : 0 < y) (he : shortcut^[l] x = shortcut^[m] y)
     (ha : |labelError x a b z| ≤ r) (hb : |labelError y c d z| ≤ r)
-    (hl : AboveUntil x (32^p) l) (hm : AboveUntil y (32^p) m)
-    (hi : Set.InjOn (fun u => shortcut^[u] x) (Set.Iio l))
-    (hj : Set.InjOn (fun u => shortcut^[u] y) (Set.Iio m))
+    (hl : pathError x l ≤ joinError p) (hm : pathError y m ≤ joinError p)
     (hg : formGap J g) (hc : 2*r+joinError p < g) (h3 : 2*r+joinError p < log 3)
     (hd : (l+c)-(m+a)+((m+a)-(l+c)) ≤ J) :
     l+c = m+a ∧ oddSteps l x+d = oddSteps m y+b := by
-  have h := label_meeting_bound a b c d z hx hy he ha hb
-    (pathError_tail hx hi hl) (pathError_tail hy hj hm)
+  have h := label_meeting_bound a b c d z hx hy he ha hb hl hm
   have ht : l+c = m+a := by
     by_contra hn
     exact hc.not_ge ((hg _ _ _ _ hn hd).trans h)
@@ -76,6 +73,18 @@ theorem label_meeting_unique {x y l m a b c d p J : ℕ} {z r g : ℝ}
       exact_mod_cast he
   exact h3.not_ge ((le_mul_of_one_le_left (log_pos (by norm_num : (1:ℝ) < 3)).le
     (hu _ _ hn)).trans h)
+
+theorem label_meeting_unique {x y l m a b c d p J : ℕ} {z r g : ℝ}
+    (hx : 0 < x) (hy : 0 < y) (he : shortcut^[l] x = shortcut^[m] y)
+    (ha : |labelError x a b z| ≤ r) (hb : |labelError y c d z| ≤ r)
+    (hl : AboveUntil x (32^p) l) (hm : AboveUntil y (32^p) m)
+    (hi : Set.InjOn (fun u => shortcut^[u] x) (Set.Iio l))
+    (hj : Set.InjOn (fun u => shortcut^[u] y) (Set.Iio m))
+    (hg : formGap J g) (hc : 2*r+joinError p < g) (h3 : 2*r+joinError p < log 3)
+    (hd : (l+c)-(m+a)+((m+a)-(l+c)) ≤ J) :
+    l+c = m+a ∧ oddSteps l x+d = oddSteps m y+b :=
+  label_meeting_of_error hx hy he ha hb (pathError_tail hx hi hl) (pathError_tail hy hj hm)
+    hg hc h3 hd
 
 end
 
