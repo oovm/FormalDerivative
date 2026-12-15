@@ -1454,3 +1454,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.run_source_mod
 #print axioms FormalDerivativeCollatz.Coupling.all_odd_source_iff
 #print axioms FormalDerivativeCollatz.Coupling.run_source_iff
+#print axioms FormalDerivativeCollatz.Coupling.odd_arrival_scale
+#print axioms FormalDerivativeCollatz.Coupling.run_gain_iff
+#print axioms FormalDerivativeCollatz.Coupling.run_optimal_source
+#print axioms FormalDerivativeCollatz.Coupling.LeastMiss.run_height
