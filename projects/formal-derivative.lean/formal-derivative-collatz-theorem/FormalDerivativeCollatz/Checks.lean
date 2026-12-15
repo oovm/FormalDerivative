@@ -1194,3 +1194,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.invBand_supercritical
 #print axioms FormalDerivativeCollatz.Coupling.row_overlap_bound
 #print axioms FormalDerivativeCollatz.Coupling.two_common_rows
+#print axioms FormalDerivativeCollatz.Coupling.common_rows_with_slopes
+#print axioms FormalDerivativeCollatz.Coupling.row_prefix_shift
+#print axioms FormalDerivativeCollatz.Coupling.row_pair_shift

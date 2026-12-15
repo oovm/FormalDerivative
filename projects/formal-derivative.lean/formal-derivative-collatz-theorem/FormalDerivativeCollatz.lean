@@ -336,3 +336,4 @@ import FormalDerivativeCollatz.CoupledInverseMass
 import FormalDerivativeCollatz.CoupledInverseBand
 import FormalDerivativeCollatz.CoupledInverseSeed
 import FormalDerivativeCollatz.CoupledBinaryRows
+import FormalDerivativeCollatz.CoupledBinarySlopes
