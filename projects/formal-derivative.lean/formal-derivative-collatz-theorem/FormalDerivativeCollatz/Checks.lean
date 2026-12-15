@@ -1362,3 +1362,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.bridge_envelope
 #print axioms FormalDerivativeCollatz.Coupling.word_to_target
 #print axioms FormalDerivativeCollatz.Coupling.first_via_power
+#print axioms FormalDerivativeCollatz.Coupling.TimedSpan.comp
+#print axioms FormalDerivativeCollatz.Coupling.six_step_unit
+#print axioms FormalDerivativeCollatz.Coupling.six_step_chain

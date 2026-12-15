@@ -391,3 +391,4 @@ import FormalDerivativeCollatz.CoupledPeakBridge
 import FormalDerivativeCollatz.CoupledPeakEnvelope
 import FormalDerivativeCollatz.CoupledPeakTarget
 import FormalDerivativeCollatz.CoupledPeakFirst
+import FormalDerivativeCollatz.CoupledPeakSpan
