@@ -362,3 +362,4 @@ import FormalDerivativeCollatz.CoupledRelayGrid
 import FormalDerivativeCollatz.CoupledRelayBudget
 import FormalDerivativeCollatz.CoupledRelayVisits
 import FormalDerivativeCollatz.CoupledRelayWindow
+import FormalDerivativeCollatz.CoupledRelaySeparation

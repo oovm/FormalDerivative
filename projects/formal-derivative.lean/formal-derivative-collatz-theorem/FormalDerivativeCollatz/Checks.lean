@@ -1278,3 +1278,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.GridWindow.error
 #print axioms FormalDerivativeCollatz.Coupling.GridWindow.of_simple
 #print axioms FormalDerivativeCollatz.Coupling.GridWindow.of_hit
+#print axioms FormalDerivativeCollatz.Coupling.grid_clocks
+#print axioms FormalDerivativeCollatz.Coupling.grid_separation
+#print axioms FormalDerivativeCollatz.Coupling.grid_first_clocks
