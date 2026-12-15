@@ -468,3 +468,4 @@ import FormalDerivativeCollatz.CoupledRootDisjoint
 import FormalDerivativeCollatz.CoupledRootFresh
 import FormalDerivativeCollatz.CoupledRootTarget
 import FormalDerivativeCollatz.CoupledRootTower
+import FormalDerivativeCollatz.CoupledRootGap

@@ -1544,3 +1544,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.root_height
 #print axioms FormalDerivativeCollatz.Coupling.root_tower
 #print axioms FormalDerivativeCollatz.Coupling.root_target_arbitrarily_large
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.early_cut
+#print axioms FormalDerivativeCollatz.Coupling.root_earlier_gap
