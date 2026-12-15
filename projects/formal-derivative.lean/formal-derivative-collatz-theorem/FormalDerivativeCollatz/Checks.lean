@@ -1408,3 +1408,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.gain_height
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.gain_clock
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.gain_simple
+#print axioms FormalDerivativeCollatz.Coupling.ternary_start
+#print axioms FormalDerivativeCollatz.Coupling.ternary_run_cost
