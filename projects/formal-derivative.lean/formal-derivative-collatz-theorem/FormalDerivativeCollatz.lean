@@ -377,3 +377,4 @@ import FormalDerivativeCollatz.CoupledPackingScale
 import FormalDerivativeCollatz.CoupledContactGap
 import FormalDerivativeCollatz.CoupledContactForcing
 import FormalDerivativeCollatz.CoupledContactTree
+import FormalDerivativeCollatz.CoupledContactTriple
