@@ -1632,3 +1632,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.entry_source_power
 #print axioms FormalDerivativeCollatz.Coupling.entry_weight_shell
 #print axioms FormalDerivativeCollatz.Coupling.entry_weight_tail
+#print axioms FormalDerivativeCollatz.Coupling.ForwardSpine.first
+#print axioms FormalDerivativeCollatz.Coupling.escape_spine
+#print axioms FormalDerivativeCollatz.Coupling.cycle_spine
+#print axioms FormalDerivativeCollatz.Coupling.ForwardSpine.odd_side
