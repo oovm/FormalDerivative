@@ -304,3 +304,4 @@ import FormalDerivativeCollatz.CoupledRelaxation
 import FormalDerivativeCollatz.CoupledShift
 import FormalDerivativeCollatz.CoupledWindows
 import FormalDerivativeCollatz.CoupledMajority
+import FormalDerivativeCollatz.CoupledMoments

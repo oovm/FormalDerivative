@@ -1053,3 +1053,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.overlap_loss
 #print axioms FormalDerivativeCollatz.Coupling.adaptive_loss
 #print axioms FormalDerivativeCollatz.Coupling.scale_count
+#print axioms FormalDerivativeCollatz.Coupling.complementary_lifts
+#print axioms FormalDerivativeCollatz.Coupling.separation_step
+#print axioms FormalDerivativeCollatz.Coupling.mass_grows
+#print axioms FormalDerivativeCollatz.Coupling.cubic_mass
