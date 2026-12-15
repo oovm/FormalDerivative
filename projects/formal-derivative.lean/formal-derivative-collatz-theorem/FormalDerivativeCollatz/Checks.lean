@@ -1848,3 +1848,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.sectionExit_long_history
 #print axioms FormalDerivativeCollatz.Coupling.exitRoot_pair_band
 #print axioms FormalDerivativeCollatz.Coupling.exitRoot_pair_chain
+#print axioms FormalDerivativeCollatz.Coupling.weighted_height_bound
+#print axioms FormalDerivativeCollatz.Coupling.weighted_drop
+#print axioms FormalDerivativeCollatz.Coupling.WeightedHigh.fast
+#print axioms FormalDerivativeCollatz.Coupling.weightedHigh_section
