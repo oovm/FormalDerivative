@@ -1613,3 +1613,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tight_orbit_injective
 #print axioms FormalDerivativeCollatz.Coupling.no_escape_iff_one_strict_step
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_clock_break
+#print axioms FormalDerivativeCollatz.Coupling.strict_step_count
+#print axioms FormalDerivativeCollatz.Coupling.advantage_budget
