@@ -1122,3 +1122,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.jump_parents_bound
 #print axioms FormalDerivativeCollatz.Coupling.jump_to_outward
 #print axioms FormalDerivativeCollatz.Coupling.jump_band_bound
+#print axioms FormalDerivativeCollatz.Coupling.octave_isolated
+#print axioms FormalDerivativeCollatz.Coupling.octave_miss
+#print axioms FormalDerivativeCollatz.Coupling.outward_isolated_choice
+#print axioms FormalDerivativeCollatz.Coupling.octave_to_outward
