@@ -1628,3 +1628,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.FirstEntry.unique
 #print axioms FormalDerivativeCollatz.Coupling.FirstEntry.shift
 #print axioms FormalDerivativeCollatz.Coupling.FirstEntry.decode
+#print axioms FormalDerivativeCollatz.Coupling.entry_source_card
+#print axioms FormalDerivativeCollatz.Coupling.entry_source_power
