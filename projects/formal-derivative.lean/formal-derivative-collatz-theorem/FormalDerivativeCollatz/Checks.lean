@@ -1298,3 +1298,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.TargetCut.colors
 #print axioms FormalDerivativeCollatz.Coupling.TargetCut.excludes
 #print axioms FormalDerivativeCollatz.Coupling.TargetCut.same
+#print axioms FormalDerivativeCollatz.Coupling.target_offset
+#print axioms FormalDerivativeCollatz.Coupling.gridOrder_eventually
+#print axioms FormalDerivativeCollatz.Coupling.failure_target_source
+#print axioms FormalDerivativeCollatz.Coupling.TargetSource.place
