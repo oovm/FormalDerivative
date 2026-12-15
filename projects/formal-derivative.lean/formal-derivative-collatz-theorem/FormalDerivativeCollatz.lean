@@ -316,3 +316,4 @@ import FormalDerivativeCollatz.CoupledBands
 import FormalDerivativeCollatz.CoupledRoutes
 import FormalDerivativeCollatz.CoupledReturn
 import FormalDerivativeCollatz.CoupledTickets
+import FormalDerivativeCollatz.CoupledPairs

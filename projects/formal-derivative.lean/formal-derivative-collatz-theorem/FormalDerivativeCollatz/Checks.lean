@@ -1106,3 +1106,12 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ticket_bounds
 #print axioms FormalDerivativeCollatz.Coupling.unit_return
 #print axioms FormalDerivativeCollatz.Coupling.reverse_to_outward
+#print axioms FormalDerivativeCollatz.Coupling.odd_triple_diff
+#print axioms FormalDerivativeCollatz.Coupling.pair_four_three
+#print axioms FormalDerivativeCollatz.Coupling.pair_four_two
+#print axioms FormalDerivativeCollatz.Coupling.pair_eight_zero
+#print axioms FormalDerivativeCollatz.Coupling.pair_eight_one
+#print axioms FormalDerivativeCollatz.Coupling.pair_eight_four
+#print axioms FormalDerivativeCollatz.Coupling.pair_three_two
+#print axioms FormalDerivativeCollatz.Coupling.pair_three_zero
+#print axioms FormalDerivativeCollatz.Coupling.pair_three_one
