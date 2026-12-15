@@ -1989,3 +1989,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_dyadic_hits
 #print axioms FormalDerivativeCollatz.Coupling.tile_label_offset
 #print axioms FormalDerivativeCollatz.Coupling.tile_label_correction
+#print axioms FormalDerivativeCollatz.Coupling.tile_strip_sum
+#print axioms FormalDerivativeCollatz.Coupling.tile_cut_prefix
+#print axioms FormalDerivativeCollatz.Coupling.tile_cut_gain
+#print axioms FormalDerivativeCollatz.Coupling.tile_edit_stretch
