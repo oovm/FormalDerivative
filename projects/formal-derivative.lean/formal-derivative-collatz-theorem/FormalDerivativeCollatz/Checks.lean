@@ -1978,3 +1978,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_clock_extend
 #print axioms FormalDerivativeCollatz.Coupling.tile_monomial_cap
 #print axioms FormalDerivativeCollatz.Coupling.tile_endpoint_cap
+#print axioms FormalDerivativeCollatz.Coupling.tile_phase_jump
+#print axioms FormalDerivativeCollatz.Coupling.tile_flow_crossing
+#print axioms FormalDerivativeCollatz.Coupling.tile_clock_path
