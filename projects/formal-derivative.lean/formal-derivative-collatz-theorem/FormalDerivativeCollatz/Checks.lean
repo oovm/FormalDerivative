@@ -1475,3 +1475,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shadow_back
 #print axioms FormalDerivativeCollatz.Coupling.shadow_comparison
 #print axioms FormalDerivativeCollatz.Coupling.shadow_odd_budget
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.start
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.odd
+#print axioms FormalDerivativeCollatz.Coupling.ShadowSharp.even
