@@ -1705,3 +1705,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.low_rank_card
 #print axioms FormalDerivativeCollatz.Coupling.low_rank_block
 #print axioms FormalDerivativeCollatz.Coupling.low_rank_reciprocal
+#print axioms FormalDerivativeCollatz.Coupling.high_rank_sum

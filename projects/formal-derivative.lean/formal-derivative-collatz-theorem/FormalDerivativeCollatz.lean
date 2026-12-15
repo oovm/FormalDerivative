@@ -525,3 +525,4 @@ import FormalDerivativeCollatz.CoupledSpectrumCriterion
 import FormalDerivativeCollatz.CoupledSpectrumRank
 import FormalDerivativeCollatz.CoupledSpectrumMultiplicity
 import FormalDerivativeCollatz.CoupledSpectrumSparse
+import FormalDerivativeCollatz.CoupledSpectrumDiscount
