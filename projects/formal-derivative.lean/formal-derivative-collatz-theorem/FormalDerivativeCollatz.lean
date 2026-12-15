@@ -546,3 +546,4 @@ import FormalDerivativeCollatz.CoupledTernaryMean
 import FormalDerivativeCollatz.CoupledTernaryScale
 import FormalDerivativeCollatz.CoupledTernaryExact
 import FormalDerivativeCollatz.CoupledTernaryTargets
+import FormalDerivativeCollatz.CoupledTernarySection

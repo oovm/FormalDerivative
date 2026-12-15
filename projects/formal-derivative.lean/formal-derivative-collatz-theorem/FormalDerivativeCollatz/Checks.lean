@@ -1768,3 +1768,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.exactTargets_subset
 #print axioms FormalDerivativeCollatz.Coupling.repeat_exactTargets_bounded
 #print axioms FormalDerivativeCollatz.Coupling.escape_iff_many_exactTargets
+#print axioms FormalDerivativeCollatz.Coupling.FastSection.residue
+#print axioms FormalDerivativeCollatz.Coupling.sectionInterval_card
+#print axioms FormalDerivativeCollatz.Coupling.sectionInterval_uniform
