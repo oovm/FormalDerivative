@@ -499,3 +499,4 @@ import FormalDerivativeCollatz.CoupledTreeEntry
 import FormalDerivativeCollatz.CoupledTreeCount
 import FormalDerivativeCollatz.CoupledTreeTail
 import FormalDerivativeCollatz.CoupledTreeSpine
+import FormalDerivativeCollatz.CoupledTreeWeight
