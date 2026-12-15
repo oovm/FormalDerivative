@@ -536,3 +536,4 @@ import FormalDerivativeCollatz.CoupledTernaryBlock
 import FormalDerivativeCollatz.CoupledTernaryFiber
 import FormalDerivativeCollatz.CoupledTernaryUnit
 import FormalDerivativeCollatz.CoupledTernaryFront
+import FormalDerivativeCollatz.CoupledTernarySeries

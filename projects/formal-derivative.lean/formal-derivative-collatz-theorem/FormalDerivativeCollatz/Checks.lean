@@ -1737,3 +1737,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.arrivalTime_bounds
 #print axioms FormalDerivativeCollatz.Coupling.arrivalTime_slope
 #print axioms FormalDerivativeCollatz.Coupling.arrivalTime_mod
+#print axioms FormalDerivativeCollatz.Coupling.relativeClock_front
+#print axioms FormalDerivativeCollatz.Coupling.front_summable_iff
+#print axioms FormalDerivativeCollatz.Coupling.front_iff_escape
