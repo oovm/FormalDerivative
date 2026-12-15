@@ -1348,3 +1348,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.contact_log_loss
 #print axioms FormalDerivativeCollatz.Coupling.contact_time_bound
 #print axioms FormalDerivativeCollatz.Coupling.contact_family
+#print axioms FormalDerivativeCollatz.Coupling.graph_time_necessary
+#print axioms FormalDerivativeCollatz.Coupling.graph_time_and_hits
