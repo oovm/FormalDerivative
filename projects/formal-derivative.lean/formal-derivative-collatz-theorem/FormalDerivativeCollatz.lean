@@ -326,3 +326,4 @@ import FormalDerivativeCollatz.CoupledOctaveCount
 import FormalDerivativeCollatz.CoupledOctaveSigned
 import FormalDerivativeCollatz.CoupledSandwich
 import FormalDerivativeCollatz.CoupledSharp
+import FormalDerivativeCollatz.CoupledMiddleLoss

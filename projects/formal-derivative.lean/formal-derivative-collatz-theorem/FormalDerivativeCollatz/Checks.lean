@@ -1157,3 +1157,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.joint_run
 #print axioms FormalDerivativeCollatz.Coupling.side_pure
 #print axioms FormalDerivativeCollatz.Coupling.sandwich_extreme
+#print axioms FormalDerivativeCollatz.Coupling.middle_loss
+#print axioms FormalDerivativeCollatz.Coupling.sandwich_loss
+#print axioms FormalDerivativeCollatz.Coupling.height_from_loss
+#print axioms FormalDerivativeCollatz.Coupling.paired_loss_mono
