@@ -587,3 +587,4 @@ import FormalDerivativeCollatz.CoupledLagWitness
 import FormalDerivativeCollatz.CoupledLowAnchor
 import FormalDerivativeCollatz.CoupledPairDelta
 import FormalDerivativeCollatz.CoupledPairGapCost
+import FormalDerivativeCollatz.CoupledCutValue

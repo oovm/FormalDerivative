@@ -1947,3 +1947,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pairGapCost_bound
 #print axioms FormalDerivativeCollatz.Coupling.balancedGap_then_copy
 #print axioms FormalDerivativeCollatz.Coupling.balancedGap_copy_height
+#print axioms FormalDerivativeCollatz.Coupling.cutValue_dvd
+#print axioms FormalDerivativeCollatz.Coupling.cutError_eq
+#print axioms FormalDerivativeCollatz.Coupling.cutError_size
+#print axioms FormalDerivativeCollatz.Coupling.cutError_shared
+#print axioms FormalDerivativeCollatz.Coupling.cutValue_crossing
