@@ -1410,3 +1410,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.LeastMiss.gain_simple
 #print axioms FormalDerivativeCollatz.Coupling.ternary_start
 #print axioms FormalDerivativeCollatz.Coupling.ternary_run_cost
+#print axioms FormalDerivativeCollatz.Coupling.ternary_run_remainder
