@@ -1235,3 +1235,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.meet_no_cycle_needed
 #print axioms FormalDerivativeCollatz.Coupling.many_common_bits
 #print axioms FormalDerivativeCollatz.Coupling.same_bits_two_rows
+#print axioms FormalDerivativeCollatz.Coupling.integer_log_gap
+#print axioms FormalDerivativeCollatz.Coupling.late_positive_lag
+#print axioms FormalDerivativeCollatz.Coupling.late_lag_gap

@@ -349,3 +349,4 @@ import FormalDerivativeCollatz.CoupledLateError
 import FormalDerivativeCollatz.CoupledLateBalance
 import FormalDerivativeCollatz.CoupledLateMeeting
 import FormalDerivativeCollatz.CoupledLateColumn
+import FormalDerivativeCollatz.CoupledLateLag
