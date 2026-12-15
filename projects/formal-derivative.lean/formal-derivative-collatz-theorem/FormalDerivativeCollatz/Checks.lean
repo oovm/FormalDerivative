@@ -1553,3 +1553,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.clockForm_eq_gain
 #print axioms FormalDerivativeCollatz.Coupling.gain_meet_comp
 #print axioms FormalDerivativeCollatz.Coupling.gain_meet_unique
+#print axioms FormalDerivativeCollatz.Coupling.meetGains_zero
+#print axioms FormalDerivativeCollatz.Coupling.gain_source_bound
+#print axioms FormalDerivativeCollatz.Coupling.meetGains_finite_above
