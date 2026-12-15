@@ -2005,3 +2005,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_low_card
 #print axioms FormalDerivativeCollatz.Coupling.tile_copy_cover
 #print axioms FormalDerivativeCollatz.Coupling.tile_excursion_budget
+#print axioms FormalDerivativeCollatz.Coupling.tile_alignment_low
+#print axioms FormalDerivativeCollatz.Coupling.tile_alignment_distinct
+#print axioms FormalDerivativeCollatz.Coupling.tile_colored_cover
