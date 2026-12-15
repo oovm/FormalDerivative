@@ -1852,3 +1852,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.weighted_drop
 #print axioms FormalDerivativeCollatz.Coupling.WeightedHigh.fast
 #print axioms FormalDerivativeCollatz.Coupling.weightedHigh_section
+#print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.suffix_credit
+#print axioms FormalDerivativeCollatz.Coupling.NextSectionExit.order_budget
+#print axioms FormalDerivativeCollatz.Coupling.ExitLedger.score
+#print axioms FormalDerivativeCollatz.Coupling.ExitLedger.endpoints
+#print axioms FormalDerivativeCollatz.Coupling.LeastMissExit.ledger
