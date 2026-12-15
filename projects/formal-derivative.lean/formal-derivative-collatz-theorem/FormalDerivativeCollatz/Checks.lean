@@ -2001,3 +2001,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.tile_offset_valley
 #print axioms FormalDerivativeCollatz.Coupling.tile_offset_slope
 #print axioms FormalDerivativeCollatz.Coupling.tile_copy_slope
+#print axioms FormalDerivativeCollatz.Coupling.tile_low_injective
+#print axioms FormalDerivativeCollatz.Coupling.tile_low_card
+#print axioms FormalDerivativeCollatz.Coupling.tile_copy_cover
+#print axioms FormalDerivativeCollatz.Coupling.tile_excursion_budget
