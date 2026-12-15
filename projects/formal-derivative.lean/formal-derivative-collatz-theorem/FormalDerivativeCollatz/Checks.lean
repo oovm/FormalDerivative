@@ -1443,3 +1443,4 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.allowance_of_floor
 #print axioms FormalDerivativeCollatz.Coupling.Allowance.entrance
 #print axioms FormalDerivativeCollatz.Coupling.sourceCost_two_even
+#print axioms FormalDerivativeCollatz.Coupling.consecutive_failure
