@@ -958,3 +958,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.terminal_lift
 #print axioms FormalDerivativeCollatz.word_before_first_one
 #print axioms FormalDerivativeCollatz.first_one_shadow
+#print axioms FormalDerivativeCollatz.window_pass_congr
+#print axioms FormalDerivativeCollatz.first_one_window_table
