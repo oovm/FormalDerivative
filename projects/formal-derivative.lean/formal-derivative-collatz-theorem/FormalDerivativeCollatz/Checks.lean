@@ -2074,3 +2074,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_loss_scaled
 #print axioms FormalDerivativeCollatz.Coupling.lag_binary_scaled
 #print axioms FormalDerivativeCollatz.Coupling.lag_binary_lt
+#print axioms FormalDerivativeCollatz.Coupling.lag_loss_phase
+#print axioms FormalDerivativeCollatz.Coupling.lag_error_step
+#print axioms FormalDerivativeCollatz.Coupling.lag_error_pos
