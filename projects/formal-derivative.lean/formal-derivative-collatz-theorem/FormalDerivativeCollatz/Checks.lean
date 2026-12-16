@@ -2156,3 +2156,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.window_moving
 #print axioms FormalDerivativeCollatz.Coupling.window_valley
 #print axioms FormalDerivativeCollatz.Coupling.window_input_height
+#print axioms FormalDerivativeCollatz.Coupling.window_delay
+#print axioms FormalDerivativeCollatz.Coupling.window_two_scales
+#print axioms FormalDerivativeCollatz.Coupling.window_iterate
