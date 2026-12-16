@@ -2245,3 +2245,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pair_gain_test
 #print axioms FormalDerivativeCollatz.Coupling.pair_gain_return
 #print axioms FormalDerivativeCollatz.Coupling.pair_rise_one
+#print axioms FormalDerivativeCollatz.Coupling.pair_prefix_cap
+#print axioms FormalDerivativeCollatz.Coupling.pair_return_band

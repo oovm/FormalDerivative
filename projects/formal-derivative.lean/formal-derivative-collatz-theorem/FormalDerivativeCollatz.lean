@@ -688,3 +688,4 @@ import FormalDerivativeCollatz.CoupledGainEarly
 import FormalDerivativeCollatz.CoupledGainFuture
 import FormalDerivativeCollatz.CoupledGainDelay
 import FormalDerivativeCollatz.CoupledPairReturn
+import FormalDerivativeCollatz.CoupledPairBand
