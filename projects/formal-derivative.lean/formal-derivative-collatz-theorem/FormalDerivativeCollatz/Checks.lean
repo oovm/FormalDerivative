@@ -2111,3 +2111,8 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.segment_prefix_window
 #print axioms FormalDerivativeCollatz.Coupling.segment_defect_gap
 #print axioms FormalDerivativeCollatz.Coupling.segment_prefix_low
+#print axioms FormalDerivativeCollatz.Coupling.third_extend_step
+#print axioms FormalDerivativeCollatz.Coupling.third_extend_cut
+#print axioms FormalDerivativeCollatz.Coupling.third_extend_loss
+#print axioms FormalDerivativeCollatz.Coupling.third_source_unbounded
+#print axioms FormalDerivativeCollatz.Coupling.third_shorten
