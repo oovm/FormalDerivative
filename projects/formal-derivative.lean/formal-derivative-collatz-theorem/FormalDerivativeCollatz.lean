@@ -650,3 +650,4 @@ import FormalDerivativeCollatz.CoupledCutPacking
 import FormalDerivativeCollatz.CoupledWindowTarget
 import FormalDerivativeCollatz.CoupledWindowBudget
 import FormalDerivativeCollatz.CoupledWindowCross
+import FormalDerivativeCollatz.CoupledWindowPair
