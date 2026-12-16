@@ -2027,3 +2027,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.band_return_hits
 #print axioms FormalDerivativeCollatz.Coupling.band_lead_correct
 #print axioms FormalDerivativeCollatz.Coupling.band_lead_balance
+#print axioms FormalDerivativeCollatz.Coupling.band_rises_mono
+#print axioms FormalDerivativeCollatz.Coupling.band_rise_identity
+#print axioms FormalDerivativeCollatz.Coupling.band_no_rise
+#print axioms FormalDerivativeCollatz.Coupling.band_rise_on_return
