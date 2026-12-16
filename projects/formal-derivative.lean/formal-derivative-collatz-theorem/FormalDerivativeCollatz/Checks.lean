@@ -2067,3 +2067,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.height_balance_fall
 #print axioms FormalDerivativeCollatz.Coupling.height_fall_time
 #print axioms FormalDerivativeCollatz.Coupling.height_record_drop
+#print axioms FormalDerivativeCollatz.Coupling.height_balance_split
+#print axioms FormalDerivativeCollatz.Coupling.height_overhang_cap
+#print axioms FormalDerivativeCollatz.Coupling.height_mean_increment
