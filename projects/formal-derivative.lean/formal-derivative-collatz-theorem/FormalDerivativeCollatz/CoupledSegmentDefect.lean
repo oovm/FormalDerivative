@@ -11,7 +11,7 @@ noncomputable def segmentDefect (x t k : ℕ) : ℝ :=
 
 /-- Separating the restored unit from the binary truncation gives the
     same sign for the two errors, without any limit assumption. -/
-theorem segment_defect_split {x : ℕ} (hx : 0 < x) (t k : ℕ) :
+theorem segment_defect_split (x t k : ℕ) :
     segmentDefect x t k = pathError x t / log 2 +
       (binaryPhase x - binaryPhase (shortcut^[t] x) - k) := by
   have h2 : 0 < log 2 := log_pos (by norm_num)
@@ -26,7 +26,7 @@ theorem segment_prefix_window {x t k p : ℕ} (hx : 0 < x)
     (he : x / 2^k = shortcut^[t] x) :
     0 ≤ segmentDefect x t k ∧
     segmentDefect x t k < joinError p / log 2 + 2/(32:ℝ)^p := by
-  rw [segment_defect_split hx]
+  rw [segment_defect_split x]
   have h2 : 0 < log 2 := log_pos (by norm_num)
   have hf := pathError_tail (p := p) hx hi (fun j hj => hl j hj.le)
   have hw := lag_prefix_width (shortcut_pos_iterate hx t) he
