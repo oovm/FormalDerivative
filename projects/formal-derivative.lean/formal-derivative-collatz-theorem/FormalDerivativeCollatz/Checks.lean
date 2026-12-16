@@ -2021,3 +2021,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.band_extreme_images
 #print axioms FormalDerivativeCollatz.Coupling.band_neighbors_step
 #print axioms FormalDerivativeCollatz.Coupling.band_neighbors_split
+#print axioms FormalDerivativeCollatz.Coupling.band_power_gap
+#print axioms FormalDerivativeCollatz.Coupling.band_first_split
+#print axioms FormalDerivativeCollatz.Coupling.band_unit

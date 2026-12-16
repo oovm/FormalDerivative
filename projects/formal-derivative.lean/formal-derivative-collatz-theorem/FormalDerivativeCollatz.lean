@@ -609,3 +609,4 @@ import FormalDerivativeCollatz.CoupledTernaryPhase
 import FormalDerivativeCollatz.CoupledTernaryReadout
 import FormalDerivativeCollatz.CoupledTernaryDescent
 import FormalDerivativeCollatz.CoupledBandOrder
+import FormalDerivativeCollatz.CoupledBandUnit
