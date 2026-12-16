@@ -619,3 +619,4 @@ import FormalDerivativeCollatz.CoupledBandTime
 import FormalDerivativeCollatz.CoupledBandDrift
 import FormalDerivativeCollatz.CoupledBandEndpoints
 import FormalDerivativeCollatz.CoupledBandCap
+import FormalDerivativeCollatz.CoupledDyadLayers
