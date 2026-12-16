@@ -2059,3 +2059,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.dyad_even_step
 #print axioms FormalDerivativeCollatz.Coupling.dyad_odd_square
 #print axioms FormalDerivativeCollatz.Coupling.dyad_boundary
+#print axioms FormalDerivativeCollatz.Coupling.dyad_score_count
+#print axioms FormalDerivativeCollatz.Coupling.dyad_closed_count
+#print axioms FormalDerivativeCollatz.Coupling.dyad_loss_prefix
+#print axioms FormalDerivativeCollatz.Coupling.dyad_loss_one
