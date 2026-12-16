@@ -2178,3 +2178,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.prefix_row_bound
 #print axioms FormalDerivativeCollatz.Coupling.prefix_loss_row
 #print axioms FormalDerivativeCollatz.Coupling.prefix_loss_total
+#print axioms FormalDerivativeCollatz.Coupling.loss_error_anti
+#print axioms FormalDerivativeCollatz.Coupling.loss_cut
+#print axioms FormalDerivativeCollatz.Coupling.loss_cut_return
+#print axioms FormalDerivativeCollatz.Coupling.loss_cut_return_bound
