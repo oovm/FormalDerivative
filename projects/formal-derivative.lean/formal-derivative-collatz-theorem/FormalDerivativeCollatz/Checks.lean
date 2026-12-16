@@ -2222,3 +2222,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gain_low_visit
 #print axioms FormalDerivativeCollatz.Coupling.gain_common_endpoint
 #print axioms FormalDerivativeCollatz.Coupling.gain_inherit
+#print axioms FormalDerivativeCollatz.Coupling.gain_cancel_offset
+#print axioms FormalDerivativeCollatz.Coupling.gain_low_card
