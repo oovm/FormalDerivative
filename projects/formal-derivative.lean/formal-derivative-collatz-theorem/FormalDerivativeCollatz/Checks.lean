@@ -2145,3 +2145,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.window_budget
 #print axioms FormalDerivativeCollatz.Coupling.window_mass
 #print axioms FormalDerivativeCollatz.Coupling.window_uniform
+#print axioms FormalDerivativeCollatz.Coupling.window_no_tie
+#print axioms FormalDerivativeCollatz.Coupling.window_level_bounds
+#print axioms FormalDerivativeCollatz.Coupling.window_crossing
