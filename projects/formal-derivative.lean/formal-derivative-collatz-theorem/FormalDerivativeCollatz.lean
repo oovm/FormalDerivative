@@ -613,3 +613,4 @@ import FormalDerivativeCollatz.CoupledBandUnit
 import FormalDerivativeCollatz.CoupledBandReturn
 import FormalDerivativeCollatz.CoupledBandRises
 import FormalDerivativeCollatz.CoupledBandRecords
+import FormalDerivativeCollatz.CoupledBandPairs
