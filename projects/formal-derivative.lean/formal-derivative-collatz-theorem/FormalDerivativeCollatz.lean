@@ -628,3 +628,4 @@ import FormalDerivativeCollatz.CoupledHeightMean
 import FormalDerivativeCollatz.CoupledLagScale
 import FormalDerivativeCollatz.CoupledLagPhase
 import FormalDerivativeCollatz.CoupledLagLevel
+import FormalDerivativeCollatz.CoupledLagTail

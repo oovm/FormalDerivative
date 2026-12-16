@@ -29,7 +29,7 @@ theorem lag_common_lift (h : ∀ j, 2^a j*x (j+1) = 3*x j+1)
       lagLevel x i d + lagError (x (i+d)) := by
     have he := sum_range_succ' (fun j => lagError (x (i+j))) d
     rw [sum_range_succ] at he
-    simp only [Nat.add_zero, Nat.add_right_comm i 1, ← Nat.add_assoc] at he
+    simp only [Nat.add_zero, ← Nat.add_assoc] at he
     unfold lagLevel
     simp only [Nat.add_right_comm i 1]
     linarith

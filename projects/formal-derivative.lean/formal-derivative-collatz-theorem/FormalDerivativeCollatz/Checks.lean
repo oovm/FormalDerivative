@@ -2080,3 +2080,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_common_lift
 #print axioms FormalDerivativeCollatz.Coupling.lag_down_iff
 #print axioms FormalDerivativeCollatz.Coupling.lag_up_iff
+#print axioms FormalDerivativeCollatz.Coupling.lag_tail_step
+#print axioms FormalDerivativeCollatz.Coupling.lag_tail_decreases
+#print axioms FormalDerivativeCollatz.Coupling.lag_tail_level
+#print axioms FormalDerivativeCollatz.Coupling.lag_error_summable
+#print axioms FormalDerivativeCollatz.Coupling.lag_tail_zero
+#print axioms FormalDerivativeCollatz.Coupling.lag_tail_nonneg
