@@ -615,3 +615,4 @@ import FormalDerivativeCollatz.CoupledBandRises
 import FormalDerivativeCollatz.CoupledBandRecords
 import FormalDerivativeCollatz.CoupledBandPairs
 import FormalDerivativeCollatz.CoupledBandCuts
+import FormalDerivativeCollatz.CoupledBandTime

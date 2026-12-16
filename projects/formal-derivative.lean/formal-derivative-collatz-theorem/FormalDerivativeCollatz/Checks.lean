@@ -2039,3 +2039,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.band_collision_entry
 #print axioms FormalDerivativeCollatz.Coupling.band_input_cut
 #print axioms FormalDerivativeCollatz.Coupling.band_output_cut
+#print axioms FormalDerivativeCollatz.Coupling.band_rich_growth
+#print axioms FormalDerivativeCollatz.Coupling.band_rich_pair
+#print axioms FormalDerivativeCollatz.Coupling.band_early_evens
