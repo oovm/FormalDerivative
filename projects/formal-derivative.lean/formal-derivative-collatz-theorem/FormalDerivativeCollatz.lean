@@ -687,3 +687,4 @@ import FormalDerivativeCollatz.CoupledGainFixed
 import FormalDerivativeCollatz.CoupledGainEarly
 import FormalDerivativeCollatz.CoupledGainFuture
 import FormalDerivativeCollatz.CoupledGainDelay
+import FormalDerivativeCollatz.CoupledPairReturn

@@ -2242,3 +2242,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.exact_gain_free_future
 #print axioms FormalDerivativeCollatz.Coupling.gain_delay_run
 #print axioms FormalDerivativeCollatz.Coupling.exact_gain_prescribed_descent
+#print axioms FormalDerivativeCollatz.Coupling.pair_gain_test
+#print axioms FormalDerivativeCollatz.Coupling.pair_gain_return
+#print axioms FormalDerivativeCollatz.Coupling.pair_rise_one
