@@ -43,7 +43,7 @@ theorem band_output_rectangle (z : ℕ → ℕ) (n b : ℕ) (hb : b % 2 = 1) :
   have h₂ := twice_shortcut (z ij.2)
   rw [he] at h₁
   rw [ho] at h₂
-  simp only [if_true,pow_zero,one_mul,add_zero,pow_one] at *
+  simp only [ite_true,pow_zero,one_mul,add_zero,pow_one] at *
   omega
 
 /-- Any two colliding predecessors of opposite parity on a single

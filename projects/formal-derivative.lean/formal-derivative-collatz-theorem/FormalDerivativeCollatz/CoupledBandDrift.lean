@@ -67,7 +67,7 @@ def rankInputError (b y : ℕ) : ℕ := if (y%2 = 0 ∧ y < 2*b) ∨ (y%2 = 1 �
 def rankOutputError (b y : ℕ) : ℕ := if (y%2 = 0 ∧ 3*b ≤ y) ∨ (y%2 = 1 ∧ y < b) then 1 else 0
 
 set_option maxHeartbeats 1000000 in
-theorem rank_gap_step {b y : ℕ} (hb : 0 < b) (hy : 0 < y) :
+theorem rank_gap_step {b y : ℕ} (_hb : 0 < b) (hy : 0 < y) :
     rankOutside b y + rankGap b (shortcut y) ≤ rankGap b y + 4*rankInputError b y ∧
     rankOutside b y + rankGap b y ≤ rankGap b (shortcut y) + 4*rankOutputError b y := by
   have ht := twice_shortcut y

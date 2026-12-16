@@ -93,7 +93,7 @@ theorem band_output_cut {z : ℕ → ℕ} {n k : ℕ}
     have hv := twice_shortcut (z ij.2)
     rw [h₀] at hu
     rw [h₂] at hv
-    simp only [if_true,pow_zero,one_mul,add_zero,pow_one] at *
+    simp only [ite_true,pow_zero,one_mul,add_zero,pow_one] at *
     omega
   by_contra! ho
   exact (not_lt_of_ge ((Nat.mul_le_mul he ho).trans hr)) hc
