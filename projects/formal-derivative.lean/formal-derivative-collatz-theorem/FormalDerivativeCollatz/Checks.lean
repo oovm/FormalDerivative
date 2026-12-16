@@ -2125,3 +2125,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_credit_cell
 #print axioms FormalDerivativeCollatz.Coupling.lag_credit_separate
 #print axioms FormalDerivativeCollatz.Coupling.lag_credit_pack
+#print axioms FormalDerivativeCollatz.Coupling.keeps_cut_one
+#print axioms FormalDerivativeCollatz.Coupling.keeps_cut_previous
+#print axioms FormalDerivativeCollatz.Coupling.keeps_cut_end
+#print axioms FormalDerivativeCollatz.Coupling.keeps_cut_stop

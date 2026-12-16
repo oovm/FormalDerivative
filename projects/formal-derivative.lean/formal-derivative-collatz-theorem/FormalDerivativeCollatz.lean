@@ -642,3 +642,4 @@ import FormalDerivativeCollatz.CoupledSegmentLow
 import FormalDerivativeCollatz.CoupledThirdSource
 import FormalDerivativeCollatz.CoupledLagCredit
 import FormalDerivativeCollatz.CoupledLagPacking
+import FormalDerivativeCollatz.CoupledCutStop
