@@ -2070,3 +2070,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.height_balance_split
 #print axioms FormalDerivativeCollatz.Coupling.height_overhang_cap
 #print axioms FormalDerivativeCollatz.Coupling.height_mean_increment
+#print axioms FormalDerivativeCollatz.Coupling.lag_loss_nat
+#print axioms FormalDerivativeCollatz.Coupling.lag_loss_scaled
+#print axioms FormalDerivativeCollatz.Coupling.lag_binary_scaled
+#print axioms FormalDerivativeCollatz.Coupling.lag_binary_lt

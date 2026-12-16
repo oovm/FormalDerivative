@@ -625,3 +625,4 @@ import FormalDerivativeCollatz.CoupledDyadCount
 import FormalDerivativeCollatz.CoupledHeightFall
 import FormalDerivativeCollatz.CoupledHeightRecord
 import FormalDerivativeCollatz.CoupledHeightMean
+import FormalDerivativeCollatz.CoupledLagScale
