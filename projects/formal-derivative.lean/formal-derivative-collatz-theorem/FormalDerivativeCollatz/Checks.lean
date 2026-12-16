@@ -2017,3 +2017,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.ternary_descent_chain
 #print axioms FormalDerivativeCollatz.Coupling.ternary_geometric_mistakes
 #print axioms FormalDerivativeCollatz.Coupling.ternary_odd_sharp
+#print axioms FormalDerivativeCollatz.Coupling.band_parity
+#print axioms FormalDerivativeCollatz.Coupling.band_extreme_images
+#print axioms FormalDerivativeCollatz.Coupling.band_neighbors_step
+#print axioms FormalDerivativeCollatz.Coupling.band_neighbors_split
