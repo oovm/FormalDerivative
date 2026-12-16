@@ -683,3 +683,4 @@ import FormalDerivativeCollatz.CoupledGainChain
 import FormalDerivativeCollatz.CoupledGainUnit
 import FormalDerivativeCollatz.CoupledGainCriterion
 import FormalDerivativeCollatz.CoupledGainExact
+import FormalDerivativeCollatz.CoupledGainFixed
