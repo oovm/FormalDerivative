@@ -659,3 +659,4 @@ import FormalDerivativeCollatz.CoupledPrefixValley
 import FormalDerivativeCollatz.CoupledPrefixScale
 import FormalDerivativeCollatz.CoupledPrefixShared
 import FormalDerivativeCollatz.CoupledPrefixInteger
+import FormalDerivativeCollatz.CoupledPrefixHeight

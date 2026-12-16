@@ -2167,3 +2167,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shared_prefix_valley
 #print axioms FormalDerivativeCollatz.Coupling.prefix_integer_gap
 #print axioms FormalDerivativeCollatz.Coupling.prefix_valley_scale
+#print axioms FormalDerivativeCollatz.Coupling.prefix_shift_height
+#print axioms FormalDerivativeCollatz.Coupling.shared_prefix_height
+#print axioms FormalDerivativeCollatz.Coupling.shared_prefix_distinct
