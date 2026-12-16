@@ -2260,3 +2260,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.swap_block_digits
 #print axioms FormalDerivativeCollatz.Coupling.swap_exact_depths
 #print axioms FormalDerivativeCollatz.Coupling.swap_suffix_budget
+#print axioms FormalDerivativeCollatz.Coupling.gap_pair_affine
+#print axioms FormalDerivativeCollatz.Coupling.gap_pair_half
+#print axioms FormalDerivativeCollatz.Coupling.gap_pair_round
+#print axioms FormalDerivativeCollatz.Coupling.gap_round_unique
