@@ -25,7 +25,7 @@ theorem dyad_even_step {v z : ℕ} (hv : 0 < v) (hz : 0 < z) (he : z%2 = 0) :
   have hr := dyad_layers_left (x := shortcut z) (shortcut_pos hv)
   rw [ht] at hl hr
   unfold dyadPairScore dyadPotential
-  rw [if_pos he]
+  rw [ite_eq_left he]
   split_ifs at * <;> omega
 
 /-- The correction from all ordered odd-odd pairs has one sign.
@@ -77,7 +77,7 @@ theorem dyad_boundary {z : ℕ → ℕ} (hp : ∀ i, 0 < z i)
     dsimp only [f]
     rw [ht]
     rcases Nat.mod_two_eq_zero_or_one (z j) with h|h
-    · rw [dyad_even_step (hp i) (hp j) h,if_neg (by omega),add_zero]
+    · rw [dyad_even_step (hp i) (hp j) h,ite_eq_right (by omega),add_zero]
     · simp [dyadPairScore,h]
   simp_rw [ha]
   rw [sum_add_distrib, sum_range_sub, ← sum_filter]

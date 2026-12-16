@@ -22,7 +22,7 @@ theorem dyad_score_count (z : ℕ → ℕ) (n : ℕ) :
   refine sum_congr rfl ?_
   intro i _
   by_cases hi : z i % 2 = 1
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     refine sum_congr rfl ?_
     intro j _
     by_cases hj : z j % 2 = 0 <;> simp [dyadPairScore,hi,hj]
