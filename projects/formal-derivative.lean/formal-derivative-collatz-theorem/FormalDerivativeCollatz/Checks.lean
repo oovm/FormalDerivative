@@ -2135,3 +2135,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cut_window_equal
 #print axioms FormalDerivativeCollatz.Coupling.cut_remainder_bound
 #print axioms FormalDerivativeCollatz.Coupling.cut_reflect
+#print axioms FormalDerivativeCollatz.Coupling.cut_level
+#print axioms FormalDerivativeCollatz.Coupling.cut_phase_three
+#print axioms FormalDerivativeCollatz.Coupling.cut_iff_credit
