@@ -2216,3 +2216,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.net_square_repeat
 #print axioms FormalDerivativeCollatz.Coupling.net_square_no_cycle
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_negative_square
+#print axioms FormalDerivativeCollatz.Coupling.gain_win_trans
+#print axioms FormalDerivativeCollatz.Coupling.gain_win_ne
+#print axioms FormalDerivativeCollatz.Coupling.gain_digit_test
