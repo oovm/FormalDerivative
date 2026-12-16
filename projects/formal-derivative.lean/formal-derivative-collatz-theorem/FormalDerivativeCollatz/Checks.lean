@@ -2142,3 +2142,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cut_terminal_pack
 #print axioms FormalDerivativeCollatz.Coupling.window_target_at
 #print axioms FormalDerivativeCollatz.Coupling.window_target
+#print axioms FormalDerivativeCollatz.Coupling.window_budget
+#print axioms FormalDerivativeCollatz.Coupling.window_mass
+#print axioms FormalDerivativeCollatz.Coupling.window_uniform

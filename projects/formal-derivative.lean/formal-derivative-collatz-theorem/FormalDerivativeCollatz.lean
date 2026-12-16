@@ -648,3 +648,4 @@ import FormalDerivativeCollatz.CoupledCutReflection
 import FormalDerivativeCollatz.CoupledCutLevel
 import FormalDerivativeCollatz.CoupledCutPacking
 import FormalDerivativeCollatz.CoupledWindowTarget
+import FormalDerivativeCollatz.CoupledWindowBudget
