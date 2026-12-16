@@ -2258,3 +2258,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.swap_ternary_step
 #print axioms FormalDerivativeCollatz.Coupling.swap_binary_step
 #print axioms FormalDerivativeCollatz.Coupling.swap_block_digits
+#print axioms FormalDerivativeCollatz.Coupling.swap_exact_depths
+#print axioms FormalDerivativeCollatz.Coupling.swap_suffix_budget
