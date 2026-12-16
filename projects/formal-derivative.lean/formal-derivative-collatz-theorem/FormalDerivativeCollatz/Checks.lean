@@ -2209,3 +2209,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.net_period_rotate
 #print axioms FormalDerivativeCollatz.Coupling.net_period_box
 #print axioms FormalDerivativeCollatz.Coupling.net_cycle_multiples
+#print axioms FormalDerivativeCollatz.Coupling.net_last_odd
+#print axioms FormalDerivativeCollatz.Coupling.net_unit_step
+#print axioms FormalDerivativeCollatz.Coupling.net_hit_lag
+#print axioms FormalDerivativeCollatz.Coupling.net_hit_negative
