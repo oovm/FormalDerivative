@@ -2219,3 +2219,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gain_win_trans
 #print axioms FormalDerivativeCollatz.Coupling.gain_win_ne
 #print axioms FormalDerivativeCollatz.Coupling.gain_digit_test
+#print axioms FormalDerivativeCollatz.Coupling.gain_low_visit
+#print axioms FormalDerivativeCollatz.Coupling.gain_common_endpoint
+#print axioms FormalDerivativeCollatz.Coupling.gain_inherit

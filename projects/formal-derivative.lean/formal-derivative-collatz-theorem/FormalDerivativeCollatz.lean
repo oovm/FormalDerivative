@@ -677,3 +677,4 @@ import FormalDerivativeCollatz.CoupledNetCycle
 import FormalDerivativeCollatz.CoupledNetUnit
 import FormalDerivativeCollatz.CoupledNetCriterion
 import FormalDerivativeCollatz.CoupledGainDigit
+import FormalDerivativeCollatz.CoupledGainVisit
