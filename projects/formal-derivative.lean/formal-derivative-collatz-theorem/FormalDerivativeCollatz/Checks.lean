@@ -2093,6 +2093,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_reverse_late
 #print axioms FormalDerivativeCollatz.Coupling.lag_reverse_resonance
 #print axioms FormalDerivativeCollatz.Coupling.lag_integer_gap
+#print axioms FormalDerivativeCollatz.Coupling.lag_spacing_of_resonance
 #print axioms FormalDerivativeCollatz.Coupling.lag_reverse_spacing
 #print axioms FormalDerivativeCollatz.Coupling.lag_prefix_smaller
 #print axioms FormalDerivativeCollatz.Coupling.lag_prefix_width
+#print axioms FormalDerivativeCollatz.Coupling.lag_prefix_resonance
+#print axioms FormalDerivativeCollatz.Coupling.lag_prefix_spacing

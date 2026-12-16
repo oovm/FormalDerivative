@@ -29,13 +29,13 @@ theorem lag_integer_gap {g : ℕ} (hg : 0 < g) :
   apply (min_le_right _ _).trans
   linarith [le_abs_self ((k:ℝ)-y)]
 
-/-- Even with unrelated witnessing rows, no fixed positive separation
-    can occur infinitely often between two reverse lags. -/
-theorem lag_reverse_spacing {x a : ℕ → ℕ} (h : ∀ i, 2^a i*x (i+1) = 3*x i+1)
-    (ho : ∀ i, Odd (x i)) (hi : Injective x) {g : ℕ} (hg : 0 < g) :
-    ∀ᶠ d : ℕ in atTop, ¬ (ReverseLag x d ∧ ReverseLag x (d+g)) := by
+theorem lag_spacing_of_resonance (P : ℕ → Prop)
+    (hr : ∀ ε : ℝ, 0 < ε → ∀ᶠ d : ℕ in atTop, P d →
+      ∃ k : ℤ, 0 < k - d*binaryAngle ∧ k - d*binaryAngle < ε)
+    {g : ℕ} (hg : 0 < g) :
+    ∀ᶠ d : ℕ in atTop, ¬ (P d ∧ P (d+g)) := by
   obtain ⟨ε,he,hk⟩ := lag_integer_gap hg
-  obtain ⟨N,hN⟩ := eventually_atTop.mp (lag_reverse_resonance h ho hi he)
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (hr ε he)
   filter_upwards [eventually_ge_atTop N] with d hd
   rintro ⟨ha,hb⟩
   obtain ⟨u,hu,hu'⟩ := hN d hd ha
@@ -44,5 +44,12 @@ theorem lag_reverse_spacing {x a : ℕ → ℕ} (h : ∀ i, 2^a i*x (i+1) = 3*x 
   push_cast at hv hv' ⊢
   rw [abs_lt]
   constructor <;> linarith
+
+/-- Even with unrelated witnessing rows, no fixed positive separation
+    can occur infinitely often between two reverse lags. -/
+theorem lag_reverse_spacing {x a : ℕ → ℕ} (h : ∀ i, 2^a i*x (i+1) = 3*x i+1)
+    (ho : ∀ i, Odd (x i)) (hi : Injective x) {g : ℕ} (hg : 0 < g) :
+    ∀ᶠ d : ℕ in atTop, ¬ (ReverseLag x d ∧ ReverseLag x (d+g)) := by
+  exact lag_spacing_of_resonance _ (fun _ he => lag_reverse_resonance h ho hi he) hg
 
 end FormalDerivativeCollatz.Coupling
