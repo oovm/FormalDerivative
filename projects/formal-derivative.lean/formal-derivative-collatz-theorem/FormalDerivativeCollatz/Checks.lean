@@ -2231,3 +2231,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gain_unit_wins
 #print axioms FormalDerivativeCollatz.Coupling.gain_shift
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_finite_gain
+#print axioms FormalDerivativeCollatz.Coupling.exact_gain_test
+#print axioms FormalDerivativeCollatz.Coupling.exact_gain_floor
+#print axioms FormalDerivativeCollatz.Coupling.exact_gain_low
