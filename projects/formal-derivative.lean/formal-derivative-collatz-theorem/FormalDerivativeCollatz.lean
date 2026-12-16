@@ -697,3 +697,4 @@ import FormalDerivativeCollatz.CoupledSwapDigits
 import FormalDerivativeCollatz.CoupledSwapDepth
 import FormalDerivativeCollatz.CoupledGapRound
 import FormalDerivativeCollatz.CoupledGapTriple
+import FormalDerivativeCollatz.CoupledGapAdjacent

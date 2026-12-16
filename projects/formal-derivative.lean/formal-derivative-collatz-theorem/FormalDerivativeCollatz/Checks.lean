@@ -2267,3 +2267,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gap_power_progression
 #print axioms FormalDerivativeCollatz.Coupling.gap_three_step
 #print axioms FormalDerivativeCollatz.Coupling.gap_three_word
+#print axioms FormalDerivativeCollatz.Coupling.gap_adjacent_step
+#print axioms FormalDerivativeCollatz.Coupling.gap_adjacent_depth
