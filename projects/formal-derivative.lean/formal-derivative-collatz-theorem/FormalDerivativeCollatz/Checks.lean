@@ -2196,3 +2196,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shallow_loss_count
 #print axioms FormalDerivativeCollatz.Coupling.loss_total_scale
 #print axioms FormalDerivativeCollatz.Coupling.loss_total_cubic
+#print axioms FormalDerivativeCollatz.Coupling.net_floor_test
+#print axioms FormalDerivativeCollatz.Coupling.net_step_floor

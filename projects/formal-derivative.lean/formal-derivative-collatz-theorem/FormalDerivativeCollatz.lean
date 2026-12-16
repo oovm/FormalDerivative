@@ -670,3 +670,4 @@ import FormalDerivativeCollatz.CoupledLossClock
 import FormalDerivativeCollatz.CoupledLossCell
 import FormalDerivativeCollatz.CoupledLossPacking
 import FormalDerivativeCollatz.CoupledLossTotal
+import FormalDerivativeCollatz.CoupledNetFloor
