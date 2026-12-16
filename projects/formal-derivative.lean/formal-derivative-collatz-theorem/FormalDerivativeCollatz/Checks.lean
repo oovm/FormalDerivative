@@ -2024,3 +2024,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.band_power_gap
 #print axioms FormalDerivativeCollatz.Coupling.band_first_split
 #print axioms FormalDerivativeCollatz.Coupling.band_unit
+#print axioms FormalDerivativeCollatz.Coupling.band_return_hits
+#print axioms FormalDerivativeCollatz.Coupling.band_lead_correct
+#print axioms FormalDerivativeCollatz.Coupling.band_lead_balance
