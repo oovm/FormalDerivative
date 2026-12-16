@@ -637,3 +637,4 @@ import FormalDerivativeCollatz.CoupledLagPrefix
 import FormalDerivativeCollatz.CoupledLagFull
 import FormalDerivativeCollatz.CoupledLagCriterion
 import FormalDerivativeCollatz.CoupledThirdBand
+import FormalDerivativeCollatz.CoupledSegmentDefect

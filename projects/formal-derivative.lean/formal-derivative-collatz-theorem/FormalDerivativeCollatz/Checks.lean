@@ -2107,3 +2107,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.third_band_scale
 #print axioms FormalDerivativeCollatz.Coupling.third_band_iff_loss
 #print axioms FormalDerivativeCollatz.Coupling.third_band_small
+#print axioms FormalDerivativeCollatz.Coupling.segment_defect_split
+#print axioms FormalDerivativeCollatz.Coupling.segment_prefix_window
+#print axioms FormalDerivativeCollatz.Coupling.segment_defect_gap
