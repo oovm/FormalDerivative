@@ -2056,3 +2056,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.dyad_layers_right
 #print axioms FormalDerivativeCollatz.Coupling.dyad_layers_left
 #print axioms FormalDerivativeCollatz.Coupling.dyad_odd_split
+#print axioms FormalDerivativeCollatz.Coupling.dyad_even_step
+#print axioms FormalDerivativeCollatz.Coupling.dyad_odd_square
+#print axioms FormalDerivativeCollatz.Coupling.dyad_boundary
