@@ -2226,3 +2226,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gain_low_card
 #print axioms FormalDerivativeCollatz.Coupling.gain_chain_bound
 #print axioms FormalDerivativeCollatz.Coupling.gain_terminal
+#print axioms FormalDerivativeCollatz.Coupling.gain_step_cap
+#print axioms FormalDerivativeCollatz.Coupling.gain_level_sum
+#print axioms FormalDerivativeCollatz.Coupling.gain_unit_wins
