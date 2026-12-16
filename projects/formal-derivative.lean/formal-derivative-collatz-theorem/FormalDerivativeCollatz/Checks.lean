@@ -2065,3 +2065,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.dyad_loss_one
 #print axioms FormalDerivativeCollatz.Coupling.height_cap_scale
 #print axioms FormalDerivativeCollatz.Coupling.height_balance_fall
+#print axioms FormalDerivativeCollatz.Coupling.height_fall_time
+#print axioms FormalDerivativeCollatz.Coupling.height_record_drop

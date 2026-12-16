@@ -623,3 +623,4 @@ import FormalDerivativeCollatz.CoupledDyadLayers
 import FormalDerivativeCollatz.CoupledDyadBoundary
 import FormalDerivativeCollatz.CoupledDyadCount
 import FormalDerivativeCollatz.CoupledHeightFall
+import FormalDerivativeCollatz.CoupledHeightRecord
