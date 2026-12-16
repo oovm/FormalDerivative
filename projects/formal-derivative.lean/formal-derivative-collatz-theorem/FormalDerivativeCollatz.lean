@@ -646,3 +646,4 @@ import FormalDerivativeCollatz.CoupledCutStop
 import FormalDerivativeCollatz.CoupledCutWindow
 import FormalDerivativeCollatz.CoupledCutReflection
 import FormalDerivativeCollatz.CoupledCutLevel
+import FormalDerivativeCollatz.CoupledCutPacking

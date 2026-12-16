@@ -2138,3 +2138,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.cut_level
 #print axioms FormalDerivativeCollatz.Coupling.cut_phase_three
 #print axioms FormalDerivativeCollatz.Coupling.cut_iff_credit
+#print axioms FormalDerivativeCollatz.Coupling.cut_terminal_credit
+#print axioms FormalDerivativeCollatz.Coupling.cut_terminal_pack
