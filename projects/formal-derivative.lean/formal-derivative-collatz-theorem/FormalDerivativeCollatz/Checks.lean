@@ -2184,3 +2184,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.loss_cut_return_bound
 #print axioms FormalDerivativeCollatz.Coupling.loss_tail_close
 #print axioms FormalDerivativeCollatz.Coupling.loss_cut_close
+#print axioms FormalDerivativeCollatz.Coupling.loss_angle_order
+#print axioms FormalDerivativeCollatz.Coupling.loss_cut_sync

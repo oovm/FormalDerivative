@@ -665,3 +665,4 @@ import FormalDerivativeCollatz.CoupledPrefixVisits
 import FormalDerivativeCollatz.CoupledPrefixPairs
 import FormalDerivativeCollatz.CoupledLossCut
 import FormalDerivativeCollatz.CoupledLossClose
+import FormalDerivativeCollatz.CoupledLossSync
