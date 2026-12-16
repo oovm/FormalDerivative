@@ -2264,3 +2264,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.gap_pair_half
 #print axioms FormalDerivativeCollatz.Coupling.gap_pair_round
 #print axioms FormalDerivativeCollatz.Coupling.gap_round_unique
+#print axioms FormalDerivativeCollatz.Coupling.gap_power_progression
+#print axioms FormalDerivativeCollatz.Coupling.gap_three_step
+#print axioms FormalDerivativeCollatz.Coupling.gap_three_word
