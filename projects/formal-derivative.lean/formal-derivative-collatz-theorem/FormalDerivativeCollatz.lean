@@ -652,3 +652,4 @@ import FormalDerivativeCollatz.CoupledWindowBudget
 import FormalDerivativeCollatz.CoupledWindowCross
 import FormalDerivativeCollatz.CoupledWindowPair
 import FormalDerivativeCollatz.CoupledWindowCollision
+import FormalDerivativeCollatz.CoupledWindowMoving
