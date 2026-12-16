@@ -2190,3 +2190,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.loss_target_height
 #print axioms FormalDerivativeCollatz.Coupling.loss_clock_order
 #print axioms FormalDerivativeCollatz.Coupling.loss_bucket_step
+#print axioms FormalDerivativeCollatz.Coupling.loss_cell_order
+#print axioms FormalDerivativeCollatz.Coupling.loss_cell_unique
