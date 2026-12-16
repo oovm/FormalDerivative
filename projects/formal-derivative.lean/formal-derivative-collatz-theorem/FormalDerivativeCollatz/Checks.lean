@@ -2254,3 +2254,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pair_prefix_clear
 #print axioms FormalDerivativeCollatz.Coupling.pair_first_corridor
 #print axioms FormalDerivativeCollatz.Coupling.pair_no_win_corridor
+#print axioms FormalDerivativeCollatz.Coupling.swap_boundary_digits
+#print axioms FormalDerivativeCollatz.Coupling.swap_ternary_step
+#print axioms FormalDerivativeCollatz.Coupling.swap_binary_step
+#print axioms FormalDerivativeCollatz.Coupling.swap_block_digits

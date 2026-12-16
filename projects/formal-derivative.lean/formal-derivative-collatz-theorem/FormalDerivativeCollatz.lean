@@ -693,3 +693,4 @@ import FormalDerivativeCollatz.CoupledPairShape
 import FormalDerivativeCollatz.CoupledPairSpectrum
 import FormalDerivativeCollatz.CoupledPairCorridor
 import FormalDerivativeCollatz.CoupledPairControl
+import FormalDerivativeCollatz.CoupledSwapDigits
