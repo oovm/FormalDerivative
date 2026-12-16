@@ -2247,3 +2247,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.pair_rise_one
 #print axioms FormalDerivativeCollatz.Coupling.pair_prefix_cap
 #print axioms FormalDerivativeCollatz.Coupling.pair_return_band
+#print axioms FormalDerivativeCollatz.Coupling.pair_word_start
+#print axioms FormalDerivativeCollatz.Coupling.pair_shaped_start
