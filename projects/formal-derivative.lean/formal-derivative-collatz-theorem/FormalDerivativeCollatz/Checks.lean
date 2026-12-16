@@ -2129,3 +2129,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.keeps_cut_previous
 #print axioms FormalDerivativeCollatz.Coupling.keeps_cut_end
 #print axioms FormalDerivativeCollatz.Coupling.keeps_cut_stop
+#print axioms FormalDerivativeCollatz.Coupling.keeps_cut_next
+#print axioms FormalDerivativeCollatz.Coupling.cut_window_iff
+#print axioms FormalDerivativeCollatz.Coupling.cut_strict_bits

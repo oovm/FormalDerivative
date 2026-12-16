@@ -643,3 +643,4 @@ import FormalDerivativeCollatz.CoupledThirdSource
 import FormalDerivativeCollatz.CoupledLagCredit
 import FormalDerivativeCollatz.CoupledLagPacking
 import FormalDerivativeCollatz.CoupledCutStop
+import FormalDerivativeCollatz.CoupledCutWindow
