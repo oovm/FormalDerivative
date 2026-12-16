@@ -2090,3 +2090,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_mesh
 #print axioms FormalDerivativeCollatz.Coupling.lag_single_blocks
 #print axioms FormalDerivativeCollatz.Coupling.lag_single_syndetic
+#print axioms FormalDerivativeCollatz.Coupling.lag_reverse_late
+#print axioms FormalDerivativeCollatz.Coupling.lag_reverse_resonance
