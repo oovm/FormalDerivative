@@ -2031,3 +2031,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.band_rise_identity
 #print axioms FormalDerivativeCollatz.Coupling.band_no_rise
 #print axioms FormalDerivativeCollatz.Coupling.band_rise_on_return
+#print axioms FormalDerivativeCollatz.Coupling.band_rises_add
+#print axioms FormalDerivativeCollatz.Coupling.band_record_separates
+#print axioms FormalDerivativeCollatz.Coupling.band_record_limit
