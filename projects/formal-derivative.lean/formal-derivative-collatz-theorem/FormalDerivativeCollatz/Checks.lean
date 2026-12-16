@@ -2037,3 +2037,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.band_input_rectangle
 #print axioms FormalDerivativeCollatz.Coupling.band_output_rectangle
 #print axioms FormalDerivativeCollatz.Coupling.band_collision_entry
+#print axioms FormalDerivativeCollatz.Coupling.band_input_cut
+#print axioms FormalDerivativeCollatz.Coupling.band_output_cut
