@@ -2099,3 +2099,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_prefix_width
 #print axioms FormalDerivativeCollatz.Coupling.lag_prefix_resonance
 #print axioms FormalDerivativeCollatz.Coupling.lag_prefix_spacing
+#print axioms FormalDerivativeCollatz.Coupling.lag_prefix_unit
+#print axioms FormalDerivativeCollatz.Coupling.lag_prefix_no_cycle
+#print axioms FormalDerivativeCollatz.Coupling.lag_prefix_repeat
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_factorial_prefixes

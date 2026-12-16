@@ -635,3 +635,4 @@ import FormalDerivativeCollatz.CoupledLagReverse
 import FormalDerivativeCollatz.CoupledLagSpacing
 import FormalDerivativeCollatz.CoupledLagPrefix
 import FormalDerivativeCollatz.CoupledLagFull
+import FormalDerivativeCollatz.CoupledLagCriterion
