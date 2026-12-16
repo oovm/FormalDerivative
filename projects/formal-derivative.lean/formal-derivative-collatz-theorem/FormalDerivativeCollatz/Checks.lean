@@ -2236,3 +2236,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.exact_gain_low
 #print axioms FormalDerivativeCollatz.Coupling.exact_gain_max
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_exact_gain
+#print axioms FormalDerivativeCollatz.Coupling.exact_odd_step
+#print axioms FormalDerivativeCollatz.Coupling.exact_gain_before_descent
