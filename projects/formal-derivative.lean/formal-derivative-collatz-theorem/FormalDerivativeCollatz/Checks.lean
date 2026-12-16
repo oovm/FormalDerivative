@@ -2174,3 +2174,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.prefix_chain_triangle
 #print axioms FormalDerivativeCollatz.Coupling.prefix_visits_budget
 #print axioms FormalDerivativeCollatz.Coupling.prefix_visits_triangle
+#print axioms FormalDerivativeCollatz.Coupling.prefix_row_mem
+#print axioms FormalDerivativeCollatz.Coupling.prefix_row_bound
+#print axioms FormalDerivativeCollatz.Coupling.prefix_loss_row
+#print axioms FormalDerivativeCollatz.Coupling.prefix_loss_total

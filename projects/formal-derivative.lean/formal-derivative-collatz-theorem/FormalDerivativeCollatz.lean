@@ -662,3 +662,4 @@ import FormalDerivativeCollatz.CoupledPrefixInteger
 import FormalDerivativeCollatz.CoupledPrefixHeight
 import FormalDerivativeCollatz.CoupledPrefixChain
 import FormalDerivativeCollatz.CoupledPrefixVisits
+import FormalDerivativeCollatz.CoupledPrefixPairs
