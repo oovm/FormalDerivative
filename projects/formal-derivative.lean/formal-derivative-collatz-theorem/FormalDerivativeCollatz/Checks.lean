@@ -2116,3 +2116,9 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.third_extend_loss
 #print axioms FormalDerivativeCollatz.Coupling.third_source_unbounded
 #print axioms FormalDerivativeCollatz.Coupling.third_shorten
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_one
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_down
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_iff_loss
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_payment
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_lock
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_disjoint
