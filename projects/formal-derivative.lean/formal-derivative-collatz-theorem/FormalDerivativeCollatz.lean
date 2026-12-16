@@ -632,3 +632,4 @@ import FormalDerivativeCollatz.CoupledLagTail
 import FormalDerivativeCollatz.CoupledLagSingle
 import FormalDerivativeCollatz.CoupledLagMesh
 import FormalDerivativeCollatz.CoupledLagReverse
+import FormalDerivativeCollatz.CoupledLagSpacing
