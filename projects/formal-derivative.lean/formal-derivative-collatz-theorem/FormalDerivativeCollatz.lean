@@ -685,3 +685,4 @@ import FormalDerivativeCollatz.CoupledGainCriterion
 import FormalDerivativeCollatz.CoupledGainExact
 import FormalDerivativeCollatz.CoupledGainFixed
 import FormalDerivativeCollatz.CoupledGainEarly
+import FormalDerivativeCollatz.CoupledGainFuture
