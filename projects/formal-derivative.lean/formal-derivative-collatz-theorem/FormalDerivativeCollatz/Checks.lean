@@ -2194,3 +2194,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.loss_cell_unique
 #print axioms FormalDerivativeCollatz.Coupling.deep_loss_count
 #print axioms FormalDerivativeCollatz.Coupling.shallow_loss_count
+#print axioms FormalDerivativeCollatz.Coupling.loss_total_scale
+#print axioms FormalDerivativeCollatz.Coupling.loss_total_cubic
