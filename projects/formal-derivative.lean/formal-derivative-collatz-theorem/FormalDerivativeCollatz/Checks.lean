@@ -2206,3 +2206,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.net_box_block
 #print axioms FormalDerivativeCollatz.Coupling.net_box_pack
 #print axioms FormalDerivativeCollatz.Coupling.net_escape_linear
+#print axioms FormalDerivativeCollatz.Coupling.net_period_rotate
+#print axioms FormalDerivativeCollatz.Coupling.net_period_box
+#print axioms FormalDerivativeCollatz.Coupling.net_cycle_multiples
