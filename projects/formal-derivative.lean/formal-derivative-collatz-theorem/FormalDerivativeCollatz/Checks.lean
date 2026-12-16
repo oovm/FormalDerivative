@@ -2046,3 +2046,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.rank_height_double
 #print axioms FormalDerivativeCollatz.Coupling.rank_height_step
 #print axioms FormalDerivativeCollatz.Coupling.rank_gap_step
+#print axioms FormalDerivativeCollatz.Coupling.rank_error_exit
+#print axioms FormalDerivativeCollatz.Coupling.rank_gap_sum
+#print axioms FormalDerivativeCollatz.Coupling.rank_output_to_input
+#print axioms FormalDerivativeCollatz.Coupling.rank_closed_outside
