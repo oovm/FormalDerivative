@@ -2103,3 +2103,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_prefix_no_cycle
 #print axioms FormalDerivativeCollatz.Coupling.lag_prefix_repeat
 #print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_factorial_prefixes
+#print axioms FormalDerivativeCollatz.Coupling.third_band_align
+#print axioms FormalDerivativeCollatz.Coupling.third_band_scale
+#print axioms FormalDerivativeCollatz.Coupling.third_band_iff_loss
+#print axioms FormalDerivativeCollatz.Coupling.third_band_small
