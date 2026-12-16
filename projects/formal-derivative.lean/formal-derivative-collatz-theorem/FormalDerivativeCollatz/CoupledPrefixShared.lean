@@ -5,13 +5,13 @@ namespace FormalDerivativeCollatz.Coupling
 open Function Finset Filter Real
 set_option autoImplicit false
 
-variable {x a : ℕ → ℕ} {i d e k l : ℕ} {ε : ℝ}
+variable {x a : ℕ → ℕ} {i d e k l v : ℕ} {ε : ℝ}
 
 /-- Both endpoints are truncations of the same integer. Subtracting
     the two phase identities removes the early part of the orbit. -/
 theorem shared_prefix_gap (h : ∀ j, 2^a j*x (j+1) = 3*x j+1)
     (hp : ∀ j, 0 < x j) (hd : d < e)
-    (hu : x i / 2^k = x (i+d)) (hv : x i / 2^l = x (i+e)) :
+    (hu : v / 2^k = x (i+d)) (hv : v / 2^l = x (i+e)) :
     ∃ z : ℤ, |(z:ℝ) - (↑(e-d) : ℝ)*binaryAngle| <
       (∑ j ∈ range (e-d), lagError (x (i+d+j))) +
         2/(x (i+d):ℝ) + 2/(x (i+e):ℝ) := by
@@ -31,7 +31,7 @@ theorem shared_prefix_gap (h : ∀ j, 2^a j*x (j+1) = 3*x j+1)
 theorem shared_prefix_valley (h : ∀ j, 2^a j*x (j+1) = 3*x j+1)
     (hp : ∀ j, 0 < x j) (hd : d < e)
     (hg : ∀ z : ℤ, ε ≤ |(z:ℝ) - (↑(e-d) : ℝ)*binaryAngle|)
-    (hu : x i / 2^k = x (i+d)) (hv : x i / 2^l = x (i+e)) :
+    (hu : v / 2^k = x (i+d)) (hv : v / 2^l = x (i+e)) :
     ∃ j, i+d ≤ j ∧ j ≤ i+e ∧ ε * x j < (↑(e-d) : ℝ)+4 := by
   obtain ⟨z,hz⟩ := shared_prefix_gap h hp hd hu hv
   have hde : i+d ≤ i+e := by omega

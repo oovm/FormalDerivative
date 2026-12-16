@@ -16,9 +16,9 @@ theorem prefix_shift_height (h : ∀ j, 2^a j*x (j+1) = 3*x j+1)
 
 /-- The depth of the second prefix is paid by the elapsed time since
     the first, in either order of their bit lengths. -/
-theorem shared_prefix_height (h : ∀ j, 2^a j*x (j+1) = 3*x j+1)
+theorem shared_prefix_height {v : ℕ} (h : ∀ j, 2^a j*x (j+1) = 3*x j+1)
     (ho : ∀ j, Odd (x j)) (hd : d < e)
-    (hu : x i / 2^k = x (i+d)) (hv : x i / 2^l = x (i+e)) :
+    (hu : v / 2^k = x (i+d)) (hv : v / 2^l = x (i+e)) :
     Nat.log 2 (x (i+e)) + 1 ≤ 7*(e-d) := by
   have hp (j : ℕ) : 0 < x j := by have := Nat.odd_iff.mp (ho j); omega
   have hg : 0 < e-d := by omega

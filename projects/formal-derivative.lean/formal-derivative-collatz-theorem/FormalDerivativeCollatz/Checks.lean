@@ -2172,3 +2172,5 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.shared_prefix_distinct
 #print axioms FormalDerivativeCollatz.Coupling.prefix_chain_budget
 #print axioms FormalDerivativeCollatz.Coupling.prefix_chain_triangle
+#print axioms FormalDerivativeCollatz.Coupling.prefix_visits_budget
+#print axioms FormalDerivativeCollatz.Coupling.prefix_visits_triangle
