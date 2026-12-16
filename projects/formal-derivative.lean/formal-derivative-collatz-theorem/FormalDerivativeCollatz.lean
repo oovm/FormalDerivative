@@ -630,3 +630,4 @@ import FormalDerivativeCollatz.CoupledLagPhase
 import FormalDerivativeCollatz.CoupledLagLevel
 import FormalDerivativeCollatz.CoupledLagTail
 import FormalDerivativeCollatz.CoupledLagSingle
+import FormalDerivativeCollatz.CoupledLagMesh
