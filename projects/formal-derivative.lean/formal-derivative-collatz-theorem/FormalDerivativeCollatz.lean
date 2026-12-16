@@ -672,3 +672,4 @@ import FormalDerivativeCollatz.CoupledLossPacking
 import FormalDerivativeCollatz.CoupledLossTotal
 import FormalDerivativeCollatz.CoupledNetFloor
 import FormalDerivativeCollatz.CoupledNetEscape
+import FormalDerivativeCollatz.CoupledNetBlock

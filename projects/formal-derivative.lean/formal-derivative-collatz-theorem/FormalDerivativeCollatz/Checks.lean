@@ -2202,3 +2202,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.net_lag_zero
 #print axioms FormalDerivativeCollatz.Coupling.net_lag_margin
 #print axioms FormalDerivativeCollatz.Coupling.net_lag_blocks
+#print axioms FormalDerivativeCollatz.Coupling.net_box_add
+#print axioms FormalDerivativeCollatz.Coupling.net_box_block
+#print axioms FormalDerivativeCollatz.Coupling.net_box_pack
+#print axioms FormalDerivativeCollatz.Coupling.net_escape_linear
