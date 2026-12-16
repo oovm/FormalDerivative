@@ -2213,3 +2213,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.net_unit_step
 #print axioms FormalDerivativeCollatz.Coupling.net_hit_lag
 #print axioms FormalDerivativeCollatz.Coupling.net_hit_negative
+#print axioms FormalDerivativeCollatz.Coupling.net_square_repeat
+#print axioms FormalDerivativeCollatz.Coupling.net_square_no_cycle
+#print axioms FormalDerivativeCollatz.Coupling.integerCollatz_iff_negative_square
