@@ -2042,3 +2042,7 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.band_rich_growth
 #print axioms FormalDerivativeCollatz.Coupling.band_rich_pair
 #print axioms FormalDerivativeCollatz.Coupling.band_early_evens
+#print axioms FormalDerivativeCollatz.Coupling.rank_height_mono
+#print axioms FormalDerivativeCollatz.Coupling.rank_height_double
+#print axioms FormalDerivativeCollatz.Coupling.rank_height_step
+#print axioms FormalDerivativeCollatz.Coupling.rank_gap_step
