@@ -2122,3 +2122,6 @@ import FormalDerivativeCollatz
 #print axioms FormalDerivativeCollatz.Coupling.lag_credit_payment
 #print axioms FormalDerivativeCollatz.Coupling.lag_credit_lock
 #print axioms FormalDerivativeCollatz.Coupling.lag_credit_disjoint
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_cell
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_separate
+#print axioms FormalDerivativeCollatz.Coupling.lag_credit_pack
